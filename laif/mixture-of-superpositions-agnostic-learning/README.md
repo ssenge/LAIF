@@ -48,7 +48,7 @@ while any (eps, delta)-agnostic learner for the family forces mutual information
 [3, Eq. (3.5)]; the latter step uses only the distributions D_a, not the type of example. Hence
 t >= nu d/(2 alpha) = nu d (1 + 16 eps^2)/(32 eps^2) = Omega(d/eps^2).
 
-**Corollary (multiclass).** For labels in [k] and a class of Natarajan dimension N, the MOS sample complexity obeys the
+**Corollary (multiclass).** For labels in [k], a class of Natarajan dimension N, eps < 1/20 and delta < 1/8, the MOS sample complexity obeys the
 bounds of [4, Theorems 3.3 and 3.8] for quantum examples: Omega((N + log(1/delta))/eps) and
 O((N log(k) log(1/eps) + log(1/delta))/eps) in the realizable case, Omega((N + log(1/delta))/eps^2) and
 O((N log(k) + log(1/delta))/eps^2) in the agnostic case.

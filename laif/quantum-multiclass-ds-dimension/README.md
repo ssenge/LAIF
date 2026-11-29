@@ -5,9 +5,10 @@
 ## Result
 
 Multiclass PAC learning with an arbitrary, possibly infinite, label set Y is characterized classically by the DS
-dimension [1]. The best classical bounds for realizable learning are Omega((DS + log(1/delta))/eps) and
-Otilde(DS^{3/2}/eps) [1, 2]. For quantum examples |psi_D> = sum_x sqrt(D(x)) |x, h(x)>, the known quantum bounds are in
-terms of the Natarajan dimension and need |Y| < infinity [3]. Whether quantum and classical sample complexities agree for
+dimension [1]. The best classical bounds for realizable learning are Omega((DS + log(1/delta))/eps) [5, Theorem 2] and
+Otilde(DS^{3/2}/eps) [1]. For quantum examples |psi_D> = sum_x sqrt(D(x)) |x, h(x)>, the known quantum bounds are in
+terms of the Natarajan dimension and need |Y| < infinity [3]; a bound in terms of the DS dimension is left open
+there. Whether quantum and classical sample complexities agree for
 unbounded labels is Open Problem 6 of [2].
 
 | Task | Previous best bound | This folder |
@@ -65,6 +66,7 @@ only two concepts that differ on one point and therefore holds for every label s
 [2] The Quantum Learning Menagerie, arXiv:2602.01054.
 [3] Quantum Learning Theory Beyond Batch Binary Classification, arXiv:2302.07409 (Quantum 9, 1813, 2025).
 [4] Optimal Quantum Sample Complexity of Learning Algorithms, arXiv:1607.00932 (JMLR 2018).
+[5] Optimal Learners for Multiclass Problems, COLT 2014.
 
 ## Use of AI
 
