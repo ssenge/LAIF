@@ -11,9 +11,11 @@ of D, and the example is the mixed state rho_D = E_f |psi_f><psi_f| with |psi_f>
 | Task | Previous best bound | This folder |
 |---|---|---|
 | Distribution-independent agnostic learning of a class of VC dimension d from MOS examples | Omega(d/(eps^2 log d) + log(1/delta)/eps^2) [1, Theorem 17]; matching upper bound O((d + log(1/delta))/eps^2) by measuring in the computational basis | Omega(d/eps^2), so Theta((d + log(1/delta))/eps^2) |
+| Multiclass learning, labels in [k], Natarajan dimension N, from MOS examples (Open Problem 7 of [2]) | Quantum examples: Omega((N + log(1/delta))/eps) realizable and Omega((N + log(1/delta))/eps^2) agnostic, with upper bounds O((N log(k) log(1/eps) + log(1/delta))/eps) and O((N log(k) + log(1/delta))/eps^2) [4] | The same lower and upper bounds hold for MOS examples |
 
 Whether the log d factor can be removed is asked after [1, Theorem 17] and as Open Problem 4 in [2]. It can: MOS examples
-give no sample advantage over classical examples in this setting, up to constant factors.
+give no sample advantage over classical examples in this setting, up to constant factors. The same reduction settles
+the multiclass case asked in Open Problem 7 of [2], at the level of the bounds known for quantum examples.
 
 **Theorem.** There is a constant d_0 such that for every concept class of VC dimension d >= d_0, every eps in (0, 1/4) and
 every delta in (0, 1/8), an (eps, delta)-agnostic learner from MOS examples needs Omega(d/eps^2) copies.
@@ -46,21 +48,38 @@ while any (eps, delta)-agnostic learner for the family forces mutual information
 [3, Eq. (3.5)]; the latter step uses only the distributions D_a, not the type of example. Hence
 t >= nu d/(2 alpha) = nu d (1 + 16 eps^2)/(32 eps^2) = Omega(d/eps^2).
 
+**Corollary (multiclass).** For labels in [k] and a class of Natarajan dimension N, the MOS sample complexity obeys the
+bounds of [4, Theorems 3.3 and 3.8] for quantum examples: Omega((N + log(1/delta))/eps) and
+O((N log(k) log(1/eps) + log(1/delta))/eps) in the realizable case, Omega((N + log(1/delta))/eps^2) and
+O((N log(k) + log(1/delta))/eps^2) in the agnostic case.
+
+*Proof.* Realizable case: with deterministic labels the MOS example is the pure superposition example, so the bounds of
+[4] apply verbatim. Upper bounds: measure each example in the computational basis and run the classical learner.
+Agnostic lower bound: let S = {s_1, ..., s_N} be N-shattered with witness labels g_0(s_i) != g_1(s_i). For a distribution
+D on S x {0,1}, let D' be its image under b -> g_b(s_i). The isometry V = sum_i |i><i| (x) (|g_0(i)><0| + |g_1(i)><1|)
+maps every |psi_f> to |psi_{f'}> and the label law of D to that of D', so rho_{D'} = V rho_D V^dag. Run the proof of the
+Theorem on the family D'_a: the mutual-information bound passes through V unchanged, and an eps-agnostic hypothesis h
+for D'_a gives the binary hypothesis [h(s_i) = g_1(s_i)] with no larger error on D_a, while N-shattering makes the
+optimal errors equal. The confidence term comes from the two-point argument of [1, Theorem 17], which uses only two
+concepts that differ on one point.
+
 ## Checks
 
 - `sim/decomposition.py`: Lemma 1 checked exactly for d = 2..5, three values of eta and every a (asserts).
+- `sim/multiclass.py`: rho_{D'} = V rho_D V^dag checked exactly for k = 3, 4 and two or three points with random marginals and biases (asserts).
 
 ## Status and scope
 
 - Claim: written proof; Lemma 1 is checked numerically on small cases. The entropy bound of [3, Theorem 3.7] is used as
   stated there.
-- Not formalized: Lemma 1, the data-processing step and the entropy bound.
+- Not formalized: Lemma 1, the isometry step, the data-processing step and the entropy bound.
 
 ## References
 
 [1] Classical Verification of Quantum Learning, arXiv:2306.04843 (ITCS 2024).
 [2] The Quantum Learning Menagerie, arXiv:2602.01054.
 [3] Optimal lower bounds for Quantum Learning via Information Theory, arXiv:2301.02227.
+[4] Quantum Learning Theory Beyond Batch Binary Classification, arXiv:2302.07409 (Quantum 9, 1813, 2025).
 
 ## Use of AI
 
