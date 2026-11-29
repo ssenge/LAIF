@@ -14,8 +14,8 @@ resources [1, 2]. Here this becomes an exact condition for the sign of the effec
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Sign of the effect of a cull on stage j on the browsed saplings | Qualitative: overcompensation of stage biomass needs different limiting resources for different stages [1, 2] | A small extra mortality on a cut stage j lowers the saplings if and only if U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E. A cull of newborns never lowers them. When the saplings are the only regulating resource, no cull lowers them | Claim. Numerical: the criterion matches the computed sign in all tested cases, and the factorization of det J is checked |
-| Thm 2 | The same question in a web of several herbivore species with shared regulators | Press perturbations of unstructured webs through the inverse of the interaction matrix [3] | The response is the unstructured press response plus two stage terms; culling the entry stage gives the unstructured sign | Claim. Numerical: matches the computed sign in all tested two-species cases, including cases where the unstructured sign is wrong |
+| Thm 1 | Sign of the effect of a cull on stage j on the browsed saplings | Qualitative: overcompensation of stage biomass needs different limiting resources for different stages [1, 2] | A small extra mortality on a cut stage j lowers the saplings if and only if U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E. A cull of newborns never lowers them. When the saplings are the only regulating resource, no cull lowers them | Lean: the linear algebra of the criterion, the determinant factorization and the sign step. Claim: the reduction to the linearized equations. Numerical: the criterion matches the computed sign in all tested cases |
+| Thm 2 | The same question in a web of several herbivore species with shared regulators | Press perturbations of unstructured webs through the inverse of the interaction matrix [3] | The response is the unstructured press response plus two stage terms; culling the entry stage gives the unstructured sign | Lean: the three-term formula from the linearized equations. Claim: the reduction. Numerical: matches the computed sign in all tested two-species cases, including cases where the unstructured sign is wrong |
 | Obs. 1 | Effect of environmental noise on the sign | | In an annual two-stage model, a 2 % adult cull raises the long-run mean of the saplings in a constant environment, and lowers it when summer forage varies from year to year with σ = 0.3. The equilibrium is stable at σ = 0 | Numerical |
 | Prop. 1 | Size of the noise effect on the sign | | To second order, dE[S] = dS* + σ² dS₂ with S₂ from the discrete Lyapunov equation of the linearized map. In the model of Obs. 1 the sign changes at σ_c = 0.177 | Claim (standard small-noise expansion). Numerical: matches Monte Carlo at σ = 0.05 and 0.1 |
 
@@ -99,6 +99,23 @@ of det J carries over, so the feedback of S keeps the sign. ∎
   computed sign.
 - `sim/noise_sign.py`, `sim/noise_flip.py`: the annual model with weather noise. `noise_flip.py` asserts the sign
   change.
+
+## Lean
+
+`lean/StageCascade/Core.lean`, built against Mathlib, standard axioms only (`lean/axioms.txt`):
+- `one_species_response`: from the linearized conditions of one species with any number of regulators, the browsing
+  response is 1/E + Σ w_ℓ U_ℓ − U^β (Theorem 1).
+- `M_mulVec`, `web_response`: for m species and r regulators, M b = e_{s₀} − K c, and the browsing response is the
+  three-term formula of Theorem 2, for any invertible M.
+- `browsing_rises_iff`: a cull (d log λ < 0) raises the browsing pressure exactly when the response is negative.
+- `det_factor`: det(H + u βᵀ) = det H · (1 + β·H⁻¹u), the factorization det J = det H_x · Φ_s.
+- `slope_pos`: det(−J) > 0 and det(−H_x) > 0 give Φ_s > 0. Both determinant signs hold for stable matrices (the
+  determinant of −J is the product of the negated eigenvalues), which enters as the hypothesis.
+- Non-vacuity: the linearized conditions have a solution, the criterion takes both signs, and the hypotheses of
+  `slope_pos` hold for a concrete matrix.
+
+Not formalized: the reduction of the dynamical model to the linearized conditions (residence times, elasticities),
+and Proposition 1.
 
 ## Use of AI
 
