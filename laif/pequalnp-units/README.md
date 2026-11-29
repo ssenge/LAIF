@@ -8,10 +8,11 @@ The open P vs NP effort at pequalnp.com [1] cuts its programme into units, each 
 |---|---|---|---|
 | [L-meta-67508](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_67508.lean) | The 6 × 6 table 9081301279 has a monotone circuit of at most 21 gates of the kind below | 18 AND/OR gates | Lean |
 | [L-meta-68526](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_68526.lean) | The 6 × 6 table 10160997573 has a monotone circuit of at most 19 gates of the kind below | 18 AND/OR gates | Lean |
+| [L-meta-65764](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_65764.lean) | The 5 × 5 table 20395235 has a monotone circuit of at most 17 gates of the kind below | 16 AND/OR gates | Lean |
 
 ## The setting
 
-A 6 × 6 table T with entries T(i, j) in {0, 1} is given by a number: T(i, j) is bit 6i + j of it. The circuit has twelve inputs, six row wires x₀, …, x₅ and six column wires y₀, …, y₅. On the input for cell (u, v), exactly x_u and y_v are 1. The circuit *represents* T when its output on that input is T(u, v), for all 36 cells. Gates are AND or OR with at most two inputs, and gate j reads only the inputs and gates before it.
+An n × n table T with entries T(i, j) in {0, 1}, here with n = 5 or 6, is given by a number: T(i, j) is bit ni + j of it. The circuit has 2n inputs, n row wires x₀, …, x_{n−1} and n column wires y₀, …, y_{n−1}. On the input for cell (u, v), exactly x_u and y_v are 1. The circuit *represents* T when its output on that input is T(u, v), for all n² cells. Gates are AND or OR with at most two inputs, and gate j reads only the inputs and gates before it.
 
 Each such table is one cell of the effort's census of the least sizes of such circuits.
 
@@ -23,9 +24,11 @@ On these inputs an OR of row wires is 1 exactly on the cells of those rows, and 
 
 **L-meta-68526.** The rows of 10160997573 have the active columns {0, 2}, {0, 1, 4}, {3}, {0, 3, 5}, {0, 2, 3, 4} and {0, 3}. Grouped by rows, the circuit has 18 gates, against the 19 that the unit allows.
 
+**L-meta-65764.** The rows of the 5 × 5 table 20395235 have the active columns {0, 1}, {0, 1, 2}, {0, 2, 3}, {1, 2, 3} and {0, 1, 4}. The circuit has 16 gates, against the 17 that the unit allows.
+
 ## Lean
 
-Each file states its unit word for word and proves it by giving the gates and checking every condition by kernel evaluation (`decide +kernel`): the gates are AND or OR with at most two inputs, each reads only earlier wires, the size is within the bound, and the output is right on all 36 inputs. A short lemma in each file turns a Boolean check of the gate types into the monotonicity condition. `#print axioms` shows `propext` and `Quot.sound` only, for every theorem here. The files build inside the effort's Lean project, which provides the definitions they import (`PEqualNP.Defs`).
+Each file states its unit word for word and proves it by giving the gates and checking every condition by kernel evaluation (`decide +kernel`): the gates are AND or OR with at most two inputs, each reads only earlier wires, the size is within the bound, and the output is right on all n² inputs. A short lemma in each file turns a Boolean check of the gate types into the monotonicity condition. `#print axioms` shows `propext` and `Quot.sound` only, for every theorem here. The files build inside the effort's Lean project, which provides the definitions they import (`PEqualNP.Defs`).
 
 ## References
 
