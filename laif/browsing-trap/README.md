@@ -18,6 +18,7 @@ in [2]. Here the densities at which regeneration collapses and recovers are give
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm 1 | Browser densities of collapse and recovery of a tree species with k height classes | Allee effects from consumer satiation [1]; browse trap described in [2] | The equilibria form the explicit curve D(C). Recovery from the empty state needs D < D_r = ((e f g^k/m_C)^{1/k} − g − m)/(μ a), independent of the satiation h. The established state collapses at D_c = max_C D(C). Both states are stable for D_r < D < D_c, and the gap D_c − D_r grows with h | Lean: the branch equations and the recovery density. Claim: the fold and the bistability (stability of the positive branch: numerical). Numerical: ODE runs confirm both states |
+| Thm 2 | Which tree species wins under browsing, and at which browser densities the composition changes | Resource-ratio theory for competition for shared factors [3] | With t = s^{1/k} (s the free space), each species has a straight invasion line in (t, Ψ). Species j invades a monoculture of i iff (A_j − A_i) t_i > B_j − B_i. Four regimes (exclusion either way, mutual invasion, alternative compositions) with explicit switch densities D_i(1 − t*^k) | Claim. Numerical: the invasion sign matches ODE runs in all tested cases, and the outcome changes at the predicted density whenever the crossing lies on the stable part of the branch |
 | Obs. 1 | Composition with several tree species | | At the same browser density the final canopy can be a palatable species alone or an unpalatable species alone, depending on the initial state | Numerical |
 
 ## Statement
@@ -41,6 +42,30 @@ change gives D_r. ∎
 but it raises D_c. The return of a lost species therefore needs a much lower browser density than the density at
 which it was lost.
 
+**Several species.** Let all species have k height classes, and write s = 1 − Σ C_i for the free space, t = s^{1/k}, and
+Ψ = a D/(1 + a h Σ_j π_j N_j) for the satiated browse level, so that φ_i = π_i Ψ. Put
+
+A_i = (e f_i g_i^k / m_{C,i})^{1/k} / π_i,  B_i = (g_i + m)/π_i.
+
+**Theorem 2 (Claim).**
+1. A rare species i grows exactly when A_i t − B_i > μ Ψ. A monoculture of species i lies on its own line,
+   μ Ψ = A_i t_i − B_i. So species j invades it if and only if (A_j − A_i) t_i > B_j − B_i.
+2. Two lines cross at most once, at t* = (B_j − B_i)/(A_j − A_i). Generically no three lines meet, so no three
+   species have a common equilibrium.
+3. Let A_j > A_i and 0 < t* < 1. Then j invades i iff t_i > t*, and i invades j iff t_j < t*. This gives four regimes:
+   j excludes i (t_i, t_j > t*), i excludes j (t_i, t_j < t*), mutual invasion (t_i > t* > t_j), and alternative
+   compositions decided by the initial state (t_i < t* < t_j).
+4. On the part of the branch of species i where D(C) decreases, t_i increases with D. Its invasion status therefore
+   changes exactly at the switch density D_i(1 − t*^k), with D_i the branch function of Theorem 1 for species i.
+
+*Proof sketch.* A rare species does not change Ψ or s. Its reproduction number is e f_i g_i^k s/(m_{C,i} O_i^k) with
+O_i = g_i + m + μ π_i Ψ, as in Theorem 1. It exceeds 1 iff O_i < (s/κ_i)^{1/k}, which is the line inequality. The rest
+is the geometry of two lines. ∎
+
+**Reading.** The species with the steeper line (more recruitment per unit palatability) wins where the canopy is
+open, which is where browsing is heavy. The other species wins under a closed canopy. Between the switch densities,
+two species can coexist, or the same browser density can hold either species.
+
 ## Scope
 
 - One canopy compartment per species, a fixed browser density, and no seed input from outside the stand.
@@ -51,6 +76,8 @@ which it was lost.
 - `sim/trap.py`: the ODE model for any number of tree species.
 - `sim/branch.py`: the curve D(C), D_r and D_c for k = 1, 2, 4, 8 and three satiation levels. It asserts both stable
   states at a density between D_r and D_c.
+- `sim/ratio.py`: two species with random parameters. It asserts the invasion criterion of Theorem 2 against ODE
+  runs, and the change of outcome at the switch density.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
 
 ## Lean
@@ -64,7 +91,7 @@ which it was lost.
   satiation h does not enter.
 - Non-vacuity: an equilibrium exists for concrete parameters, and the threshold is crossed in both directions.
 
-Not formalized: the fold of D(C), the stability of the two states, and Observation 1.
+Not formalized: the fold of D(C), the stability of the two states, Theorem 2 and Observation 1.
 
 ## Use of AI
 
@@ -77,3 +104,4 @@ proofs, to write the scripts, and to draft the text.
    doi:10.1111/j.0021-8901.2004.00944.x.
 2. A. Palmerlee, K. Vaughn, T. Young. Escaping the browse trap: patterns of natural blue oak regeneration in grazed
    landscapes. Rangeland Ecol. Manage. (2025). doi:10.1016/j.rama.2024.11.005.
+3. D. Tilman. Resource Competition and Community Structure. Princeton University Press (1982).
