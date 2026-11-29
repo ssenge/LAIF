@@ -3,3 +3,8 @@
 'BrowsingTrap.branch_saplings' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BrowsingTrap.branch_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BrowsingTrap.recovery_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.grows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.grows_iff_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.invades_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.crossing_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

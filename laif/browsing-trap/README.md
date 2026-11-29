@@ -18,7 +18,8 @@ in [2]. Here the densities at which regeneration collapses and recovers are give
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm 1 | Browser densities of collapse and recovery of a tree species with k height classes | Allee effects from consumer satiation [1]; browse trap described in [2] | The equilibria form the explicit curve D(C). Recovery from the empty state needs D < D_r = ((e f g^k/m_C)^{1/k} − g − m)/(μ a), independent of the satiation h. The established state collapses at D_c = max_C D(C). Both states are stable for D_r < D < D_c, and the gap D_c − D_r grows with h | Lean: the branch equations and the recovery density. Claim: the fold and the bistability (stability of the positive branch: numerical). Numerical: ODE runs confirm both states |
-| Thm 2 | Which tree species wins under browsing, and at which browser densities the composition changes | Resource-ratio theory for competition for shared factors [3] | With t = s^{1/k} (s the free space), each species has a straight invasion line in (t, Ψ). Species j invades a monoculture of i iff (A_j − A_i) t_i > B_j − B_i. Four regimes (exclusion either way, mutual invasion, alternative compositions) with explicit switch densities D_i(1 − t*^k) | Claim. Numerical: the invasion sign matches ODE runs in all tested cases, and the outcome changes at the predicted density whenever the crossing lies on the stable part of the branch |
+| Thm 2 | Which tree species wins under browsing, and at which browser densities the composition changes | Resource-ratio theory for competition for shared factors [3] | With t = s^{1/k} (s the free space), each species has a straight invasion line in (t, Ψ). Species j invades a monoculture of i iff (A_j − A_i) t_i > B_j − B_i. Four regimes (exclusion either way, mutual invasion, alternative compositions) with explicit switch densities D_i(1 − t*^k) | Lean: parts 1 to 3 (invasion lines, criterion, regimes). Claim: part 4. Numerical: the invasion sign matches ODE runs in all tested cases, and the outcome changes at the predicted density whenever the crossing lies on the stable part of the branch |
+| Prop. 1 | Effect of browsing that varies over decades at the same mean browser density | Fluctuation-dependent competition through nonlinear responses [4] | The species with the larger R_i E[P_i(D)] wins; the escape probability P_i is convex in D, and variability favours the species with the larger browsing share of its exit rate. In an example, constant browsing gives an unpalatable canopy and two-state browsing with the same mean a palatable one | Claim (time-scale limit). Numerical: ODE runs confirm the predicted winner in all tested cases |
 | Obs. 1 | Composition with several tree species | | At the same browser density the final canopy can be a palatable species alone or an unpalatable species alone, depending on the initial state | Numerical |
 
 ## Statement
@@ -66,6 +67,21 @@ is the geometry of two lines. ∎
 open, which is where browsing is heavy. The other species wins under a closed canopy. Between the switch densities,
 two species can coexist, or the same browser density can hold either species.
 
+**Variable browsing.** Let the browser density D vary on a time scale that is long against the sapling passage
+time and short against the canopy lifetime, with no satiation (h = 0). Each cohort then escapes with probability
+P_i(D) = (g_i/(g_i + m + μ a π_i D))^k, and the canopy averages over cohorts.
+
+**Proposition 1 (Claim).** In this limit the species with the larger R_i E[P_i(D)], R_i = e f_i/m_{C,i}, excludes the
+other. To second order in the variance of D,
+
+E[P_i(D)] = P_i(D̄) (1 + ½ k(k + 1) (μ a π_i/O_i)² Var D),  O_i = g_i + m + μ a π_i D̄,
+
+so variable browsing at the same mean favours the species with the larger browsing share μ a π_i/O_i of its exit
+rate, which is the more palatable one at equal growth.
+
+In the example of `sim/variability.py`, constant browsing at D̄ = 0.6 gives a canopy of the unpalatable species, and
+browsing that alternates between 0 and 2D̄ every 40 years gives a canopy of the palatable species.
+
 ## Scope
 
 - One canopy compartment per species, a fixed browser density, and no seed input from outside the stand.
@@ -78,6 +94,8 @@ two species can coexist, or the same browser density can hold either species.
   states at a density between D_r and D_c.
 - `sim/ratio.py`: two species with random parameters. It asserts the invasion criterion of Theorem 2 against ODE
   runs, and the change of outcome at the switch density.
+- `sim/variability.py`: Proposition 1. It asserts the reversal of the winner in the example and the predicted
+  winner for random pairs, against ODE runs with two-state browsing.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
 
 ## Lean
@@ -89,9 +107,15 @@ two species can coexist, or the same browser density can hold either species.
 - `branch_density`: φ = (O − g − m)/μ and D = φ (1 + a h N)/a.
 - `recovery_threshold`: the invasion rate of the empty state is negative exactly when D > D_r, for every k ≥ 1; the
   satiation h does not enter.
-- Non-vacuity: an equilibrium exists for concrete parameters, and the threshold is crossed in both directions.
+`lean/BrowsingTrap/Ratio.lean` (Theorem 2, parts 1 to 3):
+- `grows_iff`, `grows_iff_line`: a rare species grows exactly when its exit rate is below the k-th root of R s,
+  which is the line inequality.
+- `invades_iff`: invasion of a monoculture iff (A_j − A_i) t_i > B_j − B_i.
+- `regimes`, `crossing_unique`: the two invasion conditions in terms of t*, and at most one crossing of two lines.
+- Non-vacuity: an equilibrium exists for concrete parameters, the recovery threshold is crossed in both directions,
+  and both invasion regimes occur.
 
-Not formalized: the fold of D(C), the stability of the two states, Theorem 2 and Observation 1.
+Not formalized: the fold of D(C), the stability of the two states, Proposition 1 and Observation 1.
 
 ## Use of AI
 
@@ -105,3 +129,4 @@ proofs, to write the scripts, and to draft the text.
 2. A. Palmerlee, K. Vaughn, T. Young. Escaping the browse trap: patterns of natural blue oak regeneration in grazed
    landscapes. Rangeland Ecol. Manage. (2025). doi:10.1016/j.rama.2024.11.005.
 3. D. Tilman. Resource Competition and Community Structure. Princeton University Press (1982).
+4. P. Chesson. Multispecies competition in variable environments. Theor. Popul. Biol. (1994).
