@@ -68,7 +68,8 @@ the figure, to about 2 points):
 | Programmed LIF network, 41 neurons | 2,000 of 2,000 | 2,000 of 2,000 | 2,000 of 2,000 | 2,000 of 2,000 | 2,000 of 2,000 | 2,000 of 2,000 | 2,000 of 2,000 |
 
 The count is held by which gate is silent, so the sequence length does not enter, and the gate logic is checked
-in Lean for sequences of every length (below).
+in Lean for sequences of every length, and the network itself, with real potentials and hard reset, is proved in
+Lean to give the label at every decay and every length (below).
 
 A two-neuron solution of the one-dimensional task with hand-set weights and adaptive neurons is shown in
 [1, Figure 1D, E]. The circuits here use neurons without adaptation, and cover the two larger tasks.
@@ -303,6 +304,21 @@ fires is reset, so no potential is carried between steps.
   decay 1/2. So the statement has content, and its conclusion fails in a case where the margins do not hold. `Margins` is a
   sufficient condition.
 
+`lean/LeakyGate/BinaryAddingNet.lean` (Lean 4 with Mathlib, standard axioms).
+
+- `step`: one step of the two layers with real potentials, hard reset and an arbitrary real decay d, for a machine
+  with partial transitions and input conditions that are affine in the input channels. `network_good`: after
+  every non-empty input word along which the transitions are defined, exactly one gate is silent and exactly the
+  unit of the state after the word spikes.
+- `baddδ`, `miss`: the counts 0 to 9 and the three input cases of binary adding; these give the weights of
+  `sim/badd.py`. `miss_case`, `miss_other`: the conditions on the input terms hold, so the hypotheses of the
+  general statement are met.
+- `badd_network`: for every real d and every non-empty sequence of masks and bits, of any length, with at most
+  nine steps that have mask and bit on, class unit j spikes after the last step exactly when j is the number of
+  such steps.
+- `badd_units_differ`, `badd_one_unit`, `not_good_init`: the answer depends on the input, every other class unit
+  is silent, and the pattern is absent before the first step, so the statement has content.
+
 `lean/LeakyGate/Automaton.lean` (Lean 4 with Mathlib, standard axioms).
 
 - `step`: one step of the layer of |Q| * |A| gates and one marker neuron, with real potentials, hard reset and
@@ -323,8 +339,7 @@ Lean version and Mathlib revision are fixed in `lean/lean-toolchain` and `lean/l
 
 Not formalized: that the drives of the neurons of `sim/al.py` lie in the ranges used above (asserted on sampled
 sequences by `sim/al_drive_ranges.py`), the composition of
-the three AL statements into one theorem about the network, the floating-point arithmetic of the binary adding
-network, and the spiking dynamics
+the three AL statements into one theorem about the network, and the spiking dynamics
 of the other circuits (that the latches, gates and timers realize the state machines under the random input
 spikes of the tasks of [1] and [5]). These points are covered by the measurements only.
 
@@ -377,5 +392,5 @@ spikes of the tasks of [1] and [5]). These points are covered by the measurement
    Code: github.com/liyc5929/neuroseqbench.
 7. J. Cabessa, G. Horcholle-Bossavit, B. Quenet. Neural computation with spiking neural networks composed of
    synfire rings. ICANN 2017, LNCS 10613, pp. 245-253.
-8. Synfire graphs: from spike patterns to automata of spiking neurons. Report, University of Ulm, 1998.
+8. T. Wennekers. Synfire graphs: from spike patterns to automata of spiking neurons. Report, University of Ulm, 1998.
    doi:10.18725/oparu-2497.

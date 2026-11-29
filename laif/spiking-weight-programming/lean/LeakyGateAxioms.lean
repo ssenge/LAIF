@@ -16,3 +16,11 @@ import LeakyGate
 #print axioms LeakyGate.Automaton.not_hot_init
 #print axioms LeakyGate.Automaton.parity_readouts
 #print axioms LeakyGate.Automaton.parity_net_ne_or
+#print axioms LeakyGate.Gated.step_good
+#print axioms LeakyGate.Gated.network_good
+#print axioms LeakyGate.Gated.not_good_init
+#print axioms LeakyGate.Gated.miss_case
+#print axioms LeakyGate.Gated.miss_other
+#print axioms LeakyGate.Gated.badd_network
+#print axioms LeakyGate.Gated.badd_units_differ
+#print axioms LeakyGate.Gated.badd_one_unit
