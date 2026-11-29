@@ -120,8 +120,8 @@ The clean task is solved by LeWM at this scale, and the distractor lowers its su
 
 | Result | Scope | Status | Posted |
 |---|---|---|---|
-| Theorem 1 | Linear world with normal noise, white normal actions independent of the state, injective linear observation, linear encoder with EΣEᵀ = I, any predictor of z_{t+1} from (z_t, a_t) | Claim; checked numerically | 2026-11-24 |
-| Theorem 2 | As Theorem 1, with Q ⪰ σ²BBᵀ | Claim; checked numerically | 2026-11-24 |
+| Theorem 1 | Linear world with normal noise, white normal actions independent of the state, injective linear observation, linear encoder with EΣEᵀ = I, any predictor of z_{t+1} from (z_t, a_t) | The identity for linear predictors in whitened coordinates: Lean (`loss_eq`, `predErr_min`); the rest: Claim; checked numerically | 2026-11-24 |
+| Theorem 2 | As Theorem 1, with Q ⪰ σ²BBᵀ | The bound in whitened coordinates: Lean (`response_le`, with `whiten_noise`); the rest: Claim; checked numerically | 2026-11-24 |
 | Theorem 3 | As Theorem 1; (b) for K = 1 and a static direction; (c) for static and decoupled scalar modes | Claim; checked numerically | 2026-11-24 |
 | Theorem 4 | As Theorem 1; (d) for the world of Theorem 3(c) | Claim; checked numerically | 2026-11-24 |
 | Theorem 5 | (a) any differentiable encoder, population or batch covariances; (b) the world of Theorem 3(c); (c) as Theorem 1, the formula for one scalar mode | Claim; checked numerically | 2026-11-24 |
@@ -131,6 +131,15 @@ The clean task is solved by LeWM at this scale, and the distractor lowers its su
 Not covered: nonlinear worlds and encoders, actions chosen by a policy that depends on the state, predictors that see a window of past latents, finite samples and the dynamics of training, and experiments beyond the two tests above, in particular other tasks of [1], other distractors and full image size. With a policy that depends on the state, the covariance in T_H is to be taken after removing from a_t its regression on z_t.
 
 Relation to other work, to our knowledge: linear results with the controllability matrix for an inverse-dynamics term are in [5], conditions under which the full state and transition are identified at full latent dimension in [9, 10], and a split of the latent into controllable and uncontrollable parts in [11]. The formulas of Theorems 1 to 4 for K below the state dimension, the bound of Theorem 2, the small-component solution of Theorem 3, the term T_H and the stationarity of Theorem 5 are, to our knowledge, not in these works.
+
+## Lean
+
+The folder [`lean/`](lean/) holds the library `LewmLinear` (Lean 4.36.0-rc1, Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`). It uses only the standard axioms; [`lean/axioms.txt`](lean/axioms.txt) lists the output of `#print axioms` for every named theorem.
+
+- `LewmLinear/Basic.lean`: Theorems 1 and 2 in whitened coordinates, where the world is At, Bt, Qt with At Atᵀ + Bt Btᵀ + Qt = I and a latent with unit covariance is z = Uᵀs with UᵀU = I. The error of a linear predictor P z + R a is ‖P − M‖² + ‖R − G‖² + K − ‖M‖² − ‖G‖² with M = Uᵀ At U and G = Uᵀ Bt (`predErr_eq`, `predErr_min`). The loss K − ‖M‖² − ‖G‖² is the noise share tr(Uᵀ Qt U) plus the leakage tr(Uᵀ At (I − UUᵀ) Atᵀ U) (`loss_eq`, Theorem 1), the leakage is nonnegative (`leak_nonneg`), and under Qt ⪰ σ² Bt Btᵀ the action response satisfies σ² ‖G‖² ≤ loss (`response_le`, Theorem 2), so a latent with zero loss has G = 0 (`response_zero_of_loss_zero`). The noise condition passes to whitened coordinates (`whiten_noise`).
+- Content of the hypotheses: a scalar world and a two-dimensional world with positive leakage meet the hypotheses of `response_le` with the bound 1/4 ≤ 1/2 and 1/4 ≤ 3/4 (`response_le_nonvacuous`, `response_le_nonvacuous_leak`), the bound fails without actuator noise (`response_le_fails_without_noise`), and a world with a nonzero action matrix has a latent of zero loss (`response_zero_nonvacuous`).
+
+Not formalized: that the best predictor of z_{t+1} from (z_t, a_t) is linear (the conditional mean of normal variables) and the change to whitened coordinates, the eigenvalue form of Theorem 1, the characterization of zero loss and the orthogonality statement of Theorem 2, and Theorems 3 to 5.
 
 ## Simulations
 
