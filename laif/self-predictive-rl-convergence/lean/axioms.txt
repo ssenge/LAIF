@@ -1,3 +1,13 @@
+guard: rss_kb=112 free=81% swap_used=1500.25M
+guard: rss_kb=174240 free=81% swap_used=1500.25M
+guard: rss_kb=874608 free=81% swap_used=1500.25M
+guard: rss_kb=1001856 free=81% swap_used=1500.25M
+guard: rss_kb=1170608 free=78% swap_used=1500.25M
+guard: rss_kb=1469248 free=78% swap_used=1500.25M
+guard: rss_kb=1619184 free=77% swap_used=1500.25M
+guard: rss_kb=1682192 free=77% swap_used=1500.25M
+guard: rss_kb=1797472 free=77% swap_used=1500.25M
+guard: rss_kb=3391168 free=77% swap_used=1500.25M
 'SelfPred.Qm_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfPred.Gm_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfPred.qdot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -23,3 +33,14 @@
 'SelfPred.turn_f' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfPred.change_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SelfPred.not_local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.trace_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sum_eig_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.f_le_of_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.f_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sortedEig_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sum_eig_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.trace_eq_sum_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.exT_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.exQ_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.f_le_of_signs_content' depends on axioms: [propext, Classical.choice, Quot.sound]

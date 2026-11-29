@@ -1,5 +1,6 @@
 import SelfPred.Limit
 import SelfPred.Turn
+import SelfPred.Interlace
 
 #print axioms SelfPred.Qm_transpose
 #print axioms SelfPred.Gm_transpose
@@ -26,3 +27,14 @@ import SelfPred.Turn
 #print axioms SelfPred.turn_f
 #print axioms SelfPred.change_pos
 #print axioms SelfPred.not_local_max
+#print axioms SelfPred.trace_sq_eq
+#print axioms SelfPred.sum_eig_sq
+#print axioms SelfPred.sum_sq_le
+#print axioms SelfPred.f_le_of_signs
+#print axioms SelfPred.f_of_invariant
+#print axioms SelfPred.sortedEig_of_lt
+#print axioms SelfPred.sum_eig_fun
+#print axioms SelfPred.trace_eq_sum_sorted
+#print axioms SelfPred.exT_eig
+#print axioms SelfPred.exQ_eig
+#print axioms SelfPred.f_le_of_signs_content
