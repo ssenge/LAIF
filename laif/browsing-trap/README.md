@@ -17,7 +17,7 @@ in [2]. Here the densities at which regeneration collapses and recovers are give
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Browser densities of collapse and recovery of a tree species with k height classes | Allee effects from consumer satiation [1]; browse trap described in [2] | The equilibria form the explicit curve D(C). Recovery from the empty state needs D < D_r = ((e f g^k/m_C)^{1/k} − g − m)/(μ a), independent of the satiation h. The established state collapses at D_c = max_C D(C). Both states are stable for D_r < D < D_c, and the gap D_c − D_r grows with h | Claim (stability of the positive branch: numerical). Numerical: ODE runs confirm both states |
+| Thm 1 | Browser densities of collapse and recovery of a tree species with k height classes | Allee effects from consumer satiation [1]; browse trap described in [2] | The equilibria form the explicit curve D(C). Recovery from the empty state needs D < D_r = ((e f g^k/m_C)^{1/k} − g − m)/(μ a), independent of the satiation h. The established state collapses at D_c = max_C D(C). Both states are stable for D_r < D < D_c, and the gap D_c − D_r grows with h | Lean: the branch equations and the recovery density. Claim: the fold and the bistability (stability of the positive branch: numerical). Numerical: ODE runs confirm both states |
 | Obs. 1 | Composition with several tree species | | At the same browser density the final canopy can be a palatable species alone or an unpalatable species alone, depending on the initial state | Numerical |
 
 ## Statement
@@ -52,6 +52,19 @@ which it was lost.
 - `sim/branch.py`: the curve D(C), D_r and D_c for k = 1, 2, 4, 8 and three satiation levels. It asserts both stable
   states at a density between D_r and D_c.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
+
+## Lean
+
+`lean/BrowsingTrap/Branch.lean`, built against Mathlib, standard axioms only (`lean/axioms.txt`):
+- `class_formula`: at equilibrium, n_c = f C (1 − C) g^c / O^{c+1} for every height class c < k.
+- `branch_exit_rate`: for C > 0, e f g^k (1 − C) = m_C O^k, so the exit rate is O*(C).
+- `branch_saplings`: N = f C (1 − C)/O · Σ_{c<k} (g/O)^c.
+- `branch_density`: φ = (O − g − m)/μ and D = φ (1 + a h N)/a.
+- `recovery_threshold`: the invasion rate of the empty state is negative exactly when D > D_r, for every k ≥ 1; the
+  satiation h does not enter.
+- Non-vacuity: an equilibrium exists for concrete parameters, and the threshold is crossed in both directions.
+
+Not formalized: the fold of D(C), the stability of the two states, and Observation 1.
 
 ## Use of AI
 
