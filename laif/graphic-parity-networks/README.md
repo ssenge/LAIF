@@ -36,9 +36,21 @@ All 15 edges of W appear, and the last six gates, together with gate 9, restore 
 
 A perfect network has exactly m gates whose new term is a pair, one for each edge, and exactly n − 1 other gates [1, Lemma 2.2]. Applying the same lemma to the inverse network [1, Prop. 2.1] gives exactly n − 1 gates whose target term before the gate is not a pair. The search runs over the wire contents (rows of an invertible matrix over F_2) and the set of edges produced so far, under both budgets. It prunes states in which more wires differ from their input than non-pair outputs are left, merges repeated states, and keeps adjacent commuting gates in sorted order. Every network that the search returns is replayed and checked in Python. Perfect cancellation orderings are tested by brute force over all orderings, and by an incremental backtracking test that agrees with it on all connected graphs with at most 6 vertices.
 
+## Lean
+
+`lean/GraphicParity/Basic.lean` (Lean 4, Mathlib) proves the theorem with the standard axioms only (`lean/axioms.txt`).
+
+- `main`: `IsGPN wAdj wNet ∧ wNet.length = edgeCount wAdj + 7 - 1 ∧ ∀ pos, ¬ IsPCO wAdj pos`.
+- `IsGPN adj net`: every gate has two distinct wires, the circuit returns every wire to its input, and for every edge {a, b} the term x_a ⊕ x_b appears on a target wire. Wire contents are bit masks over the inputs.
+- `IsPCO adj pos`: `pos` is injective, and for every vertex v, any two later neighbours of v in one component of G − v that are consecutive among the later neighbours of v in that component are adjacent. Components of G − v are given by reachability that avoids v.
+- `wNet_isGPN`, `wEdges` (15 edges) and `wNet_length` are checked by `decide`. `no_pco` follows the argument above: `three` shows that three pairwise non-adjacent later neighbours with at most one further later neighbour contradict the ordering, and `fail_at` applies it to the first vertex, or to the second if the first is the apex.
+- Non-vacuity: `pco_triangle` (the triangle with the identity order satisfies `IsPCO`), `not_gpn_nil` and `not_gpn_dropLast` (the empty circuit, and the network without its last gate, fail `IsGPN`).
+
+Build: `cd lean && lake exe cache get && lake build GraphicParity GraphicParity.Axioms`.
+
 ## Scope
 
-The theorem is a finite statement and the script below checks both parts with asserts. The proof above covers the second part by hand. The exhaustive table covers n ≤ 6 only. Graphs with 7 or more vertices are covered only by the counterexample W.
+The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by the counterexample W.
 
 ## Files
 
