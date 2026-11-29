@@ -336,33 +336,27 @@ end Tiny
 
 section Big
 
-/-- The numbers of a run fit. -/
-theorem numOK_big {n e D K H h U s Wt B₀ Lb Wb W sA kA f b Bm Tr₀ Cr Cl cl Ca E CC cc : ℕ}
+/-- The numbers of a run fit, for any `L` with `n + 2 < 2^L`. -/
+theorem numOK_gen {n e D K L H h U s Wt B₀ Lb Wb W sA kA f b Bm Tr₀ Cr Cl cl Ca E CC cc : ℕ}
     (q : List ℕ → List ℕ → ℕ∞) (heK : e ≤ (n + 2) ^ K) (hD : 1 ≤ D)
-    (hH : H = 3 * (logN n + 1)) (hh : h = min D n) (hU : U = 8 * (2 * H + 3) * e)
+    (hL1 : 1 ≤ L) (hnL : n + 2 < 2 ^ L) (hLn : L ≤ n + 3) (hhD : h ≤ D) (hhL : h ≤ 2 ^ L)
+    (hH : H = 3 * (L + 1)) (hU : U = 8 * (2 * H + 3) * e)
     (hs : s = Cr * (2 + H * (2 + 4 * h) + 1) ^ 6 + 1) (hWt : Wt = (n + 2) ^ K)
     (hB : B₀ = 2 * (U * (2 * n * n) * Wt) + 1) (hLb : Lb = bagLen Cl cl U s B₀) (hWb : Wb = bagWord cl s B₀)
     (hW : W = 2 * n * n + 3 * n + 14) (hsA : sA = (2 * H + 2) * (2 * (h + (1 + H * (2 + 4 * h))) + 1))
     (hkA : kA = (5 * (1 + H * (2 + 4 * h)) + 4) +
       (16 * (1 + (H + 1) * (2 + 4 * h)) + (1 + H * (2 + 4 * h))) * (5 + (Lb + 1)))
-    (hb : b = 2 * f + 2 * (logN n * E)) (hBm : Bm = Ca * (b + logN n) + f + b)
+    (hb : b = 2 * f + 2 * (L * E)) (hBm : Bm = Ca * (b + L) + f + b)
     (hTr : Tr₀ = (2 * H + 2) * (2 * (2 * h + 1 + 2 * (1 + H * (2 + 4 * h))) + 1))
     (hE : E = expE Cr Cl cl K) (hCC : 1078 + 2 * E + 1 ≤ CC) (hcc : 2 ≤ cc) :
-    NumOK n ⟨H, U, s, Lb, Wb, q⟩ W h sA kA b Bm Tr₀ Wt (CC * logN n) (CC * logN n ^ cc * D) (CC * logN n ^ cc) := by
-  have hL1 : 1 ≤ logN n := by unfold logN; omega
-  obtain ⟨L, hL⟩ : ∃ L, L = logN n := ⟨_, rfl⟩
-  rw [← hL] at hH hb hBm hL1 ⊢
+    NumOK n ⟨H, U, s, Lb, Wb, q⟩ W h sA kA b Bm Tr₀ Wt (CC * L) (CC * L ^ cc * D) (CC * L ^ cc) := by
   obtain ⟨X, hXe⟩ : ∃ X, X = 2 ^ L := ⟨_, rfl⟩
-  have hnX : n + 2 < X := by
-    rw [hXe, hL]
-    exact Nat.lt_pow_succ_log_self (by norm_num) _
+  have hnX : n + 2 < X := hXe ▸ hnL
   have hX : 2 ≤ X := by omega
   have hLX : L ≤ X := by
     rw [hXe]
     exact Nat.lt_two_pow_self.le
-  have hhX : h ≤ X := by
-    rw [hh]
-    exact (min_le_right _ _).trans (by omega)
+  have hhX : h ≤ X := hXe ▸ hhL
   have heX : e ≤ X ^ K := heK.trans (Nat.pow_le_pow_left (by omega) K)
   have hWtX : Wt ≤ X ^ K := by
     rw [hWt]
@@ -393,13 +387,9 @@ theorem numOK_big {n e D K H h U s Wt B₀ Lb Wb W sA kA f b Bm Tr₀ Cr Cl cl C
   have hss : 1078 * (L * (L * D)) ≤ CC * L ^ cc * D := by
     rw [mul_assoc CC]
     exact Nat.mul_le_mul (by omega) hLLD
-  obtain ⟨n1, -, -, -, n5⟩ := nums_le hL1 hD ((hh ▸ min_le_left _ _ : h ≤ D)) hH
+  obtain ⟨n1, -, -, -, n5⟩ := nums_le hL1 hD hhD hH
   have hLD : L * D ≤ L * (L * D) := Nat.le_mul_of_pos_left _ hL1
-  have hlog : L ≤ n + 2 := by
-    have : Nat.log 2 (n + 2) < n + 2 := Nat.log_lt_self 2 (by omega)
-    rw [hL]
-    unfold logN
-    omega
+  have hlog : L ≤ n + 3 := hLn
   have a1 : (2 * H + 2) * (2 * (2 * h + 1 + 2 * (1 + H * (2 + 4 * h))) + 1) ≤ Tr₀ + 1 := by omega
   have a2 : h + 1 ≤ Tr₀ := by
     have : 2 * (2 * h + 1 + 2 * (1 + H * (2 + 4 * h))) + 1 ≤
@@ -427,6 +417,27 @@ theorem numOK_big {n e D K H h U s Wt B₀ Lb Wb W sA kA f b Bm Tr₀ Cr Cl cl C
     rw [← hsA]
     exact hb3.trans_lt (Nat.pow_lt_pow_right (by norm_num) (by omega))
   exact ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17⟩
+
+/-- The numbers of a run fit. -/
+theorem numOK_big {n e D K H h U s Wt B₀ Lb Wb W sA kA f b Bm Tr₀ Cr Cl cl Ca E CC cc : ℕ}
+    (q : List ℕ → List ℕ → ℕ∞) (heK : e ≤ (n + 2) ^ K) (hD : 1 ≤ D)
+    (hH : H = 3 * (logN n + 1)) (hh : h = min D n) (hU : U = 8 * (2 * H + 3) * e)
+    (hs : s = Cr * (2 + H * (2 + 4 * h) + 1) ^ 6 + 1) (hWt : Wt = (n + 2) ^ K)
+    (hB : B₀ = 2 * (U * (2 * n * n) * Wt) + 1) (hLb : Lb = bagLen Cl cl U s B₀) (hWb : Wb = bagWord cl s B₀)
+    (hW : W = 2 * n * n + 3 * n + 14) (hsA : sA = (2 * H + 2) * (2 * (h + (1 + H * (2 + 4 * h))) + 1))
+    (hkA : kA = (5 * (1 + H * (2 + 4 * h)) + 4) +
+      (16 * (1 + (H + 1) * (2 + 4 * h)) + (1 + H * (2 + 4 * h))) * (5 + (Lb + 1)))
+    (hb : b = 2 * f + 2 * (logN n * E)) (hBm : Bm = Ca * (b + logN n) + f + b)
+    (hTr : Tr₀ = (2 * H + 2) * (2 * (2 * h + 1 + 2 * (1 + H * (2 + 4 * h))) + 1))
+    (hE : E = expE Cr Cl cl K) (hCC : 1078 + 2 * E + 1 ≤ CC) (hcc : 2 ≤ cc) :
+    NumOK n ⟨H, U, s, Lb, Wb, q⟩ W h sA kA b Bm Tr₀ Wt (CC * logN n) (CC * logN n ^ cc * D) (CC * logN n ^ cc) := by
+  have hnX : n + 2 < 2 ^ logN n := Nat.lt_pow_succ_log_self (by norm_num) _
+  have hlog : logN n ≤ n + 2 := by
+    have : Nat.log 2 (n + 2) < n + 2 := Nat.log_lt_self 2 (by omega)
+    unfold logN
+    omega
+  exact numOK_gen q heK hD (by unfold logN; omega) hnX (by omega) (hh ▸ min_le_left _ _)
+    (hh ▸ (min_le_right _ _).trans (by omega)) hH hU hs hWt hB hLb hWb hW hsA hkA hb hBm hTr hE hCC hcc
 
 /-- The bandwidth of a run. -/
 theorem band_big {L E f b Bm Ca Cf cf CC cc : ℕ} (hL1 : 1 ≤ L) (hf : f = Cf * L ^ cf) (hb : b = 2 * f + 2 * (L * E))

@@ -292,18 +292,18 @@ theorem dist_le_floorE {V : Type} {adj : V → V → Prop} {ℓ : V → V → �
 
 section Main
 
-variable {N : Net (Fin n)} (hG : N.G.Connected) {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ} {P : ValP}
+variable {N : Net (Fin n)} (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ} {P : ValP}
   {C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))}
 
-local notation "𝓛" => levelD N hG r d₀ W id C₀
-local notation "𝓣" => Net.treeN N hG r d₀
+local notation "𝓛" => levelD N hG sp r d₀ W id C₀
+local notation "𝓣" => Net.treeN N hG sp r d₀
 
-theorem hadjN (r : Fin n) (d₀ : N.G.Dart) : ∀ a b, N.G.Adj a b →
-    ∃ d, (N.treeN hG r d₀).vert d = a ∧ (N.treeN hG r d₀).vert (N.toRot.rev d) = b :=
+theorem hadjN (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) : ∀ a b, N.G.Adj a b →
+    ∃ d, (N.treeN hG sp r d₀).vert d = a ∧ (N.treeN hG sp r d₀).vert (N.toRot.rev d) = b :=
   fun a b h => ⟨⟨(a, b), h⟩, rfl, rfl⟩
 
-theorem hsurjN (r : Fin n) (d₀ : N.G.Dart) (hne : ∀ v, ∃ u, N.G.Adj v u) :
-    ∀ v, ∃ d, (N.treeN hG r d₀).vert d = v :=
+theorem hsurjN (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) (hne : ∀ v, ∃ u, N.G.Adj v u) :
+    ∀ v, ∃ d, (N.treeN hG sp r d₀).vert d = v :=
   fun v => by
     obtain ⟨u, hu⟩ := hne v
     exact ⟨⟨(v, u), hu⟩, rfl⟩
@@ -311,35 +311,35 @@ theorem hsurjN (r : Fin n) (d₀ : N.G.Dart) (hne : ∀ v, ∃ u, N.G.Adj v u) :
 /-- The bags of a network. -/
 noncomputable abbrev hierN (hOK : (𝓛).OK) (hne : ∀ v, ∃ u, N.G.Adj v u) {Hd : ℕ}
     (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs Hd) v) : RHierarchy (Fin n) ℕ N.G.Adj :=
-  hOK.decomp.hierarchy hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH
+  hOK.decomp.hierarchy hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH
 
 /-- The entries of the memory that the output reads. -/
-structure MemOK (N : Net (Fin n)) (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart) (W : ℕ) (id : N.G.Dart → ℕ)
+structure MemOK (N : Net (Fin n)) (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) (W : ℕ) (id : N.G.Dart → ℕ)
     (C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))) (P : ValP) (g : N.G.Dart × Bool → ℕ) (m : Fin n → Mem) :
     Prop where
-  hC : ∀ v, ConstAt N hG r d₀ (m v) v
+  hC : ∀ v, ConstAt N hG sp r d₀ (m v) v
   hid : ∀ x : N.G.Dart, m x.fst 0 x.snd = id x
-  hE : ∀ d, d ≤ P.H → EAll N (levelD N hG r d₀ W id C₀) m d
-  hV : ∀ i, i ≤ P.H → EV N (levelD N hG r d₀ W id C₀) P g (N.secN ((levelD N hG r d₀ W id C₀).Γt P)) m i
+  hE : ∀ d, d ≤ P.H → EAll N (levelD N hG sp r d₀ W id C₀) m d
+  hV : ∀ i, i ≤ P.H → EV N (levelD N hG sp r d₀ W id C₀) P g (N.secN ((levelD N hG sp r d₀ W id C₀).Γt P)) m i
 
 variable {g : N.G.Dart × Bool → ℕ} {m : Fin n → Mem}
 
 /-- The values between the hubs of the bags. -/
-noncomputable abbrev dVN (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart) (W : ℕ) (id : N.G.Dart → ℕ)
+noncomputable abbrev dVN (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) (W : ℕ) (id : N.G.Dart → ℕ)
     (C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))) (P : ValP) (g : N.G.Dart × Bool → ℕ) : ℕ → Fin n → Fin n → ℝ≥0∞ :=
-  bagVal (N.treeN hG r d₀) N.codeN (levelD N hG r d₀ W id C₀).Γs P.H ((levelD N hG r d₀ W id C₀).vals P g)
+  bagVal (N.treeN hG sp r d₀) N.codeN (levelD N hG sp r d₀ W id C₀).Γs P.H ((levelD N hG sp r d₀ W id C₀).vals P g)
 
-theorem nameL_own (hM : MemOK N hG r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u) (v : Fin n) {d : ℕ}
+theorem nameL_own (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u) (v : Fin n) {d : ℕ}
     (hd : d ≤ P.H) : nameL v (m v) d (own0 (N.rotList v) v) = (𝓛).nm d (N.dart0 hne v) :=
   nameL_eq (hM.hE d hd).f (N.dart0 hne v)
 
-theorem tabV_own (hM : MemOK N hG r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u) (v : Fin n) {d : ℕ}
+theorem tabV_own (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u) (v : Fin n) {d : ℕ}
     (hd : d ≤ P.H) : tabV P v (m v) (P.H - d) (own0 (N.rotList v) v) =
       (𝓛).vT P g (N.secN ((𝓛).Γt P)) (P.H - d) (N.dart0 hne v) :=
   tabV_eq hG (hM.hE _ (by omega)).f (hM.hV _ (by omega)) (N.dart0 hne v)
 
 /-- A node reads the hubs of a bag. -/
-theorem mem_hubsL_iff (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u)
+theorem mem_hubsL_iff (hOK : (𝓛).OK) (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u)
     (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v) (v : Fin n) {d : ℕ} (hd : d ≤ P.H) (y : Fin n) :
     y ∈ hubsL P W (N.rotList v) v (m v) d ↔ y ∈ (hierN hG hOK hne hH).hub ((𝓛).nm d (N.dart0 hne v)) := by
   classical
@@ -350,7 +350,7 @@ theorem mem_hubsL_iff (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m)
     rw [tabV_own hG hM hne v hd]
     exact hT.hubs hOK.hcW (fun p _ => vxOf_code v p)
   rw [e0]
-  have e1 := Decomp.hub_eq hOK.decomp hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH
+  have e1 := Decomp.hub_eq hOK.decomp hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH
     ((𝓛).nm d (N.dart0 hne v))
   rw [e1, Finset.mem_coe, mem_bagHubs, Finset.mem_image]
   have f1 : (Nat.unpair ((𝓛).nm d (N.dart0 hne v))).1 = d := bagName_fst _ _
@@ -369,9 +369,9 @@ theorem mem_hubsL_iff (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m)
     rwa [f1] at h3
 
 /-- A node reads the values of a bag. -/
-theorem valL_eq (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hU : 1 ≤ P.U) (hne : ∀ v, ∃ u, N.G.Adj v u)
+theorem valL_eq (hOK : (𝓛).OK) (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hU : 1 ≤ P.U) (hne : ∀ v, ∃ u, N.G.Adj v u)
     (v : Fin n) {d : ℕ} (hd : d ≤ P.H) (a b : Fin n) :
-    valL P W (N.rotList v) v (m v) d a b = dVN hG r d₀ W id C₀ P g ((𝓛).nm d (N.dart0 hne v)) a b := by
+    valL P W (N.rotList v) v (m v) d a b = dVN hG sp r d₀ W id C₀ P g ((𝓛).nm d (N.dart0 hne v)) a b := by
   unfold valL
   rw [tabV_own hG hM hne v hd]
   have h := hOK.bagVal_read (P := P) (g := g) (sec := N.secN ((𝓛).Γt P)) hU (i := P.H - d) (by omega)
@@ -380,7 +380,7 @@ theorem valL_eq (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hU :
   exact h.symm
 
 /-- The estimates of a node are those of the hierarchy. -/
-theorem est_read (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u)
+theorem est_read (hOK : (𝓛).OK) (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u)
     (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v) (v : Fin n) {val : ℕ → Fin n → Fin n → ℝ≥0∞}
     {dV : ℕ → Fin n → Fin n → ℝ≥0∞}
     (hval : ∀ d, d ≤ P.H → ∀ a b, val d a b = dV ((𝓛).nm d (N.dart0 hne v)) a b)
@@ -393,7 +393,7 @@ theorem est_read (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hne
   · intro d hd
     exact ⟨by rw [LevelData.nm, LevelData.nm, bagName_fst, bagName_fst], N.dart0 hne v,
       inBag_name (by omega) _, inBag_name (by omega) _⟩
-  · have e1 := Decomp.hub_eq hOK.decomp hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH
+  · have e1 := Decomp.hub_eq hOK.decomp hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH
       ((𝓛).nm P.H (N.dart0 hne v))
     show v ∈ (hierN hG hOK hne hH).hub _
     rw [e1, Finset.mem_coe, mem_bagHubs]
@@ -404,18 +404,18 @@ theorem est_read (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hne
     exact Finset.mem_univ _
   · rintro y t ⟨g', h1, -, h3⟩
     exact ⟨g', h1, h3⟩
-  · exact fun x c t hk ha hac => hOK.decomp.hub_kid hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH
+  · exact fun x c t hk ha hac => hOK.decomp.hub_kid hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH
       x c t hk ha hac
 
 /-- A node with no corner at a depth reads this from its memory. -/
-theorem corL_empty_iff (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m) (hd₀ : d₀.fst = r)
+theorem corL_empty_iff (hOK : (𝓛).OK) (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hd₀ : d₀.fst = r)
     (hhd : d₀.snd = (N.rotList r).headD r) (hR : N.toRot.Planar) (hc : N.toRot.Connected) {d : ℕ} (hd : d ≤ P.H)
     (v : Fin n) : corL W r (N.rotList v) (N.flN C₀ v) v (m v) d = ∅ ↔ (𝓣).NP ((𝓛).Γs d) v := by
   rw [corL_eq hG hM.hC hd₀ hhd hR hc hOK hM.hid d (fun d' hd' => hM.hE d' (by omega)) v]
-  exact corners_empty_iff hG r d₀
+  exact corners_empty_iff hG sp r d₀
 
 /-- The same for the label machine, which has no prescribed cut. -/
-theorem corL_empty_iff_none (h0 : C₀ = none) (hOK : (𝓛).OK) (hM : MemOK N hG r d₀ W id C₀ P g m)
+theorem corL_empty_iff_none (h0 : C₀ = none) (hOK : (𝓛).OK) (hM : MemOK N hG sp r d₀ W id C₀ P g m)
     (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) (hR : N.toRot.Planar) (hc : N.toRot.Connected)
     {d : ℕ} (hd : d ≤ P.H) (v : Fin n) : corL W r (N.rotList v) none v (m v) d = ∅ ↔ (𝓣).NP ((𝓛).Γs d) v := by
   have e : N.flN C₀ v = none := by rw [h0] <;> rfl
@@ -426,7 +426,7 @@ variable {ℓ : Fin n → Fin n → ℕ} {C Cl cl B Wt h : ℕ}
 
 /-- The bounds of the estimates of a node. -/
 theorem entry_bounds (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) C Cl cl B Wt h)
-    (hM : MemOK N hG r d₀ W id C₀ P (gOf N ℓ) m) (hne : ∀ v, ∃ u, N.G.Adj v u)
+    (hM : MemOK N hG sp r d₀ W id C₀ P (gOf N ℓ) m) (hne : ∀ v, ∃ u, N.G.Adj v u)
     (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v) (v : Fin n) {d : ℕ} (hd : d ≤ P.H) {y : Fin n}
     (hy : y ∈ hubsL P W (N.rotList v) v (m v) d) :
     let A := (hierN hG hOK hne hH).arc ((𝓛).nm d (N.dart0 hne v))
@@ -450,24 +450,24 @@ theorem entry_bounds (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ)
   have hadj' : ∀ z : N.G.Dart × Bool, N.G.Adj ((𝓣).vertM z) ((𝓣).vertM (N.toRot.double.rev z)) :=
     fun z => z.1.adj
   have hlo : ∀ x, ∀ a ∈ (hierN hG hOK hne hH).hub x, ∀ b ∈ (hierN hG hOK hne hH).hub x,
-      (P.U : ℝ≥0∞) * dist N.G.Adj (lenOf ℓ) Set.univ a b ≤ dVN hG r d₀ W id C₀ P (gOf N ℓ) x a b :=
+      (P.U : ℝ≥0∞) * dist N.G.Adj (lenOf ℓ) Set.univ a b ≤ dVN hG sp r d₀ W id C₀ P (gOf N ℓ) x a b :=
     fun x a _ b _ => hD.bagVal_lo hadj' hgw hvals x a b
   have hhi : ∀ x, ∀ a ∈ (hierN hG hOK hne hH).hub x, ∀ b ∈ (hierN hG hOK hne hH).hub x,
-      dVN hG r d₀ W id C₀ P (gOf N ℓ) x a b ≤
+      dVN hG sp r d₀ W id C₀ P (gOf N ℓ) x a b ≤
         (c * (P.U : ℝ≥0∞)) * distR N.G.Adj (lenOf ℓ) ((hierN hG hOK hne hH).arc x) a b :=
-    fun x a ha b hb => hD.bagVal_hi hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH hgw hU hvals x a b ha hb
+    fun x a ha b hb => hD.bagVal_hi hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH hgw hU hvals x a b ha hb
   have hubk : ∀ x c t, (hierN hG hOK hne hH).kid c x → t ∈ (hierN hG hOK hne hH).hub x →
       t ∈ (hierN hG hOK hne hH).bag c → t ∈ (hierN hG hOK hne hH).hub c :=
-    fun x c t hk ha hac => hD.hub_kid hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH x c t hk ha hac
+    fun x c t hk ha hac => hD.hub_kid hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH x c t hk ha hac
   have hhub := (mem_hubsL_iff hG hOK hM hne hH v hd y).1 hy
   have hbag : v ∈ (hierN hG hOK hne hH).bag ((𝓛).nm d (N.dart0 hne v)) := ⟨N.dart0 hne v, inBag_name hd _, rfl⟩
   have hybag : y ∈ (hierN hG hOK hne hH).bag ((𝓛).nm d (N.dart0 hne v)) := by
     obtain ⟨g', h1, -, h3⟩ := hhub
     exact ⟨g', h1, h3⟩
-  have hreach := Decomp.span (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) (hadj := hadjN hG r d₀)
-    (hsurj := hsurjN hG r d₀ hne) (hH := hH) hOK.hR hVk.hdep hbag hybag
-  have hreach' := Decomp.span (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) (hadj := hadjN hG r d₀)
-    (hsurj := hsurjN hG r d₀ hne) (hH := hH) hOK.hR hVk.hdep hybag hbag
+  have hreach := Decomp.span (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) (hadj := hadjN hG sp r d₀)
+    (hsurj := hsurjN hG sp r d₀ hne) (hH := hH) hOK.hR hVk.hdep hbag hybag
+  have hreach' := Decomp.span (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) (hadj := hadjN hG sp r d₀)
+    (hsurj := hsurjN hG sp r d₀ hne) (hH := hH) hOK.hR hVk.hdep hybag hbag
   have hArcAdj : ∀ a b, A a b → N.G.Adj a b := by
     rintro a b ⟨z, -, rfl, rfl⟩
     exact z.1.adj
@@ -477,21 +477,21 @@ theorem entry_bounds (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ)
     (fun _ _ _ => le_rfl) p
   obtain ⟨q', -, -⟩ := exists_walk_of_reach (adj := N.G.Adj) (w := fun _ _ => (0 : ℝ≥0∞)) (Wt := 0) hArcAdj
     (fun _ _ _ => le_rfl) p'
-  have hedge := fun x a b h' ha => hD.hedge_out hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH x a b h' ha
-  have hedge' := fun x a b h' ha => hD.hedge_in hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH x a b h' ha
+  have hedge := fun x a b h' ha => hD.hedge_out hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH x a b h' ha
+  have hedge' := fun x a b h' ha => hD.hedge_in hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH x a b h' ha
   have b1 := (hierN hG hOK hne hH).est_bounds hedge hubk (lenOf ℓ) (P.U : ℝ≥0∞) (c * (P.U : ℝ≥0∞)) hlam0 hlamT
-    (dVN hG r d₀ W id C₀ P (gOf N ℓ)) hlo hhi ((hierN hG hOK hne hH).estFix (dVN hG r d₀ W id C₀ P (gOf N ℓ)))
+    (dVN hG sp r d₀ W id C₀ P (gOf N ℓ)) hlo hhi ((hierN hG hOK hne hH).estFix (dVN hG sp r d₀ W id C₀ P (gOf N ℓ)))
     (fun x v h hv _ => RHierarchy.estFix_hub hv h)
     (fun x v h _ hv _ => RHierarchy.estFix_not_hub hv h) _ v hbag y hhub
   have b2 := (hierN hG hOK hne hH).est_bounds_in hedge' hubk (lenOf ℓ) (P.U : ℝ≥0∞) (c * (P.U : ℝ≥0∞)) hlam0 hlamT
-    (dVN hG r d₀ W id C₀ P (gOf N ℓ)) hlo hhi
-    ((hierN hG hOK hne hH).estFix (fun x a b => dVN hG r d₀ W id C₀ P (gOf N ℓ) x b a))
+    (dVN hG sp r d₀ W id C₀ P (gOf N ℓ)) hlo hhi
+    ((hierN hG hOK hne hH).estFix (fun x a b => dVN hG sp r d₀ W id C₀ P (gOf N ℓ) x b a))
     (fun x v h hv _ => RHierarchy.estFix_hub hv h)
     (fun x v h _ hv _ => RHierarchy.estFix_not_hub hv h) _ v hbag y hhub
   have e1 := est_read hG hOK hM hne hH v (val := valL P W (N.rotList v) v (m v))
-    (dV := dVN hG r d₀ W id C₀ P (gOf N ℓ)) (fun d hd a b => valL_eq hG hOK hM hU hne v hd a b) hd y
+    (dV := dVN hG sp r d₀ W id C₀ P (gOf N ℓ)) (fun d hd a b => valL_eq hG hOK hM hU hne v hd a b) hd y
   have e2 := est_read hG hOK hM hne hH v (val := fun d a b => valL P W (N.rotList v) v (m v) d b a)
-    (dV := fun x a b => dVN hG r d₀ W id C₀ P (gOf N ℓ) x b a)
+    (dV := fun x a b => dVN hG sp r d₀ W id C₀ P (gOf N ℓ) x b a)
     (fun d hd a b => valL_eq hG hOK hM hU hne v hd b a) hd y
   rw [e1] at b1
   rw [e2] at b2
@@ -500,7 +500,7 @@ theorem entry_bounds (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ)
 /-- **The values of the root bag at every node.** Every node reads, for any two hubs of the root bag, a value
 between `P.U` times the distance and `cU P.U ^ (2 * P.H + 1) * P.U` times the distance. -/
 theorem root_values (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) C Cl cl B Wt h)
-    (hM : MemOK N hG r d₀ W id C₀ P (gOf N ℓ) m) (hne : ∀ v, ∃ u, N.G.Adj v u)
+    (hM : MemOK N hG sp r d₀ W id C₀ P (gOf N ℓ) m) (hne : ∀ v, ∃ u, N.G.Adj v u)
     (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v) (v : Fin n) {a b : Fin n}
     (ha : a ∈ hubsL P W (N.rotList v) v (m v) 0) (hb : b ∈ hubsL P W (N.rotList v) v (m v) 0) :
     (P.U : ℝ≥0∞) * dist N.G.Adj (lenOf ℓ) Set.univ a b ≤ valL P W (N.rotList v) v (m v) 0 a b ∧
@@ -514,12 +514,12 @@ theorem root_values (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) 
   have hadj' : ∀ z : N.G.Dart × Bool, N.G.Adj ((𝓣).vertM z) ((𝓣).vertM (N.toRot.double.rev z)) :=
     fun z => z.1.adj
   have hlo : ∀ x, ∀ a ∈ (hierN hG hOK hne hH).hub x, ∀ b ∈ (hierN hG hOK hne hH).hub x,
-      (P.U : ℝ≥0∞) * dist N.G.Adj (lenOf ℓ) Set.univ a b ≤ dVN hG r d₀ W id C₀ P (gOf N ℓ) x a b :=
+      (P.U : ℝ≥0∞) * dist N.G.Adj (lenOf ℓ) Set.univ a b ≤ dVN hG sp r d₀ W id C₀ P (gOf N ℓ) x a b :=
     fun x a _ b _ => hD.bagVal_lo hadj' hgw hvals x a b
   have hhi : ∀ x, ∀ a ∈ (hierN hG hOK hne hH).hub x, ∀ b ∈ (hierN hG hOK hne hH).hub x,
-      dVN hG r d₀ W id C₀ P (gOf N ℓ) x a b ≤
+      dVN hG sp r d₀ W id C₀ P (gOf N ℓ) x a b ≤
         (cU P.U ^ (2 * P.H + 1) * (P.U : ℝ≥0∞)) * distR N.G.Adj (lenOf ℓ) ((hierN hG hOK hne hH).arc x) a b :=
-    fun x a ha b hb => hD.bagVal_hi hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH hgw hU hvals x a b ha hb
+    fun x a ha b hb => hD.bagVal_hi hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH hgw hU hvals x a b ha hb
   have hroot : (𝓛).nm 0 (N.dart0 hne v) = (hierN hG hOK hne hH).root :=
     LevelData.nm_congr (u' := (d₀, true)) (hD.same_zero hOK.hc _ _)
   have ha' := (mem_hubsL_iff hG hOK hM hne hH v (Nat.zero_le _) a).1 ha
@@ -527,24 +527,24 @@ theorem root_values (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) 
   rw [hroot] at ha' hb'
   rw [valL_eq hG hOK hM hU hne v (Nat.zero_le _) a b, hroot]
   exact (hierN hG hOK hne hH).root_hub_bounds (lenOf ℓ) (P.U : ℝ≥0∞) (cU P.U ^ (2 * P.H + 1) * (P.U : ℝ≥0∞))
-    (dVN hG r d₀ W id C₀ P (gOf N ℓ)) hlo hhi ha' hb'
+    (dVN hG sp r d₀ W id C₀ P (gOf N ℓ)) hlo hhi ha' hb'
 
 /-- **The prescribed cut at every node.** With a prescribed first cut of two corners, every vertex on the tree
 path from the vertex of one of them to the root is a hub of the root bag at every node. -/
 theorem forced_hub {p : (N.G.Dart × Bool) × (N.G.Dart × Bool)} (hC : C₀ = some p) (hOK : (𝓛).OK)
-    (hM : MemOK N hG r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u) (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v)
+    (hM : MemOK N hG sp r d₀ W id C₀ P g m) (hne : ∀ v, ∃ u, N.G.Adj v u) (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v)
     (v : Fin n) {c : N.G.Dart × Bool} (hc : c = p.1 ∨ c = p.2) {a : Fin n} (ha : (𝓣).Anc a ((𝓣).vertM c)) :
     a ∈ hubsL P W (N.rotList v) v (m v) 0 := by
   have hroot : (𝓛).nm 0 (N.dart0 hne v) = (hierN hG hOK hne hH).root :=
     LevelData.nm_congr (u' := (d₀, true)) (hOK.decomp.same_zero hOK.hc _ _)
   rw [mem_hubsL_iff hG hOK hM hne hH v (Nat.zero_le _) a, hroot]
-  exact hOK.decomp.mem_hub_root hOK.hc hOK.hinj (hadjN hG r d₀) (hsurjN hG r d₀ hne) hH (hOK.not_np_one hC hc ha)
+  exact hOK.decomp.mem_hub_root hOK.hc hOK.hinj (hadjN hG sp r d₀) (hsurjN hG sp r d₀ hne) hH (hOK.not_np_one hC hc ha)
 
 /-- **Hypothesis (L3) from the memory.** With a prescribed first cut of two corners, every node reads, for any
 two vertices on the tree paths from their vertices to the root, a value between `P.U` times the distance and
 `cU P.U ^ (2 * P.H + 1) * P.U` times the distance. -/
 theorem forced_root_values {p : (N.G.Dart × Bool) × (N.G.Dart × Bool)} (hC : C₀ = some p) (hOK : (𝓛).OK)
-    (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) C Cl cl B Wt h) (hM : MemOK N hG r d₀ W id C₀ P (gOf N ℓ) m)
+    (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) C Cl cl B Wt h) (hM : MemOK N hG sp r d₀ W id C₀ P (gOf N ℓ) m)
     (hne : ∀ v, ∃ u, N.G.Adj v u) (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v) (v : Fin n) {a b : Fin n}
     (ha : ∃ c, (c = p.1 ∨ c = p.2) ∧ (𝓣).Anc a ((𝓣).vertM c))
     (hb : ∃ c, (c = p.1 ∨ c = p.2) ∧ (𝓣).Anc b ((𝓣).vertM c)) :
@@ -558,7 +558,7 @@ theorem forced_root_values {p : (N.G.Dart × Bool) × (N.G.Dart × Bool)} (hC : 
 
 /-- **The entries of the memory give correct labels.** -/
 theorem labelsOK_of_mem {e hh ss ww : ℕ} (h0 : C₀ = none) (hOK : (𝓛).OK) (hVk : LevelData.VOK (𝓛) P (gOf N ℓ) C Cl cl B Wt h)
-    (hM : MemOK N hG r d₀ W id C₀ P (gOf N ℓ) m) (hne : ∀ v, ∃ u, N.G.Adj v u)
+    (hM : MemOK N hG sp r d₀ W id C₀ P (gOf N ℓ) m) (hne : ∀ v, ∃ u, N.G.Adj v u)
     (hH : ∀ v, ¬ (𝓣).NP ((𝓛).Γs P.H) v) (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r)
     (hR : N.toRot.Planar) (hc : N.toRot.Connected) (hce : cU P.U ^ (2 * P.H + 1) ≤ 1 + (e : ℝ≥0∞)⁻¹)
     (hhh : P.H ≤ hh) (hspan : (2 * P.H + 2) * (2 * (h + (1 + P.H * (2 + 4 * h))) + 1) ≤ ss)
@@ -569,8 +569,8 @@ theorem labelsOK_of_mem {e hh ss ww : ℕ} (h0 : C₀ = none) (hOK : (𝓛).OK) 
   have hD := hOK.decomp
   have hreach₀ : ∀ x a b, a ∈ (hierN hG hOK hne hH).bag x → b ∈ (hierN hG hOK hne hH).bag x →
       ReachLE ((hierN hG hOK hne hH).arc x) ((2 * P.H + 2) * (2 * (h + (1 + P.H * (2 + 4 * h))) + 1)) a b :=
-    fun x a b ha hb => Decomp.span (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) (hadj := hadjN hG r d₀)
-      (hsurj := hsurjN hG r d₀ hne) (hH := hH) hOK.hR hVk.hdep ha hb
+    fun x a b ha hb => Decomp.span (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) (hadj := hadjN hG sp r d₀)
+      (hsurj := hsurjN hG sp r d₀ hne) (hH := hH) hOK.hR hVk.hdep ha hb
   have hreach : ∀ x a b, a ∈ (hierN hG hOK hne hH).bag x → b ∈ (hierN hG hOK hne hH).bag x →
       ReachLE ((hierN hG hOK hne hH).arc x) ss a b := fun x a b ha hb =>
     ReachLE.mono (hreach₀ x a b ha hb) hspan
@@ -608,14 +608,14 @@ theorem labelsOK_of_mem {e hh ss ww : ℕ} (h0 : C₀ = none) (hOK : (𝓛).OK) 
     tree := (hierN hG hOK hne hH).arc
     depth := Decomp.depthOf P.H
     depth_kid := fun c x hk => Decomp.depth_kid (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj)
-      (hadj := hadjN hG r d₀) (hsurj := hsurjN hG r d₀ hne) (hH := hH) hk
+      (hadj := hadjN hG sp r d₀) (hsurj := hsurjN hG sp r d₀ hne) (hH := hH) hk
     height := fun x => (Decomp.depthOf_le (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj) P.H x).trans hhh
     tree_adj := hArcAdj
     tree_symm := ?_
     tree_span := fun x a b ha hb => hreach x a b ha hb
     congestion := ?_
     hub_card := fun x => (Decomp.hub_card (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj)
-      (hadj := hadjN hG r d₀) (hsurj := hsurjN hG r d₀ hne) (hH := hH) hVk.hdep x).trans hcard
+      (hadj := hadjN hG sp r d₀) (hsurj := hsurjN hG sp r d₀ hne) (hH := hH) hVk.hdep x).trans hcard
     chain_iff := ?_
     hubs_iff := ?_
     tree_know := ?_
@@ -634,7 +634,7 @@ theorem labelsOK_of_mem {e hh ss ww : ℕ} (h0 : C₀ = none) (hOK : (𝓛).OK) 
     exact ⟨F, h1, fun x hx ht => h2 x hx ht⟩
   · intro v x
     refine (Decomp.chain_iff (hD := hD) (hc := hOK.hc) (hinj := hOK.hinj)
-      (hadj := hadjN hG r d₀) (hsurj := hsurjN hG r d₀ hne) (hH := hH)).trans ?_
+      (hadj := hadjN hG sp r d₀) (hsurj := hsurjN hG sp r d₀ hne) (hH := hH)).trans ?_
     constructor
     · rintro ⟨d, z, hd, hz, hA, rfl⟩
       refine ⟨entryL P W (N.rotList v) v (m v) d, (mem_chain_iff _ _ _ _ _ _).2 ⟨d, hd, ?_, rfl⟩, ?_⟩

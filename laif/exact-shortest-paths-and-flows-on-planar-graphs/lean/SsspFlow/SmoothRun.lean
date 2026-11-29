@@ -700,4 +700,52 @@ theorem negFlow_of_cited {Cr Cl cl : ℕ} (hC : RealizationBox Cr) (hL : Distanc
     ∃ c, NegSsspBound (tauPolylog c) ∧ MaxFlowBound (tauPolylog c) :=
   negFlow_of_ldd hC hL hF aggBox smoothingBox hD
 
+section Content
+
+/-- Labels need hubs. With no hub in any bag, every vertex of a bag lies in a child bag, and this
+descent from the root never ends. So `LabelsOK` fails for some parameters. -/
+theorem not_labelsOK_no_hubs {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (N : Net V)
+    (ℓ : V → V → ℕ) (e h w : ℕ) (out : V → LabelOut V) : ¬ LabelsOK N ℓ e h 0 w out := by
+  rintro ⟨L⟩
+  obtain ⟨z⟩ := ‹Nonempty V›
+  have key : ∀ x, z ∉ L.H.bag x := fun x =>
+    L.H.wf.induction (C := fun x => z ∉ L.H.bag x) x fun x ih hz => by
+      have h0 : L.H.hub x = ∅ := (Set.ncard_eq_zero (Set.toFinite _)).1 (Nat.le_zero.1 (L.hub_card x))
+      obtain ⟨c, hc, hzc⟩ := L.H.cover x z hz (by simp [h0])
+      exact ih c hc hzc
+  exact key L.H.root (L.H.root_bag z)
+
+/-- The offset of the node `0` alone. -/
+private def triPhi : Fin 3 → ℕ∞ := fun v => if v = 0 then 0 else ⊤
+
+/-- With no rounds, exact distances cannot be computed. On the triangle with unit lengths, the node
+`2` has the same input whether the node `0` has offset `0` or `⊤`, while its distance is finite in
+the first case and `⊤` in the second. So the round bound of `ExactSsspBound` carries content. -/
+theorem not_exactSssp_zero_rounds {σ : Type} {B : ℕ} (A : Algorithm (Fin 3) (OracleIn (Fin 3)) σ B)
+    (out : Fin 3 → σ → ℕ∞ × Option (Fin 3)) :
+    ¬ ∀ φ : Fin 3 → ℕ∞, OracleValid triNet 0 1 (fun _ _ => 1) φ →
+      triNet.ExactSpec (fun _ _ => 1) φ
+        (fun v => out v (A.run triNet.G (triNet.oracleIn (fun _ _ => 1) φ) 0 v)) := by
+  intro h
+  have hv : ∀ φ : Fin 3 → ℕ∞, (∀ v, φ v = ⊤ ∨ φ v ≤ 1) → OracleValid triNet 0 1 (fun _ _ => 1) φ :=
+    fun φ hφ => ⟨fun _ _ _ => Or.inr ⟨by simp, by simp⟩, hφ⟩
+  have e₁ := (h triPhi (hv _ fun v => by by_cases hv0 : v = 0 <;> simp [triPhi, hv0])).dist_eq 2
+  have e₂ := (h (fun _ => ⊤) (hv _ fun _ => Or.inl rfl)).dist_eq 2
+  have hin : triNet.oracleIn (fun _ _ => 1) triPhi 2 = triNet.oracleIn (fun _ _ => 1) (fun _ => ⊤) 2 := by
+    simp [Net.oracleIn, triPhi]
+  simp only [Algorithm.run] at e₁ e₂
+  rw [hin] at e₁
+  have hlt : Net.dsrcTop triNet (fun _ _ => 1) triPhi 2 < ⊤ := by
+    unfold Net.dsrcTop
+    refine (dsrc_le_walk _ _ (Walk.cons (b := 2) (by decide) (Walk.nil 2) :
+      Walk triNet.G.Adj 0 2)).trans_lt ?_
+    simp [offTop, triPhi, Walk.wt, lenTop]
+  have htop : Net.dsrcTop triNet (fun _ _ => 1) (fun _ => ⊤) 2 = ⊤ := by
+    unfold Net.dsrcTop
+    exact top_le_iff.1 (le_dsrc fun a p => by simp [offTop])
+  rw [← e₁, e₂, htop] at hlt
+  exact lt_irrefl _ hlt
+
+end Content
+
 end SsspFlow.Congest

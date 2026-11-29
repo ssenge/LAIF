@@ -63,7 +63,8 @@ theorem chain_and {α : Type*} {R : α → α → Prop} {p : α → Prop} : ∀ 
 variable [DecidableEq A] [DecidableEq B]
 
 /-- One insertion from distances: capped distances give the update, a simple path from `h` of shortest arcs that
-ends where `δ` is attained gives the flip, and the result is a matching of largest weight. -/
+ends where `δ` is attained gives the flip, and the result is a matching that satisfies (D1) to (D3) for the duals
+updated by the capped distances, so it has the largest weight. -/
 theorem insertion_dist [Fintype A] [Fintype B] {E : Set (A × B)} {w : A × B → ℤ} {y : A → ℤ} {z : B → ℤ}
     {M : Finset (A × B)} {h : A} (hF : Feasible E w y z) (hsub : ∀ e ∈ M, e ∈ E) (hM : IsMatching M) (hh : FreeA M h)
     (htight : ∀ e ∈ M, y e.1 + z e.2 = w e) (hfreeA : ∀ a, a ≠ h → FreeA M a → y a = 0)
@@ -76,8 +77,10 @@ theorem insertion_dist [Fintype A] [Fintype B] {E : Set (A × B)} {w : A × B �
     (hch : P.IsChain fun u v => Res M (· ∈ E) u v ∧ d v = d u + rlen w y z u v)
     (hend : (∃ e, P.getLast? = some (Sum.inl e) ∧ δ = d (Sum.inl e) + y e) ∨
       ∃ b, P.getLast? = some (Sum.inr b) ∧ FreeB M b ∧ d (Sum.inr b) ≤ δ) :
-    ∃ M', IsMatching M' ∧ (∀ e ∈ M', e ∈ E) ∧ ∀ N : Finset (A × B), IsMatching N → (∀ e ∈ N, e ∈ E) →
-      ∑ e ∈ N, w e ≤ ∑ e ∈ M', w e := by
+    let y' := fun a => y a - max 0 (δ - min (d (Sum.inl a)) C)
+    let z' := fun b => z b + max 0 (δ - min (d (Sum.inr b)) C)
+    ∃ M', IsMatching M' ∧ (∀ e ∈ M', e ∈ E) ∧ Feasible E w y' z' ∧ Slack M' w y' z' ∧
+      ∀ N : Finset (A × B), IsMatching N → (∀ e ∈ N, e ∈ E) → ∑ e ∈ N, w e ≤ ∑ e ∈ M', w e := by
   -- the hypotheses of the update, for the capped distances
   have harc : ∀ e ∈ E, e ∉ M →
       min (d (Sum.inr e.2)) C ≤ min (d (Sum.inl e.1)) C + (y e.1 + z e.2 - w e) := by

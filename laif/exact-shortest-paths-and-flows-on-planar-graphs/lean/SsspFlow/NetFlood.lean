@@ -98,9 +98,9 @@ theorem rev_rcv {k : ℕ} (hfit : ∀ d : N.G.Dart, Nat.pair (stF B W Γd k (d, 
   · simp only [Option.getD_some, if_true, Nat.unpair_pair]
     rfl
 
-variable (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart)
+variable (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart)
 
-include hG r d₀ in
+include hG sp r d₀ in
 /-- **A round of the flood.** -/
 theorem stF_succ {k : ℕ}
     (hfit : ∀ d : N.G.Dart, Nat.pair (stF B W Γd k (d, false)) (stF B W Γd k (d, true)) < 2 ^ B)
@@ -109,7 +109,7 @@ theorem stF_succ {k : ℕ}
       (N.toRot.double.split Γd).tail z = (N.toRot.double.split Γd).tail z' ∧
         (a = stF B W Γd k z' ∨ a = stF B W Γd k (N.toRot.double.rev z'))} := by
   have hsec := fun {x y : N.G.Dart × Bool} (hx : x.1.fst = z.1.fst) (hy : y.1.fst = z.1.fst) =>
-    N.sec_iff (Γ := Γd) (N.treeN hG r d₀) (fun _ => rfl) hx hy
+    N.sec_iff (Γ := Γd) (N.treeN hG sp r d₀) (fun _ => rfl) hx hy
   show relaxSt B N.G (floodFam N W Γd) (k + 1) z.1.fst (N.codeN z) = _
   rw [relaxSt_succ]
   show sInf _ = _
@@ -140,7 +140,7 @@ theorem minCode_congr {D : Type*} [Fintype D] [DecidableEq D] {R : RotSystem D} 
   unfold minCode
   rw [portsOf_congr h]
 
-include hG r d₀ in
+include hG sp r d₀ in
 /-- The bounds of a flood. -/
 theorem stF_bounds (hW : ∀ z, N.codeN z < W) (hB : (W + 1) ^ 2 ≤ 2 ^ B)
     (hne : ∀ u, ∃ g ∈ Γd, N.toRot.Same Γd u g) (k : ℕ) (z : N.G.Dart × Bool) :
@@ -168,7 +168,7 @@ theorem stF_bounds (hW : ∀ z, N.codeN z < W) (hB : (W + 1) ^ 2 ≤ 2 ^ B)
         have h4 : (max (stF B W Γd k (d, false)) (stF B W Γd k (d, true)) + 1) ^ 2 ≤ (W + 1) ^ 2 :=
           Nat.pow_le_pow_left (by omega) 2
         omega
-    rw [stF_succ hG r d₀ hfit z]
+    rw [stF_succ hG sp r d₀ hfit z]
     have hmem : stF B W Γd k z ∈ {a | ∃ z' : N.G.Dart × Bool, z'.1.fst = z.1.fst ∧
         (N.toRot.double.split Γd).tail z = (N.toRot.double.split Γd).tail z' ∧
           (a = stF B W Γd k z' ∨ a = stF B W Γd k (N.toRot.double.rev z'))} :=
@@ -185,65 +185,65 @@ section Steps
 variable (hW : ∀ z, N.codeN z < W) (hB : (W + 1) ^ 2 ≤ 2 ^ B)
   (hne : ∀ u, ∃ g ∈ Γd, N.toRot.Same Γd u g)
 
-include hG r d₀ hW hB hne in
+include hG sp r d₀ hW hB hne in
 theorem stF_fit (k : ℕ) (d : N.G.Dart) :
     Nat.pair (stF B W Γd k (d, false)) (stF B W Γd k (d, true)) < 2 ^ B := by
   have h1 := Nat.pair_lt_max_add_one_sq (stF B W Γd k (d, false)) (stF B W Γd k (d, true))
-  have h2 := (stF_bounds hG r d₀ hW hB hne k (d, false)).2
-  have h3 := (stF_bounds hG r d₀ hW hB hne k (d, true)).2
+  have h2 := (stF_bounds hG sp r d₀ hW hB hne k (d, false)).2
+  have h3 := (stF_bounds hG sp r d₀ hW hB hne k (d, true)).2
   have h4 : (max (stF B W Γd k (d, false)) (stF B W Γd k (d, true)) + 1) ^ 2 ≤ (W + 1) ^ 2 :=
     Nat.pow_le_pow_left (by omega) 2
   omega
 
-include hG r d₀ hW hB hne in
+include hG sp r d₀ hW hB hne in
 theorem stF_step_le (k : ℕ) (z : N.G.Dart × Bool) : stF B W Γd (k + 1) z ≤ stF B W Γd k z := by
-  rw [stF_succ hG r d₀ (stF_fit hG r d₀ hW hB hne k) z]
+  rw [stF_succ hG sp r d₀ (stF_fit hG sp r d₀ hW hB hne k) z]
   exact Nat.sInf_le ⟨z, rfl, rfl, Or.inl rfl⟩
 
-include hG r d₀ hW hB hne in
+include hG sp r d₀ hW hB hne in
 theorem stF_anti {k k' : ℕ} (h : k ≤ k') (z : N.G.Dart × Bool) : stF B W Γd k' z ≤ stF B W Γd k z := by
   induction k', h using Nat.le_induction with
   | base => exact le_rfl
-  | succ k' _ ih => exact (stF_step_le hG r d₀ hW hB hne k' z).trans ih
+  | succ k' _ ih => exact (stF_step_le hG sp r d₀ hW hB hne k' z).trans ih
 
-include hG r d₀ hW hB hne in
+include hG sp r d₀ hW hB hne in
 theorem stF_link (k : ℕ) {x y : N.G.Dart × Bool} (h : N.toRot.dartLink Γd x y) :
     stF B W Γd (k + 1) x ≤ stF B W Γd k y := by
-  rw [stF_succ hG r d₀ (stF_fit hG r d₀ hW hB hne k) x]
+  rw [stF_succ hG sp r d₀ (stF_fit hG sp r d₀ hW hB hne k) x]
   rcases h with rfl | h
   · exact Nat.sInf_le ⟨x, rfl, rfl, Or.inr rfl⟩
-  · have hv : y.1.fst = x.1.fst := (vertM_of_tail (t := N.treeN hG r d₀) h).symm
+  · have hv : y.1.fst = x.1.fst := (vertM_of_tail (t := N.treeN hG sp r d₀) h).symm
     exact Nat.sInf_le ⟨y, hv, h, Or.inl rfl⟩
 
-include hG r d₀ hW hB hne in
+include hG sp r d₀ hW hB hne in
 theorem stF_walk {u a b : N.G.Dart × Bool} (p : Walk (N.toRot.bagLink Γd u) a b) (k : ℕ)
     (hk : p.support.length ≤ k + 1) : stF B W Γd k a ≤ stF B W Γd 0 b := by
   induction p generalizing k with
-  | nil a => exact stF_anti hG r d₀ hW hB hne (Nat.zero_le k) a
+  | nil a => exact stF_anti hG sp r d₀ hW hB hne (Nat.zero_le k) a
   | cons e p ih =>
     have h1 : 0 < p.support.length := List.length_pos_of_mem p.start_mem
     simp only [Walk.support, List.length_cons] at hk
     obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
-    exact (stF_link hG r d₀ hW hB hne k' e.2).trans (ih k' (by omega))
+    exact (stF_link hG sp r d₀ hW hB hne k' e.2).trans (ih k' (by omega))
 
 end Steps
 
-include hG r d₀ in
+include hG sp r d₀ in
 /-- **The flood gives the least code of a corner of the bag of each dart.** -/
 theorem flood_spec (hD : t.Decomp w₀ Γ C) (hR : N.toRot.Planar) (hc : N.toRot.Connected) {h H d : ℕ}
     (hdep : ∀ v, t.dep v ≤ h) (hd : d ≤ H) (hW : ∀ z, N.codeN z < W) (hB : (W + 1) ^ 2 ≤ 2 ^ B) {Tr : ℕ}
     (hTr : (2 * H + 2) * (2 * (2 * h + 1 + 2 * (1 + H * (2 + 4 * h))) + 1) ≤ Tr) (z : N.G.Dart × Bool) :
     stF B W (Γ d) Tr z = N.toRot.minCode N.codeN (Γ d) z := by
   have hne := hD.exists_port hc d
-  refine le_antisymm ?_ (stF_bounds hG r d₀ hW hB hne Tr z).1
+  refine le_antisymm ?_ (stF_bounds hG sp r d₀ hW hB hne Tr z).1
   obtain ⟨g₁, hg₁, hs₁⟩ := hne z
   have hnon : (N.codeN '' (N.toRot.portsOf (Γ d) z : Set (N.G.Dart × Bool))).Nonempty :=
     ⟨_, g₁, mem_portsOf.2 ⟨hg₁, hs₁⟩, rfl⟩
   obtain ⟨g, hg, hgc⟩ := Nat.sInf_mem hnon
   obtain ⟨hgΓ, hs⟩ := mem_portsOf.1 hg
   obtain ⟨p, hp⟩ := hD.dart_span hR hc hdep hd (connect_refl _ : N.toRot.Same (Γ d) z z) hs
-  calc stF B W (Γ d) Tr z ≤ stF B W (Γ d) _ z := stF_anti hG r d₀ hW hB hne hTr z
-    _ ≤ stF B W (Γ d) 0 g := stF_walk hG r d₀ hW hB hne p _ hp
+  calc stF B W (Γ d) Tr z ≤ stF B W (Γ d) _ z := stF_anti hG sp r d₀ hW hB hne hTr z
+    _ ≤ stF B W (Γ d) 0 g := stF_walk hG sp r d₀ hW hB hne p _ hp
     _ = N.codeN g := by rw [stF_zero, if_pos hgΓ]
     _ = N.toRot.minCode N.codeN (Γ d) z := hgc
 

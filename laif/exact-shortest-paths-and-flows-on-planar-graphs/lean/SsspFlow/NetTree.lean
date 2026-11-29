@@ -153,6 +153,21 @@ theorem bit_codeRaw (n v u : ℕ) (b : Bool) : codeRaw n v u b % 2 = b.toNat := 
 
 variable (N : Net (Fin n))
 
+/-- The weight of an arc from a node with the flags `spl` of its marked arcs: one on a marked arc, `n + 1` on
+the others. -/
+def wtL (spl : Fin n → Bool) (w : Fin n) : ℕ := if spl w then 1 else n + 1
+
+/-- The weight of the arc from `u` to `v`. -/
+def wtS (sp : Fin n → Fin n → Bool) (u v : Fin n) : ℕ := wtL (sp u) v
+
+theorem wtS_pos (sp : Fin n → Fin n → Bool) (u v : Fin n) : 1 ≤ wtS sp u v := by
+  unfold wtS wtL
+  split_ifs <;> omega
+
+theorem wtS_le (sp : Fin n → Fin n → Bool) (u v : Fin n) : wtS sp u v ≤ n + 1 := by
+  unfold wtS wtL
+  split_ifs <;> omega
+
 namespace Net
 
 /-- The code of a dart of the doubled map. -/
@@ -211,82 +226,244 @@ theorem fst_of_fconnect {x y : N.G.Dart × Bool} (h : fconnect N.toRot.double.ro
 noncomputable def parLoc (v : Fin n) (S : Finset (Fin n)) : Fin n :=
   if h : S.Nonempty then S.min' h else v
 
-/-- The neighbours of a node that are closer to the root. -/
-noncomputable def parSet (r v : Fin n) : Finset (Fin n) :=
-  Finset.univ.filter fun u => N.G.Adj v u ∧ N.G.dist r u + 1 = N.G.dist r v
+/-- The weight of a walk. -/
+def wlen (sp : Fin n → Fin n → Bool) {u v : Fin n} (p : N.G.Walk u v) : ℕ :=
+  (p.darts.map fun d => wtS sp d.fst d.snd).sum
 
-/-- The parent of a node. -/
-noncomputable def parN (r v : Fin n) : Fin n := parLoc v (N.parSet r v)
+/-- The least weight of a walk from the root. -/
+noncomputable def keyN (sp : Fin n → Fin n → Bool) (r v : Fin n) : ℕ :=
+  sInf {x | ∃ p : N.G.Walk r v, N.wlen sp p = x}
 
-theorem parSet_nonempty (hG : N.G.Connected) {r v : Fin n} (hv : v ≠ r) : (N.parSet r v).Nonempty := by
-  obtain ⟨p, hp⟩ := hG.exists_walk_length_eq_dist v r
+/-- The depth of a node in the tree of least weights. -/
+noncomputable def depN (sp : Fin n → Fin n → Bool) (r v : Fin n) : ℕ :=
+  N.keyN sp r v / (n + 1) + N.keyN sp r v % (n + 1)
+
+section Key
+
+variable (sp : Fin n → Fin n → Bool) {r : Fin n}
+
+theorem wlen_concat {u v w : Fin n} (p : N.G.Walk u v) (h : N.G.Adj v w) :
+    N.wlen sp (p.concat h) = N.wlen sp p + wtS sp v w := by
+  unfold wlen
+  rw [SimpleGraph.Walk.darts_concat, List.concat_eq_append, List.map_append, List.sum_append]
+  simp
+
+theorem wlen_le {u v : Fin n} (p : N.G.Walk u v) : N.wlen sp p ≤ (n + 1) * p.length := by
+  unfold wlen
+  rw [← SimpleGraph.Walk.length_darts, mul_comm]
+  have := List.sum_le_card_nsmul (p.darts.map fun d => wtS sp d.fst d.snd) (n + 1) (by
+    intro x hx
+    obtain ⟨d, -, rfl⟩ := List.mem_map.1 hx
+    exact wtS_le sp _ _)
+  simpa using this
+
+theorem keyN_le {v : Fin n} (p : N.G.Walk r v) : N.keyN sp r v ≤ N.wlen sp p := Nat.sInf_le ⟨p, rfl⟩
+
+theorem keyN_spec (hG : N.G.Connected) (v : Fin n) : ∃ p : N.G.Walk r v, N.wlen sp p = N.keyN sp r v := by
+  obtain ⟨p⟩ := hG.preconnected r v
+  exact Nat.sInf_mem (s := {x | ∃ p : N.G.Walk r v, N.wlen sp p = x}) ⟨_, p, rfl⟩
+
+theorem keyN_root : N.keyN sp r r = 0 :=
+  Nat.eq_zero_of_le_zero ((N.keyN_le sp SimpleGraph.Walk.nil).trans_eq rfl)
+
+theorem keyN_le_adj (hG : N.G.Connected) {u v : Fin n} (h : N.G.Adj u v) :
+    N.keyN sp r v ≤ N.keyN sp r u + wtS sp u v := by
+  obtain ⟨p, hp⟩ := N.keyN_spec sp (r := r) hG u
+  have := N.keyN_le sp (p.concat h)
+  rw [N.wlen_concat, hp] at this
+  exact this
+
+theorem keyN_par (hG : N.G.Connected) {v : Fin n} (hv : v ≠ r) :
+    ∃ u, N.G.Adj v u ∧ N.keyN sp r u + wtS sp u v = N.keyN sp r v := by
+  obtain ⟨p, hp⟩ := N.keyN_spec sp (r := r) hG v
   cases p with
   | nil => exact (hv rfl).elim
-  | @cons _ u _ h q =>
-    refine ⟨u, Finset.mem_filter.2 ⟨Finset.mem_univ _, h, ?_⟩⟩
-    rw [SimpleGraph.Walk.length_cons] at hp
-    have h1 : N.G.dist u r ≤ q.length := SimpleGraph.dist_le q
-    have h2 : N.G.dist v r ≤ N.G.dist v u + N.G.dist u r := hG.dist_triangle
-    have h3 : N.G.dist v u = 1 := SimpleGraph.dist_eq_one_iff_adj.2 h
-    rw [SimpleGraph.dist_comm (u := r) (v := u), SimpleGraph.dist_comm (u := r) (v := v)]
+  | cons h p' =>
+    obtain ⟨x, q, h', e⟩ := SimpleGraph.Walk.exists_cons_eq_concat h p'
+    rw [e, N.wlen_concat] at hp
+    refine ⟨x, h'.symm, le_antisymm ?_ (N.keyN_le_adj sp hG h')⟩
+    have := N.keyN_le sp q
     omega
 
-theorem parN_mem (hG : N.G.Connected) {r v : Fin n} (hv : v ≠ r) : N.parN r v ∈ N.parSet r v := by
+theorem keyN_pos (hG : N.G.Connected) {v : Fin n} (hv : v ≠ r) : 0 < N.keyN sp r v := by
+  obtain ⟨u, -, hu⟩ := N.keyN_par sp hG hv
+  have := wtS_pos sp u v
+  omega
+
+theorem keyN_le_dist (hG : N.G.Connected) (v : Fin n) : N.keyN sp r v ≤ (n + 1) * N.G.dist r v := by
+  obtain ⟨p, hp⟩ := hG.exists_walk_length_eq_dist r v
+  exact (N.keyN_le sp p).trans ((N.wlen_le sp p).trans_eq (by rw [hp]))
+
+theorem dist_lt_card (hG : N.G.Connected) (r v : Fin n) : N.G.dist r v < n := by
+  obtain ⟨p, hp, hl⟩ := hG.exists_path_of_dist r v
+  have := hp.length_lt
+  rw [Fintype.card_fin] at this
+  omega
+
+theorem keyN_lt (hG : N.G.Connected) (v : Fin n) : N.keyN sp r v < n * (n + 1) := by
+  have h1 := N.keyN_le_dist sp (r := r) hG v
+  have h2 := N.dist_lt_card hG r v
+  have h3 : (n + 1) * N.G.dist r v < n * (n + 1) := by
+    rw [mul_comm n]
+    exact Nat.mul_lt_mul_of_pos_left h2 (by omega)
+  omega
+
+theorem keyN_mod_le (hG : N.G.Connected) : ∀ k (v : Fin n), N.keyN sp r v = k →
+    N.keyN sp r v % (n + 1) ≤ (Finset.univ.filter fun w => N.keyN sp r w < N.keyN sp r v).card := by
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro v hk
+  by_cases hv : v = r
+  · subst hv
+    rw [N.keyN_root]
+    simp
+  obtain ⟨u, -, hu⟩ := N.keyN_par sp hG hv
+  have hlt : N.keyN sp r u < N.keyN sp r v := by
+    have := wtS_pos sp u v
+    omega
+  have ihu := ih _ (hk ▸ hlt) u rfl
+  have hsub : (Finset.univ.filter fun w => N.keyN sp r w < N.keyN sp r u) ⊂
+      Finset.univ.filter fun w => N.keyN sp r w < N.keyN sp r v := by
+    refine Finset.ssubset_iff_of_subset (fun w hw => ?_) |>.2 ⟨u, ?_, ?_⟩
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢
+      omega
+    · simp [hlt]
+    · simp
+  have hcard := Finset.card_lt_card hsub
+  have hmod : N.keyN sp r v % (n + 1) ≤ N.keyN sp r u % (n + 1) + 1 := by
+    rw [← hu]
+    unfold wtS wtL
+    split_ifs
+    · rw [Nat.add_mod]
+      exact (Nat.mod_le _ _).trans (by have := Nat.mod_le 1 (n + 1); omega)
+    · rw [Nat.add_mod_right]
+      omega
+  omega
+
+theorem keyN_mod_lt (hG : N.G.Connected) (v : Fin n) : N.keyN sp r v % (n + 1) < n := by
+  have h := N.keyN_mod_le sp (r := r) hG _ v rfl
+  have hs : (Finset.univ.filter fun w => N.keyN sp r w < N.keyN sp r v) ⊆ Finset.univ.erase v :=
+    fun w hw => Finset.mem_erase.2 ⟨fun e => by subst e; simp at hw, Finset.mem_univ _⟩
+  have : (Finset.univ.filter fun w => N.keyN sp r w < N.keyN sp r v).card ≤ n - 1 :=
+    (Finset.card_le_card hs).trans_eq (by rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin])
+  have hn : 0 < n := Fin.pos v
+  omega
+
+/-- The depth falls by one along an arc of least weight. -/
+theorem depN_step (hG : N.G.Connected) {u v : Fin n} (h : N.keyN sp r u + wtS sp u v = N.keyN sp r v) :
+    N.depN sp r u + 1 = N.depN sp r v := by
+  unfold depN
+  rw [← h]
+  have hm := N.keyN_mod_lt sp (r := r) hG u
+  have hM : 0 < n + 1 := by omega
+  unfold wtS wtL
+  split_ifs
+  · obtain ⟨q, s, hs, e⟩ : ∃ q s, s < n ∧ N.keyN sp r u = s + (n + 1) * q :=
+      ⟨_, _, hm, (Nat.mod_add_div _ _).symm⟩
+    rw [e, show s + (n + 1) * q + 1 = (s + 1) + (n + 1) * q by ring, Nat.add_mul_div_left _ _ hM,
+      Nat.add_mul_div_left _ _ hM, Nat.add_mul_mod_self_left, Nat.add_mul_mod_self_left,
+      Nat.div_eq_of_lt (by omega), Nat.div_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega),
+      Nat.mod_eq_of_lt (by omega)]
+    omega
+  · rw [Nat.add_div_right _ hM, Nat.add_mod_right]
+    omega
+
+theorem depN_root : N.depN sp r r = 0 := by
+  unfold depN
+  rw [N.keyN_root]
+  simp
+
+/-- With every arc marked, the depth is at most the distance. -/
+theorem depN_le_dist (hG : N.G.Connected) (v : Fin n) : N.depN (fun _ _ => true) r v ≤ N.G.dist r v := by
+  have h1 : N.keyN (fun _ _ => true) r v ≤ N.G.dist r v := by
+    obtain ⟨p, hp⟩ := hG.exists_walk_length_eq_dist r v
+    refine (N.keyN_le _ p).trans_eq ?_
+    rw [← hp, ← SimpleGraph.Walk.length_darts]
+    unfold wlen wtS wtL
+    simp
+  have h2 := N.dist_lt_card hG r v
+  unfold depN
+  rw [Nat.div_eq_of_lt (by omega), Nat.mod_eq_of_lt (by omega)]
+  omega
+
+end Key
+
+/-- The neighbours of a node that lie before it on a walk of least weight from the root. -/
+noncomputable def parSet (sp : Fin n → Fin n → Bool) (r v : Fin n) : Finset (Fin n) :=
+  Finset.univ.filter fun u => N.G.Adj v u ∧ N.keyN sp r u + wtS sp u v = N.keyN sp r v
+
+/-- The parent of a node. -/
+noncomputable def parN (sp : Fin n → Fin n → Bool) (r v : Fin n) : Fin n := parLoc v (N.parSet sp r v)
+
+theorem parSet_nonempty (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r v : Fin n} (hv : v ≠ r) :
+    (N.parSet sp r v).Nonempty := by
+  obtain ⟨u, h1, h2⟩ := N.keyN_par sp hG hv
+  exact ⟨u, Finset.mem_filter.2 ⟨Finset.mem_univ _, h1, h2⟩⟩
+
+theorem parN_mem (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r v : Fin n} (hv : v ≠ r) :
+    N.parN sp r v ∈ N.parSet sp r v := by
   unfold parN parLoc
   rw [dif_pos (N.parSet_nonempty hG hv)]
   exact Finset.min'_mem _ _
 
-theorem parN_adj (hG : N.G.Connected) {r v : Fin n} (hv : v ≠ r) : N.G.Adj v (N.parN r v) :=
+theorem parN_adj (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r v : Fin n} (hv : v ≠ r) :
+    N.G.Adj v (N.parN sp r v) :=
   (Finset.mem_filter.1 (N.parN_mem hG hv)).2.1
 
-theorem parN_dist (hG : N.G.Connected) {r v : Fin n} (hv : v ≠ r) :
-    N.G.dist r (N.parN r v) + 1 = N.G.dist r v :=
+theorem parN_key (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r v : Fin n} (hv : v ≠ r) :
+    N.keyN sp r (N.parN sp r v) + wtS sp (N.parN sp r v) v = N.keyN sp r v :=
   (Finset.mem_filter.1 (N.parN_mem hG hv)).2.2
 
-theorem parN_root (r : Fin n) : N.parN r r = r := by
+theorem parN_dist (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r v : Fin n} (hv : v ≠ r) :
+    N.depN sp r (N.parN sp r v) + 1 = N.depN sp r v :=
+  N.depN_step sp hG (N.parN_key hG hv)
+
+theorem parN_root (sp : Fin n → Fin n → Bool) (r : Fin n) : N.parN sp r r = r := by
   unfold parN parLoc
   rw [dif_neg]
   rintro ⟨u, hu⟩
   have := (Finset.mem_filter.1 hu).2.2
-  rw [SimpleGraph.dist_self] at this
+  rw [N.keyN_root] at this
+  have := wtS_pos sp u r
   omega
 
 /-- The dart of a node to its parent. -/
-noncomputable def upN (d₀ : N.G.Dart) (r v : Fin n) : N.G.Dart :=
-  if h : N.G.Adj v (N.parN r v) then ⟨(v, N.parN r v), h⟩ else d₀
+noncomputable def upN (d₀ : N.G.Dart) (sp : Fin n → Fin n → Bool) (r v : Fin n) : N.G.Dart :=
+  if h : N.G.Adj v (N.parN sp r v) then ⟨(v, N.parN sp r v), h⟩ else d₀
 
-theorem upN_of_ne (hG : N.G.Connected) (d₀ : N.G.Dart) {r v : Fin n} (hv : v ≠ r) :
-    N.upN d₀ r v = ⟨(v, N.parN r v), N.parN_adj hG hv⟩ := by
+theorem upN_of_ne (hG : N.G.Connected) (d₀ : N.G.Dart) {sp : Fin n → Fin n → Bool} {r v : Fin n} (hv : v ≠ r) :
+    N.upN d₀ sp r v = ⟨(v, N.parN sp r v), N.parN_adj hG hv⟩ := by
   unfold upN
   rw [dif_pos (N.parN_adj hG hv)]
 
-/-- **The tree of shortest walks.** -/
-noncomputable def treeN (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart) :
+/-- **The tree of walks of least weight.** With every arc marked it is a tree of shortest walks. -/
+noncomputable def treeN (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) :
     N.toRot.RootedTree (Fin n) where
   vert d := d.fst
   vert_eq_iff d d' := N.tail_eq_iff.symm.trans (N.toRot.tail_eq_iff d d')
   root := r
-  dep := N.G.dist r
-  dep_root := SimpleGraph.dist_self
-  up := N.upN d₀ r
+  dep := N.depN sp r
+  dep_root := N.depN_root sp
+  up := N.upN d₀ sp r
   vert_up v hv := by rw [N.upN_of_ne hG d₀ hv]
   dep_par v hv := by
     rw [N.upN_of_ne hG d₀ hv]
     exact N.parN_dist hG hv
 
-variable (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart)
+variable (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} (r : Fin n) (d₀ : N.G.Dart)
 
-theorem treeN_vertM (z : N.G.Dart × Bool) : (N.treeN hG r d₀).vertM z = z.1.fst := rfl
+theorem treeN_vertM (z : N.G.Dart × Bool) : (N.treeN hG sp r d₀).vertM z = z.1.fst := rfl
 
-theorem treeN_root : (N.treeN hG r d₀).root = r := rfl
+theorem treeN_root : (N.treeN hG sp r d₀).root = r := rfl
 
-theorem treeN_dep (v : Fin n) : (N.treeN hG r d₀).dep v = N.G.dist r v := rfl
+theorem treeN_dep (v : Fin n) : (N.treeN hG sp r d₀).dep v = N.depN sp r v := rfl
 
 variable {r}
 
 theorem treeN_c1_iff {u : Fin n} (hu : u ≠ r) (z : N.G.Dart × Bool) :
-    z = (N.treeN hG r d₀).c1 u ↔ z.1.fst = u ∧ z.1.snd = N.parN r u ∧ z.2 = true := by
-  have hc : (N.treeN hG r d₀).c1 u = (⟨(u, N.parN r u), N.parN_adj hG hu⟩, true) :=
+    z = (N.treeN hG sp r d₀).c1 u ↔ z.1.fst = u ∧ z.1.snd = N.parN sp r u ∧ z.2 = true := by
+  have hc : (N.treeN hG sp r d₀).c1 u = (⟨(u, N.parN sp r u), N.parN_adj hG hu⟩, true) :=
     congrArg (fun d => (d, true)) (N.upN_of_ne hG d₀ hu)
   rw [hc]
   constructor
@@ -296,8 +473,8 @@ theorem treeN_c1_iff {u : Fin n} (hu : u ≠ r) (z : N.G.Dart × Bool) :
     exact Prod.ext (SimpleGraph.Dart.ext _ _ (Prod.ext h1 h2)) h3
 
 theorem treeN_r0_iff {u : Fin n} (hu : u ≠ r) (z : N.G.Dart × Bool) :
-    z = (N.treeN hG r d₀).r0 u ↔ z.1.fst = u ∧ z.1.snd = N.parN r u ∧ z.2 = false := by
-  have hc : (N.treeN hG r d₀).r0 u = (⟨(u, N.parN r u), N.parN_adj hG hu⟩, false) :=
+    z = (N.treeN hG sp r d₀).r0 u ↔ z.1.fst = u ∧ z.1.snd = N.parN sp r u ∧ z.2 = false := by
+  have hc : (N.treeN hG sp r d₀).r0 u = (⟨(u, N.parN sp r u), N.parN_adj hG hu⟩, false) :=
     congrArg (fun d => (d, false)) (N.upN_of_ne hG d₀ hu)
   rw [hc]
   constructor
@@ -307,9 +484,9 @@ theorem treeN_r0_iff {u : Fin n} (hu : u ≠ r) (z : N.G.Dart × Bool) :
     exact Prod.ext (SimpleGraph.Dart.ext _ _ (Prod.ext h1 h2)) h3
 
 theorem treeN_c0_iff {u : Fin n} (hu : u ≠ r) (z : N.G.Dart × Bool) :
-    z = (N.treeN hG r d₀).c0 u ↔ z.1.fst = N.parN r u ∧ z.1.snd = u ∧ z.2 = false := by
-  have hc : (N.treeN hG r d₀).c0 u =
-      ((⟨(u, N.parN r u), N.parN_adj hG hu⟩ : N.G.Dart).symm, false) :=
+    z = (N.treeN hG sp r d₀).c0 u ↔ z.1.fst = N.parN sp r u ∧ z.1.snd = u ∧ z.2 = false := by
+  have hc : (N.treeN hG sp r d₀).c0 u =
+      ((⟨(u, N.parN sp r u), N.parN_adj hG hu⟩ : N.G.Dart).symm, false) :=
     congrArg (fun d => (SimpleGraph.Dart.symm d, false)) (N.upN_of_ne hG d₀ hu)
   rw [hc]
   constructor
@@ -320,7 +497,7 @@ theorem treeN_c0_iff {u : Fin n} (hu : u ≠ r) (z : N.G.Dart × Bool) :
 
 /-- A dart from a node to a child is the first rail of the child. -/
 theorem isC0_iff {z : N.G.Dart × Bool} :
-    (N.treeN hG r d₀).IsC0 z ↔ z.2 = false ∧ N.parN r z.1.snd = z.1.fst := by
+    (N.treeN hG sp r d₀).IsC0 z ↔ z.2 = false ∧ N.parN sp r z.1.snd = z.1.fst := by
   constructor
   · rintro ⟨u, hu, hz⟩
     obtain ⟨h1, h2, h3⟩ := (N.treeN_c0_iff hG d₀ hu z).1 hz
@@ -329,7 +506,7 @@ theorem isC0_iff {z : N.G.Dart × Bool} :
     have hne : z.1.snd ≠ r := by
       intro e
       have h3 := z.1.adj
-      rw [← h2, e, N.parN_root] at h3
+      rw [← h2, e, N.parN_root sp] at h3
       exact N.G.ne_of_adj h3 rfl
     exact ⟨z.1.snd, hne, (N.treeN_c0_iff hG d₀ hne z).2 ⟨h2.symm, rfl, h1⟩⟩
 

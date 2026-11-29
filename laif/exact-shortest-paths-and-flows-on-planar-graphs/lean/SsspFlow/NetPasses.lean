@@ -3,7 +3,7 @@ import SsspFlow.NetTree
 /-!
 # The passes over the tree of a network
 
-Relaxations give each node its depth (`dep_spec`), and the sums over the blocks of the tree by one pass up and
+Relaxations give each node its weight and depth in the tree of least weights (`key_spec`), and the sums over the blocks of the tree by one pass up and
 one pass down (`up_spec`, `down_spec`). The numbers of the darts of a node on the first tour and on the tour
 through all darts are then functions of its memory (`numFL_eq`, `numPL_eq`), and one more round gives it the
 numbers of the reverses of its darts (`rev_spec`).
@@ -62,105 +62,108 @@ theorem pass_nbr (t : ℕ) {u v : Fin n} (hadj : G.Adj u v)
 
 end Pass
 
-variable {B : ℕ} (N : Net (Fin n)) (hG : N.G.Connected) {r : Fin n} {d₀ : N.G.Dart}
+variable {B : ℕ} (N : Net (Fin n)) (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r : Fin n} {d₀ : N.G.Dart}
 
 section Dep
 
 /-- The least number received. -/
 noncomputable def minRcv (rcv : Fin n → Option ℕ) : ℕ := sInf {x | ∃ u, rcv u = some x}
 
-/-- The next depth of a node. -/
-noncomputable def depF (r v : Fin n) (rcv : Fin n → Option ℕ) : ℕ :=
-  if v = r then 0 else min n (1 + minRcv rcv)
+/-- The next weight of a node. -/
+noncomputable def keyF (r v : Fin n) (rcv : Fin n → Option ℕ) : ℕ :=
+  if v = r then 0 else min (n * (n + 1)) (minRcv rcv)
 
 include hG in
-theorem dist_lt_n (r v : Fin n) : N.G.dist r v < n := by
-  obtain ⟨p, hp, hl⟩ := hG.exists_path_of_dist r v
-  have := hp.length_lt
-  rw [Fintype.card_fin] at this
-  omega
-
-include hG in
-/-- **The depth of a node.** -/
-theorem dep_spec (hn : n < 2 ^ B) : ∀ t (v : Fin n),
-    relaxSt B N.G (fun v => passIn (if v = r then 0 else n) (fun x _ => x) (depF r v)) t v 0 =
-      if N.G.dist r v ≤ t then N.G.dist r v else n := by
+/-- **The weight of a node.** The relaxation never goes below the least weight of a walk from the root, and
+reaches it once the rounds pass the depth of the node in the tree of least weights. -/
+theorem key_spec (hfit : (n + 1) * (n + 1) < 2 ^ B) : ∀ t (v : Fin n),
+    N.keyN sp r v ≤ relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+        (fun x w => x + wtS sp v w) (keyF r v)) t v 0 ∧
+      relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+        (fun x w => x + wtS sp v w) (keyF r v)) t v 0 ≤ n * (n + 1) ∧
+      (N.depN sp r v ≤ t → relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+        (fun x w => x + wtS sp v w) (keyF r v)) t v 0 = N.keyN sp r v) := by
   intro t
   induction t with
   | zero =>
     intro v
     rw [pass_init]
     by_cases hv : v = r
-    · rw [if_pos hv, hv, SimpleGraph.dist_self, if_pos le_rfl]
-    · rw [if_neg hv, if_neg]
-      have := hG.pos_dist_of_ne (u := r) (v := v) (Ne.symm hv)
+    · subst hv
+      rw [if_pos rfl, N.keyN_root]
+      exact ⟨le_rfl, Nat.zero_le _, fun _ => rfl⟩
+    · rw [if_neg hv]
+      refine ⟨(N.keyN_lt sp hG v).le, le_rfl, fun h => ?_⟩
+      have hk := N.keyN_pos sp hG hv
+      have : N.keyN sp r v = 0 := by
+        have e := Nat.mod_add_div (N.keyN sp r v) (n + 1)
+        unfold Net.depN at h
+        obtain ⟨h1, h2⟩ := Nat.add_eq_zero_iff.1 (Nat.eq_zero_of_le_zero h)
+        rw [h1, h2] at e
+        simpa using e.symm
       omega
   | succ t ih =>
     intro v
-    rw [pass_zero]
-    unfold depF
+    rw [pass_zero, keyF]
+    beta_reduce
     by_cases hv : v = r
-    · rw [if_pos hv, hv, SimpleGraph.dist_self, if_pos (by omega)]
+    · subst hv
+      rw [if_pos rfl, N.keyN_root]
+      exact ⟨le_rfl, Nat.zero_le _, fun _ => rfl⟩
     rw [if_neg hv]
-    have hval : ∀ u, (if N.G.dist r u ≤ t then N.G.dist r u else n) ≤ n := fun u => by
-      split_ifs with h
-      · exact (dist_lt_n N hG r u).le
-      · exact le_rfl
+    have hfit' : ∀ u, relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+        (fun x w => x + wtS sp v w) (keyF r v)) t u 0 + wtS sp u v < 2 ^ B := fun u => by
+      have h1 := (ih u).2.1
+      have h2 := wtS_le sp u v
+      have : n * (n + 1) + (n + 1) = (n + 1) * (n + 1) := by ring
+      omega
     have hS : {x | ∃ u, (if N.G.Adj u v then some (ofMsg (toMsg B (relaxSt B N.G (fun v =>
-        passIn (if v = r then 0 else n) (fun x _ => x) (depF r v)) t u 0))) else none) = some x} =
-        {x | ∃ u, N.G.Adj u v ∧ (if N.G.dist r u ≤ t then N.G.dist r u else n) = x} := by
+        passIn (if v = r then 0 else n * (n + 1)) (fun x w => x + wtS sp v w) (keyF r v)) t u 0 +
+          wtS sp u v))) else none) = some x} =
+        {x | ∃ u, N.G.Adj u v ∧ relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+          (fun x w => x + wtS sp v w) (keyF r v)) t u 0 + wtS sp u v = x} := by
       ext x
       simp only [Set.mem_setOf_eq]
       constructor
       · rintro ⟨u, hu⟩
         by_cases ha : N.G.Adj u v
-        · rw [if_pos ha, ih u, ofMsg_toMsg (lt_of_le_of_lt (hval u) hn)] at hu
+        · rw [if_pos ha, ofMsg_toMsg (hfit' u)] at hu
           exact ⟨u, ha, Option.some.inj hu⟩
         · rw [if_neg ha] at hu
           exact absurd hu (by simp)
       · rintro ⟨u, ha, rfl⟩
         refine ⟨u, ?_⟩
-        rw [if_pos ha, ih u, ofMsg_toMsg (lt_of_le_of_lt (hval u) hn)]
-    have hpa : N.G.Adj (N.parN r v) v := (N.parN_adj hG hv).symm
-    have hpd := N.parN_dist hG hv
-    have hlow : ∀ u, N.G.Adj u v → N.G.dist r v ≤ N.G.dist r u + 1 := fun u hu => by
-      have h1 : N.G.dist r v ≤ N.G.dist r u + N.G.dist u v := hG.dist_triangle
-      rw [SimpleGraph.dist_eq_one_iff_adj.2 hu] at h1
-      exact h1
-    have hltv := dist_lt_n N hG r v
-    by_cases hd : N.G.dist r v ≤ t + 1
-    · rw [if_pos hd]
-      have hmem : N.G.dist r (N.parN r v) ∈
-          {x | ∃ u, N.G.Adj u v ∧ (if N.G.dist r u ≤ t then N.G.dist r u else n) = x} :=
-        ⟨_, hpa, if_pos (by omega)⟩
-      have hinf : sInf {x | ∃ u, N.G.Adj u v ∧ (if N.G.dist r u ≤ t then N.G.dist r u else n) = x} =
-          N.G.dist r (N.parN r v) := by
-        refine le_antisymm (Nat.sInf_le hmem) (le_csInf ⟨_, hmem⟩ ?_)
-        rintro x ⟨u, hu, rfl⟩
-        have := hlow u hu
-        split_ifs <;> omega
-      refine (congrArg (fun S => min n (1 + sInf S)) hS).trans ?_
-      beta_reduce
-      rw [hinf]
+        rw [if_pos ha, ofMsg_toMsg (hfit' u)]
+    unfold minRcv
+    rw [hS]
+    have hpa : N.G.Adj (N.parN sp r v) v := (N.parN_adj hG hv).symm
+    have hmem : relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+        (fun x w => x + wtS sp v w) (keyF r v)) t (N.parN sp r v) 0 + wtS sp (N.parN sp r v) v ∈
+        {x | ∃ u, N.G.Adj u v ∧ relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1))
+          (fun x w => x + wtS sp v w) (keyF r v)) t u 0 + wtS sp u v = x} := ⟨_, hpa, rfl⟩
+    have hlow : N.keyN sp r v ≤ sInf {x | ∃ u, N.G.Adj u v ∧ relaxSt B N.G (fun v =>
+        passIn (if v = r then 0 else n * (n + 1)) (fun x w => x + wtS sp v w) (keyF r v)) t u 0 +
+          wtS sp u v = x} := by
+      refine le_csInf ⟨_, hmem⟩ ?_
+      rintro x ⟨u, hu, rfl⟩
+      have h1 := N.keyN_le_adj sp (r := r) hG hu
+      have h2 := (ih u).1
       omega
-    · rw [if_neg hd]
-      have hmem : n ∈ {x | ∃ u, N.G.Adj u v ∧ (if N.G.dist r u ≤ t then N.G.dist r u else n) = x} :=
-        ⟨_, hpa, if_neg (by omega)⟩
-      have hinf : sInf {x | ∃ u, N.G.Adj u v ∧ (if N.G.dist r u ≤ t then N.G.dist r u else n) = x} = n := by
-        refine le_antisymm (Nat.sInf_le hmem) (le_csInf ⟨_, hmem⟩ ?_)
-        rintro x ⟨u, hu, rfl⟩
-        have := hlow u hu
-        rw [if_neg (by omega)]
-      refine (congrArg (fun S => min n (1 + sInf S)) hS).trans ?_
-      beta_reduce
-      rw [hinf]
-      omega
+    refine ⟨le_min (N.keyN_lt sp hG v).le hlow, min_le_left _ _, fun hd => ?_⟩
+    have hdp := N.parN_dist hG (sp := sp) hv
+    have hp := (ih (N.parN sp r v)).2.2 (by omega)
+    have hle := Nat.sInf_le hmem
+    rw [hp, N.parN_key hG hv] at hle
+    exact le_antisymm ((min_le_right _ _).trans hle) (le_min (N.keyN_lt sp hG v).le hlow)
+
+include hG in
+theorem dist_lt_n (r v : Fin n) : N.G.dist r v < n := N.dist_lt_card hG r v
 
 end Dep
 
 /-- The parent of a node from its memory. -/
 noncomputable def parR (rl : List (Fin n)) (v : Fin n) (m : Mem) : Fin n :=
-  Net.parLoc v (Finset.univ.filter fun u => u ∈ rl ∧ m 1 (u + 1) + 1 = m 1 0)
+  Net.parLoc v (Finset.univ.filter fun u => u ∈ rl ∧ m 1 (u + 1) = m 1 0)
 
 /-- The parent of a neighbour from the memory of a node. -/
 def nparL (m : Mem) (u : Fin n) : ℕ := m 2 (u + 1)
@@ -208,8 +211,8 @@ noncomputable def numFL (δ jUp jDown : ℕ) (r : Fin n) (rl : List (Fin n)) (v 
 open Classical in
 /-- The position of a dart of a node on the tour through all darts, from the memory. -/
 noncomputable def numPL (r : Fin n) (rl : List (Fin n)) (v : Fin n) (m : Mem) (y : Fin n × Bool) : ℕ :=
-  if isC0L v m y then numFL 1 4 6 r rl v m ((rotV rl)⁻¹ y) + m 1 0 + 1
-  else numFL 1 4 6 r rl v m y + m 1 0
+  if isC0L v m y then numFL 1 4 6 r rl v m ((rotV rl)⁻¹ y) + (m 1 0 / (n + 1) + m 1 0 % (n + 1)) + 1
+  else numFL 1 4 6 r rl v m y + (m 1 0 / (n + 1) + m 1 0 % (n + 1))
 
 /-- The number of the reverse of a dart, from the pair received from its head. -/
 def revR (k : ℕ) (m : Mem) (y : Fin n × Bool) : ℕ :=
@@ -264,9 +267,9 @@ theorem fst_rot_inv (y : N.G.Dart × Bool) : (N.toRot.double.rot⁻¹ y).1.fst =
   rw [h2] at h3
   exact h3.symm
 
-theorem parR_eq {v : Fin n} {m : Mem} (h0 : m 1 0 = N.G.dist r v)
-    (h1 : ∀ u, N.G.Adj v u → m 1 (u + 1) = N.G.dist r u) :
-    parR (N.rotList v) v m = N.parN r v := by
+theorem parR_eq {v : Fin n} {m : Mem} (h0 : m 1 0 = N.keyN sp r v)
+    (h1 : ∀ u, N.G.Adj v u → m 1 (u + 1) = N.keyN sp r u + wtS sp u v) :
+    parR (N.rotList v) v m = N.parN sp r v := by
   unfold parR Net.parN Net.parSet
   congr 1
   ext u
@@ -279,42 +282,42 @@ theorem parR_eq {v : Fin n} {m : Mem} (h0 : m 1 0 = N.G.dist r v)
     rw [h1 u h2, h0]
     exact ⟨h2, h3⟩
 
-theorem loc_c1 {v : Fin n} (hv : v ≠ r) : N.locN ((N.treeN hG r d₀).c1 v) = (N.parN r v, true) := by
+theorem loc_c1 {v : Fin n} (hv : v ≠ r) : N.locN ((N.treeN hG sp r d₀).c1 v) = (N.parN sp r v, true) := by
   obtain ⟨-, h2, h3⟩ := (N.treeN_c1_iff hG d₀ hv _).1 rfl
   exact Prod.ext h2 h3
 
-theorem loc_r0 {v : Fin n} (hv : v ≠ r) : N.locN ((N.treeN hG r d₀).r0 v) = (N.parN r v, false) := by
+theorem loc_r0 {v : Fin n} (hv : v ≠ r) : N.locN ((N.treeN hG sp r d₀).r0 v) = (N.parN sp r v, false) := by
   obtain ⟨-, h2, h3⟩ := (N.treeN_r0_iff hG d₀ hv _).1 rfl
   exact Prod.ext h2 h3
 
-theorem loc_c0 {v : Fin n} (hv : v ≠ r) : N.locN ((N.treeN hG r d₀).c0 v) = (v, false) := by
+theorem loc_c0 {v : Fin n} (hv : v ≠ r) : N.locN ((N.treeN hG sp r d₀).c0 v) = (v, false) := by
   obtain ⟨-, h2, h3⟩ := (N.treeN_c0_iff hG d₀ hv _).1 rfl
   exact Prod.ext h2 h3
 
-theorem fst_c1 {v : Fin n} (hv : v ≠ r) : ((N.treeN hG r d₀).c1 v).1.fst = v :=
+theorem fst_c1 {v : Fin n} (hv : v ≠ r) : ((N.treeN hG sp r d₀).c1 v).1.fst = v :=
   ((N.treeN_c1_iff hG d₀ hv _).1 rfl).1
 
-theorem fst_r0 {v : Fin n} (hv : v ≠ r) : ((N.treeN hG r d₀).r0 v).1.fst = v :=
+theorem fst_r0 {v : Fin n} (hv : v ≠ r) : ((N.treeN hG sp r d₀).r0 v).1.fst = v :=
   ((N.treeN_r0_iff hG d₀ hv _).1 rfl).1
 
-theorem fst_c0 {v : Fin n} (hv : v ≠ r) : ((N.treeN hG r d₀).c0 v).1.fst = N.parN r v :=
+theorem fst_c0 {v : Fin n} (hv : v ≠ r) : ((N.treeN hG sp r d₀).c0 v).1.fst = N.parN sp r v :=
   ((N.treeN_c0_iff hG d₀ hv _).1 rfl).1
 
-theorem treeN_par {v : Fin n} (hv : v ≠ r) : (N.treeN hG r d₀).par v = N.parN r v := by
-  have := (N.treeN hG r d₀).vertM_c0 v
+theorem treeN_par {v : Fin n} (hv : v ≠ r) : (N.treeN hG sp r d₀).par v = N.parN sp r v := by
+  have := (N.treeN hG sp r d₀).vertM_c0 v
   rw [N.treeN_vertM, fst_c0 hG hv] at this
   exact this.symm
 
 section Passes
 
-variable (mem : Fin n → Mem) (hpar : ∀ v, parR (N.rotList v) v (mem v) = N.parN r v)
-  (hnp : ∀ v u, N.G.Adj u v → nparL (mem v) u = N.parN r u)
+variable (mem : Fin n → Mem) (hpar : ∀ v, parR (N.rotList v) v (mem v) = N.parN sp r v)
+  (hnp : ∀ v u, N.G.Adj u v → nparL (mem v) u = N.parN sp r u)
 
 
 include hpar hnp in
 /-- A dart at a node is a dart to a child if and only if the node sees that from its memory. -/
 theorem isC0L_iff {v : Fin n} {y : N.G.Dart × Bool} (hy : y.1.fst = v) :
-    isC0L v (mem v) (N.locN y) ↔ (N.treeN hG r d₀).IsC0 y := by
+    isC0L v (mem v) (N.locN y) ↔ (N.treeN hG sp r d₀).IsC0 y := by
   rw [N.isC0_iff hG d₀]
   unfold isC0L
   have hadj : N.G.Adj y.1.snd v := by
@@ -326,10 +329,10 @@ theorem isC0L_iff {v : Fin n} {y : N.G.Dart × Bool} (hy : y.1.fst = v) :
 
 include hpar hnp in
 /-- **The pass up.** -/
-theorem up_spec (δ : ℕ) (hfit : ∀ v, (N.treeN hG r d₀).upS δ v < 2 ^ B) :
-    ∀ k tt (v : Fin n), (N.treeN hG r d₀).depBd - (N.treeN hG r d₀).dep v = k → k < tt →
+theorem up_spec (δ : ℕ) (hfit : ∀ v, (N.treeN hG sp r d₀).upS δ v < 2 ^ B) :
+    ∀ k tt (v : Fin n), (N.treeN hG sp r d₀).depBd - (N.treeN hG sp r d₀).dep v = k → k < tt →
       relaxSt B N.G (fun v => passIn 0 (fun x _ => x) (upF δ r (N.rotList v) v (mem v))) tt v 0 =
-        (N.treeN hG r d₀).upS δ v := by
+        (N.treeN hG sp r d₀).upS δ v := by
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
@@ -338,78 +341,78 @@ theorem up_spec (δ : ℕ) (hfit : ∀ v, (N.treeN hG r d₀).upS δ v < 2 ^ B) 
     rw [pass_zero]
     by_cases hv : v = r
     · rw [upF_root hv, hv]
-      exact (upS_root (N.treeN hG r d₀) δ).symm
-    rw [upF_ne hv, upS_eq (t := N.treeN hG r d₀) δ hv]
+      exact (upS_root (N.treeN hG sp r d₀) δ).symm
+    rw [upF_ne hv, upS_eq (t := N.treeN hG sp r d₀) δ hv]
     congr 1
     rw [hpar v, ← loc_c1 hG hv, ← loc_r0 hG hv,
-      offBy_transport (b := (N.treeN hG r d₀).c1 v) (N.loc_hyp (fst_c1 hG hv))
+      offBy_transport (b := (N.treeN hG sp r d₀).c1 v) (N.loc_hyp (fst_c1 hG hv))
         (N.loc_inj (fst_c1 hG hv) (fst_r0 hG hv))]
     refine offBy_congr fun y hy => ?_
     have hyf : y.1.fst = v := by
       rw [N.fst_of_fconnect hy, fst_c1 hG hv]
     show incR δ v (mem v) _ (N.locN y) = _
-    by_cases hC : (N.treeN hG r d₀).IsC0 y
+    by_cases hC : (N.treeN hG sp r d₀).IsC0 y
     · rw [incR_pos ((isC0L_iff hG mem hpar hnp hyf).2 hC)]
       obtain ⟨u, hu, rfl⟩ := hC
       have hu' : u ≠ r := hu
       rw [incOf_c0 _ _ hu, loc_c0 hG hu']
       have hadj : N.G.Adj u v := by
-        have := ((N.treeN hG r d₀).c0 u).1.adj
+        have := ((N.treeN hG sp r d₀).c0 u).1.adj
         rw [hyf] at this
-        have h2 : ((N.treeN hG r d₀).c0 u).1.snd = u := ((N.treeN_c0_iff hG d₀ hu' _).1 rfl).2.1
+        have h2 : ((N.treeN hG sp r d₀).c0 u).1.snd = u := ((N.treeN_c0_iff hG d₀ hu' _).1 rfl).2.1
         rw [h2] at this
         exact this.symm
       show Option.getD (if N.G.Adj u v then _ else _) 0 = _
       rw [if_pos hadj]
-      have hd := dep_of_walk (t := N.treeN hG r d₀) hv hy rfl hu
-      have hb := dep_le_depBd (t := N.treeN hG r d₀) u
+      have hd := dep_of_walk (t := N.treeN hG sp r d₀) hv hy rfl hu
+      have hb := dep_le_depBd (t := N.treeN hG sp r d₀) u
       have hval := ih _ (by omega) tt' u rfl (by omega)
       show ofMsg (toMsg B (relaxSt B N.G _ tt' u 0)) = _
       rw [hval, ofMsg_toMsg (hfit u)]
     · rw [incR_neg (fun h => hC ((isC0L_iff hG mem hpar hnp hyf).1 h)), incOf_not hC]
 
-variable {δ jUp : ℕ} (hup : ∀ v u, N.G.Adj u v → mem v jUp (u + 1) = (N.treeN hG r d₀).upS δ u)
+variable {δ jUp : ℕ} (hup : ∀ v u, N.G.Adj u v → mem v jUp (u + 1) = (N.treeN hG sp r d₀).upS δ u)
   (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r)
 
 include hpar hd₀ hhd in
 theorem loc_base (v : Fin n) :
-    N.locN ((N.treeN hG r d₀).base (d₀, true) v) = baseL r (N.rotList v) v (mem v) := by
+    N.locN ((N.treeN hG sp r d₀).base (d₀, true) v) = baseL r (N.rotList v) v (mem v) := by
   unfold base baseL
   by_cases hv : v = r
-  · have hv' : v = (N.treeN hG r d₀).root := hv
+  · have hv' : v = (N.treeN hG sp r d₀).root := hv
     rw [if_pos hv', if_pos hv, hv]
     exact Prod.ext hhd rfl
-  · have hv' : ¬ v = (N.treeN hG r d₀).root := hv
+  · have hv' : ¬ v = (N.treeN hG sp r d₀).root := hv
     rw [if_neg hv', if_neg hv, hpar v]
     exact loc_c1 hG hv
 
 include hd₀ in
-theorem fst_base (v : Fin n) : ((N.treeN hG r d₀).base (d₀, true) v).1.fst = v := by
-  have h0 : (N.treeN hG r d₀).vertM (d₀, true) = (N.treeN hG r d₀).root := hd₀
+theorem fst_base (v : Fin n) : ((N.treeN hG sp r d₀).base (d₀, true) v).1.fst = v := by
+  have h0 : (N.treeN hG sp r d₀).vertM (d₀, true) = (N.treeN hG sp r d₀).root := hd₀
   exact vertM_base h0 v
 
 include hpar hnp hup hd₀ hhd in
 /-- The sums along the rotation at a node, from its memory. -/
 theorem offBy_loc {v : Fin n} {y : N.G.Dart × Bool} (hy : y.1.fst = v) :
     offBy (rotV (N.rotList v)) (incL δ jUp v (mem v)) (baseL r (N.rotList v) v (mem v)) (N.locN y) =
-      offBy N.toRot.double.rot ((N.treeN hG r d₀).incOf δ ((N.treeN hG r d₀).upS δ))
-        ((N.treeN hG r d₀).base (d₀, true) v) y := by
+      offBy N.toRot.double.rot ((N.treeN hG sp r d₀).incOf δ ((N.treeN hG sp r d₀).upS δ))
+        ((N.treeN hG sp r d₀).base (d₀, true) v) y := by
   rw [← loc_base hG mem hpar hd₀ hhd, offBy_transport
-    (b := (N.treeN hG r d₀).base (d₀, true) v) (N.loc_hyp (fst_base hG hd₀ v))
+    (b := (N.treeN hG sp r d₀).base (d₀, true) v) (N.loc_hyp (fst_base hG hd₀ v))
     (N.loc_inj (fst_base hG hd₀ v) hy)]
   refine offBy_congr fun w hw => ?_
   have hwf : w.1.fst = v := by
     rw [N.fst_of_fconnect hw, fst_base hG hd₀]
   show incL δ jUp v (mem v) (N.locN w) = _
-  by_cases hC : (N.treeN hG r d₀).IsC0 w
+  by_cases hC : (N.treeN hG sp r d₀).IsC0 w
   · rw [incL_pos ((isC0L_iff hG mem hpar hnp hwf).2 hC)]
     obtain ⟨u, hu, rfl⟩ := hC
     have hu' : u ≠ r := hu
     rw [incOf_c0 _ _ hu, loc_c0 hG hu']
     have hadj : N.G.Adj u v := by
-      have := ((N.treeN hG r d₀).c0 u).1.adj
+      have := ((N.treeN hG sp r d₀).c0 u).1.adj
       rw [hwf] at this
-      have h2 : ((N.treeN hG r d₀).c0 u).1.snd = u := ((N.treeN_c0_iff hG d₀ hu' _).1 rfl).2.1
+      have h2 : ((N.treeN hG sp r d₀).c0 u).1.snd = u := ((N.treeN_c0_iff hG d₀ hu' _).1 rfl).2.1
       rw [h2] at this
       exact this.symm
     exact hup v u hadj
@@ -417,10 +420,10 @@ theorem offBy_loc {v : Fin n} {y : N.G.Dart × Bool} (hy : y.1.fst = v) :
 
 include hpar hnp hup hd₀ hhd in
 /-- **The pass down.** -/
-theorem down_spec (hfit : ∀ v, (N.treeN hG r d₀).downS δ (d₀, true) v < 2 ^ B) :
-    ∀ k tt (v : Fin n), (N.treeN hG r d₀).dep v = k → k < tt →
+theorem down_spec (hfit : ∀ v, (N.treeN hG sp r d₀).downS δ (d₀, true) v < 2 ^ B) :
+    ∀ k tt (v : Fin n), (N.treeN hG sp r d₀).dep v = k → k < tt →
       relaxSt B N.G (fun v => passIn 0 (downM δ jUp r (N.rotList v) v (mem v))
-        (downF r (N.rotList v) v (mem v))) tt v 0 = (N.treeN hG r d₀).downS δ (d₀, true) v := by
+        (downF r (N.rotList v) v (mem v))) tt v 0 = (N.treeN hG sp r d₀).downS δ (d₀, true) v := by
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
@@ -429,41 +432,41 @@ theorem down_spec (hfit : ∀ v, (N.treeN hG r d₀).downS δ (d₀, true) v < 2
     rw [pass_zero]
     by_cases hv : v = r
     · rw [downF_root hv, hv]
-      exact (downS_root (t := N.treeN hG r d₀) δ (d₀, true)).symm
-    rw [downF_ne hv, hpar v, downS_eq (t := N.treeN hG r d₀) δ (d₀, true) hv]
-    have hadj : N.G.Adj (N.parN r v) v := (N.parN_adj hG hv).symm
-    show Option.getD (if N.G.Adj (N.parN r v) v then _ else _) 0 = _
+      exact (downS_root (t := N.treeN hG sp r d₀) δ (d₀, true)).symm
+    rw [downF_ne hv, hpar v, downS_eq (t := N.treeN hG sp r d₀) δ (d₀, true) hv]
+    have hadj : N.G.Adj (N.parN sp r v) v := (N.parN_adj hG hv).symm
+    show Option.getD (if N.G.Adj (N.parN sp r v) v then _ else _) 0 = _
     rw [if_pos hadj]
-    have hdp := (N.treeN hG r d₀).dep_par_lt hv
+    have hdp := (N.treeN hG sp r d₀).dep_par_lt hv
     rw [treeN_par hG hv] at hdp ⊢
-    rw [ih _ (by omega) tt' (N.parN r v) rfl (by omega)]
-    have hnpv : nparL (mem (N.parN r v)) v = (N.parN r v : ℕ) := by
+    rw [ih _ (by omega) tt' (N.parN sp r v) rfl (by omega)]
+    have hnpv : nparL (mem (N.parN sp r v)) v = (N.parN sp r v : ℕ) := by
       rw [hnp _ _ (N.parN_adj hG hv)]
-    have hfy : (N.toRot.double.rot⁻¹ ((N.treeN hG r d₀).c0 v)).1.fst = N.parN r v := by
+    have hfy : (N.toRot.double.rot⁻¹ ((N.treeN hG sp r d₀).c0 v)).1.fst = N.parN sp r v := by
       rw [fst_rot_inv, fst_c0 hG hv]
-    have hval : downM δ jUp r (N.rotList (N.parN r v)) (N.parN r v) (mem (N.parN r v))
-        ((N.treeN hG r d₀).downS δ (d₀, true) (N.parN r v)) v =
-        (N.treeN hG r d₀).downS δ (d₀, true) (N.parN r v) +
-          offBy N.toRot.double.rot ((N.treeN hG r d₀).incOf δ ((N.treeN hG r d₀).upS δ))
-            ((N.treeN hG r d₀).base (d₀, true) (N.parN r v))
-            (N.toRot.double.rot⁻¹ ((N.treeN hG r d₀).c0 v)) + 1 := by
+    have hval : downM δ jUp r (N.rotList (N.parN sp r v)) (N.parN sp r v) (mem (N.parN sp r v))
+        ((N.treeN hG sp r d₀).downS δ (d₀, true) (N.parN sp r v)) v =
+        (N.treeN hG sp r d₀).downS δ (d₀, true) (N.parN sp r v) +
+          offBy N.toRot.double.rot ((N.treeN hG sp r d₀).incOf δ ((N.treeN hG sp r d₀).upS δ))
+            ((N.treeN hG sp r d₀).base (d₀, true) (N.parN sp r v))
+            (N.toRot.double.rot⁻¹ ((N.treeN hG sp r d₀).c0 v)) + 1 := by
       unfold downM
       rw [if_pos hnpv, ← offBy_loc hG mem hpar hnp hup hd₀ hhd hfy, loc_rot_inv, fst_c0 hG hv, loc_c0 hG hv]
     show ofMsg (toMsg B _) = _
     rw [hval]
     have hlt := hfit v
-    rw [downS_eq (t := N.treeN hG r d₀) δ (d₀, true) hv, treeN_par hG hv] at hlt
+    rw [downS_eq (t := N.treeN hG sp r d₀) δ (d₀, true) hv, treeN_par hG hv] at hlt
     rw [ofMsg_toMsg hlt]
 
 /-- The node sees the number of a dart on the first tour. -/
-theorem numFL_eq {jDown : ℕ} {v : Fin n} (hdown : mem v jDown 0 = (N.treeN hG r d₀).downS δ (d₀, true) v)
+theorem numFL_eq {jDown : ℕ} {v : Fin n} (hdown : mem v jDown 0 = (N.treeN hG sp r d₀).downS δ (d₀, true) v)
     {y : N.G.Dart × Bool} (hy : y.1.fst = v)
-    (hpar : ∀ v, parR (N.rotList v) v (mem v) = N.parN r v)
-    (hnp : ∀ v u, N.G.Adj u v → nparL (mem v) u = N.parN r u)
-    (hup : ∀ v u, N.G.Adj u v → mem v jUp (u + 1) = (N.treeN hG r d₀).upS δ u)
+    (hpar : ∀ v, parR (N.rotList v) v (mem v) = N.parN sp r v)
+    (hnp : ∀ v u, N.G.Adj u v → nparL (mem v) u = N.parN sp r u)
+    (hup : ∀ v u, N.G.Adj u v → mem v jUp (u + 1) = (N.treeN hG sp r d₀).upS δ u)
     (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) :
     numFL δ jUp jDown r (N.rotList v) v (mem v) (N.locN y) =
-      (N.treeN hG r d₀).numF δ (d₀, true) y := by
+      (N.treeN hG sp r d₀).numF δ (d₀, true) y := by
   unfold numFL numF
   rw [hdown, offBy_loc hG mem hpar hnp hup hd₀ hhd hy, N.treeN_vertM, hy]
 
@@ -527,10 +530,11 @@ theorem le_two_mul_add (n : ℕ) : n ≤ 2 * n * n + 2 := by
   nlinarith [Nat.le_mul_self n]
 
 /-- What the constant phases of a run compute. -/
-structure ConstRun (N : Net (Fin n)) (B Tr : ℕ) (r : Fin n) (mem : ℕ → Fin n → Mem) : Prop where
+structure ConstRun (N : Net (Fin n)) (B Tr : ℕ) (sp : Fin n → Fin n → Bool) (r : Fin n) (mem : ℕ → Fin n → Mem) :
+    Prop where
   stable : ∀ {j k}, j < k → ∀ v, mem k v j = mem (j + 1) v j
   hDep : ∀ v, mem 2 v 1 = relaxSt B N.G
-    (fun v => passIn (if v = r then 0 else n) (fun x _ => x) (depF r v)) Tr v
+    (fun v => passIn (if v = r then 0 else n * (n + 1)) (fun x w => x + wtS sp v w) (keyF r v)) Tr v
   hPar : ∀ v, mem 3 v 2 = relaxSt B N.G
     (fun v => passIn 0 (fun _ _ => (parR (N.rotList v) v (mem 2 v) : ℕ)) (fun _ => 0)) Tr v
   hUpF : ∀ v, mem 4 v 3 = relaxSt B N.G
@@ -549,63 +553,64 @@ structure ConstRun (N : Net (Fin n)) (B Tr : ℕ) (r : Fin n) (mem : ℕ → Fin
     (fun v => passIn 0 (fun _ w => revM (numPL r (N.rotList v) v (mem 9 v)) w) (fun _ => 0)) Tr v
 
 /-- The memory of a node after the constant phases. -/
-structure ConstAt (N : Net (Fin n)) (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart) (m : Mem) (v : Fin n) :
+structure ConstAt (N : Net (Fin n)) (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart)
+    (m : Mem) (v : Fin n) :
     Prop where
-  dep0 : m 1 0 = N.G.dist r v
-  dep1 : ∀ u, N.G.Adj v u → m 1 (u + 1) = N.G.dist r u
-  par1 : ∀ u, N.G.Adj u v → m 2 (u + 1) = N.parN r u
-  upF1 : ∀ u, N.G.Adj u v → m 3 (u + 1) = (N.treeN hG r d₀).upS 0 u
-  upU1 : ∀ u, N.G.Adj u v → m 4 (u + 1) = (N.treeN hG r d₀).upS 1 u
-  downF0 : m 5 0 = (N.treeN hG r d₀).downS 0 (d₀, true) v
-  downU0 : m 6 0 = (N.treeN hG r d₀).downS 1 (d₀, true) v
+  dep0 : m 1 0 = N.keyN sp r v
+  dep1 : ∀ u, N.G.Adj v u → m 1 (u + 1) = N.keyN sp r u + wtS sp u v
+  par1 : ∀ u, N.G.Adj u v → m 2 (u + 1) = N.parN sp r u
+  upF1 : ∀ u, N.G.Adj u v → m 3 (u + 1) = (N.treeN hG sp r d₀).upS 0 u
+  upU1 : ∀ u, N.G.Adj u v → m 4 (u + 1) = (N.treeN hG sp r d₀).upS 1 u
+  downF0 : m 5 0 = (N.treeN hG sp r d₀).downS 0 (d₀, true) v
+  downU0 : m 6 0 = (N.treeN hG sp r d₀).downS 1 (d₀, true) v
   revF : ∀ z : N.G.Dart × Bool, z.1.fst = v → revR 7 m (N.locN z) =
-    (N.treeN hG r d₀).phi ((N.treeN hG r d₀).marks {(d₀, true)}) (d₀, true) (N.toRot.double.rev z)
+    (N.treeN hG sp r d₀).phi ((N.treeN hG sp r d₀).marks {(d₀, true)}) (d₀, true) (N.toRot.double.rev z)
   revU : ∀ z : N.G.Dart × Bool, z.1.fst = v → revR 8 m (N.locN z) =
-    (N.treeN hG r d₀).phi Finset.univ (d₀, true) (N.toRot.double.rev z)
+    (N.treeN hG sp r d₀).phi Finset.univ (d₀, true) (N.toRot.double.rev z)
   revP : ∀ z : N.G.Dart × Bool, z.1.fst = v → revR 9 m (N.locN z) =
-    pos ((N.treeN hG r d₀).tau (d₀, true)) (d₀, true) (N.toRot.double.rev z)
+    pos ((N.treeN hG sp r d₀).tau (d₀, true)) (d₀, true) (N.toRot.double.rev z)
 
 section Numbers
 
 variable (M : Fin n → Mem) (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r)
   (hR : N.toRot.Planar) (hc : N.toRot.Connected)
-  (hpM : ∀ v, parR (N.rotList v) v (M v) = N.parN r v)
-  (hnM : ∀ v u, N.G.Adj u v → nparL (M v) u = N.parN r u)
+  (hpM : ∀ v, parR (N.rotList v) v (M v) = N.parN sp r v)
+  (hnM : ∀ v u, N.G.Adj u v → nparL (M v) u = N.parN sp r u)
 
 include hd₀ hhd hR hc hpM hnM in
 /-- The node sees the number of a dart on the first tour counting the marks. -/
-theorem numF0_eq (hup : ∀ v u, N.G.Adj u v → M v 3 (u + 1) = (N.treeN hG r d₀).upS 0 u)
-    (hdown : ∀ v, M v 5 0 = (N.treeN hG r d₀).downS 0 (d₀, true) v) {v : Fin n} {z : N.G.Dart × Bool}
+theorem numF0_eq (hup : ∀ v u, N.G.Adj u v → M v 3 (u + 1) = (N.treeN hG sp r d₀).upS 0 u)
+    (hdown : ∀ v, M v 5 0 = (N.treeN hG sp r d₀).downS 0 (d₀, true) v) {v : Fin n} {z : N.G.Dart × Bool}
     (hz : z.1.fst = v) : numFL 0 3 5 r (N.rotList v) v (M v) (N.locN z) =
-      (N.treeN hG r d₀).phi ((N.treeN hG r d₀).marks {(d₀, true)}) (d₀, true) z := by
-  have h₀ : (N.treeN hG r d₀).vertM (d₀, true) = (N.treeN hG r d₀).root := hd₀
+      (N.treeN hG sp r d₀).phi ((N.treeN hG sp r d₀).marks {(d₀, true)}) (d₀, true) z := by
+  have h₀ : (N.treeN hG sp r d₀).vertM (d₀, true) = (N.treeN hG sp r d₀).root := hd₀
   refine (numFL_eq hG M (hdown v) hz hpM hnM hup hd₀ hhd).trans ?_
   exact phi_eq h₀ rfl (isLevel_singleton h₀ rfl) hR hc (fun y hy => if_pos hy) (fun y hy => if_neg hy) z
 
 include hd₀ hhd hR hc hpM hnM in
 /-- The node sees the position of a dart on the first tour. -/
-theorem numF1_eq (hup : ∀ v u, N.G.Adj u v → M v 4 (u + 1) = (N.treeN hG r d₀).upS 1 u)
-    (hdown : ∀ v, M v 6 0 = (N.treeN hG r d₀).downS 1 (d₀, true) v) {v : Fin n} {z : N.G.Dart × Bool}
+theorem numF1_eq (hup : ∀ v u, N.G.Adj u v → M v 4 (u + 1) = (N.treeN hG sp r d₀).upS 1 u)
+    (hdown : ∀ v, M v 6 0 = (N.treeN hG sp r d₀).downS 1 (d₀, true) v) {v : Fin n} {z : N.G.Dart × Bool}
     (hz : z.1.fst = v) : numFL 1 4 6 r (N.rotList v) v (M v) (N.locN z) =
-      (N.treeN hG r d₀).phi Finset.univ (d₀, true) z := by
-  have h₀ : (N.treeN hG r d₀).vertM (d₀, true) = (N.treeN hG r d₀).root := hd₀
+      (N.treeN hG sp r d₀).phi Finset.univ (d₀, true) z := by
+  have h₀ : (N.treeN hG sp r d₀).vertM (d₀, true) = (N.treeN hG sp r d₀).root := hd₀
   refine (numFL_eq hG M (hdown v) hz hpM hnM hup hd₀ hhd).trans ?_
   exact phi_eq h₀ rfl (isLevel_singleton h₀ rfl) hR hc (fun y _ => if_pos (Finset.mem_univ y))
     (fun y _ => if_pos (Finset.mem_univ y)) z
 
 include hd₀ hhd hR hc hpM hnM in
 /-- The node sees the position of a dart on the tour through all darts. -/
-theorem numPL_eq (hdep : ∀ v, M v 1 0 = N.G.dist r v)
-    (hup : ∀ v u, N.G.Adj u v → M v 4 (u + 1) = (N.treeN hG r d₀).upS 1 u)
-    (hdown : ∀ v, M v 6 0 = (N.treeN hG r d₀).downS 1 (d₀, true) v) {v : Fin n} {z : N.G.Dart × Bool}
+theorem numPL_eq (hdep : ∀ v, M v 1 0 = N.keyN sp r v)
+    (hup : ∀ v u, N.G.Adj u v → M v 4 (u + 1) = (N.treeN hG sp r d₀).upS 1 u)
+    (hdown : ∀ v, M v 6 0 = (N.treeN hG sp r d₀).downS 1 (d₀, true) v) {v : Fin n} {z : N.G.Dart × Bool}
     (hz : z.1.fst = v) : numPL r (N.rotList v) v (M v) (N.locN z) =
-      pos ((N.treeN hG r d₀).tau (d₀, true)) (d₀, true) z := by
+      pos ((N.treeN hG sp r d₀).tau (d₀, true)) (d₀, true) z := by
   subst hz
-  have h₀ : (N.treeN hG r d₀).vertM (d₀, true) = (N.treeN hG r d₀).root := hd₀
+  have h₀ : (N.treeN hG sp r d₀).vertM (d₀, true) = (N.treeN hG sp r d₀).root := hd₀
   rw [pos_tau_eq h₀ rfl (isLevel_singleton h₀ rfl) hR hc z]
   have hF := fun y hy => numF1_eq (hG := hG) M hd₀ hhd hR hc hpM hnM hup hdown (v := z.1.fst) (z := y) hy
   unfold numPL numP
-  by_cases hC : (N.treeN hG r d₀).IsC0 z
+  by_cases hC : (N.treeN hG sp r d₀).IsC0 z
   · rw [if_pos ((isC0L_iff hG M hpM hnM rfl).2 hC), if_pos hC, ← loc_rot_inv z, hF _ (fst_rot_inv z), hdep]
     rfl
   · rw [if_neg (fun h => hC ((isC0L_iff hG M hpM hnM rfl).1 h)), if_neg hC, hF _ rfl, hdep]
@@ -613,45 +618,55 @@ theorem numPL_eq (hdep : ∀ v, M v 1 0 = N.G.dist r v)
 
 end Numbers
 
+theorem sq_le_two (n : ℕ) : (n + 1) * (n + 1) ≤ 2 * n * n + 2 := by
+  rcases n with _ | k
+  · norm_num
+  · nlinarith [Nat.zero_le (k * k)]
+
 section Run
 
 variable {Tr : ℕ} {mem : ℕ → Fin n → Mem}
 
 include hG in
-theorem dep0_run (h : ConstRun N B (Tr + 1) r mem) (hd : ∀ v, N.G.dist r v + 1 ≤ Tr)
+theorem dep0_run (h : ConstRun N B (Tr + 1) sp r mem) (hd : ∀ v, N.depN sp r v + 1 ≤ Tr)
     (hfit : ∀ x, x ≤ 2 * n * n + 2 → x < 2 ^ B) {k : ℕ} (hk : 2 ≤ k) (v : Fin n) :
-    mem k v 1 0 = N.G.dist r v := by
-  have e : mem k v 1 = _ := (h.stable (by omega) v).trans (h.hDep v)
-  rw [e, dep_spec N hG (hfit n (le_two_mul_add n)), if_pos (by have := hd v; omega)]
-
-include hG in
-theorem dep1_run (h : ConstRun N B (Tr + 1) r mem) (hd : ∀ v, N.G.dist r v + 1 ≤ Tr)
-    (hfit : ∀ x, x ≤ 2 * n * n + 2 → x < 2 ^ B) {k : ℕ} (hk : 2 ≤ k) {v u : Fin n} (hadj : N.G.Adj u v) :
-    mem k v 1 (u + 1) = N.G.dist r u := by
+    mem k v 1 0 = N.keyN sp r v := by
   have e : mem k v 1 = _ := (h.stable (by omega) v).trans (h.hDep v)
   rw [e]
-  have hs : relaxSt B N.G (fun v => passIn (if v = r then 0 else n) (fun x _ => x) (depF r v)) Tr u 0 =
-      N.G.dist r u := by
-    rw [dep_spec N hG (hfit n (le_two_mul_add n)), if_pos (by have := hd u; omega)]
-  have hlt : N.G.dist r u ≤ 2 * n * n + 2 := by
-    have := dist_lt_n N hG r u
-    have := le_two_mul_add n
-    omega
-  refine (pass_nbr N.G _ (fun _ x _ => x) _ Tr hadj ?_).trans hs
-  show relaxSt B N.G _ Tr u 0 < _
-  rw [hs]
-  exact hfit _ hlt
+  exact (key_spec N hG (sp := sp) (r := r) (hfit _ (sq_le_two n)) (Tr + 1) v).2.2 (by have := hd v; omega)
 
 include hG in
-theorem hpar_run (h : ConstRun N B (Tr + 1) r mem) (hd : ∀ v, N.G.dist r v + 1 ≤ Tr)
+theorem dep1_run (h : ConstRun N B (Tr + 1) sp r mem) (hd : ∀ v, N.depN sp r v + 1 ≤ Tr)
+    (hfit : ∀ x, x ≤ 2 * n * n + 2 → x < 2 ^ B) {k : ℕ} (hk : 2 ≤ k) {v u : Fin n} (hadj : N.G.Adj u v) :
+    mem k v 1 (u + 1) = N.keyN sp r u + wtS sp u v := by
+  have e : mem k v 1 = _ := (h.stable (by omega) v).trans (h.hDep v)
+  rw [e]
+  have hs : relaxSt B N.G (fun v => passIn (if v = r then 0 else n * (n + 1)) (fun x w => x + wtS sp v w)
+      (keyF r v)) Tr u 0 = N.keyN sp r u :=
+    (key_spec N hG (sp := sp) (r := r) (hfit _ (sq_le_two n)) Tr u).2.2 (by have := hd u; omega)
+  have hlt : N.keyN sp r u + wtS sp u v ≤ 2 * n * n + 2 := by
+    have h1 := N.keyN_lt sp (r := r) hG u
+    have h2 := wtS_le sp u v
+    have h3 := sq_le_two n
+    have : n * (n + 1) + (n + 1) = (n + 1) * (n + 1) := by ring
+    omega
+  refine (pass_nbr N.G _ (fun u x w => x + wtS sp u w) _ Tr hadj ?_).trans ?_
+  · show relaxSt B N.G _ Tr u 0 + wtS sp u v < _
+    rw [hs]
+    exact hfit _ hlt
+  · show relaxSt B N.G _ Tr u 0 + wtS sp u v = _
+    rw [hs]
+
+include hG in
+theorem hpar_run (h : ConstRun N B (Tr + 1) sp r mem) (hd : ∀ v, N.depN sp r v + 1 ≤ Tr)
     (hfit : ∀ x, x ≤ 2 * n * n + 2 → x < 2 ^ B) {k : ℕ} (hk : 2 ≤ k) (v : Fin n) :
-    parR (N.rotList v) v (mem k v) = N.parN r v :=
+    parR (N.rotList v) v (mem k v) = N.parN sp r v :=
   parR_eq (dep0_run hG h hd hfit hk v) fun u hu => dep1_run hG h hd hfit hk hu.symm
 
 include hG in
-theorem hnp_run (h : ConstRun N B (Tr + 1) r mem) (hd : ∀ v, N.G.dist r v + 1 ≤ Tr)
+theorem hnp_run (h : ConstRun N B (Tr + 1) sp r mem) (hd : ∀ v, N.depN sp r v + 1 ≤ Tr)
     (hfit : ∀ x, x ≤ 2 * n * n + 2 → x < 2 ^ B) {k : ℕ} (hk : 3 ≤ k) (v u : Fin n) (hadj : N.G.Adj u v) :
-    nparL (mem k v) u = N.parN r u := by
+    nparL (mem k v) u = N.parN sp r u := by
   have e : mem k v 2 = _ := (h.stable (by omega) v).trans (h.hPar v)
   unfold nparL
   rw [e]
@@ -664,96 +679,96 @@ theorem hnp_run (h : ConstRun N B (Tr + 1) r mem) (hd : ∀ v, N.G.dist r v + 1 
   rw [hpar_run hG h hd hfit le_rfl u]
 
 /-- The value of a node in a pass up, as received by a neighbour. -/
-theorem up_nbr (M : Fin n → Mem) (hpar : ∀ v, parR (N.rotList v) v (M v) = N.parN r v)
-    (hnp : ∀ v u, N.G.Adj u v → nparL (M v) u = N.parN r u) (δ : ℕ)
-    (hbd : ∀ v, (N.treeN hG r d₀).upS δ v < 2 ^ B) (hd : (N.treeN hG r d₀).depBd < Tr)
+theorem up_nbr (M : Fin n → Mem) (hpar : ∀ v, parR (N.rotList v) v (M v) = N.parN sp r v)
+    (hnp : ∀ v u, N.G.Adj u v → nparL (M v) u = N.parN sp r u) (δ : ℕ)
+    (hbd : ∀ v, (N.treeN hG sp r d₀).upS δ v < 2 ^ B) (hd : (N.treeN hG sp r d₀).depBd < Tr)
     {v u : Fin n} (hadj : N.G.Adj u v) :
     relaxSt B N.G (fun v => passIn 0 (fun x _ => x) (upF δ r (N.rotList v) v (M v))) (Tr + 1) v (u + 1) =
-      (N.treeN hG r d₀).upS δ u := by
+      (N.treeN hG sp r d₀).upS δ u := by
   have hs : relaxSt B N.G (fun v => passIn 0 (fun x _ => x) (upF δ r (N.rotList v) v (M v))) Tr u 0 =
-      (N.treeN hG r d₀).upS δ u := up_spec hG M hpar hnp δ hbd _ Tr u rfl (by omega)
+      (N.treeN hG sp r d₀).upS δ u := up_spec hG M hpar hnp δ hbd _ Tr u rfl (by omega)
   refine (pass_nbr N.G _ (fun _ x _ => x) _ Tr hadj ?_).trans hs
   show relaxSt B N.G _ Tr u 0 < _
   rw [hs]
   exact hbd u
 
 include hG in
-theorem depBd_lt (hd : ∀ v, N.G.dist r v + 1 ≤ Tr) : (N.treeN hG r d₀).depBd < Tr := by
+theorem depBd_lt (hd : ∀ v, N.depN sp r v + 1 ≤ Tr) : (N.treeN hG sp r d₀).depBd < Tr := by
   have h0 := hd r
-  have h1 : (N.treeN hG r d₀).depBd ≤ Tr - 1 := Finset.sup_le fun v _ => by
+  have h1 : (N.treeN hG sp r d₀).depBd ≤ Tr - 1 := Finset.sup_le fun v _ => by
     have := hd v
-    show N.G.dist r v ≤ _
+    show N.depN sp r v ≤ _
     omega
   omega
 
 /-- A run of the constant phases leaves the numbers of the tree in the memories. -/
-theorem constAt_of_run (h : ConstRun N B (Tr + 1) r mem) (hd : ∀ v, N.G.dist r v + 1 ≤ Tr)
+theorem constAt_of_run (h : ConstRun N B (Tr + 1) sp r mem) (hd : ∀ v, N.depN sp r v + 1 ≤ Tr)
     (hfit : ∀ x, x ≤ 2 * n * n + 2 → x < 2 ^ B)
     (hpair : ∀ a b, a ≤ 2 * n * n + 2 → b ≤ 2 * n * n + 2 → Nat.pair a b < 2 ^ B)
     (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) (hR : N.toRot.Planar)
-    (hc : N.toRot.Connected) {k : ℕ} (hk : 10 ≤ k) (v : Fin n) : ConstAt N hG r d₀ (mem k v) v := by
-  have h₀ : (N.treeN hG r d₀).vertM (d₀, true) = (N.treeN hG r d₀).root := hd₀
+    (hc : N.toRot.Connected) {k : ℕ} (hk : 10 ≤ k) (v : Fin n) : ConstAt N hG sp r d₀ (mem k v) v := by
+  have h₀ : (N.treeN hG sp r d₀).vertM (d₀, true) = (N.treeN hG sp r d₀).root := hd₀
   have hL₀ := isLevel_singleton h₀ rfl
   have hcard : ∀ T : Finset (N.G.Dart × Bool), T.card ≤ 2 * n * n := fun T =>
     (Finset.card_le_univ T).trans N.card_le
   have hTr := depBd_lt (d₀ := d₀) hG hd
-  have hP : ∀ {k}, 2 ≤ k → ∀ v, parR (N.rotList v) v (mem k v) = N.parN r v := fun hk =>
+  have hP : ∀ {k}, 2 ≤ k → ∀ v, parR (N.rotList v) v (mem k v) = N.parN sp r v := fun hk =>
     hpar_run hG h hd hfit hk
-  have hQ : ∀ {k}, 3 ≤ k → ∀ v u, N.G.Adj u v → nparL (mem k v) u = N.parN r u := fun hk =>
+  have hQ : ∀ {k}, 3 ≤ k → ∀ v u, N.G.Adj u v → nparL (mem k v) u = N.parN sp r u := fun hk =>
     hnp_run hG h hd hfit hk
-  have hUF : ∀ v, (N.treeN hG r d₀).upS 0 v ≤ 2 * n * n + 2 := fun v =>
+  have hUF : ∀ v, (N.treeN hG sp r d₀).upS 0 v ≤ 2 * n * n + 2 := fun v =>
     (upS_le_card h₀ rfl hL₀ hR hc (fun y hy => if_pos hy) (fun y hy => if_neg hy) v).trans
       (Nat.add_le_add_right (hcard _) 2)
-  have hUU : ∀ v, (N.treeN hG r d₀).upS 1 v ≤ 2 * n * n + 2 := fun v =>
+  have hUU : ∀ v, (N.treeN hG sp r d₀).upS 1 v ≤ 2 * n * n + 2 := fun v =>
     (upS_le_card (T₀ := Finset.univ) h₀ rfl hL₀ hR hc (fun y _ => if_pos (Finset.mem_univ y))
       (fun y _ => if_pos (Finset.mem_univ y)) v).trans (Nat.add_le_add_right (hcard _) 2)
-  have hDF : ∀ v, (N.treeN hG r d₀).downS 0 (d₀, true) v ≤ 2 * n * n + 2 := fun v =>
+  have hDF : ∀ v, (N.treeN hG sp r d₀).downS 0 (d₀, true) v ≤ 2 * n * n + 2 := fun v =>
     (downS_le_card h₀ rfl hL₀ hR hc (fun y hy => if_pos hy) (fun y hy => if_neg hy) v).trans
       ((hcard _).trans (by omega))
-  have hDU : ∀ v, (N.treeN hG r d₀).downS 1 (d₀, true) v ≤ 2 * n * n + 2 := fun v =>
+  have hDU : ∀ v, (N.treeN hG sp r d₀).downS 1 (d₀, true) v ≤ 2 * n * n + 2 := fun v =>
     (downS_le_card (T₀ := Finset.univ) h₀ rfl hL₀ hR hc (fun y _ => if_pos (Finset.mem_univ y))
       (fun y _ => if_pos (Finset.mem_univ y)) v).trans ((hcard _).trans (by omega))
-  have hupF : ∀ {k}, 4 ≤ k → ∀ v u, N.G.Adj u v → mem k v 3 (u + 1) = (N.treeN hG r d₀).upS 0 u :=
+  have hupF : ∀ {k}, 4 ≤ k → ∀ v u, N.G.Adj u v → mem k v 3 (u + 1) = (N.treeN hG sp r d₀).upS 0 u :=
     fun {k'} hk v u hu => by
       have e : mem k' v 3 = _ := (h.stable (by omega) v).trans (h.hUpF v)
       rw [e]
       exact up_nbr hG (mem 3) (hP (by omega)) (hQ le_rfl) 0 (fun v => hfit _ (hUF v)) hTr hu
-  have hupU : ∀ {k}, 5 ≤ k → ∀ v u, N.G.Adj u v → mem k v 4 (u + 1) = (N.treeN hG r d₀).upS 1 u :=
+  have hupU : ∀ {k}, 5 ≤ k → ∀ v u, N.G.Adj u v → mem k v 4 (u + 1) = (N.treeN hG sp r d₀).upS 1 u :=
     fun {k'} hk v u hu => by
       have e : mem k' v 4 = _ := (h.stable (by omega) v).trans (h.hUpU v)
       rw [e]
       exact up_nbr hG (mem 4) (hP (by omega)) (hQ (by omega)) 1 (fun v => hfit _ (hUU v)) hTr hu
-  have hdownF : ∀ {k}, 6 ≤ k → ∀ v, mem k v 5 0 = (N.treeN hG r d₀).downS 0 (d₀, true) v := fun {k'} hk v => by
+  have hdownF : ∀ {k}, 6 ≤ k → ∀ v, mem k v 5 0 = (N.treeN hG sp r d₀).downS 0 (d₀, true) v := fun {k'} hk v => by
     have e : mem k' v 5 = _ := (h.stable (by omega) v).trans (h.hDownF v)
     rw [e]
     exact down_spec hG (mem 5) (hP (by omega)) (hQ (by omega)) (hupF (by omega)) hd₀ hhd
-      (fun v => hfit _ (hDF v)) _ (Tr + 1) v rfl (by have := hd v; show N.G.dist r v < _; omega)
-  have hdownU : ∀ {k}, 7 ≤ k → ∀ v, mem k v 6 0 = (N.treeN hG r d₀).downS 1 (d₀, true) v := fun {k'} hk v => by
+      (fun v => hfit _ (hDF v)) _ (Tr + 1) v rfl (by have := hd v; show N.depN sp r v < _; omega)
+  have hdownU : ∀ {k}, 7 ≤ k → ∀ v, mem k v 6 0 = (N.treeN hG sp r d₀).downS 1 (d₀, true) v := fun {k'} hk v => by
     have e : mem k' v 6 = _ := (h.stable (by omega) v).trans (h.hDownU v)
     rw [e]
     exact down_spec hG (mem 6) (hP (by omega)) (hQ (by omega)) (hupU (by omega)) hd₀ hhd
-      (fun v => hfit _ (hDU v)) _ (Tr + 1) v rfl (by have := hd v; show N.G.dist r v < _; omega)
+      (fun v => hfit _ (hDU v)) _ (Tr + 1) v rfl (by have := hd v; show N.depN sp r v < _; omega)
   have hF0 : ∀ {k}, 6 ≤ k → ∀ {v} {z : N.G.Dart × Bool}, z.1.fst = v →
       numFL 0 3 5 r (N.rotList v) v (mem k v) (N.locN z) =
-        (N.treeN hG r d₀).phi ((N.treeN hG r d₀).marks {(d₀, true)}) (d₀, true) z := fun hk _ _ hz =>
+        (N.treeN hG sp r d₀).phi ((N.treeN hG sp r d₀).marks {(d₀, true)}) (d₀, true) z := fun hk _ _ hz =>
     numF0_eq (hG := hG) (mem _) hd₀ hhd hR hc (hP (by omega)) (hQ (by omega)) (hupF (by omega))
       (hdownF hk) hz
   have hF1 : ∀ {k}, 7 ≤ k → ∀ {v} {z : N.G.Dart × Bool}, z.1.fst = v →
       numFL 1 4 6 r (N.rotList v) v (mem k v) (N.locN z) =
-        (N.treeN hG r d₀).phi Finset.univ (d₀, true) z := fun hk _ _ hz =>
+        (N.treeN hG sp r d₀).phi Finset.univ (d₀, true) z := fun hk _ _ hz =>
     numF1_eq (hG := hG) (mem _) hd₀ hhd hR hc (hP (by omega)) (hQ (by omega)) (hupU (by omega))
       (hdownU hk) hz
   have hPos : ∀ {k}, 7 ≤ k → ∀ {v} {z : N.G.Dart × Bool}, z.1.fst = v →
       numPL r (N.rotList v) v (mem k v) (N.locN z) =
-        pos ((N.treeN hG r d₀).tau (d₀, true)) (d₀, true) z := fun hk _ _ hz =>
+        pos ((N.treeN hG sp r d₀).tau (d₀, true)) (d₀, true) z := fun hk _ _ hz =>
     numPL_eq (hG := hG) (mem _) hd₀ hhd hR hc (hP (by omega)) (hQ (by omega))
       (fun v => dep0_run hG h hd hfit (by omega) v) (hupU (by omega)) (hdownU hk) hz
-  have hphiF : ∀ z, (N.treeN hG r d₀).phi ((N.treeN hG r d₀).marks {(d₀, true)}) (d₀, true) z ≤
+  have hphiF : ∀ z, (N.treeN hG sp r d₀).phi ((N.treeN hG sp r d₀).marks {(d₀, true)}) (d₀, true) z ≤
       2 * n * n + 2 := fun z => (phi_le_card _ _ _ _).trans ((hcard _).trans (by omega))
-  have hphiU : ∀ z, (N.treeN hG r d₀).phi Finset.univ (d₀, true) z ≤ 2 * n * n + 2 := fun z =>
+  have hphiU : ∀ z, (N.treeN hG sp r d₀).phi Finset.univ (d₀, true) z ≤ 2 * n * n + 2 := fun z =>
     (phi_le_card _ _ _ _).trans ((hcard _).trans (by omega))
-  have hτ : ∀ z, pos ((N.treeN hG r d₀).tau (d₀, true)) (d₀, true) z ≤ 2 * n * n + 2 := fun z => by
-    have h1 := pos_lt_card_univ (f := (N.treeN hG r d₀).tau (d₀, true)) (fconnect_tau h₀ rfl) (x := (d₀, true)) (y := z)
+  have hτ : ∀ z, pos ((N.treeN hG sp r d₀).tau (d₀, true)) (d₀, true) z ≤ 2 * n * n + 2 := fun z => by
+    have h1 := pos_lt_card_univ (f := (N.treeN hG sp r d₀).tau (d₀, true)) (fconnect_tau h₀ rfl) (x := (d₀, true)) (y := z)
     have h2 : Fintype.card (N.G.Dart × Bool) ≤ 2 * n * n := N.card_le
     omega
   have hread : ∀ {val : Fin n → Fin n × Bool → ℕ},
@@ -792,14 +807,14 @@ end Run
 
 section Const
 
-variable {m : Fin n → Mem} (hC : ∀ v, ConstAt N hG r d₀ (m v) v)
+variable {m : Fin n → Mem} (hC : ∀ v, ConstAt N hG sp r d₀ (m v) v)
 
 include hC in
-theorem constAt_par (v : Fin n) : parR (N.rotList v) v (m v) = N.parN r v :=
+theorem constAt_par (v : Fin n) : parR (N.rotList v) v (m v) = N.parN sp r v :=
   parR_eq (hC v).dep0 (hC v).dep1
 
 include hC in
-theorem constAt_np (v u : Fin n) (hu : N.G.Adj u v) : nparL (m v) u = N.parN r u := (hC v).par1 u hu
+theorem constAt_np (v u : Fin n) (hu : N.G.Adj u v) : nparL (m v) u = N.parN sp r u := (hC v).par1 u hu
 
 variable (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) (hR : N.toRot.Planar)
   (hc : N.toRot.Connected)
@@ -807,21 +822,21 @@ variable (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) (hR : N
 include hC hd₀ hhd hR hc in
 theorem constAt_numF0 {v : Fin n} {z : N.G.Dart × Bool} (hz : z.1.fst = v) :
     numFL 0 3 5 r (N.rotList v) v (m v) (N.locN z) =
-      (N.treeN hG r d₀).phi ((N.treeN hG r d₀).marks {(d₀, true)}) (d₀, true) z :=
+      (N.treeN hG sp r d₀).phi ((N.treeN hG sp r d₀).marks {(d₀, true)}) (d₀, true) z :=
   numF0_eq (hG := hG) m hd₀ hhd hR hc (constAt_par hG hC) (constAt_np hG hC)
     (fun v => (hC v).upF1) (fun v => (hC v).downF0) hz
 
 include hC hd₀ hhd hR hc in
 theorem constAt_numF1 {v : Fin n} {z : N.G.Dart × Bool} (hz : z.1.fst = v) :
     numFL 1 4 6 r (N.rotList v) v (m v) (N.locN z) =
-      (N.treeN hG r d₀).phi Finset.univ (d₀, true) z :=
+      (N.treeN hG sp r d₀).phi Finset.univ (d₀, true) z :=
   numF1_eq (hG := hG) m hd₀ hhd hR hc (constAt_par hG hC) (constAt_np hG hC)
     (fun v => (hC v).upU1) (fun v => (hC v).downU0) hz
 
 include hC hd₀ hhd hR hc in
 theorem constAt_numP {v : Fin n} {z : N.G.Dart × Bool} (hz : z.1.fst = v) :
     numPL r (N.rotList v) v (m v) (N.locN z) =
-      pos ((N.treeN hG r d₀).tau (d₀, true)) (d₀, true) z :=
+      pos ((N.treeN hG sp r d₀).tau (d₀, true)) (d₀, true) z :=
   numPL_eq (hG := hG) m hd₀ hhd hR hc (constAt_par hG hC) (constAt_np hG hC) (fun v => (hC v).dep0)
     (fun v => (hC v).upU1) (fun v => (hC v).downU0) hz
 

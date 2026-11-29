@@ -24,7 +24,7 @@ A newer claim, after the paper and not part of it: exact maximum st-flow in dire
 $\tilde O(D)$ rounds, by scaling over the faces next to one BFS path. It needs one extension of the labels, a prescribed root cycle. See
 [`notes/MAXFLOW.md`](notes/MAXFLOW.md). **Written on 2 Nov 2026. On parallel arcs of one direction the flow value can exceed $nU$, with $U$ the largest capacity, and a number of scaling steps chosen from $nU$ gives an infeasible flow, so the note chooses it from $mU$, with $m$ the number of arcs. It rests on the construction in `notes/LEMMA15.md`, not only on the Label Hypothesis; treat it as a claim.**
 
-**New claim, 21 Nov 2026:** [`notes/DETFLOW.md`](notes/DETFLOW.md). Exact maximum st-flow in directed planar networks, with the integer flow on every edge, in $\tilde O(D)$ rounds deterministically, given the embedding, from the three cited results of the Label Theorem. The deterministic bound was $\tilde O(D^2)$, from [9] with the deterministic separator of [17]. The extension of the labels that `notes/MAXFLOW.md` needs, a prescribed root cycle, follows from the labels from disks with the first cut prescribed along a facial cycle (Root Cut Lemma), at the cost of one level. Parts 1 to 3 of the Root Cut Lemma, part 4 for the vertices on the tree paths from the two prescribed corners to the root, and the bound of part 5 are formalized for any rooted tree and any prescribed first cut of two corners with b = 1 (`lean/SsspFlow/ForcedCut.lean`). The phases of the levels and of the values run with the prescribed first cut, and every node reads from its memory the values of the root between the vertices on these tree paths (`forced_root_values` in `lean/SsspFlow/Output.lean`); the geometry of the face S, the program that takes the two corners as local input with its round count, and the chain from (L3) to the flow are not. Simulation in `sim/detflow/`.
+**New claim, 21 Nov 2026:** [`notes/DETFLOW.md`](notes/DETFLOW.md). Exact maximum st-flow in directed planar networks, with the integer flow on every edge, in $\tilde O(D)$ rounds deterministically, given the embedding, from the three cited results of the Label Theorem. The deterministic bound was $\tilde O(D^2)$, from [9] with the deterministic separator of [17]. The extension of the labels that `notes/MAXFLOW.md` needs, a prescribed root cycle, follows from the labels from disks with the first cut prescribed along a facial cycle (Root Cut Lemma), at the cost of one level. Parts 1 to 3 of the Root Cut Lemma, part 4 for the vertices on the tree paths from the two prescribed corners to the root, and the bound of part 5 are formalized for any rooted tree and any prescribed first cut of two corners with b = 1 (`lean/SsspFlow/ForcedCut.lean`). The phases of the levels and of the values run with the prescribed first cut, and every node reads from its memory the values of the root between the vertices on these tree paths (`forced_root_values` in `lean/SsspFlow/Output.lean`). For a path of at most D edges with the root on it and its arcs marked, one algorithm takes the marks and the two corners as local input, and after Õ(D) rounds every node holds the values of the root between any two vertices of the path (`pathValues_of_boxes` in `lean/SsspFlow/RootPath.lean`, from the cited results of the Label Theorem). The passes from portal bounds to the exact value and a maximum flow are formalized in `lean/SsspFlow/StepChain.lean` (`exact_chain`), with the least costs of the portal system as a hypothesis. The geometry of the face S and the step from (L3) to these least costs are not. Simulation in `sim/detflow/`.
 
 A newer and simpler claim, after the paper and not part of it: exact SSSP with negative weights, and exact maximum st-flow in directed planar networks with the flow on every edge, in
 $\tilde O(D)$ rounds with high probability, from the Label Hypothesis alone, with no extension of the labels. Perfect matching of planar bipartite networks follows in the same bound. It replaces the reduction of [6] in Theorems B and C by a published reduction with polylogarithmic overhead (SOSA 2025, arXiv:2410.20959). **The open question in the paper on the factor $n^{o(1)}$ was already answered by that reduction, which the paper missed. The statements of Theorems B and C below are correct, but they are weaker than what follows.** See [`notes/NEGATIVE.md`](notes/NEGATIVE.md). **Written on 3 Nov 2026. One property it takes from arXiv:2303.00811 rests on a corollary there whose proof may have a small gap; the note repairs it in one line. The round bounds for negative weights and for maximum flow are proved in Lean from four cited results, see [Status](#status); the rest is a claim.**
@@ -1158,6 +1158,9 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
   the capacities $c$ (`isLeast_scale`). `theoremD_correct`: if the dual map is planar and connected, the capacities
   agree on the two darts of an edge and the path is shortest for $K\cdot c+1$, a run of the recursion on the cut
   exists, and for every run the least computed length $v$ gives the minimum st-cut $\lfloor v/K \rfloor$ for $c$.
+- `lean/SsspFlow/CutWeak.lean`: flows on a rotation system, as functions on the darts with `f (rev x) = - f x`.
+  `outflow_le_cutVal`, `outflow_le_of_isLeast`: the value of an st-flow below the lengths is at most every st-cut, and
+  so at most the minimum st-cut. `outflow_le_cutVal_instance`: on one edge the hypotheses hold with a flow of value 1.
 - `lean/SsspFlow/Arborescence.lean`: the arithmetic of the contraction and the halving count of `notes/DMST.md`.
 - `lean/SsspFlow/NegScaling.lean`: the arithmetic of the scaling, the alternation, the short paths in a cluster and the arc inequality of `notes/NEGATIVE.md`.
   - `Setup.negCycle_iff`, `Setup.walks` and `Setup.lemmaD` prove it for any graph with the
@@ -1262,7 +1265,8 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
     `labelHypothesis_of_boxes` in `lean/SsspFlow/LabelFinal.lean` proves it from the propositions below, and
     `labelHypothesis_of_cited` in `lean/SsspFlow/AggFinal.lean` without `AggBox`.
   - `lemmaV_chain₂` and `LabelWitness.query_bound` prove Lemma V for the values that the labels
-    hold. `labelsOK_oneBag` and `labelsOK_triNet` show that correct labels exist on small networks.
+    hold. `labelsOK_oneBag` and `labelsOK_triNet` show that correct labels exist on small networks, and
+    `not_labelsOK_no_hubs` in `lean/SsspFlow/SmoothRun.lean` that no labels exist when no bag has a hub.
   - The results of the literature that are used are stated as propositions (`RealizationBox`,
     `DistanceLabelBox`, `FaceIdBox`, `EmbeddingBox`, `AggBox`, `SmoothingBox`). `aggBox` in
     `lean/SsspFlow/AggProof.lean` proves `AggBox`, and `smoothingBox` in `lean/SsspFlow/SmoothRun.lean` proves
@@ -1272,7 +1276,8 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
     `lean/SsspFlow/NegBox.lean`. `ExactSsspBound`, `NegSsspBound` and `MaxFlowBound` are the round bounds of
     Theorems A, B and C as definitions, and this file asserts none of them.
     `not_negSsspBound_zero` and `not_maxFlowBound_zero` show that the two randomized definitions
-    fail with no rounds.
+    fail with no rounds, and `not_exactSssp_zero_rounds` in `lean/SsspFlow/SmoothRun.lean` shows the same for
+    exact distances: on the triangle, a node has the same input in two instances with different distances.
 - `lean/SsspFlow/LabelOracle.lean`, theorem `approxOracle`: `LabelHypothesis` and `AggBox` give a
   $(1+1/e)$-approximate oracle for shortest paths from a virtual source, with polynomial lengths and
   offsets, in $\tilde O(De)$ rounds and with words of polylogarithmically many bits. One aggregation
@@ -1402,6 +1407,18 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
   prescribed first cut, this holds for the vertices on the tree paths from its two corners to the root.
 - `lean/SsspFlow/LabelProof.lean`: `labels_memL`: the memory of a node after all phases is correct, so it gives correct
   labels. `finalAlg`, `run_finalAlg`: the algorithm of the nodes and what it holds after its rounds.
+- `lean/SsspFlow/RootPath.lean`: a path of the network with the root on it and its arcs marked. `par_path`, `anc_path`:
+  the tree of least weights runs along the path, so every vertex of the path is an ancestor of one of its two ends, and
+  `depN_path_le`: the depth of a node is at most its distance from the root plus the length of the path. `path_values`,
+  `run_forcedAlg`: the program with the marks and the two corners of the first cut as local input, after whose rounds
+  every node holds the values of the root between any two vertices of the path. `pathValues_of_boxes`: the same from
+  `RealizationBox`, `DistanceLabelBox`, `FaceIdBox` and `AggBox`, in `Õ(D)` rounds with polylogarithmic messages.
+  `SPath.exists_edge`: every edge of a network is such a path.
+- `lean/SsspFlow/StepChain.lean`: the passes of `notes/MAXFLOW.md` on darts with a reversal, faces and the sign of a
+  path. `pass_le`, `chain_J`: parts 1 and 2 of the Step Lemma. `chain_inv`: the capacities of every pass are
+  nonnegative and satisfy invariant (I). `exact_chain`: after enough passes the rounded quotient is the maximum flow
+  value, and the floors of the distances of the reduced lengths are potentials of a flow of that value below the
+  capacities. `edgePlane_content`: on one edge the hypotheses hold and the value is sharp.
 - `lean/SsspFlow/LabelFinal.lean`: the end of the proof.
   - `labelHypothesis_of_boxes`: `RealizationBox`, `DistanceLabelBox`, `FaceIdBox` and `AggBox` give `LabelHypothesis`.
   - `exp_bounds`, `bits_le`: all numbers of a run are polynomial in $n$, so they fit into polylogarithmically many bits,
@@ -1469,7 +1486,7 @@ token graph and, below $M$, in the repaired graph. The planarity (3) is formaliz
 and hosts, and so is the count of copies in (4). The combinatorics of (6) is formalized, and so is the simulation in (4) for nodes that know the edges of the repaired graph at their own copies, and the repaired graph of every level as a planar network of diameter $O(D)$ whose distances between copies are the distances in $\hat G_\ell$, and, assuming the Exact SSSP bound, the computation of these distances and of the components of $\hat G_\ell[E_R]$ and $\hat G_\ell[E_R \cup E_C]$ by the nodes in $O(\log^c n \cdot D)$ rounds. The round count of the whole recursion is formalized as a cost model over the levels, assuming part-wise aggregation (`PartAggBox`). The rotation lists and the inputs of the shortest paths of the network of a level at every identifier are formalized as functions of the data of its host and the records and values $\lambda$ of the darts into it. The distances of a level are formalized as one algorithm of the message model from these local inputs, assuming the Exact SSSP bound (`RData.levelSssp_local`), and so are the components (`RData.levelConn_local`). Rule M is formalized as a local rule: the copy it reads is a copy of the node itself, and tokens of one component read one label of the level before (`RData.ruleM_lab`). The distances and both kinds of components of a level are formalized as one algorithm of the message model (`RData.levelStep_local`). So are the distances from offsets at the copies, one source per annulus (`RData.levelSsspOff_local`). The marking of one shortest walk per annulus, by the parents of the oracle, is formalized on the network of a level from local inputs (`RData.levelMark_local`). So is the least offset of every component, capped at $M$ (`RData.levelMin_local`). The least and the greatest index $i_1$, $i_2$ on the cut path of one shortest walk per annulus are formalized as least values over the marked copies of each component (`RData.level_least_greatest`), and their computation as one algorithm of the message model from local inputs (`RData.levelI12_local`, `RData.levelI12_run`), for all annuli of a level at once (`RData.levelI12_roots_run`). This round bound assumes that the cut path and the indices of its corners at the piece of each copy are given at the nodes. The whole recursion is formalized as one algorithm of the message model (`RData.theoremD_local`): the lengths at the two ends of the cut, all levels with their values, and a flood of the least value, in $O(\log^{c+1} n \cdot D)$ rounds with messages of $O(\log^c n)$ bits, assuming the Exact SSSP bound and the cut duality. Its nodes start with their local data: the costs, modes and hosts of their darts, and the indices of the corners of their darts on a shortest cut path with their base values (`RData.theoremD_from_local`). The nodes compute this cut path, its indices and its base values from the network in the message model (`Congest.cpAlg_spec`, `RData.gsAlg_spec`), so Theorem D is formalized as one algorithm of the message model whose nodes start with their rotation list, the capacities of their darts and whether they are $s$ or $t$, in $O(\log^c n \cdot D)$ rounds with messages of $O(\log^c n)$ bits, assuming the Exact SSSP bound and the cut duality (`RData.theoremD_net`), or the three cited results of Theorem A and the cut duality (`RData.theoremD_net_of_cited`). The reduction of the minimum st-cut to the least computed length is
 formalized, assuming the classical cut duality (`CutDuality`).
 
-Of the Root Cut Lemma of `notes/DETFLOW.md`, the geometry of the face S (that its vertices lie on the tree paths from a and b to the root), the program that takes the two prescribed corners as local input of the nodes with the round count of the first cut, and the chain of `notes/MAXFLOW.md` from (L3) to the flow are not formalized.
+Of the Root Cut Lemma of `notes/DETFLOW.md`, the geometry of the face S (that its vertices lie on the tree paths from a and b to the root) is not formalized, and of `notes/MAXFLOW.md` the step from (L3) to the least costs of the portal system, part 3 of the Exactness Lemma, flow conservation and the rounds of the passes are not.
 
 ## Numerical checks (`sim/`)
 
@@ -1514,6 +1531,9 @@ test round counts.
   `exh.py` and `exh_trees.py` enumerate all instances for small n, `rand.py`, `fams.py` and
   `geo_cmp.py` run larger ones, `hill.py` climbs towards the step bounds, and `negctl.py`
   runs the negative controls.
+- `sim/cutduality/check_cutduality.py`: a check of (G8) with the definitions of the Lean files (the doubled dual,
+  the split at the corners of the path, `lamD`, the cut values). On random planar maps with loops, parallel edges,
+  lengths 0 and paths with `m = 0`, the least `lamD` equals the minimum `st`-cut found by enumeration.
 - `sim/thmD/`: simulation of Theorem D. `thmD.py` runs the recursion of [18, Alg. 3],
   driven only by the exact trees of Theorem D, on the literal and the repaired $\hat G_\ell$,
   and checks every distance, tree and final cut against networkx. `minimize.py` shrinks

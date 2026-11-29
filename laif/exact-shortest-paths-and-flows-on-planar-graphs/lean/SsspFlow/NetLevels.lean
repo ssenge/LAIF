@@ -262,17 +262,17 @@ def Net.flN (N : Net (Fin n)) (C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart ×
   C₀.map fun p y => (decide (p.1.1.fst = v ∧ N.locN p.1 = y), decide (p.2.1.fst = v ∧ N.locN p.2 = y))
 
 /-- The data of the levels of a network, with a prescribed first cut if `C₀` is a pair. -/
-noncomputable abbrev levelD (N : Net (Fin n)) (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart) (W : ℕ)
+noncomputable abbrev levelD (N : Net (Fin n)) (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) (W : ℕ)
     (id : N.G.Dart → ℕ) (C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))) : LevelData (Fin n) N.toRot :=
-  ⟨N.treeN hG r d₀, N.codeN, W, N.fidN id, (d₀, true), C₀⟩
+  ⟨N.treeN hG sp r d₀, N.codeN, W, N.fidN id, (d₀, true), C₀⟩
 
 section Concrete
 
-variable {N : Net (Fin n)} (hG : N.G.Connected) {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
+variable {N : Net (Fin n)} (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
   {C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))} {m : Fin n → Mem} {d : ℕ}
 
-local notation "𝓛" => levelD N hG r d₀ W id C₀
-local notation "𝓣" => Net.treeN N hG r d₀
+local notation "𝓛" => levelD N hG sp r d₀ W id C₀
+local notation "𝓣" => Net.treeN N hG sp r d₀
 local notation "𝓦" => ((d₀, true) : N.G.Dart × Bool)
 
 /-- A node reads the prescribed cut of a depth from its flags. -/
@@ -288,7 +288,7 @@ theorem frcL_some {p : (N.G.Dart × Bool) × (N.G.Dart × Bool)} (hd : (𝓛).fr
       (decide (p.1.1.fst = v ∧ N.locN p.1 = y), decide (p.2.1.fst = v ∧ N.locN p.2 = y)) := by
   rw [frcL_flN hG, hd] <;> rfl
 
-variable (r d₀) in
+variable (sp r d₀) in
 theorem corners_empty_iff {v : Fin n} {Γ : Finset (N.G.Dart × Bool)} :
     N.cornersAt v Γ = ∅ ↔ (𝓣).NP Γ v := by
   constructor
@@ -312,7 +312,7 @@ theorem c1_not_mark {Γ : Finset (N.G.Dart × Bool)} (hL : (𝓣).IsLevel Γ) {u
     exact hnp (h1 ▸ hv)
   · exact c1_ne_c0 _ _ h
 
-variable (hC : ∀ v, ConstAt N hG r d₀ (m v) v)
+variable (hC : ∀ v, ConstAt N hG sp r d₀ (m v) v)
 
 include hC in
 theorem viewR_eq (z : N.G.Dart × Bool) :
@@ -325,7 +325,7 @@ theorem mkL_iff {Γ : Finset (N.G.Dart × Bool)} (hL : (𝓣).IsLevel Γ) (z : N
   rw [mem_marks]
   constructor
   · rintro (⟨hv, hy, hC0⟩ | ⟨hy, hC0⟩)
-    · have hnp := (corners_empty_iff hG r d₀).1 hC0
+    · have hnp := (corners_empty_iff hG sp r d₀).1 hC0
       rw [constAt_par hG hC] at hy
       exact ⟨z.1.fst, hnp, Or.inl ((N.treeN_c1_iff hG d₀ hv z).2
         ⟨rfl, congrArg Prod.fst hy, congrArg Prod.snd hy⟩)⟩
@@ -336,7 +336,7 @@ theorem mkL_iff {Γ : Finset (N.G.Dart × Bool)} (hL : (𝓣).IsLevel Γ) (z : N
   · rintro ⟨u, hu, hz | hz⟩
     · have hne : u ≠ r := hu.ne_root hL
       obtain ⟨h1, h2, h3⟩ := (N.treeN_c1_iff hG d₀ hne z).1 hz
-      refine Or.inl ⟨h1 ▸ hne, ?_, (corners_empty_iff hG r d₀).2 (h1 ▸ hu)⟩
+      refine Or.inl ⟨h1 ▸ hne, ?_, (corners_empty_iff hG sp r d₀).2 (h1 ▸ hu)⟩
       rw [constAt_par hG hC, h1]
       exact Prod.ext h2 h3
     · have hne : u ≠ r := hu.ne_root hL
@@ -352,12 +352,12 @@ theorem smL_iff {Γ : Finset (N.G.Dart × Bool)} (hL : (𝓣).IsLevel Γ) (z : N
   constructor
   · rintro ⟨hv, hy, hC0⟩
     rw [constAt_par hG hC] at hy
-    exact ⟨z.1.fst, (corners_empty_iff hG r d₀).1 hC0, (N.treeN_r0_iff hG d₀ hv z).2
+    exact ⟨z.1.fst, (corners_empty_iff hG sp r d₀).1 hC0, (N.treeN_r0_iff hG d₀ hv z).2
       ⟨rfl, congrArg Prod.fst hy, congrArg Prod.snd hy⟩⟩
   · rintro ⟨u, hu, hz⟩
     have hne : u ≠ r := hu.ne_root hL
     obtain ⟨h1, h2, h3⟩ := (N.treeN_r0_iff hG d₀ hne z).1 hz
-    refine ⟨h1 ▸ hne, ?_, (corners_empty_iff hG r d₀).2 (h1 ▸ hu)⟩
+    refine ⟨h1 ▸ hne, ?_, (corners_empty_iff hG sp r d₀).2 (h1 ▸ hu)⟩
     rw [constAt_par hG hC, h1]
     exact Prod.ext h2 h3
 
@@ -585,7 +585,7 @@ theorem railL_iff (hF : EF N (𝓛) m d) (hRA : ER N (𝓛) m d) (hS : ES N (�
     railL r (N.rotList z.1.fst) z.1.fst (m z.1.fst) d (N.locN z) ↔
       ∃ u, u ≠ (𝓣).root ∧ (z = (𝓣).r0 u ∨ z = (𝓣).c0 u) ∧
         (𝓛).ivOf d z (pos ((𝓣).tau 𝓦) 𝓦 ((𝓣).c1 u)) (pos ((𝓣).tau 𝓦) 𝓦 ((𝓣).r0 u)) := by
-  have hc1 : ∀ {u : Fin n}, u ≠ r → numPL r (N.rotList u) u (m u) (N.parN r u, true) =
+  have hc1 : ∀ {u : Fin n}, u ≠ r → numPL r (N.rotList u) u (m u) (N.parN sp r u, true) =
       pos ((𝓣).tau 𝓦) 𝓦 ((𝓣).c1 u) := fun {u} hu => by
     rw [← loc_c1 hG hu]
     exact constAt_numP hG hC hd₀ hhd hR hc (fst_c1 hG hu)
@@ -732,11 +732,11 @@ theorem call_tab {N : Net (Fin n)} {s k b : ℕ} {nm : Fin n → Fin n × Bool �
   obtain rfl : itsD = itsOf N its := (funext hi).symm
   exact hdone.tab (valid_of hsymm hspan hk hname hf) z κ
 
-variable {N : Net (Fin n)} (hG : N.G.Connected) {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
+variable {N : Net (Fin n)} (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
   {C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))} {d : ℕ}
 
-local notation "𝓛" => levelD N hG r d₀ W id C₀
-local notation "𝓣" => Net.treeN N hG r d₀
+local notation "𝓛" => levelD N hG sp r d₀ W id C₀
+local notation "𝓣" => Net.treeN N hG sp r d₀
 
 /-- An answer of a call on the bags of a depth. -/
 theorem level_call (hOK : (𝓛).OK) {h H s k b : ℕ} (hdep : ∀ v, (𝓣).dep v ≤ h) (hd : d ≤ H)
@@ -793,7 +793,7 @@ theorem LevelRun.transport (hrun : LevelRun N B Tr W s k b r F H mem) {L : Level
 
 /-- **The level phases.** A run gives all entries at all depths. -/
 theorem levels_of_run (hOK : (𝓛).OK) (hrun : LevelRun N B Tr W s k b r (N.flN C₀) H mem)
-    (hK : ∀ j, 10 ≤ j → ∀ v, ConstAt N hG r d₀ (mem j v) v)
+    (hK : ∀ j, 10 ≤ j → ∀ v, ConstAt N hG sp r d₀ (mem j v) v)
     (hid : ∀ j, 1 ≤ j → ∀ x : N.G.Dart, mem j x.fst 0 x.snd = id x)
     (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) (hR : N.toRot.Planar) (hc : N.toRot.Connected)
     (hdep : ∀ v, (𝓣).dep v ≤ h) (hB : (W + 1) ^ 2 ≤ 2 ^ B)
@@ -827,7 +827,7 @@ theorem levels_of_run (hOK : (𝓛).OK) (hrun : LevelRun N B Tr W s k b r (N.flN
         funext v
         rw [hcor _ le_rfl v]
       rw [e]
-      exact flood_spec hG r d₀ hOK.decomp hR hc hdep hd (fun z => hOK.hcW z) hB hTr z
+      exact flood_spec hG sp r d₀ hOK.decomp hR hc hdep hd (fun z => hOK.hcW z) hB hTr z
     have hP : ∀ j, phPorts d < j → EP N (𝓛) (mem j) d := by
       intro j hj z κ
       rw [hrun.stable hj z.1.fst]

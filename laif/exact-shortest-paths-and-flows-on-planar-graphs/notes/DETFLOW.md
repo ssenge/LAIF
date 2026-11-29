@@ -5,9 +5,12 @@ Root Cut Lemma, part 4 for the vertices on the tree paths from x and y to the ro
 part 5 are formalized in `lean/SsspFlow/ForcedCut.lean`, for any rooted
 tree and any prescribed first cut of two corners with b = 1. The phases of the levels and of the values with
 this first cut, and the values of the root between the vertices on these tree paths in the memory of every
-node, are formalized in `lean/SsspFlow/Output.lean` (`forced_root_values`); the facts about the face S, the
-program that takes the two corners as local input with its round count, and the chain from (L3) to the flow
-are not. The result improves the deterministic bound for exact maximum flow in directed planar networks
+node, are formalized in `lean/SsspFlow/Output.lean` (`forced_root_values`). For a path of at most D edges with
+the root on it and its arcs marked, the program that takes the marks and the two corners as local input gives
+every node the values of the root between any two vertices of the path in Õ(D) rounds
+(`pathValues_of_boxes` in `lean/SsspFlow/RootPath.lean`). The passes from portal bounds to the exact value and a
+maximum flow are in `lean/SsspFlow/StepChain.lean`, with the least costs of the portal system as a hypothesis.
+The facts about the face S and the step from (L3) to these least costs are not formalized. The result improves the deterministic bound for exact maximum flow in directed planar networks
 from Õ(D²) to Õ(D), and it gives the flow on every edge, which [3] asks for.
 
 The model is CONGEST on a connected directed planar network with n vertices and hop diameter D, with

@@ -149,7 +149,8 @@ theorem end_inr {M : Finset (A × B)} {T : A × B → Prop} :
 variable [DecidableEq A] [DecidableEq B]
 
 /-- One insertion along a simple path of the residual digraph from `h`, whose arcs off the matching are tight for the
-updated duals, and which ends at a vertex of `A` with updated dual zero or at a free vertex of `B`. -/
+updated duals, and which ends at a vertex of `A` with updated dual zero or at a free vertex of `B`. The result satisfies
+(D1) to (D3) for the updated duals. -/
 theorem insertion_path [Fintype A] [Fintype B] {E : Set (A × B)} {w : A × B → ℤ} {y : A → ℤ} {z : B → ℤ}
     {M : Finset (A × B)} {h : A} (hF : Feasible E w y z) (hsub : ∀ e ∈ M, e ∈ E) (hM : IsMatching M) (hh : FreeA M h)
     (htight : ∀ e ∈ M, y e.1 + z e.2 = w e) (hfreeA : ∀ a, a ≠ h → FreeA M a → y a = 0)
@@ -163,8 +164,10 @@ theorem insertion_path [Fintype A] [Fintype B] {E : Set (A × B)} {w : A × B �
       (y e.1 - max 0 (δ - da e.1)) + (z e.2 + max 0 (δ - db e.2)) = w e))
     (hend : (∃ e, P.getLast? = some (Sum.inl e) ∧ y e - max 0 (δ - da e) = 0) ∨
       ∃ b, P.getLast? = some (Sum.inr b) ∧ FreeB M b) :
-    ∃ M', IsMatching M' ∧ (∀ e ∈ M', e ∈ E) ∧ ∀ N : Finset (A × B), IsMatching N → (∀ e ∈ N, e ∈ E) →
-      ∑ e ∈ N, w e ≤ ∑ e ∈ M', w e := by
+    let y' := fun a => y a - max 0 (δ - da a)
+    let z' := fun b => z b + max 0 (δ - db b)
+    ∃ M', IsMatching M' ∧ (∀ e ∈ M', e ∈ E) ∧ Feasible E w y' z' ∧ Slack M' w y' z' ∧
+      ∀ N : Finset (A × B), IsMatching N → (∀ e ∈ N, e ∈ E) → ∑ e ∈ N, w e ≤ ∑ e ∈ M', w e := by
   obtain ⟨Q, rfl⟩ : ∃ Q, P = Sum.inl h :: Q := by
     cases P with
     | nil => simp at h0

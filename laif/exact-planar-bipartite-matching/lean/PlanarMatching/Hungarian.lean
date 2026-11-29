@@ -284,8 +284,8 @@ theorem close {E : Set (A × B)} {w : A × B → ℤ} {y : A → ℤ} {z : B →
 
 /-- One insertion, all together. Start from duals that are feasible and a matching that satisfies (D2) and (D3) except at
 the free vertex `h`. Distances give the update. A simple path of tight arcs leads from `h` to its end, which is either a
-vertex of `A` whose updated dual is zero, or a free vertex of `B`. The flipped matching is optimal on `E` and the updated
-duals certify it. The arc conditions are stated for the updated duals; `tight_after` supplies them from the distances. -/
+vertex of `A` whose updated dual is zero, or a free vertex of `B`. The flipped matching satisfies (D1) to (D3) for the
+updated duals `y'`, `z'`, so it is optimal on `E`. The arc conditions are stated for the updated duals; `tight_after` supplies them from the distances. -/
 theorem insertion [Fintype A] [Fintype B] {E : Set (A × B)} {w : A × B → ℤ} {y : A → ℤ} {z : B → ℤ}
     {M : Finset (A × B)} {h : A} (hF : Feasible E w y z) (hsub : ∀ e ∈ M, e ∈ E) (hM : IsMatching M) (hh : FreeA M h)
     (htight : ∀ e ∈ M, y e.1 + z e.2 = w e) (hfreeA : ∀ a, a ≠ h → FreeA M a → y a = 0)
@@ -303,21 +303,42 @@ theorem insertion [Fintype A] [Fintype B] {E : Set (A × B)} {w : A × B → ℤ
       ∃ b, FreeB M b ∧ ((L.getLast?.map Prod.fst).getD h, b) ∈ E ∧
         (y ((L.getLast?.map Prod.fst).getD h) - max 0 (δ - da ((L.getLast?.map Prod.fst).getD h))) +
           (z b + max 0 (δ - db b)) = w ((L.getLast?.map Prod.fst).getD h, b)) :
-    ∃ M', IsMatching M' ∧ (∀ e ∈ M', e ∈ E) ∧ ∀ N : Finset (A × B), IsMatching N → (∀ e ∈ N, e ∈ E) →
-      ∑ e ∈ N, w e ≤ ∑ e ∈ M', w e := by
+    let y' := fun a => y a - max 0 (δ - da a)
+    let z' := fun b => z b + max 0 (δ - db b)
+    ∃ M', IsMatching M' ∧ (∀ e ∈ M', e ∈ E) ∧ Feasible E w y' z' ∧ Slack M' w y' z' ∧
+      ∀ N : Finset (A × B), IsMatching N → (∀ e ∈ N, e ∈ E) → ∑ e ∈ N, w e ≤ ∑ e ∈ M', w e := by
+  intro y' z'
   obtain ⟨hF', ht', hA', hB'⟩ := update_ok hF htight hfreeA hfreeB harc hmatched hδA hδB
   have hH : Hole E w (fun a => y a - max 0 (δ - da a)) (fun b => z b + max 0 (δ - db b)) M h :=
     ⟨hsub, hM, ht', hh, hA', hB'⟩
   obtain ⟨M', hM', hfree⟩ := flip L hH hnd hmem hch hhead
   rcases hend with h0 | ⟨b, hb, hbE, hbt⟩
   · obtain ⟨hm, hs⟩ := close hM' h0
-    exact ⟨M', hm, hM'.sub, fun N hN hNE => optimal hF' hm hs hN hNE⟩
+    exact ⟨M', hm, hM'.sub, hF', hs, fun N hN hNE => optimal hF' hm hs hN hNE⟩
   · obtain ⟨hm, hs⟩ := fill hM' (hfree b hb) hbt
     have hsub' : ∀ e ∈ insert (((L.getLast?.map Prod.fst).getD h), b) M', e ∈ E := by
       intro e he
       rcases mem_insert.mp he with rfl | he
       · exact hbE
       · exact hM'.sub e he
-    exact ⟨_, hm, hsub', fun N hN hNE => optimal hF' hm hs hN hNE⟩
+    exact ⟨_, hm, hsub', hF', hs, fun N hN hNE => optimal hF' hm hs hN hNE⟩
+
+/-- **The hypotheses of `insertion` can hold, and its certificate has content.** One edge of weight `1`, the empty
+matching, duals `1` and `0`, zero distances, `δ = 0` and the empty path, which ends at the free partner. The matching
+of the conclusion is not empty: the empty matching leaves a vertex free with dual `1`. -/
+theorem insertion_instance : ∃ M' : Finset (Unit × Unit), M' ≠ ∅ ∧ IsMatching M' ∧
+    Slack M' (fun _ => 1) (fun _ => 1) (fun _ => 0) := by
+  have hF : Feasible (Set.univ : Set (Unit × Unit)) (fun _ => 1) (fun _ => 1) (fun _ => 0) :=
+    ⟨fun _ => by norm_num, fun _ => le_refl _, fun _ _ => by norm_num⟩
+  obtain ⟨M', hm, -, -, hs, -⟩ := insertion (M := ∅) (h := ()) (da := fun _ => 0) (db := fun _ => 0) (δ := 0)
+    hF (by simp) (by simp [IsMatching]) (by simp [FreeA]) (by simp)
+    (fun a ha => absurd (Subsingleton.elim a ()) ha) (fun _ _ => rfl)
+    (fun _ _ _ => by norm_num) (by simp) (fun _ => by norm_num) (fun _ _ => le_refl _) [] List.nodup_nil
+    (by simp) (by simp) (by simp) (Or.inr ⟨(), by simp [FreeB], Set.mem_univ _, by norm_num⟩)
+  have hs' : Slack M' (fun _ => 1) (fun _ => 1) (fun _ => 0) := by simpa using hs
+  refine ⟨M', ?_, hm, hs'⟩
+  rintro rfl
+  have := hs'.freeA () (by simp [FreeA])
+  norm_num at this
 
 end PlanarMatching

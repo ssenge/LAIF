@@ -172,3 +172,4 @@ import PlanarMatching
 #print axioms PlanarMatching.chain_le_last
 #print axioms PlanarMatching.chain_and
 #print axioms PlanarMatching.insertion_dist
+#print axioms PlanarMatching.insertion_instance

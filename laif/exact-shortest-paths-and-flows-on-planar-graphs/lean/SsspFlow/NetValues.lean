@@ -107,33 +107,33 @@ def EV (N : Net (Fin n)) (L : LevelData (Fin n) N.toRot) (P : ValP) (g : N.G.Dar
 
 section Concrete
 
-variable {N : Net (Fin n)} (hG : N.G.Connected) {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
+variable {N : Net (Fin n)} (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
   {C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))} {m : Fin n → Mem} {P : ValP} {g : N.G.Dart × Bool → ℕ} {len : Fin n → Fin n → ℕ}
 
-local notation "𝓛" => levelD N hG r d₀ W id C₀
-local notation "𝓣" => Net.treeN N hG r d₀
+local notation "𝓛" => levelD N hG sp r d₀ W id C₀
+local notation "𝓣" => Net.treeN N hG sp r d₀
 
 /-- Corners on one vertex of a split share a sector, and the name of the sector tells it. -/
-theorem secN_iff (hG : N.G.Connected) (r : Fin n) (d₀ : N.G.Dart) {Γ : ℕ → Finset (N.G.Dart × Bool)} (i : ℕ)
+theorem secN_iff (hG : N.G.Connected) (sp : Fin n → Fin n → Bool) (r : Fin n) (d₀ : N.G.Dart) {Γ : ℕ → Finset (N.G.Dart × Bool)} (i : ℕ)
     (p q : N.G.Dart × Bool) :
     N.secN Γ i p = N.secN Γ i q ↔
       (N.toRot.double.split (Γ (i + 1))).tail p = (N.toRot.double.split (Γ (i + 1))).tail q := by
-  have ht : ∀ z, (N.treeN hG r d₀).vertM z = z.1.fst := fun _ => rfl
+  have ht : ∀ z, (N.treeN hG sp r d₀).vertM z = z.1.fst := fun _ => rfl
   constructor
   · intro e
     obtain ⟨e1, e2⟩ := Nat.pair_eq_pair.1 e
     have e4 : q.1.fst = p.1.fst := (Fin.ext e1).symm
-    refine (N.sec_iff (N.treeN hG r d₀) ht (v := p.1.fst) rfl e4).2 ?_
+    refine (N.sec_iff (N.treeN hG sp r d₀) ht (v := p.1.fst) rfl e4).2 ?_
     have e5 := e2
     rw [e4] at e5
     exact secEnc_inj e5
   · intro e
-    have e1 : p.1.fst = q.1.fst := vertM_of_tail (t := N.treeN hG r d₀) e
-    have e2 := (N.sec_iff (N.treeN hG r d₀) ht (v := p.1.fst) rfl e1.symm).1 e
+    have e1 : p.1.fst = q.1.fst := vertM_of_tail (t := N.treeN hG sp r d₀) e
+    have e2 := (N.sec_iff (N.treeN hG sp r d₀) ht (v := p.1.fst) rfl e1.symm).1 e
     unfold Net.secN
     rw [← e1, e2]
 
-variable (hC : ∀ v, ConstAt N hG r d₀ (m v) v) (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r)
+variable (hC : ∀ v, ConstAt N hG sp r d₀ (m v) v) (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r)
   (hR : N.toRot.Planar) (hc : N.toRot.Connected)
 
 include hC hd₀ hhd hR hc in
@@ -216,7 +216,7 @@ theorem vItsL_eq (hOK : (𝓛).OK) (hid : ∀ x : N.G.Dart, m x.fst 0 x.snd = id
         show labPT P.bagF W (P.dec i) (tabV P z.1.fst (m z.1.fst) i (N.locN z))
           (minC z.1.fst (m z.1.fst) (P.H - i) (N.locN z)) (cL z.1.fst (N.locN z)) = _
         rw [tabV_eq hG (hE _ (by omega)).f (hprev i rfl) z, minC_eq (hE _ (by omega)).f z,
-          hOK.label_read hU (fun i p q _ _ => secN_iff hG r d₀ i p q) hz]
+          hOK.label_read hU (fun i p q _ _ => secN_iff hG sp r d₀ i p q) hz]
         rfl
     rw [hlab]
     rfl
@@ -234,17 +234,17 @@ structure ValueRun (N : Net (Fin n)) (P : ValP) (W : ℕ) (r : Fin n) (F : Fin n
     (fun v => vItsL P W r (N.rotList v) (F v) (len v) v (mem (phVal P.H i) v) i) s k b
     (fun v => mem (phVal P.H i + 1) v (phVal P.H i))
 
-variable {N : Net (Fin n)} (hG : N.G.Connected) {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
+variable {N : Net (Fin n)} (hG : N.G.Connected) {sp : Fin n → Fin n → Bool} {r : Fin n} {d₀ : N.G.Dart} {W : ℕ} {id : N.G.Dart → ℕ}
   {C₀ : Option ((N.G.Dart × Bool) × (N.G.Dart × Bool))} {P : ValP} {g : N.G.Dart × Bool → ℕ} {len : Fin n → Fin n → ℕ} {s k b h Jl C Cl cl B Wt : ℕ}
   {mem : ℕ → Fin n → Mem}
 
-local notation "𝓛" => levelD N hG r d₀ W id C₀
-local notation "𝓣" => Net.treeN N hG r d₀
+local notation "𝓛" => levelD N hG sp r d₀ W id C₀
+local notation "𝓣" => Net.treeN N hG sp r d₀
 
 /-- **The value phases of a run give the tables of all value calls.** -/
 theorem values_of_run (hOK : (𝓛).OK) (hV : LevelData.VOK (𝓛) P g C Cl cl B Wt h)
     (hrun : ValueRun N P W r (N.flN C₀) len s k b mem)
-    (hK : ∀ j, 10 ≤ j → ∀ v, ConstAt N hG r d₀ (mem j v) v)
+    (hK : ∀ j, 10 ≤ j → ∀ v, ConstAt N hG sp r d₀ (mem j v) v)
     (hid : ∀ j, 1 ≤ j → ∀ x : N.G.Dart, mem j x.fst 0 x.snd = id x)
     (hE : ∀ j, phVal P.H 0 ≤ j → ∀ d, d ≤ P.H → EAll N (𝓛) (mem j) d)
     (hd₀ : d₀.fst = r) (hhd : d₀.snd = (N.rotList r).headD r) (hR : N.toRot.Planar) (hc : N.toRot.Connected)
