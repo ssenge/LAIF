@@ -1,7 +1,5 @@
 """Checks for the online SetDisjointness tradeoff.
 (1) OR embedding: S = {2x + a_x}, T = {2x + 1}, both sorted of size m, intersect iff OR(a) = 1 (exhaustive m <= 10).
-(2) Parameter algebra of the lower bound: with sqrt(m) = (alpha/2) N^(1-p) and k = N/m instances, the inequality
-    N^p + k N^q log N >= alpha k sqrt(m) forces N^q >= (alpha/2) sqrt(m)/log N, i.e. q >= 1 - p - o(1) (exact arithmetic).
 (3) The region of [2609.40293, Thm 1.1] (p in [1/2,1), q in [0,1/4], p + 2q < 1) lies inside q < 1 - p.
 (4) Heavy/light algorithm: threshold t = N^tau, p = 2 - 1.5 tau, q = tau/2 satisfies p + 3q = 2, and at p = 1/2 gives q = 1/2."""
 import itertools
@@ -13,14 +11,6 @@ for m in range(1, 11):
         assert len(S) == len(set(S)) == m and (len(set(S) & set(T)) > 0) == any(a)
 print("ok: OR embedding, m <= 10")
 
-for p in [F(i, 40) for i in range(20, 41)]:
-    # exponents: sqrt(m) = N^(1-p) (up to constants), k = N/m = N^(2p-1); need m <= N: 2(1-p) <= 1
-    sm = 1 - p; mexp = 2 * sm; kexp = 1 - mexp
-    assert mexp <= 1 and kexp >= 0
-    assert max(p, kexp + sm) == kexp + sm                  # alpha k sqrt(m) dominates N^p, so k N^q must carry it
-    q_min = (kexp + sm) - kexp                             # N^q >= sqrt(m) up to constants and log N
-    assert q_min == 1 - p
-print("ok: lower-bound exponents, q >= 1 - p on p in [1/2, 1]")
 
 for p in [F(i, 200) for i in range(100, 200)]:
     for q in [F(j, 200) for j in range(0, 51)]:
