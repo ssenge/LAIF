@@ -1,0 +1,57 @@
+# Graphic parity networks: a perpane graph without a perfect cancellation ordering
+
+29 Nov 2026
+
+## Setting
+
+A graphic parity network for a graph G on vertices 1, ..., n is a circuit of CNOT gates on n wires such that, for every edge {u, v} of G, some wire holds x_u ⊕ x_v at some point, and every wire holds its input at the end [1]. Such circuits, together with R_z rotations, implement the phase layers of QAOA and other Ising-type algorithms. For a connected graph with m edges every graphic parity network has at least m + n − 1 gates [1, Thm 1.1]. A network of exactly this size is called perfect, and a graph that has one is called perpane.
+
+A perfect cancellation ordering is an ordering σ of V(G) such that, for every vertex v and every component C of G − v, the neighbours of v that come after v and lie in C are consecutive pairwise adjacent when listed in the order σ. Graphs with such an ordering are the perfect cancellation graphs. They include all chordal graphs, and every perfect cancellation graph is perpane [1, Thm 1.4]. Conjecture 1 of [1] states the converse: a graph is perpane if and only if it is a perfect cancellation graph. The paper calls this its main open problem.
+
+## Result
+
+**Theorem.** Let W be the graph K_{3,3} with sides {0, 4, 5} and {1, 2, 3}, together with a vertex 6 adjacent to all six others (n = 7, m = 15). Then W is perpane, and W is not a perfect cancellation graph. Conjecture 1 of [1] is false.
+
+*Perfect network.* The 21 = m + n − 1 gates (control, target)
+
+(0,1) (0,2) (0,6) (3,4) (0,3) (6,1) (6,3) (2,6) (0,2) (2,5) (3,4) (6,5) (5,3) (1,5) (4,1) (6,4) (2,4) (2,6) (4,1) (1,5) (5,3)
+
+produce, on their target wires, the terms
+
+{0,1} {0,2} {0,6} {3,4} {0,3} {1,6} {3,6} {2,6} {2} {2,5} {4,6} {5,6} {3,5} {1,5} {1,4} {2,4} {4} {6} {1} {5} {3}.
+
+All 15 edges of W appear, and the last six gates, together with gate 9, restore every wire. Every term is a singleton or a pair, and wire t always holds x_t, so the network also has properties (C1) and (C3) of [1, Sec. 4].
+
+*No perfect cancellation ordering.* W is biconnected, so G − v is connected for every v and the condition reads: for every v, the later neighbours of v, listed in the order σ, are consecutive pairwise adjacent. Let v be the first vertex of σ. If v ≠ 6, then all four neighbours of v come later, and they induce a star K_{1,3} (vertex 6 and three pairwise non-adjacent vertices of the other side), which has no Hamiltonian path. So v = 6. Let w be the second vertex, which lies in K_{3,3}. Its later neighbours are the three vertices of the other side, and they are pairwise non-adjacent. So no ordering works.
+
+**Exhaustive check for small graphs.** For every connected graph with at most 6 vertices, perpane and perfect cancellation coincide. These graphs also satisfy (C1), (C2) and (C3) of [1, Sec. 4], each alone and all three in one perfect network. So W has the smallest possible number of vertices for a counterexample.
+
+| n | connected graphs | perpane = perfect cancellation |
+|---|---|---|
+| 4 | 6 | 5 |
+| 5 | 21 | 16 |
+| 6 | 112 | 69 |
+
+## Method
+
+A perfect network has exactly m gates whose new term is a pair, one for each edge, and exactly n − 1 other gates [1, Lemma 2.2]. Applying the same lemma to the inverse network [1, Prop. 2.1] gives exactly n − 1 gates whose target term before the gate is not a pair. The search runs over the wire contents (rows of an invertible matrix over F_2) and the set of edges produced so far, under both budgets. It prunes states in which more wires differ from their input than non-pair outputs are left, merges repeated states, and keeps adjacent commuting gates in sorted order. Every network that the search returns is replayed and checked in Python. Perfect cancellation orderings are tested by brute force over all orderings, and by an incremental backtracking test that agrees with it on all connected graphs with at most 6 vertices.
+
+## Scope
+
+The theorem is a finite statement and the script below checks both parts with asserts. The proof above covers the second part by hand. The exhaustive table covers n ≤ 6 only. Graphs with 7 or more vertices are covered only by the counterexample W.
+
+## Files
+
+- `sim/counterexample.py`: plain Python, no dependencies. Replays the 21 gates and checks all 5040 orderings of W. `python3 sim/counterexample.py`
+- `sim/gpn.c`: exhaustive search for perfect networks. Input lines `n m u1 v1 ...`. Mode argument: 1 = only singleton and pair terms (C1), 2 = wire t always holds x_t (C3), 4 = some wire is never a control (C2), 8 = some wire is never a target. Build with `cc -O2 -o sim/gpn_c sim/gpn.c`.
+- `sim/gpn.py`: replay check of a network, and the two tests for perfect cancellation orderings.
+- `sim/gpn_run.py n`: perpane against perfect cancellation on all connected graphs with n vertices (networkx graph atlas).
+- `sim/ctest.py n`: properties (C1) to (C3) on every perpane connected graph with n vertices.
+
+## References
+
+1. Y. Cao, Y. Lu, J. Nie, X. Sun, G. Tian. Toward minimum graphic parity networks. arXiv:2509.10070 (2025).
+
+## Use of AI
+
+The search, the scripts and this text were developed with Claude Opus 5.5.
