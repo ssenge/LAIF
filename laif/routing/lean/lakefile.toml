@@ -1,5 +1,5 @@
 name = "DownhillRouting"
-defaultTargets = ["DownhillRouting"]
+defaultTargets = ["DownhillRouting", "PriceRouting"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "master"
 
 [[lean_lib]]
 name = "DownhillRouting"
+
+[[lean_lib]]
+name = "PriceRouting"

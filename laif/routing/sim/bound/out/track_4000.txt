@@ -1,0 +1,2 @@
+seed 1 phase 200 min: total 25490.9, stationary bound 24038.5, DSO bound 23812.9, ratio 1.070, per phase 1.079 / 1.017 / 1.085, end queue 0.0e+00
+seed 2 phase 200 min: total 22228.5, stationary bound 22290.0, DSO bound 22024.8, ratio 1.009, per phase 1.015 / 1.022 / 0.996, end queue 0.0e+00

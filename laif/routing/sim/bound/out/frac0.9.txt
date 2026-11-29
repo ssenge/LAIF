@@ -1,0 +1,4 @@
+seed 0: |x-x*| 2.8e-06, cost rate sim 14.285 vs tau.x* 14.327, DSO bound 14.277, ratio 1.001, binding 0, max price 0.00, max queue 0.0e+00
+seed 1: |x-x*| 5.6e-07, cost rate sim 52.568 vs tau.x* 52.783, DSO bound 52.255, ratio 1.006, binding 4, max price 2.77, max queue 0.0e+00
+seed 2: |x-x*| 1.6e-05, cost rate sim 48.337 vs tau.x* 48.596, DSO bound 47.712, ratio 1.013, binding 6, max price 3.03, max queue 0.0e+00
+seed 3: |x-x*| 1.1e-05, cost rate sim 38.246 vs tau.x* 38.286, DSO bound 37.999, ratio 1.006, binding 2, max price 1.29, max queue 0.0e+00

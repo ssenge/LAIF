@@ -108,6 +108,52 @@ The same policies run in UXsim [8], a per-vehicle simulator with FIFO lanes, pla
 
 The price scheme is the fastest of these policies at every demand level, as in the cell model. At ×0.3 its mean trip is within 6% of the cell model's system optimum (8.92 minutes). Per vehicle, all mean trips are longer than in the non-FIFO cell model, and the difference grows with the demand (price scheme at ×0.5: 36.1 against 11.2 minutes).
 
+### A proven bound for constant demand
+
+A variant of the scheme has a proof, in a simpler traffic model. The class is the following. Every destination is
+its own commodity, the demand rates are constant, and the routing uses a fixed acyclic set A of links in which every
+origin reaches its destination. Links are point queues: a vehicle needs the free-flow time τ_e of the link and then
+waits in a first-in first-out queue served at the capacity C_e, with no spillback. In the variant, a node advertises
+the soft minimum V_v = −(1/θ) log Σ_e exp(−θ (τ_e + λ_e + V_w)) over its links e = (v, w) in A instead of the
+minimum, splits its traffic over these links by the logit rule exp(−θ (τ_e + λ_e + V_w − V_v)), and passes its
+planned throughput to its successors, so that every link knows its planned flow x_e. Once per period every link
+moves its price λ_e by s (x_e − ρ C_e), and never below 0.
+
+**Theorem.** Suppose some flow over A gives every path a positive flow and every link less than ρ C_e. Let D be
+the total demand and l the largest number of links on a path of A. If s ≤ 1/(θ D l²), then
+
+1. the planned flows converge, with an error of order 1/√k after k periods, to the minimizer x_θ of
+   Σ_e τ_e x_e + (1/θ) Σ_o Σ_{p ∈ P_o} f_p log(f_p / d_o) over the flows within ρ C, where P_o is the set of paths of
+   A from origin o, d_o its demand and f_p the path flows;
+2. every queue is empty from some time on, and from then on every vehicle needs exactly the free-flow time of its
+   path;
+3. the long-run total travel time per unit time is Σ_e τ_e x_θ,e ≤ OPT_ρC(A) + (1/θ) Σ_o d_o log |P_o|, where
+   OPT_ρC(A) is the least free-flow cost of a static flow over A within ρ C;
+4. no routing, central and with perfect foresight included, has a long-run travel time per unit time below
+   OPT_C(G), the least free-flow cost of a static flow over all links within the full capacities.
+
+The ratio to the dynamic system optimum is therefore at most (OPT_ρC(A) + (1/θ) Σ_o d_o log |P_o|) / OPT_C(G). It
+tends to 1 as ρ → 1 and θ → ∞ when A carries an optimal static flow and the demand fits strictly below the
+capacities. When the demand is constant over phases and takes finitely many values, the ratio over the horizon
+tends to the same bound as the shortest phase grows.
+
+Previous work: for fixed prices the logit splits on an acyclic network give the path logit flow [12], the minimizer
+of the Lagrangian, and dual methods for static assignment with link capacity constraints, with the multipliers as
+queue delays, are in [13, 14, 15]. Our contribution: the distributed form, the queues of part 2, the comparison
+with the dynamic optimum in parts 3 and 4, the statement for phases, and Lean proofs of part 2 and of the entropy
+bound of part 3.
+
+The scripts `sim/bound/check.py` and `sim/bound/track.py` check the theorem on random layered networks with 16
+nodes and 33 links, wide links into the destination, θ = 5, ρ = 0.95, s = 0.05 and 0.05-minute steps. At 0.9 of the
+largest demand that fits within ρ C, with a positive price on 0 to 6 links, the prices reach the
+optimum of the convex program (largest link error 1.6e-5), all queues are empty at the end, and the travel time per
+unit time is 1.001, 1.006, 1.013 and 1.006 times OPT_C(G). With three phases at 0.9, 0.4 and 0.8 of that demand,
+the total travel time is 1.070 and 1.009 times the sum of the phase bounds for phases of 200 minutes, and 1.021 and
+1.007 for phases of 800 minutes.
+
+Not formalized: parts 1 and 4 and the statement for phases. The minimal-distance logit rule of the tables above,
+spillback and strict first-in first-out node models are outside this class.
+
 ## The algorithm
 
 Once per period (1 minute), at every link a = (v, u) and node v:
@@ -123,14 +169,18 @@ All quantities are local to a link or a node. The only information exchanged is 
 
 ## Status and checks
 
-The results are numerical, except for the properties of the routing rule below, which are machine-checked in Lean 4 with Mathlib (`lean/`, Lean v4.36.0-rc1, Mathlib d875a8de5222, only the standard axioms, output in `lean/axioms.txt`):
+The results are numerical, except for the bound for constant demand (a Claim with Lean for parts of it) and the properties of the routing rule below, which are machine-checked in Lean 4 with Mathlib (`lean/`, Lean v4.36.0-rc1, Mathlib d875a8de5222, only the standard axioms, output in `lean/axioms.txt`):
 
 - **Loop freedom** (`noLoop_of_downhill`, `wellFounded_of_downhill`): if every split goes to a node of strictly smaller distance, no route revisits a node, and on a finite network every route ends.
 - **Two-level loop freedom** (`noLoop_twoLevel`): a node with an exact distance sends only to nodes with an exact and strictly smaller one, a node without sends only to nodes of strictly smaller cell distance; then no route revisits a node.
 - **Pruning** (`prune_sum`, `prune_zero_or_ge`, `prune_pos_imp`): dropping the shares below a threshold t with N t ≤ 1 and renormalizing gives shares that sum to 1, are 0 or at least t, and are positive only where the original share was, so pruned splits stay downhill.
 - **Triggered updates** (`pathValue_sub_le`, `dist_sub_le`): if every advertised link value is within ε of the true one, the least value over any finite set of paths with at most h links is within h ε of the true least value.
 
-The Lean files state these properties of the rule; the simulations are not formalized.
+- **Queues of the bound for constant demand** (`PriceRouting/Drain.lean`: `drain`, `queues_empty`): in discrete time, on a network whose links go up in a numbering of the nodes, with free-flow delays and point queues: if the splits converge and the planned flows of the limit splits stay below the capacities, every queue is empty from some step on and every node's throughput converges to its planned throughput (part 2 of the theorem).
+- **Entropy bound** (`PriceRouting/Entropy.lean`: `term_ge`, `entropy_ge`, `entropy_le`, `cost_le`): for path flows of total d over m paths, −d log m ≤ Σ f log(f / d) ≤ 0, and the cost of the minimizer of cost plus (1/θ) times the entropy term is at most the cost of any feasible flow plus (1/θ) Σ_o d_o log |P_o| (part 3).
+- **Content of the queue statements** (`PriceRouting/Content.lean`: `drain_instance`, `drain_needs_margin`, `queues_empty_satisfiable`): the hypotheses of `queues_empty` hold on every network with positive capacities, a non-empty queue meets the hypotheses of `drain`, and with arrivals above the capacity the queue never empties, so the margin is needed.
+
+The Lean files state these properties; parts 1 and 4 of the theorem and the simulations are not formalized.
 
 - **Scope:** three networks; demand released at a constant rate over 60 minutes; the cell model with origins that release at most the capacity of their out-links per step, with a non-FIFO node model, in which a blocked turn holds back only its own traffic, which waits in the last cell of the link and takes up its capacity, and on Sioux Falls also with the strict FIFO node model of [5]; on Anaheim and Chicago Sketch only the free-flow bound; the two-level routing on Chicago Sketch at ×1.0 from a cold start only; the per-vehicle check on Sioux Falls only, without learning or origin holding; message counts are counted, not sent through a simulated network with delays or losses.
 - **Lower bound:** `dnl.check_dso` checks that at light load the linear program gives exactly the free-flow run, and that a capacity drop raises it while the simulated run stays above it. The bounds are solved with the first-order solver of HiGHS [10], with nothing left in the network at the horizon.
@@ -147,7 +197,9 @@ The Lean files state these properties of the rule; the simulations are not forma
 - `common.py`: the configuration of the price scheme used in every table (`fifo_aware` for the FIFO table);
 - `sioux_falls.py`, `baselines.py`, `drift.py`, `fifo.py`, `scenarios.py`, `large.py`, `hierarchy.py`, `hierarchy_flat.py`, `messages.py`, `per_vehicle.py`: one script per table, with the outputs `out/sioux_falls.txt`, `out/baselines.txt`, `out/drift.txt`, `out/fifo.txt`, `out/scen_*.txt`, `out/large_*.txt`, `out/hierarchy*_ChicagoSketch.txt`, `out/messages_*.txt`, `out/per_vehicle.txt`; `out/dso_SiouxFalls_*.md` from `python dnl.py dso SiouxFalls 1 F` (the bound).
 
-`lean/`: the Lean project of the properties above (`lake exe cache get`, then `lake build`); `DownhillRouting/Axioms.lean` prints the axioms of every theorem.
+`sim/bound/`: `check.py` and `track.py`, the checks of the bound for constant demand (numpy, scipy, cvxpy), with their output in `sim/bound/out/`.
+
+`lean/`: the Lean project of the properties above (`lake exe cache get`, then `lake build`); `DownhillRouting/Axioms.lean` and `PriceRouting/Axioms.lean` print the axioms of every theorem.
 
 To run them, place the networks of [1] in `sim/data/tntp/` (for example `git clone https://github.com/bstabler/TransportationNetworks sim/data/tntp`) and install numpy, scipy, numba, highspy and uxsim.
 
@@ -164,6 +216,10 @@ To run them, place the networks of [1] in `sim/data/tntp/` (for example `git clo
 9. R. B. Dial. A probabilistic multipath traffic assignment model which obviates path enumeration. Transportation Research 5(2), 1971.
 10. Q. Huangfu, J. A. J. Hall. Parallelizing the dual revised simplex method. Mathematical Programming Computation 10, 2018.
 11. P. M. Merlin, A. Segall. A failsafe distributed routing protocol. IEEE Transactions on Communications 27(9), 1979.
+12. T. Akamatsu. Cyclic flows, Markov process and stochastic traffic assignment. Transportation Research Part B 30(5), 1996.
+13. T. Larsson, M. Patriksson. An augmented Lagrangean dual algorithm for link capacity side constrained traffic assignment problems. Transportation Research Part B 29(6), 1995.
+14. S. Ryu, A. Chen, X. Xu, K. Choi. A dual approach for solving the combined distribution and assignment problem with link capacity constraints. Networks and Spatial Economics 14(2), 2014.
+15. Primal-dual gradient methods for searching network equilibria in combined models with nested choice structure and capacity constraints. arXiv:2307.00427, 2023.
 
 ## Use of AI
 
