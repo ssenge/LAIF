@@ -1,4 +1,4 @@
-# Graphic parity networks: a perpane graph without a perfect cancellation ordering
+# Graphic parity networks: a counterexample to Conjecture 1 of [1]
 
 29 Nov 2026
 
@@ -10,7 +10,7 @@ A perfect cancellation ordering is an ordering σ of V(G) such that, for every v
 
 ## Result
 
-**Theorem.** Let W be the graph K_{3,3} with sides {0, 4, 5} and {1, 2, 3}, together with a vertex 6 adjacent to all six others (n = 7, m = 15). Then W is perpane, and W is not a perfect cancellation graph. Conjecture 1 of [1] is false.
+**Theorem.** Let W be the graph K_{3,3} with sides {0, 4, 5} and {1, 2, 3}, together with a vertex 6 adjacent to all six others (n = 7, m = 15). Then W is perpane, and W is not a perfect cancellation graph. So W is a counterexample to Conjecture 1 of [1].
 
 *Perfect network.* The 21 = m + n − 1 gates (control, target)
 
