@@ -14,7 +14,7 @@ resources [1, 2]. Here this becomes an exact condition for the sign of the effec
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Sign of the effect of a cull on stage j on the browsed saplings | Qualitative: overcompensation of stage biomass needs different limiting resources for different stages [1, 2] | A small extra mortality on a cut stage j lowers the saplings if and only if U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E. A cull of newborns never lowers them. When the saplings are the only regulating resource, no cull lowers them | Claim. Numerical: the criterion matches the computed sign in all tested cases |
+| Thm 1 | Sign of the effect of a cull on stage j on the browsed saplings | Qualitative: overcompensation of stage biomass needs different limiting resources for different stages [1, 2] | A small extra mortality on a cut stage j lowers the saplings if and only if U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E. A cull of newborns never lowers them. When the saplings are the only regulating resource, no cull lowers them | Claim. Numerical: the criterion matches the computed sign in all tested cases, and the factorization of det J is checked |
 | Obs. 1 | Effect of environmental noise on the sign | | In an annual two-stage model, a 2 % adult cull raises the long-run mean of the saplings in a constant environment, and lowers it when summer forage varies from year to year with σ = 0.3. The equilibrium is stable at σ = 0 | Numerical |
 
 ## Statement
@@ -25,8 +25,8 @@ stage 1 to a fecund stage passes through j, and the stages after j are entered o
 - ε_ℓ is the elasticity of the fecundity in Z_ℓ, and η_ℓ < 0 is the elasticity of Z_ℓ in α_ℓ·x.
 - E = −Σ ε_ℓ η_ℓ, and w_ℓ = ε_ℓ η_ℓ / Σ_m ε_m η_m.
 
-**Theorem 1 (Claim).** Suppose the equilibrium is regular: the scalar equilibrium equation in S crosses transversally.
-Then a small extra mortality on stage j lowers the saplings if and only if
+**Theorem 1 (Claim).** Suppose the equilibrium is stable, and the herbivore equilibrium at fixed saplings S is
+stable as well. Then a small extra mortality on stage j lowers the saplings if and only if
 
 U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E.
 
@@ -34,8 +34,10 @@ U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E.
 those before j unchanged. At fixed S, the condition R_0 = λ F(Z) = 1 and the regulator equations
 d log Z_ℓ = η_ℓ (d log B + (1 − U^{α_ℓ}_j) d log λ) give d log B / d log λ = 1/E − (1 − Σ w_ℓ U^{α_ℓ}_j). Here B is
 the birth rate, so d log(β·x) / d log λ = 1/E + Σ w_ℓ U^{α_ℓ}_j − U^β_j. The browsing pressure rises with the cull
-exactly when this is negative. A transversal crossing keeps the sign through the feedback of S on the stage
-rates. ∎
+exactly when this is negative. Write x̂(s) for the herbivore equilibrium at fixed S = s and Φ(s) = s − σ(β·x̂(s)) for
+the scalar equilibrium function, so dS/dh = −Φ_h/Φ_s. The Jacobian J of the full system factors as
+det J = det H_x · Φ_s, with H_x the Jacobian at fixed S (a Schur complement). Both are stable, so det J and det H_x
+have the sign (−1)^n, hence Φ_s > 0 and the feedback of S keeps the sign. ∎
 
 **Special cases.**
 - Culling newborns: U = 0, so the saplings never fall.
@@ -48,7 +50,7 @@ rates. ∎
 - Theorem 1 is a first-order (small cull) statement at a regular equilibrium. For a predator with a linear numerical
   response, the prey stage densities are pinned instead of the mortality rate, and the same sign holds near the
   invasion threshold of the predator.
-- In the checks, the criterion holds at stable equilibria. At unstable equilibria the regularity condition can fail.
+- The stability hypotheses enter only through the sign of Φ_s. At unstable equilibria the criterion can fail.
 - Observation 1 is numerical, for one model and one parameter set: the sign changes smoothly between σ = 0.1 and
   σ = 0.2.
 
@@ -59,7 +61,8 @@ rates. ∎
   predation never does.
 - `sim/nstage_cull.py`, `sim/criterion.py`: n = 2 to 5 stages, one regulator. `criterion.py` asserts that
   Theorem 1 gives the computed sign.
-- `sim/criterion2.py`: two regulators, stable equilibria, with the same assertion.
+- `sim/criterion2.py`: two regulators, stable equilibria, with the same assertion. It also asserts det J = det H_x · Φ_s
+  and Φ_s > 0.
 - `sim/noise_sign.py`, `sim/noise_flip.py`: the annual model with weather noise. `noise_flip.py` asserts the sign
   change.
 

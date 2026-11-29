@@ -22,7 +22,7 @@ def solve(P, h2, rng):
         if not any(np.allclose(y, z, rtol=1e-7) for z in sols): sols.append(y)
     return sols
 
-rng = np.random.default_rng(int(sys.argv[1])); agree = dis = rev = unst = 0
+rng = np.random.default_rng(int(sys.argv[1])); agree = dis = rev = unst = hxu = 0
 for _ in range(int(sys.argv[2])):
     P = (np.exp(rng.uniform(-1, 1.5)), np.exp(rng.uniform(-1, 1.5)), np.exp(rng.uniform(np.log(0.02), np.log(0.4), 3)),
          np.exp(rng.uniform(0, 3)), np.exp(rng.uniform(0, 3)),
@@ -36,6 +36,15 @@ for _ in range(int(sys.argv[2])):
     Jx = np.array([(xdot(x+1e-7*np.eye(3)[i]) - xdot(x-1e-7*np.eye(3)[i]))/2e-7 for i in range(3)]).T
     stable = np.max(np.linalg.eigvals(Jx).real) < -1e-9
     if not stable: unst += 1; continue
+    # fixed-browse consumer system H(x, s): S held at s; index identity det(J) = det(H_x) * Phi_s
+    def H(xx, s): return np.array(F(np.r_[xx, s], P, 0.0)[:3])
+    Hx = np.array([(H(x+1e-7*np.eye(3)[i], S) - H(x-1e-7*np.eye(3)[i], S))/2e-7 for i in range(3)]).T
+    Hs = (H(x, S+1e-7) - H(x, S-1e-7))/2e-7
+    Phi_s = 1 + (-1/rS)*(b @ np.linalg.solve(Hx, Hs))   # Phi(s) = s - sigma(b.xhat(s)), sigma' = -1/rS
+    assert abs(np.linalg.det(Jx) - np.linalg.det(Hx)*Phi_s) < 1e-5*max(1, abs(np.linalg.det(Jx)))
+    hx_stable = np.max(np.linalg.eigvals(Hx).real) < -1e-9
+    if not hx_stable: hxu += 1; continue
+    assert Phi_s > 0   # stability of J and of H_x forces the transversal crossing
     G1 = 1 - a1 @ x/r1; G2 = 1 - a2 @ x/r2
     # fecundity shares (elasticities of R0 to G1, G2) and depletion elasticities of logistic forage
     eps = np.array([f3*G1*x[2], f2*G2*x[1]]); eps /= eps.sum()
@@ -48,5 +57,5 @@ for _ in range(int(sys.argv[2])):
     down = s1[0][3] < S; rev += down
     agree += down == pred; dis += down != pred
     if down != pred: print(f"  margin {Ub - w @ Ua - 1/E:+.3e}  dS {s1[0][3]-S:+.3e}  eig {np.max(np.linalg.eigvals(np.array([(np.array(F(y+1e-7*np.eye(4)[i],P,0.0))-np.array(F(y-1e-7*np.eye(4)[i],P,0.0)))/2e-7 for i in range(4)]).T).real):+.3e}")
-print(f"two regulators (stable equilibria): agree {agree}, disagree {dis}, reversals {rev}, unstable skipped {unst}")
+print(f"two regulators (stable equilibria): agree {agree}, disagree {dis}, reversals {rev}, unstable skipped {unst}, fixed-browse unstable {hxu}")
 assert dis == 0
