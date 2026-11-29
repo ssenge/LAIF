@@ -19,11 +19,18 @@ The bound below needs no hypothesis. It is a query lower bound, so it holds for 
 
 The bound is already needed for N/m fixed queries that are known in advance, where m = Θ(N^{2(1−p)}/log² N).
 
-**Corollary 2.** No quantum algorithm for online SetDisjointness has p ∈ [1/2, 1), q ∈ [0, 1/4] and p + 2q < 1. So the tradeoff of [1, Theorem 1.1] holds without the 3SUM or 3XOR hypothesis.
+**Corollary 2.** By Theorem 1, no quantum algorithm for online SetDisjointness has p ∈ [1/2, 1), q ∈ [0, 1/4] and p + 2q < 1. So the tradeoff of [1, Theorem 1.1] holds without the 3SUM or 3XOR hypothesis.
 
 **Theorem 3 (upper bound, sorted access).** For every τ ∈ [0, 1] there is a quantum algorithm with preprocessing time Õ(N^{2 − 3τ/2}) and query time Õ(N^{τ/2}), that is p + 3q = 2. Without preprocessing, Grover search answers each query in time Õ(√N), which gives (p, q) = (0, 1/2).
 
 With sorted access the bounds meet for every p ≤ 1/2, where q = 1/2. For p ∈ (1/2, 1) the exponent q lies between 1 − p and (2 − p)/3.
+
+**Theorem 4 (unsorted lists, as in [1]).** If the sets are listed in arbitrary order, every quantum algorithm with preprocessing time O(N^p) and query time O(N^q) satisfies
+
+- q ≥ 2(1 − p) − o(1) for p ∈ [2/3, 1], and
+- q ≥ 2/3 for p < 2/3.
+
+Without preprocessing, each query is a claw-finding problem on two lists and takes time Õ(N^{2/3}) [5, 6]. So for p ≤ 2/3 the exponent is q = 2/3, in the model of [1].
 
 ## Before and after
 
@@ -31,6 +38,7 @@ With sorted access the bounds meet for every p ≤ 1/2, where q = 1/2. For p ∈
 |---|---|---|
 | Quantum online SetDisjointness, p ∈ [1/2, 1) | p + 2q ≥ 1, conditional on the quantum 3SUM conjecture and a 3XOR hypothesis [1] | p + q ≥ 1, unconditional (query model, input access as in [1]) |
 | Quantum online SetDisjointness, p < 1/2, sorted access | none stated, to our knowledge | q = 1/2, tight |
+| Quantum online SetDisjointness, unsorted lists as in [1] | p + 2q ≥ 1 for p ∈ [1/2, 1), conditional [1] | q ≥ 2(1 − p) for p ∈ [2/3, 1]; q = 2/3 for p ≤ 2/3, tight |
 
 ## Proof of Theorem 1
 
@@ -47,6 +55,22 @@ By the strong direct product theorem for OR [2] (for every function and every k 
 **Choice of m.** For p ∈ [1/2, 1], take √m = c N^{1−p}/log N with a small constant c. Then m ≤ N, and since k √m = Θ(N/√m) = Θ(N^p log N / c), the term L · P is at most α k √m / 2. So L · k · Q ≥ α k √m / 2, and Q = Ω(√m / log N) = Ω(N^{1−p}/log² N), which gives q ≥ 1 − p − o(1).
 
 For p < 1/2, take m = N/2 and a single pair. Any algorithm answers it with P + Q queries, so P + Q = Ω(√N) by the OR lower bound. Since P = O(N^p) = o(√N), Q = Ω(√N). ∎
+
+**Proof of Theorem 4.** Let f_m decide whether two lists of m distinct elements each share an element. Then Q(f_m) = Ω(m^{2/3}).
+
+Indeed, element distinctness on 2m elements over an alphabet of size Ω(m²) needs Ω(m^{2/3}) queries, already between inputs with all elements distinct and inputs with a unique collision [4, Theorem 2]. Each instance below uses its own private universe of size Θ(m²). Split the list at random into two halves, and run an algorithm for f_m on a constant number of independent splits:
+- with no collision, every split is a legal input of f_m, and every answer is "disjoint" except with small error;
+- with one collision, each split separates the pair with probability 1/2, and then answers "intersect".
+
+Answering "collision" when at least a quarter of the runs say "intersect" decides element distinctness with bounded error.
+
+Every input query to a list returns one element, so the family of k independent instances on private universes is a legal input of online SetDisjointness. The argument of Theorem 1 then goes through with Q(f_m) = Ω(m^{2/3}) in place of Ω(√m), using the direct product theorem for every function [3]:
+
+  L · P + L · k · Q ≥ α k m^{2/3}, with k = Θ(N/m).
+
+For p ∈ [2/3, 1], take m^{1/3} = c N^{1−p}/log N, so that m ≤ N and L · P ≤ α k m^{2/3}/2. Then Q = Ω(m^{2/3}/log N), so q ≥ 2(1 − p) − o(1).
+
+For p < 2/3, take a single pair with m = N/2, so P + Q = Ω(N^{2/3}) and Q = Ω(N^{2/3}). ∎
 
 **Proof of Corollary 2.** If p + 2q < 1, then q < (1 − p)/2 ≤ 1 − p, which contradicts Theorem 1. ∎
 
@@ -80,6 +104,9 @@ Let t = N^τ. A set is heavy if it has more than t elements, so there are at mos
 1. J. Huang, Y. K. Ko, C. Wang. Quantum fine-grained lower bounds for SetDisjointness via sub-linear reductions from 3SUM. arXiv:2609.40293 (2026).
 2. H. Klauck, R. Špalek, R. de Wolf. Quantum and classical strong direct product theorems and optimal time-space tradeoffs. SIAM Journal on Computing 36(5), 2007. arXiv:quant-ph/0402123.
 3. T. Lee, J. Roland. A strong direct product theorem for quantum query complexity. Computational Complexity 22, 2013. arXiv:1104.4468.
+4. A. Belovs. Adversary lower bound for element distinctness. arXiv:1204.5074, 2012.
+5. A. Ambainis. Quantum walk algorithm for element distinctness. SIAM Journal on Computing 37(1), 2007. arXiv:quant-ph/0311001.
+6. S. Tani. Claw finding algorithms using quantum walk. Theoretical Computer Science 410(50), 2009. arXiv:0708.2584.
 
 ## Use of AI
 
