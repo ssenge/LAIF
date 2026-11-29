@@ -17,6 +17,7 @@ resources [1, 2]. Here this becomes an exact condition for the sign of the effec
 | Thm 1 | Sign of the effect of a cull on stage j on the browsed saplings | Qualitative: overcompensation of stage biomass needs different limiting resources for different stages [1, 2] | A small extra mortality on a cut stage j lowers the saplings if and only if U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E. A cull of newborns never lowers them. When the saplings are the only regulating resource, no cull lowers them | Claim. Numerical: the criterion matches the computed sign in all tested cases, and the factorization of det J is checked |
 | Thm 2 | The same question in a web of several herbivore species with shared regulators | Press perturbations of unstructured webs through the inverse of the interaction matrix [3] | The response is the unstructured press response plus two stage terms; culling the entry stage gives the unstructured sign | Claim. Numerical: matches the computed sign in all tested two-species cases, including cases where the unstructured sign is wrong |
 | Obs. 1 | Effect of environmental noise on the sign | | In an annual two-stage model, a 2 % adult cull raises the long-run mean of the saplings in a constant environment, and lowers it when summer forage varies from year to year with σ = 0.3. The equilibrium is stable at σ = 0 | Numerical |
+| Prop. 1 | Size of the noise effect on the sign | | To second order, dE[S] = dS* + σ² dS₂ with S₂ from the discrete Lyapunov equation of the linearized map. In the model of Obs. 1 the sign changes at σ_c = 0.177 | Claim (standard small-noise expansion). Numerical: matches Monte Carlo at σ = 0.05 and 0.1 |
 
 ## Statement
 
@@ -45,6 +46,15 @@ have the sign (−1)^n, hence Φ_s > 0 and the feedback of S keeps the sign. ∎
 - Saplings as the only regulator (α ∝ β): U^β = U^α, so the saplings never fall.
 - One logistic forage G with fecundity linear in G: 1/E = G*/(K_G − G*). Reversal needs a heavily depleted forage
   and a cull that separates the browsing stages (before it) from the forage-depleting stages (after it).
+
+**Small noise.** Write the annual map as x_{t+1} = F(x_t) + (ξ_t − 1) g(x_t) with ξ_t lognormal of mean 1 and log
+standard deviation σ, and let A = DF at a stable fixed point x*.
+
+**Proposition 1 (Claim).** E[x] = x* + σ² (I − A)⁻¹ · ½ Σ_k e_k tr(H_k C) + O(σ³), where H_k is the Hessian of F_k and C
+solves C = A C Aᵀ + g gᵀ. Since S is linear in x, E[S] = S* + σ² S₂ + O(σ³), and a cull with response dS* in a
+constant environment changes the sign of its effect on E[S] near σ_c² = −dS*/dS₂.
+
+In the model of Observation 1, dS* = +0.0064 and dS₂ = −0.205, so σ_c = 0.177.
 
 **Several herbivore species.** Species s = 1, ..., m share the regulators Z_ℓ = g_ℓ(Σ_s α_{ℓs}·x_s), and the saplings
 depend on the total browsing Σ_s β_s·x_s. Write
@@ -83,6 +93,8 @@ of det J carries over, so the feedback of S keeps the sign. ∎
   Theorem 1 gives the computed sign.
 - `sim/criterion2.py`: two regulators, stable equilibria, with the same assertion. It also asserts det J = det H_x · Φ_s
   and Φ_s > 0.
+- `sim/noise_expand.py`: the expansion of Proposition 1, compared with Monte Carlo. It asserts the agreement and
+  0.1 < σ_c < 0.2.
 - `sim/web.py`: two species with two stages each and two shared regulators. It asserts that Theorem 2 gives the
   computed sign.
 - `sim/noise_sign.py`, `sim/noise_flip.py`: the annual model with weather noise. `noise_flip.py` asserts the sign
