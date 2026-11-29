@@ -94,12 +94,20 @@ Taken together, the noise from random directions is removed by integrating them 
 |---|---|---|---|
 | Proposition 1 | Null N(0, 1), exact integral with weight e^{−t²/2}, every N | Claim; checked numerically | 2026-11-22 |
 | Proposition 2 | Null N(0, I_K), any directions; the expansion in r for uniform directions | Claim; checked numerically | 2026-11-22 |
-| Proposition 3 | Null, the isotropic scale direction; (b) up to O(1) in the variance | Claim; checked numerically | 2026-11-22 |
+| Proposition 3 | Null, the isotropic scale direction; (b) up to O(1) in the variance | (a): Lean for the minimizer in [1 − 4/N, 1] over scales s ≥ 1/2 and N ≥ 8 (`argmin_mem`), Claim for the expansion; (b): Claim; checked numerically | 2026-11-22 |
 | Proposition 4 | Null, traceless shape directions, fresh uniform directions per batch, leading order in 1/K | Numerical, with a derivation to leading order | 2026-11-22 |
 | Proposition 5 | Null, any knots and positive weights; (c) for fresh uniform directions | Claim; checked numerically | 2026-11-24 |
 | Proposition 6 | z ∼ N(0, I + Δ), tr Δ = 0, fresh uniform directions; leading order in Δ, and in 1/K for the linear term | Numerical, with a derivation to leading order; the moments of δ exact | 2026-11-24 |
 
 Not covered: embeddings that are not normal, normal embeddings beyond the leading order in Δ of Proposition 6, the gradient through a nonlinear encoder, and bounds on the remainders of Proposition 4.
+
+## Lean
+
+The folder [`lean/`](lean/) holds the library `SigregVar` (Lean 4.36.0-rc1, Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`), with copies of the libraries `SigregDim` and `LejepaDyn` that it builds on. It uses only the standard axioms; [`lean/axioms.txt`](lean/axioms.txt) lists the output of `#print axioms` for every named theorem.
+
+- `SigregVar/Scale.lean`: Proposition 3 (a) in the following form. For N independent samples with law N(0, s), the expected value of N times the statistic is N D(s) + B(s) (`LejepaDyn.expected_stat_gaussian`). Here D′(1) = 0 and B′(1) = 2 D″(1) (`epD'_one_eq`, `epB'_one_eq`), the function increases strictly on [1, ∞) and decreases strictly on [1/2, 1 − 4/N] (`hN_strictMonoOn`, `hN_strictAntiOn`), and for N ≥ 8 every minimizer over [1/2, ∞) lies in [1 − 4/N, 1] (`argmin_mem`). A minimizer exists (`argmin_exists`), and for N > 8 the point 1/2 is not one (`half_not_min`).
+
+Not formalized: the expansion s* = 1 − 2/N + O(1/N²), scales below 1/2, Proposition 3 (b) and Propositions 1, 2, 4, 5 and 6.
 
 ## Simulations
 
