@@ -15,6 +15,7 @@ resources [1, 2]. Here this becomes an exact condition for the sign of the effec
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm 1 | Sign of the effect of a cull on stage j on the browsed saplings | Qualitative: overcompensation of stage biomass needs different limiting resources for different stages [1, 2] | A small extra mortality on a cut stage j lowers the saplings if and only if U^β_j − Σ_ℓ w_ℓ U^{α_ℓ}_j > 1/E. A cull of newborns never lowers them. When the saplings are the only regulating resource, no cull lowers them | Claim. Numerical: the criterion matches the computed sign in all tested cases, and the factorization of det J is checked |
+| Thm 2 | The same question in a web of several herbivore species with shared regulators | Press perturbations of unstructured webs through the inverse of the interaction matrix [3] | The response is the unstructured press response plus two stage terms; culling the entry stage gives the unstructured sign | Claim. Numerical: matches the computed sign in all tested two-species cases, including cases where the unstructured sign is wrong |
 | Obs. 1 | Effect of environmental noise on the sign | | In an annual two-stage model, a 2 % adult cull raises the long-run mean of the saplings in a constant environment, and lowers it when summer forage varies from year to year with σ = 0.3. The equilibrium is stable at σ = 0 | Numerical |
 
 ## Statement
@@ -45,6 +46,25 @@ have the sign (−1)^n, hence Φ_s > 0 and the feedback of S keeps the sign. ∎
 - One logistic forage G with fecundity linear in G: 1/E = G*/(K_G − G*). Reversal needs a heavily depleted forage
   and a cull that separates the browsing stages (before it) from the forage-depleting stages (after it).
 
+**Several herbivore species.** Species s = 1, ..., m share the regulators Z_ℓ = g_ℓ(Σ_s α_{ℓs}·x_s), and the saplings
+depend on the total browsing Σ_s β_s·x_s. Write
+- ω_s for the share of species s in the browsing, and θ_{ℓs} for its share in the load of regulator ℓ (matrix Θ);
+- ε_{sℓ} for the elasticity of the fecundity of species s in Z_ℓ, η_ℓ as before, K_{sℓ} = −ε_{sℓ} η_ℓ and M = KΘ;
+- U_ℓ and U^β for the upstream shares of the culled species s₀ at its cut stage j, as in Theorem 1.
+
+**Theorem 2 (Claim).** Suppose the equilibrium and the herbivore equilibrium at fixed S are stable, and M is
+invertible. Then a small extra mortality on the cut stage j of species s₀ lowers the saplings if and only if
+
+ωᵀ M⁻¹ e_{s₀} + ωᵀ M⁻¹ K (θ_{·s₀} ∘ U) − ω_{s₀} U^β < 0.
+
+The first term is the press response of the unstructured web. A cull of the entry stage has U = 0 and keeps the
+unstructured sign. For m = 1 the condition is that of Theorem 1.
+
+*Proof sketch.* At fixed S, the conditions R_{0,s} = 1 and the regulator equations are linear in the changes of
+log B_s, and their matrix is M. Solving gives d log B = M⁻¹(e_{s₀} − K c) d log λ with c_ℓ = θ_{ℓs₀}(1 − U_ℓ), and the
+browsing changes by Σ_s ω_s d log B_s + ω_{s₀}(1 − U^β) d log λ. Rearranging gives the three terms. The factorization
+of det J carries over, so the feedback of S keeps the sign. ∎
+
 ## Scope
 
 - Theorem 1 is a first-order (small cull) statement at a regular equilibrium. For a predator with a linear numerical
@@ -63,6 +83,8 @@ have the sign (−1)^n, hence Φ_s > 0 and the feedback of S keeps the sign. ∎
   Theorem 1 gives the computed sign.
 - `sim/criterion2.py`: two regulators, stable equilibria, with the same assertion. It also asserts det J = det H_x · Φ_s
   and Φ_s > 0.
+- `sim/web.py`: two species with two stages each and two shared regulators. It asserts that Theorem 2 gives the
+  computed sign.
 - `sim/noise_sign.py`, `sim/noise_flip.py`: the annual model with weather noise. `noise_flip.py` asserts the sign
   change.
 
@@ -78,3 +100,5 @@ proofs, to write the scripts, and to draft the text.
    versus reproduction regulation. Am. Nat. 170 (2007).
 2. A. M. de Roos, L. Persson. Population and Community Ecology of Ontogenetic Development. Princeton University
    Press, 2013.
+3. E. A. Bender, T. J. Case, M. E. Gilpin. Perturbation experiments in community ecology: theory and practice.
+   Ecology (1984).
