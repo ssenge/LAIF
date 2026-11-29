@@ -73,3 +73,22 @@ if __name__ == "__main__":
                 assert (ham(P[i], Q[j]) <= delta) == bool(M[i][j]), (C, a, b)
         r = reach(M); assert frechet_le(P, Q, delta) == r; counts[r] += 1
     print(f"ok: 4000 random CNF/DNF instances, pointwise identity and Frechet <= delta iff reachability; yes {counts[True]}, no {counts[False]}")
+
+def matrix_encoding_check(rng, trials=3000):
+    """Theorem 4: any K x L matrix is a Hamming threshold matrix in dimension 2L: p_i = (1 - M_ij, M_ij)_j, q_j = e_(j,1),
+    delta = L - 1. Each coordinate of p_i depends on one entry."""
+    yes = 0
+    for _ in range(trials):
+        K, L = rng.randint(1, 7), rng.randint(1, 7)
+        M = [[rng.randint(0, 1) for _ in range(L)] for _ in range(K)]
+        P = [sum(([1 - M[i][j], M[i][j]] for j in range(L)), []) for i in range(K)]
+        Q = [[int(c == 2 * j + 1) for c in range(2 * L)] for j in range(L)]
+        ham = lambda x, y: sum(u != v for u, v in zip(x, y))
+        for i in range(K):
+            for j in range(L):
+                assert ham(P[i], Q[j]) == L + 1 - 2 * M[i][j]
+        r = reach(M); assert frechet_le(P, Q, L - 1) == r; yes += r
+    print(f"ok: {trials} random matrices, matrix encoding hamming = L + 1 - 2M; yes {yes}")
+
+if __name__ == "__main__":
+    matrix_encoding_check(random.Random(11))
