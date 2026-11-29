@@ -24,6 +24,10 @@ All 15 edges of W appear, and the last six gates, together with gate 9, restore 
 
 *No perfect cancellation ordering.* W is biconnected, so G − v is connected for every v and the condition reads: for every v, the later neighbours of v, listed in the order σ, are consecutive pairwise adjacent. Let v be the first vertex of σ. If v ≠ 6, then all four neighbours of v come later, and they induce a star K_{1,3} (vertex 6 and three pairwise non-adjacent vertices of the other side), which has no Hamiltonian path. So v = 6. Let w be the second vertex, which lies in K_{3,3}. Its later neighbours are the three vertices of the other side, and they are pairwise non-adjacent. So no ordering works.
 
+**Corollary (infinitely many counterexamples).** Let G be obtained by gluing W and a perpane connected graph H at one vertex (identify a vertex of W with a vertex of H). Then G is perpane and not a perfect cancellation graph. In particular, for every n ≥ 7 there is a counterexample with n vertices, for instance W with a path attached.
+
+*Proof.* Running a perfect network for W and then a perfect network for H gives a graphic parity network for G, since all wires are restored after the first part. Its size is (m_W + 7 − 1) + (m_H + n_H − 1) = m + n − 1, as G has n = 7 + n_H − 1 vertices and m = m_W + m_H edges. Conversely, let σ be a perfect cancellation ordering of G and let y be the glued vertex. For a vertex v of W other than y, all neighbours of v lie in W, and a simple path in G − v between two vertices of W cannot leave W, since it would have to pass through y twice. Hence the components of W − v are the traces on W of the components of G − v, and the condition for v in W is the condition for v in G. For v = y, every component of W − y is a component of G − y. So σ restricted to W is a perfect cancellation ordering of W, which does not exist.
+
 **Exhaustive check for small graphs.** For every connected graph with at most 6 vertices, perpane and perfect cancellation coincide. These graphs also satisfy (C1), (C2) and (C3) of [1, Sec. 4], each alone and all three in one perfect network. So W has the smallest possible number of vertices for a counterexample.
 
 | n | connected graphs | perpane = perfect cancellation |
@@ -50,11 +54,11 @@ Build: `cd lean && lake exe cache get && lake build GraphicParity GraphicParity.
 
 ## Scope
 
-The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by the counterexample W.
+The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W and the corollary. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
 
 ## Files
 
-- `sim/counterexample.py`: plain Python, no dependencies. Replays the 21 gates and checks all 5040 orderings of W. `python3 sim/counterexample.py`
+- `sim/counterexample.py`: plain Python, no dependencies. Replays the 21 gates and checks all 5040 orderings of W, and checks the corollary for W with a path of 1 or 2 vertices attached (all orderings). `python3 sim/counterexample.py`
 - `sim/gpn.c`: exhaustive search for perfect networks. Input lines `n m u1 v1 ...`. Mode argument: 1 = only singleton and pair terms (C1), 2 = wire t always holds x_t (C3), 4 = some wire is never a control (C2), 8 = some wire is never a target. Build with `cc -O2 -o sim/gpn_c sim/gpn.c`.
 - `sim/gpn.py`: replay check of a network, and the two tests for perfect cancellation orderings.
 - `sim/gpn_run.py n`: perpane against perfect cancellation on all connected graphs with n vertices (networkx graph atlas).
