@@ -245,3 +245,7 @@ import SsspFlow.PortalChain
 import SsspFlow.PassExist
 import SsspFlow.PortalWire
 import SsspFlow.ExactPass
+import SsspFlow.CutChain
+import SsspFlow.ExactOffsets
+import SsspFlow.ExactDist
+import SsspFlow.ExactSize
