@@ -10,7 +10,7 @@ worst = 0.0
 for it in range(4000):
     Nsp, H = int(rng.integers(1, 4)), int(rng.integers(2, 5))
     sps = [rand_species(rng, int(rng.integers(1, 7)), H) for _ in range(Nsp)]
-    if it % 2:                                            # adversarial: group h browses only stage h (sequential stages)
+    if it % 2:                                            # hard case: group h browses only stage h (sequential stages)
         for sp in sps:
             sp["pi"] = np.array([[rng.uniform(0.5, 50) if c % H == h else 0.0 for h in range(H)] for c in range(sp["k"])])
     Psi = 10 ** rng.uniform(-2, 2, H)
