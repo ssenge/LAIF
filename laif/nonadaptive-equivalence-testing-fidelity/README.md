@@ -106,6 +106,19 @@ copies of ρ_AC. In terms of ε_F = ε/3800: N > 9.0·10⁻⁷ · (d_A d_C/2)^{3
 
 `sim/constants_iv.py` (output `sim/out_constants_iv.txt`) recomputes the final constants of both theorems with exact rationals and interval arithmetic with outward rounding: the fidelity gaps ε/1647 and ε/3705, the probabilities of the good events, and the final total variation bounds 0.3001 and 0.3295, both below 1/3.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps of both theorems with only the standard axioms (`lean/axioms.txt`).
+
+- `sqrt_taylor`, `fid_gap`, `fid_gap1`, `fid_gap2`, `light_pos`: √(1 + x) ≤ 1 + x/2 − 0.0539x² for |x| ≤ 3/4, and the fidelity gap of Lemma 1: if Σ_k g_k = 0, |g_k| ≤ 5 and Σ_k g_k² ≥ D/2, then (1 − ε) + (ε/D) Σ_k √(1 + c₀g_k) ≤ 1 − ε/1700 for c₀ = 3/20, and the same with |g_k| ≤ 15/2 gives 1 − ε/3800 for c₀ = 1/10 (Theorem 2). The light block stays at least ε/(4D).
+- `net_exp`, `chi_tail`, `PE_bound`, `opnorm2`: 2·21^{2D}e^{−3.8²D/2} ≤ 2e^{−1.13D}, the chi-square step ‖G‖_F² ≥ D/2, P(E^c) ≤ 10⁻²⁸ for D ≥ 60, and the operator norm bound 7.5 of Theorem 2.
+- `prod_le_exp`, `neg_half_log`, `lemma5_scalar`: Π(1 + h_i) ≤ exp(Σ h_i) (Lemma 3), −½ ln(1 − x) ≤ x for 0 ≤ x ≤ 1/2, and the scalar part of Lemma 5: if 0 ≤ τ_k ≤ a, Σ τ_k ≤ t and γ²a² ≤ D²/2, then −½ Σ_k ln(1 − γ²τ_k²/D²) ≤ γ²at/D².
+- `phi_le_three`, `phi_le_inv`, `beta_tail_identity`, `choose_le`, `dim_cond`, `dim_cond2`: φ(t) ≤ 3 for t ≤ 3/4 and φ ≤ 1/ε, the Beta tail identity ¼D·2^{2D−1}(3/16)^{D−1} = (D/2)(3/4)^{D−1}, and the two dimension conditions: D ≥ 60 + 4 ln(1/ε) gives 20D²(3/4)^{D−1} ≤ ε, and D_A ≥ 56 with D_A ≥ 1 + 4 ln(41D/ε) gives 40D√(D_A/(D_A − 1))e^{−(D_A−1)/4} ≤ ε.
+- `count1`, `count2`, `tv1`, `tv2`, `const_translate`: the exponents 0.2233 and 0.2704 with the condition of Lemma 5, the total variation bounds below 1/3, and the constants 3.6·10⁻⁷ and 9.0·10⁻⁷.
+- Non-vacuity: `fid_gap1_hyps_sat` and `count1_hyps_sat` give instances that satisfy every hypothesis of `fid_gap1` and of `count1` (with N at the threshold), and `fid_gap_can_fail` shows that the fidelity bound fails without Σ_k g_k = 0.
+
+Not formalized: the reduction to a fixed W, the χ² identity of Lemma 3 for the measurement outcomes, Lemma 4, the Gaussian moment generating function in Lemma 5, the net and Gaussian tail bounds of Lemma 2, the Beta law of t and the Markov step, and the Schmidt-form tail bound of Theorem 2.
+
 ## Scope
 
 - The measurements on the copies of σ are single-copy and fixed in advance. Measurements acting jointly on a copy of ρ and a copy of σ are not covered, as in [1].
