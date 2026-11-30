@@ -161,9 +161,8 @@ V(θ_n)/θ_n → 0 along the subsequence. As the sequence was arbitrary, V(θ)/�
   almost every time, δ⁻(Z) is a minimum cut, every edge of δ⁻(Z) carries a positive queue at fluid scale, and no
   other queued edge ends in Z. Unbounded growth would therefore have to come from effects of the order of the
   transit times, as in the instance of Theorem 4.5 of [2], where the gains per cycle are 2^{-k}.
-- **Time-varying inflow.** The argument uses only that the inflow over long windows stays below what the strict
-  cut condition allows; an extension to bounded measurable inflow rates with a uniform margin is plausible but
-  not written out here.
+- **Time-varying inflow.** For one source, Theorem 1a in Section 8 covers bounded measurable inflow rates whose
+  cumulative excess over a rate u < κ stays bounded.
 - **Table 1 of [2].** In the row θ = 4k+2 the queue q_vt should, as far as we can see, read 3 − 2^{1−k}: the
   neighbouring rows and Figure 4 of [2] force this value, and `sim/ide_sim.py` reproduces all other entries.
 
@@ -304,7 +303,7 @@ two bounds hold as before: if s ∉ Z and ū > 0, then v' ≤ ū − ν(δ⁻(Z)
 v > 0. The contradiction of Section 4 follows verbatim. ∎
 
 **Theorem 3a.** Let the network consist of m internally disjoint s-t paths, let κ = Σ_j c_j and C ≥ 0, and let the
-inflow satisfy |G(θ) − κθ| ≤ C for all θ ≥ 0. With the notation of Section 7, ρ := max(ḡ, ν̄),
+inflow satisfy |G(θ) − κθ| ≤ C for all θ ≥ 0 (this forces ḡ ≥ κ). With the notation of Section 7, ρ := max(ḡ, ν̄),
 Λ := ρ max_j m_j / ν_min (ν_min the smallest capacity) and h' := h + 2Cg, every IDE flow from the empty network
 satisfies, for all θ ≥ 0,
 
@@ -342,7 +341,7 @@ Step 3 gives L(b) ≤ K₁, the new Lemma X bounds V(b), and V(θ') ≤ V(b) + G
 ### 8.2 Chains
 
 A *chain of blocks* consists of nodes s = w_0, w_1, …, w_r = t and networks H_1, …, H_r, where H_i has source
-w_{i−1} and sink w_i, two blocks share only the node w_i between consecutive blocks H_i and H_{i+1}, every edge
+w_{i−1} and sink w_i, H_i ∩ H_{i+1} = {w_i}, blocks that are not consecutive are disjoint, every edge
 lies in exactly one block, and no edge of H_i leaves w_i. Every s-t path passes w_1, …, w_{r−1} in this order, and
 with κ_i the minimum w_{i−1}-w_i cut capacity in H_i the minimum s-t cut capacity is κ = min_i κ_i. A block is
 *tight* if κ_i = κ. As in Section 1, nodes that cannot reach t are deleted; then every node of H_i reaches w_i
@@ -350,7 +349,7 @@ inside H_i.
 
 **Theorem 4.** Let u = κ and let every tight block be a parallel-path network (internally disjoint
 w_{i−1}-w_i paths). Then every IDE flow from the empty network has bounded volume:
-V(θ) ≤ S_r for all θ, where S_0 := 0, S_i := S_{i−1} + B_i, ḡ_1 := κ, ḡ_i := Σ_{e∈δ⁻(w_{i−1})} ν_e for i ≥ 2,
+V(θ) ≤ S_r for all θ, where S_0 := 0, S_i := S_{i−1} + B_i, ḡ_1 := κ, ḡ_i := sum of the capacities of the edges of H_{i−1} entering w_{i−1} for i ≥ 2,
 and B_i is the bound B' of Theorem 3a for H_i with C = S_{i−1} and ḡ = ḡ_i if H_i is tight, and the bound B₁ of
 Theorem 1a for H_i with u = κ, C = S_{i−1} and ḡ = ḡ_i otherwise. If all blocks are tight, S_r is explicit.
 
