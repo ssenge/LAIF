@@ -10,7 +10,7 @@ the root on it and its arcs marked, the program that takes the marks and the two
 every node the values of the root between any two vertices of the path in Õ(D) rounds
 (`pathValues_of_boxes` in `lean/SsspFlow/RootPath.lean`). The passes from portal bounds to the exact value and a
 maximum flow are in `lean/SsspFlow/StepChain.lean`, with the least costs of the portal system as a hypothesis.
-That the vertices of the path lie on the tree paths from its two ends to the root is `anc_path` there. Of the step from (L3) to these least costs, the path through the portals and the least costs as capped distances of the dual network are formalized (`Zigzag.lean`, `PortalCost.lean`); the rounding of the computed values into the bounds of Lemma N(6) of `notes/MAXFLOW.md` is not. The result improves the deterministic bound for exact maximum flow in directed planar networks
+That the vertices of the path lie on the tree paths from its two ends to the root is `anc_path` in `lean/SsspFlow/RootPath.lean`. Of the step from (L3) to the bounds (B) of the portal system, the path through the portals, the least costs between portal faces as capped distances of the dual network, `DistOK` along the passes and the arithmetic of Lemma N(6) of `notes/MAXFLOW.md` are formalized (`Zigzag.lean`, `PortalCost.lean`); the run of the labels on this path, the bounds of the scaled distances and the rounding of the computed values are not. The result improves the deterministic bound for exact maximum flow in directed planar networks
 from Õ(D²) to Õ(D), and it gives the flow on every edge, which [3] asks for.
 
 The model is CONGEST on a connected directed planar network with n vertices and hop diameter D, with
