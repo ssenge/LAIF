@@ -4,16 +4,18 @@ Date: 30 Nov 2026.
 
 ## Result
 
-In the stochastic spiking network model of [1], networks with identical simple outputs need the following
+In the stochastic spiking network model of [1], networks with simple outputs need the following
 convergence times tc for winner-take-all on n inputs at failure probability 1/2, for every stability time
-ts >= 1 (and already for reaching a valid output configuration once):
+ts >= 1 (and already for reaching a valid output configuration once). Sections 1 to 5 treat identical outputs
+with explicit constants; Section 6 removes this assumption, so the bounds hold for all simple networks in the
+sense of [1], Def. 4.1:
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
 | Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so, given the upper bound of [SQRT_TIME.md](SQRT_TIME.md), Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
-| Two auxiliary neurons of any type and any wiring among them, identical simple outputs | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
-| One auxiliary neuron, identical simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]) | lower bound c ln n / ln ln n for every ts >= 1 |
-| A auxiliary neurons of any type and wiring, identical simple outputs, A fixed | none for general wiring, to our knowledge | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
+| Two auxiliary neurons of any type and any wiring among them, simple outputs | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
+| One auxiliary neuron, simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]) | lower bound c ln n / ln ln n for every ts >= 1 |
+| A auxiliary neurons of any type and wiring, simple outputs, A fixed | none for general wiring, to our knowledge | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
 
 Status: Claim (written proofs below, not formalized). To our knowledge these bounds have not been stated
 before.
@@ -254,12 +256,83 @@ Proposition 4 gives the claim. QED
 
 For E: a_1 fires with probability >= 1 - e^{-gamma/2} >= 1 - 1/(8T) when an output fired.
 
-## 6. Scope
+## 6. Outputs that are not identical
+
+Replace (O) by
+- (O') Outputs are simple ([1], Def. 4.1): given the configuration at time v, output y_i fires at v+1 with
+  probability pi^i_s(P_v), s its own state at v, independently of all other neurons, and b^i_P := pi^i_0(P) <=
+  a^i_P := pi^i_1(P) (for an output with firing input). The outputs may differ.
+
+**Theorem 6 (simple networks).** Assume (O') and A >= 1 auxiliary neurons of any type with any wiring; put
+Q = 2^A, eps = 1/(8 Q C(T+Q, Q)^2), Lambda = 6 ln(1/eps) and
+C = Q (2 T ln n + 2)^Q (3 ln n + 2)^Q. If the network solves WTA(n, T, ts, 1/2), n >= 16, then
+
+    ln n <= ln C + ln(1/eps) + 4 + 2 Q C(T+Q-2, Q-1) ln(8 e T Lambda / (eps ln 2)).           (**)
+
+For fixed A this gives tc >= c_A (ln n / ln ln n)^{1/(2^A - 1)}: for every simple network with one auxiliary
+neuron tc >= c ln n / ln ln n, and with two auxiliary neurons tc >= c (ln n / ln ln n)^{1/3}, for every ts >= 1.
+
+**Theorem 7 (two inhibitors that read the number of firing outputs).** Assume (O'), (I) and (S), T >= 2,
+n >= 16, and let C, eps, Lambda be as in Theorem 6 with Q = 4. If the network solves WTA(n, T, ts, 1/2), then
+
+    ln n <= ln C + ln(1/eps) + 4 + 592 T^2 ln(32 T) (1 + ln T) ln(8 e T Lambda / (eps ln 2)),
+
+so tc >= c sqrt(ln n) / (ln ln n)^{3/2} for large n.
+
+*Proof of Theorem 6.* Classes. For an output i let P°_i be the first pattern (in a fixed order) that maximizes
+b^i_P. For each pattern P put alpha_i(P) = floor(- T ln a^i_P) if a^i_P >= n^{-2}, and alpha_i(P) = infinity
+otherwise; beta_i(P) = floor(- log2 b^i_P) if b^i_P >= n^{-2}, and infinity otherwise. Then alpha_i(P) takes at
+most 2 T ln n + 2 values and beta_i(P) at most 3 ln n + 2 values, so there are at most C classes
+(P°, alpha, beta), and some class contains a set S of at least n/C outputs. Put n' = |S|. For the class of S let
+abar_P = e^{-alpha(P)/T} and bbar_P = 2^{-beta(P)}, with the value 0 for infinity. For i in S: a^i_P lies in
+(abar_P e^{-1/T}, abar_P], or is below n^{-2} when abar_P = 0; b^i_P lies in (bbar_P/2, bbar_P], or is below
+n^{-2} when bbar_P = 0. By Lemma 5, applied to the input in which only x_i fires, b^i_{P°} >= ln 2/(2T), so
+bbar_{P°} >= ln 2/(2T).
+
+If n' < 16 or n < 1/eps, (**) holds. Assume n' >= 16 and n >= 1/eps. Only inputs X contained in S are used,
+with m = |X|, 2 <= m <= n'. The coupling and Lemma 1 hold as before, with pi^i in place of pi. For a fixed
+triple (c, P, c') with |c'| <= T the cohort size |A(c,P,c')| is a sum of m independent indicator variables with
+probabilities mu^i = b^i_P prod_{P'} (a^i_{P'})^{d_{P'}}, d = c' - c - e_P. Put
+mubar = bbar_P prod_{P'} abar_{P'}^{d_{P'}} and lambda = sum of mu^i over i in X. Since |d| <= T - 1:
+if mubar > 0 then m mubar/(2e) <= lambda <= m mubar; if mubar = 0 then lambda <= m n^{-2} <= 1/n <= eps.
+
+Binomial lemma for unequal probabilities: for a sum Z of independent indicator variables with mean lambda,
+P[Z >= 1] <= lambda, P[Z = 0] <= e^{-lambda} and P[Z = 1] <= sum_i mu^i e^{-(lambda - mu^i)} <= e lambda
+e^{-lambda}; so P[Z <= 1] <= (1 + e lambda) e^{-lambda} <= (1 + lambda) e^{-lambda/2} for lambda >= 2, and
+lambda >= Lambda implies P[Z <= 1] <= eps as in Lemma 2.
+
+Let Mbar = { bbar_P abar^d : P a pattern, d in N^Q, d_{P°} = 0, |d| <= T-1 } without the value 0;
+|Mbar| <= Q C(T+Q-2, Q-1). Put kappa = 1/bbar_{P°} <= 2T/ln 2. Suppose (**) fails. Then
+|Mbar| ln(4 e kappa Lambda/eps) < (ln n')/2 - ln 2, and as in Lemma 3 (with the open intervals
+eps/(2 kappa) < x mubar < 2 e Lambda) there is m in [sqrt n', n'] such that every mubar in Mbar has
+m mubar >= 2 e Lambda or m mubar <= eps/kappa. Fix X in S with |X| = m. For a triple tau let B_tau be
+{|A_tau| <= 1} if its lambda is at least Lambda, {|A_tau| >= 1} if its lambda is at most eps, and empty
+otherwise; P[B_tau] <= eps, and there are at most Q C(T+Q, Q)^2 triples.
+Let |F_t| = 1 for some t <= T, so every |A_{v,t}| <= 1 and some |A_{u,t}| = 1. If no step in [u+1, t-1] has
+the pattern P°, the value mubar of (u, t) is 0 or lies in Mbar, so the lambda of (u, t) is at most eps (when
+mubar = 0 or m mubar <= eps/kappa) or at least Lambda (when m mubar >= 2 e Lambda), and B_tau holds for the
+triple of (u, t). Otherwise let v be the last step in
+[u+1, t-1] with pattern P°. Every mu^i of (u, t) is at most the product of the a^i over the steps
+v+1, ..., t-1, hence at most mubar_{v,t}/bbar_{P°}, where mubar_{v,t} is the value of (v, t), which is 0 or in
+Mbar. If m mubar_{v,t} >= 2 e Lambda, the lambda of (v, t) is at least Lambda and B_tau holds for the triple of
+(v, t). Otherwise the lambda of (u, t) is at most kappa m mubar_{v,t} <= eps, or at most 1/n <= eps when
+mubar_{v,t} = 0, and B_tau holds for the triple of (u, t). So a valid configuration by time T has probability
+at most Q C(T+Q, Q)^2 eps = 1/8 < 1/2, a contradiction. Finally ln n' >= ln n - ln C, which gives (**) in
+this case. For fixed Q, ln C = O(ln ln n + ln T) and the last term of (**) is O(T^{Q-1} ln T). QED
+
+*Proof of Theorem 7.* As for Theorem 6 with Q = 4 and P° = (0,0) for every output, by (I). Lemma 6 concerns
+the auxiliary neurons only and holds under (S) for outputs that differ. Take Mbar = { bbar_P qbar^j rbar^i
+sigmabar^h : j + i + h <= T-1, (i+1)(h+1) <= K } with the class values of the survival probabilities under
+(1,1), (1,0), (0,1), |Mbar| <= 296 T^2 ln(32T)(1 + ln T), and the event G of Lemma 6, which costs another 1/8 in
+the bound on the probability of a valid configuration (1/4 in total). QED
+
+## 7. Scope
 
 - The bounds are asymptotic; the constants are not optimized, and (*) excludes T = 2 only for ln n above
   3.5 * 10^5. The model is that of [1], Section 2, without a history period.
 - Theorem 1 is stated for two inhibitors. For excitatory or mixed auxiliary neurons Theorem 2 applies.
-- Outputs are simple and identical in all statements. Networks whose outputs differ are not covered.
+- Outputs are simple in all statements: an output has incoming edges from its own input, from itself and from
+  the auxiliary neurons only. Networks with other edges into the outputs are not covered.
 - Whether the exponent 1/3 of Theorem 2 is attained by a network with edges between the auxiliary neurons is
   not settled here, nor is the factor (log log n)^{3/2} in Theorem 1.
 

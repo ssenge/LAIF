@@ -28,7 +28,8 @@ least two outputs keep firing.
 Further results in the same model: for a short stability time ts a symmetric network with two inhibitors
 converges in O(sqrt(ts log n)) steps, so the long stability time in the bound above matters
 ([SQRT_TIME.md](SQRT_TIME.md)), and this is tight up to a factor (log log n)^{3/2} at ts = 1: lower bounds for every
-stability time are in [LOWER_BOUND_SHORT.md](LOWER_BOUND_SHORT.md); and
+stability time, for all simple networks with a fixed number of auxiliary neurons, are in
+[LOWER_BOUND_SHORT.md](LOWER_BOUND_SHORT.md); and
 networks with O(log n) auxiliary neurons solve winner-take-all in constant time without a history period
 ([CONSTANT_TIME.md](CONSTANT_TIME.md)).
 
