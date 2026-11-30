@@ -219,9 +219,17 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
 - `stable_needs`, `det_pos_of`: det S > 0 if and only if (L̄_1 − L̄_2)(f_1 b_1 − f_2 b_2) < 0.
 - `shift_free_of_space`: the free space cancels in the ratio of invasion numbers.
 - Non-vacuity: the hypotheses hold for concrete values, and det S takes both signs.
+`lean/BrowsingTrap/Feedback.lean` (Theorem 3, the bound of part 6):
+- `feedback_le_stock`: when the kill probabilities over all groups sum to at most one, the browse-weighted
+  feedback into group k is at most its browsable stock.
+- `eig_le`: a nonnegative matrix W with a positive left vector y, yᵀW ≤ θ yᵀ, has every complex eigenvalue of
+  modulus at most θ.
+- `sapling_feedback`: every eigenvalue of the feedback matrix of the sapling layer has modulus at most
+  max_h a_h h_h B_h/(1 + a_h h_h B_h).
+- Non-vacuity: the hypotheses hold for concrete values with one and with two groups.
 
 Not formalized: the fold of D(C), the stability of the two states, Theorem 3 beyond the algebra above
-(the exposure form, the Schur reduction of the full Jacobian, the slow-canopy limit), Corollary 2, Propositions 1 to 3, and
+(the exposure form, the Schur reduction of the full Jacobian, the slow-canopy limit, and the M-matrix step of part 6), Corollary 2, Propositions 1 to 3, and
 Observation 1.
 
 ## Use of AI

@@ -1,6 +1,7 @@
 import BrowsingTrap.Branch
 import BrowsingTrap.Ratio
 import BrowsingTrap.Coexist
+import BrowsingTrap.Feedback
 
 #print axioms BrowsingTrap.class_formula
 #print axioms BrowsingTrap.branch_exit_rate
@@ -17,3 +18,6 @@ import BrowsingTrap.Coexist
 #print axioms BrowsingTrap.stable_needs
 #print axioms BrowsingTrap.det_pos_of
 #print axioms BrowsingTrap.shift_free_of_space
+#print axioms BrowsingTrap.feedback_le_stock
+#print axioms BrowsingTrap.eig_le
+#print axioms BrowsingTrap.sapling_feedback
