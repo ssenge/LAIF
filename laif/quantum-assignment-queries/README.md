@@ -24,7 +24,7 @@ For C = 1, Theorem 1 is the bound O(n^{3/2} polylog n) for bipartite perfect mat
 | Assignment, integer costs in {0, ..., C} | Õ(C n^{3/2}), implied by [4] and [1] | O(n^{3/2} √(C log(nC)) log n), Theorem 1 |
 | Assignment, integer costs in {0, ..., W} | O(n²) by reading the matrix; Ω(n^{3/2}), implied by [2] | O(n^{11/6} log n · log(n log W) · log W), Theorem 2 |
 
-To our knowledge, no o(n²) quantum query bound with polylogarithmic dependence on W was known for the assignment problem. For weighted problems, the cutting plane method of [1] is stated in the two-party communication model.
+To our knowledge, no o(n²) quantum query bound with polylogarithmic dependence on W was known for the assignment problem. For weighted problems, the cutting plane method of [1] is stated in the two-party communication model. Quantum algorithms with running time bounds for weighted matching include O(n^{2.5} log³ n) for minimum-weight perfect bipartite matching in the matrix model [4, 3] and Õ(n m^{2/3} log W) for maximum-weight perfect matching in general graphs with m edges [8], which is Õ(n^{7/3}) for dense graphs.
 
 ## Notation
 
@@ -120,6 +120,7 @@ The log-concave measure, the cutting plane and its cut count (Lemmas 2 and 3), t
 5. L. Lovász, S. Vempala. The geometry of logconcave functions and sampling algorithms. Random Structures Algorithms 30(3), 2007.
 6. A. T. Kalai, S. Vempala. Simulated annealing for convex optimization. Math. Oper. Res. 31(2), 2006.
 7. C. Dürr, P. Høyer. A quantum algorithm for finding the minimum. arXiv:quant-ph/9607014.
+8. K. Mirsohi, S. Irani, M. T. Goodrich. A quantum scaling algorithm for maximum-weight perfect matching in general graphs. arXiv:2609.39457 (2026).
 
 ## Use of AI
 
