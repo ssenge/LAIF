@@ -104,7 +104,7 @@ assert nred >= 4 and maxd[1000.0] < 0.03 and maxd[1000.0] < maxd[100.0] < maxd[1
 print(f"2 Theorem G: {nred}/6 systems with a reducible environment; max |Lam^T - gamma|*taubar at T=10,100,1000:",
       " ".join(f"{maxd[T]:.4f}" for T in Ts), f"({time.time()-t00:.0f} s)")
 
-# ---- 3. the hypothesis / Corollary G4: Hypothesis 3 gives gamma = sum_k pi_k lambda_max(A_k) -----------------
+# ---- 3. the hypothesis of Theorem F: Hypothesis 3 gives gamma = sum_k pi_k lambda_max(A_k) -----------------
 rng = np.random.default_rng(3); nh = nh_red = nfail = nstrict = ndyn = 0
 for trial in range(400):
     As, Q = rand_system(rng, 3 + trial % 2, 2 + trial % 2, 0.3); K = len(As)

@@ -27,7 +27,7 @@ seasons.
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
 | Thm D | Critical dispersal rate for a long period: how small can migration be and still cause growth | Growth for m ≥ e^{−αT} along a circuit with positive growth index [6]; its growth bound gives α = G_c/J_c per closed itinerary; the asymptotics of the critical curve near the origin stated as open in [1] | With m = e^{−κT}, Λ(m, T) = μ(V^κ) + O(log T/T) uniformly, with V^κ the season matrices of Theorem A minus κ per migration step. The critical rate satisfies m_c = e^{−(κ* + o(1))T}, with κ* the largest growth per migration step over closed itineraries. κ* = (a_1 + a_2)/4 for system (37) of [1], (a + b)/3 for (38) and (39), a/3 for (41) | Claim (written proof). Numerical: random systems at T = 10^4, and −log(m_c)/T against κ* |
 | Thm E | The critical curve near m*, the dispersal rate where the long-period growth rate vanishes | Asymptotics at m = m* stated as open in [1] | Λ(m, T) = μ + c_1/T + O(e^{−δT}/T), with μ = Σ_k σ_k λ_k and c_1 = log Π_k u_{k+1}ᵀ v_k (season Perron vectors), whenever the season eigenvalues are simple and the dominant itinerary is feasible. Hence T_c(m) |m − m*| → |c_1(m*)/μ′(m*)|: for Fig. 5 of [1], T_c ≈ log(25/3)/(m − 5/4); for Fig. 3, T_c ≈ log 6/(1/2 − m); at the corner of Λ(·, ∞) of system (33) the law is T_c ≈ (2/(m − m*)) log(G(m)/(m − m*)). Near the origin, m_c ≈ ((a_1 − b_1)(a_2 − b_2))^{1/2} e^{−χT/2} for systems (33) and (37) | Claim (written proof). Numerical: T_c by bisection at |m − m*| down to 10^{−4} |
-| Thm F | Growth rate for slow random seasons: environments switch as a Markov chain, slowed down by the factor T | lim_{T→∞} Λ^T = Σ_k π_k λ_max(A_k) when every A_k is irreducible [7]; the reducible case under Hypothesis 3 stated as open in [1] | For any Metzler A_k, Λ^T = γ + O(log T/T), with γ the max-plus Lyapunov exponent of the random product of the sojourn-scaled season matrices τ_n W_{k_n}. Under a version of Hypothesis 3 for Markov switching, γ = Σ_k π_k λ_max(A_k). For system (38) with random seasons and equal exit rates, γ = (2a + b)/3, above the periodic value (a + b)/2 | Claim (written proof). Numerical: long simulations at T up to 1000 against γ, closed forms for (38) and (41) |
+| Thm F | Growth rate for slow random seasons: environments switch as a Markov chain, slowed down by the factor T | lim_{T→∞} Λ^T = Σ_k π_k λ_max(A_k) when every A_k is irreducible [7]; the reducible case under Hypothesis 3 stated as open in [1], for general ergodic environments | For any Metzler A_k, Λ^T = γ + O(log T/T), with γ the max-plus Lyapunov exponent of the random product of the sojourn-scaled season matrices τ_n W_{k_n}. Under Hypothesis 3 of [1] read for Markov switching (finitely many environments), γ = Σ_k π_k λ_max(A_k). For system (38) with random seasons and equal exit rates, γ = (2a + b)/3, above the periodic value (a + b)/2 | Claim (written proof). Numerical: long simulations at T up to 1000 against γ, closed forms for (38) and (41) |
 | Prop. 2 | The critical curve for fast migration and fast seasons | | With m = s/T and T → 0, Λ → c(s), the time average of the growth rate along the periodic law of the lineage chain. For system (37) the curve satisfies ν_c ≈ m/s* with tanh(s*/4)/(s*/4) = 2χ/(χ − σ̄) | Claim (written proof). Numerical: m T_c(m) at m up to 10^4 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
 
@@ -115,7 +115,9 @@ the monodromy matrix is e^{Tμ} p times a rank-one matrix plus an exponentially 
 
 **Theorem F (Claim).** Let the environment ω_t be an irreducible Markov chain on finitely many states k with
 stationary law π, and let the population follow x′ = A_{ω(t/T)} x with Metzler matrices A_k = R_k + m L_k, none of
-them assumed irreducible. Let τ_1, τ_2, ... be the sojourn times of the chain and τ̄ their mean, and let W_k be the
+them assumed irreducible, and let Λ^T be the almost sure limit of (1/t) log |x(t)|_1 for x(0) with positive
+entries. Let τ_1, τ_2, ... be the sojourn times of the chain and τ̄ their mean, with the jump chain started in its
+stationary law ν, and let W_k be the
 season matrix of Section B for A_k (W_k(j, i) the largest class eigenvalue on a path i ⇝ j, −∞ if there is none).
 The limit
 
@@ -127,7 +129,9 @@ exists almost surely and is deterministic, by the subadditive ergodic theorem, a
 
 with a_0 depending only on the A_k. If every A_k has a unique Perron vector v_k in the simplex that is asymptotically
 stable for its projected flow, and the flow of A_{k′} started at v_k converges to v_{k′} whenever the chain can jump
-from k to k′ (Hypothesis 3 of [1] read for Markov switching), then γ = Σ_k π_k λ_max(A_k), the formula of [7].
+from k to k′ (Hypothesis 3 of [1] read for Markov switching), then γ = Σ_k π_k λ_max(A_k), the formula of [7]. This reading of Hypothesis 3 is ours: [1] states the hypothesis
+for periodic seasons and asks the question for general ergodic environments, of which finite-state Markov switching
+is one case.
 Without this hypothesis the formula can fail: for system (38) of [1] with the three seasons as states and a > b,
 γ = b + (a − b) Σ_k π_k p_k with p the solution of a 3 × 3 linear system; with equal exit rates p_k = 2/3 and
 γ = (2a + b)/3. For system (41) with random season lengths in the cyclic order, γ = max(a − m, b). The same bound
@@ -135,7 +139,8 @@ holds with m = e^{−κT}, with the season matrices of Theorem D.
 
 *Proof sketch.* The bound |log exp(sA)(j, i) − s W(j, i)| ≤ a_0 + (n − 1)(log(1 + s) + log^− s) holds for all s > 0, so
 a short sojourn costs at most a polynomial factor. Summing over the sojourns of one realization compares
-log Π^T_N with T M_N up to N times this constant, and dividing by T S_N gives the bound. ∎
+log Π^T_N with T M_N up to N times this constant, and dividing by T S_N gives the bound. Passing from sums of
+exponentials to a max-plus product in this way is the standard mechanism of max-plus asymptotics [5]. ∎
 
 **Proposition 2 (Claim).** If the product of the season migration exponentials exp(σ_k s L_k) has 1 as a simple
 eigenvalue, then lim_{T→0} Λ(s/T, T) = c(s), the time average of the growth rate along the periodic law of the
