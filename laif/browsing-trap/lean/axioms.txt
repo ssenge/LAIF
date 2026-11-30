@@ -8,3 +8,8 @@
 'BrowsingTrap.invades_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BrowsingTrap.regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BrowsingTrap.crossing_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.reduced_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.reduced_det_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.stable_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.det_pos_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrowsingTrap.shift_free_of_space' depends on axioms: [propext, Classical.choice, Quot.sound]

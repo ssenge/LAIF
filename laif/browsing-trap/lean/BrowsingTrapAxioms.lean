@@ -1,4 +1,6 @@
-import BrowsingTrap
+import BrowsingTrap.Branch
+import BrowsingTrap.Ratio
+import BrowsingTrap.Coexist
 
 #print axioms BrowsingTrap.class_formula
 #print axioms BrowsingTrap.branch_exit_rate
@@ -10,3 +12,8 @@ import BrowsingTrap
 #print axioms BrowsingTrap.invades_iff
 #print axioms BrowsingTrap.regimes
 #print axioms BrowsingTrap.crossing_unique
+#print axioms BrowsingTrap.reduced_det
+#print axioms BrowsingTrap.reduced_det_stock
+#print axioms BrowsingTrap.stable_needs
+#print axioms BrowsingTrap.det_pos_of
+#print axioms BrowsingTrap.shift_free_of_space
