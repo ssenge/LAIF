@@ -34,16 +34,16 @@ n + d ≥ (0.5^{1+2b} 18^{−b} / 2.1) · (d − 1)^{1+b} (δ₀^{−b} − 1) /
 
 n + d ≥ 6 (d − 1)^{1+b} / (η δ₁^b).
 
-**Corollary 3.** Whenever δ₀^b ≤ 1/2, the bounds of Theorems 1 and 2 differ by at most a factor 7300, for every b and d. For a fixed order and ε → 0 the copy complexity is
+**Corollary 3.** Whenever δ₀^b ≤ 1/2, the bounds of Theorems 1 and 2 differ by at most a factor 7300, for every b and d. In terms of the loss bound ε, the copy complexity is, with n + d in place of n:
 
-| Loss ≤ ε | Copies |
-|---|---|
-| sandwiched Rényi, order α > 1, b = 1 − 1/α | Θ(d^{1+b} / (b ε^{1+b})) |
-| max-relative entropy, Petz χ² | Θ(d² / ε²) |
-| Petz Rényi, order α in (1, 2] | Θ(d^α / ((α − 1) ε^α)) |
-| standard χ² | Θ(d^{1.5} / ε^{1.5}) |
+| Loss ≤ ε | n + d | Condition |
+|---|---|---|
+| sandwiched Rényi, order α > 1, b = 1 − 1/α | Θ(d^{1+b} / (b ε^{1+b})) | ε^b ≤ 1/2 |
+| max-relative entropy, Petz χ² | Θ(d² / ε²) | ε ≤ 1/2 |
+| Petz Rényi, order α in (1, 2] | Θ(d^α / ((α − 1) ε^α)) | ε^{α−1} ≤ 1/2 |
+| standard χ² | Θ(d^{1.5} / ε^{1.5}) | ε ≤ 1/3 |
 
-The constants in Θ are absolute; for the sandwiched divergences the condition is ε^b ≤ 1/2. In comparison, the Bures χ² divergence needs Θ̃(d^{1.5}/ε) copies for pure states [3] and relative entropy needs Θ((d/ε) log(d/ε)) [4]. The standard χ² divergence thus costs a factor ε^{−1/2} more than the Bures χ² divergence, although both agree with the classical χ² divergence on commuting states.
+The constants in Θ are absolute and do not depend on the order. In comparison, the Bures χ² divergence needs Θ̃(d^{1.5}/ε) copies for pure states [1, 3], and relative entropy needs Θ((d/ε) log(d/ε)) in the range of [4]. The standard χ² divergence thus costs a factor ε^{−1/2} more than the Bures χ² divergence, although both agree with the classical χ² divergence on commuting states.
 
 ## Proof sketch
 
