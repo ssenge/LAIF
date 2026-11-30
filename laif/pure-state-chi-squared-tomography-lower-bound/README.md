@@ -73,11 +73,22 @@ The d^{1.5} comes from the d − 1 small eigenvalues of σ. A posterior leak of 
 - `core`: if D_χ² ≤ ε ≤ 1/4, p_i ≥ E_i/T on B and (mε)² ≤ a³|B|³/(b²c), then Σ_B E_i < a|B|, or T > bm, or Σ_B E_i q_i > cδ. With m = n + d this says that success lies in the union of the three failure events of step 4.
 - Non-vacuity: `core_hyps_sat` gives an instance (d = 2, loss at most 1/4) that satisfies every hypothesis of `core`, and `loss_gt_instance` an instance with loss above 1/4, so the hypothesis D_χ² ≤ ε is a real restriction.
 
-Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Dirichlet coupling as a statement about distributions, the Gamma tail and Markov bounds with the constants (a, b, c), which `sim/lower_bound.py` computes, and the rank-r proof of Theorem 4, whose pointwise bounds `sim/rank_r.py` checks.
+`BuresChi/RankR.lean` checks the deterministic steps of Theorem 4.
+
+- `cauchy_psd`, `cauchy_psd_complex`: the Cauchy matrix 1/(q_i + q_j) with q_i > 0 is positive semidefinite.
+- `cross_terms`: for ρ = Σ_k a_k a_k*, Σ_{i,j} |ρ_ij|²/(q_i + q_j) ≥ Σ_k Σ_{i,j} |a_ki conj(a_kj)|²/(q_i + q_j), so Q_CC(ρ) ≥ r⁻² Σ_k Q_CC(ψ_k).
+- `titu_C`, `diag_S`: Σ_C (ρ_ii − q_i)²/q_i ≥ (μ − δ)²/δ and Σ_S ρ_ii²/q_i ≥ 1 − 2μ + δ, the scalar parts of the bounds D_χ² ≥ (μ − δ)²/δ and D_χ² ≥ Q_CC(ρ) − 2μ + δ.
+- `success_forces`: the three pointwise bounds and D_χ² ≤ ε give δ ≤ ε, μ ≤ 2ε and Q_CC(ρ) ≤ 5ε.
+- `good_count`: at least (1 − 1/β) r indices have n_k ≤ βn/r.
+- `per_index`, `sum_good`: the bound (Σ_C E_i)³/(T_k² Σ_C E_i q_i) ≥ a³ (d − r)³ r²/(b² c (βn + rd)² δ) under the three tail events, and the sum over the good indices.
+- `final_bound`: with β = 1.5, θ = 0.85, a = 0.53, b = 2.35 and c = 9.67, A ≤ 5ε, δ ≤ ε and A ≥ (1 − θ)(1 − 1/β) a³ r (d − r)³/(b² c (βn + rd)² δ) give n > √r (d − r)^{1.5}/(285ε) − rd.
+- Non-vacuity: `final_bound_hyps_sat` and `success_forces_hyps_sat` give instances that satisfy every hypothesis, and `final_bound_can_fail` shows that the conclusion of `final_bound` fails for n = 0, r = 1, d = 2 and ε = 10⁻⁴.
+
+Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Dirichlet coupling as a statement about distributions, the Gamma tail and Markov bounds with the constants (a, b, c), which `sim/lower_bound.py` computes, the Ky Fan step D_χ² ≥ δ of Theorem 4 and the matrix forms of its two other pointwise bounds, the labelled reduction, and the product phase averaging with its tail events (constants computed in `sim/rank_r.py`).
 
 ## Scope
 
-The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. Theorem 4 is stated for r < d; for r = d the bound Ω̃(d²/ε) of infidelity tomography applies. With single-copy measurements a factor min(r, √(d/r)) remains (Corollary 5). The Lean files cover the pure case (Theorem 1).
+The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. Theorem 4 is stated for r < d; for r = d the bound Ω̃(d²/ε) of infidelity tomography applies. With single-copy measurements a factor min(r, √(d/r)) remains (Corollary 5). The Lean files cover the deterministic steps of Theorems 1 and 4.
 
 ## References
 
