@@ -171,6 +171,18 @@ Divided by the exact k^{2l}, the bounded-range count grows like b(k)^l, up to fa
   - The variance bound of [1] is not affected. Theorem 1 concerns the cost of evaluating the loss, not the flatness of the landscape.
   - [1] lists classical algorithms that exploit the stacked structure as an open point. For the unnormalized loss of its Theorem 1, sampling removes the dependence on k at fixed additive precision ε. At the precision σ_m of its variance bound, the sample count grows like k^{3l} with the bounded-range bound, and like k^{2l} with variance-adaptive counts.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`).
+
+- `hoeffding_count`: N ≥ 2‖h‖₁² ln(2/δ)/ε² gives 2 exp(−Nε²/(2‖h‖₁²)) ≤ δ, the tail bound of Theorem 1 for samples in [−‖h‖₁, ‖h‖₁]; `gradient_count`: samples in [−2‖h‖₁, 2‖h‖₁] need 4N (Theorem 2).
+- `quad_norm`: at most n(2n − 1) coefficients with squares summing to 1 have ‖h‖₁² ≤ n(2n − 1).
+- `softmax_sum`, `softmax_le`: for a softmax a and one logit j, Σ_i |a_i(δ_ij − a_j)| = 2a_j(1 − a_j) ≤ 1/2.
+- `postsel_layer`, `postsel`: k · 2/(k(k + 1)) = 2/(k + 1) per layer, and (2/(k + 1))^l over l layers (Proposition 4).
+- Non-vacuity: `softmax_tight` shows that the bound 1/2 is attained at a_j = 1/2, `softmax_hyps_sat` gives a distribution satisfying the hypotheses, and `hoeffding_can_fail` that the tail bound fails with no samples.
+
+Not formalized: the free-fermion simulation, the unbiasedness of the estimator, the tail bound itself, the second moments of the uniform distribution on the simplex and of the unitary ensemble, and Proposition 5.
+
 ## Simulation
 
 [sim/sampling_check.py](sim/sampling_check.py) uses dense matrices in place of the phased free-fermion routines. It checks:
