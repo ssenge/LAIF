@@ -24,9 +24,15 @@ To our knowledge no quantum bounds for this estimation problem were known. The r
 
 queries on every graph, without knowing d̄. Given a number D ≥ d̄, the same bound with D in place of d̄ holds in the worst case.
 
-For d̄ = O(1) and constant ε, Theorem 5 uses Õ(√n) queries, which matches Theorem 1 up to logarithmic factors. Classical algorithms need Ω(n/(αε)) queries on the same hard graphs (proof of Theorem 1).
+**Theorem 6 (upper bound, matrix model, ε^{−3/2}).** For n ≥ 2 and ε ∈ [1/n, 1), a quantum algorithm outputs a (2, εn)-approximation of μ and of ν with an expected number of
 
-**Corollary (classical queries).** The query count of Lemma 5.1 (see Method) holds for the classical estimator of [1] itself. It gives a classical (2, εn)-approximation with an expected O(n log³(n/ε)/ε²) matrix queries, compared with Õ(n/ε³) in [1]. This bounds queries, not running time. Against it, the quantum gain of Theorem 5 is the factor √(d̄/n) for d̄ ≥ ε², up to logarithmic factors.
+  O( (√(n d̄)/ε^{3/2} + √n/ε) · log⁵(n/ε) · log log(n/ε) )
+
+queries on every graph, without knowing d̄. Unlike Theorem 5 it takes the constant of [1, Lemma 3.8] as a parameter. Given a number D ≥ d̄, the same bound with max(D, ε) in place of d̄ holds in the worst case.
+
+For d̄ = O(1) and constant ε, Theorems 5 and 6 use Õ(√n) queries, which matches Theorem 1 up to logarithmic factors. For d̄ = O(ε), Theorem 6 uses Õ(√n/ε) queries, against Ω(√(n/ε)) from Theorem 1. Classical algorithms need Ω(n/(αε)) queries on the same hard graphs (proof of Theorem 1).
+
+**Corollary (classical queries).** The query count of Lemma 5.1 (see Method) holds for the classical estimator of [1] itself. It gives a classical (2, εn)-approximation with an expected O(n log³(n/ε)/ε²) matrix queries, compared with Õ(n/ε³) in [1]. This bounds queries, not running time. Against it, the quantum gain of Theorem 6 is the factor √(εd̄/n) for d̄ ≥ ε, up to logarithmic factors.
 
 ## Method
 
@@ -35,6 +41,7 @@ The quantum algorithms simulate the classical estimator of [1] (Algorithm 5 of [
 - **First-mistake simulation.** A classical algorithm that makes T queries, and whose answers can be predicted except for G of them, can be run with O(√(TG)) quantum queries: before each block of queries it assumes the predicted answers and uses Grover search to find the first query where the prediction fails [2]. Lemma E in the proof states the version for randomized algorithms with expected T and G, where E√((T + 1)(G + 1)) ≤ √(E[T + 1] · E[G + 1]).
 - **Few edges are seen.** In the matrix model the prediction is "no edge". Lemma 5.1 shows that one run from a random start vertex makes O(n log²(n/ε)) matrix queries in expectation, and only O(d̄ log²(n/ε)) of them return an edge. The proof combines the bound on recursive edge-oracle calls of [1, Lemma 3.8] with a new bound on the expected number of exposed neighbour slots per vertex (Lemma 4.2), which uses a Chernoff bound over doubling levels.
 - **Amplitude estimation.** In the list model the fraction of matched start vertices is estimated by amplitude estimation, stratified by the running time of the local oracle, over a joint superposition of start vertex and random tape. This replaces the ε^{−2} samples of [1] by ε^{−3/2}.
+- **Strata by cost.** Theorem 6 runs the first-mistake simulation of a single run coherently, over a superposition of start vertex and random bits, inside amplitude estimation. Runs are stopped after O(n log²(n/ε)/ε) matrix queries, which loses at most an ε/64 fraction, and grouped by s = (T + 1)(G + 1), where T and G count the matrix queries of the run and those that return an edge. After the stop E[s] = Õ(n + n d̄/ε), and the probability of each group is estimated with a number of steps that shrinks as s grows. A short approximate count of the edges supplies the bound on d̄ that the strata need.
 - **Lower bounds.** Theorem 1 distinguishes the empty graph from a hidden matching with ⌊αεn⌋ + 1 edges. Theorem 2 uses a degree-preserving 2-switch gadget, in which each entry of each adjacency list depends on one hidden bit. Both are bounded with the adversary method [3].
 
 The full proofs are in [proof.md](proof.md).
@@ -50,7 +57,7 @@ From [1]: Lemma 3.8 (the expected number of edge-oracle calls per edge, summed o
 - [sim/per_start_G.py](sim/per_start_G.py) tries 10 graph families with skewed degrees. The mean number of edge answers per start vertex is at most 1.36(d̄ + 1).
 - The 2-switch gadget of Theorem 2 is checked for simplicity, list symmetry and fixed degrees in matching_test.py.
 
-**Not formalized:** all theorems and the corollary are Claims. Theorem 5 bounds queries, not running time.
+**Not formalized:** all theorems and the corollary are Claims. Theorems 5 and 6 bound queries, not running time.
 
 ## References
 

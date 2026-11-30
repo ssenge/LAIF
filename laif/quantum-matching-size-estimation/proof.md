@@ -26,7 +26,7 @@ average degree and Δ the maximum degree.
 
 | Problem, model | Previous best bound (classical [1]) | Quantum lower bound | Quantum upper bound |
 |---|---|---|---|
-| (2, εn), matrix | Õ(n/ε³) [1, Thm 1.4] | Ω(√(n/ε)) (Thm 1) | Õ(√(n d̄)/ε² + √n/ε) expected, d̄ not given (Thm 5) |
+| (2, εn), matrix | Õ(n/ε³) [1, Thm 1.4] | Ω(√(n/ε)) (Thm 1) | Õ(√(n d̄)/ε^{1.5} + √n/ε) expected, d̄ not given (Thm 6) |
 | (2, εn), lists, given D ≥ d̄ | Õ((d̄+1)/ε²) [1, Thm 1.3], needs no D | Ω(√(D/ε)) for 1 ≤ D ≤ 3ε²n (Thm 2) | Õ((D+1)/ε^{1.5}) (Thm 4) |
 
 To our knowledge no earlier quantum bounds for these estimation problems are known, so the previous
@@ -126,6 +126,33 @@ The last claim follows from E_r[√((T+1)(G+1))] ≤ √(E[T+1] · E[G+1]) (Cauc
 *Remark.* 𝒬 carries out the classical computation of 𝒞_r along the simulated path, so its
 running time is at least the number of steps of 𝒞. Lemma E reduces queries, not time.
 
+**Lemma F (guessing within a fixed budget).** In the setting of Lemma E let δ ∈ (0, 1/2]. There
+are an absolute constant c₂ and a quantum query algorithm 𝒬_δ such that, for every x and every r,
+with probability at least 1 − 2δ(G+1) it outputs 𝒞_r(x), T and G and makes at most
+c₂ √((T+1)(G+1)) log₂(2/δ) queries. For every budget B, 𝒬_δ stopped after B queries (output
+"abort" if it has not finished) is a fixed sequence of B oracle calls and unitaries that do not
+depend on x, applied to a register that holds r and a register of random bits in uniform
+superposition; the probability of each output equals that of the randomized description.
+
+*Proof.* Change Lemma D as follows. Grover search with an unknown number of solutions [5] on a
+prefix of length L with a marked position, and minimum finding [6] on it, each succeed with
+probability at least 1/2 when stopped after c√L queries, for an absolute constant c (by Markov's
+inequality applied to their expected costs). Run each stopped version ⌈log₂(1/δ)⌉ times, check every candidate with one query, and
+keep the smallest checked marked index. A returned index is always marked, so the only failures
+are a stage L ≥ j* without a candidate and a minimum finding without the minimum, each with
+probability at most δ. Stage L now costs at most c'√L log₂(2/δ) queries in every case. Call the
+call good if its stage L₀ (the first L ≥ j*) has a candidate and the minimum finding at L₀ returns
+j*; this has probability at least 1 − 2δ given the past. A good call stops at L₀ ≤ 2j* and costs at
+most c''√(j*) log₂(2/δ). If there is no marked position the call runs all stages up to N, costs
+at most c''√N log₂(2/δ) and is correct.
+
+Run the procedure of Lemma E with this version of Lemma D. If every call is good, the simulation
+follows the true path, the calls are at most G + 1, and by the Cauchy-Schwarz bound of Lemma E the
+cost is at most c'' log₂(2/δ) (√((G+1)T) + G + 1) ≤ c₂ √((T+1)(G+1)) log₂(2/δ), using G ≤ T. The
+simulated path gives 𝒞_r(x), T and G. Some call is not good with probability at most 2δ(G+1).
+The random choices of [5] and [6] are taken from a register of random bits and all measurements
+are deferred, which gives the fixed sequence of the statement. ∎
+
 ## 3. Lower bounds
 
 ### Theorem 1 (matrix model)
@@ -220,8 +247,8 @@ number of edge-oracle calls of VO(v, π) is T(v, π) = Σ_e Q(e, v, π) [1, Obse
 - **(P1) [1, Lemma 3.8].** There is an absolute constant c₁ such that for every simple graph on
   N ≥ 2 vertices and every edge e, E_π[Q(e, π)] ≤ c₁ ln N, for π uniform. The value of c₁ is not
   given numerically in [1]; the algorithms of Theorem 4 and of the variant of Theorem 5 with a given
-  D use it as a fixed parameter, and their correctness requires it to be at least the constant of
-  [1, Lemma 3.8]. The main form of Theorem 5 does not use c₁.
+  D use it as a fixed parameter, as does Theorem 6, and their correctness requires it to be at least
+  the constant of [1, Lemma 3.8]. The main form of Theorem 5 does not use c₁.
 - **(P2) [1, Appendix A, Algorithms 6 to 8].** The local implementation 𝒪(v, r) of VO with random
   bits r. Every edge gets a rank in [0,1). With a power of two Δ' ≥ Δ the levels are
   I_0 = [0, 1/Δ') and I_k = [2^{k−1}/Δ', 2^k/Δ') for 1 ≤ k ≤ log₂Δ', and s_k is the left end of
@@ -455,6 +482,98 @@ classical bound is the factor √(d̄/n) for d̄ ≥ ε², up to logarithmic fac
 
 *Remark.* Theorem 5 is a query bound. The algorithm carries out the classical computation of 𝒞
 along the simulated path (remark after Lemma E), so it does not reduce the running time.
+
+### Theorem 6
+
+Let n ≥ 2 and ε ∈ [1/n, 1). In the adjacency matrix model there is a quantum algorithm that
+outputs, with probability at least 2/3, a (2, εn)-approximation of μ(G) and of ν(G), and makes an
+expected
+
+O((√(n d̄)/ε^{1.5} + √n/ε) · log⁵(n/ε) · log log(n/ε))
+
+queries on every graph G. The algorithm is not given d̄; like Theorem 4, it uses the constant c₁
+of (P1) as a fixed parameter. If a number D ≥ d̄ is given, the same bound with max(D, ε) in place
+of d̄ holds for every run.
+
+The bound improves the dependence on ε of Theorem 5 from ε^{−2} to ε^{−1.5}. For d̄ = O(ε) it is
+Õ(√n/ε), against Ω(√(n/ε)) from Theorem 1.
+
+*The classical run.* Let H, N_H, L, t and c₁ be as in Lemma 5.1, and put
+
+τ₁ := L (1 + 2c₁ n ln N_H) + 2nt,  g := L/n + 2L c₁ ln N_H + 2t,  τ := ⌈64(τ₁ + 1)/ε⌉.
+
+Let 𝒪_b be 𝒪 on H with finite random bits as in the proof of Theorem 4, now with
+b = ⌈log₂(2^{17} N_H⁶/ε)⌉, so that the coupled runs of 𝒪 and 𝒪_b differ with probability at most
+γ := 2N_H³ 2^{−b} ≤ ε/(2^{16} N_H³). Let 𝒞 be the classical algorithm that draws v uniform in V₁ and
+random bits r, runs 𝒪_b(v, r) on H with matrix queries as in Theorem 5, stops with output "cut"
+after τ matrix queries if the run has not finished, and otherwise outputs whether v is matched to a
+vertex of V₁. Every path of 𝒞 has at most τ queries. Let T and G be its numbers of matrix queries
+and of those answered 1, and s := (T+1)(G+1).
+
+Every run of 𝒪 makes at most T_max := 2n²(log₂ N_H + 2) matrix queries (proof of Theorem 5), and
+γ T_max ≤ ε/2^{16}. By Lemma 5.1 and the coupling, E[T] ≤ τ₁ + 1 and E[G] ≤ d̄ g + ε/2^{16}. Hence
+Pr[cut] ≤ (τ₁ + 1)/τ ≤ ε/64 by Markov's inequality, and since T ≤ τ,
+
+E[s] ≤ E[T + 1] + (τ + 1) E[G] ≤ σ(d̄),  where σ(D) := τ₁ + 2 + (τ + 1)(D g + ε/2^{16}).
+
+*Target.* Let p₁ be the probability that 𝒪(v, r), with v uniform in V₁, answers matched to a vertex
+of V₁. As in (P5), for each fixed v the order π(r, v) is uniform, so p₁ n = 2 E_π|M₁|, where M₁ is
+the set of edges of GMM(H, π) inside V₁. The proof of [1, Lemma 5.4] derives the
+(2, εn)-guarantee of the outputs of (P4) from the single fact |fn − 2E|M₁|| ≤ εn/4 (see (P4)), so
+any p̂ with |p̂ − p₁| ≤ ε/4 gives (2, εn)-approximations μ̃ := p̂n/2 − εn/2 and ν̃ := p̂n + εn/2.
+
+*Step 1: a bound D̃.* Let N := n(n−1)/2, a := m/N and m₀ := εn/2. Estimate a by Lemma C, with 𝒜 a
+uniform superposition over the pairs {u, w} followed by one query, M := ⌈8π √(N/m₀)⌉, and the
+median of O(log(n/ε)) runs, so that the accuracy of Lemma C holds except with probability
+δ₀ ≤ ε/n². If a ≥ m₀/N, the error is at most 2π√a/M + π²/M² ≤ a/4 + a/64 < a/2; otherwise it is
+below m₀/(2N). Put D̃ := (2N/n) · max(2ã, 2m₀/N). Since d̄ = 2Na/n, in both cases
+d̄ ≤ D̃ ≤ 3 max(d̄, ε). This step costs O(√(n/ε) log(n/ε)) queries. If D ≥ d̄ is given, put
+D̃ := max(D, ε) instead.
+
+*Step 2: strata.* Put σ̄ := σ(D̃), J := ⌈log₄(64σ̄/ε)⌉, η := ε/(64(J+1)) and
+δ := ε/(2^{12}(J+1)(τ+1)). For j = 0, …, J let E_j be the event that 𝒞 does not cut, answers
+matched to V₁, and has s ∈ (4^{j−1}, 4^j]. These events are disjoint. If D̃ ≥ d̄, then
+Pr[no cut, s > 4^J] ≤ σ(d̄)/4^J ≤ ε/64, so Σ_j Pr[E_j] = p_b − p_tail with
+0 ≤ p_tail ≤ Pr[cut] + ε/64 ≤ ε/32, where p_b is the probability that 𝒪_b(v, r), not stopped,
+answers matched to V₁; and |p_b − p₁| ≤ γ.
+
+Let 𝒜_j prepare the uniform superposition over v ∈ V₁ and r, run 𝒬_δ of Lemma F on 𝒞_{v,r} stopped
+after B_j := ⌈c₂ 2^j log₂(2/δ)⌉ queries, and set the flag if and only if 𝒬_δ has finished, reports
+no cut and matched to V₁, and reports T and G with (T+1)(G+1) ∈ (4^{j−1}, 4^j]. Fix (v, r). On
+the event of Lemma F, which has probability at least 1 − 2δ(τ+1), the reported values are the
+true ones, and if E_j holds the cost is at most c₂ 2^j log₂(2/δ) ≤ B_j. So the flag is set exactly
+when E_j holds, and the flag probability p'_j of 𝒜_j satisfies |p'_j − Pr[E_j]| ≤ γ₂ := 2δ(τ+1)
+≤ ε/(2^{11}(J+1)). For j ≥ 1, p'_j ≤ Pr[no cut, s > 4^{j−1}] + γ₂ ≤ σ̄ 4^{1−j} + γ₂.
+
+Estimate p'_j by Lemma C with
+
+M_j := ⌈4π √(min(1, σ̄ 4^{1−j} + γ₂))/η⌉ + ⌈π √(2/η)⌉
+
+and failure probability 1/(20(J+1)) (median of O(log(J+1)) runs), giving p̃_j. Both error terms of
+Lemma C are then at most η/2, so with probability at least 19/20 all estimates satisfy
+|p̃_j − p'_j| ≤ η. Output μ̃ and ν̃ as above with p̂ := Σ_j p̃_j.
+
+*Correctness.* On the events of Step 1 and Step 2,
+|p̂ − p₁| ≤ (J+1)η + (J+1)γ₂ + p_tail + γ ≤ ε/64 + ε/2^{11} + ε/32 + ε/2^{16} < ε/16 ≤ ε/4. The
+error probability is at most δ₀ + 1/20 < 1/3.
+
+*Cost.* Each application of 𝒜_j or 𝒜_j⁻¹ makes at most B_j queries, so Step 2 costs
+O(log₂(2/δ) log(J+1) Σ_j 2^j M_j) queries. With √(x + y) ≤ √x + √y, 2^J ≤ 16 √(σ̄/ε) and
+√γ₂ ≤ √η,
+
+Σ_j 2^j M_j = O(Σ_j 2^j (√(σ̄ 4^{1−j}) + √γ₂)/η + 2^J (1/√η + 1)) = O((J+1)² √σ̄/ε).
+
+Here τ₁ = O(n log²(n/ε)), g = O(log²(n/ε)), τ = O(n log²(n/ε)/ε), J and log₂(2/δ) are
+O(log(n/ε)), and σ̄ = O(n log²(n/ε) + n D̃ log⁴(n/ε)/ε). With D̃ ≤ 3 max(d̄, ε),
+√σ̄/ε = O((√n/ε + √(n d̄)/ε^{1.5}) log²(n/ε)), and Step 2 costs
+O((√(n d̄)/ε^{1.5} + √n/ε) log⁵(n/ε) log log(n/ε)). Step 1 costs O(√(n/ε) log(n/ε)), which is
+within this bound. If Step 1 fails (probability at most δ₀ ≤ ε/n²), then D̃ ≤ 2n and Step 2 costs
+O((n/ε^{1.5}) log⁵(n/ε) log log(n/ε)); weighted by δ₀ ≤ ε/n² this is O(log⁵(n/ε) log log(n/ε)). With D given, Step 1 is skipped and D̃ = max(D, ε). ∎
+
+*Remark.* The strata play the same role as in Theorem 4: runs with large s are rare, so their
+probabilities need few amplitude estimation steps. The truncation at τ queries is what makes
+E[s] of order n(d̄ + ε)/ε, since the product (T+1)(G+1) is bounded by the product of a bounded and
+an integrable factor.
 
 ## 7. Numerical checks
 
