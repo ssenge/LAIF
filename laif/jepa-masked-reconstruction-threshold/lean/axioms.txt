@@ -1,0 +1,6 @@
+'MaskThr.probeGain_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.probeGain_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.proj_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.orth_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.cond_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.probeGain_perturb_content' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -48,12 +48,20 @@ Theorem 3 (sketch). The excess risk is bounded by r, so its expectation follows 
 
 | Result | Scope | Status | Posted |
 |---|---|---|---|
-| Proposition 1 | The model above, any encoder of the form Σ̂₁₁⁻¹Σ̂₁₂V | Claim (exact algebra); checked numerically | 2026-11-30 |
+| Proposition 1 | The model above, any encoder of the form Σ̂₁₁⁻¹Σ̂₁₂V | The algebra: Lean (`probeGain_perturb`, `orth_part`, `proj_kills`, `cond_orth`); the excess formula from the least-squares gain: Claim; checked numerically | 2026-11-30 |
 | Proposition 2 | The model above, any B₁, B₂, every n | Claim (exact argument); checked numerically to 10⁻¹¹ | 2026-11-30 |
 | Theorem 3 | Fixed dimensions and ν, n → ∞; the leading ν² coefficient of the second-order term | Claim, with a proof sketch; checked numerically | 2026-11-30 |
 | Corollary 4 | Within the expansion of Theorem 3; the ν² scaling numerical | Claim | 2026-11-30 |
 
 Not covered: non-asymptotic bounds with explicit constants, a bound for masked reconstruction that is uniform in ν, the O(1 + ν) part of the second-order coefficient, nuisance that is not orthogonal to the signal, nonlinear encoders, SIGReg itself and a shared encoder for both views (only hard empirical whitening with two encoders is treated), and the proportional regime d/n → const. For the leading term, the minimax rate of canonical correlation analysis is known [1]; the contribution here is the exact invariance of latent prediction and the second-order term of masked reconstruction.
+
+## Lean
+
+The folder [`lean/`](lean/) holds the library `MaskThr` (Lean 4.36.0-rc1, Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`). It uses only the standard axioms; [`lean/axioms.txt`](lean/axioms.txt) lists the output of `#print axioms` for every named theorem.
+
+- `MaskThr/Basic.lean`: the algebra of Proposition 1, with the probe gain tr((EA)ᵀ(EΣEᵀ)⁻¹(EA)) (the risk is r minus the gain). The gain depends only on the row space of E (`probeGain_mul_left`). If WᵀA = 0 and UᵀΣW = 0 for a symmetric Σ, the encoder (U + W)ᵀ has gain tr((UᵀA)ᵀ(UᵀΣU + WᵀΣW)⁻¹(UᵀA)) (`probeGain_perturb`), and W = (I − P)V meets these conditions when P = UUᵀ, PA = A and Σ commutes with P (`cond_orth`). If Σ commutes with P, then (I − P)Σ⁻¹AB = 0 (`proj_kills`), and (I − P)Σ̂⁻¹(Σ̂Cᵀ + Ŝ)V = (I − P)Σ̂⁻¹ŜV whenever (I − P)Cᵀ = 0 (`orth_part`). For Σ = diag(1, 2), A = U = e₁ and W = e₂, `probeGain_perturb_content` shows that the hypotheses hold and the gain drops from 1 to 1/3.
+
+Not formalized: that the best linear probe has this gain (least squares), the leading-order bound on the excess, Proposition 2, Theorem 3 and Corollary 4.
 
 ## Simulations
 
