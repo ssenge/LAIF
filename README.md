@@ -308,7 +308,8 @@ Each result carries an importance score from 0 to 10. The score is our own asses
 | 3 | A new bound or a faster algorithm for a stated open problem in a niche |
 | 4 | A clear improvement over the best known bound or algorithm in an active area |
 | 5 | A recognized open problem of a subfield settled |
-| 6–7 | A well-known problem settled that was open for ten years or more, for example almost-linear-time maximum flow |
+| 6 | A well-known problem settled that was open for ten years or more |
+| 7 | A central problem of a field settled after decades, for example almost-linear-time maximum flow |
 | 8 | A landmark of a field, for example polynomial-time quantum factoring or deterministic polynomial-time primality testing |
 | 9 | A century-old conjecture settled |
 | 10 | A Millennium Prize Problem solved |
