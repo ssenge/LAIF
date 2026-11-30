@@ -25,6 +25,9 @@ and the steps per attempt is Omega(log n) for every q. A network in which an aux
 cannot converge at all under a long stability time: from a suitable start either no output ever starts or at
 least two outputs keep firing.
 
+A second result in the same model, a network that solves winner-take-all in constant time without a history
+period, is in [CONSTANT_TIME.md](CONSTANT_TIME.md).
+
 ## 1. Model and statement
 
 Model of [1], Section 2. Time is discrete. A network has input neurons x_1..x_n, output neurons y_1..y_n and
@@ -38,7 +41,8 @@ one output fires, and it belongs to a firing input, if some input fires) and unc
 
 Class of networks, as in [1], Thm 4.14 and its proof:
 - simple ([1], Def. 4.1): y_i has incoming edges only from x_i, from itself and from the auxiliary neurons;
-- symmetric ([1], Def. 4.2): no edges between auxiliary neurons (also no self-loops), every output acts with the
+- symmetric ([1], Def. 4.2): w(u, v) = 0 for all auxiliary u, v, read here as including u = v, so no edges
+  between auxiliary neurons and no self-loops of auxiliary neurons; every output acts with the
   same weight on a given auxiliary neuron, and all outputs have the same parameters (weight from their input,
   self-loop, weights from the auxiliary neurons, bias);
 - two auxiliary neurons a_1, a_2, each inhibitory (all outgoing weights <= 0) or excitatory (all outgoing
@@ -224,7 +228,8 @@ empty and the bound is tight up to the constant.
 
 Now let each of a_1, a_2 be inhibitory or excitatory. Put b_j = a_j if a_j is inhibitory and b_j = 1 - a_j if
 a_j is excitatory, and read every auxiliary pattern P in Sections 2 and 3 as the pattern of (b_1, b_2). Then
-pi_s(P) and pi°_s(P) are nonincreasing in b_1 and b_2, and pi_1 >= pi_0. Let h_j(k) be the probability that
+pi_s(P) and pi°_s(P) are nonincreasing in b_1 and b_2, and pi_1 >= pi_0; where the proof of Lemma 2 uses that
+a_2 is inhibitory, it uses this monotonicity in b_2. Let h_j(k) be the probability that
 b_j = 1 at time t+1 when exactly k outputs fire at time t. Since outputs are excitatory, h_j is nondecreasing in
 k if a_j is inhibitory and nonincreasing in k if a_j is excitatory. As before p_1 = pi_0(0,0), q = pi_1(1,1).
 
@@ -235,7 +240,8 @@ k if a_j is inhibitory and nonincreasing in k if a_j is excitatory. As before p_
 - q <= n^{-1/(10 tc)} (n >= 20): otherwise every firing output with firing input keeps firing with probability
   above n^{-1/(10 tc)} under every auxiliary pattern. Start with all inputs and all outputs firing; the number of
   outputs that fire at all times up to tc dominates a Bin(n, n^{-1/10}) variable, which is at least 2 with
-  probability above 1/2, by the computation in the proof of [1], Lemma 4.8.
+  probability above 1/2, by the computation in the proof of [1], Lemma 4.8 (there for a set of more than n/2
+  outputs; by symmetry all n outputs have the same q).
 
 **Lemmas 1 and 2.** Lemma 1 and its proof are unchanged. In Lemma 2 the proof gives, with the same words,
 h_1(1) >= 1 - 2 eta, h_2(1) <= 2 eta, item 2 and item 3; only the extension from k = 1 to other k depends on
@@ -243,7 +249,9 @@ the type of the neuron: h_1(k) >= 1 - 2 eta for k >= 1 if a_1 is inhibitory and 
 excitatory, and h_2(k) <= 2 eta for k <= 1 if a_2 is inhibitory and for k >= 1 if a_2 is excitatory.
 
 Take the input X in which all inputs fire (m = n; (1 - p_1)^{n-1} <= 1/2 holds when n - 1 >= 2 tc), name the
-auxiliary neurons as in Lemma 2 for this X, and assume 22 eta T <= 1/4 and n >= 5.
+auxiliary neurons as in Lemma 2 for this X. Lemmas 5 and 6 are stated under the hypotheses of the theorem, with
+n_0 and C so large that eta <= 1/10, ts >= 6, n >= 20, n - 1 >= 2 tc and 22 eta T <= 1/4 (the Conclusion of
+Section 5 gives eta (T + 2) <= 1/1000).
 
 **Lemma 5 (a_1 excitatory).** If a_1 is excitatory, the network does not solve WTA(n, tc, ts, 1/2).
 
@@ -255,11 +263,13 @@ fires at any time up to T, while a valid configuration needs a firing output. QE
 **Lemma 6 (a_1 inhibitory, a_2 excitatory).** In this case the network does not solve WTA(n, tc, ts, 1/2).
 
 *Proof.* Here h_1(k) >= 1 - 2 eta and h_2(k) <= 2 eta for all k >= 1. Start with all outputs firing and the
-pattern (1,0). Take independent indicators Z_{i,t}, i <= n, 1 <= t <= T, each 1 with probability r, coupled so
-that an output i that fires at t-1 while the pattern at t-1 is (1,0) fires at t if Z_{i,t} = 1. Let L be the
+pattern (1,0). Let U_{i,t} be the independent uniform variable that decides the firing of output i at time t,
+and Z_{i,t} = [U_{i,t} <= r], so that an output i that fires at t-1 while the pattern at t-1 is (1,0) fires at
+t if Z_{i,t} = 1. Let L be the
 number of i with Z_{i,1} = ... = Z_{i,T} = 1; L ~ Bin(n, r^T) and r^T >= 1 - 5 eta T >= 1/2, so
 P[L <= 1] <= (n+1) 2^{-n} <= 3/16. On {L >= 2}, as long as the pattern has been (1,0) at all earlier times, at
-least two outputs fire, and then the next pattern differs from (1,0) with probability at most 4 eta. Hence with
+least two outputs fire, and then the next pattern differs from (1,0) with probability at most 4 eta, given any
+configuration with a firing output. Hence with
 probability at least 1 - 4 eta T - 3/16 > 1/2 at least two outputs fire at every time up to T, and no
 configuration up to time T is valid. QED
 
