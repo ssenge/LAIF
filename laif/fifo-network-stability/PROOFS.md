@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Lemma 3 and Theorem 2 of the [README](README.md). Theorem 3 is computer-assisted; its method is
+This page proves Lemma 3 and Theorems 2 and 5 of the [README](README.md). Theorem 3 is computer-assisted; its method is
 in [sim/CERT.md](sim/CERT.md).
 
 ## 1. Model
@@ -147,3 +147,69 @@ outward-rounded interval arithmetic and the mirror symmetry of the network, is i
 The certified set S is forward invariant and keeps max(x_{e1}, x_{e2}) > 1, while x^e_{e1} = x^e_{e2} =
 ln(6/5) < 0.1824. By Lemma 3, trajectories in S do not approach any equilibrium. `sim/cex.py` integrates the
 system from x^e with a full first entry and asserts the periodic behaviour described in the README.
+
+## 5. Theorem 5: proportional diamonds
+
+**Setting.** A chain of entry-side links e_1 → … → e_n ends at junction u (n ≥ 1, demand d on e_1, every other
+link of the chain receives the throughput of its tail junction); links 1, …, k run from u to v with splits
+β_i > 0, Σ_i β_i = 1; one link c runs from v to a sink. The demand is strictly feasible. The bundle links have
+proportional demand curves: φ_i(x) = β_i ψ(x/β_i) for one strictly increasing Lipschitz ψ with ψ(0) = 0. The
+supplies, and all curves on the chain and on c, are arbitrary within the model.
+
+**Theorem 5.** Every trajectory converges to x^e.
+
+*Notation.* u_i = x_i/β_i (content per unit split), z_i = φ_i(x_i)/β_i = ψ(u_i), S_i = s_i(x_i)/β_i,
+D = Σ_i φ_i(x_i) = Σ_i β_i z_i, y = y_u = min(φ_{e_n}(x_{e_n}), min_i S_i), r = min(1, s_c(x_c)/D) (r = 1 if
+D = 0), I_1 = min(d, s_{e_1}(x_{e_1})), Q = Σ_l x_{e_l}. All bundle links share u^e := ψ^{-1}(d), and
+x^e_i = β_i u^e. Since every junction of the chain passes its whole throughput to the next link, the inner flows
+cancel in Q, and
+
+  Q' = I_1 − y,   u_i' = y − r z_i,   x_c' = r D − φ_c(x_c).
+
+Adding the first two equations gives the identity
+
+  (Q + u_i)' = I_1 − r z_i   for every i:                                                        (5.1)
+
+the throughput y of u, which carries the whole first-in first-out coupling, drops out, because every bundle link
+receives the same inflow per unit split.
+
+Let K be the ω-limit set of a trajectory. It is compact and invariant (Lemma 1), so through every point of K
+runs a solution defined for all t ∈ ℝ that stays in K; Lemma 2 applies to it.
+
+**Step 0 (a priori bounds on K).** (a) x_{e_l} ≥ x^e_{e_l} for every l. (b) x_c ≤ x^crit_c, so s_c(x_c) ≥ Φcrit_c > d.
+(c) max_i u_i ≥ u^e.
+
+(a) By induction along the chain. Let a < x^e_{e_1}. When x_{e_1} ≤ a, the supply of e_1 exceeds its capacity,
+which exceeds d, so its inflow is d, and its outflow is at most φ_{e_1}(a) < d; Lemma 2 (reversed) gives
+x_{e_1} ≥ a on K, and a was arbitrary. For l ≥ 2, on K the link e_{l−1} has demand at least d; when
+x_{e_l} ≤ a < x^e_{e_l} the inflow of e_l is min(φ_{e_{l−1}}, s_{e_l}) ≥ d and its outflow at most φ_{e_l}(a) < d.
+(b) When x_c ≥ a > x^crit_c, the outflow φ_c(x_c) ≥ φ_c(a) exceeds the capacity, and the inflow rD ≤ s_c(x_c) ≤
+s_c(a) is below it; Lemma 2. (c) Let m_0 = min_K max_i u_i be attained at p and suppose m_0 < a < u^e. While
+max_i u_i ≤ a: every z_j ≤ ψ(a) < d, so D < d < s_c and r = 1; every bundle link is below x^e_j < x^crit_j, so
+S_j > Φcrit_j/β_j > d; with (a), φ_{e_n} ≥ d, hence y ≥ d and u_j' ≥ d − ψ(a) > 0 for all j. Along the solution
+through p, max_i u_i was then smaller than m_0 shortly before time 0, a contradiction.
+
+**Step 1 (the leader).** At a point of K let i maximize u_i (equivalently z_i, since ψ is increasing and all
+bundle links share u^e). Then r z_i ≥ d ≥ I_1, and r z_i > d if u_i > u^e. Indeed D = Σ_j β_j ψ(u_j) ≤ ψ(u_i) = z_i.
+If u_i = u^e, all z_j ≤ d, D ≤ d < s_c, r = 1 and r z_i = d. If u_i > u^e then z_i > d; if r = 1, r z_i = z_i > d,
+and if r < 1, r z_i = s_c z_i/D ≥ s_c > d by Step 0(b).
+
+**Step 2.** G = Q + max_i u_i is non-increasing along every solution in K: it is the maximum of the C¹ functions
+Q + u_i, its right derivative is the largest derivative among the active ones, and each of them is
+I_1 − r z_i ≤ 0 by (5.1) and Step 1.
+
+**Step 3.** Let G* = max_K G, attained at p. Along the solution through p, G ≥ G* for t ≤ 0 by Step 2, so
+G ≡ G* on (−∞, 0], and at each such time some active i has I_1 = r z_i. By Step 1, u_i = u^e and I_1 = d; so
+max_j u_j = u^e, every z_j ≤ d, r = 1, every bundle link is below its critical density and min_j S_j > d. Then Q
+is constant, so y = I_1 = d, and y = min(φ_{e_n}, min_j S_j) forces φ_{e_n}(x_{e_n}) = d, i.e. x_{e_n} = x^e_{e_n}
+for all t ≤ 0. Then x_{e_n}' = 0 gives inflow d into e_n, and since s_{e_n}(x^e_{e_n}) > d, φ_{e_{n−1}} = d; going up
+the chain, every x_{e_l} = x^e_{e_l}. Hence G* = Q^e + u^e.
+
+**Step 4 (K = {x^e}).** On K, G ≥ Q^e + u^e by Step 0(a),(c) and G ≤ G* = Q^e + u^e. So Q ≡ Q^e with every term
+at least its equilibrium value, i.e. the chain is at x^e, and max_j u_j ≡ u^e. As in Step 3, r = 1 and y = d on
+K, so u_j' = d − ψ(u_j) ≥ 0. At a point of K where u_j is minimal, the solution through it has u_j non-decreasing,
+so u_j is constant for t ≤ 0 and ψ(u_j) = d there; hence u_j ≡ u^e on K. Finally x_c' = d − φ_c(x_c) on K, and
+Lemma 2 in both directions gives x_c ≡ x^e_c. So K = {x^e}, and every trajectory converges to x^e. ∎
+
+`sim/diamond.py` checks (5.1) and Step 1 at random states of random proportional diamonds with chains, and the
+convergence from several initial states.

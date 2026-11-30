@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Network class | Previous best result | Our result | Status |
 |---|---|---|---|
-| Acyclic networks, FIFO junctions, strictly feasible constant demand | The free-flow equilibrium attracts every trajectory on polytrees [1]; with a directed cycle it need not [2] | Not on every acyclic network, not even with a single diverge junction: on a 5-link network with one diverge (Theorem 4), and on an 8-link network with two crossed diverges (Theorem 3), a compact set of states that no trajectory leaves stays away from the free-flow equilibrium. Every trajectory converges on every network with a Lyapunov certificate found by linear programming, which includes every polytree and networks with parallel paths, also when the splits converge over time (Theorem 2) | Theorems 3 and 4: Claim, computer-assisted with interval arithmetic. Theorem 2: Claim, Lean for its pointwise inequality |
+| Acyclic networks, FIFO junctions, strictly feasible constant demand | The free-flow equilibrium attracts every trajectory on polytrees [1]; with a directed cycle it need not [2] | Not on every acyclic network, not even with a single diverge junction: on a 5-link network with one diverge (Theorem 4), and on an 8-link network with two crossed diverges (Theorem 3), a compact set of states that no trajectory leaves stays away from the free-flow equilibrium. Every trajectory converges on every network with a Lyapunov certificate found by linear programming, which includes every polytree and networks with parallel paths, also when the splits converge over time (Theorem 2), and on every diamond whose parallel links have proportional demand curves (Theorem 5) | Theorems 3 and 4: Claim, computer-assisted with interval arithmetic. Theorem 2: Claim, Lean for its pointwise inequality. Theorem 5: Claim |
 
 ## Model
 
@@ -90,6 +90,14 @@ The two-link branch stores traffic: while link a is squeezed at the merge v and 
 feeding v from its store, and once the store is empty the merge is under-used while a is still nearly full, which
 lets the entry queue grow again.
 
+**Theorem 5 (proportional diamonds).** A chain of links carries the demand d of its first link to junction u;
+u splits it over links 1, …, k to junction v with splits β_i > 0 summing to 1; one link leads from v out of the
+network. If the bundle links have proportional demand curves, φ_i(x) = β_i ψ(x/β_i) for one function ψ, then every
+trajectory converges to x^e, for any supplies, any splits and any curves on the chain and on the exit link. In the
+content per unit split u_i = x_i/β_i, the throughput of u drops out of Q + u_i, Q the content of the chain, and
+Q + max_i u_i never increases on the ω-limit set. For 23 of the 30 random diamonds of `sim/diamond.py` there
+are no levels that satisfy the conditions of Theorem 2.
+
 The proofs are in [PROOFS.md](PROOFS.md); the computer-assisted parts of Theorems 3 and 4 are described in
 [sim/CERT.md](sim/CERT.md) and [sim/CERT1.md](sim/CERT1.md).
 
@@ -114,7 +122,8 @@ the traffic away from free flow for ever.
   return of 12 perturbed starts to the same orbit. `sim/certE.py` builds the certificate of Theorem 2 and checks
   dL/dt ≤ 0 on sampled states. `sim/cex1div.py` integrates the network of Theorem 4 with three independent codes
   (scalar and compiled Runge-Kutta, Euler) and asserts the period, the distance to x^e and the return of perturbed
-  starts.
+  starts. `sim/diamond.py` checks identity (5.1) and Step 1 of the proof of Theorem 5 at 9000 random states of 30
+  random proportional diamonds, the convergence from 4 initial states each, and whether Theorem 2 applies.
 - **Lean** (`lean/`, Lean v4.36.0-rc1, Mathlib d875a8de5222, only the standard axioms, output in `lean/axioms.txt`).
   `FifoNetwork/Lyapunov.lean`: the pointwise inequality of Theorem 2 at one state, for any finite network.
   - `pivot`: at a junction with throttling factor λ ≥ 1, prices at least P° on in-links whose demand ratio exceeds
@@ -125,14 +134,14 @@ the traffic away from free flow for ever.
   - `pivot_satisfiable`, `lyap_nonpos_satisfiable`: the hypotheses hold on concrete instances with a non-zero
     excess and a non-zero vector field.
 - **Not formalized:** the case analysis that bounds each junction term by the conditions, the limit-set argument,
-  the polytree construction, the converging splits, Lemma 3, and Theorems 3 and 4 (computer-assisted).
+  the polytree construction, the converging splits, Lemma 3, Theorem 5, and Theorems 3 and 4 (computer-assisted).
 
 ## Files
 
-- `PROOFS.md`: proofs of Lemma 3 and Theorem 2.
+- `PROOFS.md`: proofs of Lemma 3 and Theorems 2 and 5.
 - `sim/certify.py`, `sim/CERT.md`: the computer-assisted proof of Theorem 3 (Python 3, mpmath).
 - `sim/certify1.py`, `sim/CERT1.md`: the computer-assisted proof of Theorem 4 (Python 3, numpy, numba, mpmath).
-- `sim/cex.py`, `sim/cex1div.py`, `sim/sim.py`, `sim/major.py`, `sim/certE.py`: the numerical checks (Python 3,
+- `sim/cex.py`, `sim/cex1div.py`, `sim/diamond.py`, `sim/sim.py`, `sim/major.py`, `sim/certE.py`: the numerical checks (Python 3,
   numpy, scipy, numba).
 - `lean/`: Lean 4 project with Mathlib (`lake exe cache get`, then `lake build`); `FifoNetwork/Axioms.lean` prints
   the axioms of every theorem.
