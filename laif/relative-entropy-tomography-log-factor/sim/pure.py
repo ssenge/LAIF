@@ -19,10 +19,10 @@ for _ in range(20000):
     assert L >= (p[B]*np.log(1/s[B])).sum() - 1e-12 >= W*np.log(1/de) + W*H(w/W) - 1e-9
     assert H(w/W) >= np.log(W**2/(w**2).sum()) - 1e-12
 print("chain (1)-(3) ok on 20000 random instances")
-# constants: P(Gamma(k) < a k) + P(Gamma(m) > b m) + 1/c < 2/3 for all k = d-1 >= 1, m = n+d >= 3
+# constants: P(Gamma(k) < a k) + P(Gamma(m) > b m) + 1/c < 2/3 for all k = d-1 >= 1, m = n+d >= 2
 K = 3000
 def T1(a): k = np.arange(1, K); return max(gammainc(k, a*k).max(), (a*math.exp(1-a))**K)
-def T2(b): m = np.arange(3, 4*K); return max(gammaincc(m, b*m).max(), (b*math.exp(1-b))**(4*K))
+def T2(b): m = np.arange(2, 4*K); return max(gammaincc(m, b*m).max(), (b*math.exp(1-b))**(4*K))
 best = (0,)
 for a in np.linspace(.05, .9, 86):
     t1 = T1(a)

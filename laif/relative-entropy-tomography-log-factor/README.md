@@ -18,26 +18,26 @@ n + d ≥ ((d − 1)/(4.2 ε)) · log((d − 1)/(72 ε)).
 
 2n + rd ≥ (r(d − r)/(8 ε)) · log((d − r)/(1024 r ε)).
 
-**Corollary 3.** In the range of Theorem 2, log(d/ε) ≤ 2 log(d/(rε)), so the copy complexity of tomography in relative entropy is Θ((rd/ε) log(d/ε)) up to constant factors. The upper bound O(rd/ε) · log(d/ε) of [1, 2] is optimal, and the log factor cannot be removed.
+**Corollary 3.** In the range of Theorem 2, log(d/ε) ≤ 2 log(d/(rε)), so the copy complexity of tomography in relative entropy is Θ((rd/ε) log(d/ε)) up to constant factors in this range. In this range the upper bound O(rd/ε) · log(d/ε) of [1, 2] is optimal, and the log factor cannot be removed.
 
 | Quantity | Previous best bound | This folder |
 |---|---|---|
 | Lower bound, rank r, S(ρ ‖ σ) ≤ ε, success 2/3 | Ω(rd/ε), implied by [3] | Ω((rd/ε) log(d/(rε))) for d ≥ 11 r log(e r), ε ≤ 1/(64e²r) (Theorem 2) |
-| Upper bound | O(rd/ε) · log(d/ε) [1, 2] | same, now tight up to constant factors |
+| Upper bound | O(rd/ε) · log(d/ε) [1, 2] | same, tight up to constant factors in the range of Theorem 2 |
 
 ## Proof sketch
 
-*Pure states.* Draw ψ from the Haar measure and split every POVM element into rank-one parts. For a rank-one outcome φ, the posterior law of the weights p_i = |⟨i|ψ⟩|² in the eigenbasis of σ is a mixture of Dirichlet laws (phase averaging), so p = G/T with G_i = E_i + Γ_i, independent standard exponentials E_i, Γ_i ~ Gamma(N_i) and T ~ Gamma(n + d). Let 1 − δ be the largest eigenvalue of σ and B the other indices. Jensen's inequality gives S(ψ ‖ σ) ≥ log(1/(1 − δ)) ≥ δ, so success forces δ ≤ ε. Minimizing over the eigenvalues on B with sum δ (Gibbs' inequality) gives
+*Pure states.* Draw ψ from the Haar measure and split every POVM element into rank-one parts. For a rank-one outcome φ, the posterior law of the weights p_i = |⟨i|ψ⟩|² in the eigenbasis of σ, with eigenvalues q_i, is a mixture of Dirichlet laws (phase averaging), so p = G/T with G_i = E_i + Γ_i, independent standard exponentials E_i, Γ_i ~ Gamma(N_i) and T ~ Gamma(n + d). Let 1 − δ be the largest eigenvalue of σ and B the other indices. Jensen's inequality gives S(ψ ‖ σ) ≥ log(1/(1 − δ)) ≥ δ, so success forces δ ≤ ε. Minimizing over the eigenvalues on B with sum δ (Gibbs' inequality) gives
 
 S(ψ ‖ σ) ≥ Σ_B p_i log(1/q_i) ≥ (A/T) (log(1/δ) + H(E_B/A)) ≥ (A/T) log(A²/(Q ε)),
 
 with A = Σ_B E_i and Q = Σ_B E_i². Gamma tails for A and T and Markov's inequality for Q finish the proof.
 
-*Rank r.* Take ρ = (1/r) Σ_k ψ_k with independent Haar-random pure states and tell the learner which ψ_k each copy came from. Let S be the top r eigenvectors of σ, C the rest, δ = σ(C) and μ = tr(ρ P_C). Write ρ = AA*, X = A* P_S A and Y = A* P_C A. Since σ is diagonal,
+*Rank r.* Take ρ = (1/r) Σ_k ψ_k with independent Haar-random pure states and tell the learner which ψ_k each copy came from. Work in the eigenbasis of σ with eigenvalues q_i. Let J be the indices of the r largest eigenvalues, C the rest, δ = σ(C) and μ = tr(ρ P_C). Write ρ = AA*, X = A* P_J A and Y = A* P_C A. Since σ is diagonal,
 
-S(ρ ‖ σ) = −H(ρ) − tr ρ_SS log σ_S + Σ_{i∈C} ρ_ii log(1/q_i).
+S(ρ ‖ σ) = −H(ρ) − tr ρ_JJ log σ_J + Σ_{i∈C} ρ_ii log(1/q_i).
 
-Klein's inequality bounds the middle term by H(ρ_SS) − μ. Concavity of −x log x bounds H(ρ) = h(X + Y) by H(ρ_SS) + μ (log(1/λ_min(X)) − 1). The last term is at least μ log(1/δ) plus W H(w/W) for the exponential floor w_i ≤ ρ_ii. Hence
+Klein's inequality bounds the middle term from below by H(ρ_JJ) − μ. With h(Z) = −tr Z log Z, concavity of −x log x bounds H(ρ) = h(X + Y) from above by H(ρ_JJ) + μ (log(1/λ_min(X)) − 1). The last term is at least μ log(1/δ) plus W H(w/W) for the exponential floor w_i ≤ ρ_ii. Hence
 
 S(ρ ‖ σ) ≥ μ log((λ − μ)/δ) + W H(w/W),
 
@@ -52,7 +52,7 @@ where λ is the smallest non-zero eigenvalue of ρ. Two-outcome measurements giv
 
 ## Scope
 
-The proofs are written out in full here and are not formalized in Lean. Theorem 2 needs d ≥ 11 r log(e r) and ε ≤ 1/(64e²r); the constants are not optimized.
+The proofs are written out in full here and are not formalized in Lean. Theorem 2 needs d ≥ 11 r log(e r) and ε ≤ 1/(64e²r); the constants are not optimized. Logarithms are natural.
 
 ## References
 

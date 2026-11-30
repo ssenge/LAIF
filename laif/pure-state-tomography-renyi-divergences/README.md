@@ -51,7 +51,7 @@ The constants in Θ are absolute; for the sandwiched divergences the condition i
 
 Z_b − 1 ≥ Σ_B p_i (q_i^{−b} − 1) ≥ (δ^{−b} − 1) (Σ_B w_i^{1/(1+b)})^{1+b}
 
-for any 0 ≤ w_i ≤ p_i. Draw ψ from the Haar measure and split each POVM element into rank-one parts. For each outcome the posterior law of p is a mixture of Dirichlet laws, so p ≥ E/T coordinatewise, with independent standard exponentials E_i and T ~ Gamma(n + d). The power-mean bound Σ x^{1/(1+b)} ≥ (Σ x)^{(1+2b)/(1+b)} / (Σ x²)^{b/(1+b)}, Gamma tails for Σ_B E_i and T, and Markov's inequality for Σ_B E_i² give the theorem with failure probability below 0.555.
+for any 0 ≤ w_i ≤ p_i. Draw ψ from the Haar measure and split each POVM element into rank-one parts. For each outcome the posterior law of p is a mixture of Dirichlet laws, so p ≥ E/T coordinatewise, with independent standard exponentials E_i and T ~ Gamma(n + d). The power-mean bound Σ x^{1/(1+b)} ≥ (Σ x)^{(1+2b)/(1+b)} / (Σ x²)^{b/(1+b)}, Gamma tails for Σ_B E_i and T, and Markov's inequality for Σ_B E_i² give the theorem with failure probability below 0.583.
 
 *Upper bound.* The covariant measurement on the symmetric subspace has expected infidelity (d − 1)/(n + d) for every ψ [5], so the infidelity g is at most 3(d − 1)/(n + d) with probability at least 2/3 by Markov's inequality. For the hedge,
 

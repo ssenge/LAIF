@@ -45,7 +45,7 @@ for _ in range(20000):
     w = p[B]*rng.uniform(0, 1, B.sum()); K = ((w**q).sum())**(1+b)
     assert Zb - 1 >= K*(de**(-b) - 1) - 1e-9 and de <= 1 - Zb**(-1/b) + 1e-12
 print("(4) unconditional chain ok")
-# (5) theorem constants: events A >= a(d-1), T <= beta(n+d), Q <= 2c(d-1) with a = .5, beta = 2.1, c = 9 (failure .5544, pure.py)
+# (5) theorem constants: events A >= a(d-1), T <= beta(n+d), Q <= 2c(d-1) with a = .5, beta = 2.1, c = 9 (failure .5826 incl. n+d = 2, pure.py)
 # give sum_B E^q >= a^{2-q} (2c)^{q-1} (d-1), hence K >= a^{1+2b} (2c)^{-b} (d-1)^{1+b} / T.
 a, beta, c = .5, 2.1, 9.
 def lower(d, b, eta):
