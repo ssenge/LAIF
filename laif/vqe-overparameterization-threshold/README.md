@@ -52,9 +52,24 @@ Here 2h(L − λ_1) is the Riemannian gradient flow on the sphere. The frames mo
 
 `sim/flow.py` runs the gradient flow for H = diag(±1) and a spectrum with κ = 2. The success rate (fidelity at least 0.99) reaches 0.9 or more at p = 8 for d = 4, p = 16 for d = 8 and p = 40 for d = 16 (0.83 at p = 32). `sim/check_block.py` checks the exact identities of the proof along trajectories: the formula for h', the bound ‖Y_l − I‖ ≤ ε_b(t), the path-length bound and the block partial sums. The simulations cover d ≤ 16.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the deterministic scalar steps of the proof of Theorem 1 with only the standard axioms (`lean/axioms.txt`). Here a = L − λ_1 is the energy above the ground energy.
+
+- `dev_le`: if the relative distortion η is at most (h/(4κ))^{1/2} and a ≥ g(1 − h), then η · 2 (κ g a h(1 − h))^{1/2} ≤ a h, the step that keeps h' ≥ a h.
+- `rel_chain`: δ + 4√2 (1 + δ)^{1/2} x + 8x² ≤ τ for δ ≤ min(τ/2, 1/4), 0 ≤ x ≤ τ/16, τ ≤ 1, the distortion budget.
+- `block_const`: ((1 + δ)^{1/2} + 2√2 x)((1 + δ)^{1/2} + 2x)(1 + 1/m) ≤ 2 for δ ≤ 1/4, x ≤ 1/16, m ≥ 5, the constant of the block partial sums.
+- `path_pointwise`, `path_endpoint`: a^{1/2} ≤ (h'/h)/(g(1 − h))^{1/2} when g(1 − h) ≤ a ≤ h'/h, and (1 + s)/(1 − s) ≤ 4/h_0 for s = (1 − h_0)^{1/2}, the two steps of the path-length bound.
+- `logistic_ode`: if h is differentiable on [0, T] with 0 < h < 1 and h' ≥ g h(1 − h), then 1 − h(t) ≤ e^{−gt}/h(0).
+- `K_requirement`: the bound on K makes the rotation budget strict.
+- `overlap_tail`: 1 − (1 − c/d)^{d−1} ≤ c, the probability that a random initial state has overlap below c/d.
+- Non-vacuity: `dev_le_hyps_sat`, `K_requirement_hyps_sat` and `logistic_ode_hyps_sat` (the logistic curve) give instances that satisfy every hypothesis, and `dev_le_can_fail` shows that the conclusion of `dev_le` fails for η = 1.
+
+Not formalized: the exact identities of the flow (checked numerically by `sim/check_block.py`), the restricted isometry of Lemma 1, the integration of the path-length bound and Proposition 2.
+
 ## Scope
 
-Claim: the proof is written, not formalized. The concentration of the Haar measure on the unitary group and the covering bound for low-rank matrices are classical and enter with absolute constants. The model is the one of [1]: gradient flow on the partially trainable ansatz with Haar-random fixed layers and a fixed initial θ(0). Proposition 2 concerns exact convergence for periodic generators; approximate convergence to a fixed fidelity below 1 can occur with fewer parameters.
+Claim: the proof is written; its scalar steps are machine-checked (see Lean). The concentration of the Haar measure on the unitary group and the covering bound for low-rank matrices are classical and enter with absolute constants. The model is the one of [1]: gradient flow on the partially trainable ansatz with Haar-random fixed layers and a fixed initial θ(0). Proposition 2 concerns exact convergence for periodic generators; approximate convergence to a fixed fidelity below 1 can occur with fewer parameters.
 
 ## References
 
