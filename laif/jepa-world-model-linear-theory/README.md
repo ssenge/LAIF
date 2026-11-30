@@ -104,6 +104,18 @@ Planning success on the 50 evaluation episodes, per training seed, and over the 
 
 The clean task is solved by LeWM at this scale, and the distractor lowers its success to about 31 %. Its prediction loss at the end of training is about 0.004 with the distractor against 0.024 without it, in line with Theorem 1: the static pattern is the easiest content to predict. Inverse dynamics alone gives 40 % (seed 3072), and its readout explains only about 2 % of the action variance (squared error 0.98 for normalized actions), the small-component solution of Theorem 3. Inverse dynamics and T give about 73 %, and the lowest seed of this variant (70 %) lies above the highest seed of LeWM (34 %). Without the distractor the same variant reaches 70 % against 100 % for LeWM, and its prediction loss is about 0.33 against 0.024: at μ = 0.1 the term pulls the latent towards the action response at a cost to prediction, which helps only when static content would otherwise fill the latent. Planning under static-background distractors on the four tasks of [1] is studied in [12], with a static crop of a wood texture per rollout. There an inverse-dynamics model reaches 100 % on TwoRoom at 25 steps and a regularizer on embeddings of difference images 99.6 %, against 28.8 % for LeWM, with another distractor, image size and training budget. The variants here are compared with each other under one small budget; the inverse-dynamics variant at 64 × 64 pixels and 4000 steps stays well below the level of [12]. The three seeds share the same evaluation episodes, so the pooled interval treats the 150 runs as independent and is narrower than an interval over new episodes would be.
 
+A second set of runs varies the weight of T, with the settings fixed before any of them was evaluated: training seed 3072, with and without the distractor, the same 50 evaluation episodes.
+
+| Weight of T | With distractor | Without distractor |
+|---|---|---|
+| none (LeWM) | 34 % | 100 % |
+| μ = 0.1 | 74 % | 70 % |
+| μ = 0.1, falling linearly to 0 over training | 84 % | 98 % |
+| μ = 0.03 | 86 % | 98 % |
+| μ = 0.01 | 66 % | 98 % |
+
+With the weight 0.03, or 0.1 falling to 0, the variant keeps the gain under the distractor and nearly matches LeWM on the clean task: 86 % and 84 % with the distractor, 98 % without it, against 34 % and 100 % for LeWM. At μ = 0.01 the gain under the distractor is smaller (66 %). These runs use one training seed. The runs with μ = 0.03 and μ = 0.01 were trained and evaluated on the CPU, the others on the laptop GPU.
+
 ## Proofs
 
 **Theorem 1.** Let s̃ = Σ^{−1/2}s, which has covariance I, and split s̃_t = Uz_t + s̃⊥ with s̃⊥ = (I − UUᵀ)s̃_t, uncorrelated with z_t. Then z_{t+1} = Uᵀ(Ãs̃_t + B̃a_t + w̃_t) = Mz_t + Ga_t + η_t with η_t = UᵀÃs̃⊥ + Uᵀw̃_t. All variables are jointly normal and η_t is uncorrelated with (z_t, a_t), so Mz + Ga is the conditional mean and L(E) = E|η_t|² = tr(UᵀÃ(I − UUᵀ)ÃᵀU) + tr(UᵀQ̃U). The second form follows from Uᵀ(ÃÃᵀ + B̃B̃ᵀ + Q̃)U = I_K. The bound is the extremal property of the trace for the K smallest eigenvalues. For decoupled modes Ã and Q̃ are diagonal and the coordinate subspace of the K smallest qᵢ attains the bound. L(E) = 0 means UᵀQ̃U = 0, that is EQEᵀ = 0 and hence EQ = 0, and (I − UUᵀ)ÃᵀU = 0, which says that the row space Σ^{−1/2} span(U) of E is invariant under Aᵀ.
@@ -126,7 +138,7 @@ The clean task is solved by LeWM at this scale, and the distractor lowers its su
 | Theorem 4 | As Theorem 1; (d) for the world of Theorem 3(c) | Claim; checked numerically | 2026-11-24 |
 | Theorem 5 | (a) any differentiable encoder, population or batch covariances; (b) the world of Theorem 3(c); (c) as Theorem 1, the formula for one scalar mode | Claim; checked numerically | 2026-11-24 |
 | Pixel test | The world above, K = 4, 3 seeds, 3000 steps; not the architecture or the tasks of [1] | Numerical only | 2026-11-25 |
-| Test with the code of [1] | TwoRoom of [1] with the static distractor above, 64 × 64 pixels, 4000 steps, three training seeds, 50 evaluation episodes | Numerical only | 2026-11-25 |
+| Test with the code of [1] | TwoRoom of [1] with the static distractor above, 64 × 64 pixels, 4000 steps, three training seeds, 50 evaluation episodes; the weight of T for one seed | Numerical only | 2026-11-30 |
 
 Not covered: nonlinear worlds and encoders, actions chosen by a policy that depends on the state, predictors that see a window of past latents, finite samples and the dynamics of training, and experiments beyond the two tests above, in particular other tasks of [1], other distractors and full image size. With a policy that depends on the state, the covariance in T_H is to be taken after removing from a_t its regression on z_t.
 
@@ -149,7 +161,7 @@ Scripts in [`sim/`](sim/), run with NumPy, SciPy and PyTorch, with asserts, on o
 - `action_blind.py`: Theorem 3(a) against a regression (within 2 %). Three static modes and two scalar modes with actuator noise σ = 0.5: at λ = 0 the minimizer has loss and action response 0 (Theorem 2); for λ on both sides of the thresholds λᵢ = 0.75 and 0.95, the infimum and the action response against Theorem 3(c) (to 3·10⁻⁴).
 - `action_covariance.py`: Theorem 4(a) on simulated data (within 3 %), (b) against a numerical maximization (to 10⁻⁵), and (d) on the same world as above with H = 4: thresholds μᵢ = 0.083 and 0.188, value and action response on both sides (to 10⁻⁴).
 - `saddle.py`: Theorem 5 on the same world: the gradient on the manifold of orthonormal frames at the static latent is 0 for μ = 0.1, 1 and 10; the second variation along each mode matches qᵢ + (1 − αᵢ)² − μwᵢ (local thresholds 0.105 and 0.502); at μ = 0.094, between the global and the local threshold of mode 0, 300 random small perturbations of the static latent raise the objective, while keeping mode 0 lowers it below 0. For the unsquared term with one scalar mode the minimum over frames matches min f and the action response b²s* for μ = 0.002, 0.01, 0.05 and 0.5 (s* = 0.0008, 0.020, 1, 1).
-- [`lewm/`](lewm/): the test with the code of [1]. `train_b2.py` adds the two terms to the training code of [1] (options `+b2.lam_inv` and `+b2.mu`), `distract.py` adds the distractor in training and evaluation (`B2_DISTRACT=1.0`), `eval_b2.py` runs the planning evaluation of [1], `run.sh` trains and evaluates one variant (about 45 minutes on a laptop GPU), and `results.jsonl` holds the success counts of the table.
+- [`lewm/`](lewm/): the test with the code of [1]. `train_b2.py` adds the two terms to the training code of [1] (options `+b2.lam_inv`, `+b2.mu` and `+b2.mu_anneal=1`, which lets the weight fall linearly to 0), `distract.py` adds the distractor in training and evaluation (`B2_DISTRACT=1.0`), `eval_b2.py` runs the planning evaluation of [1], `run.sh` trains and evaluates one variant (about 45 minutes on a laptop GPU, or about 2 hours on one CPU core with `DEV=cpu`), and `results.jsonl` holds the success counts of both tables.
 - `pixel_toy.py`, `run_pixel.sh`, `pixel_table.py`, `pixel_runs.jsonl`: the pixel test. `run_pixel.sh` runs the 12 runs of the table and the 2 runs with T_H alone (about 4 minutes each on 2 CPU threads), and `pixel_table.py` prints the table from the results.
 
 ## References

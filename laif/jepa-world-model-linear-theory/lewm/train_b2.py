@@ -2,6 +2,7 @@
 
 Hydra overrides (besides the usual LeWM ones):
   +b2.lam_inv=<w>  inverse dynamics: an MLP reads the action block a_t from (z_t, z_{t+1}), squared error, weight w
+  +b2.mu_anneal=1  with +b2.mu: the weight falls linearly from m to 0 over the training steps
   +b2.mu=<m>       minus m * T, T = sum_{h=1..T-1} tr(C_h^T (Cov(z) + lam I)^{-1} C_h), C_h = Cov(z_{t+h}, a_t) pooled over the
                    batch, lam = mean latent variance (ridge whitening: with D = 192 latents and a few hundred frames per batch,
                    full whitening fits chance correlations); at Cov(z) = I this is half the term of Theorem 4
@@ -63,6 +64,9 @@ def b2_forward(self, batch, stage, cfg):
         out["loss"] = out["loss"] + lam_inv * out["inv_loss"]; logs["inv_loss"] = out["inv_loss"]
     if mu > 0 or not self.training:
         out["actcov"] = act_cov(emb, act)
+        if mu > 0 and self.training and b2.get("mu_anneal"):
+            mu = mu * max(0.0, 1.0 - self.global_step / self.trainer.estimated_stepping_batches)
+            logs["mu"] = torch.tensor(mu)
         if mu > 0:
             out["loss"] = out["loss"] - mu * out["actcov"]
         logs["actcov"] = out["actcov"]

@@ -10,7 +10,7 @@ _to = torch.nn.Module.to
 
 
 def _to_mps(self, *args, **kwargs):  # eval.py moves the model to "cuda"; this machine has MPS
-    args = tuple("mps" if a == "cuda" else a for a in args)
+    args = tuple(os.environ.get("B2_DEV", "mps") if a == "cuda" else a for a in args)
     return _to(self, *args, **kwargs)
 
 
