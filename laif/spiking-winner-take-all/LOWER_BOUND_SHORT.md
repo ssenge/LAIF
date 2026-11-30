@@ -13,6 +13,7 @@ ts >= 1 (and already for reaching a valid output configuration once):
 | Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so, given the upper bound of [SQRT_TIME.md](SQRT_TIME.md), Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
 | Two auxiliary neurons of any type and any wiring among them, identical simple outputs | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
 | One auxiliary neuron, identical simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]) | lower bound c ln n / ln ln n for every ts >= 1 |
+| A auxiliary neurons of any type and wiring, identical simple outputs, A fixed | none for general wiring, to our knowledge | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
 
 Status: Claim (written proofs below, not formalized). To our knowledge these bounds have not been stated
 before.
@@ -76,6 +77,15 @@ and input edges are allowed). If the network solves WTA(n, T, ts, 1/2), n >= 16,
     ln n <= 2 ln 2 + 4 T (10 ln(T + 4) + 3),
 
 so tc >= c ln n / ln ln n, for every ts >= 1.
+
+**Theorem 5 (any number of auxiliary neurons).** Assume only (O) and A >= 1 auxiliary neurons of any type with
+any wiring, and put Q = 2^A, eps = 1/(8 Q C(T+Q, Q)^2), Lambda = 6 ln(1/eps). If the network solves
+WTA(n, T, ts, 1/2), n >= 16, then
+
+    ln n <= 2 ln 2 + 2 Q C(T+Q-2, Q-1) ln(4 T Lambda / (eps ln 2)).
+
+For fixed A this gives tc >= c_A (ln n / ln ln n)^{1/(2^A - 1)}. For A = 2 and A = 1 this is Theorem 2 and
+Theorem 4 with slightly different constants.
 
 Non-vacuity. The hypotheses are satisfiable: E solves WTA(n, tc, 1, 1/2) with tc = O(sqrt(log n)) and satisfies
 (O), (I), (S). The conclusion has content: (*) is false for T = 2 once ln n > 3.5 * 10^5, so it excludes
@@ -174,6 +184,13 @@ window of m by O(log T).
 **Proof of Theorem 4.** With one auxiliary neuron there are two patterns, P° and one other pattern Q. Let
 M = { b_P a_Q^d : P a pattern, 0 <= d <= T-1 }, |M| <= 2 T, kappa = 1/b_{P°}, and argue as for Theorem 2; the
 number of triples is at most N_T. QED
+
+**Proof of Theorem 5.** There are Q patterns, and the count vectors lie in N^Q. The coupling, Lemma 1, Lemma 2,
+Lemma 3 and Lemma 5 do not depend on the number of patterns. In Proposition 4 the number of triples is at most
+Q C(T+Q, Q)^2, so with eps and Lambda as in the statement (eps <= 0.01) the same proof gives
+|M| ln(2 kappa Lambda/eps) >= (ln n)/2 - ln 2. Take M = { b_P a^d : P a pattern, d in N^Q, d_{P°} = 0,
+|d| <= T-1 } with |M| <= Q C(T+Q-2, Q-1), kappa = 1/b_{P°} <= 2T/ln 2 and G the sure event, as in the proof of
+Theorem 2. For fixed Q the right side is O(T^{Q-1} ln T). QED
 
 ## 4. Proof of Theorem 1
 
