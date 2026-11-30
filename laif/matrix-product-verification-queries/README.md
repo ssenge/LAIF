@@ -8,7 +8,7 @@ Written 4 Nov 2026.
 
 With the upper bound O(n^{5/3}) over any ring [1, 5, 6], the query complexity over such rings is Θ(n^{5/3}).
 
-**Previous proof.** Ω(n^{5/3}) has a previous proof by Kintali [8], which covers every nonzero unital ring, including Z, along with further versions of the bound. Our contribution is a Lean proof of the F₂ case and a short written proof with an explicit gadget, in which the averaged acceptance probability is exactly a sum of juntas. The written proof covers the rings of Theorem 1.
+**Previous proof.** Ω(n^{5/3}) has a previous proof in [8], which covers every nonzero unital ring, including Z, along with further versions of the bound. Our contribution is a Lean proof of the F₂ case and a short written proof with an explicit gadget, in which the averaged acceptance probability is exactly a sum of juntas. The written proof covers the rings of Theorem 1.
 
 ## Proof over F₂
 
