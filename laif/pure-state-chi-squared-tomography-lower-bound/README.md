@@ -46,9 +46,22 @@ The d^{1.5} comes from the d − 1 small eigenvalues of σ. A posterior leak of 
 - `prob_chain.py` checks the pointwise inequalities and the coupling bound on 20000 random instances, and estimates the success probability for several outcomes and choices of σ at n = (d − 1)^{1.5}/(11.4 ε) − d.
 - `fock_bound.py` computes the expected loss for a set of occupation-number outcomes with optimized σ for small d. The product n · E D_χ²/d^{1.5} stays between about 0.5 and 2.3 there.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the deterministic core of the proof, step 3 and the inequality of step 4, with only the standard axioms (`lean/axioms.txt`). Here p are the weights of ψ in the eigenbasis of σ = diag(q), and `loss` is D_χ²(ψ ‖ σ).
+
+- `pair_bound`: Σ_{i,j∈S} u_i u_j/(q_i + q_j) ≥ (Σ_S u)³/(2 Σ_S u_i q_i).
+- `loss_ge_top`, `loss_ge_split`, `PB_ge`: the three pointwise bounds of step 3.
+- `small_loss_PB`: D_χ² ≤ ε ≤ 1/4 implies δ < ε and 2P_B ≤ ε.
+- `PB_ge_coupling`: the bound 2P_B ≥ (Σ_B E_i)³/(T² Σ_B E_i q_i) of step 4 from p_i ≥ E_i/T on B.
+- `core`: if D_χ² ≤ ε ≤ 1/4, p_i ≥ E_i/T on B and (mε)² ≤ a³|B|³/(b²c), then Σ_B E_i < a|B|, or T > bm, or Σ_B E_i q_i > cδ. With m = n + d this says that success lies in the union of the three failure events of step 4.
+- Non-vacuity: `core_hyps_sat` gives an instance (d = 2, loss at most 1/4) that satisfies every hypothesis of `core`, and `loss_gt_instance` an instance with loss above 1/4, so the hypothesis D_χ² ≤ ε is a real restriction.
+
+Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Dirichlet coupling as a statement about distributions, and the Gamma tail and Markov bounds with the constants (a, b, c), which `sim/lower_bound.py` computes.
+
 ## Scope
 
-The proof is written out in full here and is not formalized in Lean. The bound holds for every measurement on the n copies. For 1 < r < d the lower bound Ω̃(√r d^{1.5}/ε) asked for in [1] is not covered.
+The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. For 1 < r < d the lower bound Ω̃(√r d^{1.5}/ε) asked for in [1] is not covered.
 
 ## References
 
