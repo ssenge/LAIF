@@ -28,6 +28,10 @@ stronger thinning by a factor 2^s while many outputs fire. About log n / s stron
 firing outputs below 8^s, and about ts s weak steps finish. With s = sqrt(log n / ts) both phases take
 O(sqrt(ts log n)) steps.
 
+Related work: in the model of [2], where the inhibitors fire after the outputs within a round, networks with
+alpha inhibitors that thin the firing outputs at several rates reach expected time O(alpha log^{1/alpha} n).
+The network here uses two thinning rates in the model of [1], where the inhibitors act one step late.
+
 ## 1. The network
 
 Model of [1], Section 2: discrete time; a non-input neuron u fires at time t+1 with probability
@@ -183,3 +187,6 @@ The construction, the proof and the simulation were produced with Claude Fable 5
 ## References
 
 [1] N. Lynch, C. Musco, M. Parter. Winner-Take-All Computation in Spiking Neural Networks. arXiv:1904.12591.
+
+[2] N. Lynch, C. Musco, M. Parter. Computational Tradeoffs in Biological Neural Networks: Self-Stabilizing
+Winner-Take-All Networks. ITCS 2017, arXiv:1610.02084.

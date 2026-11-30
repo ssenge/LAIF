@@ -1,4 +1,4 @@
-# Lower bounds for winner-take-all with one or two auxiliary neurons at every stability time
+# Lower bounds for winner-take-all with a fixed number of auxiliary neurons at every stability time
 
 Date: 30 Nov 2026.
 
@@ -7,15 +7,16 @@ Date: 30 Nov 2026.
 In the stochastic spiking network model of [1], networks with simple outputs need the following
 convergence times tc for winner-take-all on n inputs at failure probability 1/2, for every stability time
 ts >= 1 (and already for reaching a valid output configuration once). Sections 1 to 5 treat identical outputs
-with explicit constants; Section 6 removes this assumption, so the bounds hold for all simple networks in the
-sense of [1], Def. 4.1:
+with explicit constants; Section 6 removes this assumption. The first row needs two inhibitors that read only the
+number of firing outputs (assumptions (I) and (S) below, as in a symmetric network), and its constant 30 is for
+identical outputs; the other rows hold for all simple networks in the sense of [1], Def. 4.1:
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
 | Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so, given the upper bound of [SQRT_TIME.md](SQRT_TIME.md), Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
-| Two auxiliary neurons of any type and any wiring among them, simple outputs | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
-| One auxiliary neuron, simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]) | lower bound c ln n / ln ln n for every ts >= 1 |
-| A auxiliary neurons of any type and wiring, simple outputs, A fixed | none for general wiring, to our knowledge | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
+| Two auxiliary neurons of any type and any wiring among them, simple outputs | in the related model of [2] (inhibitors fire after the outputs within a round; identical outputs, inhibitors not connected to each other; expected time): Omega(log n / log log n) | lower bound c (ln n / ln ln n)^{1/3} |
+| One auxiliary neuron, simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]); n^{Omega(1)} in the related model of [2] | lower bound c ln n / ln ln n for every ts >= 1 |
+| A auxiliary neurons of any type and wiring, simple outputs, A fixed | in the related model of [2], under the same restrictions: Omega(log log n / log A), with networks of expected time O(A log^{1/A} n) | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
 
 Status: Claim (written proofs below, not formalized). To our knowledge these bounds have not been stated
 before.
@@ -86,8 +87,7 @@ WTA(n, T, ts, 1/2), n >= 16, then
 
     ln n <= 2 ln 2 + 2 Q C(T+Q-2, Q-1) ln(4 T Lambda / (eps ln 2)).
 
-For fixed A this gives tc >= c_A (ln n / ln ln n)^{1/(2^A - 1)}. For A = 2 and A = 1 this is Theorem 2 and
-Theorem 4 with slightly different constants.
+For fixed A this gives tc >= c_A (ln n / ln ln n)^{1/(2^A - 1)}. For A = 2 this is Theorem 2, and for A = 1 it is Theorem 4 with a slightly different constant.
 
 Non-vacuity. The hypotheses are satisfiable: E solves WTA(n, tc, 1, 1/2) with tc = O(sqrt(log n)) and satisfies
 (O), (I), (S). The conclusion has content: (*) is false for T = 2 once ln n > 3.5 * 10^5, so it excludes
@@ -284,10 +284,11 @@ b^i_P. For each pattern P put alpha_i(P) = floor(- T ln a^i_P) if a^i_P >= n^{-2
 otherwise; beta_i(P) = floor(- log2 b^i_P) if b^i_P >= n^{-2}, and infinity otherwise. Then alpha_i(P) takes at
 most 2 T ln n + 2 values and beta_i(P) at most 3 ln n + 2 values, so there are at most C classes
 (P°, alpha, beta), and some class contains a set S of at least n/C outputs. Put n' = |S|. For the class of S let
-abar_P = e^{-alpha(P)/T} and bbar_P = 2^{-beta(P)}, with the value 0 for infinity. For i in S: a^i_P lies in
+abar_P = e^{-alpha(P)/T} and bbar_P = 2^{-beta(P)}, with the value 0 for infinity (and 0^0 = 1 in the products below). For i in S: a^i_P lies in
 (abar_P e^{-1/T}, abar_P], or is below n^{-2} when abar_P = 0; b^i_P lies in (bbar_P/2, bbar_P], or is below
 n^{-2} when bbar_P = 0. By Lemma 5, applied to the input in which only x_i fires, b^i_{P°} >= ln 2/(2T), so
-bbar_{P°} >= ln 2/(2T).
+bbar_{P°} >= ln 2/(2T); this uses b^i_{P°} >= n^{-2}, and if ln 2/(2T) < n^{-2} then (**) holds, since its last
+term exceeds 4 T.
 
 If n' < 16 or n < 1/eps, (**) holds. Assume n' >= 16 and n >= 1/eps. Only inputs X contained in S are used,
 with m = |X|, 2 <= m <= n'. The coupling and Lemma 1 hold as before, with pi^i in place of pi. For a fixed
@@ -320,7 +321,8 @@ mubar_{v,t} = 0, and B_tau holds for the triple of (u, t). So a valid configurat
 at most Q C(T+Q, Q)^2 eps = 1/8 < 1/2, a contradiction. Finally ln n' >= ln n - ln C, which gives (**) in
 this case. For fixed Q, ln C = O(ln ln n + ln T) and the last term of (**) is O(T^{Q-1} ln T). QED
 
-*Proof of Theorem 7.* As for Theorem 6 with Q = 4 and P° = (0,0) for every output, by (I). Lemma 6 concerns
+*Proof of Theorem 7.* As for Theorem 6 with Q = 4 and P° = (0,0) for every output, by (I), with (0,0) first in the
+fixed order of the patterns. Lemma 6 holds for every fixed input, here an input inside S. Lemma 6 concerns
 the auxiliary neurons only and holds under (S) for outputs that differ. Take Mbar = { bbar_P qbar^j rbar^i
 sigmabar^h : j + i + h <= T-1, (i+1)(h+1) <= K } with the class values of the survival probabilities under
 (1,1), (1,0), (0,1), |Mbar| <= 296 T^2 ln(32T)(1 + ln T), and the event G of Lemma 6, which costs another 1/8 in
@@ -343,3 +345,6 @@ The proofs were produced with Claude Fable 5.2 (Anthropic).
 ## References
 
 [1] N. Lynch, C. Musco, M. Parter. Winner-Take-All Computation in Spiking Neural Networks. arXiv:1904.12591.
+
+[2] N. Lynch, C. Musco, M. Parter. Computational Tradeoffs in Biological Neural Networks: Self-Stabilizing
+Winner-Take-All Networks. ITCS 2017, arXiv:1610.02084.
