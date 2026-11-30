@@ -19,6 +19,7 @@ K(d, λ_min, λ_max) is the set of density matrices on C^d with all eigenvalues 
 | Copies that suffice, qubits, δ ≤ 6.98·10⁻⁴ λ_min² | to our knowledge none stated; estimate-and-prepare gives O(1/(λ_min² δ)) | **n = 6⌈0.85/(λ_min δ)⌉**, so Θ(1/(λ_min δ)) with Corollary 2 (Corollary 6) |
 | Copies that suffice, fixed d, n ≥ 8000d⁵/λ_min³ | | **δ ≤ 6(d − 1)/(λ_min n)** (Corollary 7) |
 | Copies needed, qubits, δ < 0.0083, λ_min ≤ 0.1 | | **n > 0.2/λ_min²** (Proposition 8) |
+| Copies needed, qubits, every δ, λ_min ≤ 0.1 | | **n ≥ (0.107/λ_min²)·ln(1/(11.66δ))** (Proposition 9) |
 
 **Theorem 1.** Let κ ≥ 3, and let 2 ≤ d′ ≤ d be an integer with (d − 1)λ_min + λ_max ≤ 1 ≤ (d′ − 1)λ_min + (d − d′ + 1)λ_max. Write w = (d′ − 1)λ_min + λ_max and C₀ = 8192/132651 ≈ 0.06176.
 (i) If nw ≥ (64/9)(d′ − 1)(κ − 2), every n-copy protocol has error δ ≥ C₀(d′ − 1)(κ − 2)/(nw).
@@ -93,7 +94,13 @@ For d = 2 the class is effectively {spectrum (μ, 1 − μ), λ_min ≤ μ ≤ 1
 
 **Proposition 8 (qubits, moderate accuracy).** If λ_min ≤ 0.1 and λ_max ≥ 1 − λ_min, every protocol with error δ < 0.0083 uses n > 0.2/λ_min² copies.
 
-So for moderate δ the qubit copy complexity is at least max(0.0154/(λ_min δ), 0.2/λ_min²) and at most O(1/(λ_min δ) + 1/(λ_min²√δ)).
+**Proposition 9 (qubits, every δ).** If λ_min ≤ 0.1 and λ_max ≥ 1 − λ_min, every protocol with error δ uses
+
+  n ≥ (0.107/λ_min²)·ln(1/(11.66δ))
+
+copies; the constant 0.107 improves to 0.177 for λ_min ≤ 0.05 and to 0.235 for λ_min ≤ 0.01. More precisely, for every t > 0 with γ = (1 − 2λ)√t/(λ + (1 − λ)t) ≥ 1, where λ = λ_min, every n-copy protocol satisfies ((1 − t/γ²)/(1 + t))ⁿ ≤ (1 + γ²)δ + (2/γ)√((1 + γ²)δ).
+
+So no bound of the form n = O(1/(λ_min δ) + 1/λ_min²) holds for all δ (take δ = λ_min), and for moderate δ the qubit copy complexity is at least max(0.0154/(λ_min δ), (0.107/λ_min²) ln(1/(11.66δ))) and at most O(1/(λ_min δ) + 1/(λ_min²√δ)).
 
 **Proof of Theorem 5.** Write E = σ̂^{−1}(σ − σ̂), so ‖E‖ ≤ ω, and β = −P^⊥Ex̂, |β| ≤ ω. One checks Z² = 0, ‖H‖ ≤ 1/(LN), and that the partial trace H̄ = tr_C[H(1 ⊗ σ)] = (i/N)(|β⟩⟨x̂| − |x̂⟩⟨β|) generates the rotation ψ_k = e^{−ikH̄}x̂ in the plane of x̂ and β. Let H′ = H − H̄ ⊗ 1, ξ = ‖H‖ + ‖H̄‖ ≤ 1.25/(LN) ≤ 1/2, and f_k = 1 − ⟨ψ_k|ρ_k|ψ_k⟩ for the state ρ_k after k steps.
 (1) Expanding W = e^{iH̄}e^{−iH} to second order, the first-order terms and the commutator terms vanish in expectation because tr_C[(1 ⊗ σ)H′] = 0, and the remainder is at most 2ξ³. So f_{k+1} ≤ f_k + D_k + 2ξ³, where D_k is the second-order (Lindblad-type) term.
@@ -107,10 +114,16 @@ So for moderate δ the qubit copy complexity is at least max(0.0154/(λ_min δ),
 
 **Proof of Proposition 8.** Let λ = λ_min, r = 1 − 2λ, b = e_1, σ_0 = diag(1 − λ, λ) and σ_1 its rotation by the Bloch angle φ = 2λ; both lie in the class. Their root fidelity satisfies 1 − F(σ_0, σ_1) = r² sin²(φ/2)/(1 + F) ≤ λ²/2, so F^n ≥ 1 − nλ²/2 ≥ 0.9 for n ≤ 0.2/λ². The targets are at an angle Θ with tan Θ = r sin φ/(1 − r cos φ), and Θ ≥ 0.6343 for all λ ≤ 0.1 (the minimum is at λ = 0.1). The Bures angle is a metric, does not grow under channels, and equals arcsin √(infidelity) between a pure state and any state, so Θ ≤ 2 arcsin √δ + arccos(F^n). Hence arcsin √δ ≥ (0.6343 − arccos 0.9)/2 and δ ≥ 0.0083. ∎
 
+**Proof of Proposition 9.** Let r = 1 − 2λ and σ_u = λI + r|u⟩⟨u| = Λ(|u⟩⟨u|) with the depolarizing channel Λ(ρ) = rρ + λ tr(ρ) I; σ_u has spectrum (1 − λ, λ). A protocol T with error δ gives the channel T′ = T ∘ Λ^{⊗n}, which maps |u⟩^{⊗n} to within infidelity δ of x(σ_u). Take the ring u_φ = (cos θ, e^{iφ} sin θ), t = tan²θ, and b = e_1. For qubits σ^{−1} ∝ I − σ, so x(σ_{u_φ}) ∝ e_1 − γe^{iφ}e_2 after a fixed sign change, and |u_φ⟩^{⊗n} = Σ_l √p_l e^{ilφ}D_l in the Dicke basis, p_l = C(n, l)t^l/(1 + t)ⁿ. With y_l = ⟨0|T′(|D_l⟩⟨D_l|)|0⟩ and C_s = ⟨0|T′(|D_s⟩⟨D_{s+1}|)|1⟩, averaging the fidelity over φ keeps only phase-free terms, positivity of the Choi matrix gives |C_s|² ≤ y_s(1 − y_{s+1}), and regrouping by Dicke level gives the deficit identity
+
+  (1 + γ²)(1 − avg F) ≥ M := Σ_k p_k D_k + γ²p_n y_n,  D_k = (√(1 − y_k) − √(ρ_k y_{k−1}))²,  ρ_k = γ²p_{k−1}/p_k,
+
+so M ≤ (1 + γ²)δ. Writing 1 − y_k = ρ_k y_{k−1} + ζ_k with |ζ_k| ≤ 2√(ρ_k D_k) + D_k, dividing by π_k = ρ_1···ρ_k and summing with alternating signs telescopes the left side. The alternating sum Σ_k (−1)^k/π_k equals (1 − t/γ²)ⁿ, and for γ ≥ 1 the remaining terms are at most (M + 2√M/γ)/p_0 by Cauchy-Schwarz. With p_0 = (1 + t)^{−n} this is the displayed inequality. For the logarithmic form take the smaller t with γ = 1, which exists for λ ≤ 0.1464, use √(2δ) ≥ L/(1 + √2) for L = ((1 − t)/(1 + t))ⁿ and ln((1 − t)/(1 + t)) ≥ −2t/(1 − t); the constant λ²(1 − t)/(4t) decreases in λ and equals 0.1078 at λ = 0.1. ∎
+
 ## Scope
 
 - The lower bounds hold for every protocol on n copies, with joint operations and any workspace, and for every d. Theorem 1 needs κ ≥ 3 and, in form (ii), δ ≤ 0.0075; Proposition 4 holds for every n. The constants are not optimized: on the qubit family the exact optimum lies about 5 to 15 times above Theorem 1.
-- The hard families use b = e_1, a fixed vector. The upper bounds hold for every b and every σ in the class, including degenerate spectra. The constants of the upper and lower bounds differ by a factor of about 330 for qubits, and the range λ_min² ≪ δ < 0.0083 is covered only up to the gap between 1/λ_min² and 1/(λ_min²√δ). In fixed dimension d the upper bound (d − 1)/λ_min matches the lower bound min(d′ − 1, κ)/λ_min up to constants only when κ is at least of order d.
+- The hard families use b = e_1, a fixed vector. The upper bounds hold for every b and every σ in the class, including degenerate spectra. The constants of the upper and lower bounds differ by a factor of about 330 for qubits, and the range λ_min² ≪ δ < 0.0083 is covered only up to the gap between ln(1/δ)/λ_min² and 1/(λ_min²√δ). Proposition 9 uses complex states; the real family of Proposition 8 covers the bound n > 0.2/λ_min² with real states only. In fixed dimension d the upper bound (d − 1)/λ_min matches the lower bound min(d′ − 1, κ)/λ_min up to constants only when κ is at least of order d.
 - The condition d ≥ κ + 1 is necessary for Corollary 3 but not sufficient: some admissible d′ with d′ − 1 ≥ κ must exist.
 - The proofs are written out above, with the proof of Theorem 5 in condensed form (Claim). Theorem 5 is checked against an exact simulation of stage 2 in d = 2, 3, 4 (with b on eigenvectors and degenerate spectra), every step of its proof along exact trajectories, and the full qubit protocol by Monte Carlo up to n ≈ 6·10⁷, where n·δ is close to 2/λ_min. The identities of the family, the moments of the ensemble, the Bhattacharyya bound and every constant are checked numerically and in exact fractions, and the exact optimum for the qubit family and for the two-point qubit family comes from semidefinite programs in double precision. Not formalized in Lean.
 
@@ -119,6 +132,7 @@ So for moderate δ the qubit copy complexity is at least max(0.0154/(λ_min δ),
 - `sim/lb_check.py`: asserts for the family (spectrum, trace, target, the operator inequality of the loss split) for d up to 6, for the moments of the ensemble, for the Bhattacharyya bound, for the constants of Theorem 1, and for the comparison with the exact qubit optimum.
 - `sim/check_family.py`: exact-fraction constants, the family with d′ < d, Lemma 1 on a random two-copy channel, the exact optimum on the two-point qubit family against Proposition 4 and Theorem 1(i), and the trivial protocol that outputs e_1.
 - `sim/check_upper.py`: exact simulation of stage 2 in any d, asserts for every inequality of Theorem 5, the moment bounds of the tomography, the arithmetic of Corollaries 6 and 7, Proposition 8, and the full qubit protocol against the exact optimum (`check_upper.py [quick]`).
+- `sim/check_ring.py`: the family and Dicke amplitudes of Proposition 9, the deficit identity, the inequality of Proposition 9 on random and optimal covariant channels, the covariant optimum against the optimum over all channels for small n, and the constants of the logarithmic form.
 - `sim/qubit_sdp.py`: the exact optimal n-copy protocol for the real qubit family (`qubit_sdp.py n λ [grid]`).
 
 ## References
