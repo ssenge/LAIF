@@ -79,11 +79,21 @@ A perfect network has exactly m gates whose new term is a pair, one for each edg
 - `wNet_isGPN`, `wEdges` (15 edges) and `wNet_length` are checked by `decide`. `no_pco` follows the argument above: `three` shows that three pairwise non-adjacent later neighbours with at most one further later neighbour contradict the ordering, and `fail_at` applies it to the first vertex, or to the second if the first is the apex.
 - Non-vacuity: `pco_triangle` (the triangle with the identity order satisfies `IsPCO`), `not_gpn_nil` and `not_gpn_dropLast` (the empty circuit, and the network without its last gate, fail `IsGPN`).
 
+`lean/GraphicParity/Parity.lean` proves the parity lemma and the triangle-free part of the corollary for every n, with the standard axioms only. Hypotheses: `Connected adj` (any two vertices are joined by a path), `IsGPN adj net`, `∀ a, adj a a = false` and `net.length = edgeCount adj + n - 1`; `steps init net` lists the gates as triples (input, control, output), and `popcount` counts the set bits of a mask.
+
+- `gate_lower_bound`: every network of a connected graph has at least `edgeCount adj + n - 1` gates [1, Lemma 2.2].
+- `perfect_odd`: every term in `trace init net` with `popcount ≠ 2` has odd `popcount`.
+- `perfect_no_double`: every gate has input or output with `popcount = 2`.
+- `perfect_triangle` (with `adj` symmetric): a gate with pair input and pair output has input 2^x + 2^y, control 2^y + 2^z and output 2^x + 2^z for a triangle x, y, z of the graph.
+- `perfect_triangle_free` (with `adj` symmetric and triangle-free): `edgeCount adj = n - 1`.
+- Supporting: `potential_le` and `tight` (the potential of the proof), `isGPN_reverse` (the reversed network), `perfect_steps`.
+- Non-vacuity: `k3_perfect`, `w_perfect`, `p3_perfect` (the hypotheses hold for the triangle, for W with its 21 gates, and for the path on three vertices), `k3Net_pair_gate` (the triangle network has a pair-to-pair gate), `k3Long_double` (a network of 6 gates for the triangle violates the conclusion of `perfect_no_double`), `k3_edges`.
+
 Build: `cd lean && lake exe cache get && lake build GraphicParity GraphicParity.Axioms`.
 
 ## Scope
 
-The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The proposition is checked by the script `sim/k1_k34.py` and is not formalized in Lean. The parity lemma, its corollary and the characterization are a Claim: a written proof. The script `sim/parity_lemma.py` checks the lemma by exhaustive search over all states of perfect networks of every connected graph with at most 5 vertices, on random perfect networks of small G_{a,b} and on the networks of G_{3,3} and G_{3,4}. For G_{a,b} with n ≥ 9 the result rests on the written proof. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
+The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The proposition is checked by the script `sim/k1_k34.py` and is not formalized in Lean. The parity lemma and the triangle-free part of its corollary are machine-checked in Lean. The converse for trees, the first part of the corollary and the characterization are a Claim: a written proof. The script `sim/parity_lemma.py` checks the lemma by exhaustive search over all states of perfect networks of every connected graph with at most 5 vertices, on random perfect networks of small G_{a,b} and on the networks of G_{3,3} and G_{3,4}. For G_{a,b} with n ≥ 9 the result rests on the written proof. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
 
 ## Files
 

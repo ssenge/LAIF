@@ -1,4 +1,5 @@
 import GraphicParity.Basic
+import GraphicParity.Parity
 
 #print axioms GraphicParity.main
 #print axioms GraphicParity.wNet_isGPN
@@ -8,3 +9,18 @@ import GraphicParity.Basic
 #print axioms GraphicParity.pco_triangle
 #print axioms GraphicParity.not_gpn_nil
 #print axioms GraphicParity.not_gpn_dropLast
+#print axioms GraphicParity.gate_lower_bound
+#print axioms GraphicParity.perfect_odd
+#print axioms GraphicParity.perfect_no_double
+#print axioms GraphicParity.perfect_triangle
+#print axioms GraphicParity.perfect_triangle_free
+#print axioms GraphicParity.perfect_steps
+#print axioms GraphicParity.isGPN_reverse
+#print axioms GraphicParity.potential_le
+#print axioms GraphicParity.tight
+#print axioms GraphicParity.k3_perfect
+#print axioms GraphicParity.k3Net_pair_gate
+#print axioms GraphicParity.k3Long_double
+#print axioms GraphicParity.w_perfect
+#print axioms GraphicParity.p3_perfect
+#print axioms GraphicParity.k3_edges
