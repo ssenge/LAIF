@@ -63,9 +63,20 @@ and the choice of δ₁ makes both terms at most 1 + η/2 and η/2. The hedge is
 
 `sim/divergences.py` (Python, NumPy and SciPy) checks the formulas of the first table against matrix computations, the pointwise inequalities of the lower bound and the hedge bound on random instances, and the factor 7300 of Corollary 3 on a grid of b, η and d. The constants of the probability events are computed from exact Gamma tails in `sim/pure.py` of [relative-entropy-tomography-log-factor](../relative-entropy-tomography-log-factor/).
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the deterministic steps of Theorems 1 and 2 with only the standard axioms (`lean/axioms.txt`). Here p are the weights of ψ in the eigenbasis of σ, q are the eigenvalues of σ, and Z_b = Σ p_i q_i^{−b}.
+
+- `Z_top`, `delta_le`: if every q_i is at most 1 − δ, then Z_b ≥ (1 − δ)^{−b}, and (1 − δ)^{−b} ≤ 1 + η forces δ ≤ 1 − (1 + η)^{−1/b}.
+- `holder_floor`: if 0 < q_i ≤ δ ≤ 1, Σ_B q_i ≤ δ and 0 ≤ w_i ≤ p_i on B, then Σ_B p_i (q_i^{−b} − 1) ≥ (δ^{−b} − 1)(Σ_B w_i^{1/(1+b)})^{1+b}.
+- `hedge_bound`: (1 − g)(1 − δ₁)^{−b} + g (δ₁/(d − 1))^{−b} ≤ (1 − δ₁)^{−b} + g ((d − 1)/δ₁)^b, the value of Z_b for the hedge.
+- Non-vacuity: `holder_floor_hyps_sat` gives an instance that satisfies every hypothesis of `holder_floor` with a positive left-hand side, and `Z_can_exceed` an instance with Z_1 = 2, so the success condition Z_b ≤ 1 + η is a real restriction.
+
+Not formalized: the formulas of the first table, the power-mean bound, the Dirichlet description of the posterior with the Gamma tails, and the infidelity of the covariant measurement [5].
+
 ## Scope
 
-The results are for pure states. The proofs are written out here and are not formalized in Lean. The constants are not optimized.
+The results are for pure states. The proofs are written out here; their deterministic steps are machine-checked (see Lean). The constants are not optimized.
 
 ## References
 

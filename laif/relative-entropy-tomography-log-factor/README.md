@@ -50,9 +50,20 @@ where λ is the smallest non-zero eigenvalue of ρ. Two-outcome measurements giv
 - `pure.py` checks the pointwise chain of Theorem 1 on 20000 random instances, computes the constants from exact Gamma tails, and runs a Monte Carlo check at the bound.
 - `rank_r.py` checks S(ρ ‖ σ) ≥ δ, S ≥ kl(μ ‖ δ) and the main inequality of the rank-r proof on random instances with exact matrix logarithms, bounds the probability of a small Gram eigenvalue, and computes the constants of Theorem 2.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the pointwise chain of Theorem 1 with only the standard axioms (`lean/axioms.txt`). Here p are the weights of ψ in the eigenbasis of σ, q are the eigenvalues of σ, and S(ψ ‖ σ) = Σ p_i log(1/q_i).
+
+- `log_jensen`: Σ w_i log x_i ≤ log(Σ w_i x_i) for probability weights w.
+- `top_bound`, `neg_log_one_sub`: if every q_i is at most 1 − δ, then S(ψ ‖ σ) ≥ log(1/(1 − δ)) ≥ δ.
+- `pure_floor`: if 0 < q_i ≤ 1 and Σ_B q_i ≤ δ on B, and p_i ≥ e_i > 0 on B, then Σ_B p_i log(1/q_i) ≥ A log(A²/(Qδ)) with A = Σ_B e_i and Q = Σ_B e_i². With e = E/T this is the floor (A/T) log(A²/(Qδ)) of the proof sketch.
+- Non-vacuity: `pure_floor_hyps_sat` gives an instance that satisfies every hypothesis of `pure_floor` with a positive right-hand side.
+
+Not formalized: the Dirichlet description of the posterior, the Gamma tail and Markov bounds with their constants (computed in `sim/pure.py`), and the rank-r argument of Theorem 2.
+
 ## Scope
 
-The proofs are written out in full here and are not formalized in Lean. Theorem 2 needs d ≥ 11 r log(e r) and ε ≤ 1/(64e²r); the constants are not optimized. Logarithms are natural.
+The proofs are written out in full here; the pointwise chain of Theorem 1 is machine-checked (see Lean). Theorem 2 needs d ≥ 11 r log(e r) and ε ≤ 1/(64e²r); the constants are not optimized. Logarithms are natural.
 
 ## References
 
