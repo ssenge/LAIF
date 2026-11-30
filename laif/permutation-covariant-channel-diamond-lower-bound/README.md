@@ -12,7 +12,7 @@ unknown channel with probability at least 2/3. We write d_dia = (1/2)||.||_dia.
 | Task | Previous best bound | This folder |
 |---|---|---|
 | Permutation-covariant channels on k qudits, diamond distance delta, fixed d | O_d(k^{d^4-1}/delta^2) [1, Thm 10]; Omega_d(k^{d^4-1}/delta^{1/4}) [1, Cor 14] and Omega_d(k^{d^4-d^2}/delta^2), implied by the Choi trace distance bound [1, Thm 15] | Omega_d(k^{d^4-1}/delta^2), so Theta_d(k^{d^4-1}/delta^2) |
-| G-covariant channels I -> O for a compact group G, diamond distance delta | O((D_G + K_G log(4L))/delta^2) [1, Cor 9]; Omega_kappa(D_G/delta^{kappa/2}) when D''_G >= kappa D_G [1, Thm 13] | Omega(m_G/delta^2) with m_G >= sum_nu (f_nu - e_nu)^2/9; Omega(D_G/delta^2) whenever the isotypic components of O of multiplicity one carry at most a quarter of D_G (Theorem 8) |
+| G-covariant channels I -> O for a compact group G, diamond distance delta | O((D_G + K_G log(4L))/delta^2) [1, Cor 9]; Omega_kappa(D_G/delta^{kappa/2}) when D''_G >= kappa D_G [1, Thm 13] | Omega(m_G/delta^2) with m_G >= sum_nu (f_nu - e_nu)^2/9; Omega(D_G/delta^2) whenever D_1 <= D_G/4, where D_1 measures the isotypic components of O of multiplicity one (Theorem 8) |
 
 The optimal delta-dependence in diamond distance is asked in [1]. To our knowledge the matching lower bounds are new.
 
@@ -109,7 +109,8 @@ of the construction (A = I, B = O). If m_G >= 1.8e8 and 0 < delta <= 1/1000, eve
 channels I -> O to diamond distance delta with success probability at least 2/3 uses n >= 2.4e-20 m_G/delta^2
 queries. Moreover m_G >= sum_nu (f_nu - e_nu)^2/9 >= (D_G - 2 D_1)/9, where f_nu and e_nu are the multiplicities of nu in
 O (x) I^* and in O_1 (x) I^*, O_1 is the sum of the isotypic components of O of multiplicity one,
-D_G = sum_nu f_nu^2 is the dimension of the commutant of the G-action on I (x) O^* [1, Eq. (274)], and D_1 = sum_nu e_nu f_nu. In particular, if D_1 <= D_G/4
+D_G = sum_nu f_nu^2 is the dimension of the commutant of the G-action on I (x) O^*, equal to
+sum_lambda m_lambda M_lambda of [1, Eq. (274)] since both count dim Hom_G(I, I (x) O^* (x) O), and D_1 = sum_nu e_nu f_nu. In particular, if D_1 <= D_G/4
 and D_G >= 3.3e9, then n >= 1.3e-21 D_G/delta^2, which matches the upper bound O((D_G + K_G log(4L))/delta^2) of [1, Cor 9] whenever
 K_G log(4L) = O(D_G).
 
@@ -120,15 +121,18 @@ p_nu >= (f_nu - e_nu)/3, and (f - e)^2 >= f^2 - 2ef.
 
 **Non-vacuity of Theorem 8.** For G trivial, I = C^{d_I} and O = C^{d_O}, m_G = (floor(d_O/2) d_I)^2, so the theorem
 gives Omega(d_I^2 d_O^2/delta^2) once floor(d_O/2) d_I >= 1.4e4, the order of the number of parameters of all channels
-C^{d_I} -> C^{d_O}.
+C^{d_I} -> C^{d_O}. For a non-abelian example with complex irreps, take the group Z_7 x| Z_3 of order 21 and
+I = O = C[G] (x) C^18 (dimension 378): every irrep occurs in O with multiplicity at least 18, so D_1 = 0,
+m_G = 2.430e8 and D_G = 9.72e8, and Theorem 8 gives n >= 5.8e-12/delta^2.
 
 ## Scope
 
 - Claim with a written proof. Theorem 1 is tight in k and delta for fixed d, k >= k_0(d) and delta <= 1/1000; the
   constants are far from optimal. Theorem 8 needs an irrep of multiplicity at least 2 in O, and it is tight only when
   the multiplicity-one part of O is small in the sense stated.
-- The scripts check Lemmas 3 and 4 to 1e-7 for S_k with d = 2, k <= 4 and d = 3, k <= 3, and for cyclic groups Z_N
-  (N <= 7) with complex characters and random multiplicities, and show f between 1.1 and 1.7 there,
+- The scripts check Lemmas 3 and 4 to 1e-7 for S_k with d = 2, k <= 4 and d = 3, k <= 3, for cyclic groups Z_N
+  (N <= 7) with complex characters and random multiplicities, and for the group Z_7 x| Z_3 with complex irreps of
+  dimension 3, and show f between 1.1 and 1.7 there,
   far above the 1/216 used in the proof.
 - Not formalized in Lean.
 
@@ -140,6 +144,9 @@ C^{d_I} -> C^{d_O}.
   with random splits Q^0, Q^1), plus the counts m = sum p_nu^2, D = sum f_nu^2 and the inequalities of Lemma 7.
 - `sim/family_check_cyclic.py N seed`: the construction for G = Z_N with complex characters (duals enter), asserting
   Lemma 3, the span dimension and Lemma 4.
+- `sim/family_check_frobenius21.py`: the same for the non-abelian group Z_7 x| Z_3 of order 21 (complex irreps of
+  dimension 1 and 3, intertwiners by group averaging), including the realignment factor of Lemma 4 and the numbers of
+  the example above.
 
 ## References
 
