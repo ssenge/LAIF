@@ -61,10 +61,22 @@ So the regret is at most γ OPT_LP + W + m + 1 ≤ (W̄ + m + 2)(1 + OPT_LP/B), 
 
 `sim/bwk.py` runs the algorithm on three random instances with m = 6 arms, three resources besides time, b = 1/4 and T up to 10⁶. Quantum mean estimation is modelled by its guarantee: a block of N rounds returns estimates within a/N with a = 2, and the blocks have 1, 1, 2, 4, … rounds. The script asserts that no resource is exceeded, that every deficit stays in [−1, m], that W ≤ W̄, and that the regret stays below γ OPT_LP + W + m + 1. The regret grows by about 300 for each factor 10 in T, from 1500 at T = 10⁴ to 2100 at T = 10⁶ on the first instance (output in `sim/bwk_out.txt`).
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the deterministic steps with only the standard axioms (`lean/axioms.txt`).
+
+- `round_step`, `rounding_invariant`: under the greedy rule of step 3 (play an arm of largest X_i(t) − n_i(t − 1)), the deficits sum to zero and stay above −1 at every time, for any sequence of distributions.
+- `deficit_upper`: deficits that sum to zero and exceed −1 are below n − 1 = m for n = m + 1 arms (Step 1).
+- `width_sum`: Σ_{u<T} min(1, c/(u + 1)) ≤ c(1 + ln T), the harmonic part of Step 3.
+- `budget_ok`, `regret_bound`: with Bγ = W̄ + m + 2 and W ≤ W̄, B(1 − γ) + W + m + 1 < B, and γ OPT_LP + W + m + 1 ≤ (W̄ + m + 2)(1 + OPT_LP/B) (Step 4).
+- Non-vacuity: `rounding_hyps_sat` gives a two-arm instance of the hypotheses of `rounding_invariant`, and `greedy_needed` shows that without the greedy rule a deficit reaches −1 after two rounds.
+
+Not formalized: the quantum mean estimators (assumed from [1]), the optimism argument of Step 2, the shift by m + 1 in Step 3 and the probability of the failure event.
+
 ## Scope
 
 - **Assuming:** the quantum mean estimators of [1, Lemmas 2 and 3].
-- **Not formalized:** the theorem has no Lean proof.
+- **Lean:** the rounding invariant and the budget and regret arithmetic (see Lean); the rest is a written proof.
 - **Model:** a coherent consumption query is charged its expected consumption; this convention carries the polylogarithmic bound. The setting of [1, Algorithm 1], where every consumption query is measured and the sample is charged, is not covered.
 - Step 1 uses only the elementary bound m on the greedy deficits. The analysis of the online greedy rule in [3] gives O(log m), which would reduce the m² term to m log m.
 
