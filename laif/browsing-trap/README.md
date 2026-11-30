@@ -19,6 +19,7 @@ in [2]. Here the densities at which regeneration collapses and recovers are give
 |---|---|---|---|---|
 | Thm 1 | Browser densities of collapse and recovery of a tree species with k height classes | Allee effects from consumer satiation [1]; browse trap described in [2] | The equilibria form the explicit curve D(C). Recovery from the empty state needs D < D_r = ((e f g^k/m_C)^{1/k} − g − m)/(μ a), independent of the satiation h. The established state collapses at D_c = max_C D(C). Both states are stable for D_r < D < D_c, and the gap D_c − D_r grows with h | Lean: the branch equations and the recovery density. Claim: the fold and the bistability (stability of the positive branch: numerical). Numerical: ODE runs confirm both states |
 | Thm 2 | Which tree species wins under browsing, and at which browser densities the composition changes | Resource-ratio theory for competition for shared factors [3] | With t = s^{1/k} (s the free space), each species has a straight invasion line in (t, Ψ). Species j invades a monoculture of i iff (A_j − A_i) t_i > B_j − B_i. Four regimes (exclusion either way, mutual invasion, alternative compositions) with explicit switch densities D_i(1 − t*^k) | Lean: parts 1 to 3 (invasion lines, criterion, regimes). Claim: part 4. Numerical: the invasion sign matches ODE runs in all tested cases, and the outcome changes at the predicted density whenever the crossing lies on the stable part of the branch |
+| Thm 3 | Invasion, composition and coexistence for N tree species on any sapling stage graph, with H browser groups | Regulating factors, impact and sensitivity determinants, at most as many species as factors [5] | The invasion number is s R_i P_i(Ψ), with P_i the Laplace transform of the browse exposure of escaping saplings, so log P_i is convex with gradient −L̄_i. A change dΨ shifts the balance of j against i by −⟨L̄_j − L̄_i, dΨ⟩, free of the free space. A two-species coexistence point needs (L̄_1 − L̄_2)(f_1 b_1 − f_2 b_2) < 0, exactly from det J of the full model; it is stable for a slow canopy iff the 2×2 reduced matrix is | Claim (written proof). Numerical: all parts against random stage graphs and full Jacobians |
 | Prop. 1 | Effect of browsing that varies over decades at the same mean browser density | Fluctuation-dependent competition through nonlinear responses [4] | The species with the larger R_i E[P_i(D)] wins; the escape probability P_i is convex in D, and variability favours the species with the larger browsing share of its exit rate. In an example, constant browsing gives an unpalatable canopy and two-state browsing with the same mean a palatable one | Claim (time-scale limit). Numerical: ODE runs confirm the predicted winner in all tested cases |
 | Obs. 1 | Composition with several tree species | | At the same browser density the final canopy can be a palatable species alone or an unpalatable species alone, depending on the initial state | Numerical |
 
@@ -82,6 +83,57 @@ rate, which is the more palatable one at equal growth.
 In the example of `sim/variability.py`, constant browsing at D̄ = 0.6 gives a canopy of the unpalatable species, and
 browsing that alternates between 0 and 2D̄ every 40 years gives a canopy of the palatable species.
 
+## General stage graphs
+
+Let the saplings of species i move on any finite stage graph: a browse-free sub-generator Q_i (growth, stasis,
+skipping), entry distribution α_i, background death m_i, escape to the canopy at rates r_i, and death by browsing
+at rate Σ_h Ψ_h π_{ih}(c) in stage c, for H browser groups (a group can be one age class of one browser species).
+Write G_i(Ψ) for the full sub-generator, N_i = (−G_i)^{-1} and Π_{ih} = diag π_{ih}. Let L_{ih} be the exposure to group h
+along a sapling path, the time spent weighted by π_{ih}.
+
+**Theorem 3 (Claim).**
+1. *Exposure form.* P_i(Ψ) = α_i N_i r_i = E[exp(−⟨Ψ, L_i⟩); escape]. A rare species grows iff
+   R0_i = s R_i P_i(Ψ) > 1, R_i = e_i f_i/m_{C,i}. The function log P_i is convex and nonincreasing, with
+   ∂ log P_i/∂Ψ_h = −L̄_{ih}, L̄_{ih} = α N Π_h N r/(α N r), the mean exposure of the saplings that escape, and
+   Hessian the covariance of the exposure of escaping saplings.
+2. *Composition shift.* For any change dΨ, d log(R0_j/R0_i) = −⟨L̄_j − L̄_i, dΨ⟩, and s cancels. A monoculture of i
+   is invaded by j iff R_j P_j(Ψ^i) > R_i P_i(Ψ^i). Without satiation, a cull of group h moves the balance towards
+   the species whose escaping saplings are more exposed to group h, at every canopy state.
+3. *Coexistence, one browser group.* At a two-species coexistence point the free space and Ψ do not depend on
+   the browser density D, and only the composition moves. With b_i = α_i N_i π_i, the full Jacobian satisfies
+   det J = det J_nn · det S, sign det J_nn = (−1)^K (K the number of sapling stages), and
+   det S = −(a h Ψ/F_Ψ) m_{C,1} m_{C,2} C_1 C_2 (L̄_1 − L̄_2)(f_1 b_1 − f_2 b_2), F_Ψ ≥ 1.
+   So a stable coexistence point needs (L̄_1 − L̄_2)(f_1 b_1 − f_2 b_2) < 0: the species whose escaping saplings are
+   more exposed keeps less browsable sapling stock per unit of canopy. Otherwise the point is a saddle. Then more
+   browsers lower the share of the more exposed species. For a slow canopy the point is stable iff in addition
+   Σ_i m_{C,i} C_i (1/s + L̄_i Ψ_{C_i}) > 0, with Ψ_{C_i} the change of Ψ with C_i along the sapling equilibrium.
+4. *Count.* Generically at most 1 + H species coexist at a positive equilibrium.
+5. *One species.* Along the branch of Theorem 1 on any stage graph, the equilibrium has a positive real eigenvalue
+   where D(C) increases, and is stable for a slow canopy where it decreases.
+
+*Proof sketch.* Part 1 is the Feynman-Kac formula for the browse-free chain, killed at rate ⟨Ψ, π⟩: P_i is the
+Laplace transform of the exposure measure of escaping paths. Part 2 follows from part 1 and s R_i P_i(Ψ^i) = 1 at
+the monoculture. For part 3 the sapling block is J_nn = 𝒢 + q u vᵀ, a rank-one perturbation of a block-diagonal
+generator, and −J_nn is a nonsingular M-matrix because q vᵀ(−𝒢)^{-1}u = 1 − κ < 1. The Schur complement
+S = −M_C − E J_nn^{-1} A follows from the Sherman–Morrison formula, and the equilibrium identities reduce it to
+S_{ij} = m_{C,i} C_i (−1/s − L̄_i Ψ_{C_j}). For a slow canopy the two slow eigenvalues are those of S, scaled. Part 4 is
+Sard's theorem applied to the conditions log s + log R_i + log P_i(Ψ) = 0, and part 5 is part 3 with N = 1. ∎
+
+**Reading.** The species that wins under a cull is decided by one number per species and browser group: how long
+its successful saplings stayed exposed to that group. A tree that waits a long time in the browsing zone, such as
+shade-tolerant advance regeneration, has a large exposure even at a low browsing rate per year.
+
+On general stage graphs the balance between two species can switch more than once along the browsing level. For
+example, a species whose seeds mostly enter a heavily browsed stage, with a few entering an unbrowsed one, can win
+at low and at high browsing and lose in between. The single crossing of Theorem 2 is a property of the chain.
+
+**Proposition 2 (Claim, time-scale limit).** For browsing that varies slowly against the sapling passage and fast
+against the canopy turnover, with h = 0, the species with the larger R_i E[P_i(Ψ)] excludes the other, and
+E[P_i(Ψ)] = P_i(Ψ̄)(1 + ½ tr(Cov(Ψ) · Ẽ[L_i L_iᵀ]) + o(Var Ψ)), Ẽ the law of escaping saplings at Ψ̄. For the
+k-stage chain this is Proposition 1. Variability favours the species whose escaping saplings have the larger second
+moment of exposure. This uses that browsing kills. When browsing sets saplings back by a stage instead, P_i need not
+be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean escape.
+
 ## Scope
 
 - One canopy compartment per species, a fixed browser density, and no seed input from outside the stand.
@@ -96,6 +148,11 @@ browsing that alternates between 0 and 2D̄ every 40 years gives a canopy of the
   runs, and the change of outcome at the switch density.
 - `sim/variability.py`: Proposition 1. It asserts the reversal of the winner in the example and the predicted
   winner for random pairs, against ODE runs with two-state browsing.
+- `sim/general_model.py`, `sim/general_abc.py`: Theorem 3, parts 1 and 2, and Proposition 2 on random stage graphs,
+  against matrix formulas, finite differences, Monte Carlo paths and an ODE run with a winner reversal.
+- `sim/general_stability.py`: Theorem 3, parts 3 and 5. It asserts the determinant identity and the slow-canopy
+  criterion against the eigenvalues of the full Jacobian.
+- `sim/general_setback.py`: setback in place of killing, with the example of Proposition 2.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
 
 ## Lean
@@ -115,7 +172,8 @@ browsing that alternates between 0 and 2D̄ every 40 years gives a canopy of the
 - Non-vacuity: an equilibrium exists for concrete parameters, the recovery threshold is crossed in both directions,
   and both invasion regimes occur.
 
-Not formalized: the fold of D(C), the stability of the two states, Proposition 1 and Observation 1.
+Not formalized: the fold of D(C), the stability of the two states, Theorem 3, Propositions 1 and 2, and
+Observation 1.
 
 ## Use of AI
 
@@ -130,3 +188,5 @@ proofs, to write the scripts, and to draft the text.
    landscapes. Rangeland Ecol. Manage. (2025). doi:10.1016/j.rama.2024.11.005.
 3. D. Tilman. Resource Competition and Community Structure. Princeton University Press (1982).
 4. P. Chesson. Multispecies competition in variable environments. Theor. Popul. Biol. (1994).
+5. G. Meszéna, M. Gyllenberg, L. Pásztor, J. A. J. Metz. Competitive exclusion and limiting similarity: a unified
+   theory. Theor. Popul. Biol. (2006).
