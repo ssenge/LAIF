@@ -1,26 +1,32 @@
-# Proof of Theorems 1 and 2
+# Proof of Theorems 1 to 4
 
-[1] is arXiv:2611.37887. Lemma and equation numbers of [1] refer to its version 1.
+[1] is arXiv:2611.37887. Lemma and equation numbers of [1] refer to its version 1. [7] is arXiv:1509.00521.
 
 ## 1. Setting and statements
 
 ### 1.1 Hypotheses
 
-Let $\mathcal H$ be a finite-dimensional Hilbert space (bounded operators on a separable space work the same way;
-only norm-analyticity is used). For $\omega>0$ put
+Let $\mathcal H$ be a finite-dimensional Hilbert space (for Theorems 1 and 2, bounded operators on a separable space work
+the same way, since only norm-analyticity is used; Theorems 3 and 4 use finite dimension). For $\omega>0$ put
 $\mathcal N_\omega=\{t\in\mathbb C:\operatorname{dist}(t,[0,T])<\omega\}$.
 
 **(A) Analyticity.** $H(t)=\sum_{a=1}^m H_a(t)$, where each $H_a:\mathcal N_\omega\to B(\mathcal H)$ is analytic,
 $H_a(t)$ is Hermitian for real $t$, and $\|H_a(t)\|\le h_*$ for all $t\in\mathcal N_\omega$.
 
 **(A') Derivative form.** $\|\partial_t^kH_a(t)\|\le k!\,\Lambda^k$ for all $k\ge0$, $t\in[0,T]$ (so $\|H_a(t)\|\le1$).
-Then (A) holds with $\omega=1/(2\Lambda)$, $h_*=2$.: the Taylor series at any real $t_0$ converges for
+Then (A) holds with $\omega=1/(2\Lambda)$, $h_*=2$: the Taylor series at any real $t_0$ converges for
 $|t-t_0|<1/\Lambda$ with $\|H_a(t)\|\le\sum_k(\Lambda|t-t_0|)^k\le 2$ for $|t-t_0|\le1/(2\Lambda)$; the local
 continuations agree on overlaps by the identity theorem since they agree on a real segment. Conversely (A) implies
 $\|\partial_t^kH_a\|\le k!\,h_*\omega^{-k}$ on $[0,T]$ by Cauchy.
 
 **Primitive.** $e^{-i\theta H_a(t')}$ can be applied for every $a$, real $\theta$ and real $t'\in[0,T]$.
 Cost = number of such exponentials. Target: $U(T,0)=\mathcal T\exp(-i\int_0^TH(t)\,dt)$.
+
+**(L) Local case.** $\mathcal H=\bigotimes_{i=1}^N\mathcal H_i$ with $N$ sites of finite local dimension $\dim\mathcal H_i<\infty$;
+$H_a(t)=\sum_{S}h_{a,S}(t)$ with supports $S$ independent of $t$, $|S|\le k$, pairwise disjoint within a layer $a$; each
+$h_{a,S}$ is analytic on $\mathcal N_\omega$, Hermitian on the reals, and $\|h_{a,S}(t)\|\le h_*$ on $\mathcal N_\omega$. A layer
+exponential $e^{-i\theta H_a(t')}$ is one layer of commuting gates on disjoint supports of at most $k$ sites (depth 1 in
+the convention of Definition 2 of [1]). No geometry of the sites is assumed.
 
 ### 1.2 Constants
 
@@ -59,9 +65,31 @@ $$\boxed{\;O\big(\big[(1+T\Lambda)\,\ell^{2}+T\,\ell^{4/3}\big]\log^2\ell\big),\
 For $T\Lambda\ge1$ or $T\ge\ell^{2/3}$ this is $O\big(T(\Lambda\ell^2+\ell^{4/3})\log^2\ell\big)$.
 The implied constants are absolute (dependence on $m$ is displayed in the first formula).
 
-For $\omega=\infty$ (time-independent $H$) the statement reduces to the scaling of Theorem 1 of [1], with a
-slightly different circuit (midpoint weights $\delta g(\mu_k)$ instead of $f((k+1)\delta)-f(k\delta)$, no tail stage)
-and without the commutator prefactor $\alpha J$.
+**Theorem 3 (one interval, commutator hypothesis).** Let $\tilde H_a$, $U$, $q\ge2$ and $V_q(\delta)$ be as in Theorem 2,
+with $\dim\mathcal H<\infty$. Let $E=\overline{f(D)}$, $\mathcal A=\{\tilde H_a(t):a\le m,\ t\in E\}$,
+$\beta=\sup_{L\in\mathcal A}\|L\|$, and let $J$ be the growth scale of $\mathcal A$ (Section 10.1). If
+$$J\le j_0:=\frac1{8e^2G\,C_{\log}}=\frac{\ln(3/2)}{32\,e^{9/4}\,(m+1)}\quad\big(\approx\tfrac1{749(m+1)}\big),$$
+then for $0<\delta\le\rho_q$
+$$\|V_q(\delta)-U\|\le C_m\,\beta\,\rho_q^2\,(\delta/\rho_q)^{2q},\qquad C_m:=28000\,G\,C_{\log}^3\ \ (<2.2\cdot10^6(m+1)^3).$$
+At $\delta=\rho_q/2$: $\|V_q-U\|\le22(m+1)\,\beta\,4^{-q}/q^2$. Circuit, cutoffs (8.1) and number of exponentials are those of
+Theorem 2.
+
+**Theorem 4 (local Hamiltonians).** Assume (L). Put
+$$\tau_0=\min\Big\{\frac{\omega}{2c_1},\ \frac{j_0}{12k^2h_*}\Big\},\qquad M_{\rm int}=\lceil T/\tau_0\rceil\le1+T\big[\,2c_1\omega^{-1}+8986\,(m+1)\,k^2h_*\big],
+\qquad q=\max\{2,\lceil\log_4(NM_{\rm int}/\varepsilon)\rceil\}.$$
+For $0<\varepsilon<1$ the concatenation $V$ of the $M_{\rm int}$ interval circuits $V_q(\rho_q/2)$ satisfies
+$\|V-U(T,0)\|\le\varepsilon$. It acts on the system alone (no ancilla qubits), consists of layer exponentials
+$e^{-i\theta H_a(t')}$ with real $\theta$ and real $t'\in[0,T]$, and has depth
+$$M_{\rm int}\cdot O\big(m^2q^2\log q\,\log(q+\log m)\big)
+=O\Big(m^2\big(1+T\,[\,\omega^{-1}+(m+1)k^2h_*\,]\big)\,q^2\log q\,\log(q+\log m)\Big)
+=O_m\Big(\big(1+T\,[\,\omega^{-1}+k^2h_*\,]\big)\,q^2\log^2q\Big),$$
+with $q=\Theta\big(\log\frac{N(1+T(\omega^{-1}+k^2h_*))}{\varepsilon}\big)$ for fixed $m$; the factor hidden in $O_m$ is at most
+$O(m^3)$. For fixed $m$, $k$, $\omega$, $h_*$ this is depth $O\big(T\log^2(NT/\varepsilon)\,\log^2\log(NT/\varepsilon)\big)$ for $T\ge1$.
+The exponent of the logarithm does not depend on any lattice dimension, and no geometric locality is used.
+
+For $\omega=\infty$ (time-independent $H$) Theorem 1 reduces to the scaling of Theorem 1(a) of [1] and Theorem 4 to the
+form of Theorem 1(b) of [1], with a slightly different circuit (midpoint weights $\delta g(\mu_k)$ instead of
+$f((k+1)\delta)-f(k\delta)$, no tail stage) and without the commutator prefactor $\alpha J$ in Theorem 1.
 
 ---
 
@@ -344,7 +372,7 @@ The condition $A R^2q=O(q)$, i.e. $x^3\lesssim q^2$, is the same origin of the p
 ---
 
 
-## 8. Proof of Theorem 2, part 1
+## 8. Proof of Theorem 2
 
 Cutoffs: $\eta:=\rho_q^2(\delta/\rho_q)^{2q}/(4q)$,
 $$s_{\rm cut}=\ln\big(1+\ln(1/\eta)\big),\qquad r_j=\lceil s_{\rm cut}/\delta_j\rceil.\tag{8.1}$$
@@ -391,6 +419,279 @@ midpoints $\mu$: real durations of either sign, real times in $[0,T]$. $\square$
 
 **Polylog exponents.** $\Lambda$-part: $\log^2\cdot(\log\log)^2$, i.e. $2+o(1)$. Norm part: $4/3+o(1)$ as in [1].
 Dependence on $m$ (not optimized): $m^2\Lambda$ and $m^{7/3}$ respectively; on $\Lambda$: linear.
+
+---
+
+
+## 10. Commutator hypothesis and local Hamiltonians: Theorems 3 and 4
+
+Throughout this section $\dim\mathcal H<\infty$. The circuit $V_q(\delta)$ and the notation $M_a$, $K^{[\ell]}$, $K_q$, $L_q$,
+$\Omega_q$, $\Phi$, $F$, $C_{\log}$, $\rho_q=1/(128C_{\log}q)$ are those of Sections 2 to 8. Theorem 2 bounds the
+corrections by the norm $h$ of the generators. Here they are bounded by a commutator growth scale $J$ of the set of all
+generators, as in Appendix D of [1]; in the local case $J$ does not depend on $N$.
+
+*Bookkeeping.* Each degree $d$ gets one closed absolutely convex set $\mathcal C_d$ of operators, the closed hull of all
+nested commutators of degree $d$. The inequalities that define $J$ are linear and norm-closed, so they hold on
+$\mathcal C_d$, and Cauchy and Dyson integrals of continuous $\mathcal C_d$-valued functions stay in a multiple of
+$\mathcal C_d$ by a Riemann-sum argument. Only the existence of a graded decomposition with bounded coefficients is used:
+no measures on words, no measurability and no choice of representation enter.
+
+### 10.1 Words, growth scale, the sets $\mathcal C_d$
+
+Let $E=\overline{f(D)}$, $\mathcal A=\{\tilde H_a(t):a\le m,\ t\in E\}$ and $\beta=\sup_{L\in\mathcal A}\|L\|$. Words and $C_w$ are
+as in Eq. (D2) of [1], with letters in $\mathcal A$: $C_{(X_1)}=X_1$, $C_w=[X_d,C_{(X_1,\dots,X_{d-1})}]$. Let
+$\mathcal L_\nu=\operatorname{span}_{\mathbb C}(\{I\}\cup\{C_w:1\le|w|\le\nu\})$, a subspace of the finite-dimensional space
+$B(\mathcal H)$, hence closed.
+
+**(10.1)** $Y\in\mathcal L_d,\ X\in\mathcal L_\nu\Rightarrow[Y,X]\in\mathcal L_{d+\nu}$. *Proof* (Eq. (D3) of [1]; purely algebraic,
+any alphabet). For $Y$ a letter this is the definition. For $Y=[T,C']$ with $T$ a letter and $C'$ a word of degree $d-1$,
+$[[T,C'],X]=[T,[C',X]]-[C',[T,X]]$; induct on $d$. $\square$
+
+**Definition.** $J$ is the smallest number $\ge0$ with
+$$\|[C_w,X]\|\le\nu\,d!\,(2J)^d\|X\|\qquad\text{for all }d,\nu\ge1,\ |w|=d,\ X\in\mathcal L_\nu.\tag{10.2}$$
+It exists and $J\le\beta$: $\|C_w\|\le2^{d-1}\beta^d$, so $\|[C_w,X]\|\le(2\beta)^d\|X\|$; take half the supremum of
+$(\|[C_w,X]\|/(\nu d!\|X\|))^{1/d}$. (This is Lemma 2 of [1]; finiteness of the alphabet is not used.)
+
+**Definition.** $\mathcal C_d$ is the norm closure of $\{\sum_ic_iC_{w_i}:\ |w_i|=d,\ \sum_i|c_i|\le1\}$ (finite sums). It is
+closed and convex, and $c\,\mathcal C_d\subset\mathcal C_d$ for $|c|\le1$; hence $\sum_ic_iY_i\in(\sum_i|c_i|\kappa_i)\,\mathcal C_d$
+whenever $Y_i\in\kappa_i\mathcal C_d$.
+
+> **Lemma 10.1.** For $Y\in\mathcal C_d$:
+> * (C1) $\|[Y,X]\|\le\nu\,d!\,(2J)^d\|X\|$ and $[Y,X]\in\mathcal L_{\nu+d}$ for $X\in\mathcal L_\nu$; $\mathcal C_d\subset\mathcal L_d$.
+> * (C2) $\|Y\|\le\beta\,(2J)^{d-1}(d-1)!$ (with $0^0=1$).
+> * (C3) $[L,Y]\in\mathcal C_{d+1}$ for every letter $L\in\mathcal A$.
+> * (C4) Let $\gamma$ be a piecewise $C^1$ path (or a compact simplex with Lebesgue measure), $\varphi$ a continuous scalar
+>   function and $v\mapsto Y(v)$ continuous with $Y(v)\in\kappa\,\mathcal C_d$ for all $v$. Then
+>   $\int\varphi(v)Y(v)\,dv\in\kappa\big(\int|\varphi|\,|dv|\big)\,\mathcal C_d$.
+
+*Proof.* (C1): (10.2) and (10.1) hold for words and are preserved under combinations with $\sum|c_i|\le1$ and under norm
+limits ($\mathcal L_{\nu+d}$ is closed). (C2): for a word, $C_w=[X_d,C_{w'}]$ with $C_{w'}\in\mathcal L_{d-1}$ and $X_d$ a word of
+degree 1, so by (10.2) $\|C_w\|\le2J(d-1)\|C_{w'}\|$; induct from $\|X_1\|\le\beta$ and pass to hull and closure. (C3):
+$\operatorname{ad}_L$ is linear, continuous and maps words of degree $d$ to words of degree $d+1$. (C4): a Riemann sum
+$\sum_i\varphi(v_i)\Delta_iY(v_i)$ lies in $\kappa\Lambda_n\mathcal C_d$ with $\Lambda_n=\sum_i|\varphi(v_i)\Delta_i|$. The sums converge in
+norm to the integral and $\Lambda_n\to\Lambda:=\int|\varphi||dv|$. If $\Lambda=0$ the integral is $0\in\mathcal C_d$; otherwise
+(sum)$/\Lambda_n\in\kappa\mathcal C_d$ converges to (integral)$/\Lambda$, and $\kappa\mathcal C_d$ is closed. $\square$
+
+**Graded bounds.** A sequence $\kappa=(\kappa_d)_{d\ge1}$, $\kappa_d\ge0$, is a *graded bound* of an operator $Y$, written
+$Y\lhd\kappa$, if $Y=\sum_dY_d$ (absolutely convergent) with $Y_d\in\kappa_d\mathcal C_d$. Weights, for $c\ge0$:
+$$a_c(\kappa)=\sum_de^{cd}\,d!\,(2J)^d\kappa_d,\qquad n_c(\kappa)=\sum_de^{cd}(d-1)!\,(2J)^{d-1}\kappa_d .$$
+($a_c$ is Eq. (D21) of [1]; $n_c$ replaces the division by $J^2$ in Eqs. (D18), (D23) of [1] and needs no case $J=0$.)
+By (C1), (C2):
+$$\|Y\|\le\beta\,n_0(\kappa),\qquad\|[Y,X]\|\le\nu\,a_0(\kappa)\|X\|\ \ (X\in\mathcal L_\nu).\tag{10.3}$$
+Sums and scalar multiples: $Y\lhd\kappa$, $Y'\lhd\kappa'$ imply $cY+c'Y'\lhd|c|\kappa+|c'|\kappa'$.
+
+### 10.2 Conjugation lemmas
+
+> **Lemma 5' (conjugation by an evolution; Lemma 5 of [1] for graded bounds).** Let $\Lambda:[x_0,x_*]\to B(\mathcal H)$ be
+> piecewise continuous and $\Pi$ the evolution $\partial_x\Pi(x)=\Lambda(x)\Pi(x)$, $\Pi(x_0)=I$, taken at $x_*$. Suppose that for
+> every $x$ there is a graded bound $\kappa(x)$ of $\Lambda(x)$ with $a_1(\kappa(x))\le\bar a(x)$, $\bar a$ integrable, and
+> $L:=\int_{x_0}^{x_*}\bar a<1$. Then
+> $$\|\Pi X\Pi^{-1}\|\le\frac{e^\nu}{1-L}\|X\|\quad(X\in\mathcal L_\nu),\qquad
+> \|\Pi X\Pi^{-1}\|\le\frac{\beta}{1-L}\,n_1(\chi)\quad(X\lhd\chi).$$
+
+*Proof.* $Y(x)=\Pi(x)X\Pi(x)^{-1}$ solves $Y'=[\Lambda,Y]$, $Y(x_0)=X$. Picard iteration (bounded piecewise continuous
+$\Lambda$, finite dimension) gives the norm-convergent series (D20) of [1],
+$\Pi X\Pi^{-1}=\sum_{n\ge0}\int_{x_0\le x_1\le\dots\le x_n\le x_*}[\Lambda(x_n),[\dots,[\Lambda(x_1),X]]]\,dx$.
+Fix $(x_1,\dots,x_n)$ and insert $\Lambda(x_i)=\sum_d\Lambda_d(x_i)$ with $\Lambda_d(x_i)\in\kappa_d(x_i)\mathcal C_d$. This is a pointwise
+decomposition; no regularity in $x$ of the pieces is needed, because only the norm of the integrand is estimated. For
+$X\in\mathcal L_\nu$, applying (C1) $n$ times (the argument of the $i$-th commutator lies in $\mathcal L_{\nu+d_1+\dots+d_{i-1}}$),
+$$\|[\Lambda_{d_n}(x_n),[\dots,[\Lambda_{d_1}(x_1),X]]]\|\le\prod_{i=1}^n(\nu+d_1+\dots+d_{i-1})\,d_i!(2J)^{d_i}\kappa_{d_i}(x_i)\ \|X\|,$$
+and $\prod_i(\nu+\dots)\le(\nu')^n\le n!\,e^{\nu'}=n!\,e^\nu\prod_ie^{d_i}$ with $\nu'=\nu+\sum d_i$. Summing over $d_1,\dots,d_n$, the
+integrand has norm $\le n!\,e^\nu\|X\|\prod_i\bar a(x_i)$; the ordered region carries $1/n!$ of the cube, so the $n$-th term is
+$\le e^\nu\|X\|L^n$. Sum over $n$. For $X=\sum_dX_d$ with $X_d\in\chi_d\mathcal C_d\subset\mathcal L_d$ use
+$\|X_d\|\le\chi_d\beta(2J)^{d-1}(d-1)!$ from (C2) and add. $\square$
+
+*Remarks.* (i) The same holds along a complex segment (parametrize by $t\in[0,1]$), for a backward evolution (generator
+$-\Lambda(x_*-t)$, same weight $|dx|$) and for concatenations (one piecewise continuous generator, $L$ the sum over the
+pieces). (ii) On half-infinite intervals with $\int_0^\infty\|\Lambda\|<\infty$ the truncated evolutions and their inverses
+converge in norm and the bound is uniform, so it passes to the limit.
+
+> **Lemma 6' (conjugation by the exact evolution; Lemma 6 of [1]).** Let $2emJ\le\frac12$, $0\le t_0\le t_1\le1$, $U(t_1,t_0)$
+> the evolution of $\tilde H$, and $Y\lhd\kappa$ with $a_2(\kappa)<\infty$. Then $U(t_1,t_0)YU(t_1,t_0)^{-1}\lhd\kappa'$ with
+> $$\kappa'_e=\sum_{d\le e}\kappa_d\frac{m^{e-d}}{(e-d)!},\qquad a_1(\kappa')\le2a_2(\kappa),\qquad n_1(\kappa')\le n_2(\kappa).$$
+
+*Proof.* For $Y_d\in\kappa_d\mathcal C_d$ the Dyson series
+$\mathrm{Ad}_UY_d=\sum_n(-i)^n\int_{t_0\le y_1\le\dots\le y_n\le t_1}[\tilde H(y_n),[\dots,[\tilde H(y_1),Y_d]]]\,dy$ converges in norm. With
+$\tilde H=\sum_a\tilde H_a$ the $n$-th integrand is a sum of $m^n$ functions
+$y\mapsto\operatorname{ad}_{\tilde H_{a_n}(y_n)}\cdots\operatorname{ad}_{\tilde H_{a_1}(y_1)}Y_d$, each continuous on the closed simplex and
+$\kappa_d\mathcal C_{d+n}$-valued by (C3) (the letters are at real times $y_i\in[0,1]\subset E$). By (C4) and the simplex volume
+$(t_1-t_0)^n/n!\le1/n!$, the $n$-th term lies in $\kappa_d\frac{m^n}{n!}\mathcal C_{d+n}$. Collect by total degree $e=d+n$ (absolute
+convergence follows from the weight computation and (C2)). Then
+$a_1(\kappa')=\sum_d\kappa_de^dd!(2J)^d\sum_n\binom{d+n}n(2emJ)^n=\sum_d\kappa_de^dd!(2J)^d(1-2emJ)^{-d-1}\le\sum_d\kappa_de^dd!(2J)^d2^{d+1}\le2a_2(\kappa)$,
+and likewise $n_1(\kappa')=\sum_d\kappa_de^d(d-1)!(2J)^{d-1}(1-2emJ)^{-d}\le n_2(\kappa)$. $\square$
+
+### 10.3 Graded bounds of the corrections
+
+> **Lemma 11''.** For odd $\ell\ge3$, $s\ge0$, $|u-s|\le\frac18$: $K^{[\ell]}(u)\lhd\kappa^{[\ell]}$ with
+> $$\kappa^{[\ell]}_d=\frac{C_{\log}^\ell}{\ell}(8\ell)^{\ell-d}G^d\mu(s)\quad(1\le d\le\ell),\qquad\kappa^{[\ell]}_d=0\ \ (d>\ell).$$
+
+*Proof.* By Lemma 10 of [1] with the $m+1$ symbols $X_0,\dots,X_m$ (Section 3.2), $K^{[\ell]}=\sum_wc_wY_w$, where $Y_w$ is the
+left-nested commutator of the word $w=y_1\cdots y_\ell$ and $\sum_w|c_w|\le C_{\log}^\ell/\ell$. Fix $w$, let $Y_n$ be the
+left-nested commutator of $y_1,\dots,y_n$, $d_n=\#\{i\le n:y_i\ne X_0\}$, $h_c=1/(8\ell)$, $r_n=\frac14-(n-1)h_c$ ($r_\ell\ge\frac18$).
+Claim: if $d_n\ge1$ then, for all $|u-s|\le r_n$, either $Y_n\equiv0$ or
+$$Y_n(u)\in(8\ell)^{n-d_n}G^{d_n}\mu(s)\ \mathcal C_{d_n},$$
+and $Y_n$ is analytic near that disc.
+* $n=1$, $y_1=X_a$: $M_a(u)=-ig(u)\tilde H_a(f(u))$ with $f(u)\in f(D)$ and $|g(u)|\le G\mu(s)$ on $|u-s|\le\frac14$ by (1.1), so
+  $M_a(u)\in G\mu(s)\mathcal C_1$.
+* $y_1=X_0$: $Y_2=[X_0,y_2]$ is $0$ if $y_2=X_0$ and $-M_a'$ if $y_2=X_a$ (by (3.2)). For $|u-s|\le r_2$,
+  $M_a'(u)=\frac1{2\pi i}\oint_{|v-u|=h_c}M_a(v)(v-u)^{-2}dv$, the circle lies in $|v-s|\le\frac14$, and $\int|\varphi||dv|=1/h_c$, so
+  $M_a'(u)\in8\ell\,G\mu(s)\mathcal C_1$ by (C4).
+* $y_{n+1}=X_0$: $Y_{n+1}=[Y_n,X_0]=Y_n'$; the same Cauchy integral over a circle of radius $h_c$ inside $|v-s|\le r_n$ and (C4)
+  give the factor $8\ell$, the same degree, and radius $r_{n+1}$.
+* $y_{n+1}=X_a$: $Y_{n+1}(u)=[Y_n(u),M_a(u)]=i\,g(u)\,[\tilde H_a(f(u)),Y_n(u)]$, which lies in $G$ times the previous factor
+  times $\mathcal C_{d_n+1}$ by (C3) and $|g(u)|\le G$.
+
+Words with all letters $X_0$ give $0$. Group the words by $d=d_\ell$ and use absolute convexity. $\square$
+
+> **Corollary 10.2.** Let $c\in\{0,1,2\}$ and $2e^cGJ\le4$. Let $0<r\le1/(64C_{\log}q)$, $s\ge0$, $|u-s|\le\frac18$, $|\delta|\le r$,
+> $|z|\le r^2$, $0\le c_j\le1$, and $\hat K(u,z):=\sum_{i=1}^{q-1}z^iK^{[2i+1]}(u)$, so that $K_q(u,\delta)=\hat K(u,\delta^2)$. Then
+> there are graded bounds with
+> $$\begin{array}{lll}
+> K_q(u,\delta):& n_c\le512\,e^cG\,C_{\log}^3r^2\mu(s),& a_c\le3072\,e^cGJ\,C_{\log}^3r^2\mu(s),\\
+> \partial_\delta K_q(u,\delta):& r\,n_c\le1366\,e^cG\,C_{\log}^3r^2\mu(s),& r\,a_c\le8192\,e^cGJ\,C_{\log}^3r^2\mu(s),\\
+> \hat K(u,c_jz):& n_c\le512\,e^cG\,C_{\log}^3c_jr^2\mu(s),& a_c\le3072\,e^cGJ\,C_{\log}^3c_jr^2\mu(s),\\
+> \partial_z[\hat K(u,c_jz)]:& n_c\le683\,e^cG\,C_{\log}^3c_j\mu(s),& a_c\le4096\,e^cGJ\,C_{\log}^3c_j\mu(s).
+> \end{array}$$
+
+*Proof.* Put $y=2e^cGJ\le4$. Using $(d-1)!\le\ell^{d-1}$ and $d!\le\ell^d$,
+$$n_c(\kappa^{[\ell]})=\tfrac{C_{\log}^\ell}{\ell}\mu\,e^cG\sum_{d=1}^\ell(d-1)!\,y^{d-1}(8\ell)^{\ell-d}\le\tfrac{C_{\log}^\ell}{\ell}\mu\,e^cG(8\ell)^{\ell-1}\sum_{d\ge1}(\tfrac y8)^{d-1}\le2e^cG\mu\,\tfrac{C_{\log}^\ell(8\ell)^{\ell-1}}{\ell},$$
+$$a_c(\kappa^{[\ell]})=\tfrac{C_{\log}^\ell}{\ell}\mu\sum_{d=1}^\ell d!\,y^d(8\ell)^{\ell-d}\le\tfrac{C_{\log}^\ell}{\ell}\mu(8\ell)^\ell\sum_{d\ge1}(\tfrac y8)^d\le2y\,\mu\,C_{\log}^\ell(8\ell)^{\ell-1}.$$
+For $3\le\ell\le2q-1$: $(8\ell)^{\ell-1}=64\ell^2(8\ell)^{\ell-3}\le576\,(32q)^{\ell-3}$ (as $\ell^2\le9\cdot2^{\ell-3}$ and $8\ell<16q$) and
+$1/\ell\le\frac13$. Hence $n_c(\kappa^{[\ell]})\le384e^cG\mu C_{\log}^3(32C_{\log}q)^{\ell-3}$ and
+$a_c(\kappa^{[\ell]})\le1152\,y\mu C_{\log}^3(32C_{\log}q)^{\ell-3}$. Multiply by $|\delta|^{\ell-1}\le r^2r^{\ell-3}$ and use
+$32C_{\log}qr\le\frac12$: the sum over $\ell=3,5,\dots$ is $\sum_j4^{-j}=\frac43$; with the factor $\ell-1$ from $\partial_\delta$ it is
+$\sum_j(2+2j)4^{-j}=\frac{32}9$; for $\hat K(u,c_jz)$, $|c_jz|^i\le c_jr^2r^{\ell-3}$; for $\partial_z$, $|i\,c_j^iz^{i-1}|\le c_j\,i\,r^{\ell-3}$ and
+$\sum_j(1+j)4^{-j}=\frac{16}9$. The constants: $384\cdot\frac43=512$, $1152\cdot\frac43\cdot2=3072$, $384\cdot\frac{32}9<1366$,
+$1152\cdot\frac{32}9\cdot2=8192$, $384\cdot\frac{16}9<683$, $1152\cdot\frac{16}9\cdot2=4096$. $\square$
+
+**Consequences of $J\le j_0=1/(8e^2GC_{\log})$**, used below (with $m/C_{\log}=m\ln\frac32/(m+1)<0.41$, $C_{\log}\ge4.9$, $q\ge2$):
+$2e^2GJ\le\frac1{4C_{\log}}<4$; $2emJ\le\frac{m}{4eGC_{\log}}<\frac12$; $mGJ\le\frac{m}{8e^2C_{\log}}<0.007$; $2JmG\rho_q<\frac12$.
+Corollary 10.2 is used with $r=\rho_q=1/(128C_{\log}q)$.
+
+### 10.4 One stage and the sweep
+
+Fix $s\ge0$, $\rho=\rho_q$ and complex $|\delta|\le\rho$ ($\le1/256$). Write $\Phi=\Phi_{\rm end}+\Phi_{\rm gen}+\Phi_{\rm Str}$ as in (5.1);
+$\Phi$ is analytic on the disc and $O(\delta^{2q})$ by Lemma 9', which uses no norm hypothesis.
+
+> **Lemma 10.3.** If $J\le j_0$, then $\sup_{|\delta|\le\rho}\|\Phi(\delta)\|\le C_\Phi\,\beta\,\rho^2\mu(s)$ with $C_\Phi:=8000\,G\,C_{\log}^3$.
+
+*Proof.* *$\Phi_{\rm end}=K_q(s+\delta,\delta)$*: by (10.3) and Corollary 10.2 ($c=0$), $\|\Phi_{\rm end}\|\le512\,G\,C_{\log}^3\beta\rho^2\mu(s)$.
+
+*$\Phi_{\rm gen}=\int_s^{s+\delta}\Omega(s+\delta,s')\,\partial_\delta K_q(s',\delta)\,\Omega(s+\delta,s')^{-1}ds'$*. $\Omega(s+\delta,s')$ is the evolution
+along the segment with generator (in $t$) $\delta L_q(s+t\delta,\delta)=\delta M+\delta K_q$. Since $M(u)=\sum_aM_a(u)$ with
+$M_a(u)\in G\mu(s)\mathcal C_1$, $\delta M\lhd(|\delta|mG\mu(s),0,0,\dots)$ with $a_1=2emGJ|\delta|\mu(s)$. With Corollary 10.2 ($c=1$)
+and $\mu\le1$, the weight of Lemma 5' is
+$$L\le\rho\,\big[2emGJ+3072\,eGJC_{\log}^3\rho^2\big]\le\rho\Big[\frac{m}{4eC_{\log}}+\frac{3072}{8e\cdot128^2q^2}\Big]\le\frac{0.038+0.003}{256}<\frac12 .$$
+Lemma 5' (second form, Remark (i)) and Corollary 10.2 for $\partial_\delta K_q$ ($c=1$) give
+$\|\Phi_{\rm gen}\|\le\rho\cdot2\beta\sup n_1\le2732\,e\,G\,C_{\log}^3\beta\rho^2\mu(s)$.
+
+*$\Phi_{\rm Str}=M(s+\delta)-(\partial_\delta S)S^{-1}$*. With $Z_j=\delta\beta_jM_{a_j}(\mu)$, $\mu=s+\delta/2$ and
+$N_j=M_{a_j}(\mu)+\frac\delta2M_{a_j}'(\mu)$, the expansion of $(\partial_\delta S)S^{-1}$ in Section 5 (an algebraic identity for
+products of exponentials, norm-convergent because all operators are bounded) is grouped by $n=\sum n_i$. By Cauchy on a
+circle of radius $\frac1{16}$ and (C4), $M_a'(\mu)\in16G\mu(s)\mathcal C_1$, so $N_j\in2G\mu(s)\mathcal C_1$; each $Z_i$ is a scalar of
+modulus $\le|\delta|\beta_iG$ times a letter.
+- $n=0$: $\sum_j\beta_jN_j=M(\mu)+\frac\delta2M'(\mu)$, and the Taylor remainder is
+  $\|M(\mu+\frac\delta2)-M(\mu)-\frac\delta2M'(\mu)\|\le\frac{|\delta|^2}8\sup\|M''\|\le64\,mG\beta\rho^2\mu(s)$
+  ($\|M_a\|\le G\mu(s)\beta$ on $|u-s|\le\frac14$, and Cauchy with radius $\frac1{16}$ gives $\|M''\|\le512mG\beta\mu(s)$).
+- $n=1$: the part of order $\delta$ vanishes by the palindrome symmetry (Section 5, no norms involved). The rest is
+  $\frac{\delta^2}2\sum_j\beta_j[\sum_{i>j}\beta_iM_{a_i}+\frac12\beta_jM_{a_j},M_{a_j}'](\mu)$. By (C1) with $d=\nu=1$ and (C2),
+  $\|[M_{a_i}(\mu),M_{a_j}'(\mu)]\|\le G\cdot2J\cdot16G\mu(s)\beta$, and the coefficients sum to at most $m^2/2$. Total
+  $\le8m^2G^2J\beta\rho^2\mu(s)$.
+- $n\ge2$: by (C3) each term lies in $2G\mu(s)\prod_i(|\delta|\beta_iG)^{n_i}\,\mathcal C_{n+1}$, so its norm is at most that factor
+  times $\beta(2J)^nn!$ by (C2); with $\sum_{\sum n_i=n}\prod_i\frac{(\beta_ix)^{n_i}}{n_i!}\le\frac{(mx)^n}{n!}$, group $n$ is
+  $\le2mG\beta\mu(s)(2JmG|\delta|)^n$, and $\sum_{n\ge2}\le4mG\beta\mu(s)(2JmG)^2\rho^2$.
+
+So $\|\Phi_{\rm Str}\|\le mG\beta\rho^2\mu(s)[64+8mGJ+16(mGJ)^2]\le65\,mG\beta\rho^2\mu(s)$. In total
+$512+2732e+65m/C_{\log}^3<8000$. $\square$
+
+> **Corollary 10.4.** If $J\le j_0$ and $0<\delta\le\rho_q$, then
+> $\|S_s(\delta)-\Omega_{q,s}(\delta)\|\le\frac{C_\Phi\beta\rho_q^3}{2q+1}\mu(s)(\delta/\rho_q)^{2q+1}$ and
+> $$\|Q_\infty(\delta)-\Omega_q(\delta)\|\le\frac{2.1\,C_\Phi\,\beta\rho_q^2}{2q+1}(\delta/\rho_q)^{2q}.$$
+
+*Proof.* The first bound is Lemma 12 of [1] with $P=S^{-1}\Omega$, $\Psi=\Phi$, $k=2q+1$, $R=\rho_q$ and Lemma 10.3, exactly as in
+Corollary 5.2. The second follows by unitary telescoping and $\sum_k\mu(k\delta)\le2.1/\delta$, as in Lemma 8'. Existence of
+$Q_\infty$ and $\Omega_q$ and the cutoff Lemma 7' use only $\|\tilde H_a(t)\|\le\beta$ for real $t$ and $\|L_q(s,\delta)\|\le C\mu(s)$,
+which follows from (10.3). $\square$
+
+### 10.5 Polygon remainder
+
+As in Section 7, $z=\delta^2$, $c_j=\sin^2\frac{\pi j}{2q}$, $F(z)=\Omega_q(\sqrt z)U^{-1}$ (entire, $F(0)=I$),
+$\Gamma(z)=\prod_{j=1}^{2q-1}F(c_jz)^{(-1)^{j+1}}=I+O(z^q)$ by Lemma 1 of [1], and $F(z)=\mathcal T\exp\int_0^\infty\mathcal G(s,z)ds$
+with $\mathcal G(s,z)=U(1,f(s))\,\hat K(s,z)\,U(1,f(s))^{-1}$ for real $s$.
+
+> **Lemma 13''.** If $J\le j_0$ and $0<\delta\le\rho_q$, then $\|V_q^\Omega(\delta)-U\|\le1427\,e^2G\,C_{\log}^3\,\beta\,\rho_q^2(\delta/\rho_q)^{2q}$.
+
+*Proof.* Let $|z|\le\rho_q^2$. By Corollary 10.2 ($c=2$, $u=s$) and Lemma 6' ($2emJ\le\frac12$), $\mathcal G(s,c_jz)$ and
+$\partial_z[\mathcal G(s,c_jz)]=\mathrm{Ad}_{U(1,f(s))}\partial_z[\hat K(s,c_jz)]$ have graded bounds with
+$$a_1(\mathcal G(s,c_jz))\le6144\,e^2GJC_{\log}^3c_j\rho_q^2\mu(s)=:\bar a_j(s),\qquad n_1(\partial_z[\mathcal G(s,c_jz)])\le683\,e^2GC_{\log}^3c_j\mu(s).$$
+Write $\Gamma=A_1\cdots A_{2q-1}$ with $A_j=F(c_jz)^{\pm1}$. Then
+$(\partial_z\Gamma)\Gamma^{-1}=\sum_jB_j\,(\partial_zA_j)A_j^{-1}\,B_j^{-1}$ with $B_j=A_1\cdots A_{j-1}$, and by Duhamel
+(differentiation under the $s$-integral is justified by $\|\mathcal G\|,\|\partial_z\mathcal G\|\le C\mu(s)$ locally uniformly in $z$)
+$$(\partial_zF)F^{-1}=\int_0^\infty\Pi(\infty,s)\,\partial_z\mathcal G(s,\cdot)\,\Pi(\infty,s)^{-1}ds,\qquad
+(\partial_zF^{-1})F=-\int_0^\infty\Pi(0,s)\,\partial_z\mathcal G(s,\cdot)\,\Pi(0,s)^{-1}ds,$$
+where $\Pi(x,s)$ is the evolution under $\mathcal G(\cdot,c_jz)$ from $s$ to $x$ (forward for $x>s$, backward for $x<s$; in both
+cases $\partial_x\Pi(x,s)=\mathcal G(x)\Pi(x,s)$). So every term of $(\partial_z\Gamma)\Gamma^{-1}$ is $\int_0^\infty\Pi'X_s\Pi'^{-1}ds$ with
+$X_s=\pm\partial_z[\mathcal G(s,c_jz)]$ and $\Pi'$ a concatenation of forward and backward evolutions under generators
+$\pm\mathcal G(\cdot,c_iz)$, $i\le j$, each interval used at most once. Its weight is
+$$L\le\sum_{j}\int_0^\infty\bar a_j=6144\,e^2GJC_{\log}^3\rho_q^2\,q\,I_\mu=\frac{0.375\,e^2GJC_{\log}I_\mu}{q}\le\frac{0.375\cdot1.0444}{16}<\frac12$$
+(using $\sum_jc_j=q$). Lemma 5' with Remarks (i) and (ii) gives
+$$\|(\partial_z\Gamma)\Gamma^{-1}\|\le\sum_j\int_0^\infty2\beta\cdot683\,e^2GC_{\log}^3c_j\mu(s)\,ds\le1427\,e^2GC_{\log}^3\,\beta\,q=:M_\Gamma .$$
+$\Gamma$ is entire and invertible, unitary for $0\le z\le\rho_q^2$, $\Gamma(0)=I$, and $\Psi=(\partial_z\Gamma)\Gamma^{-1}$ vanishes to order
+$q-1$. Lemma 12 of [1] with $k=q$ and $R=\rho_q^2$ gives $\|\Gamma(\delta^2)-I\|\le\frac{M_\Gamma\rho_q^2}{q}(\delta/\rho_q)^{2q}$. $\square$
+
+### 10.6 Proof of Theorem 3
+
+Cutoffs (8.1) with $\eta=\rho_q^2(\delta/\rho_q)^{2q}/(4q)$. Unitary telescoping as in Section 8, with Lemma 7' ($h_{\mathbb R}\le\beta$),
+Corollary 10.4 ($\delta_j\le\delta$) and Lemma 13'':
+$$\|V_q-U\|\le(2q-1)\,2m\beta\,\eta+(2q-1)\tfrac{2.1C_\Phi\beta\rho_q^2}{2q+1}(\delta/\rho_q)^{2q}
++1427e^2GC_{\log}^3\beta\rho_q^2(\delta/\rho_q)^{2q}
+\le\big(m+16800\,GC_{\log}^3+10545\,GC_{\log}^3\big)\beta\rho_q^2(\delta/\rho_q)^{2q},$$
+and $m+27345\,GC_{\log}^3\le28000\,GC_{\log}^3=C_m$. At $\delta=\rho_q/2$: $C_m\rho_q^2=28000\,G\,C_{\log}/(128^2q^2)<22(m+1)/q^2$.
+The count is that of Theorem 2 (same circuit). $\square$
+
+### 10.7 Local bound on $J$
+
+Under (L), for the rescaled terms $\tilde h_{a,S}(y)=\tau h_{a,S}(t_0+\tau y)$: supports are fixed and pairwise disjoint within a
+layer, $|S|\le k$, and $\|\tilde h_{a,S}(y)\|\le g_{\rm loc}:=\tau h_*$ for $y\in E$ (Section 10.8).
+
+*Cited locality bound.* Theorem 2.1 of [7]: let $\Lambda=\{1,\dots,N\}$ be a finite set of sites, $H=\sum_{|X|\le k}h_X$ a
+$k$-local $g$-extensive Hamiltonian, that is, the terms $h_X$ are Hermitian, supported on $X$, and
+$\sum_{X\ni i}\|h_X\|\le g$ for every site $i$, and let $\Gamma=\sum_{|X|\le p}\gamma_X$ be a $p$-local operator ($\Gamma$ need not be
+extensive). Then $\|[H,\Gamma]\|\le6gkp\,\|\Gamma\|$. The proof in Appendix A of [7] decomposes $H$ into commuting parts and uses
+their spectral projections. We use the theorem only with Hermitian $H$ and Hermitian $\Gamma$; the general case follows below
+at the cost of a factor 2. Lemma 4 of [1] states this bound with reference to [7].
+
+> **Lemma 10.5.** $J(\mathcal A)\le12k^2g_{\rm loc}$ and $\beta\le Ng_{\rm loc}$.
+
+*Proof.* A letter has a decomposition into terms on at most $k$ sites with site strength
+$\max_i\sum_{S\ni i}\|\cdot\|\le g_{\rm loc}$ (disjoint supports). Lemma 3 of [1] ($g_{[P,Q]}\le2(k_P+k_Q)g_Pg_Q$, locality $k_P+k_Q$)
+is proved in [1] from $\|[p_S,q_T]\|\le2\|p_S\|\|q_T\|$ and supports only; Hermiticity is not used, so it holds at complex
+times. Hence every word of degree $d$ has a decomposition $C_w=\sum_Sc_S$ with $|S|\le dk$ and site strength
+$g_d\le g_{\rm loc}(2kg_{\rm loc})^{d-1}d!$ (Eq. (D12) of [1]).
+
+At complex times $C_w$ is neither Hermitian nor anti-Hermitian. Merge terms with equal support and write $C_w=P_1+iP_2$
+with $P_1=\sum_S\frac{c_S+c_S^\dagger}2$ and $P_2=\sum_S\frac{c_S-c_S^\dagger}{2i}$. Both are sums of Hermitian terms with the supports
+of $C_w$ and term norms $\le\|c_S\|$, so they are $dk$-local and $g_d$-extensive. Every $X\in\mathcal L_\nu$ is $\nu k$-local ($I$ has
+empty support), and so are $X_1=\frac{X+X^\dagger}2$ and $X_2=\frac{X-X^\dagger}{2i}$, which are Hermitian with
+$\|X_1\|,\|X_2\|\le\|X\|$ and $X=X_1+iX_2$. Theorem 2.1 of [7] applies to each of the four commutators $[P_r,X_{r'}]$, so
+$$\|[C_w,X]\|\le4\cdot6g_d(dk)(\nu k)\|X\|=\nu\,d!\cdot12dk\,(2kg_{\rm loc})^d\|X\|\le\nu\,d!\,(24k^2g_{\rm loc})^d\|X\|,$$
+since $d\le(12k)^{d-1}$. This is (10.2) with $J=12k^2g_{\rm loc}$. A layer has at most $N$ terms, so
+$\|\tilde H_a(y)\|\le Ng_{\rm loc}$. $\square$
+
+### 10.8 Proof of Theorem 4
+
+Let $\tau=T/M_{\rm int}\le\tau_0$. On $[t_0,t_0+\tau]\subset[0,T]$ put $\tilde H_a(y)=\tau H_a(t_0+\tau y)$. By (1.2),
+$t_0+\tau E\subset\{t:\operatorname{dist}(t,[t_0,t_0+\tau])\le c_1\tau\}\subset\mathcal N_\omega$ since $c_1\tau\le\omega/2$, so the
+hypotheses of Theorem 3 hold with $g_{\rm loc}=\tau h_*$. Lemma 10.5 gives $J\le12k^2\tau h_*\le j_0$ and
+$\beta\le N\tau h_*\le Nj_0/(12k^2)\le Nj_0/12$. Theorem 3 at $\delta=\rho_q/2$ bounds the error of each interval by
+$22(m+1)\frac{Nj_0}{12}\frac{4^{-q}}{q^2}<N4^{-q}$, as $(m+1)j_0<0.0014$. Unitary telescoping over the intervals gives
+$\|V-U(T,0)\|\le M_{\rm int}N4^{-q}\le\varepsilon$ for $q\ge\log_4(NM_{\rm int}/\varepsilon)$; $M_{\rm int}$ does not depend on $q$, so the
+choice of $q$ is explicit. Each interval uses $D_q=O(m^2q^2\log q\log(q+\log m))$ exponentials (Theorem 2, count), each a
+layer $e^{\mp i\tau\delta_j\beta_ig(\mu)H_{a_i}(t_0+\tau f(\mu))}$ of commuting gates on disjoint supports (depth 1), with real duration
+and real time in $[0,T]$. Finally $M_{\rm int}\le1+T[2c_1\omega^{-1}+12k^2h_*/j_0]$ and
+$12/j_0=384\,e^{9/4}(m+1)/\ln\frac32<8986\,(m+1)$. $\square$
+
+The constants are far from practical: $j_0\approx1/(749(m+1))$, so about $9000(m+1)k^2h_*T$ intervals.
 
 ---
 
