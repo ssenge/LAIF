@@ -70,9 +70,24 @@ Output in `sim/robust_out.txt`.
 ## Scope
 
 - **Assuming:** the guarantee of the truncated mean [1, Theorem 2.4], and [1, Lemmas 5.2, 5.3 and 5.4] for Proposition 2 and Corollary 3 (a).
-- **Not formalized:** the results have no Lean proof.
+- **Lean:** the scalar and algebraic steps listed in Lean; the probabilistic arguments are written proofs.
 - The model is non-adaptive, as in [1]; adaptive schemes are not covered by Proposition 2. κ(O) can be hard to compute, and any upper bound on it can be used in Theorem 1. The constant 2304π³ ≈ 7.1 · 10⁴ of [1, Lemma 5.4] makes Corollary 3 (a) an asymptotic statement: with this constant the bound of Theorem 1 is below γM only when M exceeds about 7 · 10⁴ ln(1 + 2M) ln(1/γ).
 - The simulation tests one attack, not the worst case.
+
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`).
+
+- `sphere_moment`: Π_{j<k} (2j + 1)/(M + 2j) ≤ (2k/M)^k, the bound on E[a_i^{2k}].
+- `moment_scale`, `central_moment`: Mκ√(2h/M) = κ√(2hM), and κ√(2hM) + κ ≤ 2κ√(hM) for h, M ≥ 2.
+- `gamma_power`: γ^{−1/h} ≤ e for h ≥ ln(1/γ).
+- `anticomm_square`: in any real algebra, if O_i² = 1 and the O_i anticommute pairwise, then (Σ a_i O_i)² = ‖a‖² · 1, so κ = 1 in Corollary 3 (b).
+- `anticomm_traceless`: two anticommuting matrices with O_2² = I give tr O_1 = 0.
+- `prop2_kappa`: δ ≤ κ²/M gives γ/(3√(2δ)) ≥ γ√M/(3√2 κ), the second inequality of Proposition 2.
+- `cor3a_const`: the constant of Corollary 3 (a) after multiplying the bound of [1, Lemma 5.4] by M.
+- Non-vacuity: `pauli_hyps_sat` shows that two Pauli matrices satisfy the hypotheses of `anticomm_square`, `anticomm_needed` that its conclusion fails for commuting O_1 = O_2 = 1, and `sphere_moment_strict` that the moment bound is strict for M = 1, k = 2.
+
+Not formalized: the sampling scheme and its probability statements, the truncated mean, and the indistinguishability argument of Proposition 2.
 
 ## References
 
