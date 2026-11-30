@@ -15,8 +15,9 @@ winner-take-all on n inputs with stability time ts in convergence time O(sqrt(ts
 Status: Claim (written proof below, simulation of the ideal chain up to n = 2^62 and of the network for
 n = 4096). To our knowledge this network has not been stated before.
 
-Since sqrt(log n) is below log n / (30 log log n) for large n, this hints that the conjecture of [1] for
-ts = O(1) needs a stability time that grows with n. Together with the lower bound Omega(log n) for long
+Since sqrt(ts log n) is below log n / (30 log log n) for every constant ts and large n, this hints that the
+conjecture of [1] for ts = O(1) needs a stability time that grows with n. The comparison is asymptotic: with the
+constants of the theorem below it starts at astronomically large n (log2 n of order 10^9 and more). Together with the lower bound Omega(log n) for long
 stability times ([README.md](README.md)), the convergence time of this class depends on the stability time:
 Theta(log n) for ts >= C ln n ln(2 tc + 2), and O(sqrt(ts log n)) for small ts.
 
@@ -118,7 +119,7 @@ v <= j <= i the step from j to j+1 is strong, since k_{j-1} >= Theta, and A := k
 For each such j: k_j equals A or is Bin(A, q), so k_j >= q A/2 >= q^{-2}/2 except with probability
 e^{-q^{-2}/8}; given this, k_{j+1} >= 1 except with probability e^{-q^{-1}/2}; and if k_j >= Theta, then
 k_{j+1} <= 2 q k_j except with probability e^{-q^{-2}/3}. If the last bound holds at every step, then
-k_{v+1+x} <= m (2q)^x, which is below 1 for x = ceil(L/(s-1)), so i <= v + X and there are at most X + 1
+k_{v+1+x} <= m (2q)^x, which is at most 1 for x = ceil(L/(s-1)), so i <= v + X and there are at most X + 1
 strong steps. By a union bound all three bounds hold at all these steps except with probability
 (X + 1)(e^{-4^s/8} + e^{-2^{s-1}} + e^{-4^s/3}) <= (L/3 + 3)(e^{-L^2/8} + e^{-L/2} + e^{-L^2/3}) <= 0.01
 (s >= 4, 2^s >= L and L >= 16). Then u = i + 1 has
@@ -155,25 +156,25 @@ D <= 14 + 13 sqrt(ts L). QED
 ## 4. Simulation
 
 `sim/sqrt_time.py`, part 1: the ideal chain for ts = 1 and n = 2^L, started with no firing neuron, 300 runs for
-each of six values of m between 2 and n, with s the integer nearest to sqrt(L); the largest mean time until the
-first success, against the same network with s = 1 (halving only, the mechanism of the networks with time
+each of up to nine values of m (six powers of two between 2 and n, and 8^s - 1, 8^s, 2 * 8^s around the
+threshold of a_2), with s the integer nearest to sqrt(L); the largest mean time over these m until the first
+success, against the same network with s = 1 (halving only, the mechanism of the networks with time
 O(log n)):
 
 | L = log2 n | s | two rates | halving only |
 |---|---|---|---|
-| 9 | 3 | 30.9 | 33.8 |
-| 16 | 4 | 34.6 | 52.4 |
-| 25 | 5 | 43.0 | 77.0 |
-| 36 | 6 | 47.3 | 108.6 |
-| 49 | 7 | 61.3 | 153.2 |
-| 62 | 8 | 62.2 | 193.6 |
+| 9 | 3 | 32.4 | 34.4 |
+| 16 | 4 | 44.5 | 51.7 |
+| 25 | 5 | 52.8 | 79.9 |
+| 36 | 6 | 56.0 | 109.4 |
+| 49 | 7 | 64.9 | 142.7 |
+| 62 | 8 | 72.3 | 179.6 |
 
 The times of the two-rate network stay below 12 sqrt(L), those of halving above 2.5 L (asserted). Part 2: the
-ideal chain at n = 2^60 for ts = 1, 2, 4, 8, 15 with s near sqrt(60/ts): largest mean times 60.9, 72.4, 83.1,
-125.1, 149.1, below 10 sqrt(60 ts) (asserted). Part 3 simulates the network neuron by neuron for n = 4096,
+ideal chain at n = 2^60 for ts = 1, 2, 4, 8, 15 with s near sqrt(60/ts): largest mean times 60.9, 67.8, 104.5,
+113.7, 144.7, below 10 sqrt(60 ts) (asserted). Part 3 simulates the network neuron by neuron for n = 4096,
 s = 3, ts = 1 and 4, and m = 0, 1, 2, 300, 511, 512, 2048, 4096 from random initial configurations, 60 runs
-each: every run reaches a valid output configuration that is unchanged for ts further steps, with mean times
-between 1 and 78 steps. The simulations use smaller n and s than the theorem requires.
+each: every run reaches a valid output configuration that is unchanged for ts further steps. The simulations use smaller n and s than the theorem requires.
 
 ## Use of AI
 

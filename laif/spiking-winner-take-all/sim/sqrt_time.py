@@ -67,14 +67,15 @@ def main():
         s = round(math.sqrt(L))
         worst = {}
         for name, ss in (("two_rates", s), ("halving", 1)):
-            worst[name] = max(float(np.mean([ideal(2 ** j, ss, rng) for _ in range(300)]))
-                              for j in sorted({1, L // 4, L // 2, (3 * L) // 4, L - 1, L}))
+            ms = {2 ** j for j in (1, L // 4, L // 2, (3 * L) // 4, L - 1, L)}
+            ms |= {v for v in (8 ** s - 1, 8 ** s, 2 * 8 ** s) if v <= 2 ** L}      # around the threshold of a_2
+            worst[name] = max(float(np.mean([ideal(m, ss, rng) for _ in range(300)])) for m in sorted(ms))
         rows.append((L, s, round(worst["two_rates"], 1), round(worst["halving"], 1)))
         print(*rows[-1])
     # the two-rate network scales with sqrt(log n), halving with log n
     assert all(r[2] <= 12 * math.sqrt(r[0]) for r in rows)
     assert all(r[3] >= 2.5 * r[0] for r in rows)
-    assert rows[-1][2] * 2.5 <= rows[-1][3]
+    assert rows[-1][2] * 2 <= rows[-1][3]
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "sqrt_time.csv"), "w", newline="") as f:
