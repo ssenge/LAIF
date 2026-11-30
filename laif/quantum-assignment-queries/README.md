@@ -95,9 +95,21 @@ The method uses exact means and quantiles of μ, so the theorems bound queries, 
 - `sim/scale_check.py` checks the skeleton of Theorem 2 with asserts on 144 instances (n = 6, 13, 24, 40; random, additive and chain-shaped costs; W up to 10^6): per scale, the reduced costs are non-negative with optimum at most n, the θ-rounding of a near-optimal fractional dual is feasible for every θ and reaches the optimum, at most n/C pairs of the truncated optimum are capped, and the completion needs exactly that many augmentations and ends at the optimum. Here the output of CP(C) is replaced by an exact optimum. Output: `sim/out_scale_check.txt`.
 - `sim/pipeline_check.py` runs the whole pipeline for n = 2, 3, 4 and W = 1, 7, 100, with the measure μ sampled by hit-and-run, on three cost families and two candidate orders. It asserts Lemma 1 (every raise lands in [l_a + 1, C]), the cut bound of Lemma 3, the output of Lemma 4 and the completion. Means and quantiles are Monte Carlo estimates here. Output: `sim/out_pipeline_check.txt`.
 
+## Lean
+
+The folder `lean/` holds the library `AssignQ` (Lean 4, Mathlib revision d875a8de). `axioms.txt` lists only the standard axioms for every theorem.
+
+- `AssignQ/Basic.lean`:
+  - `raise_step` and `raises_le`: Lemma 1, a raise lands in [l_a + 1, C] and below c_a, so a pair is raised at most C times.
+  - `round_feasible`: the θ-rounding of Lemma 4 keeps every integer constraint.
+  - `scale_lower`, `scale_upper`, `reduced_nonneg` and `reduced_opt_le`: the scaling step, reduced costs are non-negative and the reduced optimum is at most n.
+  - `capped_card_le`: at most n/C capped pairs.
+  - `balance_cp` and `balance_completion`: both cost terms are n^{11/6} at C = n^{2/3}.
+- `AssignQ/NonVacuity.lean`: the hypotheses of each lemma hold on a concrete instance and the bounds are attained (a raise from 0 to 1, a sequence with exactly C raises, a tight rounding, both scaling bounds, two capped pairs with n = 2, and the value 2048 < 64² of the balance at n = 64). `round_needs_integer` shows that the rounding fails for a non-integer bound.
+
 ## Not formalized
 
-All of Theorems 1 and 2 and Lemmas 1 to 5 (Claim, written proofs, checked by script). The facts [3], [5], [6] and [7] are taken from the literature.
+The log-concave measure, the cutting plane and its cut count (Lemmas 2 and 3), the linear programming step of Lemma 4, the completion (Lemma 5) and the query accounting of Theorems 1 and 2 (Claim, written proofs, checked by script). The facts [3], [5], [6] and [7] are taken from the literature.
 
 ## References
 
