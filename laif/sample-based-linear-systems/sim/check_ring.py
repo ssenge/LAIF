@@ -108,12 +108,12 @@ def check_identity_and_theorem():
         M = deficit(y, p, g)
         assert abs(M - (1 + g * g) * (1 - fid(y, p, g))) < 1e-9 * (1 + g * g), "identity"
         L = lhs(n, t, g)
-        assert L <= M + 2 * sqrt(M) / g + 1e-9, ("theorem W1", lam, n, t, L, M)
+        assert L <= M + 2 * sqrt(M) / g + 1e-9, ("Proposition 9", lam, n, t, L, M)
         worst = max(worst, L / (M + 2 * sqrt(M) / g + 1e-300))
     print("identity + Proposition 9 on 3000 random covariant channels OK, max LHS/RHS = %.3f" % worst)
 
 def check_optimum():
-    print("  lam    n      t/lam^2  gam   ring optimum   Thm W1 bound")
+    print("  lam    n      t/lam^2  gam   ring optimum   Prop 9 bound")
     for lam, n, tf in [(0.1, 4, 2.3), (0.1, 16, 2.5), (0.1, 40, 3.0), (0.1, 100, 2.3), (0.1, 200, 2.3), (0.05, 100, 1.5),
                        (0.05, 400, 1.5), (0.05, 800, 1.41), (0.14, 30, 6.0), (0.03, 600, 1.3)]:
         t = tf * lam ** 2; g = gam(t, lam); e, y = ring_opt(n, lam, t); b = lb(n, lam, t)
@@ -131,7 +131,7 @@ def check_general():
     print("covariant optimum = optimum over all channels on the ring (n = 2..5) OK")
 
 def check_corollaries():
-    # t1(lam)/lam^2 = 4/(1-2lam+sqrt(1-8lam+8lam^2))^2 is increasing; constants of Corollary W2
+    # t1(lam)/lam^2 = 4/(1-2lam+sqrt(1-8lam+8lam^2))^2 is increasing; constants of the logarithmic form of Proposition 9
     f = lambda lam: 4 / (1 - 2 * lam + sqrt(1 - 8 * lam + 8 * lam ** 2)) ** 2
     lams = np.linspace(1e-4, 0.1, 2000); v = [f(x) for x in lams]
     assert all(v[i] <= v[i + 1] for i in range(len(v) - 1))
@@ -139,7 +139,7 @@ def check_corollaries():
         t1 = f(lam0) * lam0 ** 2; assert abs(gam(t1, lam0) - 1) < 1e-9
         assert lam0 ** 2 * (1 - t1) / (4 * t1) >= c, (lam0, lam0 ** 2 * (1 - t1) / (4 * t1))
     assert 2 * (1 + sqrt(2)) ** 2 <= 11.66
-    # chain of Corollary W2 on a grid: delta >= exp(-4 n t1/(1-t1))/11.66, and the solved form
+    # chain of the logarithmic form of Proposition 9 on a grid: delta >= exp(-4 n t1/(1-t1))/11.66, and the solved form
     for lam0, c in ((0.1, 0.107), (0.05, 0.177), (0.01, 0.235)):
         for lam in np.linspace(lam0 / 50, lam0, 25):
             t1 = f(lam) * lam ** 2
