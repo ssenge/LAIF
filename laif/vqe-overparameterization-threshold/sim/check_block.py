@@ -56,6 +56,7 @@ def main(d, p, K, T=12., dt=0.01, seed=1):
           "| dh/dt rel err =", f"{worst['dh']:.1e}", "| max rel_dev/sqrt(h/4kappa) (h<.999) =", round(worst['cond'], 3))
     print('int ||A||_F =', round(pathA, 3), '<= sqrt(2 kappa) ln(4/h0) =', round(np.sqrt(2*kappa)*np.log(4/h0), 3), '| h monotone:', mono)
     if mono: assert pathA <= np.sqrt(2*kappa)*np.log(4/h0) + 0.05
+    assert worst['c'] <= 2  # Lemma 3(b) block constant
     assert worst['dh'] < 1e-3 and worst['y'] < 5*dt
 if __name__ == "__main__":
     main(int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]))

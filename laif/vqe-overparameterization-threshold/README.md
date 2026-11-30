@@ -8,9 +8,9 @@ A variational quantum eigensolver prepares ψ(θ) = U(θ)Φ on C^d and minimizes
 
 U(θ) = U_p e^{−iθ_p H} ⋯ U_1 e^{−iθ_1 H} U_0,
 
-with U_0, …, U_p independent Haar-random unitaries and a fixed traceless Hermitian generator H. Training is gradient flow θ' = −η ∇L(θ) with η = 1/(pZ), Z = tr H²/(d² − 1). Write g = λ_2 − λ_1 for the spectral gap, κ = (λ_d − λ_1)/g for the spectral ratio, and ρ = ‖H‖²/(dZ). The generator is a free choice, and ρ is close to 1 for H with eigenvalues ±1.
+with U_0, …, U_p independent Haar-random unitaries and a fixed nonzero traceless Hermitian generator H. Training is gradient flow θ' = −η ∇L(θ) with η = 1/(pZ), Z = tr H²/(d² − 1). Write g = λ_2 − λ_1 for the spectral gap, κ = (λ_d − λ_1)/g for the spectral ratio, and ρ = ‖H‖²/(dZ). The generator is a free choice, and ρ is close to 1 for H with eigenvalues ±1.
 
-It was shown in [1, Theorem 3.6] that p = O(κ⁴ d⁴ Z^{−3} log d) parameters suffice for convergence to the ground state with constant probability. For ‖H‖ = 1 this threshold is at least of order κ⁴ d⁷ log d. Whether the threshold is tight, and how it compares with a lower bound, is left open in [1, Section 1.4].
+It was shown in [1, Theorem 3.6] that p = O(κ⁴ d⁴ Z^{−3} log d) parameters suffice for convergence to the ground state with constant probability. Its proof normalizes ‖H‖ = 1, and in this normalization Z ≤ d/(d² − 1), so the threshold is at least of order κ⁴ d⁷ log d; written in the scale-invariant quantity ρ it reads κ⁴ ρ³ d⁷ log d. Whether the threshold is tight, and how it compares with a lower bound, is left open in [1, Section 1.4].
 
 ## Result
 
@@ -18,7 +18,7 @@ It was shown in [1, Theorem 3.6] that p = O(κ⁴ d⁴ Z^{−3} log d) parameter
 
 p ≥ C K ρ² (κd/c) (d + ln(K/β)),
 
-which is p = O(ρ^{5/2} κ² d³ log d) for constant c and β. Fix any initial parameters θ(0). With probability at least 1 − c − β over U_0, …, U_p, the overlap h(t) = |⟨ψ(t)|Ψ*⟩|² is nondecreasing, and
+which is p = O(ρ^{5/2} κ² d² (d + log κ) log d) for constant c and β, and O(ρ^{5/2} κ² d³ log d) when log κ ≤ d. Fix any initial parameters θ(0). With probability at least 1 − c − β over U_0, …, U_p, the overlap h(t) = |⟨ψ(t)|Ψ*⟩|² is nondecreasing, and
 
 1 − h(t) ≤ (d/c) e^{−g t} for all t ≥ 0.
 
@@ -28,7 +28,7 @@ So error ε is reached at time ln(d/(cε))/g, and the parameter count does not d
 
 | Quantity | Previous best bound | This folder |
 |---|---|---|
-| Parameters sufficient for convergence, ‖H‖ = 1 | O(κ⁴ d⁴ Z^{−3} log d) [1], at least of order κ⁴ d⁷ log d | O(ρ^{5/2} κ² d³ log d) (Theorem 1) |
+| Parameters sufficient for convergence | O(κ⁴ d⁴ Z^{−3} log d) [1] with ‖H‖ = 1, that is κ⁴ ρ³ d⁷ log d | O(ρ^{5/2} κ² d² (d + log κ) log d) (Theorem 1) |
 | Time to error ε | O((log d / g) log(1/ε)) [1] | ln(d/(cε))/g |
 | Parameters necessary for exact convergence, periodic H | none stated in [1] | p ≥ 2d − 2 (Proposition 2) |
 
@@ -54,7 +54,7 @@ Here 2h(L − λ_1) is the Riemannian gradient flow on the sphere. The frames mo
 
 ## Scope
 
-Claim: the proof is written, not formalized. The concentration of the Haar measure on the unitary group and the covering bound for low-rank matrices are classical and enter with absolute constants. The model is the one of [1]: gradient flow on the partially trainable ansatz with Haar-random fixed layers and a fixed initial θ(0). Proposition 2 concerns exact convergence for periodic generators.
+Claim: the proof is written, not formalized. The concentration of the Haar measure on the unitary group and the covering bound for low-rank matrices are classical and enter with absolute constants. The model is the one of [1]: gradient flow on the partially trainable ansatz with Haar-random fixed layers and a fixed initial θ(0). Proposition 2 concerns exact convergence for periodic generators; approximate convergence to a fixed fidelity below 1 can occur with fewer parameters.
 
 ## References
 
