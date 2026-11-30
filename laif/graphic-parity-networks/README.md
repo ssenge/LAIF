@@ -36,6 +36,20 @@ All 15 edges of W appear, and the last six gates, together with gate 9, restore 
 | 5 | 21 | 16 |
 | 6 | 112 | 69 |
 
+**Proposition (a second counterexample).** Let G_{a,b} be K_{a,b} together with a vertex adjacent to all a + b others. For a, b ≥ 3, G_{a,b} is not a perfect cancellation graph, and G_{3,4} (n = 8, m = 19) is perpane. So G_{3,4} is a counterexample to Conjecture 1 of [1] that is biconnected and not obtained from W by gluing.
+
+*No perfect cancellation ordering.* The argument for W applies: G_{a,b} is biconnected; if the first vertex v of σ is not the apex, its later neighbours contain the apex and at least three pairwise non-adjacent vertices of the other side, a star with no Hamiltonian path; so v is the apex, and the second vertex has at least three pairwise non-adjacent later neighbours.
+
+*Perfect network for G_{3,4}* (sides {0, 1, 2} and {3, 4, 5, 6}, apex 7). The 26 = m + n − 1 gates (control, target)
+
+(0,3) (0,7) (1,4) (5,1) (0,5) (6,2) (0,6) (7,3) (7,5) (5,1) (1,4) (7,6) (6,2) (1,6) (2,5) (3,1) (2,3) (4,2) (7,4) (0,4) (0,7) (4,2) (2,3) (2,5) (3,1) (1,6)
+
+produce, on their target wires, the terms
+
+{0,3} {0,7} {1,4} {1,5} {0,5} {2,6} {0,6} {3,7} {5,7} {1,7} {4,7} {6,7} {2,7} {1,6} {2,5} {1,3} {2,3} {2,4} {0,4} {4} {7} {2} {3} {5} {1} {6}.
+
+All 19 edges appear, every wire returns to its input, and every term is a singleton or a pair.
+
 ## Method
 
 A perfect network has exactly m gates whose new term is a pair, one for each edge, and exactly n − 1 other gates [1, Lemma 2.2]. Applying the same lemma to the inverse network [1, Prop. 2.1] gives exactly n − 1 gates whose target term before the gate is not a pair. The search runs over the wire contents (rows of an invertible matrix over F_2) and the set of edges produced so far, under both budgets. It prunes states in which more wires differ from their input than non-pair outputs are left, merges repeated states, and keeps adjacent commuting gates in sorted order. Every network that the search returns is replayed and checked in Python. Perfect cancellation orderings are tested by brute force over all orderings, and by an incremental backtracking test that agrees with it on all connected graphs with at most 6 vertices.
@@ -54,11 +68,12 @@ Build: `cd lean && lake exe cache get && lake build GraphicParity GraphicParity.
 
 ## Scope
 
-The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W and the corollary. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
+The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The proposition is checked by the script `sim/k1_k34.py` and is not formalized in Lean. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
 
 ## Files
 
 - `sim/counterexample.py`: plain Python, no dependencies. Replays the 21 gates and checks all 5040 orderings of W, and checks the corollary for W with a path of 1 or 2 vertices attached (all orderings). `python3 sim/counterexample.py`
+- `sim/k1_k34.py`: plain Python, no dependencies. Replays the 26 gates for G_{3,4} and checks all 40320 orderings. `python3 sim/k1_k34.py`
 - `sim/gpn.c`: exhaustive search for perfect networks. Input lines `n m u1 v1 ...`. Mode argument: 1 = only singleton and pair terms (C1), 2 = wire t always holds x_t (C3), 4 = some wire is never a control (C2), 8 = some wire is never a target. Build with `cc -O2 -o sim/gpn_c sim/gpn.c`.
 - `sim/gpn.py`: replay check of a network, and the two tests for perfect cancellation orderings.
 - `sim/gpn_run.py n`: perpane against perfect cancellation on all connected graphs with n vertices (networkx graph atlas).
