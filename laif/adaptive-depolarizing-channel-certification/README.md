@@ -1,6 +1,6 @@
 # Adaptive certification of the completely depolarizing channel needs Ω(d_in² d_out^{3/2}/ε²) channel uses
 
-26 November 2026. Status: **Claim** (written proof below; the identities used in it are checked by script).
+26 November 2026. Status: **Claim** (written proof below; the identities used in it are checked by script, and the scalar steps are checked in Lean).
 
 ## Problem
 
@@ -323,6 +323,22 @@ Carlo; `sim/tcopy_purity_sdp.py` computes the semidefinite relaxation of the lar
 `sim/constants_iv.py` recomputes the final bounds of Theorems 1 to 3 in interval arithmetic with outward rounding
 and asserts them (output in `sim/out_constants_iv.txt`).
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`). There d = q⁴, so √d = q² and d^{1/4} = q, with δ = 10⁻⁵, B = δq⁶/ε², A = q⁷/ε, q ≥ 10 and 0 < ε ≤ 1/10.
+
+- `instance_far`, `choi_pos`, `PU_bound`: if |g_k| ≤ 5 and Σ g_k² ≥ d/2, then Σ|g_k| ≥ d/10 and ε ≤ 10ε Σ|g_k|/d; the Choi matrix stays above I/(2d); and P(U^c) ≤ 5e^{−1.13d} with √(5e^{−1.13d}) ≤ 3e^{−0.56d}.
+- `lemma2_ratio`, `cond3`, `lemma3_exps`, `eta_small`: d²B/A² = δ; 4ε²(2B + 2A)/d² ≤ 1/2; 8ε²(2A)²/d³ = 32√d, 4ε²(B + 1)/d ≤ 4.2δ√d and ε²B/d = δ√d; and 6e^{−0.56d + 8.1√d} ≤ 10⁻⁴.
+- `lemma4_size`, `lemma4_const`: 100(D + 2) ≤ A/d for D ≤ ln(4 + d^{1/4}) + 1, and 10.2 + 5e^{−0.28d + 8.2√d} ≤ 11.
+- `lemma5_identities`, `lemma5_contraction`, `xi_rec`, `xi_final`: 3.1·11ε√dB/A = 34.1δd^{1/4}; the contraction factor 2.02εd^{−1/4} + 6.2δ ≤ 1/e; the recursion ξ_{a+1} ≤ 1.01A + ξ_a/e gives ξ_a ≤ 1.6A + e^{−a}ξ₀; and 1.6A + e^{−D}(2.2 + 35δd^{1/4})A ≤ 3A for D ≥ ln(4 + d^{1/4}).
+- `thm2_tv`: 9ε⁴A²·2B/d⁵ = 18δ, e^{18δ} − 1 ≤ 19δ, and s + |η| + 16δ + 19δ/s² ≤ 0.109 at s = 0.0724.
+- `haar_fourth`, `thm1_count`: (tr ρ² + 1)/(m(m + 1)) ≤ 2/m², the total 0.218 + 2n/(m²B) < 1/3 for n ≤ 0.05m²B, and the constant 5·10⁻⁹.
+- `tail_union`, `tail_moment`, `log_d_ge`, `thm3_count`: the two tails give 3e^{−0.193x}, √(24/m⁴ · 3e^{−0.193x}) ≤ 9e^{−x/11}/m², ln d ≥ 9.155 for d ≥ 10⁴, and the counts 6.21 ln d and 0.218 + 0.093 < 1/3 of Theorem 3.
+- `exp_quad`, `thm4_count`: e^x − 1 − x ≤ 0.51x² for 0 ≤ x ≤ 0.04, 2(0.51·25)² ≤ 330, √(165ε₀⁴t³n) ≤ 0.029 for n ≤ 10⁻⁵d^{3/2}/(ε₀²t) and ε₀td^{3/4} ≤ 0.7, and 5ε₀t ≤ 3.5·10⁻³.
+- Non-vacuity: `params_sat` and `thm4_hyps_sat` give parameters that satisfy the hypotheses (q = 10, ε = 1/10, and n at the threshold of Theorem 4), and `instance_can_fail` shows that the one-norm bound fails without Σ g_k² ≥ d/2.
+
+Not formalized: the reduction to deterministic trees and rank-one measurements, the Gaussian covariance and Isserlis formula of Lemma 1, the martingale and maximal inequalities of Lemma 2, the Cauchy-Schwarz and Hölder steps of Lemmas 3 and 4, the supermartingale of Theorem 2, the Haar and Gaussian tail estimates of Theorem 3, the first-order reduction of Theorem 4, and Theorem 5.
+
 ## Scope
 
 - Theorem 4 holds for ε ≤ 0.07 t^{−1} d^{−3/4} and has a factor 1/t that the upper bound does not have.
@@ -331,7 +347,7 @@ and asserts them (output in `sim/out_constants_iv.txt`).
 - Theorem 3 has a factor ln d_out that Theorem 1 does not have; it comes from the outcomes with large weight in
   the ancilla-assisted case.
 - The constants are far from optimal.
-- Not formalized in Lean.
+- Only the scalar steps are formalized in Lean (see Lean).
 
 ## References
 
