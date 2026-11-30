@@ -26,6 +26,8 @@ queries on every graph, without knowing d̄. Given a number D ≥ d̄, the same 
 
 For d̄ = O(1) and constant ε, Theorem 5 uses Õ(√n) queries, which matches Theorem 1 up to logarithmic factors. Classical algorithms need Ω(n/(αε)) queries on the same hard graphs (proof of Theorem 1).
 
+**Corollary (classical queries).** The query count of Lemma 5.1 (see Method) holds for the classical estimator of [1] itself. It gives a classical (2, εn)-approximation with an expected O(n log³(n/ε)/ε²) matrix queries, compared with Õ(n/ε³) in [1]. This bounds queries, not running time. Against it, the quantum gain of Theorem 5 is the factor √(d̄/n) for d̄ ≥ ε², up to logarithmic factors.
+
 ## Method
 
 The quantum algorithms simulate the classical estimator of [1] (Algorithm 5 of [1] on its padded graph in the matrix model, and the list-model estimator of [1]).
@@ -48,7 +50,7 @@ From [1]: Lemma 3.8 (the expected number of edge-oracle calls per edge, summed o
 - [sim/per_start_G.py](sim/per_start_G.py) tries 10 graph families with skewed degrees. The mean number of edge answers per start vertex is at most 1.36(d̄ + 1).
 - The 2-switch gadget of Theorem 2 is checked for simplicity, list symmetry and fixed degrees in matching_test.py.
 
-**Not formalized:** all theorems are Claims. Theorem 5 bounds queries, not running time.
+**Not formalized:** all theorems and the corollary are Claims. Theorem 5 bounds queries, not running time.
 
 ## References
 

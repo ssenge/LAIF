@@ -219,7 +219,9 @@ number of edge-oracle calls of VO(v, π) is T(v, π) = Σ_e Q(e, v, π) [1, Obse
 
 - **(P1) [1, Lemma 3.8].** There is an absolute constant c₁ such that for every simple graph on
   N ≥ 2 vertices and every edge e, E_π[Q(e, π)] ≤ c₁ ln N, for π uniform. The value of c₁ is not
-  given numerically in [1]; the algorithm of Theorem 4 uses it as a fixed parameter.
+  given numerically in [1]; the algorithms of Theorem 4 and of the variant of Theorem 5 with a given
+  D use it as a fixed parameter, and their correctness requires it to be at least the constant of
+  [1, Lemma 3.8]. The main form of Theorem 5 does not use c₁.
 - **(P2) [1, Appendix A, Algorithms 6 to 8].** The local implementation 𝒪(v, r) of VO with random
   bits r. Every edge gets a rank in [0,1). With a power of two Δ' ≥ Δ the levels are
   I_0 = [0, 1/Δ') and I_k = [2^{k−1}/Δ', 2^k/Δ') for 1 ≤ k ≤ log₂Δ', and s_k is the left end of
@@ -241,10 +243,11 @@ number of edge-oracle calls of VO(v, π) is T(v, π) = Σ_e Q(e, v, π) [1, Obse
   hold its pendant vertices. Degrees in H are n, n + s and 1 and do not depend on G, and every
   list query to H costs at most one matrix query to G [1, Observation 5.1]. H is simple and has
   N_H = 2n + ns vertices.
-- **(P4) [1, Algorithm 5 and Lemma 5.4].** For ε ≥ 1/n: sample k = 384 ln n/ε² start vertices
+- **(P4) [1, Algorithm 5 and Lemma 5.4].** For ε ≥ 1/n: sample k = ⌈384 ln n/ε²⌉ start vertices
   uniformly from V₁ (with fresh random bits for each run), run 𝒪 on H from each, let f be the
   fraction matched to a vertex of V₁, and output μ̃ = fn/2 − εn/2 and ν̃ = fn + εn/2. With
-  probability at least 1 − 2n⁻⁴ these are (2, εn)-approximations of μ(G) and ν(G).
+  probability at least 1 − 2n⁻⁴ these are (2, εn)-approximations of μ(G) and ν(G). The concentration
+  step fn ∈ 2E|M₁| ± εn/4 also follows from Hoeffding's inequality, for every value of E|M₁|.
 
 **(P5) Maximal matchings.** Every maximal matching M has μ/2 ≤ |M| ≤ μ and ν ≤ 2|M| ≤ 2ν (its
 vertices cover all edges, and every cover vertex covers at most one edge of M). For each fixed v
@@ -285,7 +288,10 @@ slots in Z is Σ_k Pr[level k exposed at u] · p_k |Z|, and E[N_u] = E[N̄_u] wi
 N̄_u := Σ_{k exposed at u} p_k deg_F(u). This gives (3).
 
 (2) Write d = deg_F(u), μ_k = d s_k for k ≥ 1, and D_k for the number of edges of u with rank
-below s_k; D_k is binomial with mean μ_k, because the ranks are independent and uniform (P2). We
+below s_k; here the ranks are those of the completed process, in which every vertex continues to expose
+  its slots after the run, so that all ranks are defined; they are independent and uniform (P2), and
+  D_k is binomial with mean μ_k. The argument below uses only the law of each D_k and a sum over all
+  levels, never a conditioning on K. We
 have p_0 d = d/Δ' ≤ 1, and for k ≥ 1, s_k ≤ 1/2 and |I_k| = s_k, so p_k d ≤ 2μ_k. Let K be the
 number of levels exposed at u. If K ≥ 1 then j_u ≥ 1. If K ≥ 2, level K − 1 ≥ 1 was exposed by a
 call lowest(u, i) with i ≤ j_u while only D_{K−1} edges below s_{K−1} were known, so
@@ -384,9 +390,9 @@ degree of G. The algorithm is not given d̄. If a number D ≥ d̄ is given, it 
 fixed number of O((√(nD)/ε² + √n/ε) · log⁴(n/ε)) queries, with success probability still at least
 2/3.
 
-For d̄ = O(1) the bound is Õ(√n/ε), and Theorem 1 gives Ω(√(n/ε)): the dependence on n is tight up
-to logarithmic factors. For every graph the bound is at most Õ(n/ε²). The improvement over the
-Õ(n/ε³) of [1, Theorem 1.4] is largest for sparse graphs.
+For d̄ = O(1) the bound is Õ(√n/ε²), and for d̄ = O(ε²) it is Õ(√n/ε). Theorem 1 gives Ω(√(n/ε)), so
+the dependence on n is tight up to logarithmic factors. For every graph the bound is at most
+Õ(n/ε²).
 
 *The classical algorithm 𝒞.* 𝒞 is the algorithm of (P4), with 𝒪 run on H with Δ' = 2^{⌈log₂ N_H⌉},
 seen as an algorithm with binary queries to A through (P3); degree queries to H are free, and
@@ -440,6 +446,12 @@ With deg_H(x₁) = n and deg_H(x₂) = n + s, each x contributes at most L/n + 2
 E[T_run], and deg_G(x) · (L/n² + 2Lc₁ ln N_H/n + 2t/n) to E[G_run]. Summing over x ∈ V and using
 Σ_x deg_G(x) = n d̄ gives the bounds. Finally N_H = 2n + n⌈10n/ε⌉ ≤ 13n²/ε, so
 ln N_H = O(log(n/ε)). ∎
+
+**Remark (classical queries).** Lemma 5.1 is a statement about the classical algorithm 𝒞. With
+k = O(log n/ε²) runs it gives a classical algorithm with an expected O(n log³(n/ε)/ε²) matrix queries
+for a (2, εn)-approximation, compared with Õ(n/ε³) in [1, Theorem 1.4]. This concerns queries only:
+the pendant slots of H cost no queries but do cost time. The quantum gain of Theorem 5 over this
+classical bound is the factor √(d̄/n) for d̄ ≥ ε², up to logarithmic factors.
 
 *Remark.* Theorem 5 is a query bound. The algorithm carries out the classical computation of 𝒞
 along the simulated path (remark after Lemma E), so it does not reduce the running time.
