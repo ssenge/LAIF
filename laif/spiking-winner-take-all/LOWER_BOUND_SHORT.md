@@ -14,7 +14,7 @@ identical outputs; the other rows hold for all simple networks in the sense of [
 | Quantity | Previous best bound | Here |
 |---|---|---|
 | Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so, given the upper bound of [SQRT_TIME.md](SQRT_TIME.md), Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
-| Two auxiliary neurons of any type and any wiring among them, simple outputs | in the related model of [2] (inhibitors fire after the outputs within a round; identical outputs, inhibitors not connected to each other; expected time): Omega(log n / log log n) | lower bound c (ln n / ln ln n)^{1/3}, and c sqrt(ln n / ln ln n) when the second largest survival probability among the three patterns other than the best starting one is at least 1/(3 tc) (Section 7, identical outputs) |
+| Two auxiliary neurons of any type and any wiring among them, simple outputs | in the related model of [2] (inhibitors fire after the outputs within a round; identical outputs, inhibitors not connected to each other; expected time): Omega(log n / log log n) | lower bound c (ln n / ln ln n)^{1/3}, and c sqrt(ln n / ln ln n) when the second largest survival probability among the three patterns other than a pattern with the largest start probability is at least 1/(3 tc) (Section 7, identical outputs) |
 | One auxiliary neuron, simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]); n^{Omega(1)} in the related model of [2] | lower bound c ln n / ln ln n for every ts >= 1 |
 | A auxiliary neurons of any type and wiring, simple outputs, A fixed | in the related model of [2], under the same restrictions: Omega(log log n / log A), with networks of expected time O(A log^{1/A} n) | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
 
@@ -332,8 +332,8 @@ the bound on the probability of a valid configuration (1/4 in total). QED
 ## 7. Two auxiliary neurons: the middle survival probability
 
 Theorem 2 gives the exponent 1/3 for every wiring. The next statements show that the exponent 1/2 holds unless
-two of the three patterns other than P° thin very strongly, and that only P° may start outputs with a
-probability that is not very small. They assume (O) and two auxiliary neurons of any type with any wiring, as
+two of the three patterns other than P° thin very strongly, and that in a network with tc below c sqrt(ln n / ln ln n) only P° may start outputs
+with a probability that is not very small. They assume (O) and two auxiliary neurons of any type with any wiring, as
 Theorem 2 does.
 
 **Lemma 8 (covering form of Lemma 3).** Let M be a finite set of positive reals such that { ln mu : mu in M }
@@ -364,7 +364,7 @@ which is covered by at most (T - 1) x_2 / l + 1 intervals of length l := 10 ln(T
 with w = l and N <= 4T ((T - 1) x_2 / l + 1), and ln(2 kappa Lambda/eps) <= l by Proposition 4. Hence
 (ln n)/2 - ln 2 <= 2 l N <= 8 T (T - 1) x_2 + 8 T l. QED
 
-The network of [SQRT_TIME.md](SQRT_TIME.md) has a_(1) close to 1 and a_(2) = 1/2 at ts = 1, so for it the
+The network of [SQRT_TIME.md](SQRT_TIME.md) has a_(1) close to 1 and a_(2) = 1 - 1/(2 ts) >= 1/2, so for it the
 bound is sqrt(ln n / ln ln n) up to a constant, without (I) and (S).
 
 **Theorem 10 (a second pattern that starts outputs).** Let P* != P° be a pattern with beta := b_{P*} > 0. If
@@ -399,8 +399,8 @@ f(z + w + c° - delta_2) < f(z + c°) and the monotonicity of f we get w < delta
 a_{P_3} <= f(z + c° - delta_1) = b_{P_1}. (iii) is Theorem 10 with P* = P_w, together with (ii); for
 b_{P_w} = 0 there is nothing to show. QED
 
-So in such a network a step with the weakest thinning pattern also starts about m a_{P_3} new outputs when m
-inputs fire, whatever the types of the two auxiliary neurons and the edges between them.
+So in such a network a step with the weakest thinning pattern also starts, in expectation, at least a_{P_3}
+times the number of silent outputs with firing input, whatever the types of the two auxiliary neurons and the edges between them.
 
 ## 8. Scope
 
@@ -409,7 +409,7 @@ inputs fire, whatever the types of the two auxiliary neurons and the edges betwe
 - Theorem 1 is stated for two inhibitors. For excitatory or mixed auxiliary neurons Theorem 2 applies.
 - Outputs are simple in all statements: an output has incoming edges from its own input, from itself and from
   the auxiliary neurons only. Networks with other edges into the outputs are not covered.
-- Whether the exponent 1/3 of Theorem 2 is attained by a network with edges between the auxiliary neurons is
+- Whether the exponent 1/3 of Theorem 2 is attained by a network outside (I) and (S) is
   not settled here, nor is the factor (log log n)^{3/2} in Theorem 1. Section 7 states what such a network
   has to look like.
 - Section 7 is stated for identical outputs.
