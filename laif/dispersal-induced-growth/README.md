@@ -14,15 +14,16 @@ profiles, the growth region in the plane of the dispersal rate m and the frequen
 {ω < ω_c(m)} [2], and the shape of the curve ω_c was raised as a question there.
 
 For system (38) the upper limit of Λ, which decides whether dispersal-induced growth occurs, was stated as an open
-problem in [3], and the large-period asymptotics without the hypothesis on the averaged flows were stated as an
-open question in [1].
+problem in [3], and the large-period asymptotics without a stability hypothesis on the Perron vectors of the frozen seasons were
+stated as an open question in [1], for piecewise-continuous seasons. Theorem B settles the case of piecewise-constant
+seasons.
 
 ## Results
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2; the upper limit of Λ stated as open in [3] | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: the itinerary count of Corollary A (no two consecutive favourable seasons give at most n(a + b)/2). Claim: the analytic step from itineraries to Λ. Numerical: random systems with 2 to 4 patches and seasons |
-| Thm B | Growth rate for a long period, any migration graph | Limits under a hypothesis on the averaged flows [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
+| Thm B | Growth rate for a long period, any migration graph | Limits under a stability hypothesis on the Perron vectors of the frozen seasons [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
 
@@ -54,9 +55,10 @@ lim_{T→∞} Λ(m, T) = μ(V),  |Λ(m, T) − μ(V)| = O(log T / T).
 *Proof sketch.* The entries of exp(s A_k) are between c e^{s w(j,i)} and C (1 + s)^{n−1} e^{s w(j,i)}. Products of
 nonnegative matrices have no cancellation, so the entries of Φ(T) are e^{T V(j,i)} up to polynomial factors, and the
 spectral radius of a nonnegative n × n matrix lies between the maximal geometric cycle mean of its entries and n
-times it. ∎
+times it. These are classical facts on reducible nonnegative matrices and on max-plus asymptotics of Perron roots
+[4, 5]; their combination gives the limit without any hypothesis on the seasons. ∎
 
-**Corollary B.** For system (38), lim Λ = (a + b)/2. For system (39), lim Λ = max((a + b − m)/2, b): a lineage
+**Corollary B.** For system (38) with a ≥ b, lim Λ = (a + b)/2. For system (39), lim Λ = max((a + b − m)/2, b): a lineage
 either stays through a favourable season, at rate a − m, and then has rate b, or leaves the favourable patch at
 once and keeps rate b. For system (41), lim Λ = max(a − m, b).
 
@@ -122,3 +124,5 @@ proofs, to write the scripts, and to draft the text.
 2. G. Katriel. Dispersal-induced growth in a time-periodic environment. J. Math. Biol. (2022). arXiv:2104.01589.
 3. M. Benaïm, C. Lobry, T. Sari, E. Strickler. When can a population spreading across sink habitats persist?
    arXiv:2311.04706 (2023).
+4. S. Friedland. Limit eigenvalues of nonnegative matrices. Linear Algebra Appl. (1986).
+5. M. Akian, R. Bapat, S. Gaubert. Max-plus algebra. In: Handbook of Linear Algebra. Chapman & Hall/CRC (2007).
