@@ -1,4 +1,5 @@
 import SsspFlow.ExactSize
+import SsspFlow.ExactDist
 
 /-!
 # The flows of the passes are st-flows of the network
@@ -239,5 +240,125 @@ theorem triPath_stFlow :
   refine ⟨h1, fun ⟨f, hf, hle⟩ => ?_⟩
   have := h2 f 7 hf hle
   omega
+
+end SsspFlow.Congest
+
+namespace SsspFlow.FlowScaling
+
+variable {Dart F : Type*} (G : Plane Dart F)
+
+/-- Potentials telescope along a chain. -/
+theorem Plane.chain_tele (Φ : F → ℤ) {Q : List Dart} {x y : F} (hQ : G.Chain Q x y) :
+    (Q.map fun e => Φ (G.rgt e) - Φ (G.lft e)).sum = Φ x - Φ y := by
+  have e : ∀ L : List Dart,
+      (L.map fun e => Φ (G.lft e) - Φ (G.rgt e)).sum = -(L.map fun e => Φ (G.rgt e) - Φ (G.lft e)).sum := by
+    intro L
+    induction L with
+    | nil => simp
+    | cons q L ih =>
+      simp only [List.map_cons, List.sum_cons, ih]
+      ring
+  have a := G.chain_le Φ (fun e => Φ (G.lft e) - Φ (G.rgt e)) Q x y hQ fun e _ => le_rfl
+  have b := G.chain_le (fun z => -Φ z) (fun e => Φ (G.rgt e) - Φ (G.lft e)) Q x y hQ fun e _ => by linarith
+  rw [e Q] at a
+  linarith
+
+/-- The reduced lengths along a chain: `S` times the lengths `c - σ λ`, the potential difference, and `S λ - β`
+per dart. -/
+theorem Plane.red_sum (S lam β : ℤ) (c : Dart → ℤ) (Φ : F → ℤ) (Q : List Dart) :
+    (Q.map (G.red S lam β c Φ)).sum = S * (Q.map fun e => c e - G.σ e * lam).sum +
+      (Q.map fun e => Φ (G.rgt e) - Φ (G.lft e)).sum + (S * lam - β) * Q.length := by
+  induction Q with
+  | nil => simp
+  | cons e Q ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, ih, Plane.red]
+    push_cast
+    ring
+
+/-- **Part 3 of the Exactness Lemma.** Under `Plane.Exact` with `S > 0` and `M` above the number of darts, if every
+face is reached from `f₀` by a chain, then the floor potential `π x = ⌊(dist_r(f₀, x) - Φ f₀ + Φ x) / S⌋`, with
+`dist_r` the least reduced length of a chain, is the distance from `f₀` for the lengths `ℓ = c - σ λ`: no chain
+from `f₀` to `x` is shorter than `π x` in `ℓ`, and one has length exactly `π x`. -/
+theorem Plane.Exact.floor_dist [Fintype Dart] [DecidableEq Dart] {c : Dart → ℤ} {lam : ℤ} {M : ℕ} {S β : ℤ}
+    {Φ : F → ℤ} (hex : G.Exact c lam M S β Φ) (hS : 0 < S) (hM : Fintype.card Dart < M) (f₀ : F)
+    (hreach : ∀ x, ∃ Q, G.Chain Q f₀ x) :
+    (∀ x Q, G.Chain Q f₀ x →
+      (G.all.least (G.red S lam β c Φ) f₀ x - Φ f₀ + Φ x) / S ≤ (Q.map fun e => c e - G.σ e * lam).sum) ∧
+    ∀ x, ∃ Q, G.Chain Q f₀ x ∧
+      (Q.map fun e => c e - G.σ e * lam).sum = (G.all.least (G.red S lam β c Φ) f₀ x - Φ f₀ + Φ x) / S := by
+  classical
+  have h1 : (β + S - 1) / S = lam := by
+    unfold Plane.Exact at hex
+    exact hex.1.1
+  obtain ⟨hnn, -, hfl⟩ := Plane.Exact.flow_least G hex hM f₀ hreach
+  set π : F → ℤ := fun x => (G.all.least (G.red S lam β c Φ) f₀ x - Φ f₀ + Φ x) / S with hπ
+  have hC : ∀ e, G.all.σ e = 0 → 0 ≤ G.red S lam β c Φ e := fun e _ => hnn e
+  have hnil : G.all.GChain f₀ f₀ [] := (G.all_gchain _ _ _).2 ((G.chain_nil _ _).2 rfl)
+  have h0 : π f₀ = 0 := by
+    have a := (G.all.least_spec hC hnil).2
+    have b := G.all.least_nonneg (G.red S lam β c Φ) f₀ f₀
+    simp only [List.map_nil, List.sum_nil] at a
+    simp only [hπ]
+    rw [show G.all.least (G.red S lam β c Φ) f₀ f₀ = 0 by omega]
+    simp
+  have hup : ∀ x Q, G.Chain Q f₀ x → π x ≤ (Q.map fun e => c e - G.σ e * lam).sum := fun x Q hQ => by
+    have := G.chain_le π (fun e => c e - G.σ e * lam) Q f₀ x hQ fun e _ => by
+      have := hfl e
+      show π (G.lft e) - π (G.rgt e) ≤ c e - G.σ e * lam
+      unfold flow at this
+      linarith
+    rw [h0] at this
+    linarith
+  refine ⟨hup, fun x => ?_⟩
+  obtain ⟨Q₀, hQ₀⟩ := hreach x
+  obtain ⟨⟨Q, hQ, hs⟩, -⟩ := G.all.least_spec hC ((G.all_gchain _ _ _).2 hQ₀)
+  have hQc := (G.all_gchain _ _ _).1 hQ
+  have hp : 0 ≤ S * lam - β := by
+    have a : (β + S - 1) % S = (β + S - 1) - S * ((β + S - 1) / S) := Int.emod_def _ _
+    have b := Int.emod_lt_of_pos (β + S - 1) hS
+    rw [h1] at a
+    linarith
+  have hnum : G.all.least (G.red S lam β c Φ) f₀ x - Φ f₀ + Φ x =
+      S * (Q.map fun e => c e - G.σ e * lam).sum + (S * lam - β) * Q.length := by
+    rw [← hs, G.red_sum, G.chain_tele Φ hQc]
+    ring
+  refine ⟨Q, hQc, le_antisymm ?_ (hup x Q hQc)⟩
+  show _ ≤ π x
+  simp only [hπ]
+  rw [hnum, Int.le_ediv_iff_mul_le hS]
+  have : 0 ≤ (S * lam - β) * (Q.length : ℤ) := mul_nonneg hp (by positivity)
+  linarith
+
+end SsspFlow.FlowScaling
+
+namespace SsspFlow.Congest
+
+open FlowScaling
+
+variable {V : Type} [Fintype V] [DecidableEq V] {N : Net V}
+
+/-- On a connected network every face of the dual map is reached from any face by a chain of `R.plane`. -/
+theorem Net.RPath.reach (R : N.RPath) (hcon : N.toRot.Connected) (u x : N.toRot.dual.Vertex) :
+    ∃ Q, R.plane.Chain Q u x := by
+  obtain ⟨Q, hQ⟩ := ((N.toRot.dual.connected_iff).1 (N.toRot.connected_dual.2 hcon)).2 u x
+  exact ⟨Q, (N.chain_iff_isWalk R.sig R.sig_symm Q u x).2 hQ⟩
+
+/-- **Part 3 of the Exactness Lemma holds on an instance.** On the triangle with the path `0, 1, 2`, capacity `3`
+on every dart and three passes with the bounds `9 d`, `Exact` holds with the flow value `6` and `M = 10`, and for
+every face `f₀` the floor potentials are the distances from `f₀` for the lengths `3 - 6 σ`: no chain is shorter, and
+one chain attains them. -/
+theorem triPath_floor_dist :
+    ∃ (C : ℕ → triNet.G.Dart → ℤ) (ψ : ℕ → triNet.toRot.dual.Vertex → ℤ) (J : ℕ → ℤ),
+      let Φ := phiS (fillS triPath.portals (triPath.portals_nonempty (by decide)) ψ
+        fun i => triPath.plane.least (C i)) 3
+      let π := fun f₀ x => (triPath.plane.all.least (triPath.plane.red (9 ^ 3) 6 (betaS J 3) (fun _ => 3) Φ) f₀ x -
+        Φ f₀ + Φ x) / 9 ^ 3
+      triPath.plane.Passes triPath.portals (triPath.portals_nonempty (by decide)) 3 (fun _ => 3)
+        (fun X u v => 9 * triPath.plane.least X u v) C ψ J ∧
+      triPath.plane.Exact (fun _ => 3) 6 10 (9 ^ 3) (betaS J 3) Φ ∧
+      ∀ f₀, (∀ x Q, triPath.plane.Chain Q f₀ x → π f₀ x ≤ (Q.map fun e => (3 : ℤ) - triPath.plane.σ e * 6).sum) ∧
+        ∀ x, ∃ Q, triPath.plane.Chain Q f₀ x ∧ (Q.map fun e => (3 : ℤ) - triPath.plane.σ e * 6).sum = π f₀ x := by
+  obtain ⟨-, hcon, C, ψ, J, hp, hex, hM, hS, -⟩ := triPath_step3
+  exact ⟨C, ψ, J, hp, hex, fun f₀ => Plane.Exact.floor_dist triPath.plane hex hS hM f₀ (triPath.reach hcon f₀)⟩
 
 end SsspFlow.Congest

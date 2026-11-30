@@ -1330,3 +1330,8 @@
 'SsspFlow.Congest.Net.sum_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SsspFlow.Congest.Net.RPath.netOut_sig' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SsspFlow.Congest.Net.RPath.exists_maxStFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SsspFlow.FlowScaling.Plane.chain_tele' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SsspFlow.FlowScaling.Plane.red_sum' depends on axioms: [propext, Quot.sound]
+'SsspFlow.FlowScaling.Plane.Exact.floor_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SsspFlow.Congest.Net.RPath.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SsspFlow.Congest.triPath_floor_dist' depends on axioms: [propext, Classical.choice, Quot.sound]

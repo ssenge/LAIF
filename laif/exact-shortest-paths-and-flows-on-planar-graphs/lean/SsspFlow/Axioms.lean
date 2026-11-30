@@ -1335,3 +1335,8 @@ Expected output for each: `propext`, `Classical.choice`, `Quot.sound` (or a subs
 #print axioms SsspFlow.Congest.Net.sum_grad
 #print axioms SsspFlow.Congest.Net.RPath.netOut_sig
 #print axioms SsspFlow.Congest.Net.RPath.exists_maxStFlow
+#print axioms SsspFlow.FlowScaling.Plane.chain_tele
+#print axioms SsspFlow.FlowScaling.Plane.red_sum
+#print axioms SsspFlow.FlowScaling.Plane.Exact.floor_dist
+#print axioms SsspFlow.Congest.Net.RPath.reach
+#print axioms SsspFlow.Congest.triPath_floor_dist
