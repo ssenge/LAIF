@@ -1,4 +1,4 @@
-# Pure-state tomography in Bures chi-squared divergence needs d^1.5/eps copies
+# Tomography in Bures chi-squared divergence needs √r d^1.5/ε copies
 
 30 November 2026
 
@@ -22,12 +22,21 @@ For d ≥ 10 the constant 11 improves to 4, and for d ≥ 100 to 2.
 
 **Corollary 2 (expected loss).** Every algorithm on n ≥ 1 copies has sup_ψ E D_χ²(ψ ‖ σ) ≥ (1/3) min(1/4, (d − 1)^{1.5}/(11(n + d))).
 
-**Corollary 3.** With the upper bounds of [1], the copy complexity of pure-state tomography in Bures χ²-divergence is Θ̃(d^{1.5}/ε), both with collective and with single-copy measurements. For rank at most r the lower bound is Ω̃(max(rd, d^{1.5})/ε), which matches the upper bound of [1] up to logarithms at r = 1, and with collective measurements also at r = d.
+**Corollary 3.** With the upper bounds of [1], the copy complexity of pure-state tomography in Bures χ²-divergence is Θ̃(d^{1.5}/ε), both with collective and with single-copy measurements.
+
+**Theorem 4 (rank r).** Let 1 ≤ r < d and ε > 0. Suppose an algorithm receives ρ^{⊗n} for an unknown state ρ on C^d of rank at most r and, for every such ρ, outputs σ with D_χ²(ρ ‖ σ) ≤ ε with probability at least 2/3. Then
+
+n > √r (d − r)^{1.5}/(285 ε) − rd.
+
+For d − r ≥ 100 the constant 285 improves to 44.
+
+**Corollary 5.** With the upper bound Õ(√r d^{1.5}/ε) of [1] and the lower bound Ω̃(rd/ε) for r close to d, the copy complexity of tomography of rank-r states in Bures χ²-divergence with collective measurements is Θ̃(√r d^{1.5}/ε) for every 1 ≤ r ≤ d. With single-copy measurements the upper bound of [1] is Õ(r^{1.5} d^{1.5}/ε), a factor r above Theorem 4.
 
 | Quantity | Previous best bound | This folder |
 |---|---|---|
 | Lower bound, pure states, D_χ² ≤ ε | Ω̃(d/ε), implied by infidelity tomography | n > (d − 1)^{1.5}/(11ε) − d, that is Ω(d^{1.5}/ε) (Theorem 1) |
-| Upper bound, pure states | Õ(d^{1.5}/ε) [1] | same, now tight up to logarithms |
+| Lower bound, rank r, D_χ² ≤ ε | Ω̃(rd/ε), implied by infidelity tomography | n > √r (d − r)^{1.5}/(285ε) − rd, that is Ω(√r d^{1.5}/ε) for r ≤ d/2 (Theorem 4) |
+| Upper bound, rank r, collective measurements | Õ(√r d^{1.5}/ε) [1] | same, now tight up to logarithms |
 
 ## Proof sketch
 
@@ -38,12 +47,19 @@ For d ≥ 10 the constant 11 improves to 4, and for d ≥ 100 to 2.
 
 The d^{1.5} comes from the d − 1 small eigenvalues of σ. A posterior leak of mass about d/n into the orthogonal complement costs about d³/(n² δ), and the top eigenvalue costs about δ; balancing the two gives d^{1.5}/n.
 
+### Rank r
+
+1. *Hard family and labels.* Take ρ = (1/r) Σ_k ψ_k with independent Haar-random pure states ψ_1, ..., ψ_r. A copy of ρ is a copy of ψ_k for a uniformly random k; telling the learner every label k can only help. For any label sequence the learner holds n_k copies of each ψ_k, and at least r/3 of the indices have n_k ≤ 1.5 n/r.
+2. *Pointwise bounds.* In the eigenbasis of σ let S be the top r eigenvectors and C the rest, δ = σ(C), μ = tr(ρ P_C) and Q_CC(X) = Σ_{i,j∈C} 2|X_ij|²/(q_i + q_j). Then D_χ² ≥ δ (measure the support projector of ρ, whose complement carries at least δ of σ by the Ky Fan principle), D_χ² ≥ (μ − δ)²/δ, and D_χ² ≥ Q_CC(ρ) − 2μ + δ. The matrix 2/(q_i + q_j) is a positive semidefinite Cauchy matrix, so every cross term between ψ_k and ψ_l in Q_CC(ρ) is nonnegative and Q_CC(ρ) ≥ r⁻² Σ_k Q_CC(ψ_k). Success therefore forces δ ≤ ε, μ ≤ 2ε and r⁻² Σ_k Q_CC(ψ_k) ≤ 5ε.
+3. *Phase averaging and coupling.* Phase averaging, now for each ψ_k separately, shows that the joint posterior law of the weights of ψ_1, ..., ψ_r in σ's eigenbasis is a mixture of products of Dirichlet laws. Given the mixture component the ψ_k are independent, and the coupling of the pure case bounds each Q_CC(ψ_k) from below by (Σ_C E_i)³/(T_k² Σ_C E_i q_i). A count of the indices k that fail one of the three Gamma or Markov events finishes the proof.
+
 ## Scripts
 
 `sim/` (Python, NumPy and SciPy):
 
 - `lower_bound.py` checks the phase-averaging step on posterior moments for random φ, and computes the constants from exact Gamma tails: (a, b, c) = (0.69, 2.08, 8.61) gives the constant 1/0.0939 < 11 for all d ≥ 2 and n ≥ 1.
 - `prob_chain.py` checks the pointwise inequalities and the coupling bound on 20000 random instances, and estimates the success probability for several outcomes and choices of σ at n = (d − 1)^{1.5}/(11.4 ε) − d.
+- `rank_r.py` checks the pointwise bounds of the rank-r proof (including the cross-term bound) on 4000 random instances, the phase averaging for two labelled states, and computes the constants of Theorem 4.
 - `fock_bound.py` computes the expected loss for a set of occupation-number outcomes with optimized σ for small d. The product n · E D_χ²/d^{1.5} stays between about 0.5 and 2.3 there.
 
 ## Lean
@@ -61,7 +77,7 @@ Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Diric
 
 ## Scope
 
-The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. For 1 < r < d the lower bound Ω̃(√r d^{1.5}/ε) asked for in [1] is not covered.
+The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. Theorem 4 is stated for r < d; for r = d the bound Ω̃(d²/ε) of infidelity tomography applies. With single-copy measurements Theorems 1 and 4 leave a factor r against the upper bound of [1]. The Lean files cover the pure case (Theorem 1).
 
 ## References
 
