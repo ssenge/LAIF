@@ -152,7 +152,8 @@ the total travel time is 1.070 and 1.009 times the sum of the phase bounds for p
 1.007 for phases of 800 minutes.
 
 Not formalized: parts 1 and 4 and the statement for phases. The minimal-distance logit rule of the tables above,
-spillback and strict first-in first-out node models are outside this class.
+spillback and strict first-in first-out node models are outside this class; for spillback with first-in first-out
+junctions see [fifo-network-stability](../fifo-network-stability/).
 
 ## The algorithm
 
