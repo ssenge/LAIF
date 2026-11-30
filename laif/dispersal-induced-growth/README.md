@@ -1,0 +1,105 @@
+# Dispersal-induced growth in seasonal patch models: growth-rate bounds, long and fast limits
+
+Written 30 Nov 2026.
+
+**Setting.** A population lives in n patches. The year has K seasons of relative lengths σ_k, and in season k
+patch i has growth rate r_{k,i} and individuals migrate at rate m along a migration generator L_k (Metzler, zero
+column sums). With period T the densities follow x' = (R_k + m L_k) x in season k, and the growth rate is
+Λ(m, T) = (1/T) log ρ(Φ(T)), with Φ(T) the product of the season exponentials. Dispersal-induced growth means
+Λ > 0 although every patch is a sink on average.
+
+For reducible migration, explicit three-patch, three-season systems were studied in [1], with conjectures on Λ
+and its limits for a long period (T → ∞) and for fast migration (m → ∞). For two sinks with continuous periodic
+profiles, the growth region in the plane of the dispersal rate m and the frequency ω = 1/T is
+{ω < ω_c(m)} [2], and the shape of the curve ω_c was raised as a question there.
+
+## Results
+
+| | Problem | Previous best bound | This folder | Status |
+|---|---|---|---|---|
+| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2 | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Claim (written proof). Numerical: random systems with 2 to 4 patches and seasons |
+| Thm B | Growth rate for a long period, any migration graph | Limits under a hypothesis on the averaged flows [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
+| Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
+| Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
+
+## Statements
+
+**Notation.** For a matrix W over the max-plus semiring (entries in ℝ ∪ {−∞}, sum = max, product = +), μ(W) is
+its maximal cycle mean. In season k write i ⇝ j if j can be reached from i in the migration graph.
+
+**Theorem A (Claim).** Put U_k(j, i) = σ_k max{ r_{k,l} : i ⇝ l ⇝ j } (−∞ if i does not reach j) and
+U = U_K ⊗ ··· ⊗ U_1. Then Λ(m, T) ≤ μ(U) for all m > 0 and T > 0.
+
+*Proof sketch.* By the Lie-Trotter formula, entry (j, i) of exp(s(R_k + m L_k)) is at most e^{s U_k(j,i)/σ_k} times
+entry (j, i) of the column-stochastic matrix exp(s m L_k). This is the Feynman-Kac formula: a lineage that moves
+along the migration graph collects at most the best rate it can reach. Products over N periods and
+ρ(Φ)^N ≤ ‖Φ^N‖_1 give the bound. ∎
+
+**Corollary A.** In system (38) of [1], patch k has rate a and is isolated in season k, and the other two patches
+have rate b and exchange individuals at rate m. A lineage at the favourable patch of one season is at a
+patch with rate b in the next season, so no two consecutive seasons have rate a. Hence Λ(m, T) ≤ (a + b)/2 for
+all m, T > 0, and the constant is attained as T → ∞.
+
+**Theorem B (Claim).** For a Metzler matrix A let w_A(j, i) be the largest principal eigenvalue of a strongly
+connected class C with i ⇝ C ⇝ j. Put V = W_K ⊗ ··· ⊗ W_1 with W_k = σ_k w_{A_k}, A_k = R_k + m L_k. Then for every
+fixed m > 0,
+
+lim_{T→∞} Λ(m, T) = μ(V),  |Λ(m, T) − μ(V)| = O(log T / T).
+
+*Proof sketch.* The entries of exp(s A_k) are between c e^{s w(j,i)} and C (1 + s)^{n−1} e^{s w(j,i)}. Products of
+nonnegative matrices have no cancellation, so the entries of Φ(T) are e^{T V(j,i)} up to polynomial factors, and the
+spectral radius of a nonnegative n × n matrix lies between the maximal geometric cycle mean of its entries and n
+times it. ∎
+
+**Corollary B.** For system (38), lim Λ = (a + b)/2. For system (39), lim Λ = max((a + b − m)/2, b): a lineage
+either stays through a favourable season, at rate a − m, and then has rate b, or leaves the favourable patch at
+once and keeps rate b. For system (41), lim Λ = max(a − m, b).
+
+**Theorem C (Claim).** Suppose that in each season migration goes only from a set D_k of patches to patches
+outside D_k, with rates ℓ_{ji}. Let Q_k(j, i) = ℓ_{ji}/Σ_j ℓ_{ji} for i ∈ D_k, Q_k(j, j) = 1 for j ∉ D_k, and 0 otherwise.
+Then for every T > 0
+
+lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k).
+
+If all patches outside D_k have rate b in every season, the limit is b. This applies to systems (39) and (41).
+
+*Proof sketch.* Each season exponential converges to diag(e^{σ_k T r_k}) Q_k: the emigrating patches empty at once
+into their targets. The spectral radius is continuous, and a product of column-stochastic matrices has spectral
+radius 1. ∎
+
+**Proposition 1.** Take two sinks with L = [[−1, 1], [1, −1]] and the continuous profile of
+`sim/katriel_certify.py` (seven seasons joined by linear ramps of width 1.5·10⁻⁵). At three equally spaced
+dispersal rates, interval arithmetic certifies Λ > 0 at the frequencies ω_c(m₁) − d/4 and ω_c(m₃) − d/4 and
+Λ < 0 at their mean, with d the second difference of ω_c. A ramp changes Λ by at most the time average of the
+largest change of the rates (comparison of Metzler systems), which is below the certified margins. So
+ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2, and the growth region is not convex.
+
+## Scope
+
+- Piecewise-constant seasons in Theorems A to C. Theorem B fixes m and gives no uniformity in m.
+- Theorem C covers one-way migration out of a set of patches. It does not cover system (38), where the
+  migration within a season is two-way.
+- Strict inequality in Corollary A at finite T is not stated.
+- Proposition 1 shows one profile with a non-concave critical curve; it gives no characterization of the shape.
+
+## Scripts
+
+- `sim/proof_common.py`: growth rate in the log domain and max-plus cycle means.
+- `sim/proof_systems.py`: Corollaries A and B and Theorem C for systems (38), (39) and (41). It asserts the bound
+  of Corollary A on random parameters, the limits at T = 10⁶, the value −0.80 against (a + b − m)/2 = −1.15 at
+  a = 1, b = −0.8, m = 2.5 in (39), and the fast-migration limit b.
+- `sim/proof_random.py`: Theorems A to C on random seasonal systems with 2 to 4 patches and seasons, including
+  reducible migration graphs.
+- `sim/concavity_scan.py`: critical curves ω_c(m) for random piecewise-constant profiles.
+- `sim/katriel_certify.py`: Proposition 1, with interval arithmetic.
+
+## Use of AI
+
+Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check
+proofs, to write the scripts, and to draft the text.
+
+## References
+
+1. M. Benaïm, C. Lobry, T. Sari, E. Strickler. Dispersal-induced growth or decay in a time-periodic environment.
+   The case of reducible migration matrices. arXiv:2407.07553 (2025).
+2. G. Katriel. Dispersal-induced growth in a time-periodic environment. J. Math. Biol. (2022). arXiv:2104.01589.
