@@ -76,7 +76,7 @@ def main():
     rows = []
     for n in (16, 256, 4096):
         L = math.ceil(math.log2(n))
-        steps = 200 + ts + 1
+        steps = 500 + ts + 1
         g = 2 * math.log((n + L + 2) * steps / 1e-6)      # error probability below 1e-6 per run
         for m in sorted({1, 2, 3, int(n ** 0.5), n // 2 - 1, n - 1, n}):
             times = []
