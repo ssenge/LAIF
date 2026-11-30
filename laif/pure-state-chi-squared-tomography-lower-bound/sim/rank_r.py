@@ -64,3 +64,12 @@ for k0 in (1, 10, 100):
                     if v > best[0]: best = (v, th, be, a, b, c, (t1+t2+1/c)/th)
     assert best[6] < 2/3
     print("d-r >= %d: c1/beta = %.5f (beta/c1 = %.1f) theta=%.3f beta=%.1f a=%.3f b=%.3f c=%.3f, P(success) <= %.4f" % (k0, best[0], 1/best[0], *best[1:]))
+
+# constants as printed in the statement, rounded in the safe direction (a down, b and c up)
+def check(k0, th, be, a, b, c, bound):
+    f = gammainc(np.arange(k0, K), a*np.arange(k0, K)).max() + T2(b) + 1/c
+    v = be/math.sqrt((1-th)*(1-1/be)*a**3/(5*b*b*c))
+    assert f/th < 2/3 and v < bound, (k0, f/th, v)
+    print("d-r >= %d: P(success) <= %.6f, constant %.2f < %d" % (k0, f/th, v, bound))
+check(1, .85, 1.5, .53, 2.35, 9.67, 285)
+check(100, .675, 1.5, .82, 1.5, 4.52, 44)

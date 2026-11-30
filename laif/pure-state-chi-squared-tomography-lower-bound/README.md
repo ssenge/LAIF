@@ -30,12 +30,12 @@ n > √r (d − r)^{1.5}/(285 ε) − rd.
 
 For d − r ≥ 100 the constant 285 improves to 44.
 
-**Corollary 5.** With the upper bound Õ(√r d^{1.5}/ε) of [1] and the lower bound Ω̃(rd/ε) for r close to d, the copy complexity of tomography of rank-r states in Bures χ²-divergence with collective measurements is Θ̃(√r d^{1.5}/ε) for every 1 ≤ r ≤ d. With single-copy measurements the upper bound of [1] is Õ(r^{1.5} d^{1.5}/ε), a factor r above Theorem 4.
+**Corollary 5.** With the upper bound Õ(√r d^{1.5}/ε) of [1] and the lower bound Ω̃(rd/ε) for r close to d, the copy complexity of tomography of rank-r states in Bures χ²-divergence with collective measurements is Θ̃(√r d^{1.5}/ε) for every 1 ≤ r ≤ d. With single-copy measurements the upper bound of [1] is Õ(r^{1.5} d^{1.5}/ε), and a factor r remains between it and Theorem 4.
 
 | Quantity | Previous best bound | This folder |
 |---|---|---|
 | Lower bound, pure states, D_χ² ≤ ε | Ω̃(d/ε), implied by infidelity tomography | n > (d − 1)^{1.5}/(11ε) − d, that is Ω(d^{1.5}/ε) (Theorem 1) |
-| Lower bound, rank r, D_χ² ≤ ε | Ω̃(rd/ε), implied by infidelity tomography | n > √r (d − r)^{1.5}/(285ε) − rd, that is Ω(√r d^{1.5}/ε) for r ≤ d/2 (Theorem 4) |
+| Lower bound, rank r, D_χ² ≤ ε | Ω̃(rd/ε), implied by infidelity tomography | n > √r (d − r)^{1.5}/(285ε) − rd, that is Ω(√r d^{1.5}/ε) for r ≤ d/2 and ε ≤ 5·10⁻⁴ (Theorem 4) |
 | Upper bound, rank r, collective measurements | Õ(√r d^{1.5}/ε) [1] | same, now tight up to logarithms |
 
 ## Proof sketch
