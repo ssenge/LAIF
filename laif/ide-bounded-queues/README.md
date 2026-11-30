@@ -75,13 +75,22 @@ non-negative function that starts at 0 and never increases while positive. Full 
 - `sim/check_parallel.py` asserts every step of the proof of Theorem 3 at all phase boundaries of exact
   simulations: the instance of [2] and 300 random networks of 2 to 4 parallel paths, with three tie-breaking rules
   (`python check_parallel.py 1 300`; the largest ratio of volume to B is 0.21).
-- **Not formalized:** Lemmas 1 and 2 and Theorems 1 to 3 are written proofs, not in Lean.
+- **Lean** (`lean/`, Lean 4 with Mathlib, standard axioms only, `lean/axioms.txt`): the pointwise core of Lemma 2.
+  `IdeDrift.sink_rate` takes the rate facts of a fluid IDE at one time point (flow conservation, a queued edge
+  departs at capacity, an edge without queue passes its inflow on, edges leaving the label-0 set Z other than
+  unqueued edges inside Z receive nothing, edges entering Z are queued) and proves that the rate into the sink is
+  the inflow inside Z plus the capacities of the queued edges ending in Z. `drift_eq` and `drift_le` give the
+  volume drift and the bound by minus the cut slack. `drift_le_nonvacuous` shows that all hypotheses of
+  `drift_le` hold together on a two-node network with a strictly negative drift.
+- **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
+  Theorems 1 to 3 are written proofs.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
 - `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 3.
+- `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
 - `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py` (Python 3, networkx).
 
 ## References
