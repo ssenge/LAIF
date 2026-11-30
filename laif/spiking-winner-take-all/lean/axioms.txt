@@ -26,3 +26,8 @@
 'ConstTimeWTA.potD_draw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstTimeWTA.potD_silent_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstTimeWTA.attempt_prob_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTALowerBound.pow_one_sub_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTALowerBound.one_member_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTALowerBound.tail_at_Lambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTALowerBound.tail_at_Lambda_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WTALowerBound.window_product' depends on axioms: [propext, Classical.choice, Quot.sound]

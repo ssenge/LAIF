@@ -18,7 +18,8 @@ identical outputs; the other rows hold for all simple networks in the sense of [
 | One auxiliary neuron, simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]); n^{Omega(1)} in the related model of [2] | lower bound c ln n / ln ln n for every ts >= 1 |
 | A auxiliary neurons of any type and wiring, simple outputs, A fixed | in the related model of [2], under the same restrictions: Omega(log log n / log A), with networks of expected time O(A log^{1/A} n) | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
 
-Status: Claim (written proofs below, not formalized). To our knowledge these bounds have not been stated
+Status: Claim (written proofs below). Lean: the inequalities behind the binomial tail bounds, the constant
+Lambda and the product bound of Lemma 6 (Section 8); the probabilistic argument is not formalized. To our knowledge these bounds have not been stated
 before.
 
 The idea. Group the firing outputs by the step at which they started. With all outputs identical, the group
@@ -338,9 +339,21 @@ the bound on the probability of a valid configuration (1/4 in total). QED
 - Whether the exponent 1/3 of Theorem 2 is attained by a network with edges between the auxiliary neurons is
   not settled here, nor is the factor (log log n)^{3/2} in Theorem 1.
 
+## 8. Lean
+
+`lean/WinnerTakeAll/LowerBound.lean` (Lean 4 with Mathlib, standard axioms; `lean/axioms.txt`).
+
+- `pow_one_sub_le_exp`, `one_member_le`: (1 - mu)^m <= e^{-m mu} and m mu (1 - mu)^{m-1} <= m mu e^{-m mu/2}
+  for m >= 2, the two bounds in the proof of Lemma 2.
+- `tail_at_Lambda`: (1 + Lambda) e^{-Lambda/2} <= eps for 0 < eps <= 1/100 and Lambda = 6 ln(1/eps), the last
+  step of Lemma 2. `tail_at_Lambda_strict`: the left side is positive.
+- `window_product`: the product inequality at the end of the proof of Lemma 6, in the form
+  ((5/2) l/A + E B')((5/2) l/B + E A') <= 10 l E for E rho = (5/2) l, rho <= A B, A' B' <= rho, A' <= A, B' <= B
+  (with l = l0 and E = e^2 T).
+
 ## Use of AI
 
-The proofs were produced with Claude Fable 5.2 (Anthropic).
+The proofs and the Lean file were produced with Claude Fable 5.2 (Anthropic).
 
 ## References
 

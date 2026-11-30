@@ -27,3 +27,8 @@ import WinnerTakeAll
 #print axioms ConstTimeWTA.potD_draw
 #print axioms ConstTimeWTA.potD_silent_input
 #print axioms ConstTimeWTA.attempt_prob_aux
+#print axioms WTALowerBound.pow_one_sub_le_exp
+#print axioms WTALowerBound.one_member_le
+#print axioms WTALowerBound.tail_at_Lambda
+#print axioms WTALowerBound.tail_at_Lambda_strict
+#print axioms WTALowerBound.window_product
