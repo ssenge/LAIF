@@ -76,7 +76,7 @@ def check(paths, tiebreak, T):
         return tuple(a + lam * (b - a) for a, b in zip(qs[k], qs[k + 1]))
 
     for j, t0, t1 in idle:                                          # (c)
-        for t in (t0, t1):
+        for t in [t0, t1] + [s + Tj[j] for s in times if t0 < s + Tj[j] < t1]:   # every shifted phase boundary
             if t >= Tj[j]:
                 assert Tj[j] + W(q_at(t - Tj[j]), j) <= len(paths[j]) * Tj[j], (paths, j, float(t))
     return maxV, B, n

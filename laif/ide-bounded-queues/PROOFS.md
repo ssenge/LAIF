@@ -177,7 +177,8 @@ e_{j1}, …, e_{j m_j} (in this order) with transit times τ_{jk} > 0 and capaci
   D := max_j T_j, P := Σ_j P_j, K₁ := max_j m_j T_j;
 - g := 1 + ν̄/c_min, h := ν̄ D + P.
 
-**Theorem 3.** Let u = κ. Every IDE flow in a parallel-path network satisfies, for all θ ≥ 0,
+**Theorem 3.** Let u = κ. Every IDE flow in a parallel-path network, starting from the empty network, satisfies,
+for all θ ≥ 0,
 
   V(θ) ≤ B := g^{m−1} (ν̄ K₁ + P) + h (g^{m−1} − 1)/(g − 1) + u D,
 
@@ -187,15 +188,16 @@ most B at all times. Moreover V is non-decreasing, so V(θ) converges.
 The class contains the network of Figure 4 of [2] (the instance of Theorem 4.5 there,
 u = κ = 2, an IDE flow that never becomes periodic and whose queues grow in every cycle): it is two
 parallel paths with edge lists [(1,2),(1,1)] and [(1,2),(1,1),(1,1)] as (τ, ν). Theorem 3 gives B = 94
-for it; the true supremum of V is 8 (queues below 3 plus 5 units in transit).
+for it; in the exact simulation V stays below 8 and approaches 8 (queues below 3 plus 5 units in transit).
 
-**Lemma X (volume against source label).** Under the assumptions of Theorem A, for all b ≥ 0,
+**Lemma X (volume against source label).** Under the assumptions of Theorem 3, for all b ≥ 0,
 
   V(b) ≤ g^{m−1} (ν̄ L(b) + P) + h (g^{m−1} − 1)/(g − 1),  L(b) := ℓ_s(b).
 
 So the source label can only be small when the whole network holds little flow. Since V is
-non-decreasing, this also gives L(b) ≥ ρ L(a) − C for all a ≤ b with explicit ρ > 0 and C: the source
-label never falls back by more than a constant factor.
+non-decreasing, this also bounds how far the source label can fall back: for a ≤ b, every path has
+label_j(a) ≥ L(a), so by (2) below V(a) ≥ Σ_j c_j (L(a) − T_j) ≥ κ (L(a) − D), hence
+L(a) ≤ D + V(a)/κ ≤ D + V(b)/κ, and Lemma X at b bounds V(b) by an affine function of L(b).
 
 ### Proof
 
@@ -251,7 +253,7 @@ active at times converging to θ_i and, by continuity of the labels,
   (3) label_i(θ_i) = L(θ_i), hence by (2) Ψ_i(θ_i) ≤ ν̄ L(θ_i) + P_i.
 
 If θ_i = 0 then Ψ_i(θ_i) = 0 and the bound in (3) holds too. Since Σ_i (X_i(b) − X_i(θ)) = u (b − θ) > 0
-for θ < b, some path has θ_i = b. Number the paths so that t_1 ≤ t_2 ≤ … ≤ t_m = b with t_l := θ_{i_l},
+for θ < b, some path has θ_i = b (otherwise, at θ = max_i θ_i < b every X_i would already equal X_i(b)). Number the paths so that t_1 ≤ t_2 ≤ … ≤ t_m = b with t_l := θ_{i_l},
 and put R_l := {i_l, …, i_m}, v_l := V_{R_l}(t_l).
 
 - v_m = Ψ_{i_m}(b) ≤ ν̄ L(b) + P by (3).

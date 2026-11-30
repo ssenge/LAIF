@@ -39,7 +39,7 @@ o(θ) at time θ: queues grow sublinearly, and the long-run rate into the sink e
 **Theorem 3 (parallel paths at the minimum cut).** If the network consists of m internally disjoint s-t paths
 and u = κ, every IDE flow holds volume at most an explicit constant B(m, τ, ν) at all times, and the volume is
 non-decreasing, so it converges. The network of Theorem 4.5 of [2], whose IDE never becomes periodic, is of this
-kind (B = 94 there; the true supremum is 8).
+kind (B = 94 there; in the exact simulation the volume stays below 8).
 
 The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
