@@ -1,6 +1,7 @@
 import MaskThr.Basic
 import MaskThr.Excess
 import MaskThr.Equivariance
+import MaskThr.Ridge
 #print axioms MaskThr.probeGain_mul_left
 #print axioms MaskThr.probeGain_perturb
 #print axioms MaskThr.proj_kills
@@ -20,3 +21,16 @@ import MaskThr.Equivariance
 #print axioms MaskThr.gd_equivariant
 #print axioms MaskThr.whiten_orth_content
 #print axioms MaskThr.gd_equivariant_content
+#print axioms MaskThr.rf_zero
+#print axioms MaskThr.rf_nonneg
+#print axioms MaskThr.rg_zero
+#print axioms MaskThr.rgInf_zero
+#print axioms MaskThr.sum_rf_zero
+#print axioms MaskThr.ridgeC_zero
+#print axioms MaskThr.rg_le
+#print axioms MaskThr.ridgeC_le
+#print axioms MaskThr.rf_hasDerivAt
+#print axioms MaskThr.rgInf_hasDerivAt
+#print axioms MaskThr.ridge_dominates
+#print axioms MaskThr.ridge_dominates_content
+#print axioms MaskThr.rf_content
