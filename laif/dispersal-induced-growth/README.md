@@ -25,6 +25,8 @@ seasons.
 | Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2; the upper limit of Λ stated as open in [3] | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: the itinerary count of Corollary A (no two consecutive favourable seasons give at most n(a + b)/2). Claim: the analytic step from itineraries to Λ. Numerical: random systems with 2 to 4 patches and seasons |
 | Thm B | Growth rate for a long period, any migration graph | Limits under a stability hypothesis on the Perron vectors of the frozen seasons [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
+| Thm D | Critical dispersal rate for a long period: how small can migration be and still cause growth | Growth for m ≥ e^{−αT} along a circuit with positive growth index, for some α > 0 [6]; the asymptotics of the critical curve near the origin stated as open in [1] | With m = e^{−κT}, Λ(m, T) = μ(V^κ) + O(log T/T) uniformly, with V^κ the season matrices of Theorem A minus κ per migration step. The critical rate satisfies m_c = e^{−(κ* + o(1))T}, with κ* the largest growth per migration step over closed itineraries. κ* = (a_1 + a_2)/4 for system (37) of [1], (a + b)/3 for (38) and (39), a/3 for (41) | Claim (written proof). Numerical: random systems at T = 10^4, and −log(m_c)/T against κ* |
+| Prop. 2 | The critical curve for fast migration and fast seasons | | With m = s/T and T → 0, Λ → c(s), the time average of the growth rate along the periodic law of the lineage chain. For system (37) the curve satisfies ν_c ≈ m/s* with tanh(s*/4)/(s*/4) = 2χ/(χ − σ̄) | Claim (written proof). Numerical: m T_c(m) at m up to 10^4 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
 
 ## Statements
@@ -74,6 +76,28 @@ If all patches outside D_k have rate b in every season, the limit is b. This app
 into their targets. The spectral radius is continuous, and a product of column-stochastic matrices has spectral
 radius 1. ∎
 
+**Theorem D (Claim).** Let V^κ_k(j, i) = max_l [σ_k r_{k,l} − κ (d_k(i, l) + d_k(l, j))], with d_k the number of
+migration steps in season k, and μ(κ) the max-plus cycle mean of V^κ = V^κ_K ⊗ ··· ⊗ V^κ_1. For m = e^{−κT} ≤ 1/T,
+|Λ(m, T) − μ(κ)| ≤ C (1 + log T)/T, uniformly in κ. The function μ is convex, piecewise linear and nonincreasing.
+If every patch is a sink on average and μ(0) > 0, μ has a unique zero κ*, and every zero m_c(T) ≤ 1/T of Λ(·, T)
+satisfies (1/T) log m_c(T) → −κ*. Here
+
+κ* = max { G_c / J_c : c a closed itinerary with J_c ≥ 1 migration steps and total growth G_c }.
+
+*Proof sketch.* In the Dyson series of exp(s(R + mL)), a lineage path with J migration steps carries the factor
+m^J = e^{−κJT}, and the integral over the jump times is e^{T(σ r* + o(1))} for the best rate r* on the path. The
+best path uses at most 2n − 2 steps, which gives matching bounds for each season, and the rest is as in
+Theorem B. ∎
+
+The bound m_c ≤ e^{−αT} along a circuit with positive growth index is in [6]; Theorem D gives the exact exponent
+and the matching lower bound.
+
+**Proposition 2 (Claim).** If the product of the season migration exponentials exp(σ_k s L_k) has 1 as a simple
+eigenvalue, then lim_{T→0} Λ(s/T, T) = c(s), the time average of the growth rate along the periodic law of the
+lineage chain with generators s L_k. For system (37) of [1], c(s) = χ − (χ − σ̄) tanh(s/4)/(s/2), with χ the growth index and σ̄ = (b_1 + b_2)/2 the
+mean of the two unfavourable rates, so the critical curve satisfies ν_c ≈ m/s* for large m, with s* = 6.46976 in the
+example of [1, Fig. 4].
+
 **Proposition 1.** Take two sinks with L = [[−1, 1], [1, −1]] and the continuous profile of
 `sim/katriel_certify.py` (seven seasons joined by linear ramps of width 1.5·10⁻⁵). At three equally spaced
 dispersal rates, interval arithmetic certifies Λ > 0 at the frequencies ω_c(m₁) − d/4 and ω_c(m₃) − d/4 and
@@ -87,6 +111,7 @@ largest change of the rates (comparison of Metzler systems), which is below the 
 - Theorem C covers one-way migration out of a set of patches. It does not cover system (38), where the
   migration within a season is two-way.
 - Strict inequality in Corollary A at finite T is not stated.
+- Theorem D and Proposition 2 give the exponent and the leading slope of the critical curve, not its prefactor.
 - Proposition 1 shows one profile with a non-concave critical curve; it gives no characterization of the shape.
 
 ## Scripts
@@ -97,6 +122,8 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   a = 1, b = −0.8, m = 2.5 in (39), and the fast-migration limit b.
 - `sim/proof_random.py`: Theorems A to C on random seasonal systems with 2 to 4 patches and seasons, including
   reducible migration graphs.
+- `sim/proof_small_m.py`: Theorem D and Proposition 2. It asserts the scaling limit on random systems, the
+  closed forms of κ*, the critical rates at T = 10^4 and the large-m curve of system (37).
 - `sim/concavity_scan.py`: critical curves ω_c(m) for random piecewise-constant profiles.
 - `sim/katriel_certify.py`: Proposition 1, with interval arithmetic.
 
@@ -110,7 +137,7 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   during its season is never favourable in the next one, so the bound of Corollary A holds for every itinerary.
 - Non-vacuity: an itinerary that is favourable in every other season meets the hypotheses and attains the bound.
 
-Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B and C, and Proposition 1.
+Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B to D, and Propositions 1 and 2.
 
 ## Use of AI
 
@@ -126,3 +153,5 @@ proofs, to write the scripts, and to draft the text.
    arXiv:2311.04706 (2023).
 4. S. Friedland. Limit eigenvalues of nonnegative matrices. Linear Algebra Appl. (1986).
 5. M. Akian, R. Bapat, S. Gaubert. Max-plus algebra. In: Handbook of Linear Algebra. Chapman & Hall/CRC (2007).
+6. M. Benaïm, C. Lobry, T. Sari, E. Strickler. Sufficient condition for dispersal-induced growth on dynamic networks.
+   arXiv:2411.07821 (2024).
