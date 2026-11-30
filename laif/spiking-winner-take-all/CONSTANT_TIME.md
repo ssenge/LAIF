@@ -12,14 +12,16 @@ solved in convergence time O(log(1/delta)), independent of n, by networks with O
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
-| Number of auxiliary neurons for convergence time O(1) at constant failure probability, without history period | n - 1 by a deterministic priority network (below; [1] notes that bounds for deterministic networks with Omega(n) auxiliary neurons are immediate); ceil(log2 n) + 1 inhibitors with a history period of two steps [1]; O(log n) inhibitors in the model of [2], where inhibitors fire after the outputs within a round; whether O(1) time needs history is asked in [1], Section 6.1.1 | ceil(log2 n) + 2 (reading inputs), 4 ceil(log2 n) + 3 (reading outputs only), no history period |
+| Number of auxiliary neurons for convergence time O(1) at constant failure probability, without history period | n - 1 by the priority network below ([1] notes that bounds for deterministic networks with Omega(n) auxiliary neurons are immediate); ceil(log2 n) + 1 inhibitors with a history period of two steps [1]; O(log n) inhibitors in the model of [2], where inhibitors fire after the outputs within a round; whether O(1) time needs history is asked in [1], Section 6.1.1 | ceil(log2 n) + 2 (reading inputs), 4 ceil(log2 n) + 3 (reading outputs only), no history period |
 
 Status: Claim (written proofs below, a simulation of both networks, and for network D an exhaustive check of
 the abstract transition system). To our knowledge these networks have not been stated before.
 
-Priority network, for comparison: with inhibitors a_1..a_{n-1}, a_i firing iff output y_i fired and a_i
-inhibiting y_j for all j > i, the firing output of lowest index wins after a constant number of steps, without
-randomness. So the content of the result is the number of auxiliary neurons, O(log n) in place of n - 1.
+Priority network, for comparison: inhibitors a_1..a_{n-1}, where a_i fires iff output y_i fired (weight gamma,
+bias gamma/2) and inhibits y_j for all j > i (weight - 2 gamma), and y_j has weight gamma from x_j and bias
+gamma/2. The output of the firing input of lowest index fires alone after a constant number of steps, up to
+the error e^{-gamma/2} per neuron and step. So the content of the result is the number of auxiliary neurons,
+O(log n) in place of the n - 1 of this network.
 
 The idea. In the O(log n)-inhibitor network of [1] the inhibitors estimate the number of firing outputs, which
 changes from step to step, so the estimate is one step old when it acts; a history period repairs this. Here the
@@ -180,7 +182,8 @@ and for an output with firing input:
    at t+1 with probability exactly f(-(J + 1) ln 2) = 1/(1 + 2^{J+1}), independently of the other neurons.
 
 As in Section 2, couple the network with the ideal chain in which the table and rules 1 to 5 hold with
-certainty; they agree up to time tc + ts outside an event of probability at most
+certainty and all other firing probabilities are unchanged (this includes outputs under other patterns of the
+i_j, which occur only before time 5); they agree up to time tc + ts outside an event of probability at most
 (n + 4 L + 3)(tc + ts) e^{-gamma/2} <= delta/2. The rest is about the ideal chain. For m = 0 no output fires
 from time 1 on. Let m >= 1.
 
@@ -203,7 +206,8 @@ fires at t+1 as well). The script `sim/const_time_outputs.py` enumerates all 384
 - (S1) every successor of a stable state is stable (the same output keeps firing, by rules 2 and 4);
 - (S2) for m >= 2, from every state a stable or sampling state is reached within 8 steps, and after a sampling
   state the next stable or sampling state is reached within 9 steps, whatever the outcomes of rule 6; for
-  m = 1, from every state a stable state is reached within 6 steps;
+  m = 1, from every state a stable state is reached within 6 steps (the enumeration for m = 1 also contains
+  states with a firing i_j, which Lemma 3 excludes from time 5 on);
 - (S3) from a sampling state at time t, if exactly one output starts at t+1 and no output starts at t+2, the
   state at t+2 is stable; a_s, a_c are silent and some i_j fires at t+1, so both steps are steps of rule 6.
 
@@ -220,14 +224,15 @@ stable by (S3). QED
 **Proof of Theorem 2.** For m = 1 a stable state is reached by time 5 + 6 by (S2). Let m >= 2. By (S2) a stable
 or sampling state occurs by time 13, and sampling states follow each other at distances of at most 9 steps
 until a stable state occurs; by Lemma 4 each sampling state leads to a stable state with probability at least
-1/25 given the past. So after i = ceil(25 ln(2/delta)) sampling states the probability that no stable state
+1/25 given the past (the outcome of the two draws after a sampling time t is known at the next sampling time,
+which is at least t + 3 if an output started at t + 1, and uses new draws otherwise). So after i = ceil(25 ln(2/delta)) sampling states the probability that no stable state
 has occurred is at most delta/2, and otherwise a valid output configuration is reached by time
 13 + 9 (i - 1) + 1 <= tc and kept from then on by (S1). With the coupling, the failure probability is at most
 delta. QED
 
 One regular cycle of D from a configuration in which nothing fires, for m >= 2: all m outputs with firing
-input fire for two steps (G fires, the e_j store the level of m); a_c silences them; a_s keeps them silent for
-one more step while the level moves along the delay line; then the outputs draw at two consecutive steps with
+input fire for two steps (G fires at both, the e_j store the level of m); a_c silences them; a_s and a_c fire
+once more and keep them silent for another step while the level moves along the delay line; then the outputs draw at two consecutive steps with
 probability p. After the delay line has emptied, the cycle starts again unless a single output fires.
 
 ## 5. Scope
