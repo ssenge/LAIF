@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Network class | Previous best result | Our result | Status |
 |---|---|---|---|
-| Acyclic networks, FIFO junctions, strictly feasible constant demand | The free-flow equilibrium attracts every trajectory on polytrees [1]; with a directed cycle it need not [2] | Not on every acyclic network: on an 8-link network with two crossed diverges a compact set of states that no trajectory leaves stays at distance at least 3.69 from the free-flow equilibrium (Theorem 3). Every trajectory converges on every network with a Lyapunov certificate found by linear programming, which includes every polytree and networks with parallel paths, also when the splits converge over time (Theorem 2) | Theorem 3: Claim, computer-assisted with interval arithmetic. Theorem 2: Claim, Lean for its pointwise inequality |
+| Acyclic networks, FIFO junctions, strictly feasible constant demand | The free-flow equilibrium attracts every trajectory on polytrees [1]; with a directed cycle it need not [2] | Not on every acyclic network, not even with a single diverge junction: on a 5-link network with one diverge (Theorem 4), and on an 8-link network with two crossed diverges (Theorem 3), a compact set of states that no trajectory leaves stays away from the free-flow equilibrium. Every trajectory converges on every network with a Lyapunov certificate found by linear programming, which includes every polytree and networks with parallel paths, also when the splits converge over time (Theorem 2) | Theorems 3 and 4: Claim, computer-assisted with interval arithmetic. Theorem 2: Claim, Lean for its pointwise inequality |
 
 ## Model
 
@@ -65,27 +65,56 @@ ever. While the queue of one entry discharges, its large branch nearly fills the
 branch of the other diverge. That small branch fills up and blocks the other diverge, whose entry queue grows
 until the first queue is empty and the roles swap.
 
-The proofs are in [PROOFS.md](PROOFS.md); the computer-assisted part of Theorem 3 is described in
-[sim/CERT.md](sim/CERT.md).
+**Theorem 4 (one diverge junction).** One diverge junction is enough. An entry e with demand 1 feeds junction
+u, which sends the share 0.02 directly to junction v by link a and the share 0.98 to v through junction p, by
+links b1 (u → p) and b2 (p → v); one link c leads from v out of the network. Every junction except u has a single
+out-link. With φ_l(x) = g_l (1 − e^{−v_l x}), s_l(x) = w_l (x̄_l − x), capacity C_l = κ_l f^e_l,
+g_l = ρ_l C_l and x̄_l = −ln(1 − 1/ρ_l)/v_l + C_l/w_l:
+
+| link | f^e | κ | ρ | v | w |
+|---|---|---|---|---|---|
+| e | 1 | 5 | 2 | 0.5 | 0.15 |
+| a: u → v | 0.02 | 2.3 | 1.03 | 600 | 0.022 |
+| b1: u → p | 0.98 | 3 | 1.6 | 0.007 | 0.24 |
+| b2: p → v | 0.98 | 16 | 1.45 | 0.2 | 0.6 |
+| c | 1 | 1.05 | 1.15 | 12 | 0.058 |
+
+Every link has at least 5% spare capacity at equilibrium, and there is a compact set of states that no trajectory
+leaves, at distance at least 8 from x^e in the maximum norm. The proof is computer-assisted in the same way as for
+Theorem 3, without symmetry: a box on the section x_{b1} = 37, cut into 24 × 24 pieces, returns into itself after
+a time between 125.92 and 126.47.
+
+Numerically, the trajectory from x^e with a full entry link settles on a periodic orbit of period 126.19 at
+distance at least 8.20 from x^e, with mean exit flow 0.9944 against a demand of 1, while x^e stays locally stable.
+The two-link branch stores traffic: while link a is squeezed at the merge v and blocks all of u, the branch keeps
+feeding v from its store, and once the store is empty the merge is under-used while a is still nearly full, which
+lets the entry queue grow again.
+
+The proofs are in [PROOFS.md](PROOFS.md); the computer-assisted parts of Theorems 3 and 4 are described in
+[sim/CERT.md](sim/CERT.md) and [sim/CERT1.md](sim/CERT1.md).
 
 ## Consequence for distributed routing
 
 In the price-based distance-vector routing of [routing](../routing/), the link prices depend on planned flows
 only, so the splits converge whatever the traffic does. With spillback and first-in first-out junctions in the
 model above, on every network whose limit splits satisfy the conditions of Theorem 2 the traffic therefore
-converges to the planned flows from every initial state. On the network of Theorem 3 with limit splits 0.1 and
-0.9, one initial queue keeps the traffic away from free flow for ever.
+converges to the planned flows from every initial state. On the networks of Theorems 3 and 4 with their splits as limit splits, one initial queue keeps
+the traffic away from free flow for ever.
 
 ## Checks
 
 - **Computer-assisted proof** (`sim/certify.py`, about 75 s on one core, prints PASS): a tube of time-dependent
   boxes with outward-rounded interval arithmetic carries a box on the section x_{e1} = 0.4 into its mirror image
   on x_{e2} = 0.4, using the mixed monotonicity of the model and the symmetry of the network. The interval code of
-  the vector field is compared with the plain code of `sim/cex.py` along the way.
+  the vector field is compared with the plain code of `sim/cex.py` along the way. For Theorem 4,
+  `sim/certify1.py` (about 5 minutes on one core, prints PASS) does the same without symmetry, for a full return
+  of 576 sub-boxes on the section x_{b1} = 37, with an exponential enclosed from Taylor polynomials with remainder.
 - **Scripts**: `sim/cex.py` integrates the network of Theorem 3 with a fourth-order Runge-Kutta method at two step
   sizes and with the Euler code of `sim/major.py`, and asserts the period, the distance to x^e, the outflow and the
   return of 12 perturbed starts to the same orbit. `sim/certE.py` builds the certificate of Theorem 2 and checks
-  dL/dt ≤ 0 on sampled states.
+  dL/dt ≤ 0 on sampled states. `sim/cex1div.py` integrates the network of Theorem 4 with three independent codes
+  (scalar and compiled Runge-Kutta, Euler) and asserts the period, the distance to x^e and the return of perturbed
+  starts.
 - **Lean** (`lean/`, Lean v4.36.0-rc1, Mathlib d875a8de5222, only the standard axioms, output in `lean/axioms.txt`).
   `FifoNetwork/Lyapunov.lean`: the pointwise inequality of Theorem 2 at one state, for any finite network.
   - `pivot`: at a junction with throttling factor λ ≥ 1, prices at least P° on in-links whose demand ratio exceeds
@@ -96,13 +125,15 @@ converges to the planned flows from every initial state. On the network of Theor
   - `pivot_satisfiable`, `lyap_nonpos_satisfiable`: the hypotheses hold on concrete instances with a non-zero
     excess and a non-zero vector field.
 - **Not formalized:** the case analysis that bounds each junction term by the conditions, the limit-set argument,
-  the polytree construction, the converging splits, Lemma 3, and Theorem 3 (computer-assisted).
+  the polytree construction, the converging splits, Lemma 3, and Theorems 3 and 4 (computer-assisted).
 
 ## Files
 
 - `PROOFS.md`: proofs of Lemma 3 and Theorem 2.
 - `sim/certify.py`, `sim/CERT.md`: the computer-assisted proof of Theorem 3 (Python 3, mpmath).
-- `sim/cex.py`, `sim/major.py`, `sim/certE.py`: the numerical checks (Python 3, numpy, scipy).
+- `sim/certify1.py`, `sim/CERT1.md`: the computer-assisted proof of Theorem 4 (Python 3, numpy, numba, mpmath).
+- `sim/cex.py`, `sim/cex1div.py`, `sim/sim.py`, `sim/major.py`, `sim/certE.py`: the numerical checks (Python 3,
+  numpy, scipy, numba).
 - `lean/`: Lean 4 project with Mathlib (`lake exe cache get`, then `lake build`); `FifoNetwork/Axioms.lean` prints
   the axioms of every theorem.
 
