@@ -1,10 +1,9 @@
-"""Doubled-environment variant (no condition on multiplicities): environment E (x) C^2, V0 in copy 0, T_a = Haar isometry
-Q_a -> S_a^perp (copy 0) + K_a (copy 1). Prints ||H||_1 against D''/D.
-No-split construction for G = Z_N (complex characters): A = sum_a C^{q_a}, O = sum_b C^{r_b}, E_nu = char -nu with
-multiplicity f_nu = mult of nu in O (x) A*; V0 = tilted maximally entangled (beta_nu = f_nu^2/D); T = Haar isometry
-Q_a -> S_a^perp inside K_a = Hom(a, O (x) E). Asserts covariance, isometries, V0^dag T = 0, span dim = D'' = sum q_a (k_a - q_a),
-and ||(E_U - E_U')(psi)||_1 >= eps sqrt(1-eps^2)||H||_1 - 2 eps^2, H = Z + Z^dag.
-Run: python nosplit_cyclic.py N seed"""
+"""Construction of Theorem 9 for G = Z_N (complex characters): A = sum_a C^{q_a}, O = sum_b C^{r_b}, E_nu = char -nu with
+multiplicity f_nu = mult of nu in O (x) A*; environment E (x) C^2; V0 = tilted maximally entangled in copy 0
+(beta_nu = f_nu^2/D); T_a = Haar isometry Q_a -> S_a^perp (copy 0) + K_a (copy 1), K_a = Hom(a, O (x) E).
+Asserts covariance, isometries, V0^dag T = 0, span dim m = sum q_a (2 k_a - q_a), and
+||(E_U - E_U')(psi)||_1 >= eps sqrt(1-eps^2)||H||_1 - 2 eps^2, H = Z + Z^dag; prints ||H||_1 and D''/D.
+Run: python nosplit_doubled.py N seed [qmax rmax] (keep N <= 6 with the defaults; the rank check grows fast)"""
 import sys, numpy as np
 N, seed = int(sys.argv[1]), int(sys.argv[2]); rng = np.random.default_rng(seed)
 q = rng.integers(0, int(sys.argv[3]) if len(sys.argv) > 3 else 4, N); r = rng.integers(0, int(sys.argv[4]) if len(sys.argv) > 4 else 4, N); q[0] = max(q[0], 1); r[0] = max(r[0], 1)
@@ -54,4 +53,4 @@ fZ, fH = tn(Z), tn(H)
 eps = 0.05; Va = np.sqrt(1-eps**2)*V0 + eps*T1; Vb = np.sqrt(1-eps**2)*V0 + eps*T2
 out = tn(tr_E(Va, Va) - tr_E(Vb, Vb)); assert out >= eps*np.sqrt(1-eps**2)*fH - 2*eps**2 - 1e-9
 hs = [tn((lambda Z_: Z_ + Z_.conj().T)(tr_E(V0, family()) - tr_E(V0, family()))) for _ in range(20)]
-print(f"(H) {'fails' if Hfail else 'holds'} D''/D={Dpp/D:.3f} ||H||_1 min {min(hs):.3f} mean {np.mean(hs):.3f} | N={N} seed={seed} q={q.tolist()} r={r.tolist()} D={D} D''={Dpp} ||Z||_1={fZ:.3f} ||H||_1={fH:.3f} out/eps={out/eps:.3f} ok")
+print(f"M >= 2m: {not Hfail} D''/D={Dpp/D:.3f} ||H||_1 min {min(hs):.3f} mean {np.mean(hs):.3f} | N={N} seed={seed} q={q.tolist()} r={r.tolist()} D={D} D''={Dpp} ||Z||_1={fZ:.3f} ||H||_1={fH:.3f} out/eps={out/eps:.3f} ok")

@@ -1,14 +1,14 @@
-"""Doubled environment E (x) C^2 (no multiplicity condition): T_l = Haar isometry Q_l -> S_l^perp (copy 0) + K_l (copy 1).
-Asserts as below, with the second moment E||Y_nu||_2^2 = 2 beta_nu rbar_nu (Haar weight 1/N_l, N_l = 2M_l - q_l) and sum beta rbar >= D''/(2D).
-Theorem 9 (no output split) for the non-abelian Frobenius group G = Z_7 x| Z_3 (irreps 1, 1', 1'', 3, 3bar).
+"""Construction of Theorem 9 for the non-abelian Frobenius group G = Z_7 x| Z_3 (irreps 1, 1', 1'', 3, 3bar).
 A = sum_l P_l (x) C^{q_l}, O = sum_mu P_mu (x) C^{r_mu} (O may be irreducible), E = sum_nu P_nu^* (x) C^{f_nu},
-f_nu = mult of nu in O (x) A^*. Intertwiners by group averaging (no Clebsch-Gordan tables).
+f_nu = mult of nu in O (x) A^*, environment E (x) C^2, T_l = Haar isometry Q_l -> S_l^perp (copy 0) + K_l (copy 1).
+Intertwiners by group averaging (no Clebsch-Gordan tables).
 Asserts: k_l (from intertwiners) = M_l (characters) and sum q k = D = sum f^2; A^*-marginal of the tilted Choi vector
-is w_l/(d_l q_l) per sector with w_l = q_l k_l/D; V0 covariant isometry; (H) <=> isometries t_l into S_l^perp exist;
-T covariant isometry, V0^dag T = 0, span rank = D'' = sum q (k - q); separation inequality on psi; H = sum_nu Pi_nu H Pi_nu;
-EXACT E||Pi_nu H Pi_nu||_2^2 = 4 beta_nu^2/(f_nu d_nu) (Haar second moments), i.e. E||Y_nu||_2^2 = 2 beta_nu and
-E Tr((W Y^dag)^2) = 0 together with the block formula; prints ||H||_1 over seeds and moment ratios.
-Run: python nosplit_nonabelian.py [samples]"""
+is w_l/(d_l q_l) per sector with w_l = q_l k_l/D; V0 covariant isometry; T covariant isometry, V0^dag T = 0,
+span rank m = sum q (2k - q); separation inequality on psi; H = sum_nu Pi_nu H Pi_nu; tr(P_nu P_S) = q F f/k;
+EXACT E||Pi_nu H Pi_nu||_2^2 = 4 beta_nu^2 rbar_nu/(f_nu d_nu) (Haar second moments, weight 1/N_l, N_l = 2M_l - q_l), i.e.
+E||Y_nu||_2^2 = 2 beta_nu rbar_nu, and sum_nu beta_nu rbar_nu >= D''/(2D); prints ||H||_1 over samples.
+Instances include irreducible outputs with M_l < 2 q_l and D'' > 0.
+Run: python nosplit_doubled_nonabelian.py [samples]"""
 import sys, numpy as np
 S = int(sys.argv[1]) if len(sys.argv) > 1 else 60
 z, om = np.exp(2j*np.pi/7), np.exp(2j*np.pi/3)
@@ -47,9 +47,6 @@ def run(q, r, rng, label):
     assert D == int((q*M).sum())                                     # D_G = sum m M = sum f^2
     Dpp = int((q*(M - q)).sum()); H_ok = all(M[l] >= 2*q[l] for l in range(nI) if q[l])
     head = f"[{label}] q={q.tolist()} r={r.tolist()} f={f.tolist()} M={M.tolist()} D={D} D''={Dpp}"
-    if False:
-        bad = [NAMES[l] for l in range(nI) if q[l] and M[l] < 2*q[l]]
-        print(head + f"  (H) FAILS at {bad}: n_l = M_l - q_l < q_l, no isometry Q_l -> S_l^perp; skipped"); return None
     RA, RO = rep(q), rep(r); dA, dO = RA[0].shape[0], RO[0].shape[0]
     iot = [homs(kr(RO, cj(RA)), nu) for nu in range(nI)]; assert [len(x) for x in iot] == f.tolist()
     Eoff = np.concatenate([[0], np.cumsum([dims[nu]*f[nu] for nu in range(nI)])]); dE = int(Eoff[-1])
@@ -121,7 +118,6 @@ def run(q, r, rng, label):
     # exact second moments: E||Pi H Pi||^2 = 4 sum_l (1/n_l) sum_{b in S^perp basis, j} ||Pi Z(e_{b,j}) Pi||^2
     EH2 = np.zeros(nI)
     for l, (Jmat, cols, v, nus) in J.items():
-        n_l = M[l] - q[l]; Bp = np.linalg.svd(np.eye(2*M[l]) - v @ v.conj().T)[0][:, :n_l]  # copy-0 part of S^perp: first n_l (copy-1 vectors have Z = 0 anyway)
         Bp = np.linalg.svd(np.eye(2*M[l]) - v @ v.conj().T)[0][:, :2*M[l] - q[l]]
         for b in Bp.T:
             for j in range(q[l]):
@@ -149,7 +145,7 @@ def run(q, r, rng, label):
     aa, op, fH = np.array(aa), np.array(op), np.array(fH); nz = f > 0
     C1 = (aa[:, nz]**2).mean(0)/aa[:, nz].mean(0)**2           # E a^2/(E a)^2 per block
     C2 = op[:, nz].mean(0)                                     # E||h~_nu||_op^2 D/f_nu (>= 4 E||Y||_op^2-type proxy)
-    print(head + f"  (H) {'ok' if H_ok else 'FAILS'}; E||H||_2^2 exact {EH2tot:.3f} = {EH2tot/tgt.sum():.3f} x (H)-formula, D''/D {kap:.3f}, sampled {aa.sum(1).mean():.3f}; sum beta rbar {wsum:.3f} >= kappa/2; covariance, isometries, V0^dag T=0, span, exact E||H_nu||^2 ok;\n"
+    print(head + f"  M >= 2m: {H_ok}; E||H||_2^2 exact {EH2tot:.3f} = {EH2tot/tgt.sum():.3f} x single-environment formula, D''/D {kap:.3f}, sampled {aa.sum(1).mean():.3f}; sum beta rbar {wsum:.3f} >= kappa/2; covariance, isometries, V0^dag T=0, span, exact E||H_nu||^2 ok;\n"
           f"     ||H||_1 mean {fH.mean():.3f} sd {fH.std():.3f} min {fH.min():.3f} over {S}; C1 max {C1.max():.2f}; "
           f"E||h_nu||_op^2 D/f max {C2.max():.2f}")
     pass
@@ -161,7 +157,7 @@ cases = [([0, 0, 0, 1, 0], [0, 0, 0, 1, 0], "O=3 irreducible, A=3"),
          ([0, 0, 0, 3, 0], [0, 0, 0, 1, 0], "O=3 irreducible, A=3 x C^3"),
          ([1, 0, 0, 1, 1], [0, 0, 0, 1, 0], "O=3 irreducible, A=1+3+3b"),
          ([0, 1, 0, 0, 0], [0, 0, 0, 1, 0], "O=3 irreducible, A=1'"),
-         ([2, 1, 0, 0, 0], [0, 0, 0, 1, 0], "O=3 irreducible, A=2x1+1' (expect H fails)"),
+         ([2, 1, 0, 0, 0], [0, 0, 0, 1, 0], "O=3 irreducible, A=2x1+1' (M < 2m)"),
          ([0, 0, 0, 0, 0+1], [0, 1, 0, 0, 1], "O=1'+3b reducible, A=3b"),
          ([3, 1, 0, 0, 0], [0, 0, 0, 1, 0], "O=3, A=3x1+1' (H fails)"),
          ([4, 2, 1, 0, 0], [0, 0, 0, 1, 0], "O=3, A=4x1+2x1'+1'' (H fails)"),

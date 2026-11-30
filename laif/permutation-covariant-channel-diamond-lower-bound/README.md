@@ -156,7 +156,7 @@ m_lambda F_{lambda nu} f_nu/M_lambda of S_lambda into the nu-block (F_{lambda nu
 Haar isometry into W_lambda puts the fraction rho_lambda = (M_lambda - m_lambda)/N_lambda of its weight into the first copy.
 Hence E||Y_nu||_2^2 = 2 beta_nu rbar_nu exactly, with rbar_nu the average of rho_lambda with weights m_lambda F_{lambda nu}, and
 sum_nu beta_nu rbar_nu = sum_lambda m_lambda M_lambda rho_lambda/D_G >= D''_G/(2 D_G) >= kappa/2. The phase invariance of each
-unitary factor gives E Tr((W_nu Y_nu^dag)^2) = 0, and each entry of Y_nu has scale at most 1/D_G. The log-Sobolev inequality on
+unitary factor gives E Tr((W_nu Y_nu^dag)^2) = 0, and the variance weight of each entry of Y_nu is at most 1/D_G. The log-Sobolev inequality on
 the product of unitary groups [3] (f is 4/sqrt(D_G)-Lipschitz), the net bound E||Y_nu||_op^2 <= 5605 f_nu/D_G and a fourth-moment
 bound on the blocks with rbar_nu >= kappa/4 give E||Z + Z^dag||_1 >= c_0 = 6.1e-6 kappa^2 and
 P(||Z + Z^dag||_1 < c_0/2) <= exp(-c_0^2 D_G/768). A union bound gives exp(c_0^2 D_G/2304) members with pairwise
