@@ -240,3 +240,5 @@ import SsspFlow.CutDualityProof
 import SsspFlow.LeastCost
 import SsspFlow.Zigzag
 import SsspFlow.PortalCost
+import SsspFlow.PortalRound
+import SsspFlow.PortalChain
