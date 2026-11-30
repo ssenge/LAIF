@@ -238,3 +238,5 @@ import SsspFlow.CutUpper
 import SsspFlow.CutLower
 import SsspFlow.CutDualityProof
 import SsspFlow.LeastCost
+import SsspFlow.Zigzag
+import SsspFlow.PortalCost
