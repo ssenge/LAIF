@@ -1,8 +1,8 @@
-# Copy lower bounds for sample-based linear systems
+# Copy complexity of sample-based linear systems
 
 2026-11-30
 
-In a sample-based quantum algorithm the operator is not given as a circuit or a block encoding but as copies of a quantum state σ. Density matrix exponentiation turns copies of σ into the evolution e^{−iσt}, with Θ(t²/ε) copies [1], and such evolutions are the input of quantum linear system solvers and of the Krylov-sampling solver of [2]. This folder gives lower bounds on the number of copies of σ that any protocol needs to prepare the solution state σ^{−1}|b⟩ of the linear system σx = b.
+In a sample-based quantum algorithm the operator is not given as a circuit or a block encoding but as copies of a quantum state σ. Density matrix exponentiation turns copies of σ into the evolution e^{−iσt}, with Θ(t²/ε) copies [1], and such evolutions are the input of quantum linear system solvers and of the Krylov-sampling solver of [2]. This folder bounds the number of copies of σ that a protocol needs to prepare the solution state σ^{−1}|b⟩ of the linear system σx = b. For qubits the answer is Θ(1/(λ_min δ)) copies at high accuracy, reached by a protocol that combines tomography with weak one-copy exchange steps, and in any fixed dimension that protocol uses O(d/(λ_min δ)) copies.
 
 ## Setting
 
@@ -16,6 +16,9 @@ K(d, λ_min, λ_max) is the set of density matrices on C^d with all eigenvalues 
 |---|---|---|
 | Copies needed to prepare σ^{−1}\|b⟩ to infidelity δ, any dimension d ≥ 2 | to our knowledge, no lower bound stated | **n ≥ 0.0154/(λ_min δ)** (Corollary 2) |
 | The same when the class admits κ + 1 ≤ d′ ≤ d below | | **n ≥ 0.0102·λ_max/(λ_min² δ)** (Corollary 3) |
+| Copies that suffice, qubits, δ ≤ 6.98·10⁻⁴ λ_min² | to our knowledge none stated; estimate-and-prepare gives O(1/(λ_min² δ)) | **n = 6⌈0.85/(λ_min δ)⌉**, so Θ(1/(λ_min δ)) with Corollary 2 (Corollary 6) |
+| Copies that suffice, fixed d, n ≥ 8000d⁵/λ_min³ | | **δ ≤ 6(d − 1)/(λ_min n)** (Corollary 7) |
+| Copies needed, qubits, δ < 0.0083, λ_min ≤ 0.1 | | **n > 0.2/λ_min²** (Proposition 8) |
 
 **Theorem 1.** Let κ ≥ 3, and let 2 ≤ d′ ≤ d be an integer with (d − 1)λ_min + λ_max ≤ 1 ≤ (d′ − 1)λ_min + (d − d′ + 1)λ_max. Write w = (d′ − 1)λ_min + λ_max and C₀ = 8192/132651 ≈ 0.06176.
 (i) If nw ≥ (64/9)(d′ − 1)(κ − 2), every n-copy protocol has error δ ≥ C₀(d′ − 1)(κ − 2)/(nw).
@@ -64,17 +67,58 @@ by convexity of t ↦ |c − t|^p for p ≥ 1. Neighbours s, s′ (one coordinat
 
 which is (i). For (ii), discarding copies turns a protocol into one with more copies and the same error, and at the smallest admissible n of (i) the bound already exceeds 0.0075. Proposition 4 is Le Cam's two-point bound for the two targets of the qubit family, with L(+, ρ) + L(−, ρ) ≥ 1 − |⟨x_+|x_−⟩|. ∎
 
+## Upper bounds
+
+Write L = λ_min and F(σ, b) = tr σ^{−1} − ⟨x_σ|σ^{−1}|x_σ⟩, which is at most (d − 1)/L.
+
+**The protocol.** Stage 1 measures n_1 copies, forms an estimate and projects it onto the set of density matrices with spectrum at least L (for qubits: the Bloch vector is shortened to length at most 1 − 2L), which contains σ, so the distance to σ does not grow. Write σ̂ for the result, x̂ = x(σ̂), P = |x̂⟩⟨x̂| and P^⊥ = 1 − P. Stage 2 prepares a register Q in x̂ and repeats N times: apply U = exp(−iH) to Q and a fresh copy of σ, with
+
+  Z = SWAP·(P ⊗ P^⊥σ̂^{−1}),  H = (i/N)(Z† − Z),
+
+and discard the copy. The output is Q. The protocol uses n = n_1 + N copies, is deterministic and has no postselection. For qubits, Z exchanges one excitation between the copy and Q: it is a weak partial swap toward the direction P^⊥σ̂^{−1}x̂.
+
+**Theorem 5 (stage 2, any d).** If ω = ‖σ − σ̂‖/L ≤ 1/2 and N ≥ 2.5/L, the output ρ satisfies
+
+  √(1 − ⟨x_σ|ρ|x_σ⟩) ≤ √(F(σ̂, b)/N + (d − 1)ω/(LN)) + 2.5ω/(L√N) + 1.9765/(L^{3/2}N) + 2.34375/(L²N) + 4.75ω².
+
+**Corollary 6 (qubits).** Let n be a multiple of 6, measure each Pauli axis on n/6 copies and run stage 2 with N = n/2. For n ≥ 5/L,
+
+  δ ≤ 4/(Ln) + 8.49/(L²n^{3/2}) + 7268/(L⁴n²) + 125.12/(L³n²).
+
+In particular δ ≤ 5.1/(Ln) for n ≥ 7300/L³, so n = 6⌈0.85/(Lδ)⌉ copies suffice whenever δ ≤ 6.98·10⁻⁴ L². For every δ, n = O(1/(Lδ) + 1/(L²√δ)) copies suffice.
+
+For d = 2 the class is effectively {spectrum (μ, 1 − μ), λ_min ≤ μ ≤ 1/2} with λ_min + λ_max = 1, which is the hypothesis of Corollary 2. So for κ ≥ 3 and δ ≤ 6.98·10⁻⁴ λ_min², the qubit copy complexity lies between 0.0154/(λ_min δ) and 6⌈0.85/(λ_min δ)⌉.
+
+**Corollary 7 (fixed d).** Measure an orthonormal basis of traceless Hermitian matrices, each on the same number of copies, n/2 copies in all (n a multiple of 2(d² − 1)), and run stage 2 with N = n/2. Then δ ≤ 6(d − 1)/(Ln) for n ≥ 8000d⁵/L³. With n^{3/4} copies for stage 1 instead, limsup_{n→∞} n·δ_n ≤ sup_σ F(σ, b) ≤ (d − 1)/L for fixed d and L.
+
+**Proposition 8 (qubits, moderate accuracy).** If λ_min ≤ 0.1 and λ_max ≥ 1 − λ_min, every protocol with error δ < 0.0083 uses n > 0.2/λ_min² copies.
+
+So for moderate δ the qubit copy complexity is at least max(0.0154/(λ_min δ), 0.2/λ_min²) and at most O(1/(λ_min δ) + 1/(λ_min²√δ)).
+
+**Proof of Theorem 5.** Write E = σ̂^{−1}(σ − σ̂), so ‖E‖ ≤ ω, and β = −P^⊥Ex̂, |β| ≤ ω. One checks Z² = 0, ‖H‖ ≤ 1/(LN), and that the partial trace H̄ = tr_C[H(1 ⊗ σ)] = (i/N)(|β⟩⟨x̂| − |x̂⟩⟨β|) generates the rotation ψ_k = e^{−ikH̄}x̂ in the plane of x̂ and β. Let H′ = H − H̄ ⊗ 1, ξ = ‖H‖ + ‖H̄‖ ≤ 1.25/(LN) ≤ 1/2, and f_k = 1 − ⟨ψ_k|ρ_k|ψ_k⟩ for the state ρ_k after k steps.
+(1) Expanding W = e^{iH̄}e^{−iH} to second order, the first-order terms and the commutator terms vanish in expectation because tr_C[(1 ⊗ σ)H′] = 0, and the remainder is at most 2ξ³. So f_{k+1} ≤ f_k + D_k + 2ξ³, where D_k is the second-order (Lindblad-type) term.
+(2) Splitting ρ_k into its blocks along ψ_k and its complement gives D_k ≤ N_k + 3‖H′‖²√f_k, with N_k = tr[(|ψ_k⟩⟨ψ_k| ⊗ σ)H′(Q_k ⊗ 1)H′] ≥ 0.
+(3) At k = 0, N²N_0 = tr(P^⊥σ̂^{−1}σσ̂^{−1}P^⊥) − |β|² ≤ F(σ̂, b) + (d − 1)‖σ − σ̂‖/L², and moving from x̂ to ψ_k changes √N_k by at most 2‖H′‖ω.
+(4) The recursion f_{k+1} ≤ f_k + c√f_k + e gives √f_k ≤ √(ke) + kc/2, which yields the first four terms.
+(5) Since σ^{−1}b ∝ (1 + E)^{−1}x̂ = (1 − ⟨x̂|E|x̂⟩)x̂ + β + O(ω²), the final rotation ψ_N agrees with x_σ up to √(1 − |⟨ψ_N|x_σ⟩|²) ≤ 4.75ω² for ω ≤ 1/2.
+(6) √(1 − ⟨x|ρ|x⟩) ≤ √(1 − ⟨ψ|ρ|ψ⟩) + √(1 − |⟨x|ψ⟩|²) for pure x, ψ. ∎
+
+**Proof of Corollaries 6 and 7.** On the event ω > 1/2, charge infidelity 1, with probability at most 16M_4/L⁴ for the moments M_2 ≥ E‖σ̂ − σ‖², M_4 ≥ E‖σ̂ − σ‖⁴. On its complement, square Theorem 5 with (a + b)² ≤ (1 + ε)a² + (1 + 1/ε)b² and take expectations. For Pauli tomography with m copies per axis, the Bloch error e has E|e|² ≤ 3/m and E|e|⁴ ≤ 15/m², so M_2 = 3/(4m) and M_4 = 15/(16m²); with ε = 1, N = n/2 and m = n/6 this is Corollary 6. In dimension d the basis tomography gives E‖e‖_2² ≤ d/m and E‖e‖_2⁴ ≤ (d² + 7d)/m², which gives Corollary 7. For the limit, take n^{3/4} copies for stage 1 and use that F(·, b) is Lipschitz on the class. ∎
+
+**Proof of Proposition 8.** Let λ = λ_min, r = 1 − 2λ, b = e_1, σ_0 = diag(1 − λ, λ) and σ_1 its rotation by the Bloch angle φ = 2λ; both lie in the class. Their root fidelity satisfies 1 − F(σ_0, σ_1) = r² sin²(φ/2)/(1 + F) ≤ λ²/2, so F^n ≥ 1 − nλ²/2 ≥ 0.9 for n ≤ 0.2/λ². The targets are at an angle Θ with tan Θ = r sin φ/(1 − r cos φ), and Θ ≥ 0.6343 for all λ ≤ 0.1 (the minimum is at λ = 0.1). The Bures angle is a metric, does not grow under channels, and equals arcsin √(infidelity) between a pure state and any state, so Θ ≤ 2 arcsin √δ + arccos(F^n). Hence arcsin √δ ≥ (0.6343 − arccos 0.9)/2 and δ ≥ 0.0083. ∎
+
 ## Scope
 
-- The bounds hold for every protocol on n copies, with joint operations and any workspace, and for every d. Theorem 1 needs κ ≥ 3 and, in form (ii), δ ≤ 0.0075; Proposition 4 holds for every n. The constants are not optimized: on the qubit family the exact optimum lies about 5 to 15 times above Theorem 1.
-- The hard family uses b = e_1, a fixed vector. The bounds are lower bounds only; no matching upper bound is stated here.
+- The lower bounds hold for every protocol on n copies, with joint operations and any workspace, and for every d. Theorem 1 needs κ ≥ 3 and, in form (ii), δ ≤ 0.0075; Proposition 4 holds for every n. The constants are not optimized: on the qubit family the exact optimum lies about 5 to 15 times above Theorem 1.
+- The hard families use b = e_1, a fixed vector. The upper bounds hold for every b and every σ in the class, including degenerate spectra. The constants of the upper and lower bounds differ by a factor of about 330 for qubits, and the range λ_min² ≪ δ < 0.0083 is covered only up to the gap between 1/λ_min² and 1/(λ_min²√δ). In fixed dimension d the upper bound (d − 1)/λ_min matches the lower bound min(d′ − 1, κ)/λ_min up to constants only when κ is at least of order d.
 - The condition d ≥ κ + 1 is necessary for Corollary 3 but not sufficient: some admissible d′ with d′ − 1 ≥ κ must exist.
-- The proof is written out above (Claim). The identities of the family, the moments of the ensemble, the Bhattacharyya bound and every constant are checked numerically and in exact fractions, and the exact optimum for the qubit family and for the two-point qubit family comes from semidefinite programs in double precision. Not formalized in Lean.
+- The proofs are written out above, with the proof of Theorem 5 in condensed form (Claim). Theorem 5 is checked against an exact simulation of stage 2 in d = 2, 3, 4 (with b on eigenvectors and degenerate spectra), every step of its proof along exact trajectories, and the full qubit protocol by Monte Carlo up to n ≈ 6·10⁷, where n·δ is close to 2/λ_min. The identities of the family, the moments of the ensemble, the Bhattacharyya bound and every constant are checked numerically and in exact fractions, and the exact optimum for the qubit family and for the two-point qubit family comes from semidefinite programs in double precision. Not formalized in Lean.
 
 ## Files
 
 - `sim/lb_check.py`: asserts for the family (spectrum, trace, target, the operator inequality of the loss split) for d up to 6, for the moments of the ensemble, for the Bhattacharyya bound, for the constants of Theorem 1, and for the comparison with the exact qubit optimum.
 - `sim/check_family.py`: exact-fraction constants, the family with d′ < d, Lemma 1 on a random two-copy channel, the exact optimum on the two-point qubit family against Proposition 4 and Theorem 1(i), and the trivial protocol that outputs e_1.
+- `sim/check_upper.py`: exact simulation of stage 2 in any d, asserts for every inequality of Theorem 5, the moment bounds of the tomography, the arithmetic of Corollaries 6 and 7, Proposition 8, and the full qubit protocol against the exact optimum (`check_upper.py [quick]`).
 - `sim/qubit_sdp.py`: the exact optimal n-copy protocol for the real qubit family (`qubit_sdp.py n λ [grid]`).
 
 ## References
