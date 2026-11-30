@@ -1235,3 +1235,17 @@ Expected output for each: `propext`, `Classical.choice`, `Quot.sound` (or a subs
 #print axioms SsspFlow.RotSystem.outflow_le_cutVal
 #print axioms SsspFlow.RotSystem.outflow_le_of_isLeast
 #print axioms SsspFlow.RotSystem.outflow_le_cutVal_instance
+#print axioms SsspFlow.RotSystem.two_mul_card_le
+#print axioms SsspFlow.RotSystem.exists_cut_le_walk
+#print axioms SsspFlow.RotSystem.le_lamD_of_isLeast
+#print axioms SsspFlow.RotSystem.le_lamD_instance
+#print axioms SsspFlow.RotSystem.CutPath.exists_walk_le_aux
+#print axioms SsspFlow.RotSystem.exists_walk_le_cut
+#print axioms SsspFlow.RotSystem.exists_lamD_le
+#print axioms SsspFlow.RotSystem.cutDuality
+#print axioms SsspFlow.RotSystem.theoremD_correct_cut
+#print axioms SsspFlow.RotSystem.RData.theoremD_net_of_cited_cut
+#print axioms SsspFlow.RotSystem.exists_walk_le_cut_instance
+#print axioms SsspFlow.RotSystem.cutDuality_instance
+#print axioms SsspFlow.FlowScaling.Plane.distOK_least
+#print axioms SsspFlow.FlowScaling.least_content

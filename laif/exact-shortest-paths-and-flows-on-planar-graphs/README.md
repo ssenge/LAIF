@@ -91,8 +91,9 @@ Please read this before relying on anything here.
   minimum 15, computed 37). Lemma S repairs this with two more shortest-path calls per level,
   and the side lemma it needs (Lemma O) is proved. The naming of sides and the cut extraction
   are in `notes/RECURSION.md`. The value of the minimum cut in $\tilde O(D)$ rounds is proved in Lean,
-  as one algorithm of the message model, from the three cited results of Theorem A and the duality of
-  planar minimum cuts on the cut map, (G8) (`RData.theoremD_net_of_cited`).
+  as one algorithm of the message model, from the three cited results of Theorem A
+  (`RData.theoremD_net_of_cited_cut`); the duality of planar minimum cuts on the cut map, (G8), is proved
+  in Lean as well (`cutDuality`).
 - **Determinism.** The labels from disks are built deterministically, and so is the decomposition of
   the route of `notes/LEMMA15.md` with Lemma B5. So Theorem A is deterministic,
   given a deterministic planar embedding and deterministic face identifiers (G6). Both are
@@ -146,7 +147,7 @@ non-negative weights)".
 |---|---|---|---|---|---|
 | Distributed algorithms, CONGEST | Exact single-source shortest paths on directed planar networks, nonnegative weights | Õ(D²) [8] | Õ(D); the Label Hypothesis stated in this folder, modelled on the labels of [1], is proved in Lean from cited results; this folder also completes the proof of [1], with a repair of one lemma | Directed planar networks, polynomial integer weights, rotation lists as input; deterministic relative to the cited results | Lean, assuming three cited results: realization, distance labels, face identifiers; paper arXiv:2611.02256 |
 | Distributed algorithms, CONGEST | Exact maximum st-flow on directed planar networks, with the flow on every edge | Õ(D²) [9] | min{Õ(D²), D·n^{o(1)}}; Õ(D) when s and t lie on a common face; Õ(D) with high probability in a later note; Õ(D) deterministically, given the embedding, in a later note | Directed planar networks, rotation lists as input | Claim; in Lean the bound of Õ(D) rounds with high probability, assuming the three cited results and a low-diameter decomposition |
-| Distributed algorithms, CONGEST | Exact value of a minimum st-cut on undirected planar networks | (1 − o(1))-approximation in Õ(D) [18]; exact in Õ(D²) [9] | Õ(D), through the Exact SSSP Theorem, with two repairs of [18]: its auxiliary graph at the terminals, and its recursion, which as we read it can miss the minimum cut | Undirected planar networks | Lean for the value (`RData.theoremD_net_of_cited`), assuming the cited results of Theorem A and the duality of planar minimum cuts on the cut map (`CutDuality`) |
+| Distributed algorithms, CONGEST | Exact value of a minimum st-cut on undirected planar networks | (1 − o(1))-approximation in Õ(D) [18]; exact in Õ(D²) [9] | Õ(D), through the Exact SSSP Theorem, with two repairs of [18]: its auxiliary graph at the terminals, and its recursion, which as we read it can miss the minimum cut | Undirected planar networks, rotation lists as input, polynomial integer capacities | Lean for the value (`RData.theoremD_net_of_cited_cut`), assuming the cited results of Theorem A; the duality of planar minimum cuts on the cut map is proved in Lean (`cutDuality`) |
 | Distributed algorithms, CONGEST | Negative weights, minimum arborescences and replacement paths on planar digraphs | D·n^{o(1)} for negative weights through a general reduction; no bound in D alone known to us for the others | Õ(D) with high probability for negative weights and for arborescences; replacement paths exactly in Õ(D·min(h, D)) and within 1 + ε in Õ(D/ε) | Planar digraphs; the claims use the Label Hypothesis, proved in Lean from cited results | Negative weights in Lean, assuming four cited results; the others claims in notes, cores in Lean |
 | Distributed algorithms, CONGEST | Diameter and all eccentricities of unweighted undirected planar networks | Õ(D³) [arXiv:2608.07187](https://arxiv.org/abs/2608.07187) | Õ(D²), with no hypothesis; within 1 + ε in Õ(D + 1/ε⁴) | Unweighted undirected planar networks | Claim |
 | Corrections | Lemma 14 and a decomposition property of [1]; the auxiliary graph and the recursion of [18] | As stated | Counterexamples, and repairs: tiles in place of the hub network and region bags for the round count of [1]; a repaired auxiliary graph at the terminals and two more shortest-path computations per level of the recursion of [18] | As we read the texts | Counterexamples checked by scripts; repairs on paper, the recursion repair in Lean |
@@ -466,7 +467,7 @@ another reading avoids it.
 
 ## What is assumed
 
-Beyond the results cited in the proofs, these enter as black boxes:
+Beyond the results cited in the proofs, these enter as black boxes, except (G8), which is proved in Lean:
 - **(G1) The decomposition** of [1, Lemma 9], as built in [8, Sec. 4.2]. We use the shape of
   its child bags as we read it off [8], and spanning trees of diameter $O(D\log n)$ per bag.
   [1] states height $O(D)$, which [8] does not give; the difference costs one log factor.
@@ -488,12 +489,14 @@ Beyond the results cited in the proofs, these enter as black boxes:
   Lemma 2 of `notes/NEGATIVE.md` with the repairs of its Section 8, in $\tilde O(D)$ rounds by [9, Cor. 4.6, Lemma 4.8]
   (`LDDBox`). This form is derived from the sources.
 - **(G8) The duality of planar minimum cuts**, stated for the cut map of `lean/SsspFlow/CutMap.lean` (`CutDuality`).
-  The duality is classical; its form on this cut map is ours.
+  The duality is classical; its form on this cut map is ours, and it is proved in Lean (`cutDuality` in
+  `lean/SsspFlow/CutDualityProof.lean`).
 
 The proof in Lean of the Label Hypothesis takes (G3), (G5) and (G6) as hypotheses. It builds its decomposition
 itself, so it does not use (G1), it proves what it needs of (G4), and it proves the aggregation primitive it calls.
 Theorem A in Lean takes the same three as hypotheses, since the smoothing of [3] is proved as well. Theorems B and
-C in Lean take (G7) as well, and Theorem D takes (G8).
+C in Lean take (G7) as well. Theorem D in Lean takes only the same three (`RData.theoremD_net_of_cited_cut`),
+since (G8) is proved (`cutDuality`).
 
 ## Machine-checked proofs (`lean/`)
 
@@ -1150,14 +1153,31 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
   corners (`CutPath.Run.isWalk_level_iff`): every annulus of a level is a component of the token graph of the level.
   Hence $\lambda_t$ of an annulus of a level is the distance between its two pieces in the token graph of the whole
   level and, below $M$, in its repaired graph (`CutPath.Run.ddist_level`, `CutPath.Run.gdist_level`).
-- `lean/SsspFlow/TheoremD.lean`: correctness of Theorem D, assuming the classical duality of planar minimum cuts and
-  shortest paths in the cut along a shortest dual path ([21], [22]), stated as the
-  proposition `CutDuality`. The capacity of a cut and the minimum st-cut are defined on the network itself
+- `lean/SsspFlow/TheoremD.lean`: correctness of Theorem D, with the classical duality of planar minimum cuts and
+  shortest paths in the cut along a shortest dual path ([21], [22]) as the hypothesis
+  `CutDuality`, which `CutDualityProof.lean` proves. The capacity of a cut and the minimum st-cut are defined on the network itself
   (`cutVal`, `cutVals`), and a minimum st-cut exists for $s \neq t$ (`exists_isLeast_cutVals`). For $K$ larger than
   the number of darts, a minimum cut $v$ for the lengths $K\cdot c+1$ gives the minimum cut $\lfloor v/K \rfloor$ for
   the capacities $c$ (`isLeast_scale`). `theoremD_correct`: if the dual map is planar and connected, the capacities
   agree on the two darts of an edge and the path is shortest for $K\cdot c+1$, a run of the recursion on the cut
   exists, and for every run the least computed length $v$ gives the minimum st-cut $\lfloor v/K \rfloor$ for $c$.
+- `lean/SsspFlow/CutUpper.lean`: every walk of the cut along a shortest dual path between the two copies of a vertex of the
+  path gives an st-cut of at most its length (`exists_cut_le_walk`), so the minimum st-cut is at most every $\lambda_t$
+  (`le_lamD_of_isLeast`), on a planar connected dual map. The proof counts the crossings of the walk with the path and
+  takes a level set of a face potential. `le_lamD_instance`: on one edge the hypotheses hold with a positive cut.
+- `lean/SsspFlow/CutCount.lean`: a parity count. For a potential that changes along a dart by at most its length, twice
+  the number of levels at which a symmetric dart set has an odd number of darts below the level is at most the length of
+  the set (`two_mul_card_le`).
+- `lean/SsspFlow/CutLower.lean`: every st-cut gives a walk of the cut between the two copies of some vertex of the path of
+  at most its capacity (`exists_walk_le_cut`), so some $\lambda_t$ is at most the minimum st-cut (`exists_lamD_le`).
+  The boundary of the cut, read on the doubled dual, has odd degree at an odd number of copies of the path; removing one
+  edge at a time and walking from an odd copy gives the walk (`CutPath.exists_walk_le_aux`). This direction uses neither
+  planarity nor connectedness.
+- `lean/SsspFlow/CutDualityProof.lean`: the cut duality (`cutDuality : CutDuality E` for every finite dart type), and
+  Theorem D without it: `theoremD_correct_cut` and `RData.theoremD_net_of_cited_cut`. `exists_walk_le_cut_instance`: on one
+  edge with unit lengths all hypotheses of `exists_walk_le_cut` hold and the walk has exactly the length of the cut, which
+  is positive. `cutDuality_instance`: there the hypotheses of the duality hold, and the minimum cut is positive and equals
+  some $\lambda_t$.
 - `lean/SsspFlow/CutWeak.lean`: flows on a rotation system, as functions on the darts with `f (rev x) = - f x`.
   `outflow_le_cutVal`, `outflow_le_of_isLeast`: the value of an st-flow below the lengths is at most every st-cut, and
   so at most the minimum st-cut. `outflow_le_cutVal_instance`: on one edge the hypotheses hold with a flow of value 1.
@@ -1419,6 +1439,10 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
   nonnegative and satisfy invariant (I). `exact_chain`: after enough passes the rounded quotient is the maximum flow
   value, and the floors of the distances of the reduced lengths are potentials of a flow of that value below the
   capacities. `edgePlane_content`: on one edge the hypotheses hold and the value is sharp.
+- `lean/SsspFlow/LeastCost.lean`: the least costs of chains of zero-flow darts between faces. If such chains join any two
+  faces of a set $P$ and the costs are nonnegative on them, the least costs satisfy `DistOK`, the hypothesis on the costs
+  of the passes in `exact_chain` (`Plane.distOK_least`). `least_content`: on one edge with cost 3 the hypotheses hold and
+  the least cost between its two faces is 3.
 - `lean/SsspFlow/LabelFinal.lean`: the end of the proof.
   - `labelHypothesis_of_boxes`: `RealizationBox`, `DistanceLabelBox`, `FaceIdBox` and `AggBox` give `LabelHypothesis`.
   - `exp_bounds`, `bits_le`: all numbers of a run are polynomial in $n$, so they fit into polylogarithmically many bits,
@@ -1483,8 +1507,8 @@ distances on the repaired graph are formalized, for any set of cut corners with 
 pairs. Lemma N is formalized in the split model: the pieces and pairs are the vertices and edges of the split, every
 annulus of a level is a component of the token graph of the level, and its lengths $\lambda_t$ are distances in that
 token graph and, below $M$, in the repaired graph. The planarity (3) is formalized for every level of a run, for any modes
-and hosts, and so is the count of copies in (4). The combinatorics of (6) is formalized, and so is the simulation in (4) for nodes that know the edges of the repaired graph at their own copies, and the repaired graph of every level as a planar network of diameter $O(D)$ whose distances between copies are the distances in $\hat G_\ell$, and, assuming the Exact SSSP bound, the computation of these distances and of the components of $\hat G_\ell[E_R]$ and $\hat G_\ell[E_R \cup E_C]$ by the nodes in $O(\log^c n \cdot D)$ rounds. The round count of the whole recursion is formalized as a cost model over the levels, assuming part-wise aggregation (`PartAggBox`). The rotation lists and the inputs of the shortest paths of the network of a level at every identifier are formalized as functions of the data of its host and the records and values $\lambda$ of the darts into it. The distances of a level are formalized as one algorithm of the message model from these local inputs, assuming the Exact SSSP bound (`RData.levelSssp_local`), and so are the components (`RData.levelConn_local`). Rule M is formalized as a local rule: the copy it reads is a copy of the node itself, and tokens of one component read one label of the level before (`RData.ruleM_lab`). The distances and both kinds of components of a level are formalized as one algorithm of the message model (`RData.levelStep_local`). So are the distances from offsets at the copies, one source per annulus (`RData.levelSsspOff_local`). The marking of one shortest walk per annulus, by the parents of the oracle, is formalized on the network of a level from local inputs (`RData.levelMark_local`). So is the least offset of every component, capped at $M$ (`RData.levelMin_local`). The least and the greatest index $i_1$, $i_2$ on the cut path of one shortest walk per annulus are formalized as least values over the marked copies of each component (`RData.level_least_greatest`), and their computation as one algorithm of the message model from local inputs (`RData.levelI12_local`, `RData.levelI12_run`), for all annuli of a level at once (`RData.levelI12_roots_run`). This round bound assumes that the cut path and the indices of its corners at the piece of each copy are given at the nodes. The whole recursion is formalized as one algorithm of the message model (`RData.theoremD_local`): the lengths at the two ends of the cut, all levels with their values, and a flood of the least value, in $O(\log^{c+1} n \cdot D)$ rounds with messages of $O(\log^c n)$ bits, assuming the Exact SSSP bound and the cut duality. Its nodes start with their local data: the costs, modes and hosts of their darts, and the indices of the corners of their darts on a shortest cut path with their base values (`RData.theoremD_from_local`). The nodes compute this cut path, its indices and its base values from the network in the message model (`Congest.cpAlg_spec`, `RData.gsAlg_spec`), so Theorem D is formalized as one algorithm of the message model whose nodes start with their rotation list, the capacities of their darts and whether they are $s$ or $t$, in $O(\log^c n \cdot D)$ rounds with messages of $O(\log^c n)$ bits, assuming the Exact SSSP bound and the cut duality (`RData.theoremD_net`), or the three cited results of Theorem A and the cut duality (`RData.theoremD_net_of_cited`). The reduction of the minimum st-cut to the least computed length is
-formalized, assuming the classical cut duality (`CutDuality`).
+and hosts, and so is the count of copies in (4). The combinatorics of (6) is formalized, and so is the simulation in (4) for nodes that know the edges of the repaired graph at their own copies, and the repaired graph of every level as a planar network of diameter $O(D)$ whose distances between copies are the distances in $\hat G_\ell$, and, assuming the Exact SSSP bound, the computation of these distances and of the components of $\hat G_\ell[E_R]$ and $\hat G_\ell[E_R \cup E_C]$ by the nodes in $O(\log^c n \cdot D)$ rounds. The round count of the whole recursion is formalized as a cost model over the levels, assuming part-wise aggregation (`PartAggBox`). The rotation lists and the inputs of the shortest paths of the network of a level at every identifier are formalized as functions of the data of its host and the records and values $\lambda$ of the darts into it. The distances of a level are formalized as one algorithm of the message model from these local inputs, assuming the Exact SSSP bound (`RData.levelSssp_local`), and so are the components (`RData.levelConn_local`). Rule M is formalized as a local rule: the copy it reads is a copy of the node itself, and tokens of one component read one label of the level before (`RData.ruleM_lab`). The distances and both kinds of components of a level are formalized as one algorithm of the message model (`RData.levelStep_local`). So are the distances from offsets at the copies, one source per annulus (`RData.levelSsspOff_local`). The marking of one shortest walk per annulus, by the parents of the oracle, is formalized on the network of a level from local inputs (`RData.levelMark_local`). So is the least offset of every component, capped at $M$ (`RData.levelMin_local`). The least and the greatest index $i_1$, $i_2$ on the cut path of one shortest walk per annulus are formalized as least values over the marked copies of each component (`RData.level_least_greatest`), and their computation as one algorithm of the message model from local inputs (`RData.levelI12_local`, `RData.levelI12_run`), for all annuli of a level at once (`RData.levelI12_roots_run`). This round bound assumes that the cut path and the indices of its corners at the piece of each copy are given at the nodes. The whole recursion is formalized as one algorithm of the message model (`RData.theoremD_local`): the lengths at the two ends of the cut, all levels with their values, and a flood of the least value, in $O(\log^{c+1} n \cdot D)$ rounds with messages of $O(\log^c n)$ bits, assuming the Exact SSSP bound and the cut duality. Its nodes start with their local data: the costs, modes and hosts of their darts, and the indices of the corners of their darts on a shortest cut path with their base values (`RData.theoremD_from_local`). The nodes compute this cut path, its indices and its base values from the network in the message model (`Congest.cpAlg_spec`, `RData.gsAlg_spec`), so Theorem D is formalized as one algorithm of the message model whose nodes start with their rotation list, the capacities of their darts and whether they are $s$ or $t$, in $O(\log^c n \cdot D)$ rounds with messages of $O(\log^c n)$ bits, assuming the Exact SSSP bound and the cut duality (`RData.theoremD_net`), or the three cited results of Theorem A and the cut duality (`RData.theoremD_net_of_cited`). The cut duality is proved (`cutDuality`), so these hold assuming only the three cited results of Theorem A (`RData.theoremD_net_of_cited_cut`). The reduction of the minimum st-cut to the least computed length is
+formalized (`theoremD_correct_cut`).
 
 Of `notes/MAXFLOW.md`, the step from (L3) to the least costs of the portal system, part 3 of the Exactness Lemma, flow conservation and the rounds of the passes are not.
 
