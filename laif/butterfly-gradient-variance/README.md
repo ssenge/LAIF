@@ -62,6 +62,19 @@ The coefficients of the larger roots 3/8, …, 5/32 vanish. The reduction of the
 - The recursion needs 2k to be a power of 2. Fillings between n/8 and n/4 are not covered.
 - [1, Theorem 21] is stated for k ≤ γ₀n with γ₀ small, and is not contradicted. For γ < 1/4 the conjecture remains open; the exact values above are consistent with it.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the statements about the closed form with only the standard axioms (`lean/axioms.txt`). There V(K) is the closed form of Theorem 1 with n = 2^K.
+
+- `V_three`, `V_four`, `V_five`: V(3) = 17/131072, V(4) = 1085/67108864, V(5) = 17255/8589934592.
+- `V_lt_k3`, `V_lt_k4`: V(K) < 1/(64n²) = k³/n⁵ for every K ≥ 3, and V(K) < 1/(256n²) = k⁴/n⁶ for every K ≥ 5, with k = n/4.
+- `uniform_value`, `leading_ratio`: the uniform lower bound of Corollary 2 at k = n/4 is (n/4 − 1)²/(4n²(n² − 1)), and the leading term of V divided by 1/(64n²) is (32/9) 9^K/n⁴.
+- `rec_unique`, `geom_rec`: two solutions of a linear recurrence of order d that agree on d consecutive values agree from there on, and r^K solves the recurrence when r is a root of its characteristic polynomial. These are the two facts by which the agreement for K = 3, …, 23 extends to all K.
+- `cos4_moment`: 9/64 = (3/8)².
+- Non-vacuity: `V_pos_three` shows that V(3) > 0, `V_k4_fails_four` that the bound k⁴/n⁶ fails at n = 16, so the range n ≥ 32 is needed, and `rec_needs_start` that a geometric sequence solves a recurrence of order one without being fixed by it.
+
+Not formalized: the reduction of the variance to the recursion, the matrices M_τ and vectors u_τ, w_τ, the annihilation by G and the agreement for K = 3, …, 23, which are certified in exact rational arithmetic by `sim/proof.py`.
+
 ## Check
 
 - `sim/butterfly.py` (numpy): the sampling estimator, the recursion and the closed form for the uniform unitary.
