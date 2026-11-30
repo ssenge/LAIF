@@ -58,9 +58,21 @@ Its largest eigenvalue is 1 + √(1 + |r|²)/2, at most 1 + 1/√2, with equalit
 
 `sim/check_bound.py` checks the closed form of L₁ and its largest eigenvalue, and tests random complex and self-adjoint O against random entangled σ for N ≤ 4; no pair exceeds the bound. It also checks that the product optimizer attains equality for N ≤ 4, and that an alternating search over self-adjoint O and states σ for N = 2, 3 ends at exactly (1 + 1/√2)^N. `sim/shadow.py` computes the second-moment operator Σ_{B,x} 3^{−N} Tr(O ρ̂_{B,x})² Π_{B,x}, whose largest eigenvalue is the shadow norm of O, and checks unbiasedness. `sim/search.py` searches over states. `sim/state_lb.py` evaluates the saved 4-qubit state (ratio at least 5.39) and checks that the ratio is multiplicative under tensor products.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the one-qubit step and the exponents with only the standard axioms (`lean/axioms.txt`). An operator on one qubit has coordinates (a, u) ∈ ℝ × ℝ³ in the basis {I, X, Y, Z}/√2; complex coordinates split into real and imaginary parts, since L₁(σ) is real symmetric.
+
+- `form_eq`: (1/3) Σ_b Σ_s (1 + s r_b)/4 · (a + 3s u_b)² = a²/2 + a⟨r, u⟩ + (3/2)|u|², the closed form of L₁(σ).
+- `form_le`: for |r| ≤ 1 this is at most (1 + 1/√2)(a² + |u|²), that is ν(L₁) ≤ 1 + 1/√2.
+- `form_tight`: equality for r = e_z and (a, u) = (1, 0, 0, 1 + √2), the optimizer O₁.
+- `exponent_bound`, `product_exponent`: 1 + 1/√2 ≤ 2^{0.7716} and 3/2 ≤ 2^{0.585}.
+- Non-vacuity: `form_tight` shows that the bound of `form_le` is attained, and `form_le_can_fail` that it fails for r = 2e_z, so the hypothesis |r| ≤ 1 is a real restriction.
+
+Not formalized: the superoperator form of the second moment, the product step ν(L₁ ⊗ L₂) ≤ ν(L₁)ν(L₂) and its induction, and the corollaries.
+
 ## Scope
 
-- **Not formalized:** the theorem has no Lean proof.
+- **Lean:** the one-qubit step and the exponents are machine-checked (see Lean); the product step is a written proof.
 - Theorem 1 is tight over all observables. Over states it is not: the exponent of the classical-shadow protocol for fidelity estimation lies between 0.608 and 0.7716, and the lower end is numerical.
 - The corollaries concern this protocol, with Pauli basis measurements chosen independently of the target. Protocols that adapt the bases to the target are not covered.
 
