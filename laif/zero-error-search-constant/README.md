@@ -18,6 +18,7 @@ Write sin θ = 1/√N and sin θ_m = √(m/N), with θ, θ_m ∈ (0, π/2].
 | The same for one marked item and every N ≥ 2, m ≤ N | | **at least (π/4 + 1/2 − θ)/(2θ_m)** rounds |
 | Optimum over algorithms with at most T rounds, m = k = 1, numerical | | 0.7811, 0.8097, 0.8161, 0.8178, 0.8182 at N = 16, 64, 256, 1024, 4096 |
 | Zero-error search for both of k = 2 marked items, m = 1: optimal expected queries divided by (π/4)√N·(1 + 1/√2) | about 0.82, verified circuits [1, Appendix E]; lower bounds of order √(Nk) | **between 0.7555 and 0.7557 at N = 256, between 0.7580 and 0.7585 at N = 1024** (exact certificates, Theorem 5) |
+| Zero-error search for all of k = 3 marked items, m = 1: optimal expected queries divided by (π/4)√N·(1 + 1/√2 + 1/√3) | about 0.82, verified circuits [1, Appendix E]; lower bounds of order √(Nk) | **between 0.7284 and 0.7290 at N = 256**, at least 0.7320 at N = 1024 (exact certificates, Theorem 6) |
 
 **Theorem 1.** For one marked item, every N ≥ 2 and every 1 ≤ m ≤ N, every zero-error algorithm uses at least
 
@@ -59,6 +60,21 @@ Lower bounds are rounded down and upper bounds up. At N = 4096 the same certific
 Every algorithm gives a feasible point, and every feasible point is an algorithm: given states with Gram matrix C_t, an isometry that does not depend on S maps them to states with the decomposition Σ_x Γ_x + G (equal Gram matrices), and an isometry maps the states after the query, with Gram matrix d_t·I + C_{t+1}, to √d_t |S⟩|halt⟩ + |continue⟩|ψ_S⟩ with Gram(ψ_S) = C_{t+1}. Measuring the flag halts with the correct output.
 
 **The certificates.** The lower bound runs the program for T rounds with C_T free, which only drops cost. Multipliers for its constraints, rational and with exact arithmetic, make the Lagrangian constant: it equals 1 − ⟨y_0, (1, 1, 1)⟩ for all primal points, and the conic multipliers are checked positive semidefinite in exact fractions, so every algorithm costs at least that much. The upper bound is a rational feasible point checked in exact fractions (positive semidefinite blocks and Johnson eigenvalues, exact equalities). The first two rounds lie on faces of the cone (all states agree before the first query, and C_1 has no (N − 3, 2) part), and the point keeps these faces exactly. After T rounds the remaining mass restarts an exact deterministic algorithm, exact amplitude amplification for one of two items and then for the last one, with R = 10, 22, 43 queries. T = 34, 60, 110.
+
+## Finding all three of three marked items
+
+The same program, certificates and sequential comparison work for any known k. For k = 3 the Gram matrix has four coefficients in the Johnson scheme J(N, 3), and Γ_x has 10 free coefficients. Under Stab(x) the 3-sets split into those that contain x (the 2-sets of the other N − 1 items) and those that do not (their 3-sets), with 2 trivial, 2 standard and 2 components of type (N − 3, 2), and 1 of type (N − 4, 3). The positive semidefinite condition is thus on blocks of sizes 2, 2, 2 and 1. For each type (N − 1 − r, r), r ≤ 3, the block is spanned by the images of u_r = (e_1 − e_2)(e_3 − e_4)···(e_{2r−1} − e_{2r}) under the two inclusion maps, and its entries are integer polynomials in N of degree at most 6, fitted exactly and checked at further N. Before query t the amplitudes are polynomials of degree at most t in the indicator of S, so the Gram matrix has no part in the eigenspaces of J(N, 3) of index above t, so the first three rounds lie on faces of the cone, and the upper bound keeps these faces exactly.
+
+**Theorem 6.** The optimal expected number of queries E\*_3(N) of zero-error Find-All for k = 3 and m = 1 satisfies
+
+| N | 64 | 256 | 1024 |
+|---|---|---|---|
+| Lower bound on E\*_3(N) | 10.23492 | 20.91236 | 42.02974 |
+| Upper bound on E\*_3(N) | 10.23545 | 20.92544 | |
+| Ratio to (π/4)√N·(1 + 1/√2 + 1/√3) | 0.7130 to 0.7131 | 0.7284 to 0.7290 | at least 0.7320 |
+| Every sequential strategy, at least (Theorem 1, Corollary 2) | 10.0274 | 21.8832 | 45.4289 |
+
+Lower bounds are rounded down and upper bounds up. At N = 256 the upper bound lies below the bound for every sequential strategy, which here adds Corollary 2 for one of three items (M = ⌊N/3⌋), Corollary 2 for one of two among N − 1 (M = ⌊(N − 1)/2⌋) and Theorem 1 for the last among N − 2. The upper bounds restart with exact amplitude amplification for one of three, two and one items after T = 70 and 140 rounds (R = 14, 29); the lower bounds use T = 70, 140, 200.
 
 ## Proof of Theorem 1
 
@@ -105,7 +121,7 @@ For tuples drawn uniformly, f = 1 with probability p = (1 − (1 − 2k/N)^m)/2,
 ## Scope
 
 - The lower bound covers every algorithm in the setting above, with intermediate measurements, classical control and any workspace, and every N, m and k. Theorem 1 holds at every finite N. The constant 1/2 + 1/π in Corollary 2 and Proposition 3 is asymptotic in N for fixed m and k.
-- Theorems 1 to 3 concern finding one marked item (Find-Any). For finding all marked items, Theorem 5 covers k = 2, m = 1 at the three values of N in its table. Its bounds are exact rational certificates, checked in exact arithmetic; the program and the realization of feasible points are proved on paper. The constant as N → ∞ is not covered.
+- Theorems 1 to 3 concern finding one marked item (Find-Any). For finding all marked items, Theorems 5 and 6 cover k = 2 and k = 3, m = 1, at the values of N in their tables. Its bounds are exact rational certificates, checked in exact arithmetic; the program and the realization of feasible points are proved on paper. The constant as N → ∞ is not covered.
 - The optima in the table come from a semidefinite program in double precision. Lemma 3, Lemma 4 and the potential steps are also checked numerically: on random instances, through the exact one-round program, on fine grids for N up to 10⁶, and along the optimal trajectories.
 - Lean 4 with Mathlib (folder `lean/`, only the standard axioms) checks Lemma 3 for every finite family of vectors in a real inner product space and every family of orthogonal projections with Σ_y ‖Π_y v‖² ≤ m‖v‖² (`angle_step`, both directions in `angle_step_abs`). Complex states are covered by viewing the complex space as a real one, with the real part of the inner product. Lean also checks the halting condition on both branches (`halting_left`, `halting_right`), Lemma 4 (`round_step`, `halting_mono`, `halting_mono'`), and the telescoping step (`lower_bound`): every trajectory of states (a_t, b_t) from a = b = 1 to a_T = 0, whose rounds move ω by at most δ and whose halting steps lower a and keep the state feasible, has π/4 + 1/2 − θ ≤ δ Σ_t a_t. On paper only: the normal form of an algorithm as such a trajectory (relabelling, the real off-diagonal b, the identity ‖ψ̄‖² = (a + (N − 1)b)/N), the limit T → ∞ for algorithms without a bound on the number of rounds, Corollary 2 and Proposition 3.
 - Non-vacuity in Lean: a one-dimensional family with N = 4 and m = 1 attains the bound of Lemma 3 exactly (the angle moves from 0 to π/3 = 2 arcsin(1/2)), and exact Grover search at N = 4 is a trajectory that satisfies every hypothesis of `lower_bound`, whose conclusion has π/4 + 1/2 − θ > 0 (`cc_pos`).
@@ -116,6 +132,7 @@ For tuples drawn uniformly, f = 1 with probability p = (1 − (1 − 2k/N)^m)/2,
 - `sim/parallel.py`: the exact one-round program for at most m parallel queries (set phases with |A| ≤ m), and the largest change of ω.
 - `sim/findall2.py`: the Find-All program for k = 2 (Stab(x) blocks, Johnson eigenvalues, a selftest against the dense program `sim/findall.py`).
 - `sim/cert_dual.py` and `sim/cert_primal.py`: the exact lower and upper certificates of Theorem 5 (`cert_dual.py N T eps`, `cert_primal.py N T eps`; the table uses `cert_dual.py 64 34 1e-5`, `256 60 1e-6`, `1024 110 1e-7`, `4096 210 1e-7` and `cert_primal.py` with the same N, T and eps = 1e-7).
+- `sim/findallk.py`, `sim/cert_dualk.py` and `sim/cert_primalk.py`: the program and the certificates for any k (`findallk.py selftest` compares with `sim/findall.py`); Theorem 6 uses `cert_dualk.py 3 N T` with (N, T) = (64, 70, eps 1e-6), (256, 140), (1024, 200) and `cert_primalk.py 3 N T` with (64, 70), (256, 140), eps = 1e-7 otherwise.
 - `lean/`: the Lean library `ZeroErrorSearch` (`Basic.lean`: the scalar inequalities, the halting condition and Lemma 3; `Potential.lean`: the potential, Lemma 4 and the telescoping bound), `Axioms.lean` and its output `axioms.txt`.
 - `sim/check_lb.py`: asserts for Lemma 3 (random families of vectors and the one-round program), for the halting condition of Lemma 4 (N from 2 to 10⁶), for Theorem 1 against the optimum, and for the potential along the optimal trajectories.
 
