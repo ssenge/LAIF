@@ -10,9 +10,9 @@ ts >= 1 (and already for reaching a valid output configuration once):
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
-| Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
-| Two auxiliary neurons of any type and any wiring among them | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
-| One auxiliary neuron, any ts | no network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 [1] | lower bound c ln n / ln ln n for every ts >= 1 |
+| Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so, given the upper bound of [SQRT_TIME.md](SQRT_TIME.md), Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
+| Two auxiliary neurons of any type and any wiring among them, identical simple outputs | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
+| One auxiliary neuron, identical simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]) | lower bound c ln n / ln ln n for every ts >= 1 |
 
 Status: Claim (written proofs below, not formalized). To our knowledge these bounds have not been stated
 before.
@@ -40,7 +40,8 @@ Assumptions used.
 - (S) Symmetric ([1], Def. 4.2, first two items): for a fixed input X, given the configuration at time s-1 in
   which exactly k outputs fire (outputs with silent input included), a_1 and a_2 fire at time s independently
   with probabilities g_1(k; X), g_2(k; X), nondecreasing in k. Dependence on X is arbitrary (inhibitors may have
-  input edges).
+  input edges). This uses that there are no edges between auxiliary neurons and no self-loops of auxiliary
+  neurons, the reading of Def. 4.2 with u = v included.
 
 X_m is the input in which exactly the first m inputs fire.
 
@@ -49,7 +50,8 @@ solves WTA(n, T, ts, 1/2) for some ts >= 1, then
 
     ln n <= 2 ln 2 + 592 T^2 ln(32 T) (1 + ln T) (10 ln(T + 4) + 3).                       (*)
 
-Consequently there is n_0 with tc >= sqrt(ln n) / (30 (ln ln n)^{3/2}) for all n >= n_0.
+Consequently there is n_0 with tc >= sqrt(ln n) / (30 (ln ln n)^{3/2}) for all n >= n_0 (T = 1 is excluded by
+Theorem 2).
 
 **Theorem 2 (any two auxiliary neurons).** Assume only (O), two auxiliary neurons of any type with any
 wiring (edges between them, self-loops, input edges). If the network solves WTA(n, T, ts, 1/2), n >= 16, then
@@ -58,7 +60,8 @@ wiring (edges between them, self-loops, input edges). If the network solves WTA(
 
 so tc >= c (ln n / ln ln n)^{1/3}.
 
-**Corollary 3 (one inhibitor acts as an OR detector).** Assume (O) and that for every m in [sqrt n, n]
+**Corollary 3 (one inhibitor acts as an OR detector).** Assume (O), two auxiliary neurons of any type, and that
+for every m in [sqrt n, n]
 there is an auxiliary neuron a_j, j = j(m), that fires with probability >= 1 - 1/(8T) at time s whenever at
 least one output fired at time s-1, on input X_m. If the network solves WTA(n, T, ts, 1/2), n >= 16, then
 
@@ -75,13 +78,13 @@ and input edges are allowed). If the network solves WTA(n, T, ts, 1/2), n >= 16,
 so tc >= c ln n / ln ln n, for every ts >= 1.
 
 Non-vacuity. The hypotheses are satisfiable: E solves WTA(n, tc, 1, 1/2) with tc = O(sqrt(log n)) and satisfies
-(O), (I), (S). The conclusion has content: (*) is false for T = 2 once ln n > 2.6 * 10^5, so it excludes
+(O), (I), (S). The conclusion has content: (*) is false for T = 2 once ln n > 3.5 * 10^5, so it excludes
 networks, and it is tight in the exponent of ln n by network E.
 
 ## 2. Tools
 
-Fix m >= 2, the input X_m, and the initial configuration in which all outputs and both auxiliary neurons are
-silent. Time v -> v+1 is called step v; it uses the pattern P_v. So P_0 = (0,0). F_t is the set of outputs with
+Fix m >= 2, the input X_m, and the initial configuration in which all outputs and all auxiliary neurons are
+silent (for one auxiliary neuron read two patterns and N^2 in place of four patterns and N^4). Time v -> v+1 is called step v; it uses the pattern P_v. So P_0 = (0,0). F_t is the set of outputs with
 firing input that fire at time t; F_0 is empty. A valid output configuration at time t needs |F_t| = 1, so
 solving WTA(n, T, ts, 1/2) implies P[exists t in [1, T]: |F_t| = 1] >= 1/2.
 
@@ -237,7 +240,7 @@ For E: a_1 fires with probability >= 1 - e^{-gamma/2} >= 1 - 1/(8T) when an outp
 ## 6. Scope
 
 - The bounds are asymptotic; the constants are not optimized, and (*) excludes T = 2 only for ln n above
-  2.6 * 10^5.
+  3.5 * 10^5. The model is that of [1], Section 2, without a history period.
 - Theorem 1 is stated for two inhibitors. For excitatory or mixed auxiliary neurons Theorem 2 applies.
 - Outputs are simple and identical in all statements. Networks whose outputs differ are not covered.
 - Whether the exponent 1/3 of Theorem 2 is attained by a network with edges between the auxiliary neurons is
