@@ -10,6 +10,7 @@ The open P vs NP effort at pequalnp.com [1] cuts its programme into units, each 
 | [L-meta-68526](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_68526.lean) | The 6 × 6 table 10160997573 has a monotone circuit of at most 19 gates of the kind below | 18 AND/OR gates | Lean |
 | [L-meta-65764](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_65764.lean) | The 5 × 5 table 20395235 has a monotone circuit of at most 17 gates of the kind below | 16 AND/OR gates | Lean |
 | [L-meta-68656](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_68656.lean) | The 6 × 6 table 23600191358 has a monotone circuit of at most 23 gates of the kind below | 21 AND/OR gates | Lean |
+| [L-meta-80934](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_80934.lean) | The 6 × 6 table 53548946731 has a monotone circuit of at most 18 gates of the kind below | 18 AND/OR gates | Lean |
 
 ## The setting
 
@@ -28,6 +29,8 @@ On these inputs an OR of row wires is 1 exactly on the cells of those rows, and 
 **L-meta-65764.** The rows of the 5 × 5 table 20395235 have the active columns {0, 1}, {0, 1, 2}, {0, 2, 3}, {1, 2, 3} and {0, 1, 4}. The circuit has 16 gates, against the 17 that the unit allows.
 
 **L-meta-68656.** The rows of 23600191358 have the active columns {1, 2, 3, 4, 5}, {0, 2, 3, 4}, {0, 2, 5}, {0, 1, 3, 5}, {1, 2, 3, 4, 5} and {0, 2, 4}. Grouped by rows, the circuit has 21 gates, against the 23 that the unit allows.
+
+**L-meta-80934.** The rows of 53548946731 have the active columns {0, 1, 3, 5}, {2, 4}, {0}, {0, 4, 5}, {0, 1, 2, 4, 5} and {0, 4, 5}. Grouped by columns, the circuit has 18 gates, which meets the bound of 18 that the unit allows.
 
 ## Lean
 
