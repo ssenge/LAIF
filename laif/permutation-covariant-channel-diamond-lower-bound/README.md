@@ -12,8 +12,9 @@ unknown channel with probability at least 2/3. We write d_dia = (1/2)||.||_dia.
 | Task | Previous best bound | This folder |
 |---|---|---|
 | Permutation-covariant channels on k qudits, diamond distance delta, fixed d | O_d(k^{d^4-1}/delta^2) [1, Thm 10]; Omega_d(k^{d^4-1}/delta^{1/4}) [1, Cor 14] and Omega_d(k^{d^4-d^2}/delta^2), implied by the Choi trace distance bound [1, Thm 15] | Omega_d(k^{d^4-1}/delta^2), so Theta_d(k^{d^4-1}/delta^2) |
+| G-covariant channels I -> O for a compact group G, diamond distance delta | O((D_G + K_G log(4L))/delta^2) [1, Cor 9]; Omega_kappa(D_G/delta^{kappa/2}) when D''_G >= kappa D_G [1, Thm 13] | Omega(m_G/delta^2) with m_G >= sum_nu (f_nu - e_nu)^2/9; Omega(D_G/delta^2) whenever the isotypic components of O of multiplicity one carry at most a quarter of D_G (Theorem 8) |
 
-The optimal delta-dependence in diamond distance is asked in [1]. To our knowledge the matching lower bound is new.
+The optimal delta-dependence in diamond distance is asked in [1]. To our knowledge the matching lower bounds are new.
 
 **Theorem 1.** Fix d >= 2. There are k_0(d) and absolute constants delta_0, c > 0 such that for all k >= k_0(d) and
 0 < delta <= delta_0, every procedure that learns permutation-covariant channels on k qudits to diamond distance delta
@@ -55,30 +56,34 @@ e^{-Cm} * 3 m^2 exp(sqrt(8 n eps^2 m)) for n <= m/(2e^4 eps^2), and the bound fo
 isometry, so its channel Tr_E V_U . V_U^dag is G-covariant. One use of the channel is one use of V_U with E discarded,
 so the bound also holds for queries to the channel.
 
-**Construction.** Let A = B = (C^d)^{(x)k} = sum_lambda P_lambda (x) Q_lambda (Schur-Weyl duality: P_lambda the Specht
-module of dimension d_lambda, Q_lambda of dimension q_lambda). Split each Q_mu into orthogonal subspaces Q^0_mu, Q^1_mu
-of dimension floor(q_mu/2), and put W_i = sum_mu P_mu (x) Q^i_mu, so W_0 and W_1 are orthogonal, S_k-invariant and
-isomorphic. Let p_nu be the multiplicity of the irrep nu of S_k in W_1 (x) A^*, P_{lambda nu} the multiplicity of
-P_lambda in W_1 (x) P_nu, and m_{lambda nu} = q_lambda P_{lambda nu} p_nu, so that m = sum_{lambda,nu} m_{lambda nu}
-= sum_nu p_nu^2. The environment is E = sum_nu P_nu (x) C^{p_nu}. With beta_nu = p_nu^2/m,
+**Construction.** We give it for a compact group G with unitary representations on the input A and the output B; for
+Theorem 1, G = S_k and A = B = (C^d)^{(x)k}. Write A = sum_lambda P_lambda (x) Q_lambda and B = sum_mu P_mu (x) R_mu, with
+P_lambda the irreducible representations (dimension d_lambda) and multiplicity spaces of dimensions q_lambda and r_mu (for
+S_k, the Specht modules and Schur-Weyl duality). Split each R_mu into orthogonal subspaces R^0_mu, R^1_mu
+of dimension floor(r_mu/2), and put W_i = sum_mu P_mu (x) R^i_mu, so W_0 and W_1 are orthogonal, G-invariant and
+isomorphic. Let p_nu be the multiplicity of the irrep nu in W_1 (x) A^*, P_{lambda nu} the multiplicity of
+P_lambda in W_1 (x) P_nu^*, and m_{lambda nu} = q_lambda P_{lambda nu} p_nu, so that m = sum_{lambda,nu} m_{lambda nu}
+= sum_nu p_nu^2. The environment is E = sum_nu E_nu with E_nu = P_nu^* (x) C^{p_nu}; all irreps of S_k are self-dual, so
+there P_nu^* = P_nu. With beta_nu = p_nu^2/m,
 pi_{lambda nu} = m_{lambda nu}/m, w_lambda = sum_nu pi_{lambda nu} and b_{lambda nu} = pi_{lambda nu}/w_lambda:
 
 - V0: A -> W_0 (x) E is defined through its action on the test input sigma = sum_lambda w_lambda Pi_lambda/(d_lambda q_lambda):
   the purified output is sum_nu sqrt(beta_nu) |Omega_nu>, with |Omega_nu> the invariant maximally entangled vector
-  between E_nu = P_nu (x) C^{p_nu} and the nu-isotypic part of W_0 (x) A^*.
+  between E_nu and the nu-isotypic part of W_0 (x) A^* (isomorphic to P_nu (x) C^{p_nu}).
 - The family: on the sector P_lambda (x) Q_lambda, U Delta = sum_nu sqrt(b_{lambda nu}) J_{lambda nu} (I (x) t_{lambda nu}),
-  where J_{lambda nu} embeds P_lambda (x) M_{lambda nu} into W_1 (x) E_nu, M_{lambda nu} = Hom_{S_k}(P_lambda, W_1 (x) E_nu),
+  where J_{lambda nu} embeds P_lambda (x) M_{lambda nu} into W_1 (x) E_nu, M_{lambda nu} = Hom_G(P_lambda, W_1 (x) E_nu),
   and the t_{lambda nu}: Q_lambda -> M_{lambda nu} are isometries. G' is the product of the unitary groups U(M_{lambda nu}).
 
-**Lemma 3.** V0 and every U Delta are S_k-covariant isometries with orthogonal images, G' fixes im V0 and commutes
-with S_k, and span{U Delta} has dimension m.
+**Lemma 3.** If W_1 is nonzero, sigma has full rank, V0 and every U Delta are G-covariant isometries with orthogonal
+images, G' fixes im V0 and commutes with G, and span{U Delta} has dimension m.
 
 **Lemma 4 (separation formula).** For two members T, T' of the family and the test input
 psi = (sqrt(sigma) (x) I)|Omega>,
   d_dia(E_T, E_T') >= eps sqrt(1 - eps^2) f(T, T'),   f = sum_nu sqrt(beta_nu/p_nu) ||Y_nu||_1,
 where Y_nu stacks the reshaped differences sqrt(pi_{lambda nu}/q_lambda) (t_{lambda nu} - t'_{lambda nu}) over lambda
 into a p_nu x p_nu matrix. The (W_0, W_1) block of the output carries eps sqrt(1 - eps^2) times the cross term, and the
-dimensions d_lambda, d_nu cancel after realignment (Schur's lemma). Every entry of every Y_nu has the same scale 1/m,
+dimensions d_lambda, d_nu cancel after realignment (Schur's lemma; realignment maps an orthonormal family of isometric intertwiners P_lambda -> P_mu (x) P_nu^* to
+sqrt(d_lambda/d_nu) times such a family P_nu -> P_mu (x) P_lambda^*). Every entry of every Y_nu has the same scale 1/m,
 since pi_{lambda nu}/(q_lambda P_{lambda nu} p_nu) = 1/m.
 
 **Lemma 5 (random pairs).** For independent Haar-random T, T', E f >= 1/108 and P(f < 1/216) <= exp(-m/(24 * 216^2)).
@@ -90,18 +95,40 @@ a log-Sobolev inequality with constant 6 [3, Thm 15 and Cor 17]. The mean bound 
 d_dia >= eps/250 (union bound over pairs).
 
 **Lemma 7 (dimension).** m >= D/18 for k >= k_0(d), where D = C(k + d^4 - 1, d^4 - 1) = sum_nu f_nu^2 and f_nu is the
-multiplicity of nu in B (x) A^* = (C^{d^2})^{(x)k}: floor(q/2) >= q/3 unless q = 1, which happens only for the
+multiplicity of nu in B (x) A^* = (C^{d^2})^{(x)k}: floor(r/2) >= r/3 unless r = 1, which happens only for the
 rectangular shape, whose contribution is O_d(k^{d^4 - d}).
 
 *Proof of Theorem 1.* Put eps = 500 delta. An estimate within delta identifies the member of the family of Theorem 6
-(nearest neighbour), and Proposition 2 with C = 1/(48 * 216^2) and Lemma 7 give the bound. Here k_0(d) is chosen so
-that m >= D/18 and 2 ln m + ln(9/2) <= Cm/2 (which holds for m >= 1.8e8); for example, d = 2 and k = 20 satisfy both.
+(nearest neighbour), and Proposition 2 with C = 0.99/(48 * 216^2) and Lemma 7 give the bound. Here k_0(d) is chosen so
+that m >= D/18 and m >= 1.8e8 (then 2 ln m + ln(9/2) <= Cm/2 and exp(m/(48 * 216^2)) - 1 >= e^{Cm}); for example,
+d = 2 and k = 20 satisfy both.
+
+**Theorem 8 (general compact groups).** Let G be a compact group with unitary representations on finite-dimensional
+spaces I and O such that some irrep occurs in O with multiplicity at least 2, and let m_G = sum_nu p_nu^2 be the number
+of the construction (A = I, B = O). If m_G >= 1.8e8 and 0 < delta <= 1/1000, every procedure that learns G-covariant
+channels I -> O to diamond distance delta with success probability at least 2/3 uses n >= 2.4e-20 m_G/delta^2
+queries. Moreover m_G >= sum_nu (f_nu - e_nu)^2/9 >= (D_G - 2 D_1)/9, where f_nu and e_nu are the multiplicities of nu in
+O (x) I^* and in O_1 (x) I^*, O_1 is the sum of the isotypic components of O of multiplicity one,
+D_G = sum_nu f_nu^2 is the dimension of the commutant of the G-action on I (x) O^* [1, Eq. (274)], and D_1 = sum_nu e_nu f_nu. In particular, if D_1 <= D_G/4
+and D_G >= 3.3e9, then n >= 1.3e-21 D_G/delta^2, which matches the upper bound O((D_G + K_G log(4L))/delta^2) of [1, Cor 9] whenever
+K_G log(4L) = O(D_G).
+
+*Proof.* Lemmas 3 to 6 and Proposition 2 use only Schur's lemma and the product of unitary groups G', so the proof of
+Theorem 1 applies verbatim with m_G in place of m and C = 0.99/(48 * 216^2); eps = 500 delta gives the constant
+min(1/(2e^4), C^2/32)/500^2 >= 2.4e-20. For the dimension bound, floor(r/2) >= r/3 for r >= 2 and floor(1/2) = 0 give
+p_nu >= (f_nu - e_nu)/3, and (f - e)^2 >= f^2 - 2ef.
+
+**Non-vacuity of Theorem 8.** For G trivial, I = C^{d_I} and O = C^{d_O}, m_G = (floor(d_O/2) d_I)^2, so the theorem
+gives Omega(d_I^2 d_O^2/delta^2) once floor(d_O/2) d_I >= 1.4e4, the order of the number of parameters of all channels
+C^{d_I} -> C^{d_O}.
 
 ## Scope
 
-- Claim with a written proof. Tight in k and delta for fixed d, k >= k_0(d) and delta <= 1/1000; the constants are far
-  from optimal.
-- The scripts check Lemmas 3 and 4 to 1e-7 for d = 2, k <= 4 and d = 3, k <= 3, and show f between 1.1 and 1.7 there,
+- Claim with a written proof. Theorem 1 is tight in k and delta for fixed d, k >= k_0(d) and delta <= 1/1000; the
+  constants are far from optimal. Theorem 8 needs an irrep of multiplicity at least 2 in O, and it is tight only when
+  the multiplicity-one part of O is small in the sense stated.
+- The scripts check Lemmas 3 and 4 to 1e-7 for S_k with d = 2, k <= 4 and d = 3, k <= 3, and for cyclic groups Z_N
+  (N <= 7) with complex characters and random multiplicities, and show f between 1.1 and 1.7 there,
   far above the 1/216 used in the proof.
 - Not formalized in Lean.
 
@@ -111,6 +138,8 @@ that m >= D/18 and 2 ln m + ln(9/2) <= Cm/2 (which holds for m >= 1.8e8); for ex
   span dimension and the separation formula on random pairs.
 - `sim/family_check_general.py d k [seed]`: the same for general d and k (tested for d = 2, k <= 4 and d = 3, k <= 3,
   with random splits Q^0, Q^1), plus the counts m = sum p_nu^2, D = sum f_nu^2 and the inequalities of Lemma 7.
+- `sim/family_check_cyclic.py N seed`: the construction for G = Z_N with complex characters (duals enter), asserting
+  Lemma 3, the span dimension and Lemma 4.
 
 ## References
 
