@@ -89,11 +89,18 @@ A perfect network has exactly m gates whose new term is a pair, one for each edg
 - Supporting: `potential_le` and `tight` (the potential of the proof), `isGPN_reverse` (the reversed network), `perfect_steps`.
 - Non-vacuity: `k3_perfect`, `w_perfect`, `p3_perfect` (the hypotheses hold for the triangle, for W with its 21 gates, and for the path on three vertices), `k3Net_pair_gate` (the triangle network has a pair-to-pair gate), `k3Long_double` (a network of 6 gates for the triangle violates the conclusion of `perfect_no_double`), `k3_edges`.
 
+`lean/GraphicParity/Family.lean` proves the characterization for a, b ≥ 3 on top of the parity lemma. `gAdj a b` is G_{a,b} on `Fin (a + b + 1)`, with A = {i < a}, B = {a ≤ i < a + b} and apex a + b.
+
+- `family_bound` (with `0 < a + b`): a perfect network of G_{a,b} gives `a * b + 2 ≤ 2 * (a + b)`.
+- `family_three`: for `3 ≤ a ≤ b`, a perfect network of G_{a,b} forces (a, b) = (3, 3) or (3, 4).
+- `g33_perfect`, `g34_perfect`: the networks of W (relabelled) and of G_{3,4} above are perfect.
+- Non-vacuity: `family_bound_tight` (the hypotheses hold for G_{3,4}, and the bound is attained), `g44_not_perfect` (no network of G_{4,4} is perfect), `g00_perfect` (the hypothesis `0 < a + b` is needed).
+
 Build: `cd lean && lake exe cache get && lake build GraphicParity GraphicParity.Axioms`.
 
 ## Scope
 
-The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The proposition is checked by the script `sim/k1_k34.py` and is not formalized in Lean. The parity lemma and the triangle-free part of its corollary are machine-checked in Lean. The converse for trees, the first part of the corollary and the characterization are a Claim: a written proof. The script `sim/parity_lemma.py` checks the lemma by exhaustive search over all states of perfect networks of every connected graph with at most 5 vertices, on random perfect networks of small G_{a,b} and on the networks of G_{3,3} and G_{3,4}. For G_{a,b} with n ≥ 9 the result rests on the written proof. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
+The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The proposition is checked by the script `sim/k1_k34.py` and is not formalized in Lean. The parity lemma, the triangle-free part of its corollary and the characterization for a, b ≥ 3 are machine-checked in Lean. The converse for trees, the first part of the corollary, the general triangle-free bound 2N − 2 and the cases min(a, b) ≤ 2 (taken from [1] via chordality and the ordering above) are a written proof. The script `sim/parity_lemma.py` checks the lemma by exhaustive search over all states of perfect networks of every connected graph with at most 5 vertices, on random perfect networks of small G_{a,b} and on the networks of G_{3,3} and G_{3,4}. For G_{a,b} with n ≥ 9 the result rests on the written proof. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
 
 ## Files
 

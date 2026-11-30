@@ -1,5 +1,6 @@
 import GraphicParity.Basic
 import GraphicParity.Parity
+import GraphicParity.Family
 
 #print axioms GraphicParity.main
 #print axioms GraphicParity.wNet_isGPN
@@ -24,3 +25,13 @@ import GraphicParity.Parity
 #print axioms GraphicParity.w_perfect
 #print axioms GraphicParity.p3_perfect
 #print axioms GraphicParity.k3_edges
+#print axioms GraphicParity.family_bound
+#print axioms GraphicParity.family_three
+#print axioms GraphicParity.g33_perfect
+#print axioms GraphicParity.g34_perfect
+#print axioms GraphicParity.family_bound_tight
+#print axioms GraphicParity.g44_not_perfect
+#print axioms GraphicParity.g00_perfect
+#print axioms GraphicParity.first_z
+#print axioms GraphicParity.edge_in_out
+#print axioms GraphicParity.gEdgeCount_le
