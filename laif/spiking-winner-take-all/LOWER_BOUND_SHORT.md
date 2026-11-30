@@ -6,20 +6,20 @@ Date: 30 Nov 2026.
 
 In the stochastic spiking network model of [1], networks with simple outputs need the following
 convergence times tc for winner-take-all on n inputs at failure probability 1/2, for every stability time
-ts >= 1 (and already for reaching a valid output configuration once). Sections 1 to 5 treat identical outputs
-with explicit constants; Section 6 removes this assumption. The first row needs two inhibitors that read only the
+ts >= 1 (and already for reaching a valid output configuration once). Sections 1 to 5 and 7 treat identical outputs
+with explicit constants; Section 6 removes this assumption for the bounds of Sections 1 to 5. The first row needs two inhibitors that read only the
 number of firing outputs (assumptions (I) and (S) below, as in a symmetric network), and its constant 30 is for
 identical outputs; the other rows hold for all simple networks in the sense of [1], Def. 4.1:
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
 | Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so, given the upper bound of [SQRT_TIME.md](SQRT_TIME.md), Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
-| Two auxiliary neurons of any type and any wiring among them, simple outputs | in the related model of [2] (inhibitors fire after the outputs within a round; identical outputs, inhibitors not connected to each other; expected time): Omega(log n / log log n) | lower bound c (ln n / ln ln n)^{1/3} |
+| Two auxiliary neurons of any type and any wiring among them, simple outputs | in the related model of [2] (inhibitors fire after the outputs within a round; identical outputs, inhibitors not connected to each other; expected time): Omega(log n / log log n) | lower bound c (ln n / ln ln n)^{1/3}, and c sqrt(ln n / ln ln n) when the second largest survival probability among the three patterns other than the best starting one is at least 1/(3 tc) (Section 7, identical outputs) |
 | One auxiliary neuron, simple outputs, any ts | no simple network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 (proof sketch in [1]); n^{Omega(1)} in the related model of [2] | lower bound c ln n / ln ln n for every ts >= 1 |
 | A auxiliary neurons of any type and wiring, simple outputs, A fixed | in the related model of [2], under the same restrictions: Omega(log log n / log A), with networks of expected time O(A log^{1/A} n) | lower bound c_A (ln n / ln ln n)^{1/(2^A - 1)} |
 
 Status: Claim (written proofs below). Lean: the inequalities behind the binomial tail bounds, the constant
-Lambda and the product bound of Lemma 6 (Section 8); the probabilistic argument is not formalized. To our knowledge these bounds have not been stated
+Lambda and the product bound of Lemma 6 (Section 9); the probabilistic argument is not formalized. To our knowledge these bounds have not been stated
 before.
 
 The idea. Group the firing outputs by the step at which they started. With all outputs identical, the group
@@ -329,7 +329,80 @@ sigmabar^h : j + i + h <= T-1, (i+1)(h+1) <= K } with the class values of the su
 (1,1), (1,0), (0,1), |Mbar| <= 296 T^2 ln(32T)(1 + ln T), and the event G of Lemma 6, which costs another 1/8 in
 the bound on the probability of a valid configuration (1/4 in total). QED
 
-## 7. Scope
+## 7. Two auxiliary neurons: the middle survival probability
+
+Theorem 2 gives the exponent 1/3 for every wiring. The next statements show that the exponent 1/2 holds unless
+two of the three patterns other than P° thin very strongly, and that only P° may start outputs with a
+probability that is not very small. They assume (O) and two auxiliary neurons of any type with any wiring, as
+Theorem 2 does.
+
+**Lemma 8 (covering form of Lemma 3).** Let M be a finite set of positive reals such that { ln mu : mu in M }
+is covered by N intervals of length w >= 0, and let kappa >= 1, 0 < eps <= 0.01, Lambda = 6 ln(1/eps), n >= 16.
+If N (w + ln(2 kappa Lambda/eps)) < (ln n)/2 - ln 2, there is an integer m in [sqrt n, n] such that every mu in
+M has m mu >= Lambda or m mu <= eps/kappa. Hence, under the hypotheses of Proposition 4, a network that solves
+WTA(n, T, ts, 1/2) has N (w + ln(2 kappa Lambda/eps)) >= (ln n)/2 - ln 2 for every such covering of the positive
+elements of M.
+
+*Proof.* For all mu with ln mu in an interval [c, c + w], the sets of y = ln x with eps/(2 kappa) < x mu <
+Lambda lie in one open interval of length w + ln(2 kappa Lambda/eps). The N intervals obtained in this way do
+not cover [ln sqrt n, ln(n/2)]; continue as in Lemma 3. The proof of Proposition 4 uses Lemma 3 only to obtain
+m. QED
+
+**Theorem 9 (the middle survival probability).** Let P° maximize b_P, let a_(1) >= a_(2) >= a_(3) be the
+survival probabilities of the three other patterns, a_(2) > 0, and x_2 = ln(1/a_(2)). If the network solves
+WTA(n, T, ts, 1/2) with n >= 16 and T >= 1, then
+
+    ln n <= 2 ln 2 + 16 T ( (T - 1) x_2 + 10 ln(T + 4) + 3 ).
+
+So tc >= c sqrt(ln n / (x_2 + ln ln n)) for an absolute constant c > 0. In particular a_(2) >= 1/(3T) implies
+ln n <= 2 ln 2 + 16 T ((T - 1) ln(3T) + 10 ln(T + 4) + 3), that is tc >= c sqrt(ln n / ln ln n).
+
+*Proof.* Take M, kappa = 1/b_{P°} <= 2T/ln 2 and the sure event G as in the proof of Theorem 2. The positive
+elements of M are b_P a_(1)^i a_(2)^j a_(3)^h with i + j + h <= T - 1. Fix P and h (at most 4T choices). Since
+ln(1/a_(1)) <= x_2, the logarithms of the elements with this P and h lie in an interval of length (T - 1) x_2,
+which is covered by at most (T - 1) x_2 / l + 1 intervals of length l := 10 ln(T + 4) + 3. So Lemma 8 applies
+with w = l and N <= 4T ((T - 1) x_2 / l + 1), and ln(2 kappa Lambda/eps) <= l by Proposition 4. Hence
+(ln n)/2 - ln 2 <= 2 l N <= 8 T (T - 1) x_2 + 8 T l. QED
+
+The network of [SQRT_TIME.md](SQRT_TIME.md) has a_(1) close to 1 and a_(2) = 1/2 at ts = 1, so for it the
+bound is sqrt(ln n / ln ln n) up to a constant, without (I) and (S).
+
+**Theorem 10 (a second pattern that starts outputs).** Let P* != P° be a pattern with beta := b_{P*} > 0. If
+the network solves WTA(n, T, ts, 1/2) with n >= 16, then
+
+    ln n <= 2 ln 2 + 8 C(T+1, 2) ( ln(1/beta) + 10 ln(T + 4) + 3 ).
+
+*Proof.* Let M = { b_P a^d : P a pattern, d in N^4 supported on the two patterns other than P° and P*,
+|d| <= T - 1 }, so |M| <= 4 C(T+1, 2), and kappa = 1/beta >= 1/b_{P°}, G the sure event. Let u < t. If no step
+in [u+1, t-1] has pattern P° or P*, then mu_{u,t} in M. Otherwise let v be the last such step: mu_{v,t} is
+b_{P_v} times the product of a over the steps v+1..t-1, which is in M, and mu_{u,t} is at most that product, so
+mu_{u,t} <= mu_{v,t}/b_{P_v} <= kappa mu_{v,t}. Proposition 4 gives |M| ln(2 kappa Lambda/eps) >= (ln n)/2 -
+ln 2, and ln(2 kappa Lambda/eps) = ln(1/beta) + ln(2 Lambda/eps) <= ln(1/beta) + 10 ln(T + 4) + 3 by its last
+claim with kappa = 1. QED
+
+**Corollary 11 (shape of a network faster than sqrt(ln n / ln ln n)).** Let the outputs be identical simple
+neurons of the model: an output with firing input, own state s and pattern (a_1, a_2) fires next with
+probability f(z + s w + c_1 a_1 + c_2 a_2), with w >= 0 and f nondecreasing. Let P_1 and P_2 be the patterns
+that differ from P° = ([c_1 > 0], [c_2 > 0]) in the first and in the second bit, P_3 the complement of P°, P_w
+the one of P_1, P_2 with the larger survival probability and P_md the other one. If the network solves
+WTA(n, T, ts, 1/2) with ln n > 2 ln 2 + 16 T ((T - 1) ln(3T) + 10 ln(T + 4) + 3), then
+(i) a_{P_3} <= a_{P_md} < 1/(3T) < b_{P°};
+(ii) a_{P_3} <= b_{P_w}: the pattern that thins most lets an output survive with probability at most the start
+probability under the pattern that thins least;
+(iii) ln(1/a_{P_3}) >= ln(1/b_{P_w}) >= (ln n - 2 ln 2)/(8 C(T+1, 2)) - 10 ln(T + 4) - 3.
+
+*Proof.* Write delta_j = |c_j| and c° = max(c_1, 0) + max(c_2, 0). Then b_{P°} = f(z + c°),
+b_{P_j} = f(z + c° - delta_j), a_{P_j} = f(z + w + c° - delta_j) and a_{P_3} = f(z + w + c° - delta_1 - delta_2),
+so P° maximizes b_P and a_{P_3} <= min(a_{P_1}, a_{P_2}). Hence a_(2) = a_{P_md}, and (i) follows from
+Theorem 9 and Lemma 5, since 1/(3T) < ln 2/(2T). For (ii) let P_md = P_2 (the other case is symmetric): from
+f(z + w + c° - delta_2) < f(z + c°) and the monotonicity of f we get w < delta_2, so
+a_{P_3} <= f(z + c° - delta_1) = b_{P_1}. (iii) is Theorem 10 with P* = P_w, together with (ii); for
+b_{P_w} = 0 there is nothing to show. QED
+
+So in such a network a step with the weakest thinning pattern also starts about m a_{P_3} new outputs when m
+inputs fire, whatever the types of the two auxiliary neurons and the edges between them.
+
+## 8. Scope
 
 - The bounds are asymptotic; the constants are not optimized, and (*) excludes T = 2 only for ln n above
   3.5 * 10^5. The model is that of [1], Section 2, without a history period.
@@ -337,9 +410,11 @@ the bound on the probability of a valid configuration (1/4 in total). QED
 - Outputs are simple in all statements: an output has incoming edges from its own input, from itself and from
   the auxiliary neurons only. Networks with other edges into the outputs are not covered.
 - Whether the exponent 1/3 of Theorem 2 is attained by a network with edges between the auxiliary neurons is
-  not settled here, nor is the factor (log log n)^{3/2} in Theorem 1.
+  not settled here, nor is the factor (log log n)^{3/2} in Theorem 1. Section 7 states what such a network
+  has to look like.
+- Section 7 is stated for identical outputs.
 
-## 8. Lean
+## 9. Lean
 
 `lean/WinnerTakeAll/LowerBound.lean` (Lean 4 with Mathlib, standard axioms; `lean/axioms.txt`).
 
