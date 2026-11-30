@@ -131,14 +131,15 @@ are an absolute constant c₂ and a quantum query algorithm 𝒬_δ such that, f
 with probability at least 1 − 2δ(G+1) it outputs 𝒞_r(x), T and G and makes at most
 c₂ √((T+1)(G+1)) log₂(2/δ) queries. For every budget B, 𝒬_δ stopped after B queries (output
 "abort" if it has not finished) is a fixed sequence of B oracle calls and unitaries that do not
-depend on x, applied to a register that holds r and a register of random bits in uniform
-superposition; the probability of each output equals that of the randomized description.
+depend on x, applied to a register that holds r and a register prepared by a unitary that does not
+depend on x; the probability of each output equals that of the randomized description.
 
 *Proof.* Change Lemma D as follows. Grover search with an unknown number of solutions [5] on a
 prefix of length L with a marked position, and minimum finding [6] on it, each succeed with
 probability at least 1/2 when stopped after c√L queries, for an absolute constant c (by Markov's
 inequality applied to their expected costs). Run each stopped version ⌈log₂(1/δ)⌉ times, check every candidate with one query, and
-keep the smallest checked marked index. A returned index is always marked, so the only failures
+keep the smallest checked marked index. Minimum finding is applied to f(i) = i on marked positions
+and f(i) = L + i on the others, so all values are distinct. A returned index is always marked, so the only failures
 are a stage L ≥ j* without a candidate and a minimum finding without the minimum, each with
 probability at most δ. Stage L now costs at most c'√L log₂(2/δ) queries in every case. Call the
 call good if its stage L₀ (the first L ≥ j*) has a candidate and the minimum finding at L₀ returns
@@ -150,8 +151,9 @@ Run the procedure of Lemma E with this version of Lemma D. If every call is good
 follows the true path, the calls are at most G + 1, and by the Cauchy-Schwarz bound of Lemma E the
 cost is at most c'' log₂(2/δ) (√((G+1)T) + G + 1) ≤ c₂ √((T+1)(G+1)) log₂(2/δ), using G ≤ T. The
 simulated path gives 𝒞_r(x), T and G. Some call is not good with probability at most 2δ(G+1).
-The random choices of [5] and [6] are taken from a register of random bits and all measurements
-are deferred, which gives the fixed sequence of the statement. ∎
+The random choices of [5] and [6] are taken from a register prepared by a unitary that does not
+depend on x, and all measurements are deferred, which gives the fixed sequence of the statement.
+The constant c₂ is explicit from the constants of [5] and [6]. ∎
 
 ## 3. Lower bounds
 
@@ -495,7 +497,7 @@ queries on every graph G. The algorithm is not given d̄; like Theorem 4, it use
 of (P1) as a fixed parameter. If a number D ≥ d̄ is given, the same bound with max(D, ε) in place
 of d̄ holds for every run.
 
-The bound improves the dependence on ε of Theorem 5 from ε^{−2} to ε^{−1.5}. For d̄ = O(ε) it is
+For d̄ ≥ ε the term √(n d̄)/ε² of Theorem 5 becomes √(n d̄)/ε^{1.5}. For d̄ = O(ε) it is
 Õ(√n/ε), against Ω(√(n/ε)) from Theorem 1.
 
 *The classical run.* Let H, N_H, L, t and c₁ be as in Lemma 5.1, and put
@@ -526,7 +528,8 @@ any p̂ with |p̂ − p₁| ≤ ε/4 gives (2, εn)-approximations μ̃ := p̂n/
 uniform superposition over the pairs {u, w} followed by one query, M := ⌈8π √(N/m₀)⌉, and the
 median of O(log(n/ε)) runs, so that the accuracy of Lemma C holds except with probability
 δ₀ ≤ ε/n². If a ≥ m₀/N, the error is at most 2π√a/M + π²/M² ≤ a/4 + a/64 < a/2; otherwise it is
-below m₀/(2N). Put D̃ := (2N/n) · max(2ã, 2m₀/N). Since d̄ = 2Na/n, in both cases
+below m₀/(2N). Put D̃ := (2N/n) · max(2ã, 2m₀/N), with ã clipped to [0, 1] (which keeps the accuracy, as
+a ∈ [0, 1]). Since d̄ = 2Na/n, in both cases
 d̄ ≤ D̃ ≤ 3 max(d̄, ε). This step costs O(√(n/ε) log(n/ε)) queries. If D ≥ d̄ is given, put
 D̃ := max(D, ε) instead.
 
