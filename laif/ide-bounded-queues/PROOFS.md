@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 and 2 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1, 2 and 3 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -166,3 +166,116 @@ V(θ_n)/θ_n → 0 along the subsequence. As the sequence was arbitrary, V(θ)/�
   not written out here.
 - **Table 1 of [2].** In the row θ = 4k+2 the queue q_vt should, as far as we can see, read 3 − 2^{1−k}: the
   neighbouring rows and Figure 4 of [2] force this value, and `sim/ide_sim.py` reproduces all other entries.
+
+## 7. Theorem 3: parallel paths at the minimum cut
+
+A *parallel-path network* consists of m ≥ 1 internally node-disjoint s-t paths. Path j has the edges
+e_{j1}, …, e_{j m_j} (in this order) with transit times τ_{jk} > 0 and capacities ν_{jk} > 0. Put
+
+- c_j := min_k ν_{jk} (bottleneck), T_j := Σ_k τ_{jk}, P_j := Σ_k ν_{jk} τ_{jk};
+- κ := Σ_j c_j (the minimum s-t cut capacity), ν̄ := max ν_{jk}, c_min := min_j c_j,
+  D := max_j T_j, P := Σ_j P_j, K₁ := max_j m_j T_j;
+- g := 1 + ν̄/c_min, h := ν̄ D + P.
+
+**Theorem 3.** Let u = κ. Every IDE flow in a parallel-path network satisfies, for all θ ≥ 0,
+
+  V(θ) ≤ B := g^{m−1} (ν̄ K₁ + P) + h (g^{m−1} − 1)/(g − 1) + u D,
+
+where V(θ) is the total flow volume in the network at time θ. In particular every queue length is at
+most B at all times. Moreover V is non-decreasing, so V(θ) converges.
+
+The class contains the network of Figure 4 of [2] (the instance of Theorem 4.5 there,
+u = κ = 2, an IDE flow that never becomes periodic and whose queues grow in every cycle): it is two
+parallel paths with edge lists [(1,2),(1,1)] and [(1,2),(1,1),(1,1)] as (τ, ν). Theorem 3 gives B = 94
+for it; the true supremum of V is 8 (queues below 3 plus 5 units in transit).
+
+**Lemma X (volume against source label).** Under the assumptions of Theorem A, for all b ≥ 0,
+
+  V(b) ≤ g^{m−1} (ν̄ L(b) + P) + h (g^{m−1} − 1)/(g − 1),  L(b) := ℓ_s(b).
+
+So the source label can only be small when the whole network holds little flow. Since V is
+non-decreasing, this also gives L(b) ≥ ρ L(a) − C for all a ≤ b with explicit ρ > 0 and C: the source
+label never falls back by more than a constant factor.
+
+### Proof
+
+Fix an IDE flow. For path j write x_j := f⁺_{j1} (inflow rate at s), e_j := f⁻_{j m_j} (arrival rate
+at t), X_j, E_j for the cumulative versions, and
+
+- Ψ_j(θ) := X_j(θ) − E_j(θ), the volume on path j; V = Σ_j Ψ_j;
+- W_j(θ) := Σ_k q_{jk}(θ)/ν_{jk}, the current waiting time; label_j := T_j + W_j.
+
+An inner node of path j has one outgoing edge, so its label is the sum of the current travel times of
+the remaining edges. Hence L = ℓ_s = min_j label_j, the first edge of path j is active iff
+label_j = L, and the IDE condition reads: x_j(θ) > 0 only if label_j(θ) = L(θ) (for a.e. θ). Flow
+conservation gives Σ_j x_j = u and f⁺_{j,k+1} = f⁻_{jk}. All q_{jk}, hence all labels, are continuous.
+
+**Step 1 (exit rates).** e_j ≤ c_j a.e. Let k* be an edge of path j with ν_{jk*} = c_j. Its outflow rate is
+at most c_j. For k > k* inductively the inflow rate of e_{jk} is at most c_j ≤ ν_{jk}; a queue with
+q(0) = 0 whose inflow rate never exceeds its capacity stays empty (q' ≤ 0 wherever q > 0), so the
+outflow of e_{jk} is its inflow shifted by τ_{jk}, again at most c_j.
+
+Consequently, for every set R of paths, with V_R := Σ_{i∈R} Ψ_i:
+
+  (1) if x_k = 0 a.e. on [a, b] for all k ∉ R, then V_R' = u − Σ_{i∈R} e_i ≥ u − Σ_{i∈R} c_i ≥ 0 on [a, b].
+
+For R = all paths: V' = Σ_j (c_j − e_j) ≥ 0. V grows exactly while some path delivers less than its
+bottleneck rate ("idles").
+
+**Step 2 (volume and waiting time of one path).** For all θ:
+
+  (2) c_j W_j(θ) ≤ Ψ_j(θ) ≤ ν̄ W_j(θ) + P_j.
+
+Indeed Ψ_j = Σ_k (F⁺_{jk}(θ) − F⁻_{jk}(θ)) = Σ_k q_{jk}(θ) + Σ_k (F⁻_{jk}(θ+τ_{jk}) − F⁻_{jk}(θ)); the
+second sum lies in [0, P_j], and c_j Σ_k q_{jk}/ν_{jk} ≤ Σ_k q_{jk} ≤ ν̄ Σ_k q_{jk}/ν_{jk}.
+
+**Step 3 (idling starts at a small source label).** Let θ ≥ T_j with e_j(θ) < c_j. Then
+label_j(θ − T_j) ≤ m_j T_j, hence L(θ − T_j) ≤ K₁.
+
+Put θ_k := θ − (τ_{jk} + … + τ_{j m_j}), so θ_1 = θ − T_j. By (5) for the last edge:
+f⁻_{j m}(θ) < c_j ≤ ν_{jm} forces q_{jm}(θ_m) = 0 and f⁺_{jm}(θ_m) = e_j(θ). This inflow rate is the
+outflow rate of the edge before, and it is below c_j ≤ ν_{j,m−1}; repeating the argument,
+q_{jk}(θ_k) = 0 for every k. A queue decreases at rate at most its capacity, so
+q_{jk}(θ_1) ≤ ν_{jk} (θ_k − θ_1) = ν_{jk}(τ_{j1} + … + τ_{j,k−1}) ≤ ν_{jk} T_j, and
+W_j(θ_1) ≤ (m_j − 1) T_j. (Condition (5) holds for a.e. time; the finitely many shifts keep null sets
+null, so the claim holds for a.e. θ with e_j(θ) < c_j.)
+
+**Step 4 (proof of Lemma X).** Fix b > 0 (b = 0 is trivial). For each path i let
+
+  θ_i := inf { θ ∈ [0, b] : X_i(θ) = X_i(b) },
+
+the last time up to b at which path i receives inflow. Then x_i = 0 a.e. on [θ_i, b], and if θ_i > 0,
+then path i has positive inflow on a set of positive measure in every interval (θ, θ_i), so it is
+active at times converging to θ_i and, by continuity of the labels,
+
+  (3) label_i(θ_i) = L(θ_i), hence by (2) Ψ_i(θ_i) ≤ ν̄ L(θ_i) + P_i.
+
+If θ_i = 0 then Ψ_i(θ_i) = 0 and the bound in (3) holds too. Since Σ_i (X_i(b) − X_i(θ)) = u (b − θ) > 0
+for θ < b, some path has θ_i = b. Number the paths so that t_1 ≤ t_2 ≤ … ≤ t_m = b with t_l := θ_{i_l},
+and put R_l := {i_l, …, i_m}, v_l := V_{R_l}(t_l).
+
+- v_m = Ψ_{i_m}(b) ≤ ν̄ L(b) + P by (3).
+- Let l < m. On [t_l, t_{l+1}] only paths of R_{l+1} receive inflow, so by (1)
+  V_{R_{l+1}}(t_l) ≤ V_{R_{l+1}}(t_{l+1}) = v_{l+1}. Every path i has label_i(t_l) ≥ L(t_l), so by (2)
+  Ψ_i(t_l) ≥ c_i (L(t_l) − T_i), and summing over the non-empty set R_{l+1}:
+  L(t_l) ≤ D + V_{R_{l+1}}(t_l)/c_min ≤ D + v_{l+1}/c_min. With (3):
+
+   (4) Ψ_{i_l}(t_l) ≤ ν̄ L(t_l) + P ≤ (g − 1) v_{l+1} + h,  and  v_l ≤ g v_{l+1} + h.
+
+  Hence v_{m−r} ≤ g^r v_m + h (g^r − 1)/(g − 1).
+- Path i_l receives nothing after t_l, so Ψ_{i_l}(b) ≤ Ψ_{i_l}(t_l). Therefore
+
+   V(b) ≤ v_m + Σ_{l<m} ((g − 1) v_{l+1} + h) ≤ g^{m−1} v_m + h (g^{m−1} − 1)/(g − 1)
+
+  (insert the bound for v_{l+1} and sum the geometric series; the terms h cancel against the −1). ∎
+
+**Step 5 (proof of Theorem 3).** V is absolutely continuous with V(0) = 0 and 0 ≤ V' ≤ u. Let
+N := {θ : Σ_j e_j(θ) < u}; V is constant on every interval that meets N in a null set. Fix θ. If
+N ∩ [0, θ] is null, V(θ) = 0. Otherwise let θ* be the essential supremum of N ∩ [0, θ], so
+V(θ) = V(θ*), and there are θ' ∈ N arbitrarily close to θ*. For a.e. such θ' some path j has
+e_j(θ') < c_j. If θ' < T_j, then V(θ') ≤ u θ' ≤ u D. Otherwise Step 3 gives L(θ' − T_j) ≤ K₁, Lemma X
+gives V(θ' − T_j) ≤ g^{m−1}(ν̄ K₁ + P) + h (g^{m−1} − 1)/(g − 1), and V(θ') ≤ V(θ' − T_j) + u T_j ≤ B.
+By continuity V(θ) = V(θ*) ≤ B. Queues are part of the volume. ∎
+
+`sim/check_parallel.py` asserts Steps 1 and 3, inequality (2), Lemma X and the bound B at every phase boundary
+of exact simulations.

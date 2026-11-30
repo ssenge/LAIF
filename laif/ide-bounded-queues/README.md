@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Setting | Previous result | Our result | Status |
 |---|---|---|---|
-| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2) | Claim |
+| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3) | Claim |
 
 ## Model
 
@@ -36,7 +36,12 @@ all IDE flows are bounded by B.
 **Theorem 2 (at the minimum cut).** Under the weak cut condition (one source: u ≤ κ) every IDE flow holds volume
 o(θ) at time θ: queues grow sublinearly, and the long-run rate into the sink equals the total inflow.
 
-The bound B is not explicit. The case u = κ of the question in [2] is covered by Theorem 2 only.
+**Theorem 3 (parallel paths at the minimum cut).** If the network consists of m internally disjoint s-t paths
+and u = κ, every IDE flow holds volume at most an explicit constant B(m, τ, ν) at all times, and the volume is
+non-decreasing, so it converges. The network of Theorem 4.5 of [2], whose IDE never becomes periodic, is of this
+kind (B = 94 there; the true supremum is 8).
+
+The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
 ## Proof sketch
 
@@ -67,14 +72,17 @@ non-negative function that starts at 0 and never increases while positive. Full 
 - `sim/check_bounded_lt.py` runs 347 random networks (acyclic and cyclic) from the empty network with u equal to
   1/2, 3/4, 9/10 and 99/100 of κ and asserts that the largest queue on [960, 1920] is at most 5/4 of the largest
   queue on [0, 960] (`python check_bounded_lt.py 1 400`).
-- **Not formalized:** Lemmas 1 and 2 and Theorems 1 and 2 are written proofs, not in Lean.
+- `sim/check_parallel.py` asserts every step of the proof of Theorem 3 at all phase boundaries of exact
+  simulations: the instance of [2] and 300 random networks of 2 to 4 parallel paths, with three tie-breaking rules
+  (`python check_parallel.py 1 300`; the largest ratio of volume to B is 0.21).
+- **Not formalized:** Lemmas 1 and 2 and Theorems 1 to 3 are written proofs, not in Lean.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 and 2.
-- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py` (Python 3, networkx).
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 3.
+- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py` (Python 3, networkx).
 
 ## References
 
