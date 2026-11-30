@@ -60,7 +60,7 @@ A nonzero element of finite additive order gives r ≠ 0 in the ring with pr = 0
 
 ## Remarks
 
-- The bound uses the polynomial method. Buhrman and Špalek [1] note that the adversary methods of the time cannot exceed n^{3/2} here because of small certificates, and suggest the polynomial method.
+- The bound uses the polynomial method. It is noted in [1] that the adversary methods of the time cannot exceed n^{3/2} here because of small certificates, and the polynomial method is suggested there.
 - Lower bound instances have both A and B hidden. With B known the problem costs O(n^{3/2}).
 - The gadget is a CSS code: U and W are the two check spaces and a_x, b_y are logical pairs. Lemma 2 asks for the pure form, in which U^⊥ and W^⊥ have no light vector at all.
 
