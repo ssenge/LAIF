@@ -21,6 +21,7 @@ in [2]. Here the densities at which regeneration collapses and recovers are give
 | Thm 2 | Which tree species wins under browsing, and at which browser densities the composition changes | Resource-ratio theory for competition for shared factors [3] | With t = s^{1/k} (s the free space), each species has a straight invasion line in (t, Ψ). Species j invades a monoculture of i iff (A_j − A_i) t_i > B_j − B_i. Four regimes (exclusion either way, mutual invasion, alternative compositions) with explicit switch densities D_i(1 − t*^k) | Lean: parts 1 to 3 (invasion lines, criterion, regimes). Claim: part 4. Numerical: the invasion sign matches ODE runs in all tested cases, and the outcome changes at the predicted density whenever the crossing lies on the stable part of the branch |
 | Thm 3 | Invasion, composition and coexistence for N tree species on any sapling stage graph, with H browser groups | Regulating factors, impact and sensitivity determinants, at most as many species as factors [5] | The invasion number is s R_i P_i(Ψ), with P_i the Laplace transform of the browse exposure of escaping saplings, so log P_i is convex with gradient −L̄_i. A change dΨ shifts the balance of j against i by −⟨L̄_j − L̄_i, dΨ⟩, free of the free space. A two-species coexistence point needs (L̄_1 − L̄_2)(f_1 b_1 − f_2 b_2) < 0, exactly from det J of the full model; it is stable for a slow canopy iff the 2×2 reduced matrix is | Lean: the determinant of the reduced matrix and the sign condition. Claim: the rest (written proof). Numerical: all parts against random stage graphs and full Jacobians |
 | Cor. 2 | Which cull class of a stage-structured herbivore shifts the tree composition towards which species | Sign of the cull effect on the total browsing (stage-cascade folder) | With the herbivore stages as browser groups, a small cull on the cut stage j favours tree species j' over i iff Δ (1/E + Σ_ℓ w_ℓ U^{α_ℓ}_j) > Δ_up, where Δ_c = (L̄_{j'c} − L̄_{ic}) Ψ_c is the exposure difference to herbivore stage c and Δ_up its sum over the stages before j | Claim. Numerical: sign and value match finite differences on random stage graphs |
+| Cor. 3 | The same question when the herbivore also feeds on the saplings | Corollary 2 | The criterion of Corollary 2 with the upstream share of the total regulation elasticity, including the sapling forage through the tree equilibrium; this forage elasticity is explicit and can be positive when the canopy covers more than half of the stand | Claim. Numerical: sign and value match finite differences of the closed-loop equilibrium |
 | Prop. 1 | Effect of browsing that varies over decades at the same mean browser density | Fluctuation-dependent competition through nonlinear responses [4] | The species with the larger R_i E[P_i(D)] wins; the escape probability P_i is convex in D, and variability favours the species with the larger browsing share of its exit rate. In an example, constant browsing gives an unpalatable canopy and two-state browsing with the same mean a palatable one | Claim (time-scale limit). Numerical: ODE runs confirm the predicted winner in all tested cases |
 | Obs. 1 | Composition with several tree species | | At the same browser density the final canopy can be a palatable species alone or an unpalatable species alone, depending on the initial state | Numerical |
 
@@ -165,6 +166,25 @@ says that the total browsing falls and the more exposed species gains. When the 
 the adults avoid, a cull of adults can shift the balance towards the less exposed species, because the extra
 recruits browse more. With several herbivore species, d log B comes from Theorem 2 of the stage-cascade folder.
 
+**Closed loop.** Let the herbivore also feed on the saplings of a resident tree species i, with regulators
+Z_ℓ that may depend on the stage densities in any smooth way, for example the sapling forage Z_S, which depends
+on the browse levels through the tree equilibrium. Write η_{ℓc} = ∂ log Z_ℓ/∂ log x_c for the stage elasticities,
+E_c = −Σ_ℓ ε_ℓ η_{ℓc}, E = Σ_c E_c > 0, and U^E_j = Σ_{c before j} E_c/E for the share of the regulation carried by
+the stages before the cut stage j.
+
+**Corollary 3 (Claim).** A small cull on the cut stage j favours the invasion of tree species j' into the
+monoculture of i iff Δ (1/E + U^E_j) > Δ_up, with Δ_c as in Corollary 2. For the sapling forage of the resident,
+Z_S = κ·n, on its branch s R_i P_i(Ψ) = 1,
+
+η_{S,c} = Ψ_c (L̄_{ic}(1 − s/C) − L̄^κ_{ic}),
+
+with L̄^κ_{ic} the mean exposure to stage c of the forage weighted by κ. When the canopy covers more than half of the
+stand (C > s), more browsing frees space for seedlings, and the forage can rise with the browsing.
+
+*Proof.* As for Corollary 2, with the linearized condition Σ_ℓ ε_ℓ d log Z_ℓ = −d log λ and
+d log Z_ℓ = Σ_c η_{ℓc} d log x_c, which gives d log B/d log λ = 1/E − 1 + U^E_j. On the branch, log s = −log R_i − log P_i,
+so ∂ log s/∂Ψ_c = L̄_{ic} and ∂ log C/∂Ψ_c = −(s/C) L̄_{ic}, and n = f C s N_iᵀα_i. ∎
+
 **Proposition 2 (Claim, time-scale limit).** For browsing that varies slowly against the sapling passage and fast
 against the canopy turnover, with h = 0, the species with the larger R_i E[P_i(Ψ)] excludes the other, and
 E[P_i(Ψ)] = P_i(Ψ̄)(1 + ½ tr(Cov(Ψ) · Ẽ[L_i L_iᵀ]) + o(Var Ψ)), Ẽ the law of escaping saplings at Ψ̄. For the
@@ -195,6 +215,8 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
 - `sim/general2_sapling.py`, `sim/general2_satiation.py`: Theorem 3, parts 6 and 7, on random stage graphs and
   browser groups.
 - `sim/general2_hopf.py`: Proposition 3, the quartic against the eigenvalues of the full model, and the example.
+- `sim/closed_loop.py`: Corollary 3 for a three-stage herbivore that feeds on the saplings of the resident tree
+  species and on summer forage. It asserts the sign and the value against finite differences.
 - `sim/general_setback.py`: setback in place of killing, with the example of Proposition 2.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
 
@@ -229,7 +251,7 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
 - Non-vacuity: the hypotheses hold for concrete values with one and with two groups.
 
 Not formalized: the fold of D(C), the stability of the two states, Theorem 3 beyond the algebra above
-(the exposure form, the Schur reduction of the full Jacobian, the slow-canopy limit, and the M-matrix step of part 6), Corollary 2, Propositions 1 to 3, and
+(the exposure form, the Schur reduction of the full Jacobian, the slow-canopy limit, and the M-matrix step of part 6), Corollaries 2 and 3, Propositions 1 to 3, and
 Observation 1.
 
 ## Use of AI
