@@ -30,7 +30,7 @@ n > √r (d − r)^{1.5}/(285 ε) − rd.
 
 For d − r ≥ 100 the constant 285 improves to 44.
 
-**Corollary 5.** With the upper bound Õ(√r d^{1.5}/ε) of [1] and the lower bound Ω̃(rd/ε) for r close to d, the copy complexity of tomography of rank-r states in Bures χ²-divergence with collective measurements is Θ̃(√r d^{1.5}/ε) for every 1 ≤ r ≤ d. With single-copy measurements the upper bound of [1] is Õ(r^{1.5} d^{1.5}/ε), and a factor r remains between it and Theorem 4.
+**Corollary 5.** With the upper bound Õ(√r d^{1.5}/ε) of [1] and the lower bound Ω̃(rd/ε) for r close to d, the copy complexity of tomography of rank-r states in Bures χ²-divergence with collective measurements is Θ̃(√r d^{1.5}/ε) for every 1 ≤ r ≤ d. With single-copy measurements, adaptive or not, the lower bound Ω(r²d/ε²) for trace distance ε of [2] (for ε below an absolute constant and rd ≥ 12) gives Ω(r²d/ε) for D_χ² ≤ ε, since D_χ²(ρ ‖ σ) ≥ ‖ρ − σ‖₁² (measure the Helstrom projector). Together with Theorem 4 the single-copy lower bound is Ω(max(r²d, √r d^{1.5})/ε), against the upper bound Õ(r^{1.5} d^{1.5}/ε) of [1]; the remaining factor is min(r, √(d/r)) ≤ d^{1/3}.
 
 | Quantity | Previous best bound | This folder |
 |---|---|---|
@@ -77,11 +77,12 @@ Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Diric
 
 ## Scope
 
-The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. Theorem 4 is stated for r < d; for r = d the bound Ω̃(d²/ε) of infidelity tomography applies. With single-copy measurements Theorems 1 and 4 leave a factor r against the upper bound of [1]. The Lean files cover the pure case (Theorem 1).
+The proof is written out in full here, and its deterministic core is formalized in Lean (see above). The bound holds for every measurement on the n copies. Theorem 4 is stated for r < d; for r = d the bound Ω̃(d²/ε) of infidelity tomography applies. With single-copy measurements a factor min(r, √(d/r)) remains (Corollary 5). The Lean files cover the pure case (Theorem 1).
 
 ## References
 
 1. S. T. Flammia, R. O'Donnell. Quantum chi-squared tomography and mutual information testing. Quantum 8, 1381 (2024). arXiv:2305.18519.
+2. K. Chen, A. Oufkir. Near-optimal incoherent tomography of low-rank quantum channels. 2026. arXiv:2609.23752.
 
 ## Use of AI
 
