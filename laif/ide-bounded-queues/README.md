@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Setting | Previous result | Our result | Status |
 |---|---|---|---|
-| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3) | Claim |
+| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4) | Claim |
 
 ## Model
 
@@ -40,6 +40,13 @@ o(θ) at time θ: queues grow sublinearly, and the long-run rate into the sink e
 and u = κ, every IDE flow holds volume at most an explicit constant B(m, τ, ν) at all times, and the volume is
 non-decreasing, so it converges. The network of Theorem 4.5 of [2], whose IDE never becomes periodic, is of this
 kind (B = 94 there; in the exact simulation the volume stays below 8).
+
+**Theorem 4 (chains at the minimum cut).** Let the network be a chain of blocks in series, s = w_0, w_1, …,
+w_r = t, where every s-t path passes w_1, …, w_{r−1} in order and block i lies between w_{i−1} and w_i. Let u = κ
+and let every block whose own minimum cut equals κ be a network of parallel paths; the other blocks are arbitrary
+(cycles allowed). Then every IDE flow holds bounded volume at all times. The bound is explicit when every block has
+minimum cut κ. The proof extends Theorems 1 and 3 to inflows that stay within a bounded distance of a constant rate
+(Theorems 1a and 3a in [PROOFS.md](PROOFS.md)) and feeds each block the outflow of the one before.
 
 The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
@@ -82,16 +89,21 @@ non-negative function that starts at 0 and never increases while positive. Full 
   the inflow inside Z plus the capacities of the queued edges ending in Z. `drift_eq` and `drift_le` give the
   volume drift and the bound by minus the cut slack. `drift_le_nonvacuous` shows that all hypotheses of
   `drift_le` hold together on a two-node network with a strictly negative drift.
+- `sim/check_chain.py` simulates 300 random chains of 2 to 4 blocks (parallel-path blocks and Wheatstone blocks)
+  exactly from the empty network. At every phase boundary it asserts that the labels split block by block as in
+  the proof of Theorem 4 and that block inflow rates obey their bound, and it asserts the bound of Theorem 3a for
+  every block with minimum cut κ (`python check_chain.py 1 300 400`; the largest ratio of block volume to bound is
+  0.33, and the peak volume on [200, 400] is at most 1.4% above that on [0, 200]).
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 3 are written proofs.
+  Theorems 1 to 4 are written proofs.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 3.
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 4 (with Theorems 1a and 3a).
 - `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
-- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py` (Python 3, networkx).
+- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py` (Python 3, networkx).
 
 ## References
 

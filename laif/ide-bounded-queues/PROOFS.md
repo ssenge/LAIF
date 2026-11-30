@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1, 2 and 3 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 4 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -281,3 +281,96 @@ By continuity V(θ) = V(θ*) ≤ B. Queues are part of the volume. ∎
 
 `sim/check_parallel.py` asserts Steps 1 and 3, inequality (2), Lemma X and the bound B at every phase boundary
 of exact simulations.
+
+## 8. Theorem 4: chains of blocks at the minimum cut
+
+### 8.1 Inflow that is only close to constant
+
+In a chain of blocks, a block receives the outflow of the block before it, which is not constant. Theorems 1 and 3
+extend to inflows that stay within a bounded distance of a constant rate. Let a single source s receive inflow at
+a measurable rate g with 0 ≤ g ≤ ḡ and cumulative inflow G(θ) = ∫₀^θ g.
+
+**Theorem 1a.** Let u < κ and C ≥ 0. There is a constant B₁(network, u, ḡ, C) such that every IDE flow from the
+empty network whose inflow satisfies G(b) − G(a) ≤ u (b − a) + C for all 0 ≤ a ≤ b holds volume V(θ) ≤ B₁ at all
+times.
+
+*Proof.* As in Section 4, with the flows f^n allowed to have different inflows g^n of this kind, and with U
+replaced by ḡ as the bound on the growth rate of V (so ρ = ḡ + Σ_e ν_e in Lemma 1). In Lemma 1 the inflow term
+u_v (σ − α) of (F3) becomes (G^n(b_n + M_nσ) − G^n(b_n + M_nα))/M_n. These functions are ḡ-Lipschitz and vanish
+at α, so a further subsequence converges uniformly to some Ḡ, and Ḡ(σ) − Ḡ(σ') ≤ u (σ − σ') for σ' ≤ σ because
+C/M_n → 0. The limit is a fluid IDE in which (F3) at s has the inflow rate ū := Ḡ' ∈ [0, u] in place of u_s. The
+proof of Lemma 2 uses the inflow only through (F3), so v' = ū [s ∉ Z] − Σ {ν_e : q_e > 0, head of e in Z}, and the
+two bounds hold as before: if s ∉ Z and ū > 0, then v' ≤ ū − ν(δ⁻(Z)) ≤ u − κ; otherwise v' ≤ −ν_min whenever
+v > 0. The contradiction of Section 4 follows verbatim. ∎
+
+**Theorem 3a.** Let the network consist of m internally disjoint s-t paths, let κ = Σ_j c_j and C ≥ 0, and let the
+inflow satisfy |G(θ) − κθ| ≤ C for all θ ≥ 0. With the notation of Section 7, ρ := max(ḡ, ν̄),
+Λ := ρ max_j m_j / ν_min (ν_min the smallest capacity) and h' := h + 2Cg, every IDE flow from the empty network
+satisfies, for all θ ≥ 0,
+
+  V(θ) ≤ B' := g^{m−1} (ν̄ (K₁ + 2CΛ/κ) + P) + h' (g^{m−1} − 1)/(g − 1) + κ D + 4C.
+
+For C = 0 and constant inflow this is the bound B of Theorem 3.
+
+*Proof.* Steps 1 to 3 of Section 7 do not use the inflow and hold unchanged. Three changes are needed.
+
+(i) In place of (1): if x_k = 0 a.e. on [a, b] for all k ∉ R, then
+V_R(b) − V_R(a) = G(b) − G(a) − ∫_a^b Σ_{i∈R} e_i ≥ κ(b − a) − 2C − Σ_{i∈R} c_i (b − a) ≥ −2C.
+
+(ii) Labels are Lipschitz. The first edge of path j receives at most ḡ, a later edge at most ν̄ (the outflow of
+the edge before it), and a queue is served at rate at most its capacity, so |q_{jk}'| ≤ ρ, |label_j'| ≤ m_j ρ/ν_min
+and L = min_j label_j is Λ-Lipschitz.
+
+(iii) Lemma X becomes: for every b ≥ 0,
+
+  V(b) ≤ g^{m−1} (ν̄ (L(b) + 2CΛ/κ) + P) + h' (g^{m−1} − 1)/(g − 1).
+
+If no path has received inflow by time b, then V(b) = 0. Otherwise let θ_i be as in Step 4 and b̂ := max_i θ_i.
+No path receives inflow on [b̂, b], so G(b̂) = G(b), and V(b) ≤ V(b̂) because V' = −Σ_j e_j ≤ 0 there. From
+|G − κθ| ≤ C we get κ(b − b̂) ≤ 2C, hence L(b̂) ≤ L(b) + 2CΛ/κ by (ii). Now run Step 4 at time b̂, at which some
+path has θ_i = b̂ (the θ_i for b̂ and for b coincide). The only change is that (i) gives
+V_{R_{l+1}}(t_l) ≤ v_{l+1} + 2C, hence L(t_l) ≤ D + (v_{l+1} + 2C)/c_min,
+Ψ_{i_l}(t_l) ≤ (g − 1)(v_{l+1} + 2C) + h ≤ (g − 1) v_{l+1} + h' and v_l ≤ g v_{l+1} + h'. The algebra of Step 4
+with h' in place of h gives V(b̂) ≤ g^{m−1} v_m + h'(g^{m−1} − 1)/(g − 1) with v_m ≤ ν̄ L(b̂) + P.
+
+Step 5 then reads as follows. Let N := {θ : Σ_j e_j(θ) < κ}. If N ∩ [0, θ] is null, V(θ) = G(θ) − κθ ≤ C.
+Otherwise, with θ* the essential supremum of N ∩ [0, θ], V(θ) − V(θ*) = G(θ) − G(θ*) − κ(θ − θ*) ≤ 2C. For θ' ∈ N
+close to θ* some path j idles at θ'. If θ' < T_j, then V(θ') ≤ G(θ') ≤ κD + C. Otherwise, with b := θ' − T_j,
+Step 3 gives L(b) ≤ K₁, the new Lemma X bounds V(b), and V(θ') ≤ V(b) + G(θ') − G(b) ≤ V(b) + κD + 2C. Letting
+θ' → θ* and adding 2C gives V(θ) ≤ B'. ∎
+
+### 8.2 Chains
+
+A *chain of blocks* consists of nodes s = w_0, w_1, …, w_r = t and networks H_1, …, H_r, where H_i has source
+w_{i−1} and sink w_i, two blocks share only the node w_i between consecutive blocks H_i and H_{i+1}, every edge
+lies in exactly one block, and no edge of H_i leaves w_i. Every s-t path passes w_1, …, w_{r−1} in this order, and
+with κ_i the minimum w_{i−1}-w_i cut capacity in H_i the minimum s-t cut capacity is κ = min_i κ_i. A block is
+*tight* if κ_i = κ. As in Section 1, nodes that cannot reach t are deleted; then every node of H_i reaches w_i
+inside H_i.
+
+**Theorem 4.** Let u = κ and let every tight block be a parallel-path network (internally disjoint
+w_{i−1}-w_i paths). Then every IDE flow from the empty network has bounded volume:
+V(θ) ≤ S_r for all θ, where S_0 := 0, S_i := S_{i−1} + B_i, ḡ_1 := κ, ḡ_i := Σ_{e∈δ⁻(w_{i−1})} ν_e for i ≥ 2,
+and B_i is the bound B' of Theorem 3a for H_i with C = S_{i−1} and ḡ = ḡ_i if H_i is tight, and the bound B₁ of
+Theorem 1a for H_i with u = κ, C = S_{i−1} and ḡ = ḡ_i otherwise. If all blocks are tight, S_r is explicit.
+
+*Proof.* Let V_{<i} be the volume in H_1, …, H_{i−1} and G_i(θ) := κθ − V_{<i}(θ) the volume that has reached
+w_{i−1} by time θ.
+
+Restriction. A path from a node x of H_i other than w_i stays in H_i until it first meets w_i: the only other
+exit is w_{i−1}, and all edges leaving w_{i−1} lie in H_i. After w_i it never returns to H_i. Hence ℓ_x is the
+shortest current travel time from x to w_i inside H_i plus ℓ_{w_i}, an edge of H_i is active exactly when it is
+active for the sink w_i of H_i, and the flow restricted to H_i is an IDE
+of H_i with sink w_i, network inflow at w_{i−1} at rate g_i = G_i' ≤ ḡ_i (outflow rates are bounded by the
+capacities), from the empty state.
+
+Induction on i. Suppose V_{<i} ≤ S_{i−1} at all times (true for i = 1). Then 0 ≤ κθ − G_i(θ) ≤ S_{i−1}, so
+|G_i(θ) − κθ| ≤ S_{i−1} and G_i(b) − G_i(a) = κ(b − a) − (V_{<i}(b) − V_{<i}(a)) ≤ κ(b − a) + S_{i−1}. If H_i
+is tight, Theorem 3a applies; otherwise κ < κ_i and Theorem 1a applies with u = κ. Either way the volume in H_i is
+at most B_i, so V_{<i+1} ≤ S_i. ∎
+
+The class contains chains of parallel paths in which every block has minimum cut κ, and series compositions of
+such blocks with arbitrary blocks of larger minimum cut (cycles allowed inside those). `sim/check_chain.py`
+simulates such chains exactly from the empty network, asserts at every phase boundary that the labels decompose
+block by block as in the proof and that the inflow rate into each block is at most ḡ_i, and asserts the bound
+B' of Theorem 3a for every tight block with C the largest volume of the blocks before it.
