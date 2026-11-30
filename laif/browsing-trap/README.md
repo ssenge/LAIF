@@ -111,6 +111,12 @@ along a sapling path, the time spent weighted by π_{ih}.
 4. *Count.* Generically at most 1 + H species coexist at a positive equilibrium.
 5. *One species.* Along the branch of Theorem 1 on any stage graph, the equilibrium has a positive real eigenvalue
    where D(C) increases, and is stable for a slow canopy where it decreases.
+6. *Sapling layer.* For any number H of satiating browser groups, the sapling block J_nn is stable at every state,
+   and the browse levels Ψ(C, D) of the sapling equilibrium are unique. The spectral radius of the H×H feedback
+   matrix is at most max_h a_h h_h B_h/(1 + a_h h_h B_h) < 1, with B_h the browsable stock of group h.
+7. *Satiation.* Along the branch of one species, dΨ/dD = −1/(s L̄ D′(C)). So on the stable part of the branch a
+   cull lowers the browse level, and by part 2 it favours the invasion of every species whose escaping saplings
+   are more exposed than those of the resident.
 
 *Proof sketch.* Part 1 is the Feynman-Kac formula for the browse-free chain, killed at rate ⟨Ψ, π⟩: P_i is the
 Laplace transform of the exposure measure of escaping paths. Part 2 follows from part 1 and s R_i P_i(Ψ^i) = 1 at
@@ -118,7 +124,17 @@ the monoculture. For part 3 the sapling block is J_nn = 𝒢 + q u vᵀ, a rank-
 generator, and −J_nn is a nonsingular M-matrix because q vᵀ(−𝒢)^{-1}u = 1 − κ < 1. The Schur complement
 S = −M_C − E J_nn^{-1} A follows from the Sherman–Morrison formula, and the equilibrium identities reduce it to
 S_{ij} = m_{C,i} C_i (−1/s − L̄_i Ψ_{C_j}). For a slow canopy the two slow eigenvalues are those of S, scaled. Part 4 is
-Sard's theorem applied to the conditions log s + log R_i + log P_i(Ψ) = 0, and part 5 is part 3 with N = 1. ∎
+Sard's theorem applied to the conditions log s + log R_i + log P_i(Ψ) = 0, and part 5 is part 3 with N = 1. For
+part 6, the kill probabilities over all groups sum to at most one from every stage, which gives a positive left
+vector y with yᵀW ≤ θ_max yᵀ; uniqueness follows from the Gale-Nikaido theorem. Part 7 differentiates
+s R P(Ψ) = 1 along the branch. ∎
+
+**Proposition 3 (Claim; one sapling stage per species, equal sapling turnover and equal canopy mortality).** The
+characteristic polynomial of the full model at a two-species coexistence point is an explicit quartic, and its
+Routh-Hurwitz condition gives the boundary of oscillatory instability. If the canopy covers at least half of the
+stand (s ≤ 1/2), the condition of part 3 alone gives stability for every ratio of canopy and sapling time scales.
+Outside the slow-canopy limit, the conditions det S > 0 and tr S < 0 do not suffice in general: in the example of
+`sim/general2_hopf.py` the point is stable for a slow and for a fast canopy and oscillates at an intermediate ratio.
 
 **Reading.** The species that wins under a cull is decided by one number per species and browser group: how long
 its successful saplings stayed exposed to that group. A tree that waits a long time in the browsing zone, such as
@@ -176,6 +192,9 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
   criterion against the eigenvalues of the full Jacobian.
 - `sim/cull_composition.py`: Corollary 2 for a three-stage herbivore and two tree species on random stage graphs.
   It asserts the sign and the value of the shift against finite differences.
+- `sim/general2_sapling.py`, `sim/general2_satiation.py`: Theorem 3, parts 6 and 7, on random stage graphs and
+  browser groups.
+- `sim/general2_hopf.py`: Proposition 3, the quartic against the eigenvalues of the full model, and the example.
 - `sim/general_setback.py`: setback in place of killing, with the example of Proposition 2.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
 
@@ -202,7 +221,7 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
 - Non-vacuity: the hypotheses hold for concrete values, and det S takes both signs.
 
 Not formalized: the fold of D(C), the stability of the two states, Theorem 3 beyond the algebra above
-(the exposure form, the Schur reduction of the full Jacobian, the slow-canopy limit), Corollary 2, Propositions 1 and 2, and
+(the exposure form, the Schur reduction of the full Jacobian, the slow-canopy limit), Corollary 2, Propositions 1 to 3, and
 Observation 1.
 
 ## Use of AI
