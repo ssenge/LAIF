@@ -70,6 +70,19 @@ so 2c_d/k = 3 log d + ½ + log((d + 1)/d) + O(log d/d²) = 3 log d + ½ + 1/d + 
 
 The output is in `sim/out.txt`.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`).
+
+- `frob_identity`: for an idempotent P with trace one on C^d, tr(((d + 1)P − I)²) = d² + d − 1, the squared norm of one term of ρ̂.
+- `purity_ge`, `second_moment`: weights summing to one have Σλ² ≥ 1/d, so (d² + d − 1 − tr ρ²)/T ≤ (d + 1)k/(dT).
+- `mi_identity`: log V_d − (k/2) log(2πe(d + 1)/(dT)) = (k/2) log T − c_d.
+- `threshold`: T ≥ (2.47d³)^{1+δ} gives log(T/(2.47d³)) ≥ (δ/(1 + δ)) log T.
+- `C2_bound`: c_2 < (3/2) log(2.47·2³), that is C_2 < 2.47.
+- Non-vacuity: `purity_tight` shows that the uniform weights attain the bound 1/d, and `threshold_hyps_sat` gives an instance of the hypotheses of `threshold`.
+
+Not formalized: the reduction of the regret to the mutual information, data processing, the entropy bound of the normal law, the volume formula of [4], the first two moments of the uniform measure on the sphere, and the asymptotics and table of C_d in Corollary 2.
+
 ## References
 
 1. Y.-H. Li, W.-F. Tseng. Regret Lower Bound for Online Learning of Quantum States with Logarithmic Loss, with Applications to Quantum State Tomography and Confidence Sequences for Matrix Means. arXiv:2610.21273 (2026).
