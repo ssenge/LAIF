@@ -13,11 +13,15 @@ and its limits for a long period (T → ∞) and for fast migration (m → ∞).
 profiles, the growth region in the plane of the dispersal rate m and the frequency ω = 1/T is
 {ω < ω_c(m)} [2], and the shape of the curve ω_c was raised as a question there.
 
+For system (38) the upper limit of Λ, which decides whether dispersal-induced growth occurs, was stated as an open
+problem in [3], and the large-period asymptotics without the hypothesis on the averaged flows were stated as an
+open question in [1].
+
 ## Results
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2 | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: the itinerary count of Corollary A (no two consecutive favourable seasons give at most n(a + b)/2). Claim: the analytic step from itineraries to Λ. Numerical: random systems with 2 to 4 patches and seasons |
+| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2; the upper limit of Λ stated as open in [3] | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: the itinerary count of Corollary A (no two consecutive favourable seasons give at most n(a + b)/2). Claim: the analytic step from itineraries to Λ. Numerical: random systems with 2 to 4 patches and seasons |
 | Thm B | Growth rate for a long period, any migration graph | Limits under a hypothesis on the averaged flows [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
@@ -38,7 +42,8 @@ along the migration graph collects at most the best rate it can reach. Products 
 **Corollary A.** In system (38) of [1], patch k has rate a and is isolated in season k, and the other two patches
 have rate b and exchange individuals at rate m. A lineage at the favourable patch of one season is at a
 patch with rate b in the next season, so no two consecutive seasons have rate a. Hence Λ(m, T) ≤ (a + b)/2 for
-all m, T > 0, and the constant is attained as T → ∞.
+all m, T > 0, and the constant is attained as T → ∞. So sup Λ = (a + b)/2, and for a > 0 > b with a + 2b < 0
+dispersal-induced growth occurs exactly when a + b > 0.
 
 **Theorem B (Claim).** For a Metzler matrix A let w_A(j, i) be the largest principal eigenvalue of a strongly
 connected class C with i ⇝ C ⇝ j. Put V = W_K ⊗ ··· ⊗ W_1 with W_k = σ_k w_{A_k}, A_k = R_k + m L_k. Then for every
@@ -115,3 +120,5 @@ proofs, to write the scripts, and to draft the text.
 1. M. Benaïm, C. Lobry, T. Sari, E. Strickler. Dispersal-induced growth or decay in a time-periodic environment.
    The case of reducible migration matrices. arXiv:2407.07553 (2025).
 2. G. Katriel. Dispersal-induced growth in a time-periodic environment. J. Math. Biol. (2022). arXiv:2104.01589.
+3. M. Benaïm, C. Lobry, T. Sari, E. Strickler. When can a population spreading across sink habitats persist?
+   arXiv:2311.04706 (2023).
