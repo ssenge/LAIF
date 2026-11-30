@@ -242,3 +242,6 @@ import SsspFlow.Zigzag
 import SsspFlow.PortalCost
 import SsspFlow.PortalRound
 import SsspFlow.PortalChain
+import SsspFlow.PassExist
+import SsspFlow.PortalWire
+import SsspFlow.ExactPass
