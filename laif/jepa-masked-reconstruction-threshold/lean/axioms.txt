@@ -12,3 +12,8 @@
 'MaskThr.gain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaskThr.gain_le_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaskThr.trace_tmul_self_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.whiten_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.whiten_rotates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.gd_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.whiten_orth_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.gd_equivariant_content' depends on axioms: [propext, Classical.choice, Quot.sound]
