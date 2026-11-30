@@ -12,7 +12,7 @@ unknown channel with probability at least 2/3. We write d_dia = (1/2)||.||_dia.
 | Task | Previous best bound | This folder |
 |---|---|---|
 | Permutation-covariant channels on k qudits, diamond distance delta, fixed d | O_d(k^{d^4-1}/delta^2) [1, Thm 10]; Omega_d(k^{d^4-1}/delta^{1/4}) [1, Cor 14] and Omega_d(k^{d^4-d^2}/delta^2), implied by the Choi trace distance bound [1, Thm 15] | Omega_d(k^{d^4-1}/delta^2), so Theta_d(k^{d^4-1}/delta^2) |
-| G-covariant channels I -> O for a compact group G, diamond distance delta | O((D_G + K_G log(4L))/delta^2) [1, Cor 9]; Omega_kappa(D_G/delta^{kappa/2}) when D''_G >= kappa D_G [1, Thm 13] | Omega(D_G/delta^2) whenever M_lambda >= 2 m_lambda for every irrep lambda of I, in particular for every reducible output O, so Theta(D_G/delta^2) up to the K_G log(4L) term (Theorem 9); with explicit constants, Omega(m_G/delta^2) with m_G >= (D_G - 2 D_1)/9 (Theorem 8) |
+| G-covariant channels I -> O for a compact group G, diamond distance delta | O((D_G + K_G log(4L))/delta^2) [1, Cor 9]; Omega_kappa(D_G/delta^{kappa/2}) when D''_G >= kappa D_G [1, Thm 13] | Omega_kappa(D_G/delta^2) under the same condition D''_G >= kappa D_G, so Theta_kappa(D_G/delta^2) up to the K_G log(4L) term (Theorem 9); with explicit constants, Omega(m_G/delta^2) with m_G >= (D_G - 2 D_1)/9 (Theorem 8) |
 
 The optimal delta-dependence in diamond distance is asked in [1]. To our knowledge the matching lower bounds are new.
 
@@ -127,51 +127,52 @@ m_G = 2.430e8 and D_G = 9.72e8, and Theorem 8 gives n >= 5.8e-12/delta^2.
 
 **Theorem 9 (general compact groups).** Let G be a compact group with unitary representations on finite-dimensional
 I = sum_lambda P_lambda (x) C^{m_lambda} and O, and let M_lambda be the multiplicity of lambda in I (x) O^* (x) O [1, Eq. (94)],
-so that D_G = sum_lambda m_lambda M_lambda. Suppose
+so that D_G = sum_lambda m_lambda M_lambda and D''_G = sum_lambda m_lambda (M_lambda - m_lambda). Let 0 < kappa <= 1 and suppose
+D''_G >= kappa D_G, the condition of [1, Thm 13]. If D_G >= 2e16 kappa^{-4} ln(e/kappa) and 0 < delta <= 1.8e-13 kappa^4,
+then every procedure that learns G-covariant channels I -> O to diamond distance delta with success probability at least 2/3
+uses n >= 4.7e-43 kappa^{12} D_G/delta^2 queries.
 
-  (H)  M_lambda >= 2 m_lambda for every lambda with m_lambda > 0.
+With the upper bound O((D_G + K_G log(4L))/delta^2) of [1, Cor 9], the query complexity is Theta_kappa(D_G/delta^2) whenever
+K_G log(4L) = O(D_G). The constants are far from optimal. If M_lambda >= 2 m_lambda for every lambda, then kappa >= 1/2; this
+holds for every reducible output, since O^* (x) O then contains the trivial representation at least twice. For G = S_k on k
+qudits the output is reducible, so Theorem 9 contains the rate of Theorem 1; Theorems 1 and 8 give better constants.
 
-There are absolute constants c, delta_0, D_0 > 0 such that for D_G >= D_0 and 0 < delta <= delta_0, every procedure that learns
-G-covariant channels I -> O to diamond distance delta with success probability at least 2/3 uses n >= c D_G/delta^2
-queries. The constants are far from optimal: delta_0 = 4.6e-11, D_0 = 7e13 and c = 1.6e-35 suffice.
-
-(H) holds whenever O is reducible, since O^* (x) O then contains the trivial representation at least twice, so that
-M_lambda >= 2 m_lambda. It also holds for many irreducible outputs, for example for SU(2) with O of spin j >= 1/2 and
-I = (spin j_I) (x) C^q with j_I >= 1/2. With the upper bound O((D_G + K_G log(4L))/delta^2) of [1, Cor 9], the query complexity
-is Theta(D_G/delta^2) whenever K_G log(4L) = O(D_G). For G = S_k on k qudits the output is reducible, so Theorem 9 contains
-the rate of Theorem 1; Theorems 1 and 8 give explicit constants.
-
-*Construction.* Let f_nu be the multiplicity of nu in O (x) I^*, so D_G = sum_nu f_nu^2, and take the environment
-E = sum_nu P_nu^* (x) C^{f_nu}, which is isomorphic to O^* (x) I. V0 is the covariant isometry whose purified output on the
-test input is sum_nu sqrt(beta_nu) |Omega_nu> with beta_nu = f_nu^2/D_G and |Omega_nu> the invariant maximally entangled vector
-between P_nu^* (x) C^{f_nu} and the nu-isotypic part of O (x) I^*; the test input is
+*Construction.* Let f_nu be the multiplicity of nu in O (x) I^*, so D_G = sum_nu f_nu^2, and let E = sum_nu P_nu^* (x) C^{f_nu},
+which is isomorphic to O^* (x) I. The environment is E (x) C^2. V0 is the covariant isometry into the first copy whose purified
+output on the test input is sum_nu sqrt(beta_nu) |Omega_nu> with beta_nu = f_nu^2/D_G and |Omega_nu> the invariant maximally
+entangled vector between P_nu^* (x) C^{f_nu} and the nu-isotypic part of O (x) I^*; the test input is
 sigma = sum_lambda w_lambda Pi_lambda/(d_lambda m_lambda) with w_lambda = m_lambda M_lambda/D_G. In the multiplicity space
-K_lambda = Hom_G(P_lambda, O (x) E), of dimension M_lambda, V0 occupies a subspace S_lambda of dimension m_lambda. The family
-consists of the covariant isometries U Delta that map C^{m_lambda} isometrically into the orthogonal complement of S_lambda,
-which exists by (H), and G' is the product of the unitary groups of these complements. Its span has dimension
-D''_G = sum_lambda m_lambda (M_lambda - m_lambda) >= D_G/2.
+K_lambda = Hom_G(P_lambda, O (x) E), of dimension M_lambda, V0 occupies a subspace S_lambda of dimension m_lambda. Let W_lambda be
+the orthogonal complement of S_lambda in the first copy plus the whole multiplicity space of the second copy, of dimension
+N_lambda = 2 M_lambda - m_lambda >= m_lambda. The family consists of the covariant isometries U Delta that map C^{m_lambda}
+isometrically into W_lambda, and G' is the product of the unitary groups of the W_lambda. Its span has dimension
+sum_lambda m_lambda N_lambda, between D_G and 2 D_G.
 
 *Proof.* There is no output split, so the separation uses the Hermitian part of the first-order term: on the test input,
-(E_T - E_T')(psi) = eps sqrt(1 - eps^2) (Z + Z^dag) + eps^2 (B_T - B_T') with ||B_T - B_T'||_1 <= 2. As in Lemma 4, Z is block
-diagonal over nu and ||Z + Z^dag||_1 = sum_nu sqrt(beta_nu/f_nu) ||W_nu Y_nu^dag + Y_nu W_nu^dag||_1, with fixed unitaries W_nu and
-f_nu x f_nu matrices Y_nu built from the differences of the random isometries. Since V0 puts the weight
-m_lambda F_{lambda nu} f_nu/M_lambda of S_lambda into the nu-block (F_{lambda nu} the multiplicity of lambda in O (x) P_nu^*), Haar
-measure gives E||Y_nu||_2^2 = 2 beta_nu exactly, and the phase invariance of each unitary factor gives E Tr((W_nu Y_nu^dag)^2) = 0.
-Each entry of Y_nu has scale between 1/D_G and 2/D_G by (H). The log-Sobolev inequality on the product of unitary groups [3]
-(f is 4/sqrt(D_G)-Lipschitz), a net bound E||Y_nu||_op^2 = O(f_nu/D_G) and a fourth-moment bound give
-E||Z + Z^dag||_1 >= c_0 > 0 and P(||Z + Z^dag||_1 < c_0/2) <= exp(-c_0^2 D_G/768). A union bound gives exp(c_0^2 D_G/2304)
-members with pairwise d_dia >= eps c_0/6 for eps <= c_0/16, and Proposition 2 with m = D''_G >= D_G/2 gives the bound.
+(E_T - E_T')(psi) = eps sqrt(1 - eps^2) (Z + Z^dag) + eps^2 (B_T - B_T') with ||B_T - B_T'||_1 <= 2. Only the first copy enters
+Z. As in Lemma 4, Z is block diagonal over nu and ||Z + Z^dag||_1 = sum_nu sqrt(beta_nu/f_nu) ||W_nu Y_nu^dag + Y_nu W_nu^dag||_1,
+with fixed unitaries W_nu and f_nu x f_nu matrices Y_nu built from the differences of the random isometries. V0 puts the weight
+m_lambda F_{lambda nu} f_nu/M_lambda of S_lambda into the nu-block (F_{lambda nu} the multiplicity of lambda in O (x) P_nu^*), and a
+Haar isometry into W_lambda puts the fraction rho_lambda = (M_lambda - m_lambda)/N_lambda of its weight into the first copy.
+Hence E||Y_nu||_2^2 = 2 beta_nu rbar_nu exactly, with rbar_nu the average of rho_lambda with weights m_lambda F_{lambda nu}, and
+sum_nu beta_nu rbar_nu = sum_lambda m_lambda M_lambda rho_lambda/D_G >= D''_G/(2 D_G) >= kappa/2. The phase invariance of each
+unitary factor gives E Tr((W_nu Y_nu^dag)^2) = 0, and each entry of Y_nu has scale at most 1/D_G. The log-Sobolev inequality on
+the product of unitary groups [3] (f is 4/sqrt(D_G)-Lipschitz), the net bound E||Y_nu||_op^2 <= 5605 f_nu/D_G and a fourth-moment
+bound on the blocks with rbar_nu >= kappa/4 give E||Z + Z^dag||_1 >= c_0 = 6.1e-6 kappa^2 and
+P(||Z + Z^dag||_1 < c_0/2) <= exp(-c_0^2 D_G/768). A union bound gives exp(c_0^2 D_G/2304) members with pairwise
+d_dia >= eps c_0/6 for eps <= c_0/16, and Proposition 2 gives the bound.
 
-**Non-vacuity of Theorem 9.** For G = Z_7 x| Z_3 with O the irreducible representation of dimension 3 and I = 3, (H) holds
-(M = (1, 1, 1, 5, 3)); for SU(2) with O of spin j >= 1/2 and I = (spin j_I) (x) C^q, D_G = q^2 (min(2j, 2j_I) + 1) grows
-without bound with q, so D_G >= D_0 is reached with an irreducible output. (H) fails, for example, for SU(2) with O of spin 1/2
-and I = 0 + 0 + 1/2.
+**Non-vacuity of Theorem 9.** For G = Z_7 x| Z_3 with O the irreducible representation of dimension 3 and
+I = 4 (1) + 2 (1') + (1''), where 1, 1', 1'' are the characters, M = (7, 7, 7, 7, 7) and D''_G/D_G = 4/7, while M_lambda < 2 m_lambda
+for the trivial character. Replacing I by I (x) C^s multiplies every m_lambda and M_lambda by s, so D_G grows like s^2 with
+kappa fixed, and D_G >= D_0 is reached. For SU(2) with O of spin j >= 1/2 and I = (spin j_I) (x) C^q with j_I >= 1/2, kappa >= 1/2
+and D_G = q^2 (min(2j, 2j_I) + 1).
 
 ## Scope
 
 - Claim with a written proof. Theorem 1 is tight in k and delta for fixed d, k >= k_0(d) and delta <= 1/1000; the
-  constants are far from optimal. Theorem 9 needs condition (H), which holds for every reducible output; Theorem 8 needs an
-  irrep of multiplicity at least 2 in O.
+  constants are far from optimal. Theorem 9 needs D''_G >= kappa D_G and D_G >= D_0(kappa); Theorem 8 needs an irrep of
+  multiplicity at least 2 in O.
 - The scripts check Lemmas 3 and 4 to 1e-7 for S_k with d = 2, k <= 4 and d = 3, k <= 3, for cyclic groups Z_N
   (N <= 7) with complex characters and random multiplicities, and for the group Z_7 x| Z_3 with complex irreps of
   dimension 3, and show f between 1.1 and 1.7 there,
@@ -189,10 +190,12 @@ and I = 0 + 0 + 1/2.
 - `sim/family_check_frobenius21.py`: the same for the non-abelian group Z_7 x| Z_3 of order 21 (complex irreps of
   dimension 1 and 3, intertwiners by group averaging), including the realignment factor of Lemma 4 and the numbers of
   the example above.
-- `sim/nosplit_cyclic.py N seed`: the construction of Theorem 9 for G = Z_N, asserting covariance, isometries,
-  orthogonality, the span dimension D''_G and the separation inequality.
-- `sim/nosplit_nonabelian.py`: the same for Z_7 x| Z_3 on 11 instances, including an irreducible output, with the exact
-  second-moment identity E||Y_nu||_2^2 = 2 beta_nu; the trace norm of the Hermitian part is between 0.5 and 1.8 there.
+- `sim/nosplit_doubled.py N seed [qmax rmax]`: the construction of Theorem 9 for G = Z_N, asserting covariance, isometries,
+  orthogonality, the span dimension and the separation inequality.
+- `sim/nosplit_doubled_nonabelian.py`: the same for Z_7 x| Z_3 on 14 instances, including irreducible outputs with
+  M_lambda < 2 m_lambda, with the exact identity E||Y_nu||_2^2 = 2 beta_nu rbar_nu and sum_nu beta_nu rbar_nu >= D''_G/(2 D_G).
+- `sim/nosplit_cyclic.py`, `sim/nosplit_nonabelian.py`: the single-environment version when M_lambda >= 2 m_lambda, where
+  rbar_nu = 1.
 
 ## References
 
