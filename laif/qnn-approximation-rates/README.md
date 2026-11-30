@@ -81,6 +81,19 @@ The diagonal D(y) is a fixed unitary: it uses the data only through the fixed fr
 - The counts are of trainable parameters for exact expectations. Estimating an expectation to accuracy ε/λ by sampling takes about λ²/ε² repetitions, which Theorem 3 does not optimize.
 - The upper bound is for sup norm on [0, 1]^d. Theorem 2 is stated for sup norm.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`).
+
+- `log_le_mul_log_two`, `vc_arith`: log₂ y ≤ y for y > 0, and the logarithm of 2^m ≤ 2(Am/T)^{2T} gives m ≤ 2 + 4T log₂(4A); with A = 2egU this is the bound 4T log₂(8egU) + 2 of Theorem 1.
+- `bump_deriv`, `bump_holder`: with h = n^{−β}/(2C_ψ), h n^{|α|} C_ψ ≤ 1/2 for |α| ≤ β and h n^β C_ψ = 1/2 (proof of Theorem 2).
+- `grid_size`: for 0 < 2C_ψ ε ≤ 2^{−β} there is an integer n ≥ 1 with n^{−β} > 2C_ψ ε and n ≥ (2C_ψ ε)^{−1/β}/2.
+- `lambda_bound`: (Σ_k |c_k|)² ≤ n Σ_k |c_k|², so λ ≤ n^{1/2}(Σ_k |c_k|²)^{1/2} (proof of Theorem 3).
+- `tree_angles`: 2^{⌈log₂ n⌉} − 1 < 2n for n ≥ 1, the number of angles of the tree of rotations.
+- Non-vacuity: `vc_arith_hyps_sat` and `grid_size_hyps_sat` give instances of the hypotheses, and `vc_arith_can_fail` shows that the conclusion of `vc_arith` fails for m = 100, T = A = 1.
+
+Not formalized: the sign-pattern bound for polynomials [4], the smoothness classes and the bump construction, the extension operator, the approximation by delayed means and the circuit identity, which the simulation checks.
+
 ## Simulation
 
 `sim/lcu_check.py` needs Python 3 with NumPy. It builds the circuit of Theorem 3 as matrices for random real trigonometric polynomials with d = 1, N ∈ {1, 3}, and d = 2, N = 1, with the tree of rotations and the controlled phases, and checks that ⟨X⟩ equals P(y)/λ at 200 random points to 10⁻¹⁰. It then checks that N^β times the sup error of the tensor delayed mean stays bounded for test functions of order β ∈ {0.5, 1.5, 2.5} with d = 1, and β = 1.5 with d = 2.
