@@ -26,6 +26,7 @@ seasons.
 | Thm B | Growth rate for a long period, any migration graph | Limits under a stability hypothesis on the Perron vectors of the frozen seasons [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
 | Thm D | Critical dispersal rate for a long period: how small can migration be and still cause growth | Growth for m ≥ e^{−αT} along a circuit with positive growth index, for some α > 0 [6]; the asymptotics of the critical curve near the origin stated as open in [1] | With m = e^{−κT}, Λ(m, T) = μ(V^κ) + O(log T/T) uniformly, with V^κ the season matrices of Theorem A minus κ per migration step. The critical rate satisfies m_c = e^{−(κ* + o(1))T}, with κ* the largest growth per migration step over closed itineraries. κ* = (a_1 + a_2)/4 for system (37) of [1], (a + b)/3 for (38) and (39), a/3 for (41) | Claim (written proof). Numerical: random systems at T = 10^4, and −log(m_c)/T against κ* |
+| Thm E | The critical curve near m*, the dispersal rate where the long-period growth rate vanishes | Asymptotics at m = m* stated as open in [1] | Λ(m, T) = μ + c_1/T + O(e^{−δT}/T), with μ = Σ_k σ_k λ_k and c_1 = log Π_k u_{k+1}ᵀ v_k (season Perron vectors), whenever the season eigenvalues are simple and the dominant itinerary is feasible. Hence T_c(m) |m − m*| → |c_1(m*)/μ′(m*)|: for Fig. 5 of [1], T_c ≈ log(25/3)/(m − 5/4); for Fig. 3, T_c ≈ log 6/(1/2 − m); at a corner of Λ(·, ∞) the law is T_c ≈ (2/(m − m*)) log(G(m)/(m − m*)). Near the origin, m_c ≈ ((a_1 − b_1)(a_2 − b_2))^{1/2} e^{−χT/2} for systems (33) and (37) | Claim (written proof). Numerical: T_c by bisection at |m − m*| down to 10^{−4} |
 | Prop. 2 | The critical curve for fast migration and fast seasons | | With m = s/T and T → 0, Λ → c(s), the time average of the growth rate along the periodic law of the lineage chain. For system (37) the curve satisfies ν_c ≈ m/s* with tanh(s*/4)/(s*/4) = 2χ/(χ − σ̄) | Claim (written proof). Numerical: m T_c(m) at m up to 10^4 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
 
@@ -92,11 +93,28 @@ Theorem B. ∎
 The bound m_c ≤ e^{−αT} along a circuit with positive growth index is in [6]; Theorem D gives the exact exponent
 and the matching lower bound.
 
+**Theorem E (Claim).** Suppose each season matrix A_k = R_k + m L_k has a simple dominant eigenvalue λ_k with
+right and left eigenvectors v_k, u_k (u_kᵀ v_k = 1), and p = Π_k u_{k+1}ᵀ v_k > 0 (indices cyclic). Then
+
+Λ(m, T) = Σ_k σ_k λ_k + (log p)/T + O(e^{−δT}/T),
+
+uniformly in m on compact sets where the assumptions hold. If μ(m*) = Σ_k σ_k λ_k(m*) = 0 with μ′(m*) ≠ 0 and
+c_1(m*) = log p(m*) ≠ 0, the critical curve lies on one side of m* and satisfies T_c(m) (m − m*) → −c_1(m*)/μ′(m*).
+For system (33) of [1] with 0 < χ < a_1 − b_1 this gives T_c(m) |m − m*| → |log g(χ)|, g(χ) = χ²/((a_1 − b_1 − χ)(a_2 − b_2 − χ)):
+log(25/3) at m* = 5/4 (Fig. 5 of [1], m ↓ m*) and log 6 at m* = 1/2 (Fig. 3 of [1], m ↑ m*). At the corner
+χ = a_1 − b_1, where the season eigenvalue is double, the law changes to a logarithmic correction,
+T_c = (2/(m − m*)) log(G(m)/(m − m*)) to leading order, with G(m) = m²/(a_2 − b_2 − m). For system (33) and system (37)
+the zeros near the origin satisfy T(χ − m) + log g(m) = O(e^{−cT}), so m_c ≈ ((a_1 − b_1)(a_2 − b_2))^{1/2} e^{−χT/2};
+this is the prefactor of Theorem D for these systems.
+
+*Proof sketch.* With simple dominant eigenvalues, exp(σ_k T A_k) = e^{σ_k T λ_k}(v_k u_kᵀ + O(e^{−σ_k g_k T})), so
+the monodromy matrix is e^{Tμ} p times a rank-one matrix plus an exponentially smaller term. ∎
+
 **Proposition 2 (Claim).** If the product of the season migration exponentials exp(σ_k s L_k) has 1 as a simple
 eigenvalue, then lim_{T→0} Λ(s/T, T) = c(s), the time average of the growth rate along the periodic law of the
 lineage chain with generators s L_k. For system (37) of [1], c(s) = χ − (χ − σ̄) tanh(s/4)/(s/2), with χ the growth index and σ̄ = (b_1 + b_2)/2 the
 mean of the two unfavourable rates, so the critical curve satisfies ν_c ≈ m/s* for large m, with s* = 6.46976 in the
-example of [1, Fig. 4].
+example of [1, Fig. 4]; the same law with the same s* holds for system (33) of [1, Fig. 5].
 
 **Proposition 1.** Take two sinks with L = [[−1, 1], [1, −1]] and the continuous profile of
 `sim/katriel_certify.py` (seven seasons joined by linear ramps of width 1.5·10⁻⁵). At three equally spaced
@@ -111,7 +129,8 @@ largest change of the rates (comparison of Metzler systems), which is below the 
 - Theorem C covers one-way migration out of a set of patches. It does not cover system (38), where the
   migration within a season is two-way.
 - Strict inequality in Corollary A at finite T is not stated.
-- Theorem D and Proposition 2 give the exponent and the leading slope of the critical curve, not its prefactor.
+- Theorem D gives the exponent of the critical curve near the origin; its prefactor is known for systems (33) and (37)
+  (Theorem E). Theorem E needs simple season eigenvalues and c_1(m*) ≠ 0, apart from the corner case of system (33).
 - Proposition 1 shows one profile with a non-concave critical curve; it gives no characterization of the shape.
 
 ## Scripts
@@ -124,6 +143,8 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   reducible migration graphs.
 - `sim/proof_small_m.py`: Theorem D and Proposition 2. It asserts the scaling limit on random systems, the
   closed forms of κ*, the critical rates at T = 10^4 and the large-m curve of system (37).
+- `sim/proof_mstar.py`: Theorem E. It asserts the 1/T correction, T_c (m − m*) against the constants for
+  Figs. 3 and 5 and the system of Proposition 23 of [1], the corner law and the prefactor at the origin.
 - `sim/concavity_scan.py`: critical curves ω_c(m) for random piecewise-constant profiles.
 - `sim/katriel_certify.py`: Proposition 1, with interval arithmetic.
 
@@ -137,7 +158,7 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   during its season is never favourable in the next one, so the bound of Corollary A holds for every itinerary.
 - Non-vacuity: an itinerary that is favourable in every other season meets the hypotheses and attains the bound.
 
-Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B to D, and Propositions 1 and 2.
+Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B to E, and Propositions 1 and 2.
 
 ## Use of AI
 
