@@ -25,8 +25,9 @@ and the steps per attempt is Omega(log n) for every q. A network in which an aux
 cannot converge at all under a long stability time: from a suitable start either no output ever starts or at
 least two outputs keep firing.
 
-Further results in the same model: for stability time 1 a symmetric network with two inhibitors converges in
-O(sqrt(log n)) steps, so the long stability time in the bound above matters ([SQRT_TIME.md](SQRT_TIME.md)); and
+Further results in the same model: for a short stability time ts a symmetric network with two inhibitors
+converges in O(sqrt(ts log n)) steps, so the long stability time in the bound above matters
+([SQRT_TIME.md](SQRT_TIME.md)); and
 networks with O(log n) auxiliary neurons solve winner-take-all in constant time without a history period
 ([CONSTANT_TIME.md](CONSTANT_TIME.md)).
 
