@@ -1,6 +1,6 @@
-"""Checks of Section E of PROOFS.md: exponentially small dispersal m = exp(-kappa T) (Theorem E1, mu(V^kappa)),
-the critical exponent kappa* (Corollary E2, Propositions E3-E5) and the fast-migration scaling m T = s
-(Theorem E6). A season is (r, L): rates r and a Metzler L with L[j, i] = rate from i to j; A = diag(r) + m L.
+"""Checks of Theorem D of the README: exponentially small dispersal m = exp(-kappa T) (the limit mu(V^kappa)),
+the critical exponent kappa* (closed forms, two-patch formula) and of Proposition 2, the fast-migration scaling
+m T = s. A season is (r, L): rates r and a Metzler L with L[j, i] = rate from i to j; A = diag(r) + m L.
 Everything at small m runs in the log domain with log m as input, so m = exp(-2500) is no problem."""
 import itertools
 import numpy as np
@@ -94,7 +94,7 @@ for _ in range(100):
         P = expm(s*T*(np.diag(r) + m*L)) @ P
     assert abs(Lam_l(seasons, sig, T, np.log(m)) - np.log(max(abs(np.linalg.eigvals(P))))/T) < 1e-9
 
-# 1. Theorem E1 on random systems (reducible graphs included), uniformly down to m = 1/T; V^kappa by two routes;
+# 1. Theorem D (scaling limit) on random systems (reducible graphs included), uniformly down to m = 1/T; V^kappa by two routes;
 #    mu(V^kappa) convex and nonincreasing in kappa
 errs = {1e3: 0.0, 1e4: 0.0}; nsys = 0
 for _ in range(150):
@@ -130,7 +130,7 @@ assert abs(kstar(s38(1, -.8), S3) - 1/15) < 1e-12 and abs(kstar(s39(1, -.6), S3)
 assert abs(kstar(s41(1, -.6), S3) - 1/3) < 1e-12
 print("E4 closed forms: (33), (37) kappa* = (a1+a2)/4; (38), (39) (a+b)/3; (41) a/3")
 
-# Proposition E5: two patches, two seasons, any rates, any migration graph
+# two patches, two seasons, any rates, any migration graph
 def kstar_2x2(rs, E, sig):           # E[k] = set of directed edges (i, j) of season k, patches 0, 1
     g = [sig[k]*max(rs[k]) for k in range(2)]; rho = [[sig[k]*rs[k][p] for p in range(2)] for k in range(2)]
     c = []
@@ -149,7 +149,7 @@ for _ in range(6000):
 assert cnt > 100, cnt
 print(f"E5 two patches, two seasons: closed form equals the root of mu on {cnt} random systems")
 
-# 3. Corollary E2: critical curve, -(1/T) log m_c(T) -> kappa*
+# 3. Theorem D: critical curve, -(1/T) log m_c(T) -> kappa*
 def kc(seasons, sig, T):             # zero of kappa -> Lambda(e^{-kappa T}, T) between m = 1/T and kappa = 5
     f = lambda k: Lam_l(seasons, sig, T, -k*T)
     lo = np.log(T)/T; assert f(lo) > 0 > f(5.0)
@@ -161,7 +161,7 @@ for name, seasons, sig, ks in (("(37) Fig. 4", s37(.5, -1, .5, -1.5), H2, 0.25),
     assert all(d[i+1] < d[i] for i in range(len(d)-1)) and d[-1] < 2.5e-3 and all(x < 6*np.log(T)/T for x, T in zip(d, Ts))
     print(f"E2 {name}: kappa* = {ks:.5f}; -log(m_c)/T at T = 100..1e4:", " ".join(f"{x:.5f}" for x in v))
 
-# 4. Theorem E6: m = s/T, T -> 0
+# 4. Proposition 2: m = s/T, T -> 0
 def c_of_s(seasons, sig, s):         # sum_k sig_k int_0^1 <r_k, exp(u sig_k s L_k) pi_k> du, pi = periodic law
     n = len(seasons[0][0]); P = np.eye(n)
     for (r, L), sg in zip(seasons, sig): P = expm(sg*s*L) @ P
