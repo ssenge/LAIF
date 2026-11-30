@@ -1,0 +1,252 @@
+# Lower bounds for winner-take-all with one or two auxiliary neurons at every stability time
+
+Date: 30 Nov 2026.
+
+## Result
+
+In the stochastic spiking network model of [1], networks with identical simple outputs need the following
+convergence times tc for winner-take-all on n inputs at failure probability 1/2, for every stability time
+ts >= 1 (and already for reaching a valid output configuration once):
+
+| Quantity | Previous best bound | Here |
+|---|---|---|
+| Symmetric networks with two inhibitors, short stability time | lower bound Omega(log n / log log n) for ts >= 32 ln n ln 2tc [1], conjectured in [1] for ts = O(1); upper bound O(sqrt(log n)) at ts = 1 ([SQRT_TIME.md](SQRT_TIME.md)) | lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every ts >= 1, so Theta(sqrt(log n)) at ts = 1 up to the factor (log log n)^{3/2} |
+| Two auxiliary neurons of any type and any wiring among them | none for general wiring, to our knowledge | lower bound c (ln n / ln ln n)^{1/3} |
+| One auxiliary neuron, any ts | no network for ts > 10 tc ln(2tc) / ln n [1]; upper bound O(log n) at ts = 1 [1] | lower bound c ln n / ln ln n for every ts >= 1 |
+
+Status: Claim (written proofs below, not formalized). To our knowledge these bounds have not been stated
+before.
+
+The idea. Group the firing outputs by the step at which they started. With all outputs identical, the group
+that started at step u and still fires at time t has a binomial size with mean m mu, where m is the number of
+firing inputs and mu is a product of one start probability and of survival probabilities, one for each step in
+between. The number of different values of mu that can occur within tc steps is polynomial in tc: with two
+auxiliary neurons there are four patterns, a group that passes a step of the most favourable pattern is
+dominated by the group that starts there, and in a symmetric network the two one-inhibitor patterns cannot both
+occur often without such a step. So there is a number m of firing inputs for which every m mu is far from 1,
+and then no group has exactly one member while all others have at most one.
+
+## 1. Setting and statements
+
+Model of [1], Section 2. T := tc. Patterns P = (a_1, a_2) in {0,1}^2 are the firing states of the two auxiliary
+neurons at one time. For an output with firing input write a_P := pi_1(P) (survival) and b_P := pi_0(P) (start).
+
+Assumptions used.
+- (O) Outputs are simple and identical ([1], Def. 4.1 and the third item of Def. 4.2): given the configuration
+  at time v, output y_i fires at v+1 with probability pi_s(P_v), s its own state at v, P_v the pattern at
+  time v, independently of all other neurons. Outputs are excitatory, so b_P <= a_P for every P.
+- (I) Both auxiliary neurons are inhibitory, so pi_0 and pi_1 are nonincreasing in each bit of P. Put
+  p_1 := b_(0,0), r := a_(1,0), sigma := a_(0,1), q := a_(1,1).
+- (S) Symmetric ([1], Def. 4.2, first two items): for a fixed input X, given the configuration at time s-1 in
+  which exactly k outputs fire (outputs with silent input included), a_1 and a_2 fire at time s independently
+  with probabilities g_1(k; X), g_2(k; X), nondecreasing in k. Dependence on X is arbitrary (inhibitors may have
+  input edges).
+
+X_m is the input in which exactly the first m inputs fire.
+
+**Theorem 1 (two inhibitors, symmetric).** Let n >= 16 and T >= 2. If a network with (O), (I), (S)
+solves WTA(n, T, ts, 1/2) for some ts >= 1, then
+
+    ln n <= 2 ln 2 + 592 T^2 ln(32 T) (1 + ln T) (10 ln(T + 4) + 3).                       (*)
+
+Consequently there is n_0 with tc >= sqrt(ln n) / (30 (ln ln n)^{3/2}) for all n >= n_0.
+
+**Theorem 2 (any two auxiliary neurons).** Assume only (O), two auxiliary neurons of any type with any
+wiring (edges between them, self-loops, input edges). If the network solves WTA(n, T, ts, 1/2), n >= 16, then
+
+    ln n <= 2 ln 2 + 8 C(T+2, 3) (10 ln(T + 4) + 3),
+
+so tc >= c (ln n / ln ln n)^{1/3}.
+
+**Corollary 3 (one inhibitor acts as an OR detector).** Assume (O) and that for every m in [sqrt n, n]
+there is an auxiliary neuron a_j, j = j(m), that fires with probability >= 1 - 1/(8T) at time s whenever at
+least one output fired at time s-1, on input X_m. If the network solves WTA(n, T, ts, 1/2), n >= 16, then
+
+    ln n <= 2 ln 2 + 80 C(T+1, 2) (10 ln(T + 4) + 3),
+
+so tc >= c sqrt(ln n / ln ln n). The network E of [SQRT_TIME.md](SQRT_TIME.md) and the network T_{n,gamma} of [1]
+satisfy the hypothesis.
+
+**Theorem 4 (one auxiliary neuron).** Assume only (O) and a single auxiliary neuron of any type (a self-loop
+and input edges are allowed). If the network solves WTA(n, T, ts, 1/2), n >= 16, then
+
+    ln n <= 2 ln 2 + 4 T (10 ln(T + 4) + 3),
+
+so tc >= c ln n / ln ln n, for every ts >= 1.
+
+Non-vacuity. The hypotheses are satisfiable: E solves WTA(n, tc, 1, 1/2) with tc = O(sqrt(log n)) and satisfies
+(O), (I), (S). The conclusion has content: (*) is false for T = 2 once ln n > 2.6 * 10^5, so it excludes
+networks, and it is tight in the exponent of ln n by network E.
+
+## 2. Tools
+
+Fix m >= 2, the input X_m, and the initial configuration in which all outputs and both auxiliary neurons are
+silent. Time v -> v+1 is called step v; it uses the pattern P_v. So P_0 = (0,0). F_t is the set of outputs with
+firing input that fire at time t; F_0 is empty. A valid output configuration at time t needs |F_t| = 1, so
+solving WTA(n, T, ts, 1/2) implies P[exists t in [1, T]: |F_t| = 1] >= 1/2.
+
+**Coupling.** Take independent uniform variables V_{i,P,l}, i <= m, P a pattern, l >= 1. Let c(v) in
+N^4 count the occurrences of each pattern among P_0..P_{v-1} (|c(v)| = v). At step v with P_v = P and
+l = c_P(v) + 1, output i fires at v+1 iff V_{i,P,l} <= pi_s(P), s its state at v. P_v and l are determined by
+the history up to time v, and V_{i,P,l} has not been used before, so given the history the variables used at
+step v are independent uniforms: the law of the execution is the right one. (The randomness of the auxiliary
+neurons and of outputs with silent input is separate.)
+
+**Cohorts.** For c, c' in N^4 and a pattern P with c + e_P <= c' let
+
+    A(c, P, c') = { i : V_{i,P,c_P+1} <= b_P and V_{i,P',l} <= a_{P'} for all P' and (c+e_P)_{P'} < l <= c'_{P'} },
+    mu(c, P, c') = b_P * prod_{P'} a_{P'}^{(c' - c - e_P)_{P'}}.
+
+The variables involved are distinct, so |A(c,P,c')| ~ Bin(m, mu(c,P,c')) for every fixed triple.
+Realized cohorts: A_{u,t} := A(c(u), P_u, c(t)) and mu_{u,t} := mu(c(u), P_u, c(t)) for 0 <= u < t <= T;
+mu_{u,t} is b_{P_u} times the product of a_{P_v} over the steps v = u+1..t-1.
+
+**Lemma 1 (cohort identity).** F_t = union of A_{u,t} over 0 <= u < t.
+
+*Proof.* Let i in A_{u,t}. Then V <= b_{P_u} <= a_{P_u} at step u, so i fires at u+1 whatever its state at u.
+Each step v in [u+1, t-1] uses the variable V_{i,P_v,l} with l = c_{P_v}(v) + 1, and c(u+1)_{P_v} < l <=
+c(t)_{P_v}, so it is <= a_{P_v} and i keeps firing. Hence i in F_t. Conversely let i in F_t and let u < t be
+the last time at which i is silent (i is silent at time 0). It starts at step u, so its variable there is
+<= b_{P_u}, and it survives the steps u+1..t-1, whose variables are exactly those with indices in
+(c(u+1)_{P'}, c(t)_{P'}]. Hence i in A_{u,t}. QED
+
+**Lemma 2 (binomial).** Z ~ Bin(m, mu), m >= 2, lambda = m mu. Then P[Z >= 1] <= lambda and
+P[Z <= 1] <= (1 + lambda) e^{-lambda/2}. For 0 < eps <= 0.01 and Lambda := 6 ln(1/eps):
+lambda >= Lambda implies P[Z <= 1] <= eps.
+
+*Proof.* Markov; P[Z=0] <= e^{-lambda}, P[Z=1] <= lambda (1-mu)^{m-1} <= lambda e^{-lambda/2}. The function
+(1+x) e^{-x/2} decreases for x >= 1, and at Lambda it is (1 + 6 ln(1/eps)) eps^3 <= eps. QED
+
+**Lemma 3 (a bad number of firing inputs).** Let M be a finite set of positive reals, kappa >= 1,
+0 < eps <= 0.01, Lambda = 6 ln(1/eps), n >= 16. If |M| ln(2 kappa Lambda / eps) < (ln n)/2 - ln 2, there is an
+integer m in [sqrt n, n] such that every mu in M has m mu >= Lambda or m mu <= eps / kappa.
+
+*Proof.* For each mu the set of y = ln x with eps/(2 kappa) < x mu < Lambda is an open interval of length
+ln(2 kappa Lambda/eps). These intervals do not cover [ln sqrt n, ln(n/2)], so there is x in [sqrt n, n/2] with
+x mu >= Lambda or x mu <= eps/(2 kappa) for all mu. Put m = ceil(x) in [x, 2x]; m <= n. QED
+
+**Proposition 4 (counting).** Let M be a finite set of reals >= 0 and kappa >= 1, both independent of
+m. Suppose that for every m in [sqrt n, n] there is an event G with P[G^c] <= 1/8 such that on G, for all
+0 <= u < t <= T with A_{u,t} nonempty,
+- (direct) mu_{u,t} in M, or
+- (dominated) there is v with u < v < t, mu_{v,t} in M and mu_{u,t} <= kappa mu_{v,t}.
+
+Put N_T = 4 C(T+4,4)^2, eps = 1/(8 N_T), Lambda = 6 ln(1/eps). If the network solves WTA(n, T, ts, 1/2), then
+|M| ln(2 kappa Lambda/eps) >= (ln n)/2 - ln 2. Moreover ln(2 kappa Lambda/eps) <= 10 ln(T+4) + 3 when
+kappa <= 2T/ln 2.
+
+*Proof.* Suppose not, and take m from Lemma 3 (applied to the positive elements of M). For every deterministic
+triple tau = (c, P, c') with |c'| <= T define the event B_tau: {|A_tau| <= 1} if m mu_tau >= Lambda,
+{|A_tau| >= 1} if m mu_tau <= eps, and the empty event otherwise. By Lemma 2, P[B_tau] <= eps. There are at
+most N_T triples.
+Let G hold and |F_t| = 1 for some t <= T. By Lemma 1 every |A_{v,t}| <= 1 and some |A_{u,t}| = 1. In the
+direct case mu_{u,t} in M, so m mu_{u,t} >= Lambda or <= eps/kappa <= eps, and B_tau holds for
+tau = (c(u), P_u, c(t)). In the dominated case, if m mu_{v,t} >= Lambda then B_tau holds for
+tau = (c(v), P_v, c(t)), since |A_{v,t}| <= 1; otherwise m mu_{v,t} <= eps/kappa, so m mu_{u,t} <= eps and
+B_tau holds for tau = (c(u), P_u, c(t)). Hence
+P[exists t <= T: |F_t| = 1] <= P[G^c] + N_T eps <= 1/4 < 1/2, a contradiction.
+For the last claim: N_T <= (T+4)^8/144, 1/eps <= (T+4)^8/18, Lambda <= 48 ln(T+4), so
+2 kappa Lambda/eps <= 15.4 (T+4)^9 ln(T+4), and ln of this is at most 10 ln(T+4) + 3. Also eps <= 0.01. QED
+
+**Lemma 5 (start probability; this is [1], Lemma 4.4, in a form free of the neuron types).** Let
+P° maximize b_P. If the network solves WTA(n, T, ts, 1/2), then b_{P°} >= 1 - 2^{-1/T} >= ln 2/(2T).
+
+*Proof.* On X_1 with all outputs silent at time 0, y_1 is silent at times 1..T with probability at least
+(1 - b_{P°})^T, and then no configuration up to T is valid. So (1 - b_{P°})^T <= 1/2. QED
+
+Under (I), P° = (0,0) and b_{P°} = p_1.
+
+## 3. Proof of Theorem 2
+
+Let M = { b_P a^d : P a pattern, d in N^4, d_{P°} = 0, |d| <= T-1 }, kappa = 1/b_{P°} <= 2T/ln 2, G the sure
+event. Let u < t. If no step v in [u+1, t-1] has P_v = P°, then mu_{u,t} in M. Otherwise let v be the last
+such step: mu_{v,t} = b_{P°} times the product of a over the steps v+1..t-1, which is in M, and mu_{u,t} is at
+most that product (all other factors are <= 1), so mu_{u,t} <= mu_{v,t}/b_{P°}. |M| <= 4 C(T+2,3).
+Proposition 4 gives the claim. QED
+
+The step that removes one dimension: a cohort that passes a P°-step is dominated, up to the factor
+1/b_{P°} <= 3T, by the cohort that starts at that step, and a factor polynomial in T only widens the excluded
+window of m by O(log T).
+
+**Proof of Theorem 4.** With one auxiliary neuron there are two patterns, P° and one other pattern Q. Let
+M = { b_P a_Q^d : P a pattern, 0 <= d <= T-1 }, |M| <= 2 T, kappa = 1/b_{P°}, and argue as for Theorem 2; the
+number of triples is at most N_T. QED
+
+## 4. Proof of Theorem 1
+
+By Section 3 it remains to control, inside a window of steps without a (0,0)-step, the numbers i of
+(1,0)-steps ("W"), h of (0,1)-steps ("Md") and j of (1,1)-steps. Then mu = b_P q^j r^i sigma^h.
+
+**Lemma 6 (W-steps times Md-steps).** Assume (S), T >= 2, fix m, and let l0 = ln(32T),
+K = 74 T l0. There is an event G with P[G^c] <= 1/8 on which every set of consecutive steps
+[v+1, t-1], 0 <= v < t <= T, that contains no (0,0)-step satisfies (i+1)(h+1) <= K.
+
+*Proof.* Let D_j(k) = 1 - g_j(k; X_m), nonincreasing in k in {0..n}. For a step s >= 1 its *count* is the
+number k_{s-1} of outputs firing at time s-1. Given the configuration at time s-1 with count k:
+P[W] = (1-D_1(k)) D_2(k), P[Md] = D_1(k)(1-D_2(k)), P[(0,0)] = D_1(k) D_2(k).
+Let rho = 2.5 l0/(e^2 T) (<= 1 for T >= 2) and c_0 = max{c : D_1(c) D_2(c) >= rho}, or c_0 = -1 if there is
+none. Put A = D_1(c_0), B = D_2(c_0) (A = B = 1 if c_0 = -1) and A' = D_1(c_0+1), B' = D_2(c_0+1)
+(A' = B' = 0 if c_0 = n). So A' <= A, B' <= B, A B >= rho, A' B' < rho.
+- E1: no (0,0)-free window contains N_1 := ceil(l0/B) Md-steps of count <= c_0. Call a step of count <= c_0
+  at which a_1 is silent a trial. Given the past and that a_1 is silent, a_2 is silent with probability
+  D_2(k) >= B, by independence of the two neurons. Md-steps of count <= c_0 inside one (0,0)-free window are
+  consecutive trials at all of which a_2 fired. For each of at most T first trials, N_1 consecutive trials
+  with a_2 firing have probability <= (1-B)^{N_1} <= e^{-l0}. So P[E1 fails] <= T e^{-l0} = 1/32.
+- E3: the same with the neurons exchanged: no (0,0)-free window contains N_3 := ceil(l0/A) W-steps of count
+  <= c_0. P[E3 fails] <= 1/32.
+- E2: the number of W-steps of count > c_0 among the steps 1..T-1 is below x_2 := ceil(max(e^2 T B', ln 32)).
+  Each step is such a W-step with conditional probability <= D_2(k) <= B', so x given steps are all of this
+  kind with probability <= B'^x, and P[at least x] <= C(T,x) B'^x <= (e T B'/x)^x <= e^{-x} for
+  x >= e^2 T B'. So P[E2 fails] <= e^{-x_2} <= 1/32.
+- E4: the same for Md-steps of count > c_0 with x_4 := ceil(max(e^2 T A', ln 32)); P[E4 fails] <= 1/32.
+
+Let G be the intersection. On G, in a (0,0)-free window,
+i + 1 <= N_3 + x_2 - 1 <= l0/A + e^2 T B' + ln 32 + 1 <= 2.5 l0/A + e^2 T B' (as l0 >= ln 64 and A <= 1), and
+h + 1 <= 2.5 l0/B + e^2 T A'. Therefore
+(i+1)(h+1) <= 6.25 l0^2/(A B) + 2.5 e^2 l0 T (A'/A + B'/B) + e^4 T^2 A' B'
+<= 2.5 e^2 l0 T + 5 e^2 l0 T + 2.5 e^2 l0 T = 10 e^2 l0 T <= K. QED
+
+The point of the lemma: P[W at count k] <= D_2(k) and P[Md at count k'] <= D_1(k'), while a (0,0)-step,
+which ends the window, has probability D_1 D_2 at the lower of the two counts. Using both one-inhibitor
+patterns often therefore forces restarts. The region (i+1)(h+1) <= K does not depend on g_1, g_2 or m,
+although the rectangle that contains the realized pairs does.
+
+**Proof of Theorem 1.** Let
+M = { b_P q^j r^i sigma^h : P a pattern, j, i, h >= 0, j + i + h <= T-1, (i+1)(h+1) <= K },
+kappa = 1/p_1 <= 2T/ln 2 (Lemma 5 with (I)), and G the event of Lemma 6 for the given m. Let u < t and let v
+be the last (0,0)-step in [u+1, t-1] if there is one. The steps after v (or after u, if there is none) up to
+t-1 form a (0,0)-free window inside [1, T-1], so on G its counts satisfy (i+1)(h+1) <= K. Without such a v,
+mu_{u,t} = b_{P_u} q^j r^i sigma^h in M (direct). With v, mu_{v,t} = p_1 q^j r^i sigma^h in M and
+mu_{u,t} <= mu_{v,t}/p_1 as in Section 3 (dominated). The number of pairs (i,h) in [0,T-1]^2 with
+(i+1)(h+1) <= K is at most sum_{a=1..T} K/a <= K (1 + ln T), so
+|M| <= 4 T K (1 + ln T) = 296 T^2 ln(32T)(1 + ln T). Proposition 4 gives (*).
+Asymptotics: if T < sqrt(R)/(30 (ln R)^{3/2}) with R = ln n large, then ln T < (ln R)/2 and the right side of
+(*) is at most (1 + o(1)) 5920 T^2 (ln R)^3/8 < (740/900 + o(1)) R < R, contradicting (*). QED
+
+## 5. Proof of Corollary 3
+
+Fix m and j = j(m). G: for every step s in [1, T-1], if some output fired at time s-1 then a_j fires at time
+s. P[G^c] <= T/(8T) = 1/8. Let A_{u,t} be nonempty on G. Its members fire at the times u+1..t, so at every step
+s in [u+2, t-1] the neuron a_j fires; step u+1 is arbitrary. Hence mu_{u,t} = b_{P_u} a_{P'}^e a_Q^{d_1}
+a_{(1,1)}^{d_2} with e in {0,1}, P' any pattern, Q the pattern in which only a_j fires, d_1 + d_2 <= T-1. Let M
+be the set of these values for j = 1 and j = 2: |M| <= 2 * 4 * 5 * C(T+1,2). All cases are direct (kappa = 1).
+Proposition 4 gives the claim. QED
+
+For E: a_1 fires with probability >= 1 - e^{-gamma/2} >= 1 - 1/(8T) when an output fired.
+
+## 6. Scope
+
+- The bounds are asymptotic; the constants are not optimized, and (*) excludes T = 2 only for ln n above
+  2.6 * 10^5.
+- Theorem 1 is stated for two inhibitors. For excitatory or mixed auxiliary neurons Theorem 2 applies.
+- Outputs are simple and identical in all statements. Networks whose outputs differ are not covered.
+- Whether the exponent 1/3 of Theorem 2 is attained by a network with edges between the auxiliary neurons is
+  not settled here, nor is the factor (log log n)^{3/2} in Theorem 1.
+
+## Use of AI
+
+The proofs were produced with Claude Fable 5.2 (Anthropic).
+
+## References
+
+[1] N. Lynch, C. Musco, M. Parter. Winner-Take-All Computation in Spiking Neural Networks. arXiv:1904.12591.

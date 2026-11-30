@@ -148,8 +148,8 @@ D <= 14 + 13 sqrt(ts L). QED
 
 - The stability time is at most log2 n / (log2 log2 n)^2. For longer stability times the networks of [1] with
   time O(log n) remain the best known, and for ts >= C ln n ln(2 tc + 2) the time Omega(log n) is needed.
-- The bound is asymptotic: the factor 2^s pays off for large n (table below). No matching lower bound for
-  short stability times is shown.
+- The bound is asymptotic: the factor 2^s pays off for large n (table below). A lower bound sqrt(ln n) / (30 (ln ln n)^{3/2}) for every
+  stability time is in [LOWER_BOUND_SHORT.md](LOWER_BOUND_SHORT.md).
 - Failure probability 1/2; for failure probability delta the time grows by a factor O(log(1/delta)).
 - The constants are not optimized.
 
