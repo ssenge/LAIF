@@ -14,8 +14,10 @@ solved in convergence time O(log(1/delta)), independent of n, by networks with O
 |---|---|---|
 | Number of auxiliary neurons for convergence time O(1) at constant failure probability, without history period | n - 1 by the priority network below ([1] notes that bounds for deterministic networks with Omega(n) auxiliary neurons are immediate); ceil(log2 n) + 1 inhibitors with a history period of two steps [1]; O(log n) inhibitors in the model of [2], where inhibitors fire after the outputs within a round; whether O(1) time needs history is asked in [1], Section 6.1.1 | ceil(log2 n) + 2 (reading inputs), 4 ceil(log2 n) + 3 (reading outputs only), no history period |
 
-Status: Claim (written proofs below, a simulation of both networks, and for network D an exhaustive check of
-the abstract transition system). To our knowledge these networks have not been stated before.
+Status: Claim (written proofs below, with a simulation of both networks). Lean: the transition systems of both
+networks, the bound 1/25 on the success probability of an attempt, and the margins of the output potentials
+(Section 7). Not formalized: the probability space, the coupling with the ideal chain, Lemma 3, and the
+combination into Theorems 1 and 2. To our knowledge these networks have not been stated before.
 
 Priority network, for comparison: inhibitors a_1..a_{n-1}, where a_i fires iff output y_i fired (weight gamma,
 bias gamma/2) and inhibits y_j for all j > i (weight - 2 gamma), and y_j has weight gamma from x_j and bias
@@ -265,9 +267,28 @@ kept for 300 steps. Mean convergence times (files `sim/results/const_time.csv`,
 The scripts assert that all runs converge, and `sim/const_time_outputs.py` also runs the exhaustive check of
 the abstract system used in Section 4.
 
+## 7. Lean
+
+`lean/WinnerTakeAll/ConstTime.lean` (Lean 4 with Mathlib, standard axioms; `lean/axioms.txt`).
+
+- `NetC.next`: the transition system of network C on states (number of firing outputs cut at two, a_s, a_c).
+  `NetC.reach`: from every state every path meets an idle or stable state within four steps (Lemma 1).
+  `NetC.attempt`, `NetC.success`: after an idle state the next idle or stable state comes within five steps,
+  and one start followed by no start gives a stable state (Lemma 2 without its probability).
+  `NetC.stable_next`: a stable state stays stable with the same count.
+- `NetD.next`: the abstract system of Section 4. `NetD.stable_next` is (S1); `NetD.reach`, `NetD.again` and
+  `NetD.reach_one` are (S2); `NetD.success` is (S3).
+- `attempt_prob`: for 2^J <= m < 2^(J+1) and p = 1/(1 + 2^(J+1)), m p (1 - p)^(2(m-1)) >= 1/25, the bound of
+  Lemma 2 and Lemma 4. `sigmoid_level`: f(-(J+1) ln 2) = 1/(1 + 2^(J+1)).
+- `potC_*`, `potD_*`: the bounds on the output potentials in the transition rules of both networks.
+- `NetC.reach_sharp`, `NetD.reach_sharp`: three and seven steps do not suffice, so the step counts are not met
+  trivially. `NetD.not_all_stable`: some paths never become stable, so the draws are needed.
+  `NetD.drawsTwice_not_all`, `attempt_prob_lt_one`: the property of (S3) fails for some state, and the
+  probability of `attempt_prob` is below one for m = 3.
+
 ## Use of AI
 
-The constructions, the proofs and the simulations were produced with Claude Fable 5.2 (Anthropic).
+The constructions, the proofs, the simulations and the Lean file were produced with Claude Fable 5.2 (Anthropic).
 
 ## References
 
