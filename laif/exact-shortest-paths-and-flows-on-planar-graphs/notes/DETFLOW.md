@@ -10,7 +10,7 @@ the root on it and its arcs marked, the program that takes the marks and the two
 every node the values of the root between any two vertices of the path in Õ(D) rounds
 (`pathValues_of_boxes` in `lean/SsspFlow/RootPath.lean`). The passes from portal bounds to the exact value and a
 maximum flow are in `lean/SsspFlow/StepChain.lean`, with the least costs of the portal system as a hypothesis.
-The facts about the face S and the step from (L3) to these least costs are not formalized. The result improves the deterministic bound for exact maximum flow in directed planar networks
+That the vertices of the path lie on the tree paths from its two ends to the root is `anc_path` there. The step from (L3) to these least costs is not formalized. The result improves the deterministic bound for exact maximum flow in directed planar networks
 from Õ(D²) to Õ(D), and it gives the flow on every edge, which [3] asks for.
 
 The model is CONGEST on a connected directed planar network with n vertices and hop diameter D, with
