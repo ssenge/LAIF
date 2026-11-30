@@ -220,7 +220,14 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   during its season is never favourable in the next one, so the bound of Corollary A holds for every itinerary.
 - Non-vacuity: an itinerary that is favourable in every other season meets the hypotheses and attains the bound.
 
-Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B to G, and Propositions 1 and 2.
+`lean/DispersalGrowth/Cycle.lean`:
+- `count_41`: on a closed itinerary of system (41) with n steps and J migration steps, the number N of steps at
+  the favourable patch satisfies 3N = n + 2J.
+- `value_41`: with n = 3ℓ steps of weight a/3 or b/3, the total weight minus κJ equals
+  ℓ(a + 2b)/3 + J(2(a − b)/9 − κ), the combinatorial core of κ* = a/3 in Theorem D.
+- Non-vacuity: the itinerary without jumps and the one that jumps at every step meet the hypotheses.
+
+Not formalized: Lemma A1, the passage from itineraries to Λ and from itinerary values to κ*, Theorems B to G, and Propositions 1 and 2.
 
 ## Use of AI
 
