@@ -20,6 +20,7 @@ in [2]. Here the densities at which regeneration collapses and recovers are give
 | Thm 1 | Browser densities of collapse and recovery of a tree species with k height classes | Allee effects from consumer satiation [1]; browse trap described in [2] | The equilibria form the explicit curve D(C). Recovery from the empty state needs D < D_r = ((e f g^k/m_C)^{1/k} − g − m)/(μ a), independent of the satiation h. The established state collapses at D_c = max_C D(C). Both states are stable for D_r < D < D_c, and the gap D_c − D_r grows with h | Lean: the branch equations and the recovery density. Claim: the fold and the bistability (stability of the positive branch: numerical). Numerical: ODE runs confirm both states |
 | Thm 2 | Which tree species wins under browsing, and at which browser densities the composition changes | Resource-ratio theory for competition for shared factors [3] | With t = s^{1/k} (s the free space), each species has a straight invasion line in (t, Ψ). Species j invades a monoculture of i iff (A_j − A_i) t_i > B_j − B_i. Four regimes (exclusion either way, mutual invasion, alternative compositions) with explicit switch densities D_i(1 − t*^k) | Lean: parts 1 to 3 (invasion lines, criterion, regimes). Claim: part 4. Numerical: the invasion sign matches ODE runs in all tested cases, and the outcome changes at the predicted density whenever the crossing lies on the stable part of the branch |
 | Thm 3 | Invasion, composition and coexistence for N tree species on any sapling stage graph, with H browser groups | Regulating factors, impact and sensitivity determinants, at most as many species as factors [5] | The invasion number is s R_i P_i(Ψ), with P_i the Laplace transform of the browse exposure of escaping saplings, so log P_i is convex with gradient −L̄_i. A change dΨ shifts the balance of j against i by −⟨L̄_j − L̄_i, dΨ⟩, free of the free space. A two-species coexistence point needs (L̄_1 − L̄_2)(f_1 b_1 − f_2 b_2) < 0, exactly from det J of the full model; it is stable for a slow canopy iff the 2×2 reduced matrix is | Claim (written proof). Numerical: all parts against random stage graphs and full Jacobians |
+| Cor. 2 | Which cull class of a stage-structured herbivore shifts the tree composition towards which species | Sign of the cull effect on the total browsing (stage-cascade folder) | With the herbivore stages as browser groups, a small cull on the cut stage j favours tree species j' over i iff Δ (1/E + Σ_ℓ w_ℓ U^{α_ℓ}_j) > Δ_up, where Δ_c = (L̄_{j'c} − L̄_{ic}) Ψ_c is the exposure difference to herbivore stage c and Δ_up its sum over the stages before j | Claim. Numerical: sign and value match finite differences on random stage graphs |
 | Prop. 1 | Effect of browsing that varies over decades at the same mean browser density | Fluctuation-dependent competition through nonlinear responses [4] | The species with the larger R_i E[P_i(D)] wins; the escape probability P_i is convex in D, and variability favours the species with the larger browsing share of its exit rate. In an example, constant browsing gives an unpalatable canopy and two-state browsing with the same mean a palatable one | Claim (time-scale limit). Numerical: ODE runs confirm the predicted winner in all tested cases |
 | Obs. 1 | Composition with several tree species | | At the same browser density the final canopy can be a palatable species alone or an unpalatable species alone, depending on the initial state | Numerical |
 
@@ -127,6 +128,27 @@ On general stage graphs the balance between two species can switch more than onc
 example, a species whose seeds mostly enter a heavily browsed stage, with a few entering an unbrowsed one, can win
 at low and at high browsing and lose in between. The single crossing of Theorem 2 is a property of the chain.
 
+**Culls of a stage-structured herbivore.** Let the browser groups be the stages c of one herbivore, with browse
+levels Ψ_c = q_c x_c (no satiation), and let the herbivore be regulated through its fecundity as in Theorem 1 of the
+stage-cascade folder, by resources that the saplings do not affect. Use the notation of that theorem: a cut stage j,
+the regulation strength E, the weights w_ℓ and the upstream shares U^{α_ℓ}_j. Put Δ_c = (L̄_{j'c} − L̄_{ic}) Ψ_c, Δ = Σ_c Δ_c,
+and Δ_up = Σ_{c before j} Δ_c.
+
+**Corollary 2 (Claim).** A small extra mortality on the cut stage j raises R0_{j'}/R0_i, so it shifts the balance
+towards tree species j', if and only if
+
+Δ (1/E + Σ_ℓ w_ℓ U^{α_ℓ}_j) > Δ_up.
+
+*Proof.* The cull multiplies the residence times after j by λ and leaves those before j unchanged, so
+d log x_c = d log B for c before j and d log B + d log λ after it, with d log B/d log λ = 1/E − 1 + Σ w_ℓ U^{α_ℓ}_j from
+the proof of the stage-cascade theorem. Theorem 3, part 2, gives
+d log(R0_{j'}/R0_i) = −Σ_c Δ_c d log x_c = −d log λ (Δ (1/E + Σ w_ℓ U^{α_ℓ}_j) − Δ_up), and d log λ < 0. ∎
+
+**Reading.** If every herbivore stage browses alike, Δ_up/Δ is the upstream share of the browsing and the condition
+says that the total browsing falls and the more exposed species gains. When the young stages browse the trees that
+the adults avoid, a cull of adults can shift the balance towards the less exposed species, because the extra
+recruits browse more. With several herbivore species, d log B comes from Theorem 2 of the stage-cascade folder.
+
 **Proposition 2 (Claim, time-scale limit).** For browsing that varies slowly against the sapling passage and fast
 against the canopy turnover, with h = 0, the species with the larger R_i E[P_i(Ψ)] excludes the other, and
 E[P_i(Ψ)] = P_i(Ψ̄)(1 + ½ tr(Cov(Ψ) · Ẽ[L_i L_iᵀ]) + o(Var Ψ)), Ẽ the law of escaping saplings at Ψ̄. For the
@@ -152,6 +174,8 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
   against matrix formulas, finite differences, Monte Carlo paths and an ODE run with a winner reversal.
 - `sim/general_stability.py`: Theorem 3, parts 3 and 5. It asserts the determinant identity and the slow-canopy
   criterion against the eigenvalues of the full Jacobian.
+- `sim/cull_composition.py`: Corollary 2 for a three-stage herbivore and two tree species on random stage graphs.
+  It asserts the sign and the value of the shift against finite differences.
 - `sim/general_setback.py`: setback in place of killing, with the example of Proposition 2.
 - `sim/multi.py`: three species of different palatability. It asserts the two compositions at the same density.
 
@@ -172,7 +196,7 @@ be log-convex: for P = 0.9/(1 + 0.2Ψ + 0.1Ψ²) variability lowers the mean esc
 - Non-vacuity: an equilibrium exists for concrete parameters, the recovery threshold is crossed in both directions,
   and both invasion regimes occur.
 
-Not formalized: the fold of D(C), the stability of the two states, Theorem 3, Propositions 1 and 2, and
+Not formalized: the fold of D(C), the stability of the two states, Theorem 3, Corollary 2, Propositions 1 and 2, and
 Observation 1.
 
 ## Use of AI
