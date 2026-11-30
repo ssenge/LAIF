@@ -73,7 +73,7 @@ The d^{1.5} comes from the d − 1 small eigenvalues of σ. A posterior leak of 
 - `core`: if D_χ² ≤ ε ≤ 1/4, p_i ≥ E_i/T on B and (mε)² ≤ a³|B|³/(b²c), then Σ_B E_i < a|B|, or T > bm, or Σ_B E_i q_i > cδ. With m = n + d this says that success lies in the union of the three failure events of step 4.
 - Non-vacuity: `core_hyps_sat` gives an instance (d = 2, loss at most 1/4) that satisfies every hypothesis of `core`, and `loss_gt_instance` an instance with loss above 1/4, so the hypothesis D_χ² ≤ ε is a real restriction.
 
-Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Dirichlet coupling as a statement about distributions, and the Gamma tail and Markov bounds with the constants (a, b, c), which `sim/lower_bound.py` computes.
+Not formalized: steps 1 and 2 (rank-one outcomes and phase averaging), the Dirichlet coupling as a statement about distributions, the Gamma tail and Markov bounds with the constants (a, b, c), which `sim/lower_bound.py` computes, and the rank-r proof of Theorem 4, whose pointwise bounds `sim/rank_r.py` checks.
 
 ## Scope
 
