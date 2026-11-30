@@ -17,7 +17,7 @@ profiles, the growth region in the plane of the dispersal rate m and the frequen
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2 | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Claim (written proof). Numerical: random systems with 2 to 4 patches and seasons |
+| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2 | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: the itinerary count of Corollary A (no two consecutive favourable seasons give at most n(a + b)/2). Claim: the analytic step from itineraries to Λ. Numerical: random systems with 2 to 4 patches and seasons |
 | Thm B | Growth rate for a long period, any migration graph | Limits under a hypothesis on the averaged flows [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
@@ -92,6 +92,18 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   reducible migration graphs.
 - `sim/concavity_scan.py`: critical curves ω_c(m) for random piecewise-constant profiles.
 - `sim/katriel_certify.py`: Proposition 1, with interval arithmetic.
+
+## Lean
+
+`lean/DispersalGrowth/Itinerary.lean`, built against Mathlib, standard axioms only (`lean/axioms.txt`):
+- `card_le_half`: positions on a cycle with no two consecutive elements fill at most half of it.
+- `cycle_sum_le`: with b ≤ a, a closed itinerary with no two consecutive favourable steps has total rate at most
+  n(a + b)/2.
+- `type_succ_ne`, `itinerary_bound`: on a cycle of 3N seasons, a lineage that stays at the favourable patch
+  during its season is never favourable in the next one, so the bound of Corollary A holds for every itinerary.
+- Non-vacuity: an itinerary that is favourable in every other season meets the hypotheses and attains the bound.
+
+Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B and C, and Proposition 1.
 
 ## Use of AI
 
