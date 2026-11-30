@@ -28,6 +28,7 @@ seasons.
 | Thm D | Critical dispersal rate for a long period: how small can migration be and still cause growth | Growth for m ≥ e^{−αT} along a circuit with positive growth index [6]; its growth bound gives α = G_c/J_c per closed itinerary; the asymptotics of the critical curve near the origin stated as open in [1] | With m = e^{−κT}, Λ(m, T) = μ(V^κ) + O(log T/T) uniformly, with V^κ the season matrices of Theorem A minus κ per migration step. The critical rate satisfies m_c = e^{−(κ* + o(1))T}, with κ* the largest growth per migration step over closed itineraries. κ* = (a_1 + a_2)/4 for system (37) of [1], (a + b)/3 for (38) and (39), a/3 for (41) | Claim (written proof). Numerical: random systems at T = 10^4, and −log(m_c)/T against κ* |
 | Thm E | The critical curve near m*, the dispersal rate where the long-period growth rate vanishes | Asymptotics at m = m* stated as open in [1] | Λ(m, T) = μ + c_1/T + O(e^{−δT}/T), with μ = Σ_k σ_k λ_k and c_1 = log Π_k u_{k+1}ᵀ v_k (season Perron vectors), whenever the season eigenvalues are simple and the dominant itinerary is feasible. Hence T_c(m) |m − m*| → |c_1(m*)/μ′(m*)|: for Fig. 5 of [1], T_c ≈ log(25/3)/(m − 5/4); for Fig. 3, T_c ≈ log 6/(1/2 − m); at the corner of Λ(·, ∞) of system (33) the law is T_c ≈ (2/(m − m*)) log(G(m)/(m − m*)). Near the origin, m_c ≈ ((a_1 − b_1)(a_2 − b_2))^{1/2} e^{−χT/2} for systems (33) and (37) | Claim (written proof). Numerical: T_c by bisection at |m − m*| down to 10^{−4} |
 | Thm F | Growth rate for slow random seasons: environments switch as a Markov chain, slowed down by the factor T | lim_{T→∞} Λ^T = Σ_k π_k λ_max(A_k) when every A_k is irreducible [7]; the reducible case under Hypothesis 3 stated as open in [1], for general ergodic environments | For any Metzler A_k, Λ^T = γ + O(log T/T), with γ the max-plus Lyapunov exponent of the random product of the sojourn-scaled season matrices τ_n W_{k_n}. Under Hypothesis 3 of [1] read for Markov switching (finitely many environments), γ = Σ_k π_k λ_max(A_k). For system (38) with random seasons and equal exit rates, γ = (2a + b)/3, above the periodic value (a + b)/2 | Claim (written proof). Numerical: long simulations at T up to 1000 against γ, closed forms for (38) and (41) |
+| Thm G | Growth rate for slow general ergodic environments (the setting of [7]: a uniquely ergodic Feller process on a compact space) | lim_{T→∞} Λ^T = ∫ λ_max(A(s)) μ(ds) when every A(s) is irreducible [7]; the reducible case stated as open in [1] | limsup Λ^T ≤ ∫ λ_max dμ for every such environment. The formula holds if λ_max(A(s)) is simple, ⟨u(s′), v(s)⟩ > 0 for all s, s′ in the support of μ (for example when the dominant class can be reached from every patch at every time), and the environment is piecewise Lipschitz with bounded jump rate. With one-way migration the limit is max(∫ r_1 dμ − m, ∫ r_2 dμ), below the formula whenever the dominant patch changes | Claim (written proof). Numerical: an environment on the circle with random direction, T up to 160, against the same-path predictions |
 | Prop. 2 | The critical curve for fast migration and fast seasons | | With m = s/T and T → 0, Λ → c(s), the time average of the growth rate along the periodic law of the lineage chain. For system (37) the curve satisfies ν_c ≈ m/s* with tanh(s*/4)/(s*/4) = 2χ/(χ − σ̄) | Claim (written proof). Numerical: m T_c(m) at m up to 10^4 |
 | Prop. 1 | Shape of the critical curve ω_c(m) for two sinks | Numerical figures in [2] | ω_c need not be concave: for an explicit continuous profile, ω_c(m₂) < (ω_c(m₁) + ω_c(m₃))/2 at m₂ = (m₁ + m₃)/2, so the growth region is not convex | Numerical with interval arithmetic (certified signs of Λ at three points) |
 
@@ -142,6 +143,30 @@ a short sojourn costs at most a polynomial factor. Summing over the sojourns of 
 log Π^T_N with T M_N up to N times this constant, and dividing by T S_N gives the bound. Passing from sums of
 exponentials to a max-plus product in this way is the standard mechanism of max-plus asymptotics [5]. ∎
 
+**Theorem G (Claim).** Let ω be a Feller process with càdlàg paths on a compact metric space, uniquely ergodic with
+invariant law μ, let A(s) be Metzler and continuous in s, and let x′ = A(ω(t/T)) x with x(0) of positive entries.
+
+(a) For every such environment, limsup_{T→∞} limsup_{t→∞} (1/t) log |x(t)|_1 ≤ ∫ λ_max(A(s)) μ(ds).
+
+(b) Suppose that for every s in the support K of μ, λ_max(A(s)) is a simple eigenvalue with right and left
+eigenvectors v(s), u(s) ≥ 0, that ⟨u(s′), v(s)⟩ > 0 for all s, s′ ∈ K, and that A(ω) is Lipschitz in time between
+jumps of ω, with a bounded conditional jump rate. Then lim_{T→∞} lim_{t→∞} (1/t) log |x(t)|_1 = ∫ λ_max(A(s)) μ(ds).
+The condition on u and v holds when, at every s ∈ K, the dominant class of A(s) can be reached from every patch
+(then u(s) has positive entries); A(s) may be reducible on a set of positive measure. With all A(s) irreducible
+this is the formula of [7] for such environments.
+
+(c) For two patches with one-way migration 1 → 2 at rate m, the limit is max(∫ r_1 dμ − m, ∫ r_2 dμ), strictly below
+∫ λ_max dμ whenever each patch is the dominant one with positive probability.
+
+*Proof sketch.* (a) On a block of T-length L where A(ω) varies by at most δ, cooperative comparison bounds the
+propagator by e^{L(A_0 + δ𝟙)}, whose norm is at most C (1 + L)^{n−1} e^{L(λ_max(A_0) + o(1))}; the fraction of blocks
+with larger variation tends to 0 as T → ∞ by right continuity of the paths and the ergodic theorem. (b) With a
+simple dominant eigenvalue, the propagator over a block is e^{Lλ_0}(v_0 u_0ᵀ + O(e^{−g_0 L} + Lδ)), so the profile of
+the population follows v(ω) and grows at rate λ_max(A(ω)). After a jump the profile still lies near v of the state
+before, which has weight at least c_0 > 0 on u of the new state, so the profile recovers within a bounded number
+of blocks; clusters of jumps occupy a vanishing fraction of time as T → ∞. (c) Variation of constants and
+sup_{r ≤ U} |∫_0^r f(ω) − r ∫ f dμ| = o(U). ∎
+
 **Proposition 2 (Claim).** If the product of the season migration exponentials exp(σ_k s L_k) has 1 as a simple
 eigenvalue, then lim_{T→0} Λ(s/T, T) = c(s), the time average of the growth rate along the periodic law of the
 lineage chain with generators s L_k. For system (37) of [1], c(s) = χ − (χ − σ̄) tanh(s/4)/(s/2), with χ the growth index and σ̄ = (b_1 + b_2)/2 the
@@ -161,8 +186,8 @@ largest change of the rates (comparison of Metzler systems), which is below the 
 - Theorem C covers one-way migration out of a set of patches. It does not cover system (38), where the
   migration within a season is two-way.
 - Strict inequality in Corollary A at finite T is not stated.
-- Theorem F covers finitely many environments switching as a Markov chain, not diffusions or continuous
-  environment spaces.
+- Theorem F covers finitely many environments switching as a Markov chain. Theorem G(b) needs the uniform
+  condition on u and v for all pairs of states and piecewise Lipschitz environments; it does not cover diffusions.
 - Theorem D gives the exponent of the critical curve near the origin; its prefactor is known for systems (33) and (37)
   (Theorem E). Theorem E needs simple season eigenvalues and c_1(m*) ≠ 0, apart from the corner case of system (33).
 - Proposition 1 shows one profile with a non-concave critical curve; it gives no characterization of the shape.
@@ -181,6 +206,9 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   Figs. 3 and 5 and the system of Proposition 23 of [1], the corner law and the prefactor at the origin.
 - `sim/proof_stoch.py`: Theorem F. It compares Λ^T from long simulations with γ on random reducible systems
   (with common random numbers), checks γ = Σ_k π_k λ_max(A_k) under the hypothesis, and the closed forms for (38) and (41).
+- `sim/proof_ergodic.py`: Theorem G. A phase on the circle moving with random direction drives two patches;
+  it compares the growth rate at T = 10, 40, 160 with the same-path predictions, for dispersal into the better
+  patch (reducible two thirds of the time) and for one-way migration.
 - `sim/concavity_scan.py`: critical curves ω_c(m) for random piecewise-constant profiles.
 - `sim/katriel_certify.py`: Proposition 1, with interval arithmetic.
 
@@ -194,7 +222,7 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   during its season is never favourable in the next one, so the bound of Corollary A holds for every itinerary.
 - Non-vacuity: an itinerary that is favourable in every other season meets the hypotheses and attains the bound.
 
-Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B to F, and Propositions 1 and 2.
+Not formalized: Lemma A1 and the passage from itineraries to Λ, Theorems B to G, and Propositions 1 and 2.
 
 ## Use of AI
 
