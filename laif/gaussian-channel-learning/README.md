@@ -160,9 +160,24 @@ with K³Z^{1/2}a^{−3/2} = K^{7/2}/a. ∎
 
 Output in `sim/out.txt`.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`).
+
+- `one_mode_symplectic`: for 2 × 2 matrices, Ω − XΩXᵀ = (1 − det X)Ω, so σ_min(Ω − XΩXᵀ) = |1 − det X| for one mode.
+- `cosh_xi`, `one_plus_c`: with ξ = 2e^{−2r}, cosh 2r = 1/ξ + ξ/4, and 1 + cosh 2r ≤ 2.25/ξ for ξ ≤ 1.
+- `amgm_energy`: √((2E + 2.25m)(2E + 2m + 1)) ≤ 2E + 3m for m ≥ 1.
+- `first_term_const`: (1 + √3)/8 · 2 · 4 · 4 ≤ 11.
+- `xi_opt`, `xi_opt_bound`, `xi_large`: the choice of ξ in Theorem 1(b) gives the value (5/4)A s with ξ = s², at most 2.88 (m(2E + 1))^{2/5} B^{1/5}, and for 4B > A the bound exceeds one. The fifth roots are stated through fifth powers.
+- `learner_b`: δ_* = (0.26ε)⁵/(Q′m²(2E + 1)²) gives 2.88 (m(2E + 1))^{2/5}(Q′δ_*)^{1/5} ≤ 3ε/4.
+- `thm4_const`: 0.7 · 18 · 8 ≤ 101.
+- Non-vacuity: `one_mode_examples` shows that Ω − XΩXᵀ vanishes for X = 1 and has factor −3 for X = 2·1, and `xi_large_hyps_sat` gives an instance of the hypotheses of `xi_large`.
+
+Not formalized: the channel and state arguments (facts (F1) to (F6), Lemma 3 and the teleportation simulation), the concentration bounds and the learners themselves.
+
 ## Scope
 
-- Written proof with numerical checks. Facts (F4), (F5), (F6) and the concentration bounds for Gaussian vectors and matrices are taken from [1], [3], [4], [5], [6], [7].
+- Written proof with numerical checks; the scalar steps are machine-checked (see Lean). Facts (F4), (F5), (F6) and the concentration bounds for Gaussian vectors and matrices are taken from [1], [3], [4], [5], [6], [7].
 - The constants are large. The exponent 10 of 1/ε for general channels is not shown to be tight; Theorems 2 and 4 give 1/ε² with a noise margin and 1/ε⁴ when σ_min(Ω − XΩXᵀ) ≥ a, and [1] gives 1/ε⁴ for Gaussian unitaries. Channels near both boundaries, such as a unitary followed by weak noise, are covered only by the general bound.
 - Theorem 3 uses the continuity bound (F6) for Gaussian unitaries from [1], [7].
 - The noise margin ξ in Theorem 2 and the bound a in Theorem 4 enter as known prior information.
