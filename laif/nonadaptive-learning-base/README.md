@@ -100,6 +100,19 @@ Here the marker outcomes also choose the signal measurement, so they are not ind
 - For even L, M* gives more than q^L/2 (check 2), because labels with no letter covered map to ±Z^{⊗L}, which the cat states also stabilise. For odd L the information is exactly q^L/2.
 - Lemma 3 is a weighted bound on full-weight correlations. With all weights 1 it gives the bound 2^L, which matches the purity bound up to the identity term.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`), for 0 < u < 1/2.
+
+- `base_between`: 3/(2(1 + u)) < (3 − u)/2 < 2.
+- `pi1_sum`, `weights_plus`, `weights_minus`: the weights π₁ sum to one, and for both marker outcomes the sum m(μ_l) of the two largest weights π₁(·)p(z_l|·) is 1/(3 − u) (Lemma 4).
+- `budget`: Σ_{z∈{±1}^L} Π_l 1/(3 − u) = q^L.
+- `prop2_bounds`: the value (3 + u)/(1 + u) of Proposition 2 lies between the bounds of Theorem 1 for L = 1.
+- `q_lt_B`: q < 2(1 + u)/3, the comparison of the two finite-sample bounds.
+- Non-vacuity: `hyps_sat` gives an admissible u, and `base_needs_u` shows that the strict lower inequality of `base_between` fails at u = 0.
+
+Not formalized: the reduction of measurements, Lemma 3 and the local minimax argument taken from [1].
+
 ## Check
 
 `sim/check.py` (about 5 seconds) checks:
