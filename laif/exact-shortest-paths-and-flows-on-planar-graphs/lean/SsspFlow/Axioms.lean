@@ -1327,3 +1327,11 @@ Expected output for each: `propext`, `Classical.choice`, `Quot.sound` (or a subs
 #print axioms SsspFlow.Congest.size_of_pow
 #print axioms SsspFlow.Congest.exactFlow_of_boxes_poly
 #print axioms SsspFlow.Congest.triPath_poly
+#print axioms SsspFlow.Congest.Net.RPath.flow_isStFlow
+#print axioms SsspFlow.Congest.Net.RPath.feas_of_stFlow
+#print axioms SsspFlow.Congest.Net.RPath.isMaxStFlow
+#print axioms SsspFlow.Congest.Net.RPath.exact_stFlow
+#print axioms SsspFlow.Congest.triPath_stFlow
+#print axioms SsspFlow.Congest.Net.sum_grad
+#print axioms SsspFlow.Congest.Net.RPath.netOut_sig
+#print axioms SsspFlow.Congest.Net.RPath.exists_maxStFlow
