@@ -1,26 +1,29 @@
-# Winner-take-all in stochastic spiking networks: a tight lower bound for two auxiliary inhibitors
+# Winner-take-all in stochastic spiking networks: a tight lower bound for two auxiliary neurons
 
-Date: 29 Nov 2026.
+Date: 30 Nov 2026.
 
 ## Result
 
-In the stochastic spiking network model of [1], a symmetric network with two auxiliary inhibitory neurons that
+In the stochastic spiking network model of [1], a symmetric network with two auxiliary neurons that
 solves the winner-take-all problem on n inputs with a long stability time needs convergence time Omega(log n).
 Together with the O(log n) network of [1] this gives Theta(log n) for this class.
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
-| Convergence time tc of symmetric networks with two auxiliary inhibitors, stability time ts >= C ln n ln(2 tc + 2) | lower bound Omega(log n / log log n) and upper bound O(log n) [1]; closing the log log n factor is stated as an open question in [1] | lower bound Omega(log n), so tc = Theta(log n) |
+| Convergence time tc of symmetric networks with two auxiliary neurons, stability time ts >= C ln n ln(2 tc + 2) | lower bound Omega(log n / log log n) and upper bound O(log n) [1]; closing the log log n factor is stated as an open question in [1] | lower bound Omega(log n), so tc = Theta(log n) |
 
-Status: Claim (written proof below, not formalized). The proof uses Lemma 4.4 and Lemma 4.8 of [1].
+Status: Claim (written proof below, not formalized). The proof uses Lemma 4.4 and Lemma 4.8 of [1] and their
+forms for excitatory auxiliary neurons (Section 6).
 To our knowledge the bound Omega(log n) has not been stated before.
 
-The idea: a long stability time forces one inhibitor to fire whenever some output fires, so the set of firing
+The idea, for two inhibitors: a long stability time forces one inhibitor to fire whenever some output fires, so the set of firing
 outputs can only shrink, and in each step every firing output survives with one of two fixed probabilities, q
 (both inhibitors fired) or r close to 1. For small q the number of firing inputs can be chosen so that the
 shrinking set jumps from at least two outputs to none with high probability, and each new attempt starts from
 essentially the same number of outputs; for large q many steps are needed. The product of the number of attempts
-and the steps per attempt is Omega(log n) for every q.
+and the steps per attempt is Omega(log n) for every q. A network in which an auxiliary neuron is excitatory
+cannot converge at all under a long stability time: from a suitable start either no output ever starts or at
+least two outputs keep firing.
 
 ## 1. Model and statement
 
@@ -38,20 +41,23 @@ Class of networks, as in [1], Thm 4.14 and its proof:
 - symmetric ([1], Def. 4.2): no edges between auxiliary neurons (also no self-loops), every output acts with the
   same weight on a given auxiliary neuron, and all outputs have the same parameters (weight from their input,
   self-loop, weights from the auxiliary neurons, bias);
-- two auxiliary neurons a_1, a_2, both inhibitory; outputs are excitatory (so the self-loop weight and the
-  weights from outputs to auxiliary neurons are >= 0).
+- two auxiliary neurons a_1, a_2, each inhibitory (all outgoing weights <= 0) or excitatory (all outgoing
+  weights >= 0); outputs are excitatory (so the self-loop weight and the weights from outputs to auxiliary
+  neurons are >= 0).
 
 **Theorem.** There are absolute constants c_0 > 0, C and n_0 such that for all n >= n_0 no network of this class
 solves WTA(n, tc, ts, 1/2) with tc <= c_0 ln n and ts >= C ln n * ln(2 tc + 2).
 
 With the O(log n) network of [1], Section 3, this gives tc = Theta(log n) for this class under long stability.
 [1], Thm 4.14 has tc <= ln n / (30 ln ln n) in place of c_0 ln n, with explicit constants (ts >= 32 ln n ln 2tc,
-n >= 341); it is stated for any two auxiliary neurons and proved in [1] for two inhibitors, the case treated
-here. The constant C here depends on c_0.
+n >= 341); it is stated for any two auxiliary neurons, with the proof given in [1] for two inhibitors.
+Sections 2 to 5 treat two inhibitors and Section 6 treats excitatory auxiliary neurons. The constant C here
+depends on c_0.
 
 ## 2. Notation
 
-Fix a network of the class that solves WTA(n, tc, ts, 1/2), and put T = tc.
+Fix a network of the class that solves WTA(n, tc, ts, 1/2), and put T = tc. In Sections 2 to 5 both auxiliary
+neurons are inhibitory.
 
 For an output whose input fires, let pi_s(P) be its firing probability at time t+1 when its own state at time t
 is s in {0,1} and the auxiliary pattern at time t is P = (a_1, a_2). For an output whose input is silent write
@@ -214,15 +220,60 @@ Non-vacuity: the network T_{n,gamma} of [1], Def. 3.1 is symmetric with two inhi
 solves WTA(n, tc, ts, 1/2) for tc >= 144 (log_2 n + 1) and any ts when gamma is large. So the class is not
 empty and the bound is tight up to the constant.
 
-## 6. Scope and limits
+## 6. Auxiliary neurons that are excitatory
+
+Now let each of a_1, a_2 be inhibitory or excitatory. Put b_j = a_j if a_j is inhibitory and b_j = 1 - a_j if
+a_j is excitatory, and read every auxiliary pattern P in Sections 2 and 3 as the pattern of (b_1, b_2). Then
+pi_s(P) and pi°_s(P) are nonincreasing in b_1 and b_2, and pi_1 >= pi_0. Let h_j(k) be the probability that
+b_j = 1 at time t+1 when exactly k outputs fire at time t. Since outputs are excitatory, h_j is nondecreasing in
+k if a_j is inhibitory and nonincreasing in k if a_j is excitatory. As before p_1 = pi_0(0,0), q = pi_1(1,1).
+
+**The two facts.** The proofs of [1], Lemma 4.4 and Lemma 4.8 carry over to this reading.
+- p_1 >= 1 - (1/2)^{1/tc}: otherwise an output with firing input that is silent starts with probability below
+  1 - (1/2)^{1/tc} under every auxiliary pattern (monotonicity), so on the input with one firing input and that
+  output silent at time 0 the output stays silent up to time tc with probability above 1/2.
+- q <= n^{-1/(10 tc)} (n >= 20): otherwise every firing output with firing input keeps firing with probability
+  above n^{-1/(10 tc)} under every auxiliary pattern. Start with all inputs and all outputs firing; the number of
+  outputs that fire at all times up to tc dominates a Bin(n, n^{-1/10}) variable, which is at least 2 with
+  probability above 1/2, by the computation in the proof of [1], Lemma 4.8.
+
+**Lemmas 1 and 2.** Lemma 1 and its proof are unchanged. In Lemma 2 the proof gives, with the same words,
+h_1(1) >= 1 - 2 eta, h_2(1) <= 2 eta, item 2 and item 3; only the extension from k = 1 to other k depends on
+the type of the neuron: h_1(k) >= 1 - 2 eta for k >= 1 if a_1 is inhibitory and for k <= 1 if a_1 is
+excitatory, and h_2(k) <= 2 eta for k <= 1 if a_2 is inhibitory and for k >= 1 if a_2 is excitatory.
+
+Take the input X in which all inputs fire (m = n; (1 - p_1)^{n-1} <= 1/2 holds when n - 1 >= 2 tc), name the
+auxiliary neurons as in Lemma 2 for this X, and assume 22 eta T <= 1/4 and n >= 5.
+
+**Lemma 5 (a_1 excitatory).** If a_1 is excitatory, the network does not solve WTA(n, tc, ts, 1/2).
+
+*Proof.* Start with no output firing and b_1 = 1 (a_1 silent). If no output fires at time t and b_1 = 1 at time
+t, then by item 3 some output fires at t+1 with probability at most n * 10 eta/(n-1) <= 20 eta, and b_1 = 1 at
+t+1 with probability h_1(0) >= h_1(1) >= 1 - 2 eta. So with probability at least 1 - 22 eta T >= 3/4 no output
+fires at any time up to T, while a valid configuration needs a firing output. QED
+
+**Lemma 6 (a_1 inhibitory, a_2 excitatory).** In this case the network does not solve WTA(n, tc, ts, 1/2).
+
+*Proof.* Here h_1(k) >= 1 - 2 eta and h_2(k) <= 2 eta for all k >= 1. Start with all outputs firing and the
+pattern (1,0). Take independent indicators Z_{i,t}, i <= n, 1 <= t <= T, each 1 with probability r, coupled so
+that an output i that fires at t-1 while the pattern at t-1 is (1,0) fires at t if Z_{i,t} = 1. Let L be the
+number of i with Z_{i,1} = ... = Z_{i,T} = 1; L ~ Bin(n, r^T) and r^T >= 1 - 5 eta T >= 1/2, so
+P[L <= 1] <= (n+1) 2^{-n} <= 3/16. On {L >= 2}, as long as the pattern has been (1,0) at all earlier times, at
+least two outputs fire, and then the next pattern differs from (1,0) with probability at most 4 eta. Hence with
+probability at least 1 - 4 eta T - 3/16 > 1/2 at least two outputs fire at every time up to T, and no
+configuration up to time T is valid. QED
+
+So under the hypotheses of the theorem a network of the class has two inhibitory auxiliary neurons, and
+Sections 3 to 5 apply. This proves the theorem for both types of auxiliary neurons.
+
+## 7. Scope and limits
 
 Used from [1]: the model, Lemma 4.4, Lemma 4.8. Used from the class: equal output parameters, auxiliary firing
-probabilities that depend on the number of firing outputs only, both auxiliary neurons inhibitory, outputs
-excitatory. Not covered: auxiliary neurons that are excitatory, networks that are simple but not symmetric,
+probabilities that depend on the number of firing outputs only, outputs excitatory. Not covered: networks that are simple but not symmetric,
 short stability times (ts = O(1)), more than two auxiliary neurons. The constants are not optimized; C and n_0
 are not made explicit.
 
-## 7. Numerical illustration
+## 8. Numerical illustration
 
 `sim/thinning.py` computes exactly the probability that binomial thinning with survival probability q visits
 the value 1, over one full range of start values: the minimum is 0.72 for q = 0.5, 0.35 for q = 0.1, 0.070 for
