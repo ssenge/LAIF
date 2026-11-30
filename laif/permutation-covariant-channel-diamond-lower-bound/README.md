@@ -168,6 +168,30 @@ for the trivial character. Replacing I by I (x) C^s multiplies every m_lambda an
 kappa fixed, and D_G >= D_0 is reached. For SU(2) with O of spin j >= 1/2 and I = (spin j_I) (x) C^q with j_I >= 1/2, kappa >= 1/2
 and D_G = q^2 (min(2j, 2j_I) + 1).
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the deterministic steps that turn the lemmas above into Theorems 1, 8
+and 9, with only the standard axioms (`lean/axioms.txt`).
+
+- `prop2_tail`: if n eps^2 < (C^2/32) m and 2 ln m + ln(9/2) <= Cm/2, then the success bound
+  3 m^2 exp(-Cm + sqrt(8 n eps^2 m)) of Proposition 2 is below 2/3.
+- `sep_strict`, `nn_identify`: eps/250 < eps sqrt(1 - eps^2)/216 for 0 < eps <= 1/2, and an estimate within delta of a
+  member is closer to it than to any member more than 2 delta away.
+- `count6`, `count9`: the union bounds over pairs of Theorem 6 and of Theorem 9.
+- `mcond8`, `members8`, `const8`: for C = 0.99/(48 * 216^2) and m >= 1.8e8, the condition of Proposition 2 holds, the family
+  of Theorem 6 has at least e^{Cm} members, min(1/(2e^4), C^2/32) = C^2/32 and C^2/32/500^2 >= 2.4e-20.
+- `floor_half`, `dim8`, `particular8`: floor(r/2) >= r/3 for r >= 2, the bound m_G >= (D_G - 2 D_1)/9, and the
+  consequence n >= 1.3e-21 D_G/delta^2 for D_1 <= D_G/4 and D_G >= 3.3e9.
+- `c0_bound`, `eps9`, `delta9`, `const9`, `C9_bound`, `mcond9`: c_0 = kappa/(2 sqrt(C_1 C_2)) >= 6.149e-6 kappa^2 with
+  C_1 = 8 + 8 * 147456/kappa^2 and C_2 = 5605; eps = 13 delta/c_0 separates members and satisfies eps <= c_0/16 for
+  delta <= 1.8e-13 kappa^4; (C^2/32) m/eps^2 >= 4.7e-43 kappa^12 D_G/delta^2 for C = c_0^2/4608 and m >= D_G; and
+  D_G >= 2e16 kappa^{-4} ln(e/kappa) gives the condition of Proposition 2.
+- Non-vacuity: `prop2_hyps_sat` and `mcond9_hyps_sat` give instances that satisfy every hypothesis of `prop2_tail` and
+  `mcond9`, and `prop2_can_fail` shows that the success bound can exceed 2/3.
+
+Not formalized: Proposition 2 itself (the comb and twirling argument of [2]), the construction with Lemmas 3 and 4, the
+concentration and net bounds of Lemma 5 and of the proof of Theorem 9, and the counting of Lemma 7.
+
 ## Scope
 
 - Claim with a written proof. Theorem 1 is tight in k and delta for fixed d, k >= k_0(d) and delta <= 1/1000; the
@@ -177,7 +201,7 @@ and D_G = q^2 (min(2j, 2j_I) + 1).
   (N <= 7) with complex characters and random multiplicities, and for the group Z_7 x| Z_3 with complex irreps of
   dimension 3, and show f between 1.1 and 1.7 there,
   far above the 1/216 used in the proof.
-- Not formalized in Lean.
+- The scalar steps are machine-checked (see Lean); the rest is a written proof.
 
 ## Scripts
 
