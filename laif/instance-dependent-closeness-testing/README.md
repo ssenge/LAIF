@@ -2,15 +2,17 @@
 
 1 December 2026
 
-**Problem.** Given copies of two unknown d-dimensional states ρ and σ, decide whether ρ = σ or ‖ρ − σ‖_1 ≥ ε. The measurements may act jointly on all copies. In the worst case Θ(d/ε²) copies are necessary and sufficient [3]. For certification, where σ is known, the copy complexity depends on σ: it lies between Ω̃(‖σ_low‖_{1/2}/ε²) and Õ(‖σ*‖_{1/2}/ε²) [2]. Here ‖x‖_{1/2} = (tr √x)² = d F(x, I/d), σ* is σ with its smallest eigenvalues of total mass ε²/20 removed, and σ_low is σ with mass at most 12ε removed. [1, Section 1.3] asks whether instance-optimal bounds also hold for closeness testing, where only copies of σ are available.
+**Problem.** Given copies of two unknown d-dimensional states ρ and σ, decide whether ρ = σ or ‖ρ − σ‖_1 ≥ ε. The measurements may act jointly on all copies. In the worst case Θ(d/ε²) copies are necessary and sufficient [3]. For certification, where σ is known, the copy complexity depends on σ: for ε < 1/12 it lies between Ω̃(‖σ_low‖_{1/2}/ε²) and Õ(‖σ*‖_{1/2}/ε²) [2]. Here ‖x‖_{1/2} = (tr √x)² = d F(x, I/d), σ* is σ with its smallest eigenvalues of total mass ε²/20 removed, and σ_low is σ with suitably chosen eigenvalues of total mass at most 12ε removed. [1, Section 1.3] asks whether instance-optimal bounds also hold for closeness testing, where only copies of σ are available.
 
 **Result.**
 
 | | Previous best bound | This folder |
 |---|---|---|
-| Closeness testing, general measurements | O(d/ε²) for every σ [3] | Õ(min(d/ε², ‖σ*‖_{1/2}/ε² + d^{4/3}/ε^{4/3})) (Theorem 1) |
+| Closeness testing, general measurements | O(min(d, r_ε(σ))/ε²), implied by [3] | Õ(min(d/ε², ‖σ*‖_{1/2}/ε² + d^{4/3}/ε^{4/3})) (Theorem 1) |
 
-The copy complexity of closeness testing is at least that of certifying σ, so it is Ω̃(‖σ_low‖_{1/2}/ε²) by [2]. Theorem 1 therefore matches the certification bounds of [2], with the same gap between σ* and σ_low, for every σ with ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}. Below this threshold the second term of Theorem 1 is the price of learning the eigenspaces of σ from its copies. For a state of rank r and ε ≤ 1/√d the bound is Õ(r/ε² + d^{4/3}/ε^{4/3}), a factor up to (d ε²)^{−1/3} below the worst case.
+Here r_ε(σ) is the smallest r such that the eigenvalues of σ outside its r largest ones sum to at most ε/(8√r). The previous bound follows from the Hilbert-Schmidt test of [3]: if σ_r keeps the r largest eigenvalues and τ = tr(σ − σ_r), then ρ − σ_r has a negative part of rank at most r and trace norm at least (ε − 2τ)/2, so ‖ρ − σ‖_2 ≥ (ε − 2τ)/(2√r) − τ ≥ ε/(4√r) when τ ≤ ε/(8√r).
+
+The copy complexity of closeness testing is at least that of certifying σ, so it is Ω̃(‖σ_low‖_{1/2}/ε²) by [2] for ε < 1/12. Theorem 1 therefore matches the certification bounds of [2], with the same gap between σ* and σ_low, for every σ with ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}. Below this threshold the second term of Theorem 1 is the price of learning the eigenspaces of σ from its copies. Theorem 1 improves on the previous bound for states with a few heavy directions and a light part spread over many dimensions. For the spectrum (1 − ε, ε/(d − 1), …, ε/(d − 1)), for example, r_ε(σ) ≥ d/2 and ‖σ*‖_{1/2} ≤ 2(1 + εd), so for d^{−2} ≤ ε ≤ d^{−1/2} the bound is Õ(d^{4/3}/ε^{4/3}), a factor of order (d ε²)^{−1/3} below the previous bound up to logarithmic factors.
 
 **Status.** Claim (written proof below). The scalar steps are checked in Lean (`lean/`), and the script in `sim/` checks the deterministic inequalities of Steps 3 and 4 on random instances.
 
@@ -32,7 +34,7 @@ The tester works in stages, and each stage measures fresh copies. It uses three 
 
 **Step 1 (buckets).** Take C = ⌈d^{4/3}/ε^{4/3}⌉ copies of σ and compute σ̂. By Markov's inequality, e = ‖σ̂ − σ‖_2 satisfies e² ≤ 40d/C with probability 0.9. Let J = ⌈log₂(d²/ε²)⌉ and m = J + 1. For a < J let B_a be the span of the eigenvectors of σ̂ with eigenvalue in (2^{−a−1}, 2^{−a}], and let B_J be the span of the remaining ones. Write P_a for the projector onto B_a, D_a = dim B_a, w_a = tr(P_a σ), and for a pair (a, b) let U = B_a ⊕ B_b and r = min(D_a, D_b) (r = D_a when a = b). By the triangle inequality ‖ρ − σ‖_1 ≤ Σ_{a,b} ‖P_a (ρ − σ) P_b‖_1, so under the alternative some pair has δ = ‖P_a (ρ − σ) P_b‖_1 ≥ δ₀ := ε/m². Every later step is correct for any orthogonal decomposition; the learning error only enters the cost.
 
-**Step 2 (one test per pair).** For each pair (a, b) with D_a, D_b ≥ 1:
+**Step 2 (one test per pair).** For each unordered pair {a, b} (with a = b allowed) such that D_a, D_b ≥ 1:
 
 1. Estimate w_ρ = tr(P_U ρ) and w_σ = tr(P_U σ) to within δ₀/16, for all pairs together with probability 0.95. This takes O(log m/δ₀²) copies of each state in total, measured with the projective measurement {P_0, …, P_J}. Reject if the estimates differ by more than δ₀/8.
 2. If the estimate ŵ_σ is below δ₀/4, skip the pair.
@@ -52,7 +54,7 @@ since w_ρ ≤ w_σ + δ₀/4 ≤ 2W. The block has rank at most r, so ‖ρ_U �
 
 r (w_a + w_b) ≤ 2 D_c w_c,
 
-where c is the bucket of the pair with the larger mass, so w_c ≥ 3δ₀/32. Call such buckets relevant and let R be their set. Each relevant bucket is charged by at most m pairs, so all pair tests together use O(m log m · Σ_{a∈R} D_a w_a/δ₀²) copies.
+where c is the bucket of the pair with the larger mass, so w_c ≥ 3δ₀/32. Call such buckets relevant and let R be their set. Each relevant bucket is charged by at most m unordered pairs, so all pair tests together use O(m log m · Σ_{a∈R} D_a w_a/δ₀²) copies.
 
 **Step 4 (learning error).** For a < J, w_a ≤ tr(P_a σ̂) + |tr(P_a (σ − σ̂))| ≤ D_a 2^{−a} + √D_a e, and D_a² 2^{−a} ≤ 2(Σ_{i∈B_a} √μ_i)², where μ_1 ≥ μ_2 ≥ … are the eigenvalues of σ̂. For a = J, D_J w_J ≤ d² 2^{−J} + D_J^{3/2} e. Let S be the set of indices of the eigenvalues of σ̂ in relevant buckets below level J, and let λ_1 ≥ λ_2 ≥ … be the eigenvalues of σ. The Hoffman-Wielandt inequality gives Σ_i (μ_i − λ_i)² ≤ e², so by Hölder's inequality
 
@@ -64,12 +66,13 @@ Let T be the set of indices of the eigenvalues removed in σ*. Then Σ_{i∈S∩
 
 Here d² 2^{−J} ≤ ε², and 7 d^{3/2} e ≤ 7√40 d²/√C ≤ 45 d^{4/3} ε^{2/3}. Dividing by δ₀² = ε²/m⁴ and adding C ≤ 2 d^{4/3}/ε^{4/3} copies for learning gives the second bound of Theorem 1, with probability at least 0.9 over the learning step.
 
-**Step 5 (budget).** The tester knows the planned cost of Step 2 from σ̂ and the weight estimates. If it exceeds a constant times d/ε², the tester runs the closeness test of [3] with O(d/ε²) copies instead. If the learning error was too large and the planned cost exceeds the bound of Theorem 1, the tester accepts, which happens with probability at most 0.1. The error probabilities add up to less than 1/3.
+**Step 5 (budget).** As usual for instance-dependent bounds, the tester receives a number n of copies, and the claim is that it succeeds once n is at least the bound of Theorem 1 for the unknown σ. If n ≥ K d/ε² for a suitable constant K, the tester runs the closeness test of [3]. Otherwise it runs Steps 1 and 2 and accepts if their planned cost exceeds n. Under the null hypothesis this only lowers the rejection probability. Under the alternative, an overflow requires a failure of the learning step (probability 0.1) or of the weight estimates (probability 0.05), so the error probabilities add up to less than 1/3.
 
 ## Scope
 
 - The second term d^{4/3}/ε^{4/3} comes from learning σ in Frobenius norm and does not depend on σ. The bound matches the certification bounds of [2] when ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}, which needs ε ≤ d^{−1/2}. For smaller ‖σ*‖_{1/2} the exact instance-dependent complexity of closeness testing is open.
 - The tester is adaptive across its stages, and the measurements within a stage are entangled across copies.
+- Step 4 does not use the relevance of the buckets; it bounds Σ_a D_a w_a over all buckets.
 - Constants and logarithmic factors are not optimized.
 
 ## Lean
@@ -78,9 +81,9 @@ Here d² 2^{−J} ≤ ε², and 7 d^{3/2} e ≤ 7√40 d²/√C ≤ 45 d^{4/3} �
 
 - `skip_sound`: the skip rule of Step 2 (estimates within δ₀/16, estimates within δ₀/8 of each other, ŵ_σ < δ₀/4 and δ ≤ w_ρ + w_σ give δ < δ₀). `witness_gap`: the conditional gap 3δ₀/(8W) of Step 2.
 - `pair_cost`: r (w_a + w_b) ≤ 2 D_a w_a for r ≤ D_a and w_b ≤ w_a.
-- `sqrt_perturb`: Σ_{i∈S} √μ_i ≤ Σ_{i∈S} √λ_i + |S|^{3/4} (Σ_{i∈S} (μ_i − λ_i)²)^{1/4} for non-negative μ, λ. `tail_sqrt`: Σ_{i∈T} √λ_i ≤ (|T| Σ_{i∈T} λ_i)^{1/2}. `sum_pow_three_halves`: Σ D_a^{3/2} ≤ (Σ D_a)^{3/2}.
+- `sqrt_perturb`: Σ_{i∈S} √μ_i ≤ Σ_{i∈S} √λ_i + |S|^{3/4} (Σ_{i∈S} (μ_i − λ_i)²)^{1/4} for non-negative μ, λ. `sum_sqrt_le`: Σ_{i∈T} √λ_i ≤ (|T| Σ_{i∈T} λ_i)^{1/2}. `sum_three_halves`: Σ D_a^{3/2} ≤ (Σ D_a)^{3/2}. `three_sq`: (x + y + z)² ≤ 3(x² + y² + z²).
 - `bucket_sq`: D² λ ≤ 2 (Σ √μ_i)² for D eigenvalues in (λ/2, λ]. `learning_balance`: with u³ = d²/ε² and √C ≥ u, d²/(√C ε²) ≤ u².
-- Non-vacuity: `skip_sound_sat` and `witness_gap_sat` give numbers that satisfy all hypotheses, `pair_cost_tight` gives equality, and `sqrt_perturb_content` shows that the perturbation term is needed.
+- Non-vacuity: `skip_sound_sat` and `witness_gap_sat` give numbers that satisfy all hypotheses, `pair_cost_tight` gives numbers that satisfy the hypotheses of `pair_cost` with equality, and `sqrt_perturb_content` shows that the perturbation term is needed.
 
 Not formalized: the operator steps (the triangle inequality over blocks, the block inequality of [5], the Hoffman-Wielandt inequality, the rank bound), the learning bound of [4], the Hilbert-Schmidt test of [3] and the probability bookkeeping.
 

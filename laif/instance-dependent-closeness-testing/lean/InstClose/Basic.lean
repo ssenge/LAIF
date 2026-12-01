@@ -141,8 +141,10 @@ theorem witness_gap_sat : ∃ δ0 δ wr ws W : ℝ, 0 < δ0 ∧ δ0 ≤ δ ∧ |
   refine ⟨4, 4, 2, 1, 1, by norm_num, le_refl _, ?_, by norm_num, by norm_num, ?_⟩ <;>
     norm_num [abs_of_pos]
 
-/-- `pair_cost` is tight. -/
-theorem pair_cost_tight : (1 : ℝ) * (1 + 1) = 2 * 1 * 1 := by norm_num
+/-- `pair_cost` is tight: its hypotheses hold with equality in the conclusion. -/
+theorem pair_cost_tight : ∃ r Da wa wb : ℝ, 0 ≤ r ∧ r ≤ Da ∧ 0 ≤ wb ∧ wb ≤ wa ∧
+    r * (wa + wb) = 2 * Da * wa :=
+  ⟨1, 1, 1, 1, by norm_num, le_refl _, by norm_num, le_refl _, by norm_num⟩
 
 /-- The perturbation term of `sqrt_perturb` is needed: `√1 ≤ √0` fails. -/
 theorem sqrt_perturb_content : ¬ (√(1 : ℝ) ≤ √0) := by simp
