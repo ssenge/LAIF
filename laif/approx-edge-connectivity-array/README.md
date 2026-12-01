@@ -1,0 +1,91 @@
+# Approximate edge connectivity with adjacency array queries
+
+Written 1 Dec 2026.
+
+**Setting.** G is a simple undirected graph with n vertices and m edges, given in the adjacency array model: a query returns the degree of a vertex, or the j-th entry of the neighbour list of a vertex, in an arbitrary fixed order. Only queries are counted. Write λ for the edge connectivity of G and δ for its minimum degree.
+
+| | Problem | Previous best bound | This folder | Status |
+|---|---|---|---|---|
+| Thm 1 | (1 ± ε)-approximation of λ, simple graphs | Õ(√(mn)/ε) by quantum cut sparsification [3]; λ exactly in Õ(√(mn)) [2] and in O(n(λ+1)^{3/2} log n) [5] | O(n ε^{−2} log⁵ n + n ε^{−3} log^{5/2} n) queries | Claim |
+
+With the Ω(n) lower bound for connectivity [1], which any approximation of λ decides, the approximate edge connectivity of a simple graph is Θ̃(n) queries for constant ε. Computing λ exactly needs Ω(n^{3/2}) queries on dense graphs [4, 6], so on dense simple graphs approximation is cheaper than exact computation by a factor of about √n. The question whether a minimum cut of an unweighted graph can be approximated with fewer than √(mn) queries is Open Problem 3 of [2].
+
+## Algorithm
+
+1. Query all degrees. If δ = 0, output 0. If δ < k₀ = 24 ln n/ε², compute λ exactly with the algorithm of [5] (then λ ≤ δ < k₀) and stop.
+2. Repeat O(log n) times:
+   - **Contraction.** Each vertex reads two entries of its own array at independent uniformly random positions, with replacement (2n queries). Contract the components of these 2n edges, the random 2-out contraction of [7]. Call the contracted multigraph G′, its vertices super-vertices, and N′ their number.
+   - **Sampling.** For λ̂ = 1, 2, 4, …, while λ̂ < 2δ, set p = min{1, k₀/λ̂} and k = ⌈(1 + ε)k₀⌉ + 1. Let H keep each edge of G′ independently with probability p, decided by a hash of the edge.
+   - **Forests.** Build k successive maximal spanning forests F₁, …, F_k of H with Borůvka phases. Components start as super-vertices. In each phase, every component C that is not yet final runs one Grover search over the concatenated arrays of its original vertices. The search looks for an entry whose neighbour lies outside C, whose edge is sampled and whose edge is in no earlier forest. A found entry merges two components. If no entry is found, C is final for this forest.
+   - **Stopping.** Compute λ(H_k) of H_k = F₁ ∪ … ∪ F_k offline. Stop with the estimate λ(H_k)/p at the first λ̂ with λ(H_k) < k. If λ̂ reaches 2δ before that, the estimate is +∞.
+3. Output the minimum of δ and all estimates.
+
+## Proof
+
+Four classical facts are used.
+
+- **(K)** If a multigraph with at most n vertices has minimum cut λ′ and every edge is kept independently with probability p ≥ 3(d + 2) ln n/(ε²λ′), then with probability 1 − O(n^{−d}) every cut keeps between (1 − ε)p and (1 + ε)p times its value. This is [8, Theorem 2.1] with n in place of the number of vertices, which its proof gives: there are at most n^{2α} cuts of value at most α times the minimum, and each obeys a Chernoff bound.
+- **(C)** A random 2-out contraction of a simple graph has O(n/δ) vertices with high probability. It keeps any fixed non-singleton minimum cut with probability at least a constant p₀ > 0 [7, Theorem 2.4].
+- **(NI)** For successive maximal spanning forests of a multigraph H, every cut of H_k has value at least min{c_H, k}, where c_H is its value in H [9]. So λ(H_k) = λ(H) when λ(H) < k, and λ(H_k) ≥ k otherwise.
+- **(G)** Grover search with an unknown number r of solutions among N entries returns a uniformly random solution with O(√(N/r)) expected queries [10]. With O(√N log(1/η)) queries it reports that there is none, with error at most η.
+
+Since the hash is evaluated inside the queries, a 2q-wise independent hash can stand in for independent coins in an algorithm with q queries [11].
+
+**Correctness.** Let λ′ = λ(G′). Contraction removes cuts and adds none, so λ′ ≥ λ. Whenever λ̂ ≤ 2λ′, we have p ≥ k₀/(2λ′), and (K) applies with d = 2.
+
+Let j* be the first stage with λ̂ > λ′/2, so that λ̂ ≤ λ′ at stage j*. While p = 1, H = G′, so a stop gives λ′ exactly. Before j* and with p < 1, λ(H) ≥ (1 − ε) · 2k₀ ≥ k, and the run goes on. At j*, λ(H) is within (1 ± ε)pλ′. At j* + 1, if that stage is reached, pλ′ < k₀ and λ(H) < (1 + ε)k₀ < k, so the run stops there. In both cases (NI) makes the estimate λ(H)/p lie within (1 ± ε)λ′. If the cap ends the run first, the stopping stage was not reached below 2δ, so λ′ ≥ δ, and the estimate is +∞.
+
+Each repetition therefore yields at least (1 − ε)min{δ, λ′} ≥ (1 − ε)λ. If λ < δ, every minimum cut is non-singleton. By (C), some repetition keeps one with high probability, and that repetition yields at most (1 + ε)λ. If λ = δ, the output is at most δ.
+
+**Cost.** Every stage that runs has λ̂ ≤ 2λ′ and λ̂ < 2δ. Since δ ≥ k₀, this gives 1/p = max{1, λ̂/k₀} ≤ 2δ/k₀. Fix forest i and a Borůvka phase. Let C be a non-final component, C₀ its original vertices and c(C) its cut in G′. The array length is D_C = 2e(C₀) + c(C) ≤ |C₀|² + c(C), because G is simple. By (K), C has s_C ≥ (1 − ε)p c(C) sampled leaving entries. Let u_C be the number of those that lie in F₁, …, F_{i−1}.
+
+- If u_C ≤ s_C/2, the search has at least p c(C)/3 solutions. It costs O(|C₀| + √(1/p)), since p c(C) ≥ pλ′ ≥ k₀/2 ≥ 3.
+- If u_C > s_C/2, then c(C) ≤ 3u_C/p, and even a failed search costs O((|C₀| + √(u_C/p)) log n).
+
+Now Σ|C₀| ≤ n, there are at most N′ components, and Σu_C ≤ 2(i − 1)N′. By Cauchy-Schwarz, Σ√(u_C/p) ≤ N′√(2i/p). So a phase costs O((n + N′√(i/p)) log n) = O((n + (n/δ)√(kδ/k₀)) log n) = O(n log n), as i ≤ k = O(k₀) and δ ≥ 1.
+
+A forest takes O(log n) phases. With k = O(log n/ε²) forests, O(log n) stages and O(log n) repetitions, the total is O(n k log⁴ n) = O(n ε^{−2} log⁵ n). The exact branch for δ < k₀ costs O(n(δ+1)^{3/2} log n) = O(n ε^{−3} log^{5/2} n) [5]. A cut-off at a constant multiple of the expected cost turns this into a worst-case bound, at the price of a small constant in the error. ∎
+
+A minimum cut of H_k at the accepting stage is a (1 + 3ε)-approximate minimum cut of G, or the star of a minimum-degree vertex is.
+
+**Not formalized:** the whole proof; (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
+
+## Scripts
+
+`sim/approx_cut.py` runs the algorithm classically with ε = 0.5 on families with non-trivial minimum cuts and on families with trivial ones, for n up to 324:
+
+- `ring`: a ring of cliques;
+- `ringsq`: about √n cliques of size √n in a ring;
+- `twocl`: two cliques joined by n/8 edges;
+- `gnp`: G(n, 1/2);
+- `lowdeg`: a dense clique with attached vertices of degree √n.
+
+It uses the constant k₀ = ln n/ε² and k = 2k₀, smaller than in the proof. It charges each search √(D/max(r, 1)) and asserts that the estimate lies within 1 ± 2ε of λ. It reports the cost divided by n · k · stages · log₂ n, which stays at most 0.11 on these families. The output is in `sim/out_approx_cut.txt`.
+
+## Use of AI
+
+Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check the proof, to write the script, and to draft the text.
+
+## References
+
+[1] C. Dürr, M. Heiligman, P. Høyer, M. Mhalla. Quantum query complexity of some graph problems. SIAM J. Comput. 35(6), 2006. arXiv:quant-ph/0401091.
+
+[2] S. Apers, T. Lee. Quantum complexity of minimum cut. CCC 2021. arXiv:2011.09823.
+
+[3] S. Apers, R. de Wolf. Quantum speedup for graph sparsification, cut approximation and Laplacian solving. FOCS 2020. arXiv:1911.07306.
+
+[4] T. Lu, R. Ren, S. Liu. Tight quantum query bounds for minimum cut and multicut on dense graphs. arXiv:2611.17845.
+
+[5] Small cuts and flows with adjacency array queries. This repository, `laif/small-cuts-array-queries`.
+
+[6] Quantum query complexity of minimum cut in the adjacency array model. This repository, `laif/minimum-cut-array-queries`.
+
+[7] M. Ghaffari, K. Nowicki, M. Thorup. Faster algorithms for edge connectivity via random 2-out contractions. SODA 2020. arXiv:1909.00844.
+
+[8] D. R. Karger. Random sampling in cut, flow, and network design problems. Mathematics of Operations Research 24(2), 1999.
+
+[9] H. Nagamochi, T. Ibaraki. A linear-time algorithm for finding a sparse k-connected spanning subgraph of a k-connected graph. Algorithmica 7, 1992.
+
+[10] M. Boyer, G. Brassard, P. Høyer, A. Tapp. Tight bounds on quantum searching. Fortschritte der Physik 46, 1998. arXiv:quant-ph/9605034.
+
+[11] M. Zhandry. Secure identity-based encryption in the quantum random oracle model. CRYPTO 2012. arXiv:1111.1286.
