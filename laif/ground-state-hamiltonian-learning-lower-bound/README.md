@@ -48,6 +48,18 @@ Let f(x) = sin(π(x − 1/2)/n), V = Σ_x f(x) h_x, and compare H_0 = H with H_1
 
 *Theorem 1.* By Lemma 4 and the assumption 4π²κε² ≤ nΔ², 4ε² Var ≤ Δ² ≤ Δ′², so Lemma 3 applies, and 1 − F ≤ 2π²κε²/(nΔ²) ≤ 1/2, where F = |⟨ψ_0|ψ_1⟩|². With f* = max_x f(x), the normalized weight vectors are (1, …, 1) and (1 + εf)/(1 + εf*). At x = 1 they differ by ε(f* − f(1))/(1 + εf*) ≥ ε/3, since f* − f(1) ≥ 1/2 for n ≥ 3 (f* = 1 for odd n, f* = cos(π/(2n)) for even n, and f(1) = sin(π/(2n))) and ε ≤ 1/2. So a learner with error ε/7 tells ψ_0^{⊗N} from ψ_1^{⊗N} with probability at least 2/3. For two pure states the smallest error probability is (1 − √(1 − F^N))/2, so F^N ≤ 8/9 and N ≥ ln(9/8)/ln(1/F) ≥ ln(9/8) F/(1 − F) ≥ ln(9/8)/(2(1 − F)) ≥ ln(9/8) nΔ²/(4π²κε²). ∎
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`).
+
+- `quad_branch`: 0 ≤ A ≤ D²/2 and A ≤ s + A²/D² give A ≤ 2s, the last step of Lemma 3 with A = a², s = t² Var and D = Δ′.
+- `abel`: Σ_{x<n} f(x)c_x = f(0) Σ_x c_x + Σ_y (f(y + 1) − f(y)) Σ_{y<x<n} c_x, the summation by parts of Lemma 4.
+- `profile_steps`: Σ_{1≤y<n} (f(y + 1) − f(y))² ≤ π²/n for f(x) = sin(π(x − 1/2)/n).
+- `profile_gap`, `separation`: for n ≥ 3 some site x has f(x) − f(1) ≥ 1/2, and then the normalized weight vectors differ at site 1 by at least ε/3 > 2ε/7.
+- `helstrom_step`, `copies`, `final_form`: error probability (1 − √(1 − F^N))/2 ≤ 1/3 gives F^N ≤ 8/9, and with 1/2 ≤ F and 1 − F ≤ 2π²κε²/(nΔ²) this gives N ≥ ln(9/8) nΔ²/(4π²κε²).
+- `gap_cor2`: (2 − (1 + ε))/2 ≥ 1/4 for ε ≤ 1/2 (Corollary 2).
+- Non-vacuity: `copies_hyps_sat` gives an instance of the hypotheses of `copies`, `helstrom_tight` shows that F^N = 8/9 gives error exactly 1/3, and `quad_branch_needed` that the branch condition A ≤ D²/2 is needed.
+
 ## Check
 
 - `sim/lower.py` (output `sim/out_lower.txt`) builds 15 random chains of Corollary 2 with n = 6, …, 14 by exact diagonalization. For each chain it asserts the gap bound of Corollary 2 along H + tV, t ∈ [0, ε], the bound of Lemma 3 for ε = 0.05, 0.2, 0.5, the summation-by-parts identity of Lemma 4 on the vectors, and the Schur bound with the exact matrix K. It prints n Var_ψ(V), which lies between 0.33 and 0.72 (local terms without the factor 1/4).
@@ -59,7 +71,7 @@ Let f(x) = sin(π(x − 1/2)/n), V = Σ_x f(x) h_x, and compare H_0 = H with H_1
 - The constant κ grows with the correlation length, about as Cξ³, and ξ = O(1/Δ), so the dependence on the gap is about Δ⁵/C, and the bound exceeds the trivial Ω(1/ε²) only for n large compared with κ/Δ². The comparison with Gibbs states is for fixed β and constant gap; Gibbs states at β of order log(n)/Δ have e^{O(β)} = poly(n).
 - The bound concerns ℓ∞ accuracy of the normalized weights. It says nothing about learning a Hamiltonian whose ground state is close to ψ, and no matching upper bound is given.
 - The clustering assumption (A2) is taken from [4, 5] as stated; the constant κ depends on its constants.
-- **Not formalized:** the theorem and lemmas have no Lean proof. Theorem 1 and Corollary 2 are Claims with the checks above.
+- **Not formalized:** the operator parts of Lemmas 3 and 4 (the resolvent bound, the continuity argument and the covariance sums under (A2)), the optimal error for two pure states, and the spectrum of the chain in Corollary 2. Theorem 1 and Corollary 2 are Claims with the checks above and the scalar steps in Lean.
 
 ## References
 
