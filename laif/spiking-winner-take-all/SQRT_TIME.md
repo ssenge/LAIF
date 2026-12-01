@@ -103,7 +103,7 @@ Tail bounds for Z ~ Bin(A, p) with mean mu = A p: P[Z <= mu/2] <= e^{-mu/8}, P[Z
 P[Z = 0] <= e^{-mu}.
 
 **Lemma 1 (weak thinning).** Let 1 <= k_u = K < Theta and 1 <= k_{u-1} < Theta, and x = ceil(2 ts ln(2K)).
-Then with probability at least 1/5 there is a success at some time in [u, u + x]. For s >= 4, x <= 5 ts s.
+Then with probability at least 5/24 there is a success at some time in [u, u + x]. For s >= 4, x <= 5 ts s.
 
 *Proof.* As long as an output fires, all steps from u on are weak and no output starts, so each of the K
 outputs survives each step independently with probability r; put d = 1 - r = 1/(2 ts) <= 1/2. Let tau be the

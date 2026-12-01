@@ -7,18 +7,21 @@ Date: 1 Dec 2026.
 In the stochastic spiking network model of [1], a symmetric network with A >= 2 inhibitors and no history
 period solves winner-take-all on n inputs with convergence time O((A + ts)(log^{1/A} n + log log n)) for every
 stability time ts >= 1 and failure probability 1/2. For a fixed number A of inhibitors and ts = O(1) this is
-O(log^{1/A} n).
+O(log^{1/A} n), against the exponent 1/(A - 1) of the networks outlined in [1], Section 5.7.2.
 
 | Quantity | Previous best bound | Here |
 |---|---|---|
-| Convergence time with A inhibitors, no history period, ts = O(1) | O(log n) for two inhibitors [1]; O(sqrt(log n)) for two inhibitors ([SQRT_TIME.md](SQRT_TIME.md)); O(1) with O(log n) auxiliary neurons ([CONSTANT_TIME.md](CONSTANT_TIME.md)); in the related model of [2] (inhibitors fire after the outputs within a round, expected time): O(A log^{1/A} n) | O(A (log^{1/A} n + log log n)) |
+| Convergence time with A inhibitors, no history period, ts = O(1) | O(A log^{1/(A-1)} n) for every ts, outlined in [1], Thm 5.32 (O(log n) for two inhibitors); O(sqrt(log n)) for two inhibitors ([SQRT_TIME.md](SQRT_TIME.md)); O(1) with O(log n) auxiliary neurons ([CONSTANT_TIME.md](CONSTANT_TIME.md)); in the related model of [2] (inhibitors fire after the outputs within a round, expected time): O(A log^{1/A} n) | O(A (log^{1/A} n + log log n)) |
 
 Status: Claim (written proof below). Lower bounds for a fixed number of auxiliary neurons are in
 [LOWER_BOUND_SHORT.md](LOWER_BOUND_SHORT.md): Omega(sqrt(log n) / (log log n)^{3/2}) for A = 2 in symmetric
-networks, and c_A (ln n / ln ln n)^{1/(2^A - 1)} in general. To our knowledge the bound has not been stated
-before for the model of [1].
+networks, and c_A (ln n / ln ln n)^{1/(2^A - 1)} for networks with simple outputs. To our knowledge the exponent
+1/A has not been stated before for the model of [1].
 
-The idea. The network of [SQRT_TIME.md](SQRT_TIME.md) has two thinning rates: a weak one that keeps a single
+The idea. The networks of [1], Section 5.7.2, use one inhibitor for stability and A - 1 inhibitors with
+growing thresholds, one thinning rate for each; this gives A - 1 rates. In the network here the inhibitor that
+keeps a single firing output stable also thins, with a rate near 1/2 for a constant stability time, so A
+inhibitors give A rates. The network of [SQRT_TIME.md](SQRT_TIME.md) is the case A = 2, with two thinning rates: a weak one that keeps a single
 firing output stable, and a strong one that is used while many outputs fire. Here inhibitor a_j, j >= 2, fires
 when at least Theta_j outputs fired, and the thresholds and the thinning rates grow together: while a_1..a_l
 fire, a firing output survives a step with probability 2^{-s^{l-1}}. Each level brings the number of firing
@@ -60,12 +63,9 @@ ceil(L^{1/A})). Then s <= L, L/(s^{A-1} - 1) <= 2 s, and the theorem gives a net
 
     tc = O((A + ts) s) = O((A + ts)(log^{1/A} n + log log n)).
 
-For A = ceil(log2 L / log2 log2 L) inhibitors and ts = O(1) the convergence time is O((log log n)^2 / log log
-log n).
-
 *Proof of the corollary.* s <= L since ceil(log2 L) + 4 <= log2 L + 5 <= sqrt(L) <= L and
 ceil(L^{1/A}) <= ceil(sqrt L) <= L. Since s >= L^{1/A}, s^{A-1} >= L/s, and s^{A-1} >= s >= 8, so
-s^{A-1} - 1 >= s^{A-1}/2 >= L/(2 s). For the last claim L^{1/A} <= log2 L. QED
+s^{A-1} - 1 >= s^{A-1}/2 >= L/(2 s). QED
 
 ## 2. Proof of the theorem
 
@@ -148,8 +148,8 @@ with X_l = 3s for l < A and X_A; the failure probability is at most 2 Y e^{-4^s/
 there is a time u <= t + Y + 1 with k_{u-1} < Theta_2 and k_u < Theta_2.
 
 *Proof.* For 2 <= l <= A let tau_l be the first time j >= t with k_j < Theta_l, and tau_{A+1} = t - 1. Until
-an output count is 0 the values do not increase, and after that the claim holds with u the time after the first
-0; so assume the values do not increase. Fix l and a time j > tau_{l+1} with k_{j-1} >= Theta_l and
+an output count is 0 the values k_j do not increase, and from the first 0 on the next value is 0 as well; a
+value 0 is below every threshold, so it is enough to bound tau_2 while the values do not increase. Fix l and a time j > tau_{l+1} with k_{j-1} >= Theta_l and
 k_j >= Theta_l. Then k_{j-1} has level l, the step from j to j+1 has level l, and k_{j+1} <= 2 q_l k_j except
 with probability e^{-q_l^{-2}/3} <= e^{-4^s/3}. As in the proof of Lemma 2, this gives
 tau_l <= tau_{l+1} + 1 + X_l (for l = A: k_t <= 2^L and tau_A <= t + X_A). Hence tau_2 <= t - 1 + Y, at most
@@ -175,7 +175,10 @@ Y <= (A - 2)(3 s + 1) + L/(s^{A-1} - 1) + 2. QED
 ## 3. Scope
 
 - The bound is asymptotic. The hypothesis s >= log2 L + 4 keeps the failure probabilities of the proof small
-  and adds the term log log n; the simulation below uses smaller s.
+  and adds the term log log n; the simulation below uses smaller s. Under this hypothesis a_3 fires only when
+  3 s^2 <= log2 n, so the third and higher levels act only for very large n.
+- The gain over [1], Thm 5.32, is for short stability times: here the time is linear in ts, there it does not
+  depend on ts.
 - Failure probability 1/2; for failure probability delta the time grows by a factor O(log(1/delta)).
 - For A = 2 and long stability times the choice of s in [SQRT_TIME.md](SQRT_TIME.md) gives the better bound
   O(sqrt(ts log n)); here the dependence on ts is linear.
@@ -187,7 +190,8 @@ Y <= (A - 2)(3 s + 1) + L/(s^{A-1} - 1) + 2. QED
 
 `sim/many_inhibitors.py` (1 core, a few minutes; results in `sim/results/many_inhibitors.csv`).
 
-Part 1, ideal chain (threshold rules exact), ts = 1, n = 2^L, 300 runs per input, worst mean time over the
+Part 1, ideal chain (threshold rules exact) from the configuration in which no neuron fires, ts = 1, n = 2^L,
+300 runs per input, worst mean time over the
 tested numbers of firing inputs (powers of two and values around the thresholds). The column for one rate is
 the network with survival probability 1/2 only; A = 2 uses s = round(sqrt L), A = 3 uses
 s = round(L^{1/3}).
@@ -201,7 +205,7 @@ s = round(L^{1/3}).
 Part 2, the network itself (all neurons simulated, random initial configurations), A = 3, n = 4096, s = 2
 (a_2 fires from 64 firing outputs on, a_3 from 4096 on), 40 runs for each of 8 numbers of firing inputs and
 ts = 1, 3: every run reached a valid output configuration that stayed fixed for ts further steps, with mean
-times between 0.5 and 38.7 steps.
+times between 0.5 and 38.7 steps (printed by the script).
 
 ## Use of AI
 
