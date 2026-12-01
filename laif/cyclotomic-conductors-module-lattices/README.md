@@ -2,7 +2,7 @@
 
 Written 1 Dec 2026.
 
-In [1], quasi-polynomial quantum algorithms are given for module lattices of polylogarithmic rank over the power-of-two cyclotomic rings Z[x]/(x^n + 1): the canonical filtration (Theorem A of [1]) and the shortest vector, shortest independent vectors and closest vector problems within factors O(kn) (Theorem B of [1]). Other cyclotomic fields are not treated in Theorems A to D of [1] ([1, Section 9.6]). Starting from the remark in [1, Section 9.2] that (Λ, ζ²) is a module lattice of half the ring degree and twice the rank, the same restriction of scalars carries Theorems A and B to every cyclotomic conductor divisible by 4 whose odd part m has small φ(m). This includes the rings x^n − x^{n/2} + 1 and the ring x^768 − x^384 + 1. Redoing Part 3 of [1] over real cyclotomic rings with a tower of subfields of small degree in place of the quadratic tower gives the same results for every conductor whose largest prime factor is polylogarithmic in n, such as the powers of 3. Search Module-LWE with a uniform matrix over Z[ζ_c]/(q), Module-SIS and the dense rank-one submodule of NTRU lattices follow for the same conductors. A second statement records lower bounds on the work of these algorithms at the parameter sets of ML-KEM, ML-DSA and Falcon, from the explicit sampling ranks in [1]. A different cyclotomic generalization, of a quantum sieve for coset and quantum LWE states with prime-power moduli, is given in [2].
+In [1], quasi-polynomial quantum algorithms are given for module lattices of polylogarithmic rank over the power-of-two cyclotomic rings Z[x]/(x^n + 1): the canonical filtration (Theorem A of [1]) and the shortest vector, shortest independent vectors and closest vector problems within factors O(kn) (Theorem B of [1]). Other cyclotomic fields are not treated in Theorems A to D of [1] ([1, Section 9.6]). Starting from the remark in [1, Section 9.2] that (Λ, ζ²) is a module lattice of half the ring degree and twice the rank, the same restriction of scalars carries Theorems A and B to every cyclotomic conductor divisible by 4 whose odd part m has small φ(m). This includes the rings x^n − x^{n/2} + 1 and the ring x^768 − x^384 + 1. Redoing Part 3 of [1] over real cyclotomic rings with a tower of subfields of small degree in place of the quadratic tower gives the same results for every conductor whose largest prime factor is polylogarithmic in n, such as the powers of 3. For a prime conductor p, the subfields of Q(ζ_p)^+, whose rings of integers have the Gaussian periods as bases, give the same results when the largest prime factor of p − 1 is polylogarithmic in p; for Z[x]/(Φ_701) the tower has steps of degree at most 7. Search Module-LWE with a uniform matrix over Z[ζ_c]/(q), Module-SIS and the dense rank-one submodule of NTRU lattices follow for the same conductors. A second statement records lower bounds on the work of these algorithms at the parameter sets of ML-KEM, ML-DSA and Falcon, from the explicit sampling ranks in [1]. A different cyclotomic generalization, of a quantum sieve for coset and quantum LWE states with prime-power moduli, is given in [2].
 
 ## Results
 
@@ -214,10 +214,79 @@ For the conductors of Theorem 3 with k + P(c) ≤ log^{O(1)} n, and for those of
 10. [1, Theorem D(a)]: λ ≥ ν_c from the semistability of R^k; width λ/ν'_c; 25 samples; the ∞-norm in orthonormal coordinates, and in coefficients with the factor μ_c.
 11. [1, Corollary 13.8]: the Gram determinant of the ζ^i z is Nm(u) ν_c^{2n}, and nd(M_h) = ν_c q^{1/2}.
 
+### Prime conductors
+
+For a prime conductor p, Theorem 3 uses r = p. The field Q(ζ_p)^+ has a subfield of every degree dividing (p − 1)/2, and its ring of integers has the Gaussian periods as a Z-basis. With these subfields, the tower of Theorem 3 has steps of degree at most P((p − 1)/2), so the bounds depend on the smoothness of p − 1 instead of on p.
+
+**Notation.** Let p ≥ 5 be prime, n = p − 1, K = Q(ζ_p), E = K^+, N = n/2, and r = P(N), the largest prime factor of N. For every divisor N_F of N, K has exactly one subfield F of degree N_F, and F ⊆ E. Let g be a primitive root modulo p, H the subgroup of (Z/pZ)^* of index N_F, f = |H| = n/N_F, and η_i = Σ_{h ∈ H} ζ^{g^i h} for 0 ≤ i < N_F, the Gaussian periods of F. Choose a chain of divisors 1 = N_0 | N_1 | ... | N_t = N with prime quotients r_i = N_i/N_{i−1}, and let F_i be the subfield of degree N_i. Each F_i/F_{i−1} is cyclic of degree r_i ≤ r. Lattices, degrees, slopes, Res and c_F are as in the notation of Theorem 3.
+
+**Lemma 16 (Gaussian periods).** Let F ⊆ E have degree N_F, and f = n/N_F.
+
+(a) The periods η_0, ..., η_{N_F−1} are a Z-basis of O_F, with Tr_{F/Q}(η_i η_j) = p δ_{ij} − f and |σ(η_i)| ≤ f at every place σ.
+
+(b) |Δ_F| = p^{N_F−1} and c_F² = p^{1−1/N_F}/N_F ≤ p/N_F. The basis dual to (η_i) for Tr_{F/Q} is ((η_i − f)/p)_i, so p D_F^{−1} ⊆ O_F.
+
+(c) The ideal 𝔭 = pO_F + Σ_i (η_i − f)O_F is the prime of O_F above p, with O_F/𝔭 ≅ F_p.
+
+(d) For F' ⊂ F in E, (c_{F'}/c_F)² = [F : F'] p^{1/N_F − 1/N_{F'}} lies between [F : F']/p and [F : F'].
+
+*Proof.* (a) The periods are algebraic integers in F, and each is a sum of f roots of unity. As F ⊆ E, H contains −1. The trace Tr_{K/Q}(ζ^a) is −1 for p ∤ a and p − 1 for p | a. In η_i η_j there are f pairs (h, h') with g^i h + g^j h' ≡ 0 mod p if i = j, and none otherwise, so Tr_{K/Q}(η_i η_j) = p f δ_{ij} − f², and dividing by [K : F] = f gives the trace over F. The Gram matrix pI − fJ has the eigenvalues p, with multiplicity N_F − 1, and p − f N_F = 1, so the periods are independent and their lattice has discriminant p^{N_F−1}. By the conductor-discriminant formula [5, Theorem 3.11], |Δ_F| = p^{N_F−1}, since every nontrivial character of F has conductor p. So the lattice of the periods has index 1 in O_F. (b) The discriminant is that of (a), and c_F² = rd_F/N_F. The inverse of pI − fJ is (I + fJ)/p, and Σ_j η_j = Tr_{K/Q}(ζ) = −1, which gives the dual basis. (c) The prime of K above p is totally ramified with residue field F_p, so the same holds for the prime P of O_F below it. As ζ ≡ 1 modulo the prime of K, every η_i ≡ f modulo P, so 𝔭 ⊆ P ≠ O_F. As O_F is spanned by the η_i ∈ f + 𝔭, O_F = Z + 𝔭, so O_F/𝔭 is a nonzero quotient of Z/pZ, and 𝔭 = P. (d) follows from (b). ∎
+
+**Lemma 17 (descent of forms with a Z-basis).** Let F' ⊂ F be fields of the chain, r' = [F : F'], b_0, ..., b_{N_F−1} a Z-basis of O = O_F, b*_j the dual basis for Tr_{F/Q}, and d ≥ 1 an integer with d b*_j ∈ O for all j. Let T' be a symmetric O'-bilinear form on Res M with values in O'. Then
+
+T(x, y) = d² Σ_{j,l} T'(b_j x, b_l y) b*_j b*_l
+
+is a symmetric O-bilinear form on M with values in O, and T_v = d² T'_{v'}|M_v at every place v of F above the place v' of F'. If c1 h' ≤ T' ≤ c2 h', then (d² c1/r') h ≤ T ≤ (d² c2/r') h. By Lemma 16(b), d = p is allowed.
+
+*Proof.* Duality of the bases means Σ_j σ_v(b*_j) σ_w(b_j) = δ_{vw} for all places v, w of F. For x = (x_w)_{w | v'} in (Res M)_{v'} = ⊕_{w | v'} M_w the vector b_j x has the components σ_w(b_j) x_w, so Σ_j σ_v(b*_j) b_j x is the vector with the single component x_v. As T'_{v'} is bilinear on (Res M)_{v'}, σ_v T(x, y) = d² T'_{v'}(x_v, y_v). This formula gives symmetry, O-bilinearity and, with h'_{v'}(x_v, x_v) = (1/r') h_v(x_v, x_v), the bounds. The values lie in O because T'(b_j x, b_l y) ∈ O' and d b*_j ∈ O. ∎
+
+Lemma 17 needs no basis of O over O', so it applies to every step of the chain, whether or not O_{F_i} is free over O_{F_{i−1}}.
+
+**Theorem 15 (prime conductors).** There is a constant C, which may depend on the constant c_s of [1, Definition 9.5], such that for every prime p ≥ 5 the statements (a) and (b) of Theorem 3 hold for module lattices of conductor p and rank k, with c = p in the conditions and factors of Theorem 3(b) (so that part (a) of [1, Theorem B] needs γ ν_p > 2), and with
+
+m* = ⌈(2n)^{C(k+r)²} · 2^{C(k+r)⁴}⌉, r = P((p − 1)/2).
+
+These bounds are quasi-polynomial in p for the primes p with k + P(p − 1) ≤ log^{O(1)} p. The bases of Lemma 16 are used only inside the proof of part (a); the norm of Z[ζ_p], and with it ν_p, is that of the Setting, so they add no factor to the statements of Theorem 3(b).
+
+*Proof.* The proof is that of Theorem 3, with the chain of the notation and the following changes to the list "Changes to the proof of [1]" of Theorem 3.
+
+1. Item 2: the Z-basis of O_F is that of Lemma 16(a). Its conjugates are bounded by f ≤ n instead of 2, and its Gram matrix for Tr_{F/Q} is pI − fJ, with least eigenvalue 1 and inverse (I + fJ)/p. In items 4, 8 and 15 (rounding, [1, Lemma 22.1] and [1, Appendix C]) the rounding errors and bit lengths change by factors at most n.
+2. Item 3: d = p, by Lemma 16(b).
+3. Lemma 4: in (a) the bound c_F ≤ √2 is replaced by c_F² ≤ p/N_F (Lemma 16(b)), and the ratio bound (c_{F'}/c_F)² ≤ r' holds by Lemma 16(d). In (d), 2 ln c_F ≤ ln p − ln N_F and ln c_{F'} ≥ −½ ln N_{F'} give μmin(Res L) ≥ deg L − ln p. Lemmas 5 and 6 hold with ln p in place of ln n; in item 12 the threshold is the least power of two κ'' with e^{2κ''} ≥ 8 p r'² e^{2κ}.
+4. Item 4 ([1, Lemma 15.5(a)]): the determinant of O_F^r is (p^{N_F−1}/N_F^{N_F})^{r/2}.
+5. Item 6 ([1, Proposition 19.7]): with c_F² ≤ p/N_F the additive constant 3.5 becomes 2.8 + ln p.
+6. Item 7 ([1, proof of Lemma 22.9]): with c_F² ≤ p/N_F the bound for det ℓ gains the factor (p/(2N))^{N/2}, and the final bound becomes e^{π/2}(C N p³ B e^{−2κ})^N.
+7. Item 9 ([1, Definition 22.2]): Δ = 2^{δ² + r²} p n N log D. The factors of items 1, 5 and 6 are polynomial in n and are absorbed in the same way.
+8. Items 10 and 11 ([1, Lemma 23.1]): no basis of O over O' is used, and Lemma 17 with d = p replaces Lemma 7.
+9. Item 12 ([1, Construction 23.4, Proposition 23.5]): Lemma 16(d) gives (c_{F'}/c_F)² ≥ r'/p, so the form T of the form branch satisfies T ≥ (3/10)(p²/p) g ≥ (1/3) g; a0 ≃ C_a p³ r'² e^{C r'²} Θ0(N)⁴.
+10. Item 14 ([1, Lemma 15.3, Theorem 24.5, Construction 24.6]): the prime 𝔭 of Lemma 16(c), of norm p, replaces the prime of Lemma 9.
+
+The bottom of the tower is Q, with Gauss reduction, and every level runs Approx at rank 2r_i ≤ 2r over the level below, as in Theorem 3. All new factors are polynomial in n, so ln m* keeps the form C((k + r)² ln 2n + (k + r)⁴). ∎
+
+**Theorem 18 (Module-LWE, Module-SIS and NTRU over Z[ζ_p]).** For every prime p ≥ 5, Theorems 10 and 11 hold for the conductor p, with the algorithm of Theorem 15 in place of that of Theorem 3 and with ν'_p = ν_p. In particular Theorem 10 needs γ0 ν_p > 2, and in Theorem 10(d) the prime q must satisfy 3 τ_p σ (kn)^{1/2}/ν_p² ≤ q^{m/k} and γ0 lies in [2.1/ν_p, 2.12/ν_p]; in Theorem 11(a) the factor ν_p/ν'_p is 1. Here
+
+τ_p² = p/(p − 1), ν_p² = p^{(p−2)/(p−1)}/(p − 1), τ_p/ν_p = p^{1/(2(p−1))}, μ_p² = 2(p − 1)/p, c̃ = 2p.
+
+*Proof.* The proofs of Theorems 10 and 11 use the conductor only through the algorithm for canonical filtrations, which Theorem 15 provides, and through Lemmas 12 to 14, which hold for every c. For c = p, Tr(ζ^t) = −1 for p ∤ t, so the Gram matrix of the power basis is (1 + 1/n)I − (1/n)J, with largest eigenvalue 1 + 1/n = p/(p − 1) and inverse (I + J)·n/(n + 1), whose diagonal entries are 2n/(n + 1). Finally ν_p² = rd_K/n with rd_K = p^{(p−2)/(p−1)}. ∎
+
+For p = 701, ν_701 ≈ 0.99604, so Theorem 10 needs γ0 ν_701 > 2, that is γ0 > 2.00795, and τ_701/ν_701 ≈ 1.00469.
+
+**Example (the ring Z[x]/(Φ_701)).** Here n = 700, N = 350 = 2·5²·7, the chain has the degrees 1, 2, 10, 50, 350, and r = 7. Theorem 3 applies to this ring with r = 701, whereas Theorem 15 applies with r = 7. For h ∈ Z[x]/(q, Φ_701) and the rank-two NTRU lattice M_h, Theorem 11(b), (c) with m* formed with k + 1 = 3 gives ln m* ≤ C(100 ln 1400 + 10⁴), instead of C(704² ln 1400 + 704⁴) from Theorem 3. Theorem 11(c) holds for every modulus q ≥ 2. For q = 8192, nd(M_h) = ν_701 q^{1/2} ≈ 90.15, and the algorithm returns the saturated rank-one submodule L containing (f, g) for every (f, g) ∈ M_h with Nm(f f̄ + g ḡ)^{1/700} < q; this holds in particular when the coefficient vector of (f, g) in the power basis 1, x, ..., x^{699} has Euclidean norm less than (ν_701/τ_701) q^{1/2} ≈ 90.08, for example for all f, g with coefficients in {−1, 0, 1} (coefficient norm at most 1400^{1/2} ≈ 37.42). Theorem 10(d) needs a prime modulus and does not apply to q = 8192. The bound for this ring is fixed and far beyond any practical computation; quasi-polynomial is a statement about the primes p with P(p − 1) ≤ log^{O(1)} p, of which 701 is one instance.
+
+Examples (the first four are the primes of the NTRU-HPS and NTRU-HRSS parameter sets):
+
+| Prime p | Ring | (p − 1)/2 | r |
+|---|---|---|---|
+| 509 | Φ_509 | 2·127 | 127 |
+| 677 | Φ_677 | 2·13² | 13 |
+| 701 | Φ_701 | 2·5²·7 | 7 |
+| 821 | Φ_821 | 2·5·41 | 41 |
+| 2^{2^j} + 1, j ≥ 1 (Fermat primes) | Φ_p | 2^{2^j − 1} | 2 |
+
 ## Scope
 
 - Theorem 1 covers Theorems A and B of [1], and Theorems 10 and 11 extend Theorems C and D of [1] to the conductors 2^a·m. The uniform matrix of Module-LWE is taken over Z[ζ_c]/(q) itself, and only the computation of canonical filtrations goes through the power-of-two subring.
-- Theorem 3 covers Theorems A and B of [1], the latter in parts (b) to (d) and in part (a) for γ ν_c > 2, with the factors of Theorem 3(b), and Theorems 10 and 11 cover Theorems C and D of [1] for these conductors, Module-LWE with γ0 ν_c > 2 (a single solution). Part (a) of [1, Theorem B] for 1 < γ ≤ 2/ν_c (for γ ≤ 2, [1, Corollary 11.17] uses the chain of subrings of index 2), and with it the list decoding of Module-LWE for 1 < γ0 ≤ 2/ν_c, are not covered for these conductors. The noise of Module-LWE is measured by the coefficients in the power basis, with the factor τ_c/ν_c ≤ √3·2^{ω(c)}; the parameter families of ML-KEM and ML-DSA in [1, Section 12.5] are not restated. The bounds grow with P(c), so conductors with a large prime factor, including prime conductors (the rings of NTRU-HPS and NTRU-HRSS) and prime conductors c with smooth c − 1, are not covered, and neither are non-cyclotomic rings such as Z[x]/(x^p − x − 1).
+- Theorem 3 covers Theorems A and B of [1], the latter in parts (b) to (d) and in part (a) for γ ν_c > 2, with the factors of Theorem 3(b), and Theorems 10 and 11 cover Theorems C and D of [1] for these conductors, Module-LWE with γ0 ν_c > 2 (a single solution). Part (a) of [1, Theorem B] for 1 < γ ≤ 2/ν_c (for γ ≤ 2, [1, Corollary 11.17] uses the chain of subrings of index 2), and with it the list decoding of Module-LWE for 1 < γ0 ≤ 2/ν_c, are not covered for these conductors. The noise of Module-LWE is measured by the coefficients in the power basis, with the factor τ_c/ν_c ≤ √3·2^{ω(c)}; the parameter families of ML-KEM and ML-DSA in [1, Section 12.5] are not restated. Theorems 15 and 18 give the same statements, with the same conditions on ν_p, for prime conductors p, with r = P((p − 1)/2). The bounds grow with P(c), or with P(p − 1) for prime conductors, and are quasi-polynomial only when this number is at most polylogarithmic; for composite conductors with a large prime factor and for primes p such as 509 and 821, where p − 1 has a large prime factor, they are not quasi-polynomial. Non-cyclotomic rings such as Z[x]/(x^p − x − 1) are not covered.
 - The approximation factors are stated for the Euclidean norm of [1, Definition 9.3], that is, the canonical norm divided by √n.
 
 ## Checks
@@ -228,8 +297,9 @@ For the conductors of Theorem 3 with k + P(c) ≤ log^{O(1)} n, and for those of
 - [sim/lwe_constants.py](sim/lwe_constants.py): the bounds of Lemma 12 for 24 conductors up to 231, and the factor of ν_c^{−2} for all primes below 10⁵; Lemma 13(a) and (b) by exact products over the primes above q, for 10 conductors and 20 moduli q each, with d = 1, 2, 4; Lemma 13(c) and (d) by factoring Φ_c modulo 8 primes for 7 conductors, over all divisors of Φ_c; and the Gram determinant in the proof of Theorem 11(c) for 5 conductors (asserts).
 - [sim/embedding_constant.py](sim/embedding_constant.py): for c = 3, the normalized determinant w ν_c of the quotient of the embedding lattice, and a lattice Λ, target and radius ϱ with 2ϱ < ndmin(Λ) for which the decoder returns a sublattice D with nd(D) ≤ 2ϱ/ν_c, so that the condition 2ϱ < ν_c ndmin(Λ) of Theorem 3(b) is needed (asserts).
 - [sim/modulus_instances.py](sim/modulus_instances.py): primes q that satisfy both conditions of Theorem 10(d) for d = m = 2 and σ = B = 1, with q ≤ 2^n and a failure bound below 1, for c = 3^9, 3^12, 9·2^12 and 15·2^12; the ratio τ_c/ν_c is the same along each family (asserts).
+- [sim/prime_tower_check.py](sim/prime_tower_check.py): for p = 31, 61 and 101 and every subfield of Q(ζ_p)^+, it checks the trace form pI − fJ of the periods, their discriminant p^{N_F−1}, the dual basis (η_i − f)/p, integral structure constants, |η_i| ≤ f, the values of c_F and the ratio bound of Lemma 16(d), and that (p, η_0 − f) has index p. It checks Lemma 17 on the steps of degree 2, 3 and 5 of chains in fields of degree at most 30, with forms T' that mix the places above v', the bounds of Lemma 4(c) and (d) for rank one and F' = Q on LLL prefixes of Res L and of its dual (degree at most 30), Lemma 8 for degree at most 5, the chain and ratio bounds for p = 701, and the constants of Theorem 18 for p = 31, 61, 101 and 701 (asserts).
 
-**Not formalized:** Lemma 1, Theorem 1, Proposition 2, Theorem 3, Lemmas 4 to 9, Theorems 10 and 11 and Lemmas 12 to 14 are Claims. Theorems 1, 3, 10 and 11 inherit all hypotheses and bounds of [1, Theorems A to D].
+**Not formalized:** Lemma 1, Theorem 1, Proposition 2, Theorem 3, Lemmas 4 to 9, Theorems 10 and 11, Lemmas 12 to 14, Theorem 15, Lemmas 16 and 17 and Theorem 18 are Claims. Theorems 1, 3, 10, 11, 15 and 18 inherit all hypotheses and bounds of [1, Theorems A to D].
 
 ## References
 
