@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 5 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 6 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -484,3 +484,69 @@ inflow that respects the window bound. `sim/check_fan.py` simulates 300 random f
 (2 to 4 paths, one or two groups, each followed by a chain of one or two blocks, with u = κ) and asserts at every
 phase boundary the label decomposition of each tail block, the bound κ_j on the rate into w_j, the bound B3b(Λ) on
 the volume of the paths (with Λ the largest label of a w_j observed), and B3b for every tight tail block.
+
+## 10. Theorem 6: free trees of paths
+
+The paths of a fan may branch on the way, provided that they branch behind edges that can never hold a queue.
+
+An *out-tree of segments* rooted at s consists of paths σ (segments) from a node a_σ to a node w_σ, internally
+disjoint, such that every segment starts at s or at the end node of exactly one other segment (its parent), and
+every segment ends at t or at a node w (a *leaf*, carrying a label perturbation β_σ = ℓ_w ∈ [0, Λ] as in Section
+8.3) or at a node from which further segments start (an *inner* segment). Notation of Section 7 per segment. The
+inflow at s has rate g ∈ [0, ḡ] with the window bound G(y) − G(x) ≤ κ(y − x) + C, where κ := Σ_{leaves} c_λ, and
+the tree is *free* if every inner segment has bottleneck at least ḡ. (For constant inflow u = κ this asks
+c_σ ≥ κ.) If ḡ ≥ κ, every inner bottleneck is at least the sum of the leaf bottlenecks below it, and the minimum
+s-t cut is κ.
+
+Constants: on the leaves ν̄, c_min, D_L := max T_λ, P := Σ_λ P_λ and n_L leaves; T_in := Σ_{inner} T_σ; H := the
+largest transit time of the inner segments above a leaf; d := the largest number of inner segments above a leaf;
+ρ := max_λ Σ_k ḡ/ν_{λk}; K₀ := max_λ (ν̄ (m_λ − 1) T_λ + P_λ + ḡ T_λ), δ := 2C + κ D_L and
+
+  K_{q+1} := max(K_q, ν̄ (D_L + (ρ + 2) H + (d + 1) Λ + K₀/c_min + ((n_L − 1) K_q + ḡ T_in + δ)/c_min) + P).
+
+**Theorem 6.** In a free out-tree of segments, empty at time 0, every IDE flow satisfies, for all θ,
+
+  V(θ) ≤ B_T := n_L K_{n_L−1} + ḡ T_in + δ,
+
+where V is the volume on the segments. Consequently Lemma W.4 and Theorem 5 hold with the paths of a fan replaced
+by the leaves of a free tree (κ_j the sum of the bottlenecks of the leaves ending at w_j).
+
+*Proof.* Claim 0 (inner segments are delay lines). A root segment receives at most ḡ, which is at most each of
+its capacities, so by the argument of Step 1 none of its edges ever holds a queue and its outflow is its inflow
+shifted by T_σ; by induction the same holds for every inner segment and every leaf receives at most ḡ. So the
+inner segments hold V_in ≤ ḡ T_in, every inner label equals the transit time, and
+
+  (T1) ℓ_v = min over leaves λ below v of (T(v → a_λ) + label_λ + β_λ).
+
+Each leaf is a path fed at rate at most ḡ from the empty state, so Steps 1 and 3, (2) and Fact F hold for it.
+
+Lipschitz bound. An edge of a leaf receives at most ḡ (an edge with capacity below ḡ outputs at most its capacity,
+one with capacity at least ḡ never queues), so W_λ grows at rate at most ρ, β_λ changes by at most Λ, and by (T1)
+
+  (T2) ℓ_v(θ₂) ≤ ℓ_v(θ₁) + ρ (θ₂ − θ₁) + Λ  for θ₁ ≤ θ₂.
+
+Chain inequality. Let leaf i start at node a, reached from s through the inner segments σ_1, …, σ_r with nodes
+s = v_0, …, v_r = a, and H_a := T(s → a). If a sends flow into i at θ, then by Claim 0 the segment σ_k receives flow
+at θ_{k−1} := θ − T(v_{k−1} → a), so it is active there: ℓ_{v_{k−1}}(θ_{k−1}) = T_{σ_k} + ℓ_{v_k}(θ_{k−1}). With (T2),
+ℓ_{v_k}(θ_k) ≤ ℓ_{v_{k−1}}(θ_{k−1}) + (ρ − 1) T_{σ_k} + Λ, and summing (fixed shifts keep null sets null, labels are
+continuous) gives at a last feed time τ of i
+
+  (T3) label_i(τ) ≤ ℓ_a(τ) ≤ ℓ_s(τ − H_a) + (ρ − 1) H_a + d Λ.
+
+Lemma Y_T. Let b ≥ 0, M ≥ max_{[0,b]} V, δ' ≥ M − V(b), and let some leaf j satisfy Ψ_j(b) ≤ K₀. Then
+V(b) ≤ n_L K_{n_L−1} + ḡ T_in (with δ' in place of δ in the K_q). The units are the leaves: I_q := {λ : Ψ_λ(b) > K_q},
+τ the largest last feed time in I_q, attained at i*. (Y1) holds as in Section 8.3, with the inner volume added:
+b − τ ≤ ((n_L − 1) K_q + ḡ T_in + δ')/c_min. For (Y2), put θ₀ := τ − H_{a_{i*}} ≥ 0; by (T1) along the route to j,
+ℓ_s(θ₀) ≤ H + T_j + Ψ_j(θ₀)/c_j + Λ and Ψ_j(θ₀) ≤ Ψ_j(b) + c_j (b − τ + H), so by (T3)
+label_{i*}(τ) ≤ D_L + (ρ + 2) H + (d + 1) Λ + K₀/c_min + (b − τ), and Ψ_{i*}(b) ≤ Ψ_{i*}(τ) ≤ ν̄ label_{i*}(τ) + P ≤ K_{q+1}.
+Hence I_{q+1} ⊆ I_q ∖ {i*}, and after at most n_L − 1 rounds V(b) ≤ n_L K_{n_L−1} + V_in(b).
+
+The record argument of Section 8.3 applies word for word with leaves in place of paths (V' = g − Σ_λ e_λ, and a
+leaf that idles at θ' gives b = θ' − T_j with Ψ_j(b) ≤ K₀). The consequence for fans is the proof of Lemma W.4 with
+Theorem 6 in place of Theorem 3b: the rate into w_j is at most κ_j by Step 1, so R_j is bounded and β ≤ Λ. ∎
+
+Example: a path of bottleneck 1 from s to t beside an edge of capacity 3 from s to a node w, followed by the two
+paths [capacity 1] and [capacity 2, capacity 1] from w to t, with u = κ = 3. The block behind w has minimum cut 2,
+below the capacity 3 of the edge before it, so it is not a fan, but it is a free tree, and its volume is bounded.
+`sim/check_tree.py` simulates this network and random free trees of depth up to 3 exactly from the empty network and
+asserts that inner segments never queue, the chain inequality (T3), the inequality of (Y2) and the bound B_T.

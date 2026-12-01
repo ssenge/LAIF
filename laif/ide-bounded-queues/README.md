@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Setting | Previous result | Our result | Status |
 |---|---|---|---|
-| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5) | Claim |
+| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5), and on free trees, where the paths may branch behind edges of capacity at least κ (Theorem 6) | Claim |
 
 ## Model
 
@@ -66,6 +66,13 @@ construction may be applied recursively. If u = κ, every IDE flow on such a net
 feed each R_j at a rate of at most κ_j, so R_j stays bounded and only shifts the labels the source sees by a bounded
 amount, which the proof of Theorem 3b absorbs.
 
+**Theorem 6 (free trees).** The paths of a fan may branch on the way. In an out-tree of paths from the source in
+which every path that leads to a branching node has bottleneck at least the largest inflow rate (κ for constant
+inflow), those paths never hold a queue and act as fixed delays. With u = κ, the sum of the bottlenecks of the final
+paths, every IDE flow has volume at most an explicit constant, and Theorem 5 holds with such trees in place of the
+paths of a fan. This covers a block of minimum cut below the capacity of the edge before it, for example an edge of
+capacity 3 into two paths with minimum cut 2, beside a path of bottleneck 1, at u = 3.
+
 The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
 ## Proof sketch
@@ -121,16 +128,19 @@ non-negative function that starts at 0 and never increases while positive. Full 
   of each block after a group, the bound κ_j on the rate into w_j, the bound B3b(Λ) on the volume of the paths with Λ
   the largest observed label of a w_j, and B3b for every tight block after a group (`python check_fan.py 1 300 400`;
   the largest ratio of volume to bound is 0.33). The blocks after a group are parallel-path networks.
+- `sim/check_tree.py` simulates the example of Theorem 6 and random free trees of depth up to 3 exactly from the
+  empty network and asserts that the paths before a branching node never queue, the chain inequality of the proof,
+  the inequality that bounds the last-fed path, and the bound of Theorem 6 (`python check_tree.py 1 40 300 3`).
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 5 are written proofs.
+  Theorems 1 to 6 are written proofs.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 5 (with Theorems 1a, 3a, 3b and Lemma W).
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b and Lemma W).
 - `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
-- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py` (Python 3, networkx).
+- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py` (Python 3, networkx).
 
 ## References
 
