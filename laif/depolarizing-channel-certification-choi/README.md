@@ -13,7 +13,7 @@
 
 So for testers that query on halves of maximally entangled states, the copy complexity is Θ̃((d_in^{5/3} d_out + d_in²)/ε²) whenever d_out ≥ d_in ε² (Õ hides factors polylogarithmic in d_in d_out/ε). The last term of Theorem 1 is below the first one exactly in this range. For general non-adaptive inputs the gap between [1] and Theorem 1 shrinks from √d_in to d_in^{1/6}.
 
-**Status.** Claim (written proofs below, not formalized). Scripts in `sim/` check the exact identities and the tail bounds that the proofs use.
+**Status.** Claim (written proofs below). The scalar and counting steps are checked in Lean (`lean/`), and scripts in `sim/` check the exact identities and the tail bounds that the proofs use.
 
 ## Theorem 1 (upper bound)
 
@@ -38,7 +38,7 @@ Let d_out ≥ d_in^{1/3}, ε ≤ 1/4 and d_in large enough. Any tester that rece
 
 **Hard family.** Take W: C^r → C^{d_in} a Haar-random isometry with r = d_in^{1/3}, and G = σ Π(H), where H is a random Hermitian Gaussian matrix on C^r ⊗ C^{d_out}, Π removes the partial trace over the output, and σ = c₁ ε/(√r d_out^{3/2}), c₁ = (3π/8)(1 + δ)/√(1 − 1/d_out²). The Choi state is τ ⊗ τ + (1/d_in)(W ⊗ I) G (W† ⊗ I), conditioned on ‖G‖_1 ≥ rε and ‖G‖_op ≤ 1/d_out. The maximally entangled input on the range of W shows ‖M − D‖_◇ ≥ ‖G‖_1/r ≥ ε.
 
-**Proof sketch.** χ² + 1 is at most a constant times E exp(n d_out d_in^{−1} ⟨G, (O ⊗ I) G′ (O† ⊗ I)⟩), with O = W†W′. Integrating out G′ and then G gives ∏_{a,b} (1 − θ² c_a c_b)^{−d_out²/2}, where c_a are the squared cosines of the principal angles between the two ranges and θ = c₁² n ε²/(r d_in d_out²). This is at most exp(κ s²), with s = Σ c_a and κ = θ² d_out²/(2(1 − θ²)). The principal angles form a Jacobi ensemble, and the Selberg integral gives P(s ≥ u) ≤ exp(−(3/4)(d_in − 2r) u + 3r²). The second moment stays bounded while n ≤ c min(r d_in d_out², √r d_in^{3/2} d_out, d_in² d_out/r)/ε². At r = d_in^{1/3} the last two terms are equal to d_in^{5/3} d_out.
+**Proof sketch.** χ² + 1 is at most a constant times E exp(n d_out d_in^{−1} ⟨G, (O ⊗ I) G′ (O† ⊗ I)⟩), with O = W†W′. Integrating out G′ and then G gives ∏_{a,b} (1 − θ² c_a c_b)^{−d_out²/2}, where c_a are the squared cosines of the principal angles between the two ranges and θ = c₁² n ε²/(r d_in d_out²). This is at most exp(κ s²), with s = Σ c_a and κ = θ² d_out²/(2(1 − θ²)). The principal angles form a Jacobi ensemble with β = d_in − 2r, and the Selberg integral with the integer g = ⌈3β/4⌉ gives P(s ≥ u) ≤ e^{−gu} ∏_{j<r} [(β − g + j)! (β + r + j)!]/[(β + j)! (β − g + r + j)!] ≤ exp(−(3/4)β u + 3r² + 1) once β ≥ 4r². The second moment stays bounded while n ≤ c min(r d_in d_out², √r d_in^{3/2} d_out, d_in² d_out/r)/ε². At r = d_in^{1/3} the last two terms are equal to d_in^{5/3} d_out.
 
 ## Scope
 
@@ -46,6 +46,18 @@ Let d_out ≥ d_in^{1/3}, ε ≤ 1/4 and d_in large enough. Any tester that rece
 - The last term of Theorem 1 comes from the one-sided increment bound in Lemma 3. Exact computations of the Schur-Weyl measure (`sim/capped_exact.py`) suggest that a version of Lemma 3 with capped rows has no such term.
 - The gain over [1] is asymptotic: it needs min(d_in^{1/3}, d_out, (d_out/ε²)^{1/3}) to exceed the polylogarithmic factors.
 - Constants are not optimized, and the tester is not computationally efficient (it scans a net of subspaces).
+
+## Lean
+
+`lean/` (Lean 4 v4.36.0-rc1, Mathlib revision d875a8de) checks the following steps with only the standard axioms (`lean/axioms.txt`), in the module `DepolCert.Basic`.
+
+- `level_card`: a dyadic level with eigenvalues above x/2 and squares summing to at most 1 has √r ≤ 2/x. `frob_F`, `frob_S`: the bounds (F) and (S) of Step 2 of Theorem 1.
+- `min_le_cube`, `bookkeeping`: min(A/r, √r B) ≤ X whenever X³ = AB², so the cheaper test costs at most d_in^{5/3} d_out for every level size r (with d_in = y⁶), and the same lemma gives the last term of Theorem 1. `extra_le_main_iff`: that term is below the first one exactly when d_in ε² ≤ d_out.
+- `freedman_exponent`, `variance_sum`: the threshold x of Lemma 3 satisfies x² ≥ 2t(v + bx), so the Freedman bound is at most e^{−t}, and the conditional variances sum to at most v.
+- `log_mgf_bound`: ∏_{a,b} (1 − θ² c_a c_b)^{−D/2} ≤ exp(κ s²) with κ = Dθ²/(2(1 − θ²)), for c_a ∈ [0, 1] and θ² < 1. `factorial_ratio`, `selberg_ratio`: the ratio of Selberg normalizations is at most exp(g r²/(β − g + 1)) for integers 0 ≤ g ≤ β. `tail_constants`: with g ≤ 3β/4 + 1 and β ≥ 4r² this is at most exp(3r² + 1). `lb_balance`: the three constraints of Theorem 2 at r = d_in^{1/3}.
+- Non-vacuity: `min_le_cube_tight` (equality at the balancing point), `freedman_content` (with x = m√t the inequality fails), `selberg_content` (for β = g = r = 1 the ratio is 2, above exp(1/2)), `tail_constants_sat` and `frob_F_sat` (hypotheses satisfiable, with the conclusion within a factor 1.02, respectively equal).
+
+Not formalized: the operator steps (Hölder, off-diagonal blocks, the net and the quantum OR lemma [2]), the martingale and concentration arguments of Lemma 3, the Gaussian and Jacobi ensemble integrals of Theorem 2 and the Selberg integral itself.
 
 ## Simulations
 

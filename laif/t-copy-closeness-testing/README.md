@@ -12,7 +12,7 @@
 
 For d < t < min(d², d/ε²) the gain over the best previous bound is a factor min(√(t/d), 1/(√t ε²)), which tends to √d as t approaches d² when ε ≤ d^{−3/4}. In the small-ε range of the lower bound of [1] (ε ≤ 1/(d² t^{3/2})) the gain is √(t/d). Since closeness testing is at least as hard as mixedness testing, Theorem 1 matches the best known bound for mixedness testing, up to logarithmic factors.
 
-**Status.** Claim (written proof below, not formalized). The script in `sim/` checks the deterministic inequalities of the proof on random instances.
+**Status.** Claim (written proof below). The scalar and counting steps are checked in Lean (`lean/`), and the script in `sim/` checks the deterministic inequalities of the proof on random instances.
 
 ## Theorem 1
 
@@ -52,6 +52,19 @@ So each pair costs O(max(d²/√t, d)/δ²) copies, and with δ ≥ ε/(J + 1)²
 - The bound is worst case. [1] also asks for instance-optimal bounds for closeness testing, which this folder does not give.
 - The tester has one adaptive step: the bucket projectors depend on the outcome of the first measurement. The previous bounds in the table are for fixed measurements, and the lower bounds of [1] are for fixed or private t-copy measurements, so they show optimality only within that model.
 - Logarithmic factors and constants are not optimized.
+
+## Lean
+
+`lean/` (Lean 4 v4.36.0-rc1, Mathlib revision d875a8de) checks the following steps with only the standard axioms (`lean/axioms.txt`), in the module `CloseTest.Basic`.
+
+- `bucket_card`, `bucket_sq`, `bucket_frob`: a bucket of level λ with mass m has D λ ≤ 2m, and r ‖σ̂_aa‖_2 ≤ 2 √D m for r ≤ D (with the eigenvalues of σ̂ as input). `last_bucket_frob`: the last bucket gives D_J^{3/2} λ_J.
+- `pair_bound`, `pair_bound_final`: the inequality of Step 3 and its final form √D_U r ‖P_U σ P_U‖_2 ≤ (3 + √C) d²/s, with s = √n₀, from e² n₀ ≤ C d, λ_J ≤ 1/s and s ≤ d.
+- `rank_frob`: ‖X‖_1² ≤ r ‖X‖_2² for r singular values. `inner_le_purity`: ⟨ρ, σ⟩ ≤ ‖σ‖ (‖σ‖ + ‖ρ − σ‖) in any real inner product space. `geo_mean_le_max`: the extra term of Lemma A.
+- `weights_witness`, `weights_ratio`, `not_skipped`: the weight test of Step 2.
+- `regimes`, `small_t`: the case split of the remaining cases.
+- Non-vacuity: `pair_bound_final_sat` gives numbers that satisfy all hypotheses of `pair_bound_final` with the left side at least 1/8 of the right side, `regimes_both` shows that both cases of `regimes` occur, and `weights_sat` that the weight conditions hold together.
+
+Not formalized: Lemma A itself (the variance bound of [1, Lemma 4.8] and Chebyshev's inequality), the error bound of [3, Theorem 1.2], the operator steps (projections, conditional states, trace norms of blocks) and the probability bookkeeping.
 
 ## Simulations
 
