@@ -283,10 +283,59 @@ Examples (these four primes occur in NTRU-HPS and NTRU-HRSS parameter sets):
 | 821 | Φ_821 | 2·5·41 | 41 |
 | Fermat primes 5, 17, 257, 65537 | Φ_p | 2, 2³, 2⁷, 2¹⁵ | 2 |
 
+### List decoding for every γ > 1
+
+Part (a) of [1, Theorem B] for γ ≤ 2 descends from Z[ζ_c] to Z through module lattices of small rank ([1, Construction 11.13]). In [1] the descent uses the subrings of index 2 spanned by subsets of the orthonormal basis (ζ^i). For other conductors the chain of cyclotomic subrings along the divisors of c takes their place; the relative degrees are at most P(c), and the subrings, which are not orthonormal, cost a factor ν_c^{1/J} in the decoding radius.
+
+**Notation.** Let c ≥ 3, n = φ(c), r = P(c), R = Z[ζ_c] with the norm of the Setting, and ν_d = (rd_{Q(ζ_d)}/φ(d))^{1/2} for d ≥ 1 (ν_1 = ν_2 = 1). Choose d_t = c and d_{i−1} = d_i/p_i with p_i a prime dividing d_i, down to d_0 ∈ {1, 2}, put R_i = Z[ζ_{d_i}] ⊆ R and ζ_i = ζ^{c/d_i}, so that R_0 = Z. The numbers v_J are those of [1, Lemma 11.12], v_J^J = J^{1/2}(1 + 1/J)^{(J+1)/2}.
+
+**Lemma 19 (cyclotomic subrings).**
+
+(a) R_i is a direct summand of R. With the norm of R it is the module lattice Z[ζ_{d_i}] of conductor d_i with the norm of the Setting, of normalized determinant ν_{d_i}, and ν_{d_i} ≥ ν_c.
+
+(b) The degree [Q(ζ_{d_i}) : Q(ζ_{d_{i−1}})] is p_i or p_i − 1, at most r.
+
+(c) If (Y, ζ) is a module lattice of conductor c and rank k, then (Y, ζ_i) is a module lattice of conductor d_i and rank k n/φ(d_i), with the same canonical filtration.
+
+*Proof.* (a) Z[ζ_c] = Z[ζ_{d_i}][ζ_c], and the minimal polynomial of ζ_c over Q(ζ_{d_i}) has coefficients in Z[ζ_{d_i}]; so 1, ζ_c, ..., ζ_c^{e−1}, e = n/φ(d_i), is a basis of R over R_i, and R_i is a direct summand. Every embedding of Q(ζ_{d_i}) has e extensions to K, so the norm of R restricts to (1/φ(d_i)) Σ_τ |τ(x)|², the norm of the Setting for d_i, and nd(R_i) = ν_{d_i} (Theorem 3(b)). By the discriminant formula of Lemma 12, ν_d^{−2} = ∏_{p | d} (1 − 1/p) p^{1/(p−1)}. Each factor is at least 1, with equality for p = 2, because (1 + 1/(p − 1))^{p−1} < e ≤ p for p ≥ 3; the primes dividing d_i divide c, so ν_{d_i} ≥ ν_c. (b) φ(d_i)/φ(d_{i−1}) is p_i if p_i divides d_{i−1}, and p_i − 1 otherwise. (c) ζ_i is an isometry, and its eigenvalues are the (c/d_i)-th powers of primitive c-th roots of unity, which are primitive d_i-th roots of unity. The canonical filtration is defined by the Euclidean lattice alone. ∎
+
+**Theorem 20 (list decoding for every γ > 1).** Assume (Sampler). Let c ≥ 3, γ > 1 rational, and J the least integer with v_J < γ ν_c^{1/J}. Then part (a) of [1, Theorem B] holds for module lattices Λ of conductor c and rank k: a number ϱ ≥ ndmin(Λ)/γ with ϱ² ∈ Q and the list of all x ∈ Λ with ‖t − x‖ ≤ ϱ are computed, the list has at most (1 + 2/v_J)^{J−1} elements, and the bounds are those of Theorem 3 with m* formed with
+
+k* = max{k + 1, (J − 1) r + 1}.
+
+Moreover J ≤ max{J_1(γ^{1/2}), ⌈2 ln(1/ν_c)/ln γ⌉}, where J_1(x) is the least J with v_J < x (bounded in [1, Lemma 11.12(d)] for x ≤ 2), and ln(1/ν_c) ≤ 0.112 ω(c) by Lemma 12. For γ ν_c > 2, J = 1 and this is the case of Theorem 3(b). The same holds for Module-LWE: Theorem 10 holds for every rational γ0 > 1, with J the least integer with v_J < γ0 ν_c^{1/J} and k* = max{k + 1, (J − 1) r + 1}; for c = 2^a·m' with a ≥ 2 it holds with Theorem 1 and the J of [1, Theorem C].
+
+*Proof.* Construction 11.13 of [1] is applied with the chain R_t ⊃ R_{t−1} ⊃ ... ⊃ R_0 = Z in place of the chain R_h of [1, Definition 11.9], X^{(i)} = z^{−1}(R_i) = (Λ × 0) + R_i (t, 1), and (Z, ζ_i) as the query at level i.
+
+Step 1 of the proof of [1, Theorem 11.14] holds verbatim: the terms of the canonical filtration of the Euclidean lattice Z are ζ_i-stable, hence R_i-submodules, and they contain every vector of norm at most λ. In [1, Lemma 11.10], (a) is unchanged, (b) holds by Lemma 19(a), and in (c) the quotient X^{(i)}/Λ is R_i with the norm w‖·‖, of normalized determinant w ν_{d_i}.
+
+Step 2: (11.3) for X^{(i)}, Λ and F gives nd(D)^j w ν_{d_i} ≤ λ^{j+1} for the rank j of D = F ∩ Λ over R_i. For j ≥ J, [1, Lemma 11.12(c)] gives nd(D)^j ≤ (v_J ϱ)^j/ν_{d_i} ≤ (v_J ϱ)^j/ν_c, so nd(D) ≤ v_J ν_c^{−1/J} ϱ. A returned sublattice therefore has nd(W) ≤ v_J ν_c^{−1/J} ϱ, and none is returned if v_J ν_c^{−1/J} ϱ < ndmin(Λ).
+
+Step 3: if D has rank at most J − 1 over R_i, it has rank at most (J − 1) r over R_{i−1} by Lemma 19(b), and F ∩ z^{−1}(R_{i−1}) has rank at most (J − 1) r + 1 over R_{i−1}. It is a module lattice of conductor d_{i−1} by Lemma 19(c); the queries are answered by Theorem 3 for the conductor d_{i−1}, whose largest prime factor is at most r, and for d_{i−1} ≤ 2 by [1, Theorem A] for ring degree one. The lattices D and F ∩ z^{−1}(R_{i−1}) are the kernels on F of z and of the map F → R_i/R_{i−1} induced by z. As Tr(x ȳ) ∈ Z for x, y ∈ R, nR is integral, so the sublattices of R_i, and of the orthogonal projection of R_i along R_{i−1} ⊗ R, have determinants at least 2^{−n^C}; with this in place of the bound 1 for orthonormal lattices, the bit lengths stay polynomial.
+
+Steps 4 and 5 hold verbatim: the last level is the embedding lattice over Z, and if v_J ν_c^{−1/J} ϱ < ndmin(Λ), the points of the list have mutual distances at least λ_1(Λ) ≥ ndmin(Λ) > v_J ϱ, which gives the bound (1 + 2/v_J)^{J−1}.
+
+In [1, Corollary 11.17], J is computed by comparing the rational numbers v_j^{2jn} and γ^{2jn} |Δ_K|/n^n, the n-th powers of v_j^{2j} and γ^{2j} ν_c², for j = 1, 2, ... Their difference at j = J is a nonzero rational number of polynomial bit length, so ln(γ ν_c^{1/J}/v_J) ≥ 2^{−(Jnβ)^C}, and a number ϱ with ndmin(Λ)/γ ≤ ϱ < ndmin(Λ) ν_c^{1/J}/v_J and ϱ² ∈ Q of at most (Jnβ)^C bits is computed from an approximation of ndmin(Λ). The chain has at most log₂ c levels, so there are at most 2 + log₂ c queries, of ranks at most k*, and J + 1 ≤ 2k* ≤ ln m*.
+
+For the bound on J: if J' ≥ J_1(γ^{1/2}) and J' ≥ 2 ln(1/ν_c)/ln γ, then v_{J'} < γ^{1/2} and ν_c^{−1/J'} ≤ γ^{1/2}, so v_{J'} ν_c^{−1/J'} < γ.
+
+For Module-LWE the proof of Theorem 10(a) uses the decoder only through [1, Corollary 12.2 and Theorem 11.14], which hold in the form above with v_J ν_c^{−1/J} in place of v_J; as v_J ν_c^{−1/J} ϱ < γ0 ϱ, a returned sublattice has nd(W) ≤ γ0 ϱ, and the list is returned when ndmin(Λ_A^ω) > γ0 ϱ. ∎
+
+For fixed γ, J is O(ω(c)) = O(log n/log log n), so k* and the bounds stay quasi-polynomial in n when k + P(c) ≤ log^{O(1)} n. Values from sim/listdec_constants.py: for γ = 3/2, J = 3 for c = 9 and J = 4 for c = 15 (lists of at most 5.6 and 14.9 points); for γ = 2, J = 2 for both.
+
+**Changes to the proof of [1] for part (a) of Theorem B.**
+
+1. [1, Definition 11.9]: the chain of cyclotomic subrings R_i = Z[ζ_{d_i}] along the divisors of c, with ζ_i = ζ^{c/d_i}, in place of the subrings of index 2.
+2. [1, Lemma 11.10(b), (c)]: R_i is a direct summand of R (Lemma 19(a)); nd(X^{(i)}/Λ) = w ν_{d_i}.
+3. [1, Theorem 11.14(a)]: nd(W) ≤ v_J ν_c^{−1/J} ϱ, and the list is returned if v_J ν_c^{−1/J} ϱ < ndmin(Λ).
+4. [1, Theorem 11.14(b)]: queries of conductor d_i and rank at most (J − 1) r + 1; the integrality of nR replaces the orthonormal bases in the bound for the bit lengths.
+5. [1, Corollary 11.17]: J is the least integer with v_J < γ ν_c^{1/J}, computed with n-th powers.
+6. [1, Theorem C(a)]: the same J, with γ0 in place of γ.
+
 ## Scope
 
 - Theorem 1 covers Theorems A and B of [1], and Theorems 10 and 11 extend Theorems C and D of [1] to the conductors 2^a·m. The uniform matrix of Module-LWE is taken over Z[ζ_c]/(q) itself, and only the computation of canonical filtrations goes through the power-of-two subring.
-- Theorem 3 covers Theorems A and B of [1], the latter in parts (b) to (d) and in part (a) for γ ν_c > 2, with the factors of Theorem 3(b), and Theorems 10 and 11 cover Theorems C and D of [1] for these conductors, Module-LWE with γ0 ν_c > 2 (a single solution). Part (a) of [1, Theorem B] for 1 < γ ≤ 2/ν_c (for γ ≤ 2, [1, Corollary 11.17] uses the chain of subrings of index 2), and with it the list decoding of Module-LWE for 1 < γ0 ≤ 2/ν_c, are not covered for these conductors. The noise of Module-LWE is measured by the coefficients in the power basis, with the factor τ_c/ν_c ≤ √3·2^{ω(c)}; the parameter families of ML-KEM and ML-DSA in [1, Section 12.5] are not restated. Theorems 15 and 18 give the same statements, with the same conditions on ν_p, for prime conductors p, with r = P((p − 1)/2). The bounds grow with P(c), or with P(p − 1) for prime conductors, and are quasi-polynomial only when this number is at most polylogarithmic; for composite conductors with a large prime factor and for primes p such as 509 and 821, where p − 1 has a large prime factor, they are not quasi-polynomial. Non-cyclotomic rings such as Z[x]/(x^p − x − 1) are not covered.
+- Theorem 3 covers Theorems A and B of [1], with the factors of Theorem 3(b), and Theorems 10 and 11 cover Theorems C and D of [1] for these conductors. Part (a) of [1, Theorem B] and the list decoding of Module-LWE hold for every γ > 1 and γ0 > 1 by Theorem 20, with J the least integer with v_J < γ ν_c^{1/J}; for γ ν_c > 2 (γ0 ν_c > 2 for Module-LWE) the list has a single element. The noise of Module-LWE is measured by the coefficients in the power basis, with the factor τ_c/ν_c ≤ √3·2^{ω(c)}; the parameter families of ML-KEM and ML-DSA in [1, Section 12.5] are not restated. Theorems 15 and 18 give the statements of Theorems 3, 10 and 11 for prime conductors p with r = P((p − 1)/2), with the same conditions on ν_p, for γ ν_p > 2 and γ0 ν_p > 2. For prime conductors and 1 < γ ≤ 2/ν_p, Theorem 20 applies with r = p, since the only cyclotomic subring of Z[ζ_p] is Z. The bounds grow with P(c), or with P(p − 1) for prime conductors, and are quasi-polynomial only when this number is at most polylogarithmic; for composite conductors with a large prime factor and for primes p such as 509 and 821, where p − 1 has a large prime factor, they are not quasi-polynomial. Non-cyclotomic rings such as Z[x]/(x^p − x − 1) are not covered.
 - The results are asymptotic statements about families of rings and ranks: the bounds are quasi-polynomial in n exactly when k + r ≤ log^{O(1)} n (for Theorem 1, when k·φ(m) ≤ log^{O(1)} n), with constants that are not made explicit. Like the algorithms of [1], they make no practical claim for any fixed ring or parameter set; for instance Z[x]/(Φ_701) is one member of the family of primes p with P((p − 1)/2) ≤ log^{O(1)} p, and Proposition 2 shows the scale of the work at fixed parameters. To our knowledge it is not known whether infinitely many primes p have P((p − 1)/2) ≤ log^{O(1)} p, whereas the composite conductors of Theorem 3 contain infinite families such as the powers of 3; Theorem 15 bounds the number of steps for every prime p in terms of r.
 - The approximation factors are stated for the Euclidean norm of [1, Definition 9.3], that is, the canonical norm divided by √n.
 
@@ -299,8 +348,9 @@ Examples (these four primes occur in NTRU-HPS and NTRU-HRSS parameter sets):
 - [sim/embedding_constant.py](sim/embedding_constant.py): for c = 3, the normalized determinant w ν_c of the quotient of the embedding lattice, and a lattice Λ, target and radius ϱ with 2ϱ < ndmin(Λ) for which the decoder returns a sublattice D with nd(D) ≤ 2ϱ/ν_c, so that the condition 2ϱ < ν_c ndmin(Λ) of Theorem 3(b) is needed (asserts).
 - [sim/modulus_instances.py](sim/modulus_instances.py): primes q that satisfy both conditions of Theorem 10(d) for d = m = 2 and σ = B = 1, with q ≤ 2^n and a failure bound below 1, for c = 3^9, 3^12, 9·2^12 and 15·2^12; the ratio τ_c/ν_c is the same along each family (asserts).
 - [sim/prime_tower_check.py](sim/prime_tower_check.py): for p = 31, 61 and 101 and every subfield of Q(ζ_p)^+, it checks the trace form pI − fJ of the periods, their discriminant p^{N_F−1}, the dual basis (η_i − f)/p, integral structure constants, |η_i| ≤ f, the values of c_F and the ratio bound of Lemma 16(d), and that (p, η_0 − f) has index p. It checks Lemma 17 on the steps of degree 2, 3 and 5 of chains in fields of degree at most 30, with forms T' that mix the places above v', the bounds of Lemma 4(c) and (d) for rank one and F' = Q on LLL prefixes of Res L and of its dual (degree at most 30), Lemma 8 for degree at most 5, the chain and ratio bounds for p = 701, and the constants of Theorem 18 for p = 31, 61, 101 and 701 (asserts).
+- [sim/listdec_constants.py](sim/listdec_constants.py): ν_d ≥ ν_c for all divisors d of c ≤ 400, the normalized determinant ν_d of Z[ζ_d] in the norm of Z[ζ_c] for 8 conductors, the degrees of the chain for all c ≤ 400, the exact computation of J with rational n-th powers against floating point and the bound on J for 7 conductors and 5 values of γ, and c_F > 1 for the real subfields of degree greater than one of Q(ζ_p), p = 31, 61, 101 and 701 (asserts).
 
-**Not formalized:** Lemma 1, Theorem 1, Proposition 2, Theorem 3, Lemmas 4 to 9, Theorems 10 and 11, Lemmas 12 to 14, Theorem 15, Lemmas 16 and 17 and Theorem 18 are Claims. Theorems 1, 3, 10, 11, 15 and 18 inherit all hypotheses and bounds of [1, Theorems A to D].
+**Not formalized:** Lemma 1, Theorem 1, Proposition 2, Theorem 3, Lemmas 4 to 9, Theorems 10 and 11, Lemmas 12 to 14, Theorem 15, Lemmas 16 and 17, Theorem 18, Lemma 19 and Theorem 20 are Claims. Theorems 1, 3, 10, 11, 15, 18 and 20 inherit all hypotheses and bounds of [1, Theorems A to D].
 
 ## References
 
