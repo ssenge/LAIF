@@ -13,7 +13,7 @@ possible up to constant factors in a wide range of r.
 | Neurons for all r-sparse m-Markovian functions of d spike trains | O(d m² + r) [1, Thm 3.6] | O(d m² + m d log(2r) + √r) (Corollary 2) | Claim |
 | Non-zero weights for the same class | O(d m² r) [1, Thm 3.6] | O(d m² + r + m d √r + m² d² log(2r)) (Corollary 2) | Claim |
 | Neurons for a Boolean function with r ones on n inputs | O(n + r), four layers [1, Lemma 6.2] | at most 28√r + (3n + 1)(log₂ r + 1) + 4n + 5, six layers (Theorem 1) | Claim, checked by script |
-| Lower bound on the weights, for r ≤ (2^d − 1)^(m/2) | r / (5 m d) [1, Thm 3.7] | r / 13, and more than √(2r/13) neurons at depth 3 or more (Proposition 3, using [1, Thm 6.5]) | Claim |
+| Lower bound on the weight budget s of the architecture, for r ≤ (2^d − 1)^(m/2) | r / (5 m d) [1, Thm 3.7] | r / 13, and more than √(2r/13) neurons at depth 3 or more (Proposition 3, using [1, Thm 6.5]) | Claim |
 
 In [1] the belief is stated that more intricate connectivity allows fewer neurons, and that the
 lower bound leaves room down to the order of √(r / (d m)). Corollary 2 and Proposition 3 together
@@ -171,8 +171,11 @@ The columns n + r and n r are the orders of the previous bounds without their co
 ## Scope
 
 - Theorem 1 counts the neurons outside the input layer; the O-bounds hold with or without the
-  inputs. For m and d fixed the lower bound of r / (13 (d + 1)) neurons at depth at most 2 exceeds
-  √r, so the range above holds at every depth.
+  inputs. In the range above, the lower bound of r / (13 (d + 1)) neurons at depth at most 2 is at
+  least (4/39)√r, so the neuron count Θ(√r) holds at every depth.
+- Proposition 3 bounds the weight budget s of a fixed architecture under the condition
+  s ≥ Σ_ℓ max(p_{ℓ−1}, p_ℓ) of [1, Thm 6.5]. For r ≤ 13 Σ_ℓ max(p_{ℓ−1}, p_ℓ) it says no more than
+  this condition.
 - The gain is asymptotic in r. For small r the network of [1, Lemma 6.2] is smaller, and it has
   four layers where Theorem 1 uses six.
 - The weights are integers of up to n + log₂ r + O(1) bits. The construction of [1] uses small
