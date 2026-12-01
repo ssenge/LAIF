@@ -136,7 +136,23 @@ Under Hypothesis 9, for every ε > 0, Klee's measure problem in R^d with N boxes
 
 - [sim/klee_followup.py](sim/klee_followup.py) evaluates the recurrence of Theorem 7 with h chosen per level for 4 ≤ d ≤ 7 and n up to 2^{4096} and asserts that the overhead over n^{max(1, d/4)} is at most 2^{K_d √log n} with K_d not growing in n, while a constant h leaves a factor n^ε. It checks the reduction of Proposition 8 by brute force on random formulas (K = 4, thresholds at and above the optimum), and for the prefix covering designs (d, d + 1, 3), d = 3, 4, that the number of uncovered unit cells equals the number of K-hypercliques on random hypergraphs (Proposition 9).
 
-**Not formalized:** Theorems 1, 3, 5 and 7, Lemma 2, Remark 4 and Propositions 6, 8 and 9 are Claims.
+## Lean
+
+The library `KleeCoverage` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) uses only the axioms propext, Classical.choice and Quot.sound (`lean/axioms.txt`).
+
+- Theorem 1: boxes are half-open integer boxes in rank space in any dimension `d`, and `Reach` is any sequence of slab eliminations. `inv_elim` and `reach_inv` keep the invariant that every base cell outside the alive product is covered. `closure_unique` (with `terminal_sub_reach`) shows that the result does not depend on the order of the eliminations, `covered_iff_closure` and `covered_of_empty` give the two outcomes, and `coversDim_iff_minmax` is the test lo_k ≤ L_k, hi_k ≥ R_k + 1. For the gluing map P_k, `mem_glue`, `gcell_surj` and `glue_covered_iff` show that coverage is preserved, `slab_closure_correct` combines the steps, and `no_slab_left` shows that in a terminal state every glued box that is a slab is empty.
+- Lemma 2: `rename_axis1` and `rename_other` give the factors h^{(d−2)/d} and h^{−2/d} of the cyclic renaming, and `create_bound_sum` gives w(a^{(k)}) ≤ w(a)/h^{2/d} for every piece whose faces orthogonal to axis 1 weigh at most W/h. `faceWt_ge_one`, `card_le_weight`, `faceWt_le_sq`, `face_count` and `weight_le_init` give |a| ≤ w(a) ≤ 2d(d − 1)h²n.
+- Theorem 3: `alpha_eq`, `alpha_lt_one` and `alpha_le` give α(h) = d/4 + (d/2)·log c/log h and its two bounds. `rec_unroll`, `rec_linear` and `rec_super` solve T(k + 1) ≤ a·T(k) + B·m^{k+1} on the levels ℓ = m^k: O(ℓ) for a < m and O(ℓ^{log a/log m}) for a > m.
+- Theorem 7: `budget_log_step` gives log ℓ' ≤ log ℓ − (2/d)√(log ℓ) + 1, and `sqrt_drop`, `depth_bound` and `depth_count` bound the first phase by 2d√(log ℓ_0) levels. `budget_prod` and `prod_sqrt_bound` give ∏_{j<i} √h_j ≤ (2^i ℓ_0/ℓ_i)^{d/4}, `level_cost` bounds the cost of a level for d ≥ 4, `overhead_shape` gives q^D ≤ 2^{log q·(a√L + b)} for D ≤ a√L + b, and `weight_base_mono` is the change of base.
+- Remark 4: `heavy_face` gives the weight h^{2−1/d}, `kappa_ge` forces κ ≥ h^{2−1/d}, and `shrink_lt_one` shows h^{2/d}/κ < 1 for d ≥ 2 and h > 1. For the repair, `child_budget` passes w ≤ ℓ to the child budget ⌈ℓ/m⌉, and `budget_lt` shows ⌈ℓ/m⌉ < ℓ for m > 1 and ℓ > m/(m − 1).
+- Theorem 5: `covered_iff_surjective` shows in ℝ^d that the base box is covered if and only if f is surjective, and `coverage_query_lb` derives Ω(N) box queries.
+- Assuming: `SurjectivityLB`, the Ω(n) quantum query bound for Surjectivity of [4], and `SimulationPrinciple`, the simulation of one query to σ ∘ f by two queries to f, both as hypotheses of `coverage_query_lb`.
+- Non-vacuity:
+  - `example_reach` runs an elimination into a terminal state with an empty alive set, and `example_covered` and `example_not_covered` give a covered and an uncovered instance.
+  - `embed_example` and `embed_example_covered` give an uncovered and a covered embedded instance.
+  - `query_hyps_satisfiable` shows that the two query hypotheses hold together.
+
+**Not formalized:** Theorems 1, 3, 5 and 7, Lemma 2, Remark 4 and Propositions 6, 8 and 9 are Claims. Lean checks the correctness of the slab closure and the arithmetic listed above. On paper only: the pointer algorithm and its time O(d(n + ΣG_k)), the conversion to rank space, the geometry of the create step (the greedy cut, and that clipping, slab elimination and gluing only delete faces), the framework of Theorem 23 of [1] and the assembly of the time bounds, the initial budget and the memory bound of Theorem 7, the transfer of Theorem 5 to Klee's measure problem, and Propositions 6, 8 and 9.
 
 ## References
 
