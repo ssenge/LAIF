@@ -66,6 +66,18 @@ The outcome law is the product of the k laws above, each on m < 2n values, so it
 
 **Corollary 4.** By Theorem 1 with b − a ≥ 1/poly(N), M = O(log N) and the other bounds polynomial, GAP-PQCO is decided in quantum time N^{O(log N)}; the grid points can be rounded to rational points of polynomial bit length at an extra error that the slope bound absorbs, as in [1]. Composing with a polynomial-time reduction from an NP-complete problem gives quantum algorithms of time 2^{O(log² n)} for it.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`).
+
+- `grid_spacing`, `grid_error`: δ = 2π/⌈6πM‖O‖Λ/(b − a)⌉ ≤ (b − a)/(3M‖O‖Λ), and then ‖O‖MΛδ/2 ≤ (b − a)/6 (Theorem 1).
+- `no_clique_bad`: if a graph on n vertices has no k-clique, k ≥ 2, then every tuple (u_1, …, u_k) of outcomes has a bad pair, so the observable is at least 1/C(k, 2) on every outcome (Theorem 2).
+- `clique_good`: on the tuple of a k-clique no pair is bad, so the observable vanishes there.
+- `params_le_log`, `gap_bound`: 2^k ≤ N gives k ≤ log₂ N and C(k, 2) ≤ (log₂ N)²/2, the padding step.
+- Non-vacuity: `empty_no_clique` shows that the graph without edges on two vertices meets the hypothesis of `no_clique_bad`, and `complete_good` that on the complete graph a tuple without bad pairs exists, so the hypothesis is needed.
+
+Not formalized: the circuit and its outcome law, the slope and periodicity of f, and the complexity statements of Corollaries 3 and 4.
+
 ## Scope
 
 - Theorem 1 is the plain grid search and needs no structure beyond the slope bound and periodicity; the approximation scheme of [1] has the same exponential dependence on M through the size of its relaxation.
