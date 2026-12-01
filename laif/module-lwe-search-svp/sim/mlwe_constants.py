@@ -413,4 +413,76 @@ for _ in range(50):
     A_ = (Bt[0] + 1j * Bt[1]) * ui
     assert np.allclose(A_ / (lam[-1] * tc), ui)
 assert (1 / 16 + 2 / 160) / (1 / 2 - 1 / 160) < 1 / 4
+
+# 11. Theorem 7 and Lemma 8 (decision Module-LWE).
+# (a) smoothing at the end of the hybrid chain: sum over w in R \ 0 of exp(-pi T ||w||^2) <= eps_u for
+#     pi T = 2(N ln 5 + ln(1/eps_u) + 1), on a box of coefficient vectors and by the packing bound;
+# (b) Galois automorphisms are isometries with integer matrices, permute the slots, and for prime
+#     q = 1 mod c act simply transitively on the N roots of Phi_c mod q (the primes above q);
+# (c) in CRT coordinates, v uniform in prod_{u != j} q_u times x not in q_j is uniform mod q_j, 0 elsewhere;
+# (d) constants of Lemma 8.
+def phi_c_roots_mod(c, q):
+    x = sympy.symbols('x')
+    f = sympy.Poly(sympy.cyclotomic_poly(c, x), x, modulus=q)
+    return sorted(r for r in range(q) if f.eval(r) % q == 0)
+
+for c, q in ((3, 7), (5, 11), (8, 17), (12, 13)):
+    N, Mz, G, P, Mconj, M, sig, reps = conductor_setup(c)
+    eps_u = 1e-3
+    T = (2 / math.pi) * (N * math.log(5) + math.log(1 / eps_u) + 1)
+    Bx = 6
+    W = np.array(list(np.ndindex(*([2 * Bx + 1] * N))), dtype=float) - Bx
+    W = W[np.any(W != 0, axis=1)]
+    nr = np.einsum('ti,ij,tj->t', W, G, W)
+    assert nr.min() >= 1 - 1e-9                                   # ||w|| >= 1 on R \ 0
+    assert np.sum(np.exp(-math.pi * T * nr)) <= eps_u
+    L = math.log(1 / eps_u)                                       # packing bound: sum_j (5 2^j)^N e^{-pi T 4^j}
+    assert sum(math.exp(N * (math.log(5) + j * math.log(2)) - math.pi * T * 4 ** j) for j in range(40)) <= math.exp(-L)
+    units = [g for g in range(1, c) if math.gcd(g, c) == 1]
+    slot = lambda g: min(g % c, (-g) % c)
+    A = 0
+    for t in units:
+        Tm = np.stack([np.linalg.matrix_power(Mz, (t * a) % c)[:, 0] for a in range(N)], axis=1)
+        assert np.allclose(Tm, np.round(Tm)) and np.allclose(Tm.T @ G @ Tm, G)
+        assert sorted(slot(t * g) for g in reps) == sorted(reps)  # permutes the slots
+        A = max(A, np.abs(np.round(Tm)).sum(axis=0).max())
+    assert A >= 1 and math.log2(A) <= c * (N + 2)
+    assert q % c == 1 and sympy.isprime(q)
+    rts = phi_c_roots_mod(c, q)
+    assert len(rts) == N                                          # q splits completely
+    for w0 in rts:                                                # sigma_t: (q, zeta - w) -> (q, zeta - w^{1/t})
+        assert sorted(pow(w0, pow(t, -1, c), q) for t in units) == rts
+    V = np.array([[pow(w0, i, q) for i in range(N)] for w0 in rts], dtype=np.int64) % q
+    assert sympy.Matrix(V.tolist()).det() % q != 0               # R_q = F_q^N by evaluation at the roots
+    j = 0
+    xs = rng.integers(0, q, N); xs[j] = rng.integers(1, q)        # x not in q_j
+    prods = []
+    for _ in range(4000):
+        v = np.zeros(N, dtype=np.int64); v[j] = rng.integers(0, q)  # v in prod_{u != j} q_u, uniform mod q_j
+        prods.append((v * xs) % q)
+    prods = np.array(prods)
+    assert np.all(prods[:, 1:] == 0)
+    cnt = np.bincount(prods[:, j], minlength=q)
+    assert cnt.min() > 4000 / q * 0.6 and cnt.max() < 4000 / q * 1.4
+
+for N, k, q, m, delta in ((2, 1, 7, 10, 0.5), (256, 3, 7681, 1000, 0.01), (1024, 4, 12289, 10**5, 1e-4)):
+    eta = delta / (16 * N)
+    Tcalls = math.ceil(128 * N ** 2 * delta ** -2 * math.log(16 * N * k * q))
+    beta = 2 * math.exp(-2 * Tcalls * eta ** 2)
+    assert beta <= (1 + 1e-9) / (8 * N * k * q)                  # equality up to the ceiling
+    assert (N + 1 + N * k * q) * beta <= 0.25                     # success >= 3/4
+    chain = 0.975 * delta / N                                     # delta - m eps_u/2 with eps_u = delta/(20 m)
+    eta1 = eta + delta / (100 * N)                                # estimate plus sampling or truncation error
+    sel = chain - 2 * eta1                                        # estimated gap at i0
+    gam = sel - 2 * eta1                                          # true gap at i0
+    assert gam >= 0.685 * delta / N - 1e-15
+    err = 2 * eta1                                                # |p_g - v_0| for the right guess
+    assert err <= 0.145 * delta / N + 1e-15 and gam - err > err
+    M = m * N * k * q * Tcalls
+    assert M >= 20 * m / delta                                    # ln(1/eps) >= ln(20 m / delta)
+    # alpha^2 q^2 >= C^2 n kappa^2 (M_1 N)^{1/2} >= 4 N ln(20 m/delta) >= (2/pi)(N ln 5 + ln(20 m/delta) + 1)
+    assert ((M + 1) * N) ** 0.25 <= 4 * N * (m * k * q * math.log(16 * N * k * q)) ** 0.25 * delta ** -0.5
+    Lm = math.log(20 * m / delta)
+    assert 4 * N * Lm >= (2 / math.pi) * (N * math.log(5) + Lm + 1)
+
 print("mlwe_constants: all asserts passed")
