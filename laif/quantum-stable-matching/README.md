@@ -1,6 +1,6 @@
 # Quantum query complexity of stable matching
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 An instance of the stable marriage problem has n men and n women, and every agent ranks all agents of the other side in a strict order (its list). A matching is stable if no man m and woman w prefer each other to their partners; such a pair is a blocking pair. Deferred acceptance [3] finds a stable matching with at most n² proposals, and Θ(n²) queries are necessary classically: for deterministic algorithms in [1], and for randomized algorithms and communication protocols in [2]. To our knowledge, no quantum query bounds for this problem have been stated.
 

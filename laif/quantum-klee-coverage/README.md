@@ -1,6 +1,6 @@
 # Quantum time complexity of Klee's coverage
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 Klee's coverage problem asks, for n axis-parallel boxes B_1, ..., B_n in R^d and a base box Γ, whether Γ ⊆ B_1 ∪ ... ∪ B_n. It is the decision version of Klee's measure problem [6]. Classically, both problems are solved in time O(n log n) for d ≤ 2 [1, 6] and O(n^{d/2}) for d ≥ 3 [2]. Under the 3-uniform hyperclique hypothesis, coverage in R^d has no O(n^{γ_d − ε}) algorithm, with γ_3 = 3/2, γ_4 ≥ 40/21, γ_5 ≥ 20/9, γ_6 ≥ 18/7 and γ_7 ≥ 3 [3, 7]. A quantum divide and conquer algorithm in [1] solves coverage in time O(n^{d/4+ε}·QW) for d ≥ 8 and O(n²·QW) for 5 ≤ d ≤ 7, and gives no speedup for d ≤ 4. The quadratic term comes from the slab simplification step, in which removing one slab can turn further boxes into slabs; a linear-time version of this step is left open in [1].
 

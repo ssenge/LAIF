@@ -1,6 +1,6 @@
 # Quantum approximation scheme for 0-1 Knapsack
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 An instance of 0-1 Knapsack has n items with profits p_i ≥ 0 and weights w_i ≥ 0 and a capacity W; OPT is the largest profit p(S) = Σ_{i∈S} p_i of a set S with w(S) ≤ W. With the whole input in memory, a (1−ε)-approximation takes Õ(n + ε^{-2}) time [1, 2], which is optimal up to polylogarithmic factors under the (min,+)-convolution hypothesis [1]. If the items can only be read one index at a time, every classical algorithm with any constant approximation factor reads Ω(n) items (Theorem 4), and sublinear classical algorithms are known only with extra access such as profit-weighted sampling [3]. The known quantum algorithms for Knapsack solve it exactly in exponential time [4]. To our knowledge, no quantum approximation scheme with a sublinear number of queries has been stated.
 

@@ -1,6 +1,6 @@
 # Approximate search SVP on module lattices reduces quantumly to Module-LWE
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 ## Results
 

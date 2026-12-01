@@ -1,6 +1,6 @@
 # Quantum query complexity of reachability and Büchi games
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 A two-player game on a directed graph has n vertices, split into the vertices V0 of player 0 and V1 of player 1. A token moves along edges; the owner of the current vertex picks the next edge, and a player who cannot move loses. In a reachability game player 0 wins if the token reaches a target set B; in a Büchi game player 0 wins if the token visits B infinitely often. Both games are determined, and the task is to compute the winning region W0 of player 0. Classically, Büchi games are solved in time O(n·m) by iterated attractors [2], in time O(n²) [2] and in time O(m√m) [3]. Reading the whole adjacency matrix costs n² queries, and every classical algorithm, also a randomized one, needs Ω(n²) queries (Proposition 0). In the matrix model the quantum query complexity of graph connectivity and strong connectivity is Θ(n^{3/2}) [1]. To our knowledge, no quantum bounds for solving games on graphs have been stated.
 

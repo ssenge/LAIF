@@ -1,6 +1,6 @@
 # Quantum algorithm for Word Break
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 A text s of length n and a dictionary D of words with total length m are given. The task is to decide whether s can be split into a concatenation of words of D. Word Break is the one intermediate case of the classification of regular expression membership in [1]: it lies between the almost linear and the quadratic types. Classically it is solved in time O(n (m log m)^{1/3} + m) [1], improving O~(n m^{1/2 - 1/18} + m) [2], and under the combinatorial k-Clique hypothesis no combinatorial algorithm runs in time O(n m^{1/3 - ε} + m) [1]; under the NFA Acceptance hypothesis the bound (n + n m^{1/3})^{1-o(1)} holds for every classical algorithm [10]. For every fixed dictionary the quantum query complexity is Θ(1), Θ~(√n) or Θ(n) [3]. Word Break is also known as assembling a text from a dictionary without overlaps; for it, a quantum algorithm with query complexity O~(n m^{1/4}), up to additive terms in m, is given in [8] (see also [9]).
 

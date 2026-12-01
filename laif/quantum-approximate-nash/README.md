@@ -1,6 +1,6 @@
 # Quantum payoff-query complexity of approximate Nash equilibria
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 A bimatrix game (R, C) has k pure strategies per player and payoffs in [0, 1]. A payoff query (i, j) returns the pair (R_ij, C_ij). A profile (x, y) of mixed strategies is an ε-Nash equilibrium (ε-NE) if neither player gains more than ε by deviating, and an ε-well-supported Nash equilibrium (ε-WSNE) if every pure strategy in the support of x or y is an ε-best response. Classically, every deterministic algorithm for an ε-NE with ε < 1/2 needs Ω(k²) queries, even in zero-one constant-sum games [1]. A (1/2)-NE takes 2k − 1 queries (the algorithm of Theorem 1 below, run classically) and a (1 − 1/k)-NE takes none [2]. Randomized algorithms find a ((3 − √5)/2 + ε)-NE and a (2/3 + ε)-WSNE with O(k log k/ε²) and O(k log k/ε⁴) queries [1], building on [7] and [15], and a (0.6528 + ε)-WSNE with O(k log k/ε²) queries [3]. A randomized algorithm for a 1/(6k)-NE needs Ω(k²) queries [1], and the communication lower bound of [6] gives k^{2−o(1)} randomized queries for some constant ε. Quantum algorithms are known for zero-sum games [4, 5], with the lower bound Ω(√k) for constant ε [12], and for correlated equilibria of general-sum games [13]. To our knowledge, no quantum bounds for Nash equilibria of general bimatrix games have been stated.
 

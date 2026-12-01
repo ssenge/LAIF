@@ -1,6 +1,6 @@
 # Quantum query complexity of matroid intersection
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 Two matroids M1 = (E, I1) and M2 = (E, I2) share a ground set E of n elements. The task is to find a largest common independent set; its size is denoted r. Classically, with independence queries, the best bounds are O(nr log r) [1, 6], Õ(n r^{3/4}) [2] and, for large r, Õ(n^{6/5} r^{3/5}) [3]; with rank queries the best bound is O(n √r log n) [1]. Every deterministic independence-query algorithm needs Ω(n log n) queries [4]. Quantum query algorithms are known for matroid property problems such as girth, uniformity and connectivity [12, 13]. To our knowledge, no quantum bounds for matroid intersection have been stated.
 

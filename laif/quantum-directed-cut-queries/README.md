@@ -1,6 +1,6 @@
 # Quantum cut queries on directed graphs
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 An unknown simple directed graph G = (V, A) has n vertices and m arcs; pairs of opposite arcs are allowed, loops are not. A cut query on S ⊆ V returns c(S), the number of arcs from S to V ∖ S. Classically, s-t reachability needs Ω(n) cut queries [1]. It can be decided with O(n^{9/5} log n) deterministic queries, which also give single-source reachability, the strongly connected components and a minimum s-t cut [2], and with Õ(n^{5/3}) randomized queries [3]. On acyclic graphs, single-source reachability and a topological order take O(n log³ n) queries, and so does deciding whether any directed graph has a cycle [1]. Reconstruction of the whole graph takes O(n²/log n) queries [2]. For undirected graphs, quantum algorithms find the connected components with O(log⁶ n) cut queries and learn a graph with Õ(√m) cut queries, and any graph exactly with O(n) [4]; a spanning forest takes O(log⁵ n) [5]. Cut queries determine a directed graph only up to the reversal of directed cycles, and graphs with the same underlying undirected graph and the same imbalances are the starting point of [3]. To our knowledge, no quantum bounds for cut queries on directed graphs have been stated.
 

@@ -1,6 +1,6 @@
 # Quantum query complexity of bounded tree edit distance
 
-Written 2 Dec 2026.
+Written 1 Dec 2026.
 
 The tree edit distance ted(F, G) of two rooted ordered forests with labelled nodes is the least number of node deletions, insertions and relabellings that turn F into G. Let n be the total number of nodes. In the bounded version a threshold k is given, and the task is to decide whether ted(F, G) ≤ k and, if so, to compute it. Classically the best bounds are O(nk³) [2], O(nk² log n) [3], O(n + k¹⁵) [4], O(n + k⁷ log k) [5] and O(n + k⁶ log k) [6], and Ω(n) queries are needed already for k = 1. A sublinear classical approximation in the bracket-string model is given in [7]. For strings, bounded edit distance has quantum query complexity Θ̃(√(nk)) and quantum time Õ(√(nk) + k²) [1]. To our knowledge, no quantum bounds for tree edit distance have been stated.
 
