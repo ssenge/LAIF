@@ -78,6 +78,13 @@ network of [2] with u = 3/2 < κ = 2 the IDE flow (computed by water-filling, wh
 with u = 9/5 it never even becomes periodic: its queues converge to a periodic orbit of length 18/5, getting closer
 by the factor 4/9 per cycle. In [2] the absence of a periodic state is shown for u = κ.
 
+**Proposition 8 (several sinks, one bottleneck layer).** With several commodities, each with its own source and
+sink, all sharing the FIFO queues, let the inflow be strictly feasible: some static multicommodity flow uses at
+most a fraction 1 − ε of every capacity. If every route crosses exactly one layer of bottleneck edges, between access
+and exit edges that are wide enough never to queue, then every IDE flow has bounded volume. This covers several
+origin-destination pairs that share a pool of parallel links. The proof shows that Σ_e q_e²/(2ν_e) decreases at rate
+at least ε times the volume in the fluid limit.
+
 The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
 ## Proof sketch
@@ -138,16 +145,19 @@ non-negative function that starts at 0 and never increases while positive. Full 
   the inequality that bounds the last-fed path, and the bound of Theorem 6 (`python check_tree.py 1 40 300 3`).
 - `sim/check_aperiodic.py` proves Proposition 7 by exact computation. One cycle of the flow at u = 9/5 is simulated in
   arithmetic that is affine in a parameter ε, for all ε in (0, 1] at once, and shown to map the state S(ε) to S(4ε/9).
+- `sim/check_multisink.py` approximates IDE with several sinks in discrete time on 40 random instances of
+  Proposition 8 and asserts the decrease of the potential of the proof, draining within its time bound, and bounded
+  volume from the empty network (`python check_multisink.py 2 40`).
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 6 are written proofs; Proposition 7 is computer-assisted.
+  Theorems 1 to 6 and Proposition 8 are written proofs; Proposition 7 is computer-assisted.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b and Lemma W) and of Proposition 7.
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b and Lemma W) and of Propositions 7 and 8.
 - `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
-- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py`, `sim/check_aperiodic.py` (Python 3, networkx).
+- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py`, `sim/check_aperiodic.py`, `sim/check_multisink.py` (Python 3, networkx; the last also numpy and scipy).
 
 ## References
 

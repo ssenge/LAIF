@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 6 and Proposition 7 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 6 and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -582,3 +582,48 @@ for any θ̃. A periodic continuous function attains its supremum, so no periodi
 
 `sim/check_aperiodic.py` carries out both parts with asserts, including the absence of free choices in the
 water-filling.
+
+## 12. Several sinks: one bottleneck layer
+
+Commodities i have a source s_i, a sink t_i and a constant rate r_i for ever, U := Σ_i r_i. All commodities share
+the FIFO point queues; ℓ^i_v is the current shortest travel time from v to t_i, and commodity i enters edge vw
+only if it lies on a current shortest v-t_i path. The inflow is *strictly feasible* if a static multicommodity flow
+x^i routes r_i from s_i to t_i with Σ_i x^i_e ≤ (1 − ε) ν_e on every edge, for some ε > 0.
+
+**Lemma 1' (fluid limits, several sinks).** The proof of Lemma 1 applied to each commodity gives fluid limits with
+cumulative inflows A_{e,i}, outflows D_{e,i} and queues q_{e,i}, q_e = Σ_i q_{e,i}, such that: q_{e,i} = q_{e,i}(α) +
+A_{e,i} − D_{e,i} ≥ 0; Σ_i D'_{e,i} ≤ ν_e with equality a.e. on {q_e > 0}; flow conservation of each commodity at
+every node other than t_i with inflow r_i at s_i; and A_{e,i} is constant on every interval on which e = vw is
+inactive for i in the fluid labels λ^i (λ^i_v < q_e/ν_e + λ^i_w), an open condition as in Lemma 1.
+
+**Lemma A (fluid stability gives bounded queues).** Suppose there is T₀ such that every fluid limit as in Lemma 1'
+with volume v(0) ≤ 1 has v(T₀) ≤ 1/2. Then there is B such that every IDE flow from the empty network has
+V(θ) ≤ B for all θ.
+
+*Proof.* There is M₀ such that V(θ) ≤ M with M ≥ M₀ implies V(θ + T₀M) ≤ 3M/4 for every IDE flow and θ. Otherwise
+flows f^n, times θ_n and M_n → ∞ violate it; V^n ≤ (1 + UT₀)M_n on the window, and Lemma 1' (shift θ_n, scale
+M_n) gives a fluid limit with v(0) ≤ 1 and v(T₀) ≥ 3/4. Fix M ≥ M₀ and θ_k := kT₀M. Then V(0) = 0, by induction
+V(θ_k) ≤ M for all k, and V ≤ (1 + UT₀)M in between, since V grows at rate at most U. ∎
+
+**Proposition 8 (one bottleneck layer).** Let the nodes form layers S, A, B, T with edges only from S to A
+(access), from A to B (bottlenecks) and from B to T (egress), parallel edges allowed, sources in S and sinks in T.
+Let every access edge leaving s have capacity at least the total rate of the commodities with source s, and every
+egress edge leaving b capacity at least the total capacity of the bottleneck edges entering b. If the inflow is
+strictly feasible, every IDE flow from the empty network has bounded volume.
+
+*Proof.* An access edge receives at most its capacity and an egress edge at most the capacity entering its tail, so
+neither ever holds a queue. Commodity i can only use an egress edge into t_i (other sinks have no outgoing edges), so
+in a fluid limit λ^i_b = 0 at every node b that commodity i can reach, and λ^i_{s_i} = λ^i_a whenever commodity i
+passes through a. Let Ψ := Σ_e q_e²/(2ν_e) and W_e := q_e/ν_e. Then Ψ' = Σ_e W_e A'_e − v a.e., with v = Σ_e q_e,
+since D'_e = ν_e where q_e > 0. A bottleneck edge e = ab that commodity i enters is active for i, so
+W_e = λ^i_a − λ^i_b = λ^i_{s_i}, and every unit of commodity i enters exactly one bottleneck edge, so
+Σ_e W_e A'_e = Σ_i r_i λ^i_{s_i}. Each label is at most the waiting time along any path, so
+Σ_i r_i λ^i_{s_i} ≤ Σ_{i,e} x^i_e W_e ≤ (1 − ε) Σ_e ν_e W_e = (1 − ε) v. Hence Ψ' ≤ −ε v. As Ψ ≤ v²/(2ν_min),
+(√Ψ)' ≤ −ε (ν_min/2)^{1/2} while Ψ > 0, so a fluid limit with v(0) ≤ 1 is empty from time 1/(ε ν_min) on, and
+Lemma A applies. ∎
+
+The class contains several origin-destination pairs that share a pool of parallel links, each pair with its own
+access and egress edges. `sim/check_multisink.py` approximates IDE in discrete time (step 0.1, FIFO point queues,
+labels recomputed every step) on 40 random layered instances with two to four commodities at 0.8 of the largest
+concurrent flow, and asserts that Ψ never rises beyond transit slack from large initial queues, that the queues drain
+within the time bound of the proof, and that the volume from the empty network stops growing.
