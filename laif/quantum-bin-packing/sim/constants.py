@@ -1,5 +1,5 @@
 """Recomputes the constants of Theorem 1 of README.md from the fixed schedule, re-optimizes the schedule as a check,
-and recomputes the arithmetic of the Corollary.
+and recomputes the arithmetic of Corollary 2 of README.md.
 Exponent (log2 of time / n): max(H(k0), 1/2 + e_D) with e_0 = 0,
 e_i = (k_i/2) H(k_{i-1}/k_i) + max(e_{i-1}, (k_i - k_{i-1})/2), and k_i - k_{i-1} <= k0 (segments inside the table)."""
 from fractions import Fraction as Fr
