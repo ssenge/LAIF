@@ -2,7 +2,7 @@
 
 Instance: base [0,G_k) per dimension k (integer cells), boxes = d half-open integer intervals.
 simplify(): slab elimination with cascades in O(d(n + sum G)) operations (no sorting, no union-find),
-then compression of the eliminated cells.  children(): Chan's weighted cut into h pieces, clipping,
+then compression of the eliminated cells.  children(): the weighted cut of [1, 2] into h pieces, clipping,
 simplify, null padding to the weight budget.  Asserts:
   (1) simplify agrees with the naive fixpoint and with brute force coverage;
   (2) the simplified instance has no slab and every box has a (d-2)-face in the open base;
@@ -131,7 +131,7 @@ def weight(G, boxes, rot, h):
     return sum(h ** (s / len(G)) for s, _ in faces(G, boxes, rot))
 
 def children(G, boxes, rot, h):
-    """Chan's cut orthogonal to physical axis rot, pieces then simplified (one call each)."""
+    """Weighted cut orthogonal to physical axis rot, pieces then simplified (one call each)."""
     d = len(G); STATS["children"] += 1
     F = sorted((pos, h ** (s/d)) for s, pos in faces(G, boxes, rot) if pos is not None)
     W = sum(w for _, w in F); cuts, s, idx = [], 0.0, 0

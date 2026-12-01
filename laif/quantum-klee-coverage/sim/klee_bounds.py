@@ -1,4 +1,4 @@
-"""Parameter bookkeeping for quantum Klee's Coverage (see ../NOTES.md, E1).
+"""Parameter bookkeeping for quantum Klee's Coverage (README: Theorems 3 and 5, Proposition 6).
 
 (a) Padding constant: the weight of an interior (d-2)-face is h^{(i+j)/d} <= h^{2-1/d}, a box has at most
     4*C(d,2) such faces, so w(a) <= kappa(h)*|a| needs kappa = 2d(d-1)h^{2-1/d}; then
