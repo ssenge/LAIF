@@ -1,5 +1,5 @@
 """Sketch check of the approximate edge connectivity algorithm (adjacency array model, simple graphs).
-2-out contraction, Karger sampling by an edge hash, k successive maximal spanning forests of the sample by
+2-out contraction ([7] of the README), edge sampling by an edge hash ([8]), k successive maximal spanning forests of the sample by
 Boruvka; each component search is charged sqrt(D'_C / max(r_C, 1)) (Grover cost, D'_C = non-hole entries of C,
 r_C = marked entries). Reports cost/n and estimate/lambda. usage: approx_cut.py fam n_list [eps] [reps]"""
 import sys, math, random, networkx as nx
@@ -46,7 +46,7 @@ def run_once(G, eps, rng):
     delta = min(deg.values()); cost = 0.0; stages = 0
     d = DSU(n)
     for v in G:
-        for w in rng.choices(adj[v], k=2): d.u(v, w)   # 2-out with replacement, as in GNT
+        for w in rng.choices(adj[v], k=2): d.u(v, w)   # 2-out with replacement, as in [7] of the README
     sup = {v: d.f(v) for v in G}; N1 = len(set(sup.values()))
     k0 = math.log(n) / eps ** 2; k = math.ceil(2 * k0); lam_hat = 1
     salt = rng.random()

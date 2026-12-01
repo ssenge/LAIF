@@ -1,4 +1,4 @@
-"""Sketch check of the weighted variant (weights 1..tau): weighted 2-out (picks proportional to weight), Karger
+"""Sketch check of the weighted variant (weights 1..tau): weighted 2-out (picks proportional to weight), edge
 sampling of copies Bin(w, p), successive spanning forests over entries with an available sampled copy. Each search is
 charged sqrt(D/max(r,1)) (D entries, r marked entries); each weighted pick is charged sqrt(tau), each weighted degree
 sqrt(tau)/eps. Reports N1 against n*tau/delta_w, estimate/lambda, and cost/(n sqrt(tau) k stages log2 n).
