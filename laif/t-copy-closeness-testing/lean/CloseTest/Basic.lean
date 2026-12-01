@@ -170,17 +170,21 @@ theorem learning_error {d s k : ℝ} (hs : 1 ≤ s) (hsd : s ≤ d) (hk : d / s 
   have e3 : 4 * d / s ^ 2 * k = 2 * d * k / s ^ 2 + 2 * d * k / s ^ 2 := by ring
   linarith [e1, e2, e3]
 
-/-- Step 1: for `t ≤ d/ε²` (`s = √t`) the learning cost `d s + s²` is at most twice the bound
-`max(d²/(s ε²), d/ε²)` of Theorem 1. -/
-theorem learning_cost {d s ε : ℝ} (hd : 0 < d) (hs : 0 < s) (hε : 0 < ε) (h : s ^ 2 ≤ d / ε ^ 2) :
-    d * s + s ^ 2 ≤ 2 * max (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2) := by
+/-- Step 1: for `t ≤ C d/ε²` (`s = √t`, `C ≥ 1`) the learning cost `d s + s²` is at most `2C` times
+the bound `max(d²/(s ε²), d/ε²)` of Theorem 1. -/
+theorem learning_cost {d s ε C : ℝ} (hd : 0 < d) (hs : 0 < s) (hε : 0 < ε) (hC : 1 ≤ C)
+    (h : s ^ 2 ≤ C * d / ε ^ 2) :
+    d * s + s ^ 2 ≤ 2 * C * max (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2) := by
   have he2 : 0 < ε ^ 2 := by positivity
-  have h1 : d * s ≤ d ^ 2 / (s * ε ^ 2) := by
-    rw [le_div_iff₀ (by positivity)]
+  have h1 : d * s ≤ C * (d ^ 2 / (s * ε ^ 2)) := by
+    rw [mul_div_assoc', le_div_iff₀ (by positivity)]
     rw [le_div_iff₀ he2] at h
     nlinarith [mul_le_mul_of_nonneg_left h hd.le]
-  nlinarith [le_max_left (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2),
-    le_max_right (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2)]
+  have h2 : s ^ 2 ≤ C * (d / ε ^ 2) := by rwa [mul_div_assoc] at h
+  have hm1 := le_max_left (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2)
+  have hm2 := le_max_right (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2)
+  have hC0 : 0 ≤ C := by linarith
+  nlinarith [mul_le_mul_of_nonneg_left hm1 hC0, mul_le_mul_of_nonneg_left hm2 hC0]
 
 /-! ## Non-vacuity -/
 
@@ -198,7 +202,7 @@ theorem pair_bound_final_sat : ∃ d s C Du r F Fa Fb ma lamJ e : ℝ,
   · have : √(4 : ℝ) = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, sqrt_sq (by norm_num)]
     rw [this, sqrt_one]; norm_num
 
-/-- The cost bound of `learning_cost` needs `t ≤ d/ε²`: it fails at `d = ε = 1`, `t = 4`. -/
+/-- The cost bound of `learning_cost` needs `t ≤ C d/ε²`: with `C = 1` it fails at `d = ε = 1`, `t = 4`. -/
 theorem learning_cost_content :
     ¬ ((1 : ℝ) * 2 + 2 ^ 2 ≤ 2 * max (1 ^ 2 / (2 * 1 ^ 2)) (1 / 1 ^ 2)) := by
   norm_num
