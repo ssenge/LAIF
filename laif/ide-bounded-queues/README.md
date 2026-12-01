@@ -146,6 +146,14 @@ non-negative function that starts at 0 and never increases while positive. Full 
   the inflow inside Z plus the capacities of the queued edges ending in Z. `drift_eq` and `drift_le` give the
   volume drift and the bound by minus the cut slack. `drift_le_nonvacuous` shows that all hypotheses of
   `drift_le` hold together on a two-node network with a strictly negative drift.
+  `IdeDrift/Tree.lean` checks the inequality steps of Theorems 6b to 6d (Sections 13 to 15 of PROOFS.md), with the
+  facts about the flow at single time points (activity of a fed segment, Lipschitz bounds of labels, the timing of a
+  simple segment, queue dynamics) as hypotheses on real numbers: the node step (`node_step`, through
+  `exists_ratio_ge`) and the segment steps (`queue_out_ge`, `segment_step`, `delay_step`) of Lemma R*, Lemma Ab
+  (`absorption`) and Lemma Ab' (`ab_pin`), Lemma TT (`travel_time`, `travel_gap`), Lemma TT* (`travel_time_star`, by
+  induction along the route), Lemma TT2 (`tt2_solve`) and the last step of Lemma OLB (`olb_drain`). The theorems
+  `node_step_nonvacuous`, `segment_step_nonvacuous`, `absorption_nonvacuous` and `travel_time_star_nonvacuous`
+  instantiate all hypotheses of the four main steps at concrete values where each bound holds with equality.
 - `sim/check_chain.py` simulates 300 random chains of 2 to 4 blocks (parallel-path blocks and Wheatstone blocks)
   exactly from the empty network. At every phase boundary it asserts that the labels split block by block as in
   the proof of Theorem 4 and that block inflow rates obey their bound, and it asserts the bound of Theorem 3a for
@@ -174,15 +182,17 @@ non-negative function that starts at 0 and never increases while positive. Full 
 - `sim/check_multisink.py` approximates IDE with several sinks in discrete time on 40 random instances of
   Proposition 8 and asserts the decrease of the potential of the proof, draining within its time bound, and bounded
   volume from the empty network (`python check_multisink.py 2 40`).
-- **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 6, Theorems 6b to 6d and Proposition 8 are written proofs; Proposition 7 is computer-assisted.
+- **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, the
+  derivation of the flow facts that enter `Tree.lean` as hypotheses, and the record argument of Theorem 3b.
+  Theorems 1 to 6, Theorems 6b to 6d and Proposition 8 are written proofs, with the Lean parts above; Proposition 7
+  is computer-assisted.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
 - `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b, 6b to 6d and Lemma W) and of Propositions 7 and 8.
-- `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
+- `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Tree.lean`: the inequality steps of Theorems 6b to 6d; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
 - `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py`, `sim/check_depth2.py`, `sim/check_depth3.py`, `sim/check_aperiodic.py`, `sim/check_multisink.py` (Python 3, networkx; the last also numpy and scipy).
 
 ## References
