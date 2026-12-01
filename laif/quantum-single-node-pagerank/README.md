@@ -4,7 +4,7 @@ Written 1 Dec 2026.
 
 Let G be a directed graph with n nodes and m edges in which every node has at least one outgoing edge, and let α ∈ (0, 1) be a constant decay factor. The PageRank π(t) of a node t is the probability that a walk started at a uniformly random node stops at t, where the walk stops with probability α before each step and otherwise moves to a uniformly random child. The task is to output an estimate within a factor 1 ± c of π(t) for a given node t, with probability at least 1 − p_f. Write Δ_in and Δ_out for the maximum in-degree and out-degree, and D = min(Δ_in, Δ_out, √m). In the arc-centric access model, the best classical bound is O(√(nD)) queries, with a matching lower bound when min(Δ_in, Δ_out) = Ω(n^{1/3}) and a lower bound smaller by a factor n^γ below that [1]. The upper bound combines the backward push of [3] with Monte Carlo walks. For small maximum in-degree the classical bound is Θ~(√n·min(Δ_in^{1/2} n^{-γ}, Δ_out^{1/2} n^{-γ}, m^{1/4})) with γ = 1/(2(2 max(log_{1/(1−α)} Δ_in, 1) − 1)), tight up to logarithmic factors [2]. If Δ_in ≥ n^δ for a constant δ > 0, then n^γ = O(1) and this is Θ~(√(nD)). Instance-optimal classical algorithms are given in [9]. Quantum walks on the Google matrix define other centrality measures [7]; they are a different problem. To our knowledge, no quantum algorithm or quantum lower bound for single-node PageRank in this model has been given before.
 
-**Model.** The classical model is that of [1]: unit-cost queries indeg(v), outdeg(v), parent(v, i) (the i-th parent of v), child(v, i) (the i-th child) and jump() (a uniformly random node). In the quantum model each of the first four is a unitary oracle, for example |v, i, b⟩ ↦ |v, i, b ⊕ child(v, i)⟩, and jump() becomes an index oracle |j, b⟩ ↦ |j, b ⊕ σ(j)⟩ for a fixed bijection σ from {1, ..., n} to the nodes; n is known. Query complexity counts calls to these oracles. The upper bounds call parent only classically and the other oracles in superposition. The lower bounds hold even when all oracles are called in superposition and the node labels are known. Time counts quantum gates and classical operations. Theorem 1 states its time with and without quantum random access memory to classical data (QRACM) [8].
+**Model.** The classical model is that of [1]: unit-cost queries indeg(v), outdeg(v), parent(v, i) (the i-th parent of v), child(v, i) (the i-th child) and jump() (a uniformly random node). In the quantum model each of the first four is a unitary oracle, for example |v, i, b⟩ ↦ |v, i, b ⊕ child(v, i)⟩, and jump() becomes an index oracle |j, b⟩ ↦ |j, b ⊕ σ(j)⟩ for a fixed bijection σ from {1, ..., n} to the nodes; n is known. Query complexity counts calls to these oracles. Theorem 1 calls parent only classically and the other oracles in superposition; Theorem 3 calls all of them in superposition. The lower bounds hold even when all oracles are called in superposition and the node labels are known. Time counts quantum gates and classical operations. Theorem 1 states its time with and without quantum random access memory to classical data (QRACM) [8]; Theorem 3 uses no QRACM.
 
 ## Results
 
@@ -13,9 +13,10 @@ Let G be a directed graph with n nodes and m edges in which every node has at le
 | π(t) within 1 ± c, Δ_in ≥ n^δ for a constant δ > 0 | classical Θ~(√(nD)) [1, 2] | O~(min(√n·c^{-1}, (nD)^{1/3}·c^{-2/3})) queries; the same time with QRACM, O~(√n·c^{-1}) time without (Theorem 1) |
 | π(t) within any constant factor, D ≥ C_α n^{1/3} | classical Ω(√(nD)) [1] | Ω((nD)^{1/4}) queries (Theorem 2) |
 | dense graphs, D = Θ(n) | classical Θ(n) [1] | Θ~(√n) queries (Theorems 1 and 2) |
-| out-degree 1, maximum in-degree Θ(√n) | classical Θ(√n), upper bound [1], lower bound by the family of Theorem 2 | O~(n^{1/3}) (Theorem 1) and Ω(n^{1/4}) (Theorem 2) queries |
+| π(t) within 1 ± c, every out-degree 1 | classical Θ~(n^{1/2−γ}) [2], which is Θ~(√n) when Δ_in ≥ n^δ | O~(n^{1/4}·c^{-3/2}) queries and gates, no QRACM (Theorem 3); below [2] by a polynomial factor exactly when Δ_in > (1 − α)^{-3/2} |
+| π(t) within any constant factor, every out-degree 1, Δ_in = Θ(√n) | classical Θ~(√n) [2]; Ω(√n) (Theorem 2) | Θ~(n^{1/4}) queries (Theorems 2 and 3) |
 
-Here O~ hides factors polylogarithmic in n, 1/c and 1/p_f, and C_α depends only on α and the factor. The algorithm of Theorem 1 works on every graph; the comparison in the first row is for Δ_in ≥ n^δ, where the classical bound is Θ~(√(nD)).
+Here O~ hides factors polylogarithmic in n, 1/c and 1/p_f, C_α depends only on α and the factor, and γ is the exponent of [2] given above; with every out-degree 1 (so Δ_out = 1 and m = n) the bound of [2] reads Θ~(n^{1/2−γ}), and γ < 1/4 holds exactly when Δ_in > (1 − α)^{-3/2}. The algorithm of Theorem 1 works on every graph; the comparison in the first row is for Δ_in ≥ n^δ, where the classical bound is Θ~(√(nD)).
 
 ### Preliminaries
 
@@ -90,19 +91,61 @@ With y = κK in the first case and y = κd in the second, both ratios exceed 1 +
 
 The family G_x follows the hard instances of [1, Theorems 6.1 and 7.1]: a special parent hides among the many parents of a middle node. Here every slot has its own cluster of sources, which turns the hard pair into an exact reduction from OR. At D = Θ(n), part (b) gives Ω(√n), which matches Theorem 1 up to polylogarithmic factors, while the classical bound there is Θ(n) [1].
 
+### Theorem 3
+
+Let every out-degree be 1, so the graph is given by its child map f, and let 0 < c ≤ 1/2 (for larger c, run with c = 1/2). There is a quantum algorithm that outputs π̂ with |π̂ − π(t)| ≤ c·π(t) with probability at least 1 − p_f, using O~(n^{1/4}·c^{-3/2}) queries and gates and no QRACM.
+
+**Identities.** Let A_ℓ = {x : f^ℓ(x) = t}. The walk from x stops at f^j(x) with probability α(1 − α)^j, so
+
+  π(t) = (α/n) Σ_{ℓ ≥ 0} (1 − α)^ℓ |A_ℓ|.
+
+For h ≥ 0 and r = (1 − α)^h this splits as π(t) = Head + r·p, with Head = (α/n) Σ_{ℓ < h} (1 − α)^ℓ |A_ℓ| and p = Pr[f^h(X) = t] = (α/n) Σ_j (1 − α)^j |A_{j+h}|, so p ≤ π(t)/r. The backward tree U_ℓ of t has as vertices the index paths (i_1, ..., i_k), k ≤ ℓ, read from t by x_0 = t, x_j = parent(x_{j−1}, i_j). Since every out-degree is 1, the paths of length k correspond one to one to the nodes of A_k (t may lie on a cycle; the paths are still distinct). So U_ℓ has T_ℓ = Σ_{k ≤ ℓ} |A_k| vertices and T_ℓ − 1 edges. Summation by parts gives
+
+  Σ_{ℓ < h} (1 − α)^ℓ |A_ℓ| = (1 − α)^{h−1} T_{h−1} + Σ_{ℓ ≤ h−2} α(1 − α)^ℓ T_ℓ,
+
+with nonnegative coefficients, so relative errors of the T_ℓ carry over to Head. From the series, T_{h−1} ≤ nπ(t)/(α(1 − α)^{h−1}).
+
+**Tree size** [10]. For a tree of depth at most h with T edges and a given bound T0 ≥ T, Algorithm 1 of [10] (Theorem 2 there) estimates T within 1 ± δ with probability at least 1 − ε. It uses O(√(h·T0)/δ^{1.5}·log²(1/ε)) controlled applications of two reflections R_A and R_B on the space spanned by the edges and one extra edge e_{T+1} at the root. For a vertex u, the star of u is the edge into u (e_{T+1} for the root) together with the edges into its children, and D_u = I − 2|s_u⟩⟨s_u|/‖s_u‖² with s_u the sum of the star's basis states; at the root the children's edges carry the weight α_w = √(2h)/δ [10, Section 3.2]. R_A is the product of D_u over vertices of even depth, and R_B over vertices of odd depth, with e_{T+1} fixed. The analysis of [10] uses only these operators. In the model of [10], one reflection costs O(d) queries for maximum degree d, because an edge is stored as the pair of its endpoint names and a child's position is found by reading all children.
+
+**Lemma B.** In the model of this page, with every out-degree 1, R_A and R_B of the backward tree U_h can each be applied with 6 queries, independent of the degrees.
+
+*Proof.* Following the path representation of the backtracking walk of [11], the basis state of the edge into the vertex with path P of length k is |k, P, x(P)⟩, with P padded to length h and x(P) its node; e_{T+1} is |0, (), t⟩. For the reflection of parity q, let F be the following sequence on registers U, L, D and a flag C, all starting at 0:
+1. C ⊕= [k > 0 and k ≢ q (mod 2)], marking the edges into children of a centre of parity q;
+2. controlled on C: U ⊕= child(X, 1), the node u of the centre (1 query);
+3. controlled on C: move the last index of P into L and decrease k;
+4. controlled on C: X ⊕= parent(U, L). This equals x, since the L-th parent of u is x, so X becomes 0 (1 query);
+5. controlled on C: swap X and U;
+6. C ⊕= [L ≠ 0], which clears C, because L ≥ 1 exactly for the edges into children;
+7. D ⊕= indeg(X) if k < h, and nothing at depth h (1 query).
+
+Every step is a bijection on basis states, so F is unitary and costs 3 queries. F maps the star of a centre u with path P(u) onto |k, P(u), u⟩ ⊗ span{|0⟩, ..., |d(u)⟩} in L, with D = d(u): the edge into u goes to L = 0, and the edge into its j-th child goes to L = j. Let Refl = I − 2|ψ⟩⟨ψ| on L, with ψ ∝ |0⟩ + w Σ_{j=1}^{D} |j⟩, w = α_w at the root and 1 elsewhere, applied unless q is odd and k = 0. This guard keeps e_{T+1} fixed in R_B. Then F⁻¹ (I ⊗ Refl) F acts on each star of parity q as D_u and as the identity on e_{T+1} in R_B. At depth h, D = 0 gives −1 on the edge into a cut-off vertex, which is D_u for a leaf. The stars of one parity cover the edges exactly once, so the product is R_A (q = 0) or R_B (q = 1). The cost is 3 queries for F and 3 for F⁻¹. A controlled reflection only controls Refl. ∎
+
+So the reflections are exactly those of the walk in [10], written in another basis, and the estimate of [10] holds unchanged with 12 queries per walk step. With path labels the per-step query count does not depend on the degree. One step also needs O(h·log n) gates on the path registers and the preparation of ψ, which is polylogarithmic in n for h = O(log n).
+
+**Algorithm.** Let T0 = 8√n/(α(1 − α)), L as in Theorem 1, and C = 16π. For g = 1/2, 1/4, ... while g ≥ α/(8n):
+1. Set h = max(0, ⌊ln(√n·g)/ln(1 − α)⌋) and r = (1 − α)^h. If h ≥ 1, then √n·g ≤ r < √n·g/(1 − α); if h = 0, then r = 1 and g > 1/√n.
+2. Head: put T̂_0 = 1. For 1 ≤ ℓ ≤ h − 1, estimate the number of edges of U_ℓ within 1 ± c/4 by [10] with Lemma B and the bound T0, and add 1. An answer above T0 is replaced by T0. Combine the estimates by summation by parts.
+3. Tail: estimate p by amplitude estimation [4] of the event f^h(X) = t. X comes from the walk of Theorem 1, which here needs only child(·, 1), followed by h further child steps. Use M = ⌈C√(r/g)/c⌉ and the median of R runs.
+4. Put π̂ = Head estimate + r·p̂, and stop and output π̂ if π̂ ≥ 2g.
+
+*Proof of Theorem 3.* For g > π(t)/8 and h ≥ 1 the tree bound gives T_{h−1} ≤ nπ(t)(1 − α)/(αr) ≤ √n·π(t)(1 − α)/(αg) < T0, so every tree estimate is within 1 ± c/4. An answer above T0 occurs only when T0 < (1 + c/4)T, and then T0 is also within 1 ± c/4. Hence the head error is at most (c/4)·Head ≤ cπ(t)/4. As in Theorem 1, with r in place of r_max and rp ≤ π(t) in place of S, the tail error is at most (c/4)·max(π(t), g) + cπ(t)/10, which includes the walk bias. If g > π(t), then π̂ < g(1 + 3c/5) < 2g. At a stop g ≤ π(t), and |π̂ − π(t)| ≤ (c/4 + c/4 + c/10)π(t) < cπ(t). The guess g ∈ (π/8, π/4] gives π̂ ≥ (1 − 3c/5)π(t) ≥ 2g for c ≤ 1/2, so it stops. Smaller guesses are reached only after a failed estimate. With ε = p_f/(2hS) for the S = O(log n) guesses, and R = O(log(log n/p_f)), all estimates are correct with probability at least 1 − p_f. Each guess costs Σ_{1 ≤ ℓ < h} O(√(ℓ·T0)(c/4)^{-1.5} log²(1/ε)) = O(h^{1.5} n^{1/4} c^{-3/2} log²(1/ε)) queries for the head. The tail costs O(R·M·(L + h)) with M = O(√(r/g)/c) = O(n^{1/4}/c), since r/g < √n/(1 − α) in both cases of step 1. With h, L and S of order log(n/c), the total is O~(n^{1/4}·c^{-3/2}) queries. The gate count carries polylogarithmic factors, and no classical table is read in superposition. ∎
+
+With Theorem 2(a), Theorem 3 gives Θ~(n^{1/4}) quantum queries for constant c on graphs with every out-degree 1 and maximum in-degree Θ(√n), where the classical bound is Θ~(√n) [2].
+
 ## Scope
 
 - For general graphs the bounds of Theorems 1 and 2 differ: (nD)^{1/3} against (nD)^{1/4} for (κn)^{1/3} ≤ D ≤ √n, and √n against (nD)^{1/4} for √n < D < n. Matching bounds hold at D = Θ(n).
 - Theorem 2 (b) needs D ≥ (κn)^{1/3}. For smaller D, and for graphs of bounded maximum in-degree, no quantum lower bound is stated. For Δ_in = n^{o(1)} the classical bound of [2] carries the factor n^{-γ} and can be below the bound of Theorem 1; for Δ_in ≤ 1/(1 − α) it is polylogarithmic.
-- For out-degree 1 the bounds O~(n^{1/3}) and Ω(n^{1/4}) are apart.
+- For every out-degree 1, Theorem 3 is below the classical bound Θ~(n^{1/2−γ}) of [2] by a polynomial factor exactly when Δ_in > (1 − α)^{-3/2}, with gain exponent 1/4 − γ. For smaller Δ_in the classical algorithm of [2] is the faster one. Theorems 2(a) and 3 match at Δ_in = Θ(√n). For n^δ ≤ Δ_in = o(√n) no matching quantum lower bound is stated, and the factor c^{-3/2} is not matched by a lower bound.
 - The c-dependence c^{-2/3} of Theorem 1 holds in the regime D ≤ √n/c. The lower bounds are for constant factors.
 - Theorem 1 uses QRACM for its time bound in the (nD)^{1/3} regime. Without it, the time bound is O~(√n/c).
 
 ## Checks
 
-- [sim/check_pagerank.py](sim/check_pagerank.py) asserts, on random and Zipf-skewed directed graphs with n from 400 to 1400 and thresholds from 10⁻¹ to 10⁻³, the push invariant (P1) for all sources (exact personalized PageRank by a sparse solve), the residue bound, the reserve bounds, the identity π(t) = R₀ + E[r(X)], the variance bound Var r(X) ≤ επ(t), and the cost bound (P2) with explicit constants. It runs the algorithm of Theorem 1 end to end on 30 graphs (random, skewed and out-degree 1, n from 300 to 2500, c = 0.2). Each amplitude estimation outcome is drawn from its exact outcome distribution for the mean under the truncated walk law, so the walk bias is part of the test. All 30 outputs lie within 1 ± c. For the family G_x it asserts that degrees and list lengths do not depend on x, that every list entry changed by x_i belongs to slot i, the gap, and the node and edge counts. It also asserts the identities of the out-degree 1 case and checks, on the hard pair of [1, Theorem 7.1], membership in the class and the gap.
+- [sim/check_pagerank.py](sim/check_pagerank.py) asserts, on random and Zipf-skewed directed graphs with n from 400 to 1400 and thresholds from 10⁻¹ to 10⁻³, the push invariant (P1) for all sources (exact personalized PageRank by a sparse solve), the residue bound, the reserve bounds, the identity π(t) = R₀ + E[r(X)], the variance bound Var r(X) ≤ επ(t), and the cost bound (P2) with explicit constants. It runs the algorithm of Theorem 1 end to end on 30 graphs (random, skewed and out-degree 1, n from 300 to 2500, c = 0.2). Each amplitude estimation outcome is drawn from its exact outcome distribution for the mean under the truncated walk law, so the walk bias is part of the test. All 30 outputs lie within 1 ± c. For the family G_x it asserts that degrees and list lengths do not depend on x, that every list entry changed by x_i belongs to slot i, the gap, and the node and edge counts. For the out-degree 1 case it asserts the identities of Theorem 3 and the bound T_{h−1} < T0 for every guess g > π(t)/8. It also runs the stop rule of Theorem 3 end to end, with every tree estimate at the edge of its guarantee (1 ± c/4, capped at T0), the tail at the full amplitude estimation error under the truncated walk law, all four sign combinations and c ∈ {0.5, 0.1}. This runs on the family of Theorem 2(a) (n up to 7382) and on random graphs with t on a 2-cycle or 3-cycle and in-degree √n (n up to 20000). Every run stops at g ≤ π(t) with error at most cπ(t), and the query count stays below 1300·n^{1/4} c^{-3/2} (ln n)^{1.5}. Finally it checks, on the hard pair of [1, Theorem 7.1], membership in the class and the gap.
+- [sim/check_tree_walk.py](sim/check_tree_walk.py) applies the gate list of Lemma B to every path-labelled basis state and compares the result with R_A and R_B, built independently from the stars, to 10⁻¹². It asserts that each gate is a bijection on its support and that states stay valid with clean registers. The number of oracle gates is counted by executing the list with counting oracles: at most 6 per reflection, with no gate making two calls. The trees have degree up to 400. In the model of this page they include t with a self-loop and t on a 3-cycle with an in-degree-44 hub at depths 1 to 6; in the children-only model of [10] they include a broom and a heavy-tailed random tree. The script also asserts two facts used by [10]: the bound α_w²T ≤ sin^{-2}(θ/2) ≤ (α_w² + h)T for the smallest nonzero phase θ of R_B R_A, and an overlap of at least 4/9 of e_{T+1} with the corresponding eigenspace.
 
-**Not formalized:** Theorems 1 and 2 are Claims. The push facts (P1) and (P2) of [1, 3], amplitude estimation [4] and the OR lower bounds [5, 6] are used as stated there.
+**Not formalized:** Theorems 1, 2 and 3 and Lemma B are Claims. The push facts (P1) and (P2) of [1, 3], amplitude estimation [4], the OR lower bounds [5, 6], the classical bound of [2] and the analysis of the tree-size estimator of [10] are used as stated there.
 
 ## References
 
@@ -115,3 +158,5 @@ The family G_x follows the hard instances of [1, Theorems 6.1 and 7.1]: a specia
 7. G. D. Paparo, M. Müller, F. Comellas, M. A. Martin-Delgado. Quantum Google in a complex network. arXiv:1303.3891.
 8. V. Giovannetti, S. Lloyd, L. Maccone. Quantum random access memory. Physical Review Letters 100 (2008).
 9. M. Thorup, H. Wang. Instance-optimality of bidirectional PageRank estimation. arXiv:2512.16087.
+10. A. Ambainis, M. Kokainis. Quantum algorithm for tree size estimation, with applications to backtracking and 2-player games. arXiv:1704.06774.
+11. A. Montanaro. Quantum-walk speedup of backtracking algorithms. Theory of Computing 14 (2018).

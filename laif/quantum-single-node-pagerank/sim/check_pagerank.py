@@ -6,7 +6,10 @@
    amplitude estimation sampled exactly for the mean under the truncated (L-step) walk law pi_L, so the
    truncation bias is part of the test; output within (1 +- c) pi(t); worst-case cap on B;
    cost against min(sqrt(n)/c, (nD)^(1/3) c^(-2/3)).
-4. Out-degree 1: head/tail identity, Abel summation, tree-size bound.
+4. Out-degree 1 (README Theorem 3): head/tail identity, Abel summation, tree-size bound T0, cost balance;
+   and the stop rule end to end with worst-case errors: every tree-size estimate T_l (l >= 1) at (1 +- c/4),
+   capped at T0, T_0 = 1 exact, the tail estimated under the truncated walk law with the full amplitude
+   estimation error, all four sign combinations; queries counted with 12 per walk step.
 5. Lower-bound family G_x: degrees, sizes, gap pi_x(t)/pi_0(t), locality (each oracle answer reads one bit of x).
 6. The hard pair of Thm 7.1 of 2403.12648 (simple version): in class and gap.
 """
@@ -369,6 +372,80 @@ def check_functional(n, t=None):
     return cost / n ** 0.25
 
 
+def algB_stop_rule(f, t, c, s_head, s_tail):
+    """Algorithm B with worst-case errors inside the stated guarantees. Returns (g/pi at stop, queries)."""
+    n = len(f)
+    out = [[int(x)] for x in f]
+    pr = pagerank(out)
+    pi = pr[t]
+    L = int(math.ceil(math.log(10 * n / (c * ALPHA)) / -math.log(1 - ALPHA)))
+    piL = truncated_law(out, L)
+    H = 60 + int(math.log(n) / ALPHA)
+    cnt = np.zeros(n); cnt[t] = 1; A = [1.0]; hit = [cnt.copy()]
+    for _ in range(H):
+        cnt = cnt[f]; A.append(cnt.sum()); hit.append(cnt.copy())   # hit[l][x] = [f^l(x) = t]
+    A = np.array(A); T = np.cumsum(A)
+    T0 = 8 * math.sqrt(n) / (ALPHA * (1 - ALPHA))
+    C = 16 * math.pi
+    g, queries = 0.5, 0.0
+    while g >= ALPHA / (8 * n):
+        h = max(0, math.floor(math.log(min(1.0, math.sqrt(n) * g)) / math.log(1 - ALPHA)))
+        r = (1 - ALPHA) ** h
+        if g > pi / 8 and h >= 1:
+            assert T[h - 1] <= T0, "T0 bound"
+        Th = np.minimum(T[:max(h, 1)] * (1 + s_head * c / 4), T0)  # an overflow answer is replaced by T0
+        Th[0] = 1.0                                                   # level 0 is not estimated
+        head = 0.0
+        if h >= 1:
+            head = ALPHA / n * ((1 - ALPHA) ** (h - 1) * Th[h - 1]
+                                + sum(ALPHA * (1 - ALPHA) ** l * Th[l] for l in range(h - 1)))
+            queries += sum(12 * math.sqrt(l * T0) / (c / 4) ** 1.5 for l in range(1, h))
+        pL = float(piL @ hit[h])                       # Pr_{X ~ pi_L}[f^h(X) = t]
+        M = math.ceil(C * math.sqrt(r / g) / c)
+        err = 2 * math.pi * math.sqrt(pL) / M + math.pi ** 2 / M ** 2
+        est = head + r * min(1.0, max(0.0, pL + s_tail * err))
+        queries += M * (L + h)
+        if est >= 2 * g:
+            assert g <= pi, ("stopped too early", g, pi)
+            assert abs(est - pi) <= c * pi, ("error", est, pi)
+            return g / pi, queries
+        g /= 2
+    raise AssertionError("no stop")
+
+
+def thm2a_family(d, kappa=2):
+    """Out-degree-1 family of README Theorem 2(a) at x = 0 (t = 0 with a self-loop, v = 1)."""
+    f = [0, 0]
+    for _ in range(d):
+        w = len(f); f.append(1)
+        s, z = w + 1, w + 2; f += [z, z]
+        f += [s] * (kappa * d)
+    return np.array(f)
+
+
+def check_algorithm_B():
+    fams = []
+    for d in (10, 30, 60):
+        fams.append((f"Thm 2(a) family d={d}", thm2a_family(d), 0))
+    for n, cyc in ((2000, 2), (20000, 2), (5000, 3)):
+        f = RNG.integers(0, n, size=n)
+        for j in range(cyc):
+            f[j] = (j + 1) % cyc                  # t = 0 on a cycle of length cyc
+        f[cyc:cyc + int(math.sqrt(n))] = 0        # in-degree about sqrt(n) at t
+        fams.append((f"random, {cyc}-cycle, n={n}", f, 0))
+    for label, f, t in fams:
+        n = len(f)
+        worst = 0.0
+        for c in (0.5, 0.1):
+            for sh in (1, -1):
+                for st in (1, -1):
+                    gr, q = algB_stop_rule(f, t, c, sh, st)
+                    worst = max(worst, q / (n ** 0.25 * c ** -1.5 * math.log(n) ** 1.5))
+        print(f"  algorithm B stop rule [{label}] n={n}: 8 runs stop at g <= pi with error <= c pi; "
+              f"max queries/(n^1/4 c^-3/2 ln^1.5 n) = {worst:.0f}")
+        assert worst < 2000
+
+
 # ---------- 5: lower-bound family ----------
 def check_lb(d, K, k_out, kappa, label):
     y = kappa * K * (1 if k_out > 1 else d)
@@ -449,6 +526,7 @@ if __name__ == "__main__":
     print("4. algorithm B (out-degree 1): identities and n^(1/4) balance")
     worst = max(check_functional(n) for n in [500, 2000, 8000, 20000])
     print(f"  max cost/n^(1/4) = {worst:.2f}")
+    check_algorithm_B()
     print("5. lower-bound family G_x")
     for (d, K, k, kap) in [(8, 4, 8, 3), (16, 4, 16, 3), (24, 5, 24, 3)]:
         gap, n, N, D = check_lb(d, K, k, kap, "general")
