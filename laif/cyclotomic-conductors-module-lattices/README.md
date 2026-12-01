@@ -128,7 +128,7 @@ where V(½) is the volume of the ball of radius ½ for tr.
 
 1. [1, Definition 15.6, Lemma 15.7]: θ_1 acts as ζ + ζ^{−1}; the constant of (15.1) is c_E.
 2. [1, Lemma 15.2(a)]: 1, θ_1, ..., θ_{N−1} with θ_j = ζ^j + ζ^{−j} is a Z-basis of O_F (not orthogonal); |θ_{j,v}| ≤ 2 still holds.
-3. [1, Lemma 15.2(b)], used in Lemma 19.2, the proof of Lemma 22.9 and Proposition 25.4: d O_F^♯ ⊆ O_F (proof of Lemma 7), so the factor 4 becomes d² and 2 becomes d. Proposition 25.4 enters only through [1, Corollaries 24.8 and 24.9].
+3. [1, Lemma 15.2(b)], used in Lemma 19.2, the proof of Lemma 22.9 and Proposition 25.4: d D_{F/Q}^{−1} ⊆ O_F (proof of Lemma 7). As O_F^♯ = N D_{F/Q}^{−1}, this gives d O_F^♯ ⊆ N O_F ⊆ O_F and d²(O_F^♯)² ⊆ N² O_F, on which tr = (1/N) Tr_{F/Q} takes values in N·Tr_{F/Q}(O_F) ⊆ Z. So the form d² tr ∘ ϕ of [1, Lemma 19.2(a)] has values in Z on O_F^♯ Σ, although tr(O_F) need not lie in Z. The factor 4 becomes d² and 2 becomes d. Proposition 25.4 enters only through [1, Corollaries 24.8 and 24.9].
 4. [1, Lemma 15.5(a)]: the determinant of O_F^r is (|Δ_F|/N^N)^{r/2}, and nd(M) = c_F e^{−μ(M)}.
 5. [1, Lemma 19.2(a), Proposition 19.3]: the sampling instance uses d² in place of 4 and S = 2⁴ d² N G; Θ0(N, m_Z) becomes (d/2)Θ0(N, m_Z). All later uses enter through ln Θ0.
 6. [1, Proposition 19.7]: J = ⌈log₂ N⌉ in place of log₂ N.
@@ -251,13 +251,13 @@ These bounds are quasi-polynomial in p for the primes p with k + P(p − 1) ≤ 
 *Proof.* The proof is that of Theorem 3, with the chain of the notation and the following changes to the list "Changes to the proof of [1]" of Theorem 3.
 
 1. Item 2: the Z-basis of O_F is that of Lemma 16(a). Its conjugates are bounded by f ≤ n instead of 2, and its Gram matrix for Tr_{F/Q} is pI − fJ, with least eigenvalue 1 and inverse (I + fJ)/p. In items 4, 8 and 15 (rounding, [1, Lemma 22.1] and [1, Appendix C]) the rounding errors and bit lengths change by factors at most n.
-2. Item 3: d = p, by Lemma 16(b).
+2. Item 3: d = p, as p D_F^{−1} ⊆ O_F by Lemma 16(b). Here tr(η_i) = −1/N_F, so tr(O_F) = (1/N_F)Z, and the integrality of the sampling instance of [1, Lemma 19.2(a)] follows from p D_F^{−1} ⊆ O_F as in item 3 of Theorem 3.
 3. Lemma 4: in (a) the bound c_F ≤ √2 is replaced by c_F² ≤ p/N_F (Lemma 16(b)), and the ratio bound (c_{F'}/c_F)² ≤ r' holds by Lemma 16(d). In (d), 2 ln c_F ≤ ln p − ln N_F and ln c_{F'} ≥ −½ ln N_{F'} give μmin(Res L) ≥ deg L − ln p. Lemmas 5 and 6 hold with ln p in place of ln n; in item 12 the threshold is the least power of two κ'' with e^{2κ''} ≥ 8 p r'² e^{2κ}.
 4. Item 4 ([1, Lemma 15.5(a)]): the determinant of O_F^r is (p^{N_F−1}/N_F^{N_F})^{r/2}.
 5. Item 6 ([1, Proposition 19.7]): with c_F² ≤ p/N_F the additive constant 3.5 becomes 2.8 + ln p.
 6. Item 7 ([1, proof of Lemma 22.9]): with c_F² ≤ p/N_F the bound for det ℓ gains the factor (p/(2N))^{N/2}, and the final bound becomes e^{π/2}(C N p³ B e^{−2κ})^N.
 7. Item 9 ([1, Definition 22.2]): Δ = 2^{δ² + r²} p n N log D. The factors of items 1, 5 and 6 are polynomial in n and are absorbed in the same way.
-8. Items 10 and 11 ([1, Lemma 23.1]): no basis of O over O' is used, and Lemma 17 with d = p replaces Lemma 7.
+8. Items 10 and 11 ([1, Lemma 23.1]): no basis of O over O' is used, and Lemma 17 with d = p replaces Lemma 7. The module O_F need not be free over O_{F'}, so Res Π is encoded as in [1, Definition C.2] by a pseudo-basis of O_F² over O_{F'}: it is the pseudo-Hermite normal form over O_{F'} of the Z-basis of O_F² given by Lemma 16(a), computed in time polynomial in n and in the bit length [6]. The metric h' is given by its pseudo-Gram matrix in this pseudo-basis, and the chain and the form returned over O_{F'} are mapped back through F·Y1 and Lemma 17. Only bit lengths change, by factors polynomial in n.
 9. Item 12 ([1, Construction 23.4, Proposition 23.5]): Lemma 16(d) gives (c_{F'}/c_F)² ≥ r'/p, so the form T of the form branch satisfies T ≥ (3/10)(p²/p) g ≥ (1/3) g; a0 ≃ C_a p³ r'² e^{C r'²} Θ0(N)⁴.
 10. Item 14 ([1, Lemma 15.3, Theorem 24.5, Construction 24.6]): the prime 𝔭 of Lemma 16(c), of norm p, replaces the prime of Lemma 9.
 
@@ -273,7 +273,7 @@ For p = 701, ν_701 ≈ 0.99604, so Theorem 10 needs γ0 ν_701 > 2, that is γ0
 
 **Example (the ring Z[x]/(Φ_701)).** Here n = 700, N = 350 = 2·5²·7, the chain has the degrees 1, 2, 10, 50, 350, and r = 7. Theorem 3 applies to this ring with r = 701, whereas Theorem 15 applies with r = 7. For h ∈ Z[x]/(q, Φ_701) and the rank-two NTRU lattice M_h, Theorem 11(b), (c) with m* formed with k + 1 = 3 gives ln m* ≤ C(100 ln 1400 + 10⁴), instead of C(704² ln 1400 + 704⁴) from Theorem 3. Theorem 11(c) holds for every modulus q ≥ 2. For q = 8192, nd(M_h) = ν_701 q^{1/2} ≈ 90.15, and the algorithm returns the saturated rank-one submodule L containing (f, g) for every (f, g) ∈ M_h with Nm(f f̄ + g ḡ)^{1/700} < q; this holds in particular when the coefficient vector of (f, g) in the power basis 1, x, ..., x^{699} has Euclidean norm less than (ν_701/τ_701) q^{1/2} ≈ 90.08, for example for all f, g with coefficients in {−1, 0, 1} (coefficient norm at most 1400^{1/2} ≈ 37.42). Theorem 10(d) needs a prime modulus and does not apply to q = 8192. The bound for this ring is fixed and far beyond any practical computation; quasi-polynomial is a statement about the primes p with P(p − 1) ≤ log^{O(1)} p, of which 701 is one instance.
 
-Examples (the first four are the primes of the NTRU-HPS and NTRU-HRSS parameter sets):
+Examples (these four primes occur in NTRU-HPS and NTRU-HRSS parameter sets):
 
 | Prime p | Ring | (p − 1)/2 | r |
 |---|---|---|---|
@@ -281,12 +281,13 @@ Examples (the first four are the primes of the NTRU-HPS and NTRU-HRSS parameter 
 | 677 | Φ_677 | 2·13² | 13 |
 | 701 | Φ_701 | 2·5²·7 | 7 |
 | 821 | Φ_821 | 2·5·41 | 41 |
-| 2^{2^j} + 1, j ≥ 1 (Fermat primes) | Φ_p | 2^{2^j − 1} | 2 |
+| Fermat primes 5, 17, 257, 65537 | Φ_p | 2, 2³, 2⁷, 2¹⁵ | 2 |
 
 ## Scope
 
 - Theorem 1 covers Theorems A and B of [1], and Theorems 10 and 11 extend Theorems C and D of [1] to the conductors 2^a·m. The uniform matrix of Module-LWE is taken over Z[ζ_c]/(q) itself, and only the computation of canonical filtrations goes through the power-of-two subring.
 - Theorem 3 covers Theorems A and B of [1], the latter in parts (b) to (d) and in part (a) for γ ν_c > 2, with the factors of Theorem 3(b), and Theorems 10 and 11 cover Theorems C and D of [1] for these conductors, Module-LWE with γ0 ν_c > 2 (a single solution). Part (a) of [1, Theorem B] for 1 < γ ≤ 2/ν_c (for γ ≤ 2, [1, Corollary 11.17] uses the chain of subrings of index 2), and with it the list decoding of Module-LWE for 1 < γ0 ≤ 2/ν_c, are not covered for these conductors. The noise of Module-LWE is measured by the coefficients in the power basis, with the factor τ_c/ν_c ≤ √3·2^{ω(c)}; the parameter families of ML-KEM and ML-DSA in [1, Section 12.5] are not restated. Theorems 15 and 18 give the same statements, with the same conditions on ν_p, for prime conductors p, with r = P((p − 1)/2). The bounds grow with P(c), or with P(p − 1) for prime conductors, and are quasi-polynomial only when this number is at most polylogarithmic; for composite conductors with a large prime factor and for primes p such as 509 and 821, where p − 1 has a large prime factor, they are not quasi-polynomial. Non-cyclotomic rings such as Z[x]/(x^p − x − 1) are not covered.
+- The results are asymptotic statements about families of rings and ranks: the bounds are quasi-polynomial in n exactly when k + r ≤ log^{O(1)} n (for Theorem 1, when k·φ(m) ≤ log^{O(1)} n), with constants that are not made explicit. Like the algorithms of [1], they make no practical claim for any fixed ring or parameter set; for instance Z[x]/(Φ_701) is one member of the family of primes p with P((p − 1)/2) ≤ log^{O(1)} p, and Proposition 2 shows the scale of the work at fixed parameters. To our knowledge it is not known whether infinitely many primes p have P((p − 1)/2) ≤ log^{O(1)} p, whereas the composite conductors of Theorem 3 contain infinite families such as the powers of 3; Theorem 15 bounds the number of steps for every prime p in terms of r.
 - The approximation factors are stated for the Euclidean norm of [1, Definition 9.3], that is, the canonical norm divided by √n.
 
 ## Checks
@@ -308,3 +309,4 @@ Examples (the first four are the primes of the NTRU-HPS and NTRU-HRSS parameter 
 3. U. V. Linnik. On the least prime in an arithmetic progression. I. The basic theorem. Mat. Sbornik 15 (1944).
 4. T. Xylouris. On the least prime in an arithmetic progression and estimates for the zeros of Dirichlet L-functions. arXiv:0906.2749.
 5. L. C. Washington. Introduction to Cyclotomic Fields. Second edition, Springer, 1997.
+6. J.-F. Biasse, C. Fieker. A polynomial time algorithm for computing the HNF of a module over the integers of a number field. 2012.
