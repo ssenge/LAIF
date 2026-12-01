@@ -4,9 +4,7 @@
     (2^-(a+1), 2^-a] for a < J and eigenvalue <= 2^-J for a = J.  For every pair (a, b), U = B_a + B_b,
     r = min(dim B_a, dim B_b) (r = dim B_a if a = b):
         sqrt(dim U) * r * ||P_U s P_U||_F <= 2 sqrt(2) d + d^2 2^-J + d^{3/2} e.
-(2) Conditional off-diagonal block: with w_r = tr(P_U r), w_s = tr(P_U s), delta = ||P_a (r - s) P_b||_1,
-        ||P_a (r_U - s_U) P_b||_1 >= (delta - |w_r - w_s|) / w_r,  r_U = P_U r P_U / w_r, s_U likewise.
-(3) tr(r s) <= ||s||_F (||s||_F + ||r - s||_F).
+(2) tr(r s) <= ||s||_F (||s||_F + ||r - s||_F).
 Run: python3 -I c2_buckets.py   (one core, a few seconds)
 """
 import numpy as np
@@ -53,7 +51,7 @@ def buckets(sh, J):
     return [v[:, lab == a] for a in range(J + 1)]
 
 
-worst1 = worst2 = worst3 = 0.0
+worst1 = worst3 = 0.0
 for trial in range(400):
     d = int(rng.choice([8, 16, 32, 64]))
     t = int(d ** rng.uniform(1.0, 2.0))
@@ -77,20 +75,7 @@ for trial in range(400):
             lhs = np.sqrt(V.shape[1]) * r * fro(V.conj().T @ s @ V)
             assert lhs <= bound * (1 + 1e-9), (trial, a, b, lhs, bound)
             worst1 = max(worst1, lhs / bound)
-            # (2) conditional off-diagonal block, rho an arbitrary second state
-            if a != b:
-                rho = state(spectrum(d, rng.choice(["flat", "heavy+bulk", "power"])))
-                Pa, Pb = B[a] @ B[a].conj().T, B[b] @ B[b].conj().T
-                PU = Pa + Pb
-                wr, ws = np.trace(PU @ rho).real, np.trace(PU @ s).real
-                if min(wr, ws) < 1e-9:
-                    continue
-                delta = np.linalg.svd(Pa @ (rho - s) @ Pb, compute_uv=False).sum()
-                cond = np.linalg.svd(Pa @ (PU @ rho @ PU / wr - PU @ s @ PU / ws) @ Pb, compute_uv=False).sum()
-                low = (delta - abs(wr - ws)) / wr
-                assert cond >= low - 1e-9, (trial, cond, low)
-                worst2 = max(worst2, low / cond if cond > 1e-6 else 0)
-    # (3)
+    # (2)
     rho = state(spectrum(d, rng.choice(["flat", "heavy+bulk", "power", "low"])))
     lhs3, rhs3 = np.trace(rho @ s).real, fro(s) * (fro(s) + fro(rho - s))
     assert lhs3 <= rhs3 + 1e-12
@@ -136,5 +121,5 @@ for trial in range(200):
                 planted = max(planted, lhs / no_e)
 assert planted > 1, planted  # without the d^{3/2} e term the inequality fails on the planted case
 print(f"(1b) max lhs/bound = {worst1b:.3f}; planted case: lhs / bound without e term = {planted:.2f} > 1")
-print(f"(1) max lhs/bound = {worst1:.3f}  (2) max low/cond = {worst2:.3f}  (3) max ratio = {worst3:.3f}")
+print(f"(1) max lhs/bound = {worst1:.3f}  (2) max ratio = {worst3:.3f}")
 print("all asserts passed")

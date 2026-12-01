@@ -3,8 +3,7 @@ import Mathlib
 /-!
 # Scalar and counting steps of the closeness tester with learned buckets
 
-Notation of the README of `t-copy-closeness-testing`: `d` is the dimension, `s = √n₀` with
-`n₀ = min(t, d²)`, `μ` are the eigenvalues of the estimate `σ̂`, a bucket collects the eigenvalues in
+Notation of the README of `t-copy-closeness-testing`: `d` is the dimension, `s = √t`, `μ` are the eigenvalues of the estimate `σ̂`, a bucket collects the eigenvalues in
 `(λ/2, λ]`, and the last bucket the eigenvalues in `[0, λ_J]`.
 
 * `bucket_card`, `bucket_sq`, `bucket_frob`: a bucket of level `λ` has at most `2 m/λ` elements
@@ -15,9 +14,7 @@ Notation of the README of `t-copy-closeness-testing`: `d` is the dimension, `s =
 * `rank_frob`: `‖X‖_1² ≤ r ‖X‖_F²` for `r` singular values.
 * `inner_le_purity`: `⟪ρ, σ⟫ ≤ ‖σ‖ (‖σ‖ + ‖ρ − σ‖)` (the step of Lemma A).
 * `geo_mean_le_max`: the extra term of Lemma A is below the two others.
-* `weights_witness`, `weights_ratio`, `not_skipped`: the weight test of Step 2.
-* `regimes`: either the learning cost is within the target, or `t ≥ d/ε²`.
-* `small_t`: for `t ≤ d` the purity term `d^{3/2}/ε²` is within `d²/(√t ε²)`.
+* `learning_error`, `learning_cost`: Step 1 (averaging `k ≥ d/√t` estimates, and its cost).
 -/
 
 open Real Finset
@@ -151,63 +148,39 @@ theorem geo_mean_le_max {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) : √(x * y) �
   nlinarith [le_max_left x y, le_max_right x y, mul_le_mul (le_max_left x y) (le_max_right x y) hy
     (le_max_of_le_left hx)]
 
-/-- Weight test, witness pair: `δ ≤ w_ρ + w_σ` and `|w_ρ − w_σ| < δ/4` give `w_σ ≥ 3δ/8`. -/
-theorem weights_witness {δ wr ws : ℝ} (h : δ ≤ wr + ws) (hw : |wr - ws| < δ / 4) :
-    3 * δ / 8 ≤ ws := by
-  have := (abs_lt.mp hw).2
-  linarith
-
-/-- On a pair that is not skipped the two weights agree up to a factor `3`:
-`|w_ρ − w_σ| < δ₀/4` and `w_σ ≥ 3δ₀/16`. -/
-theorem weights_ratio {δ₀ wr ws : ℝ} (hd : 0 < δ₀) (hw : |wr - ws| < δ₀ / 4)
-    (hs : 3 * δ₀ / 16 ≤ ws) : wr ≤ 3 * ws := by
-  have := (abs_lt.mp hw).2
-  linarith
-
-/-- The witness pair is never skipped: with `δ ≥ δ₀`, `w_σ ≥ 3δ/8` and an estimate within `δ₀/16`,
-the estimate exceeds the threshold `δ₀/4`. -/
-theorem not_skipped {δ δ₀ ws wh : ℝ} (hd : δ₀ ≤ δ) (hd0 : 0 < δ₀) (hws : 3 * δ / 8 ≤ ws)
-    (hwh : |wh - ws| ≤ δ₀ / 16) : δ₀ / 4 < wh := by
-  have := (abs_le.mp hwh).1
-  linarith
-
-/-- The case split: with `s = √t`, either the learning cost `min(t, d²)` is within the target
-`max(d²/(√t ε²), d/ε²)`, or `t ≥ d/ε²` (the case of the one-measurement tester). -/
-theorem regimes {d s ε : ℝ} (hd : 1 ≤ d) (hs : 1 ≤ s) (hε : 0 < ε) :
-    min (s ^ 2) (d ^ 2) ≤ max (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2) ∨ d / ε ^ 2 ≤ s ^ 2 := by
-  have he2 : 0 < ε ^ 2 := by positivity
+/-- Step 1: averaging `k ≥ d/s` estimates (`s = √t`, `1 ≤ s ≤ d`) with error `2d/s² + 2d²/s³` each
+gives error at most `4d/s²`. -/
+theorem learning_error {d s k : ℝ} (hs : 1 ≤ s) (hsd : s ≤ d) (hk : d / s ≤ k) :
+    (2 * d / s ^ 2 + 2 * d ^ 2 / s ^ 3) / k ≤ 4 * d / s ^ 2 := by
   have hs0 : 0 < s := by linarith
   have hd0 : 0 < d := by linarith
-  by_cases hsd : s ≤ d
-  · by_cases h3 : s ^ 3 * ε ^ 2 ≤ d ^ 2
-    · left
-      apply (min_le_left _ _).trans (le_max_of_le_left _)
-      rw [le_div_iff₀ (by positivity)]; nlinarith
-    · right
-      push Not at h3
-      rw [div_le_iff₀ he2]
-      -- s³ ε² > d² and s ≤ d give s² ε² ≥ d
-      by_contra hc
-      push Not at hc
-      nlinarith [mul_lt_mul_of_pos_left hc hs0, mul_le_mul_of_nonneg_left hsd hd0.le]
-  · push Not at hsd
-    by_cases hde : d * ε ^ 2 ≤ 1
-    · left
-      apply (min_le_right _ _).trans (le_max_of_le_right _)
-      rw [le_div_iff₀ he2]; nlinarith [mul_le_mul_of_nonneg_left hde hd0.le]
-    · right
-      push Not at hde
-      rw [div_le_iff₀ he2]
-      nlinarith [mul_lt_mul_of_pos_right (pow_lt_pow_left₀ hsd hd0.le two_ne_zero) he2,
-        mul_lt_mul_of_pos_left hde hd0]
+  have hk0 : 0 < k := lt_of_lt_of_le (by positivity) hk
+  rw [div_le_iff₀ hk0]
+  have hk' : d ≤ k * s := by rwa [div_le_iff₀ hs0] at hk
+  -- 2d/s² + 2d²/s³ ≤ (2/s)(d/s)·... ≤ 4d k/s²
+  have hk1 : 1 ≤ k := by
+    by_contra hc
+    push Not at hc
+    nlinarith [mul_lt_mul_of_pos_right hc hs0]
+  have e1 : 2 * d / s ^ 2 ≤ 2 * d * k / s ^ 2 :=
+    div_le_div_of_nonneg_right (by nlinarith) (by positivity)
+  have e2 : 2 * d ^ 2 / s ^ 3 ≤ 2 * d * k / s ^ 2 := by
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left hk' (by positivity : (0 : ℝ) ≤ 2 * d * s ^ 2)]
+  have e3 : 4 * d / s ^ 2 * k = 2 * d * k / s ^ 2 + 2 * d * k / s ^ 2 := by ring
+  linarith [e1, e2, e3]
 
-/-- For `t ≤ d` (that is `s ≤ √d`) the purity term `d √d/ε²` is within `d²/(s ε²)`. -/
-theorem small_t {d s ε : ℝ} (hd : 0 < d) (hs : 0 < s) (hε : 0 < ε) (hsd : s ≤ √d) :
-    d * √d / ε ^ 2 ≤ d ^ 2 / (s * ε ^ 2) := by
-  rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have : √d * s ≤ d := by
-    nlinarith [mul_le_mul_of_nonneg_left hsd (sqrt_nonneg d), mul_self_sqrt hd.le]
-  nlinarith [mul_le_mul_of_nonneg_left this (by positivity : (0 : ℝ) ≤ d * ε ^ 2)]
+/-- Step 1: for `t ≤ d/ε²` (`s = √t`) the learning cost `d s + s²` is at most twice the bound
+`max(d²/(s ε²), d/ε²)` of Theorem 1. -/
+theorem learning_cost {d s ε : ℝ} (hd : 0 < d) (hs : 0 < s) (hε : 0 < ε) (h : s ^ 2 ≤ d / ε ^ 2) :
+    d * s + s ^ 2 ≤ 2 * max (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2) := by
+  have he2 : 0 < ε ^ 2 := by positivity
+  have h1 : d * s ≤ d ^ 2 / (s * ε ^ 2) := by
+    rw [le_div_iff₀ (by positivity)]
+    rw [le_div_iff₀ he2] at h
+    nlinarith [mul_le_mul_of_nonneg_left h hd.le]
+  nlinarith [le_max_left (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2),
+    le_max_right (d ^ 2 / (s * ε ^ 2)) (d / ε ^ 2)]
 
 /-! ## Non-vacuity -/
 
@@ -225,19 +198,9 @@ theorem pair_bound_final_sat : ∃ d s C Du r F Fa Fb ma lamJ e : ℝ,
   · have : √(4 : ℝ) = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, sqrt_sq (by norm_num)]
     rw [this, sqrt_one]; norm_num
 
-/-- Both cases of `regimes` occur: `d = 4, t = 16, ε = 1/4` needs the learned buckets
-(`t < d/ε²`), and `d = 4, t = 16, ε = 1` is a case of the one-measurement tester. -/
-theorem regimes_both :
-    (min ((4 : ℝ) ^ 2) (4 ^ 2) ≤ max (4 ^ 2 / (4 * (1 / 4) ^ 2)) (4 / (1 / 4) ^ 2) ∧
-      ¬ ((4 : ℝ) / (1 / 4) ^ 2 ≤ 4 ^ 2)) ∧
-    (¬ (min ((4 : ℝ) ^ 2) (4 ^ 2) ≤ max (4 ^ 2 / (4 * 1 ^ 2)) (4 / 1 ^ 2)) ∧
-      (4 : ℝ) / 1 ^ 2 ≤ 4 ^ 2) := by
+/-- The cost bound of `learning_cost` needs `t ≤ d/ε²`: it fails at `d = ε = 1`, `t = 4`. -/
+theorem learning_cost_content :
+    ¬ ((1 : ℝ) * 2 + 2 ^ 2 ≤ 2 * max (1 ^ 2 / (2 * 1 ^ 2)) (1 / 1 ^ 2)) := by
   norm_num
-
-/-- The weight conditions are satisfiable together. -/
-theorem weights_sat : ∃ δ δ₀ wr ws wh : ℝ, 0 < δ₀ ∧ δ₀ ≤ δ ∧ δ ≤ wr + ws ∧ |wr - ws| < δ / 4 ∧
-    |wh - ws| ≤ δ₀ / 16 ∧ δ₀ / 4 < wh := by
-  refine ⟨1, 1, 1 / 2, 1 / 2, 1 / 2, by norm_num, le_refl _, by norm_num, ?_, ?_, by norm_num⟩ <;>
-    norm_num
 
 end CloseTest
