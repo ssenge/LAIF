@@ -2,7 +2,7 @@
 
 Written 1 Dec 2026.
 
-**Setting.** G is a simple undirected graph with n vertices and m edges, given in the adjacency array model: a query returns the degree of a vertex, or the j-th entry of the neighbour list of a vertex, in an arbitrary fixed order. Only queries are counted. Write λ for the edge connectivity of G and δ for its minimum degree.
+**Setting.** G is a simple undirected graph with n vertices and m edges, given in the adjacency array model: a query returns the degree of a vertex, or the j-th entry of the neighbour list of a vertex, in an arbitrary fixed order. Only queries are counted. Write λ for the edge connectivity of G and δ for its minimum degree. The algorithms take 0 < ε ≤ 1/4.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Let w = ⌈L/2⌉, so εw ≥ 1, and let Δ = ⌈3εw⌉ + 1 ≤ 5εw. Then Δ(1
 
 Let N = t². The weight w lies farther from N/2 than w + Δ. By [13, Theorem 1.1], the degree is Ω(√(w(N − w))/Δ) = Ω(t√w/(εw)) = Ω(t/(ε√w)). Hence T = Ω(n/(ε√L)). For L = 2/ε this is Ω(n/√ε), and L ≤ n/16 holds when ε ≥ 32/n. ∎
 
-Up to logarithmic factors, a factor of at most ε^{−3/2} remains between Theorems 1 and 2 when δ ≥ k₀, and at most ε^{−5/2} otherwise.
+Up to logarithmic factors, Theorems 1 and 2 differ by a factor of at most ε^{−5/2}. The graphs of Theorem 2 have δ = 2t − 1, and on them the factor is ε^{−3/2} when δ ≥ k₀, that is, when ε is at least about √(48 ln n/n).
 
 ## Weighted graphs
 
@@ -72,7 +72,7 @@ This is fewer than the Õ(√(mn)/ε) of [3] when m is larger than about nτ/ε�
 
 The algorithm is the one of Theorem 1, with three changes.
 
-1. **Weighted degrees.** Amplitude estimation of the mean of w_j/τ over the array of v gives w(v) within 1 ± ε with O(√τ/ε · log n) queries [14], since w(v) ≥ deg(v). The minimum of these is δ̃_w ∈ (1 ± ε)δ_w, and it replaces δ, also in the cap of the stages. The exact branch is dropped.
+1. **Weighted degrees.** Amplitude estimation of the mean of w_j/τ over the array of v gives w(v) within 1 ± ε with O(√τ/ε · log n) queries [14], since w(v) ≥ deg(v). The minimum of these is δ̃_w ∈ (1 ± ε)δ_w, and it replaces δ, and the cap of the stages becomes λ̂ < 4δ̃_w, so that a stage with λ̂ ≤ 2λ′ is never cut off when λ′ < δ_w. The exact branch is dropped.
 2. **Weighted 2-out.** Each vertex picks two neighbours independently, each with probability proportional to the weight of its edge. A pick is rejection sampling (a uniform entry j, accepted with probability w_j/τ, which succeeds with probability w(v)/(τ deg(v)) ≥ 1/τ) under amplitude amplification, so it takes O(√τ) expected queries [10].
 3. **Sampling.** G′ is treated as a multigraph with w_e copies of each edge e, and each copy is kept with probability p. An entry is a solution of a search if its edge has a kept copy that is in no earlier forest. A forest uses one copy of each of its edges.
 
@@ -93,9 +93,9 @@ For the cost, kept copies per edge are at most b = 2pτ + 4 ln n with high proba
 - **Fresh case.** If the used copies are at most half of the s_C ≥ (1 − ε)p c(C) kept copies that leave C, then at least p c(C)/(3b) entries are solutions. Hence D_C/r ≤ 3b|C₀|²/(p c(C)) + 3b/p. Also b/(p c(C)) ≤ 2τ/λ′ + 1, as p c(C) ≥ pλ′ ≥ k₀/2. So the search costs O(|C₀|√τ + √τ + √(log n/p)).
 - **Exhausted case.** Otherwise c(C) ≤ 3u_C/p, as before, and the search costs O((|C₀| + √(u_C/p)) log n).
 
-Now 1/p ≤ max{1, 4δ_w/k₀}. If δ_w ≥ τ, then N′ = O(nτ/δ_w) by Lemma 3(b), and N′√(δ_w/k₀) · √(log n) = O(n√τ). Otherwise N′ ≤ n and δ_w < τ, with the same bound. With Cauchy-Schwarz for Σ√(u_C/p) as in Theorem 1, a phase costs O((n√τ + n√k) log n).
+Now λ̂ < 4δ̃_w ≤ 5δ_w, so 1/p ≤ max{1, 5δ_w/k₀}. If δ_w ≥ τ, then N′ = O(nτ/δ_w) by Lemma 3(b), and N′√(δ_w/k₀) · √(log n) = O(n√τ). Otherwise N′ ≤ n and δ_w < τ, with the same bound. With Cauchy-Schwarz for Σ√(u_C/p) as in Theorem 1, a phase costs O((n√τ + n√k) log n).
 
-Multiplying by k forests, O(log n) phases, O(log n) stages and O(log n) repetitions gives the bound. The degrees take O(n√τ ε^{−1} log n), and the picks take O(n√τ log n). ∎
+Multiplying by k forests, O(log n) phases, O(log(nτ)) stages and O(log n) repetitions gives the bound, for τ ≤ n^{O(1)}; for larger τ one factor log n becomes log(nτ). The degrees take O(n√τ ε^{−1} log n), and the picks take O(n√τ log n). ∎
 
 ## Lean
 
@@ -124,13 +124,13 @@ The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 
 It uses the constant k₀ = ln n/ε² and k = 2k₀, smaller than in the proof. It charges each search √(D/max(r, 1)) and asserts that the estimate lies within 1 ± 2ε of λ. It reports the cost divided by n · k · stages · log₂ n, which stays at most 0.11 on these families. The output is in `sim/out_approx_cut.txt`.
 
-`sim/approx_cut_w.py` runs the weighted variant with τ ∈ {4, 16} on three families, with n up to 160:
+`sim/approx_cut_w.py` runs the weighted variant with ε = 0.3 and τ ∈ {4, 16} on three families, with n up to 120:
 
 - a ring of cliques with random weights;
 - two halves, each with a heavy perfect matching and light random edges;
 - two weighted cliques joined by heavy edges.
 
-It asserts the estimate within 1 ± 2ε. It reports the number N′ of super-vertices, which stays below nτ/δ_w, and the cost divided by n√τ · k · stages · log₂ n, which stays below 0.08. The output is in `sim/out_approx_cut_w.txt`.
+It asserts the estimate within 1 ± ε. It reports the number N′ of super-vertices, which stays below nτ/δ_w, and the cost divided by n√τ · k · stages · log₂ n, which stays below 0.07. The output is in `sim/out_approx_cut_w.txt`.
 
 ## Use of AI
 

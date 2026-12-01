@@ -47,7 +47,7 @@ def run_once(G, tau, eps, rng):
     sup = {v: d.f(v) for v in G}; N1 = len(set(sup.values()))
     k0 = math.log(n) / eps ** 2; k = math.ceil(2 * k0); lam_hat = 1; salt = rng.random()
     while True:
-        if lam_hat >= 2 * delta: return delta, cost, N1, delta, stages
+        if lam_hat >= 4 * delta: return delta, cost, N1, delta, stages
         p = min(1.0, k0 / lam_hat); stages += 1
         copies = {}
         for a, b in G.edges():
@@ -90,4 +90,4 @@ if __name__ == "__main__":
         norm = sum(r[1] / (n * math.sqrt(tau) * k * max(r[4], 1) * math.log2(n)) for r in runs) / reps
         print(sys.argv[1], "n", n, "tau", tau, "lam", lam, "delta_w", dw, "N1", runs[0][2], "n*tau/delta_w %.1f" % (n * tau / dw),
               "est/lam %.3f" % (est / lam), "cost/(n sqrt(tau) k stages log n) %.3f" % norm, flush=True)
-        assert abs(est / lam - 1) <= 2 * eps, "estimate off"
+        assert abs(est / lam - 1) <= eps, "estimate off"
