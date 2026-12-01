@@ -1,0 +1,138 @@
+# Time and space for exact shortest paths in batch-dynamic CONGEST
+
+Posted 2026-12-02.
+
+## Result
+
+| Setting | Previous bound | Our bound | Status |
+|---|---|---|---|
+| Batch-dynamic CONGEST [1], exact single-source shortest paths, one weight decrease per batch, S bits of stored state per node, hop diameter O(log n) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; Ω(D) rounds; no lower bound in terms of space | Every algorithm with S bits per node needs Ω(min(√n / log n, n log n / (S + 1))) rounds for a single decrease, deterministic or randomized, on graphs of hop diameter O(log n) | Claim |
+
+The model of [1] asks whether some problem has a time-space tradeoff, that is, optimal time and optimal space
+cannot be reached by one algorithm. Exact single-source shortest paths is such a problem. With unrestricted state,
+one weight decrease is handled in O(D) rounds [1]. With O(log n) bits per node, which is enough to store the
+distance to the source, the same decrease costs Ω(√n / log n) rounds on graphs whose hop diameter is O(log n),
+and an update in O(log n) rounds needs Ω(n) bits at some node.
+
+In static CONGEST with a bound on the memory of each node during the computation, round lower bounds for listing
+cliques were shown in [3]. Here local computation and working memory during an update are unbounded, and only the
+state kept between batches is bounded.
+
+## Model
+
+The batch-dynamic CONGEST model of [1, Section 4]: a connected network of n nodes with unique identifiers and
+synchronous rounds, in which every edge carries B = b⌈log n⌉ bits per round in each direction. Edge weights are
+integers in {0, ..., n^C}. An algorithm keeps an auxiliary state x(v) at each node. The states must determine the
+output for the current weights, and any valid family of states may be the starting point. A batch changes the
+weights of α edges; only the endpoints of a changed edge see the change. The nodes then communicate until every
+node halts with a valid new state. The time is the last round in which a node halts. The space is the largest
+number of bits of a state x(v).
+
+Single-source shortest paths: the source s is the node with the smallest identifier, and the output of every node
+v is the exact distance d(s, v).
+
+## Theorems
+
+Let λ = ⌊log n⌋ and L = λ − 2.
+
+**Theorem 1 (deterministic).** Let n ≥ 256, b ≥ 1 and S + 1 ≤ nL/64. For every deterministic batch-dynamic
+algorithm for exact single-source shortest paths with space at most S bits per node there are an n-node
+instance with weights in {1, ..., n} and hop diameter at most log n + 5, a valid state for it, and one weight
+decrease (α = 1), on which the algorithm runs for at least
+
+  min( √n / (5(b log n + b + 2)) , n(log n − 3) / (64(S + 1)) )  rounds.
+
+**Theorem 2 (randomized).** Under the same conditions, the bound holds with 18 in place of 5 for Monte Carlo
+algorithms with running time T and success probability at least 2/3 (public coins allowed), and for Las Vegas
+algorithms whose running time is at most T with probability at least 2/3. With expected running time T it holds
+for 3T.
+
+**Corollary 3.** On these instances D = O(log n). An algorithm with O(√n log n) bits per node needs Ω(√n / log n)
+rounds for one decrease, and an algorithm that handles every decrease in τ rounds needs
+S + 1 ≥ n(log n − 3)/(64τ) whenever τ < √n / (5(b log n + b + 2)). So no algorithm reaches the optimal time O(D)
+and the optimal space O(log n) at once, even up to polylogarithmic factors.
+
+The bound holds against every family of states with at most S bits per node, whether or not an earlier run can
+produce it. It also holds for the weaker task in which only the new distances must be correct and the new state
+need not be valid.
+
+## Proof
+
+**The instance G(M).** Choose h ≥ 1, ℓ = 2^h − 1, p, N, W = 2^L and H = 2W + ℓ + 2, and a matrix
+M ∈ {0, ..., W − 1}^{N×p}.
+
+- The public part P: p paths c_{j,0}, ..., c_{j,ℓ} with unit weights, a complete binary tree with leaves
+  t_0, ..., t_ℓ, and an edge from t_c to every c_{j,c}. Tree and leaf edges have weight H.
+- The private part Q: the source s, nodes v_1, ..., v_N and a_1, ..., a_p, and pendant padding nodes at s with
+  weight 1. Edges s v_i of weight H, v_i a_j of weight W + M_ij for all i and j, and a_j c_{j,0} of weight 1.
+- Update i lowers the weight of s v_i to 1. The outputs are read at x_j = c_{j,ℓ}.
+
+Every weight on P and every identifier is independent of M and of i.
+
+**Lemma 1.** After update i, d(s, x_j) = W + M_ij + ℓ + 2 for every j. A path through an edge of weight H costs at
+least H, which is more, and a path from v_i to a_j inside the bipartite part with three or more edges costs at
+least 3W. So the p outputs reveal row i of M.
+
+**Lemma 2 (one-way cut).** Let B_t contain the path nodes c_{j,c} with c ≥ t and the tree nodes whose leaf interval
+reaches t or beyond. Then B_{t+1} ⊆ B_t, the set B_t contains no node of Q, and every edge from outside B_t into
+B_{t+1} is a tree edge from a left child to its parent, at most h − 1 per round. A party that knows P, the
+identifiers, the weights on P, the initial states of P and the messages sent along these edges (B + 2 bits per edge
+and round, which covers the message and a halting flag) computes the state of every node of B_t after t rounds,
+for t ≤ ℓ. In particular it computes the outputs at x_1, ..., x_p after T ≤ ℓ rounds.
+
+**Counting (Theorem 1).** One party holds M and computes every state and every message. The other receives the
+states of P, fewer than 2^{(S+1)|P|} possibilities, and for each update i the T h (B + 2) bits of messages of Lemma 2,
+from which it recovers row i. The map from M to this information is injective, so
+
+  N p L ≤ (S + 1)|P| + N T h (B + 2)  or  T ≥ ℓ + 1.
+
+With ℓ + 1 the largest power of two at most min(√n/2, nL/(32(S + 1))), p = ⌊n/(4(ℓ + 1))⌋ and
+N = ⌈4(S + 1)(ℓ + 1)/L⌉, the states of P hold at most half of the NpL bits of M, the instance has at most n nodes and
+weights at most n, and the bound of Theorem 1 follows.
+
+**Information (Theorem 2).** With M uniform and independent of the coins, Fano's inequality bounds the information
+the second party needs about each row, the chain rule splits it into the part carried by the states of P and the
+part carried by the messages, and the rows are independent, so the state part sums to at most (S + 1)|P|. This gives
+N((1 − δ)pL − 1) ≤ (S + 1)|P| + N T h (B + 2) for error probability δ ≤ 1/3. A Las Vegas algorithm that halts within T
+rounds with probability 2/3 gives a Monte Carlo algorithm by reading the outputs at round T, and an expected time T
+gives time 3T with probability 2/3 by Markov's inequality.
+
+**Why the space bound matters.** With S at least the size of a distance, each node can store its distance to s and
+more. Before the update the outputs at x_j reveal only the minimum of column j of M. The N possible updates reveal
+all NpL bits of M, of which the states of P can hold only half; the rest has to cross a cut of h − 1 edges per
+round. With unrestricted state the same updates take O(D) = O(log n) rounds [1, Thm 5.2], so the bound is a
+statement about space and not a disguised form of the static lower bound for shortest paths [2].
+
+## Checks
+
+- `sim/gadget.py` builds G(M) for five sizes up to 607 nodes and asserts Lemma 1 for every row by exact Dijkstra,
+  the hop diameter bound by breadth-first search from every node, the boundary sets of Lemma 2 for every round
+  (the largest boundary has h − 1 edges), and the one-way computation of Lemma 2 against a full run of an
+  arbitrary deterministic message rule.
+- `sim/params.py` recomputes the parameter choice in exact arithmetic for 5010 settings of n (from 2^8 to 2^61),
+  S and b, and asserts the node count, the weight range, the half-information condition and both closed-form
+  bounds.
+
+## Scope
+
+- **Not formalized:** Theorems 1 and 2 and Corollary 3 are written proofs.
+- The bound concerns one weight decrease. Batches of weight increases only are not covered.
+- For √n log n ≲ S ≲ n log n, no matching upper bound of order n/S is known.
+
+## Files
+
+- `README.md`: this page with the proofs.
+- `sim/gadget.py`, `sim/params.py`: the checks above (Python 3, standard library only).
+
+## References
+
+1. K.-T. Foerster, J. H. Korhonen, A. Paz, J. Rybicki, S. Schmid. Input-Dynamic Distributed Algorithms for
+   Communication Networks. Proc. ACM Meas. Anal. Comput. Syst. 5(1), Article 6 (2021). arXiv:2005.07637.
+2. A. Das Sarma, S. Holzer, L. Kor, A. Korman, D. Nanongkai, G. Pandurangan, D. Peleg, R. Wattenhofer. Distributed
+   Verification and Hardness of Distributed Approximation. SIAM J. Comput. 41(5) (2012).
+3. R. Ben Basat, K. Censor-Hillel, Y.-J. Chang, W. Han, D. Leitersdorf, G. Schwartzman. Bounded Memory in
+   Distributed Networks. SPAA 2025. arXiv:2506.11644.
+
+## Use of AI
+
+Claude Opus 5.5 was used to develop the proofs, write the code, and draft this text.
