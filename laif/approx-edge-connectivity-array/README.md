@@ -7,6 +7,7 @@ Written 1 Dec 2026.
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm 1 | (1 ± ε)-approximation of λ, simple graphs | Õ(√(mn)/ε) by quantum cut sparsification [3]; λ exactly in Õ(√(mn)) [2] and in O(n(λ+1)^{3/2} log n) [5] | O(n ε^{−2} log⁵ n + n ε^{−3} log^{5/2} n) queries | Claim; counting inequalities in Lean |
+| Thm 2 | lower bound for the (1 ± ε)-approximation of λ | Ω(n) from connectivity [1] | Ω(n/(ε√L)) on simple graphs with λ ∈ [L, 4L], 2/ε ≤ L ≤ n/16; Ω(n/√ε) for ε ≥ 32/n | Claim |
 
 With the Ω(n) lower bound for connectivity [1], which any approximation of λ decides, the approximate edge connectivity of a simple graph is Θ̃(n) queries for constant ε. Computing λ exactly needs Ω(n^{3/2}) queries on dense graphs [4, 6], so on dense simple graphs approximation is cheaper than exact computation by a factor of about √n. The question whether a minimum cut of an unweighted graph can be approximated with fewer than √(mn) queries is Open Problem 3 of [2].
 
@@ -48,6 +49,18 @@ A forest takes O(log n) phases. With k = O(log n/ε²) forests, O(log n) stages 
 
 A minimum cut of H_k at the accepting stage is a (1 + 3ε)-approximate minimum cut of G, or the star of a minimum-degree vertex is.
 
+## Lower bound in ε
+
+**Theorem 2.** Let n be a multiple of 4 with n ≥ 80, ε ≤ 1/3 and 2/ε ≤ L ≤ n/16. On simple graphs with n vertices and λ ∈ [L, 4L], a bounded-error quantum algorithm that outputs a (1 ± ε)-approximation of λ makes Ω(n/(ε√L)) adjacency array queries. In particular it makes Ω(n/√ε) queries for ε ≥ 32/n.
+
+*Proof.* Take the graphs of [6, Theorem 1] with weight τ = 1. There are four cliques A, B, D, C of t = n/4 vertices each, indexed by Z_t. For each cell (i, j) ∈ Z_t², a bit x_ij chooses one of the two perfect matchings of the 4-cycle A_i, B_{i+j}, D_i, C_j. Degrees do not depend on x, and each array entry depends on at most one bit. So a T-query algorithm gives a polynomial of degree at most 2T in x that approximates its acceptance probability [12]. If 2|x| ≤ t − 1, then λ = 2|x| [6].
+
+Let w = ⌈L/2⌉, so εw ≥ 1, and let Δ = ⌈3εw⌉ + 1 ≤ 5εw. Then Δ(1 − ε) > 2εw, so (1 + ε)2w < (1 − ε)2(w + Δ). An approximation of λ within 1 ± ε therefore separates |x| = w from |x| = w + Δ. Since w ≤ t/8 + 1 and Δ ≤ 5w/3, we get 2(w + Δ) ≤ 16w/3 ≤ t − 1 for t ≥ 20. So both weights give λ = 2|x|, which lies in [L, 4L], as 16w/3 ≤ 8L/3 + 16/3 ≤ 4L.
+
+Let N = t². The weight w lies farther from N/2 than w + Δ. By [13, Theorem 1.1], the degree is Ω(√(w(N − w))/Δ) = Ω(t√w/(εw)) = Ω(t/(ε√w)). Hence T = Ω(n/(ε√L)). For L = 2/ε this is Ω(n/√ε), and L ≤ n/16 holds when ε ≥ 32/n. ∎
+
+Up to logarithmic factors, a factor of at most ε^{−3/2} remains between Theorems 1 and 2 when δ ≥ k₀, and at most ε^{−5/2} otherwise.
+
 ## Lean
 
 The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
@@ -61,7 +74,7 @@ The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 
 `lean/SmallCut/Certificate.lean` is the module of the same name from `laif/small-cuts-array-queries`, which supplies the sum of square roots used here.
 
-**Not formalized:** the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
+**Not formalized:** Theorem 2, the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
 
 ## Scripts
 
@@ -102,3 +115,7 @@ Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approa
 [10] M. Boyer, G. Brassard, P. Høyer, A. Tapp. Tight bounds on quantum searching. Fortschritte der Physik 46, 1998. arXiv:quant-ph/9605034.
 
 [11] M. Zhandry. Secure identity-based encryption in the quantum random oracle model. CRYPTO 2012. arXiv:1111.1286.
+
+[12] R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf. Quantum lower bounds by polynomials. Journal of the ACM 48(4), 2001. arXiv:quant-ph/9802049.
+
+[13] A. Nayak, F. Wu. The quantum query complexity of approximating the median and related statistics. STOC 1999. arXiv:quant-ph/9804066.
