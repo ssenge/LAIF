@@ -96,5 +96,45 @@ for trial in range(400):
     assert lhs3 <= rhs3 + 1e-12
     worst3 = max(worst3, lhs3 / rhs3)
 
+# (1b) estimates that move eigenvalues across bucket edges, e about sqrt(d/t), and a planted case that needs the e term:
+# a heavy direction of weight lam that a flat estimate puts into the bulk bucket gives lhs about d^{3/2} e.
+worst1b, planted = 0.0, 0.0
+for trial in range(200):
+    d = int(rng.choice([16, 32, 64]))
+    t = int(d ** rng.uniform(1.0, 2.0)) if trial % 2 == 0 else d * d
+    if trial % 2 == 1:
+        d = 48  # 1/d lies strictly inside a bucket
+        t = d * d
+    J = int(np.ceil(np.log2(np.sqrt(t))))
+    u = haar(d)
+    if trial % 2 == 0:  # edges: eigenvalues 2^-a, estimate halves some of them (crosses one bucket edge)
+        p = 2.0 ** -rng.integers(1, J + 2, size=d).astype(float)
+        p /= p.sum()
+        q = p * np.where(rng.random(d) < 0.5, 0.5, 1.0)
+        q /= q.sum()
+        e_target = np.sqrt(d / t)
+        q = p + (q - p) * min(1.0, e_target / np.linalg.norm(q - p))
+    else:  # planted: the estimate is flat, so the heavy direction sits in the bulk bucket
+        lam = rng.uniform(0.6, 0.9)
+        p = np.r_[lam, np.full(d - 1, (1 - lam) / (d - 1))]
+        q = np.full(d, 1.0 / d)
+    s_, sh_ = (u * p) @ u.conj().T, (u * q) @ u.conj().T
+    e = fro(sh_ - s_)
+    B = buckets(sh_, J)
+    full = 2 * np.sqrt(2) * d + d * d * 2.0 ** -J + d ** 1.5 * e
+    no_e = 2 * np.sqrt(2) * d + d * d * 2.0 ** -J
+    for a_ in range(J + 1):
+        for b_ in range(a_, J + 1):
+            if B[a_].shape[1] == 0 or B[b_].shape[1] == 0:
+                continue
+            V = np.hstack([B[a_], B[b_]]) if a_ != b_ else B[a_]
+            r = min(B[a_].shape[1], B[b_].shape[1])
+            lhs = np.sqrt(V.shape[1]) * r * fro(V.conj().T @ s_ @ V)
+            assert lhs <= full * (1 + 1e-9), (trial, lhs, full)
+            worst1b = max(worst1b, lhs / full)
+            if trial % 2 == 1:
+                planted = max(planted, lhs / no_e)
+assert planted > 1, planted  # without the d^{3/2} e term the inequality fails on the planted case
+print(f"(1b) max lhs/bound = {worst1b:.3f}; planted case: lhs / bound without e term = {planted:.2f} > 1")
 print(f"(1) max lhs/bound = {worst1:.3f}  (2) max low/cond = {worst2:.3f}  (3) max ratio = {worst3:.3f}")
 print("all asserts passed")

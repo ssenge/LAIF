@@ -8,9 +8,9 @@
 
 | | Previous best bound | This folder |
 |---|---|---|
-| Closeness testing, measurements on at most t copies | O(max(d²/√t, d^{3/2})/ε² + d/ε) (from [1, Theorem 4.3]), O(d/ε² + d²/(t ε⁴)) (batched tester of [2], [1, Proposition A.1]), O(d/ε²) when t ≥ d/ε² [2] | Õ(max(d²/(√t ε²), d/ε²)) for all d, t, ε (Theorem 1) |
+| Closeness testing, measurements on at most t copies (previous bounds: fixed measurements; Theorem 1: one adaptive step) | O(max(d²/√t, d^{3/2})/ε² + d/ε) (from [1, Theorem 4.3]), O(d/ε² + d²/(t ε⁴)) (batched tester of [2], [1, Proposition A.1]), O(d/ε²) when t ≥ d/ε² [2] | Õ(max(d²/(√t ε²), d/ε²)) for all d, t, ε (Theorem 1) |
 
-For d < t < min(d², d/ε²) the gain over the best previous bound is a factor min(√(t/d), 1/(√t ε²)), which reaches √d at t = d² for ε ≤ d^{−3/4}. In the small-ε range of the lower bound of [1] (ε ≤ 1/(d² t^{3/2})) the gain is √(t/d). Since closeness testing is at least as hard as mixedness testing, Theorem 1 matches the best known bound for mixedness testing, up to logarithmic factors.
+For d < t < min(d², d/ε²) the gain over the best previous bound is a factor min(√(t/d), 1/(√t ε²)), which tends to √d as t approaches d² when ε ≤ d^{−3/4}. In the small-ε range of the lower bound of [1] (ε ≤ 1/(d² t^{3/2})) the gain is √(t/d). Since closeness testing is at least as hard as mixedness testing, Theorem 1 matches the best known bound for mixedness testing, up to logarithmic factors.
 
 **Status.** Claim (written proof below, not formalized). The script in `sim/` checks the deterministic inequalities of the proof on random instances.
 
@@ -18,7 +18,7 @@ For d < t < min(d², d/ε²) the gain over the best previous bound is a factor m
 
 For all d ≥ 2, t ≥ 1 and 0 < ε ≤ 2 there is a tester that uses measurements on at most t copies at a time, with one adaptive step, and decides ρ = σ against ‖ρ − σ‖_1 ≥ ε with success probability at least 2/3 from
 
-n = O( max(d²/(√t ε²), d/ε²) · log⁴(d) · log log d )
+n = O( max(d²/(√t ε²), d/ε²) · log⁶(2d) · log log(4d) )
 
 copies of each state. The adaptive step is a single measurement on min(t, d²) copies of σ; every later measurement is fixed by its outcome.
 
@@ -30,10 +30,10 @@ This is [1, Theorem 4.3] with tr(ρσ) replaced by ‖σ‖_2². In the proof of
 
 **Step 1 (learning the buckets).** Measure n₀ = min(t, d²) copies of σ with the estimator of [3]. Its output σ̂ is a state with E‖σ̂ − σ‖_2² ≤ (4d − 3)/n₀ [3, Theorem 1.2], so with probability 0.9 the error e = ‖σ̂ − σ‖_2 satisfies e² ≤ 40 d/n₀, that is, e ≤ √40 · max(√(d/t), 1/√d). Let J = ⌈log₂ √n₀⌉. For a < J let B_a be the span of the eigenvectors of σ̂ with eigenvalue in (2^{−a−1}, 2^{−a}], and let B_J be the span of the remaining ones. Write P_a for the projector onto B_a, D_a = dim B_a and m_a = tr(P_a σ̂), so that D_a 2^{−a} ≤ 2 m_a for a < J.
 
-**Step 2 (pairs of buckets).** By the triangle inequality ‖ρ − σ‖_1 ≤ Σ_{a,b} ‖P_a (ρ − σ) P_b‖_1, so some pair (a, b) has δ = ‖P_a (ρ − σ) P_b‖_1 ≥ ε/(J + 1)². For each of the (J + 1)² pairs, let U = B_a ⊕ B_b, D_U = dim U, r = min(D_a, D_b) (r = D_a when a = b), and run two tests on fresh copies.
+**Step 2 (pairs of buckets).** By the triangle inequality ‖ρ − σ‖_1 ≤ Σ_{a,b} ‖P_a (ρ − σ) P_b‖_1, so some pair (a, b) has δ = ‖P_a (ρ − σ) P_b‖_1 ≥ ε/(J + 1)². For each of the (J + 1)² pairs, let U = B_a ⊕ B_b, D_U = dim U, r = min(D_a, D_b) (r = D_a when a = b), and run the two tests below on fresh copies. Both tests are run for every pair, so the measurements of Step 2 depend only on σ̂. Step 2 uses measurements on at most t₁ = min(t, d²) copies; since max(d²/√t₁, d) = max(d²/√t, d), this costs nothing. Let δ₀ = ε/(J + 1)².
 
-1. *Weights.* Measure {P_U, I − P_U} on single copies of both states. If the weights w_ρ = tr(P_U ρ) and w_σ = tr(P_U σ) differ by at least δ/4, O(1/δ²) copies detect it.
-2. *Conditional states.* Otherwise measure {P_U, I − P_U} on every copy of a batch and run Lemma A on the copies that land in U, which are copies of ρ_U = P_U ρ P_U/w_ρ and σ_U = P_U σ P_U/w_σ in dimension D_U, in batches of about t w_σ. Since ‖P_a σ P_b‖_1 ≤ √(tr(P_a σ) tr(P_b σ)) ≤ w_σ, the off-diagonal block satisfies ‖P_a (ρ_U − σ_U) P_b‖_1 ≥ (δ − |w_ρ − w_σ|)/w_ρ ≥ 3δ/(4 w_ρ). Its rank is at most r, so ‖ρ_U − σ_U‖_2² ≥ c δ²/(r w²) with w = w_ρ.
+1. *Weights.* Measure {P_U, I − P_U} on single copies of both states. With O(1/δ₀²) copies this estimates w_ρ = tr(P_U ρ) and w_σ = tr(P_U σ) to within ±δ₀/16 each, so it detects |w_ρ − w_σ| ≥ δ₀/4, and it gives an estimate ŵ of w_σ. If ŵ < δ₀/4 the pair is skipped: for the pair that carries δ ≥ δ₀ one has δ ≤ w_ρ + w_σ, so if the weights pass the first check then w_σ ≥ 3δ/8 and that pair is never skipped. On the pairs that are not skipped, w_ρ and w_σ agree up to a constant factor.
+2. *Conditional states.* Measure {P_U, I − P_U} on every copy of a batch of t₁ copies and run Lemma A on the copies that land in U, which are copies of ρ_U = P_U ρ P_U/w_ρ and σ_U = P_U σ P_U/w_σ in dimension D_U. Each batch keeps t₀ = max(1, ⌊t₁ ŵ/4⌋) of them if it has that many. By a Chernoff bound a constant fraction of the batches qualifies when t₁ ŵ ≥ 8, and a fraction of order t₁ ŵ otherwise, so the cost of the truncation is a constant factor. The threshold of Lemma A is set with δ₀ and ŵ in place of δ and w. Since ‖P_a σ P_b‖_1 ≤ √(tr(P_a σ) tr(P_b σ)) ≤ w_σ, the off-diagonal block satisfies ‖P_a (ρ_U − σ_U) P_b‖_1 ≥ (δ − |w_ρ − w_σ|)/w_ρ ≥ 3δ/(4 w_ρ). Its rank is at most r, so ‖ρ_U − σ_U‖_2² ≥ c δ²/(r w²) with w = w_ρ.
 
 Divided by w to count copies of the original states, the four terms of Lemma A become r w/δ² ≤ d/δ², D_U r √w/(√t δ²) ≤ d²/(√t δ²), √(D_U r)/δ ≤ d/δ, and the purity term √D_U · r · ‖P_U σ P_U‖_2/δ².
 
@@ -43,19 +43,19 @@ Divided by w to count copies of the original states, the four terms of Lemma A b
 
 Indeed ‖P_U σ P_U‖_2 ≤ ‖P_U σ̂ P_U‖_2 + e. Since σ̂ commutes with every P_a, ‖P_U σ̂ P_U‖_2 ≤ ‖P_a σ̂ P_a‖_2 + ‖P_b σ̂ P_b‖_2. For a < J, r ‖P_a σ̂ P_a‖_2 ≤ D_a^{3/2} 2^{−a} ≤ 2 √D_a m_a, and for a = J, r ‖P_J σ̂ P_J‖_2 ≤ D_J^{3/2} 2^{−J}. With 2^{−J} ≤ 1/√n₀ and the bound on e, the purity term is O(max(d²/√t, d)/δ²) copies.
 
-So each pair costs O(max(d²/√t, d)/δ²) copies, and with δ ≥ ε/(J + 1)² and O(log J) repetitions per pair the total is the bound of Theorem 1, plus the n₀ copies of Step 1. Under ρ = σ the conditional states and the weights agree, so every test accepts with high probability. The copies that land in U form batches of random size; keeping a fixed number t₀ of them per batch, with t₀ running over the powers of two, costs at most a logarithmic factor.
+So each pair costs O(max(d²/√t, d)/δ²) copies, and with δ ≥ ε/(J + 1)² and O(log J) repetitions per pair the total is the bound of Theorem 1, plus the n₀ copies of Step 1. Under ρ = σ the conditional states and the weights agree, so every test accepts with high probability. The (J + 1)² pairs, each with 1/δ₀² = (J + 1)⁴/ε² and O(log J) repetitions, give the factor log⁶(2d) log log(4d).
 
-**Remaining cases.** For t ≤ d, Lemma A on the whole space already gives O(d²/(√t ε²)), since ‖σ‖_2 ≤ 1. Step 1 costs n₀ copies, which is at most the bound of Theorem 1 unless t > (d/ε)^{4/3} and t < d², or t ≥ d² and ε > d^{−1/2}. In both of these cases t ≥ d/ε², and one measurement on O(d/ε²) copies with the tester of [2] suffices.
+**Remaining cases.** For t ≤ d, Lemma A on the whole space already gives O(d²/(√t ε²)), since ‖σ‖_2 ≤ 1. Step 1 costs n₀ copies, which is at most the bound of Theorem 1 unless t > (d/ε)^{4/3} and t < d², or t ≥ d² and ε > d^{−1/2}. In both of these cases t ≥ d/ε². Let C d/ε² be the number of copies the tester of [2] needs. If t ≥ C d/ε², one measurement on C d/ε² copies with that tester suffices. Otherwise n₀ ≤ t < C d/ε², so Step 1 costs O(d/ε²), which is within the bound of Theorem 1.
 
 ## Scope
 
 - The bound is worst case. [1] also asks for instance-optimal bounds for closeness testing, which this folder does not give.
-- The tester has one adaptive step: the bucket projectors depend on the outcome of the first measurement. The lower bounds of [1] are for fixed or private t-copy measurements, so they show optimality only within that model.
+- The tester has one adaptive step: the bucket projectors depend on the outcome of the first measurement. The previous bounds in the table are for fixed measurements, and the lower bounds of [1] are for fixed or private t-copy measurements, so they show optimality only within that model.
 - Logarithmic factors and constants are not optimized.
 
 ## Simulations
 
-- `sim/c2_buckets.py`: on 400 random pairs of states (flat, heavy directions over a flat bulk, power-law and low-rank spectra, d up to 64) with an estimate at Frobenius distance e, it checks the purity inequality of Step 3 for every pair of buckets, the off-diagonal bound of Step 2 for the conditional states, and tr(ρσ) ≤ ‖σ‖_2 (‖σ‖_2 + ‖ρ − σ‖_2).
+- `sim/c2_buckets.py`: on 400 random pairs of states (flat, heavy directions over a flat bulk, power-law and low-rank spectra, d up to 64) with an estimate at Frobenius distance e, it checks the purity inequality of Step 3 for every pair of buckets, the off-diagonal bound of Step 2 for the conditional states, and tr(ρσ) ≤ ‖σ‖_2 (‖σ‖_2 + ‖ρ − σ‖_2). It also checks estimates that move eigenvalues across bucket edges with Frobenius error √(d/t), and a flat estimate of a state with one heavy direction, on which the inequality of Step 3 fails without its last term.
 
 ## References
 
