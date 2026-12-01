@@ -30,3 +30,6 @@
 'MaskThr.ridge_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaskThr.ridge_dominates_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MaskThr.rf_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.mle_encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.mle_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaskThr.mle_gain_content' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,6 +2,7 @@ import MaskThr.Basic
 import MaskThr.Excess
 import MaskThr.Equivariance
 import MaskThr.Ridge
+import MaskThr.Efficiency
 #print axioms MaskThr.probeGain_mul_left
 #print axioms MaskThr.probeGain_perturb
 #print axioms MaskThr.proj_kills
@@ -34,3 +35,6 @@ import MaskThr.Ridge
 #print axioms MaskThr.ridge_dominates
 #print axioms MaskThr.ridge_dominates_content
 #print axioms MaskThr.rf_content
+#print axioms MaskThr.mle_encoder
+#print axioms MaskThr.mle_gain
+#print axioms MaskThr.mle_gain_content
