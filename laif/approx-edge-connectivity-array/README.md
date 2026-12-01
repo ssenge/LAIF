@@ -6,7 +6,7 @@ Written 1 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | (1 ± ε)-approximation of λ, simple graphs | Õ(√(mn)/ε) by quantum cut sparsification [3]; λ exactly in Õ(√(mn)) [2] and in O(n(λ+1)^{3/2} log n) [5] | O(n ε^{−2} log⁵ n + n ε^{−3} log^{5/2} n) queries | Claim |
+| Thm 1 | (1 ± ε)-approximation of λ, simple graphs | Õ(√(mn)/ε) by quantum cut sparsification [3]; λ exactly in Õ(√(mn)) [2] and in O(n(λ+1)^{3/2} log n) [5] | O(n ε^{−2} log⁵ n + n ε^{−3} log^{5/2} n) queries | Claim; counting inequalities in Lean |
 
 With the Ω(n) lower bound for connectivity [1], which any approximation of λ decides, the approximate edge connectivity of a simple graph is Θ̃(n) queries for constant ε. Computing λ exactly needs Ω(n^{3/2}) queries on dense graphs [4, 6], so on dense simple graphs approximation is cheaper than exact computation by a factor of about √n. The question whether a minimum cut of an unweighted graph can be approximated with fewer than √(mn) queries is Open Problem 3 of [2].
 
@@ -48,7 +48,20 @@ A forest takes O(log n) phases. With k = O(log n/ε²) forests, O(log n) stages 
 
 A minimum cut of H_k at the accepting stage is a (1 + 3ε)-approximate minimum cut of G, or the star of a minimum-degree vertex is.
 
-**Not formalized:** the whole proof; (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
+## Lean
+
+The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
+
+- `ApproxCut.degSum_le`: in a simple graph, the degrees over a vertex set S sum to at most |S|² plus the number of edges leaving S, counted from inside S (the bound D_C ≤ |C₀|² + c(C));
+- `ApproxCut.fresh_cost`: if D ≤ a² + c, p c ≥ 3 and r ≥ p c/3, then √(D/r) ≤ a + √(3/p) (the first case);
+- `ApproxCut.exhausted_cost`: if D ≤ a² + c and c ≤ 3u/p, then √D ≤ a + √(3u/p) (the second case);
+- `ApproxCut.sum_sqrt_le_card`: Σ√x_C ≤ √(N Σx_C) for N terms;
+- `ApproxCut.phase_bound`: if each component costs at most a_C + √(3/p) + √(3u_C/p), with Σa_C ≤ n, at most N components and Σu_C ≤ 2iN, then a phase costs at most n + N√(3/p) + √(6iN²/p);
+- `ApproxCut.degSum_needs_cross`, `ApproxCut.fresh_cost_sat`, `ApproxCut.exhausted_cost_sat` (content of the statements, in `lean/ApproxCut/NonVacuity.lean`): in the triangle the degrees over one vertex exceed |S|², so the term for the leaving edges is needed; the hypotheses of the two cost lemmas hold on concrete numbers, where the search cost exceeds a, so the second term of each bound is needed.
+
+`lean/SmallCut/Certificate.lean` is the module of the same name from `laif/small-cuts-array-queries`, which supplies the sum of square roots used here.
+
+**Not formalized:** the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
 
 ## Scripts
 
