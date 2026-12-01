@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 6 and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 6, Theorem 6b and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -627,3 +627,93 @@ access and egress edges. `sim/check_multisink.py` approximates IDE in discrete t
 labels recomputed every step) on 40 random layered instances with two to four commodities at 0.8 of the largest
 concurrent flow, and asserts that Ψ never rises beyond transit slack from large initial queues, that the queues drain
 within the time bound of the proof, and that the volume from the empty network stops growing.
+
+## 13. Theorem 6b: depth-2 trees whose inner segments can queue
+
+Out-trees of segments as in Section 10, with constant inflow u = κ = Σ_{leaves} c_λ, leaves ending at t, and every
+inner segment *strictly loose*: κ_σ < c_σ, where κ_σ is the sum of the leaf bottlenecks below σ. Unlike Section 10,
+c_σ < κ is allowed, so inner segments can hold queues. The tree has *depth 2* (every inner segment starts at s and
+all its children are leaves), and every segment is *simple*: its first edge has the smallest capacity, ν_{σ1} = c_σ
+(single edges are simple). W_σ is the waiting time of σ, label_σ = T_σ + W_σ, x_σ its inflow rate, X_σ the
+cumulative inflow, and for an inner segment R_σ := label_σ + ℓ_{w_σ} is its route label.
+
+**Facts for a simple segment.** (S1) Only the first edge ever queues, since every later edge receives at most
+ν_{σ1} ≤ its own capacity; so W_σ = q_{σ1}/c_σ and c_σ W_σ ≤ Ψ_σ ≤ c_σ W_σ + P_σ. (S2) a.e. W_σ' = x_σ/c_σ − 1 where
+W_σ > 0, and W_σ' = 0, x_σ ≤ c_σ where W_σ = 0; hence W_σ' ≥ −1 and W_σ' + 1 ≥ x_σ/c_σ. (S3) Flow entering at θ
+leaves at θ + label_σ(θ), and the exit rate at θ is c_σ if W_σ(θ − T_σ) > 0 and x_σ(θ − T_σ) otherwise.
+
+**Lemma N (the node below an inner segment).** Let σ be inner, w = w_σ, a the arrival rate at w and
+ρ_σ := max(0, c_σ/min_k c_k − 1) over the children k. Then a.e. ℓ_w' ≥ a/κ_σ − 1, ℓ_w' ≥ −1 and ℓ_w' ≤ ρ_σ.
+
+*Proof.* At a.e. θ every child k with label_k = ℓ_w has label_k' = ℓ_w', and only these active children receive
+flow. If all of them have a queue, x_k = c_k (1 + ℓ_w') by (S2), so a = c_A (1 + ℓ_w') with c_A ≤ κ_σ the sum of their
+bottlenecks. Otherwise ℓ_w' = 0, the queued active children receive exactly c_k and the others at most c_k, so
+a ≤ c_A ≤ κ_σ. In both cases ℓ_w' ≥ a/κ_σ − 1. The other two bounds follow from (S2) and a ≤ c_σ (S3). ∎
+
+**Lemma G (two monotone potentials).** For a root leaf λ, g_λ(θ) := label_λ(θ) + θ − X_λ(θ)/c_λ is non-decreasing.
+For an inner σ, Γ_σ(θ) := W_σ(θ − T_σ) + ℓ_{w_σ}(θ) + θ − X_σ(θ − T_σ)/c_σ is non-decreasing (W, X := 0 at
+negative times).
+
+*Proof.* g_λ' = W_λ' + 1 − x_λ/c_λ ≥ 0 by (S2). For Γ_σ: if W_σ(θ − T_σ) > 0, then a(θ) = c_σ > κ_σ by (S3), so
+ℓ_w' ≥ 0 by Lemma N, and the remaining terms cancel by (S2). If W_σ(θ − T_σ) = 0, then a(θ) = x_σ(θ − T_σ) and
+Γ_σ' ≥ a/κ_σ − 1 + 1 − a/c_σ ≥ 0. ∎
+
+**Lemma P.** For θ₁ ≤ θ₂: label_λ(θ₁) ≤ label_λ(θ₂) + (θ₂ − θ₁) for a leaf, and
+R_σ(θ₁) ≤ R_σ(θ₂) + (θ₂ − θ₁) + κ T_σ/c_σ for an inner σ.
+
+*Proof.* The first from W' ≥ −1. For the second, W_σ(θ − T_σ) + ℓ_w(θ) + θ is non-decreasing by Lemma G, and
+W_σ(θ) − W_σ(θ − T_σ) lies in [−T_σ, (κ/c_σ − 1) T_σ] by (S2) and x_σ ≤ κ. ∎
+
+**Lemma OL (an inner segment above a small leaf).** Let σ be inner and suppose a child j has Ψ_j(b) ≤ K. Then
+Ψ_σ(b) ≤ B_OL(K), an explicit constant of the network and K.
+
+*Proof.* Let ε := c_σ − κ_σ > 0 and K₀ as in Section 8.3 for the children. Put h := (Ψ_σ(b) − K₀)/u; if h ≤ 0 we
+are done. As Ψ_σ' ≤ u, Ψ_σ > K₀ on (b − h, b], so σ exits at rate c_σ there (Fact F), and h ≤ b. Peel the children:
+I^q := {k : Ψ_k(b) > K'_q}, τ_q the last feed time of a child in I^q, attained by i*. On (max(τ_q, b − h), b] the
+other children receive all the inflow of w, at least κ_σ + ε, and exit at most κ_σ − c(I^q), so they gain at least
+ε per unit time and hold at most n_σ K'_q at b (n_σ children). Hence either h ≤ n_σ K'_q/ε, or
+b − τ_q ≤ n_σ K'_q/ε, and then label_{i*}(τ_q) = ℓ_w(τ_q) ≤ label_j(τ_q) ≤ T_j + K/c_j + (b − τ_q), so
+Ψ_{i*}(b) ≤ K'_{q+1} := max(K'_q, ν̄ (D + K/c_min + n_σ K'_q/ε) + P) with K'_0 := max(K, K₀) and I^{q+1} ⊆ I^q ∖ {i*}.
+If I^q becomes empty, the volume of the children is at most n_σ K'_{n_σ−1} at b, while it grew by at least εh on
+(b − h, b]. In all cases h ≤ n_σ K'_{n_σ−1}/ε, and B_OL := K₀ + u n_σ K'_{n_σ−1}/ε. ∎
+
+**Proposition 6c (the drain behind an inner segment is short).** Let b ≥ 0 and A ≥ 0 with
+
+  ℓ_s(θ) ≤ A + b − θ   for all θ ∈ [0, b].                                                           (*)
+
+Let r be an inner segment with an arrival at w_r in [0, b], τ ≤ b the last such arrival, and y the time at which
+the flow arriving at τ entered r (r is active at y). With S the sum of the bottlenecks of all root segments and
+C_in := Σ_{inner σ} c_σ (1 + ρ_σ) T_σ,
+
+  b − y ≤ (S (A + b − τ) + C_in)/κ   and   ℓ_{w_r}(τ) ≤ A + (b − τ) + ρ_r (τ − y).
+
+*Proof.* By (S3) τ − y = label_r(y) ≤ ℓ_s(y), so G := A + b − y − ℓ_s(y) ≤ A + b − τ. A root leaf λ fed in [y, b],
+last at θ_λ, is active there, so label_λ(θ_λ) + θ_λ = ℓ_s(θ_λ) + θ_λ ≤ A + b by (*), while label_λ(y) ≥ ℓ_s(y). By
+Lemma G, X_λ(θ_λ) − X_λ(y) ≤ c_λ (label_λ(θ_λ) + θ_λ − label_λ(y) − y) ≤ c_λ G. For an inner σ fed in [y, b], last at
+θ_σ, Lemma G between y + T_σ and θ_σ + T_σ, with ℓ_w(θ_σ + T_σ) ≤ ℓ_w(θ_σ) + ρ_σ T_σ and ℓ_w(y + T_σ) ≥ ℓ_w(y) − T_σ
+(Lemma N), gives X_σ(θ_σ) − X_σ(y) ≤ c_σ ((R_σ(θ_σ) + θ_σ) − (R_σ(y) + y) + (1 + ρ_σ) T_σ) ≤ c_σ (G + (1 + ρ_σ) T_σ),
+since R_σ(θ_σ) = ℓ_s(θ_σ) and R_σ(y) ≥ ℓ_s(y). The source sends κ (b − y) into the root segments during [y, b], so
+κ (b − y) ≤ S G + C_in. Finally ℓ_{w_r}(y) = ℓ_s(y) − (τ − y) ≤ A + b − τ by (*), and ℓ_{w_r} rises at rate at most
+ρ_r (Lemma N). ∎
+
+**Theorem 6b.** Let the tree have depth 2, simple segments and strictly loose inner segments, and u = κ. Then
+every IDE flow from the empty network has bounded volume, with an explicit bound in terms of the network.
+
+*Proof.* Run the record argument of Theorem 3b (Section 8.3) with all n segments as units: Steps 1 to 3, (2) and
+Fact F hold for every segment, since each is a path fed at rate at most u from the empty state, and (Y1) holds
+because a big unit that is not fed exits at its bottleneck into children that are not fed either. This gives a
+record time b, a leaf j with Ψ_j(b) ≤ K₀, and for each peeling level q a unit i* fed last at τ with
+b − τ ≤ Δ_q := ((n − 1) K_q + δ')/c_min. First, (*) holds with A* := (largest transit time of a route) +
+(K₀ + B_OL(K₀))/c_min + max_σ κ T_σ/c_σ: if j is a root leaf, ℓ_s(θ) ≤ T_j + Ψ_j(θ)/c_j ≤ T_j + K₀/c_j + (b − θ),
+since a leaf loses volume at rate at most c_j; if j lies below r₀, use Lemma P for r₀ and
+R_{r₀}(b) ≤ T_{r₀} + B_OL(K₀)/c_{r₀} + T_j + K₀/c_j (Lemma OL). Then (Y2) holds with a constant:
+- i* fed at s: label_{i*}(τ) ≤ ℓ_s(τ) ≤ A* + Δ_q.
+- i* fed at w_r while some child k of r is not big: label_{i*}(τ) ≤ label_k(τ) ≤ D + K_q/c_min + Δ_q.
+- i* fed at w_r and all children of r big: no flow reaches w_r after τ (it would feed a child later), so
+  Proposition 6c gives label_{i*}(τ) = ℓ_{w_r}(τ) ≤ A* + Δ_q + ρ̄ (S (A* + Δ_q) + C_in)/κ.
+In all cases Ψ_{i*}(b) ≤ Ψ_{i*}(τ) ≤ ν̄ label_{i*}(τ) + P, which defines K_{q+1}, and the rest of the proof of
+Theorem 3b applies word for word. ∎
+
+`sim/check_depth2.py` simulates random depth-2 trees of simple segments with strictly loose inner segments that
+queue (c_σ < κ), exactly, from the empty network, and asserts the monotonicity of Lemma G, the drain bound and the
+label bound of Proposition 6c at every phase start.
