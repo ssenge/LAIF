@@ -31,7 +31,8 @@ converges in O(sqrt(ts log n)) steps, so the long stability time in the bound ab
 stability time, for all simple networks with a fixed number of auxiliary neurons, are in
 [LOWER_BOUND_SHORT.md](LOWER_BOUND_SHORT.md); and
 networks with O(log n) auxiliary neurons solve winner-take-all in constant time without a history period
-([CONSTANT_TIME.md](CONSTANT_TIME.md)).
+([CONSTANT_TIME.md](CONSTANT_TIME.md)). With A inhibitors, a symmetric network without history period needs
+O(A (log^{1/A} n + log log n)) steps at constant stability time ([MANY_INHIBITORS.md](MANY_INHIBITORS.md)).
 
 ## 1. Model and statement
 
