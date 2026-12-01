@@ -11,6 +11,7 @@ The open P vs NP effort at pequalnp.com [1] cuts its programme into units, each 
 | [L-meta-65764](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_65764.lean) | The 5 × 5 table 20395235 has a monotone circuit of at most 17 gates of the kind below | 16 AND/OR gates | Lean |
 | [L-meta-68656](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_68656.lean) | The 6 × 6 table 23600191358 has a monotone circuit of at most 23 gates of the kind below | 21 AND/OR gates | Lean |
 | [L-meta-80934](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/L_meta_80934.lean) | The 6 × 6 table 53548946731 has a monotone circuit of at most 18 gates of the kind below | 18 AND/OR gates | Lean |
+| [L-meta-103512](https://github.com/open-goat/pequalnp-proofs/blob/main/lean/PEqualNP/Outside/V_meta_103512__k11.lean) | The least size of a circuit of AND, OR and NOT gates of fan-in two for the 7-input function with table 340282366920938439574836752678643564544 | exactly 11 gates | Lean |
 
 ## The setting
 
@@ -32,9 +33,17 @@ On these inputs an OR of row wires is 1 exactly on the cells of those rows, and 
 
 **L-meta-80934.** The rows of 53548946731 have the active columns {0, 1, 3, 5}, {2, 4}, {0}, {0, 4, 5}, {0, 1, 2, 4, 5} and {0, 4, 5}. Grouped by columns, the circuit has 18 gates, which meets the bound of 18 that the unit allows.
 
+## An exact circuit size
+
+**L-meta-103512.** The function f has 7 inputs x₀, …, x₆ and is given by its table: f(x) is bit Σ 2^i x_i of 340282366920938439574836752678643564544. The effort derives it from a graph question on 7 vertices with 7 free vertex pairs [1]. Its least circuit size over AND, OR and NOT gates of fan-in two, with every gate counted, is exactly 11.
+
+*Upper bound.* Eleven AND and OR gates compute f, with no NOT gate; the file lists them in order, starting with x₀ ∧ x₃ and x₂ ∨ x₄.
+
+*Lower bound.* Fixing an input that f depends on, to either value, removes at least two gates from a smallest circuit, provided both restrictions stay non-constant. Fixing x₁ and then x₀, both ways, therefore reduces the claim to four functions on 32 points, each of which needs at least 7 gates. For each of the four, an exhaustive search over the frontier of live wires shows that no circuit of 6 gates exists. Its failing states, 292 in total, form a closed set that is checked state by state, up to the symmetries of the function, together with two necessary conditions on the wires that a circuit must keep distinct. The framework for these lower bounds (gate elimination, the frontier search and its soundness) is taken from the effort's merged file L_meta_12038 [1].
+
 ## Lean
 
-Each file states its unit word for word and proves it by giving the gates and checking every condition by kernel evaluation (`decide +kernel`): the gates are AND or OR with at most two inputs, each reads only earlier wires, the size is within the bound, and the output is right on all n² inputs. A short lemma in each file turns a Boolean check of the gate types into the monotonicity condition. `#print axioms` shows `propext` and `Quot.sound` only, for every theorem here. The files build inside the effort's Lean project, which provides the definitions they import (`PEqualNP.Defs`).
+Each file states its unit word for word. For the monotone circuits, the file gives the gates and checks every condition by kernel evaluation (`decide +kernel`): the gates are AND or OR with at most two inputs, each reads only earlier wires, the size is within the bound, and the output is right on all n² inputs. A short lemma in each file turns a Boolean check of the gate types into the monotonicity condition. `#print axioms` shows `propext` and `Quot.sound` only, for these theorems. For L-meta-103512 the file proves the upper bound in the same way and the lower bound from the closed sets of search states, each checked by `decide +kernel`; it uses only the standard axioms. The files build inside the effort's Lean project, which provides the definitions they import (`PEqualNP.Defs`).
 
 ## References
 
