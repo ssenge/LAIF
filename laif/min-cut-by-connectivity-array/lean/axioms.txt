@@ -1,0 +1,6 @@
+'MinCutLambda.cost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinCutLambda.cost_eq_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinCutLambda.min_cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinCutLambda.isCert_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinCutLambda.cert_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MinCutLambda.cost_eq_of_lt_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
