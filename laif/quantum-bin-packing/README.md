@@ -13,6 +13,9 @@ Bin Packing gets n items with integer sizes 1 ≤ s_i ≤ C and asks for the lea
 | Bin Packing, QRACM | O*(2^n) classical [1] | O(1.78659^n poly(n, log C)) time, table of 1.78657^n entries (Theorem 1) |
 | Bin Packing, writable QRAM | O*(2^n) classical [1] | O*(1.74685^n) time, table of 1.74681^n entries, O*(1.40155^n) writable QRAM (Theorem 3) |
 | Bin Packing, writable QRAM, total space O(1.430^n) | O*(2^n) classical [1] | O(1.784^n) time, O(1.430^n) QRAM, implied by [4] (Corollary 2) |
+| Bin Packing, QRACM, small capacity C | O*(2^n) classical [1] | O*(C · 1.7274^n) time, implied by [11] (Theorem 3.6 and Observation 3.7 there, with junction state (bin, load) of Lemma 1) |
+
+Theorems 1 and 3 are the fastest known for large capacities: Theorem 1 for C ≥ 1.079^n and Theorem 3 for C ≥ 1.022^n, up to polynomial factors. For smaller C the bound implied by [11] is faster.
 
 Theorem 1 is the bound with read-only classical memory. With writable QRAM, Theorem 3 is faster, and Corollary 2 uses less total space.
 
@@ -126,6 +129,7 @@ The condition "all large n" in Lemma 6 sets in at a constant size, since the mar
 - Corollary 2 holds at the single point S = 2^{0.515617} of [4]. Other points of the space and time tradeoff there are not covered. It rests on [4], [5] and [6] as stated there.
 - Theorem 3 uses more total space than Corollary 2: its classical table has 1.74681^n entries, against O(1.430^n) for Corollary 2. It rests on Lemmas 1 to 6 and on quantum minimum finding, amplitude amplification [10] and a tail bound [9].
 - The constant of Theorem 1 is the optimum of the stated family of schedules up to 10^{−5}, not a lower bound for Bin Packing.
+- The comparison with the bound implied by [11] balances the classical precomputation of its schedule against its factor C. The thresholds 1.079^n and 1.022^n are rounded up.
 - Sizes are integers in [1, C]. Items of size 0 can be removed, and an item larger than C makes the instance infeasible.
 
 ## Checks
@@ -150,3 +154,4 @@ The condition "all large n" in Lemma 6 sets in at a constant size, since the mar
 8. M. Miyamoto. Faster quantum algorithms for TSP and more. arXiv:2611.33730.
 9. W. Hoeffding. Probability inequalities for sums of bounded random variables. Journal of the American Statistical Association 58 (1963).
 10. G. Brassard, P. Høyer, M. Mosca, A. Tapp. Quantum amplitude amplification and estimation. Contemporary Mathematics 305 (2002).
+11. C. Grange, M. Poss, E. Bourreau, V. T'kindt, O. Ploton. Moderate exponential-time quantum dynamic programming across the subsets for scheduling problems. arXiv:2408.05741.
