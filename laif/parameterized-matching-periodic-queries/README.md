@@ -8,7 +8,7 @@ Three parameters of P enter the bound: ρ, the least p-period (the least s ≥ 1
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Parameterized matching with a known pattern, every pattern | Õ(√n + √m) for p-aperiodic patterns (ρ > m/2) [1]; O(√(nm)) otherwise, by a search over the starts with a search for a mismatch at each | Õ(√(n κ)) with κ = min(ρ, m/ρ, m/max(L, 1)) ≤ √m, so Õ(√n m^{1/4}) for every pattern | Claim; checked by script |
+| Thm 1 | Parameterized matching with a known pattern, every pattern | Õ(√n + √m) for p-aperiodic patterns (ρ > m/2) [1]; O(√(nm)) otherwise, by a search over the starts with a search for a mismatch at each | Õ(√(n κ)) with κ = min(ρ, m/ρ, m/max(L, 1)) ≤ √m, so Õ(√n m^{1/4}) for every pattern | Claim; checked by script; Lemmas 1 and 2 and the interval tests in Lean |
 | Cor 2 | Periodic patterns with small or large period, or with all symbols introduced early | O(√(nm)) by a search over the starts with a search for a mismatch at each | Õ(√n) when ρ is polylogarithmic in m, when ρ ≥ m/polylog(m), or when every symbol of P first occurs in P[0, (1 − c)m) for a constant c > 0 | Claim |
 
 For the pattern of two equal symbols an occurrence is a position y with prev_T(y) = 1, so search gives Ω(√n), and Corollary 2 is tight up to logarithmic factors in the worst case. Since L ≥ 1 implies m/L ≤ m, and ρ and m/ρ cannot both exceed √m, κ ≤ √m in all cases. Also κ ≤ 2σ + 2 for σ symbols in P: if α ≥ m/2 then m/ρ ≤ 2α/ρ < 2σ by Lemma 1(d), and otherwise m/max(L, 1) ≤ 2 + O(1/m).
@@ -35,9 +35,9 @@ All three run a quantum search over blocks of starts, with an inner procedure pe
 
 **Branch B: a long tail, Õ(√(nm/L)) when ρ ≤ L/2.** Write Q = prev_P(α, m), an ordinary string of length L. At every occurrence j, prev_T equals Q on [j + α + 1, j + m), since prev_P is positive after α. Let q be the least period of Q; Q has period ρ by Lemma 1(b), and |Q| ≥ 2ρ ≥ q + ρ, so q divides ρ by the periodicity lemma of [5].
 
-*Lemma 2 (closure).* The following is the closure step in the proof of Lemma 5 of [2], stated for one shift. Let P occur at j, let s be a p-period with α < m − s, and let prev_T(y) = prev_T(y − s) for y ∈ [j + m, j + m + s). Then P occurs at j + s.
+*Lemma 2 (closure).* The following is the closure step in the proof of Lemma 5 of [2], stated for one shift. Let P occur at j, let s be a p-period, and let prev_T(y) = prev_T(y − s) for y ∈ [j + m, j + m + s). Then P occurs at j + s.
 
-*Proof.* On indices k < m − s the window at j + s is the window at j shifted by s, and P[s, m) p-matches P[0, m − s). For k ∈ [m − s, m), k > α, so prev_P(k) > 0 and the occurrence at j gives prev_T(j + k) = prev_P(k); then prev_T(j + s + k) = prev_T(j + k) = prev_P(k) ≤ k, which is what index k of the window at j + s needs. ∎
+*Proof.* On indices k < m − s, the capped value of the window at j + s at index k is the capped value of the window at j at index k + s, capped again at k; it equals prev_P(k + s) capped at k, which is prev_P(k) since s is a p-period. For k ∈ [m − s, m), prev_T(j + s + k) = prev_T(j + k) by the assumption on the text, so the capped values agree with those of the occurrence at j. ∎
 
 Use blocks J of L/2 consecutive starts. The starts j ∈ J at which Q occurs at j + α + 1 form an arithmetic progression with difference q inside one run of prev_T with period q, so prev_T is ρ-periodic on its span; let j₁ be the last of them. If P occurs at j ∈ J, Lemma 2 applies to j, j + ρ, j + 2ρ, … as long as the start stays ≤ j₁, so P also occurs in (j₁ − ρ, j₁]. That window of ρ starts holds at most one occurrence, found as in Branch A. The run argument also follows the proof of Lemma 5 of [2]. Per block: j₁ by quantum exact matching of Q with the end of its run by maximum finding, Õ(√m) [6, 7]; then Õ(√ρ + √m). There are 2n/L blocks.
 
@@ -54,11 +54,23 @@ Thm 1 takes the best branch for the given P, which is known in advance. When ρ 
 
 `sim/closure.py` checks Lemma 2 for every p-period s with α < m − s, the reduction of Branch B to the window (j₁ − ρ, j₁], and that two occurrences differ by a p-period, on 40 000 random texts built from runs with period up to 5, fresh symbols and breaks, with patterns cut from the text. `sim/intervals.py` checks the row shape of Section 1 and the equivalence "occurrence iff G(u) < u" of Branch C for every value of ρ up to m, at 1 882 354 alignments of 40 000 random instances. All asserts pass. Both run in seconds: `python closure.py 20000 1`, `python intervals.py 20000 5` and `20000 6`.
 
-**Not formalized:** Lemmas 1 and 2, the interval description of Branch C, the deterministic sample for windows of ρ starts, and the query bounds.
+## Lean
+
+`lean/PMatch/Basic.lean` works on previous-occurrence arrays, with an occurrence defined by the capped values (the characterization of [2]); `lean/axioms.txt` shows only the standard axioms.
+
+- `occ_diff_period`, `occ_unique`: two occurrences at distance d < m make d a p-period, so fewer than ρ consecutive starts hold at most one occurrence.
+- `fresh_down`, `value_copy`, `first_value_far`, `row_const`, `fresh_chain`: Lemma 1 (a) and (c), the row shape, and the chain α, α − s, α − 2s, … of fresh indices.
+- `closure`, `closure_iter`: Lemma 2, and its iteration along a text that repeats with shift s over t shifts.
+- `fresh_fail_iff`, `value_iff`: the starts that one text position rules out in the fresh role form an initial segment, and in the value role the test does not depend on the start.
+- `uncovered_iff_sup`, `sup_mono_u`: a point is covered by no interval iff the largest right end among the intervals that start at or before it is smaller, and this largest right end is non-decreasing.
+
+`lean/PMatch/NonVacuity.lean` checks the pattern abab in a text x a b a b …: occurrences at 1 and 3 but not at 0, the hypotheses of `closure` and `occ_diff_period` hold, and a p-period test that fails (1 for aab).
+
+**Not formalized:** Lemma 1(d), the decomposition of Branch C into rows and intervals per residue, the arithmetic progression of Branch B, the deterministic sample for windows of ρ starts, and the query bounds.
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
+Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts and the Lean files, and to draft the text.
 
 ## References
 
