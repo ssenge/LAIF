@@ -32,7 +32,7 @@ The model LR has both oracles. An algorithm must output a stable matching (any o
 
 *Adversary.* Let Γ be the 0/1 matrix on inputs with Γ[x, y] = 1 for x = (σ, p) and y = (σ ∘ (i j), p') with i ≠ j, p'_i ≠ p_i, p'_j ≠ p_j and p'_l = p_l for l ∉ {i, j}. Then Γ is symmetric, Γ[x, y] = 1 implies σ ≠ σ ∘ (i j), and every row has m = C(K, 2)(K − 1)² ones, so ‖Γ‖ = m. Fix a query q to the oracle of m_i, and let Γ_q be the restriction of Γ to pairs on which the answers to q differ. A pair (x, y) with x_q ≠ y_q moves i, so p_i ≠ p'_i and σ(i) ≠ σ'(i), and exactly one of x, y is *own* for q: it has p_i = s (row query for s) or σ(i) = c (column query for c). So Γ_q is the adjacency matrix of a bipartite graph between own and other inputs. An own input has at most (K − 1)·(K − 1)² neighbours (the choice of j, p'_i and p'_j). An other input y has at most (K − 1)² neighbours: for a row query, p''_i = s is forced and j and p''_j are free; for a column query, j is forced by σ'(j) = c and p''_i, p''_j are free. By the Schur test, ‖Γ_q‖ ≤ ((K − 1)³(K − 1)²)^{1/2} = (K − 1)^{5/2}. The spectral adversary bound [6] gives
 
-  Q_{1/3} ≥ (1 − 2(2/9)^{1/2})/2 · m/(K − 1)^{5/2} ≥ 0.0286 · K(K − 1)^{1/2}/2,
+  Q_{1/3} ≥ (1 − 2(2/9)^{1/2})/2 · m/(K − 1)^{5/2} ≥ 0.0285 · K(K − 1)^{1/2}/2,
 
 which is at least c n^{3/2} − O(n) for K = ⌊n/2⌋. ∎
 
@@ -88,7 +88,23 @@ An algorithm that simulates deferred acceptance one accepted proposal at a time 
 - [sim/da_cost.py](sim/da_cost.py): for random, master-list, Theorem 1 and S_h instances up to n = 128, that every execution order gives the same matching and the same number of proposals, the bound Σ_s ℓ_s^{1/2} ≤ (AP)^{1/2}, A = n and Σ_s ℓ_s^{1/2} ≤ Σ_k k^{1/2} on master lists in master order, P = h² − h + 1 and the matching of Proposition 5(a) for h ≤ 39 and h = 64, 128, and the minima over all execution orders of Proposition 5(b) by exhaustive search (asserts).
 - [sim/verify_lb.py](sim/verify_lb.py): for n = 8, 12, 16, that the base instance of Theorem 4(b) is stable, that every flipped instance has the blocking pair (m_i, w_j), and that every L or R query depends on at most two candidates (asserts).
 
-**Not formalized:** Theorems 1 to 4 and Proposition 5(a) are Claims; Proposition 5(b) is a computation.
+## Lean
+
+The library `StableMatchLB` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) uses only the axioms propext, Classical.choice and Quot.sound (`lean/axioms.txt`).
+
+- Master lists: `master_unique` shows that a master list admits at most one stable matching.
+- Theorem 1:
+  - `target_stable`, `family_unique` and `family_determines` show that every instance `(σ, p)` of the family has the unique stable matching `d_s ↦ t_s`, `m_i ↦ f_{σ(i)}`, so that the output determines `σ`.
+  - `rank_row`, `rank_col`, `list_row`, `list_col` and `list_rank` give the locality of every `R` and `L` query to a man `m_i`.
+  - `c0_bounds` shows `0.02855 < (1 − 2(2/9)^{1/2})/2 < 0.0286`, `schur_value` gives `((K − 1)³(K − 1)²)^{1/2} = (K − 1)^{5/2}`, `adv_ratio` gives the ratio `K(K − 1)^{1/2}/2`, and `final_bound` gives `c0 · K(K − 1)^{1/2}/2 ≥ 0.005 n^{3/2} − n/2` with `n = 2K`.
+- Theorem 4(b): `no_short_both` shows that no pair blocks the base instance, and `g_at_most_two` that each residue of `g` has at most two candidate offsets.
+- Proposition 5(a) for `S_h`: `sh_stable_iff` shows that a matching is stable exactly when `w_j` holds `m_{j+1}` (indices mod `h`). So `sh_unique` gives one stable matching, `m_0 ↦ w_{h−1}` and `m_i ↦ w_{i−1}`, for every `h ≥ 2`.
+- Non-vacuity:
+  - `family_example_not_stable` gives a matching of the family that is not stable.
+  - `sh_exists` shows that `S_h` has a stable matching.
+  - `sh_refl_not_stable` shows that the identity matching of `S_h` is not stable.
+
+**Not formalized:** Theorems 1 to 4 are Claims. Lean checks the combinatorics and the arithmetic listed above, but not the adversary bounds of [5, 6], the row counts of `Γ` and the Schur test, or the algorithms of Theorems 2 to 4. In Proposition 5(a), the number of proposals `h² − h + 1` and the statement for `B_{2h}` are proved on paper only. Proposition 5(b) is a computation.
 
 ## References
 

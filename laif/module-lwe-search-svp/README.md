@@ -152,7 +152,42 @@ in time and with a number of copies of the advice polynomial in m, k, q, c, p, 1
 
 - [sim/mlwe_constants.py](sim/mlwe_constants.py): for N up to 16, the slot projections, the identity ‖P_j w‖² = (2/N)|σ_j(w)|², the bounds between ‖·‖ and |||·|||, and that x commutes with P_j; the slot noise rates χ_j(1 + |ū|_j²)^{1/2} by sampling; the orthogonal complement of JV; the identity of step 5 for maps Γ that commute with x ⊕ x, and the weighted integral A_i = ½Θ_iP_iū_0 + W_i(0, e_i) on a grid of μ; the coefficient width of ν_r, the bounds of Lemma 2 at the rate α(2N)^{1/2} exactly and by sampling, and the constants m'' and h; the norm bound Π_j |σ_j(w)|² ≥ 1 on random integer vectors; the canonical widths r_j N^{−1/2} of the normalization of [3] by sampling; that the truncation of the rotated cell centre equals the truncation of the rotated vector (Lemma 3), for N = 4, 8, 16 and 3, 8, 20 digits; the slot tail bound of step 6 by sampling; the constants of Corollary 4; and, for c = 3, 8, 9, 12 and 15, that the slot projections are orthogonal for the norm of Theorem 5 and commute with ζ, ‖P_g ζ_c^a‖² = 2/N, |xy|_g = |x|_g|y|_g, that ζ maps the dual basis of R^⋆ into R^⋆, that the matrix of ζ in the power basis is not a signed permutation for c ≠ 8, the adjoint of J, the slot identity of step 5 of the proof of Theorem 5 for arbitrary self-adjoint Γ, the slot noise rates of h(z, u) and the widths (2/N)Σ_g r_g² of the coordinates ⟨e, ζ_c^a⟩ by sampling, and the eigenvector decoding in a slot; for Lemma 8 and Theorem 7, with c = 3, 5, 8, 12 and q = 7, 11, 17, 13, the smoothing bound at the end of the hybrid chain on a box of vectors and by the packing bound, that the automorphisms σ_t have integer matrices, are isometries and permute the slots, with log_2 A ≤ c(N + 2) there, that q splits completely and the σ_t permute the N primes above q simply transitively, the residue step in CRT coordinates by sampling, and the constants of the hybrid choice, the decision rule, the union bound and the condition of Lemma 8 (asserts).
 
-**Not formalized:** Theorem 1, Lemmas 2 and 3, Corollary 4, Theorem 5, Corollary 6, Lemma 8 and Theorem 7 are Claims; Theorems 1, 5 and 7 and Corollaries 4 and 6 inherit all hypotheses and bounds of [1, Theorem C] and [1, Section 10], and Theorem 5 those of Lemmas 22, 23 and 25 of [cyclotomic-conductors-module-lattices](../cyclotomic-conductors-module-lattices/).
+## Lean
+
+The library `MlweConstants` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) uses only the axioms propext, Classical.choice and Quot.sound (`lean/axioms.txt`).
+
+- Lemma 2:
+  - `l_bounds` gives `1/2 ≤ lα ≤ 1`, so `kappa0_ge` gives `κ_0 ≥ e^{−π}`.
+  - `width_box` and `mean_box` give `w² ≤ α²` and a mean of at least `κ_0` on `B_α`.
+  - `width_far` and `mean_far` give `w² ≥ 4α²` and a mean below `κ_0/4` when one rate is at least `α(2N)^{1/2}`.
+  - `hoeffding_exponents` and `hoeffding_lemma2` give the two Hoeffding bounds `≤ δ/10` for `m''`.
+  - `log_ratio` gives `ln((1 + aδ)/(1 + 0.1δ)) ≥ 3δ/8` for `0.89 ≤ a ≤ 1`.
+- Lemma 3:
+  - `angles` and `angles_injective` show that the slot angles `π(2j + 1)/N` are distinct and lie in `(0, π)`.
+  - `centre_neg` and `centre_trunc` show that, off the grid, minus the centre of a cell is the centre of the negated cell, so truncation commutes with negation.
+  - `floorP_add_int` shows that truncation commutes with integer shifts.
+- Step 5 of the proof of Theorem 1:
+  - `h_facts` gives `h ≥ 1`, `e^h ≤ 3N^{1/2}`, `e^{2h} = 8N` and `χ_0 e^h = 2αN^{1/2}`.
+  - `decode_5a` is part (a), in any real normed space, including `|A_i| ≤ (9/16)Θ_i`.
+  - `step5c` and `endpoint` are part (c).
+- Corollary 4: `kl_coord` bounds the divergence of a Gaussian coordinate by `ρ²/2` for variance ratios in `[1/(1 + ρ), 1]`. `cor4_sd` shows that the resulting bound on the statistical distance equals `δ/100`.
+- Lemma 8:
+  - `hoeffding_T` gives `2e^{−2Tη²} ≤ 1/(8Nkq)`, and `union_bound` gives `(N + 1 + Nkq)/(8Nkq) ≤ 1/4`.
+  - `gap_constants` gives the constants `0.685`, `0.145` and `0.54`.
+  - `telescope`, `select_gap` and `decision` cover the choice of the hybrid and the decision for one class.
+  - `shell_count` and `smoothing_sum` give `Σ_j (5·2^j)^N e^{−P4^j} ≤ e^{−L}`.
+  - `trunc_bound` gives the truncation bound `δ/(100N)`.
+- Theorem 7:
+  - `M_bound` and `M_bound_root` give `(M_1N)^{1/4} ≤ 4N(mkq ln(16Nkq))^{1/4}δ^{−1/2}`.
+  - `M_ge` gives `M ≥ 20m/δ`.
+  - `lemma8_cond` and `log_ratio_ge_one` derive the condition of Lemma 8.
+  - `m1_le` gives `m_1 ≤ M_1`, and `eps_cond` gives `nM ln(2/α) ≥ 4/3`.
+- Non-vacuity:
+  - `l_bounds_example` shows that both bounds of `l_bounds` are attained.
+  - `decode_5a_example`, `decision_example` and `hyps_satisfiable` give instances of the hypotheses of the main lemmas.
+  - `centre_example` shows that truncating first and then negating gives a different cell.
+
+**Not formalized:** Theorem 1, Lemmas 2 and 3, Corollary 4, Theorem 5, Corollary 6, Lemma 8 and Theorem 7 are Claims. Lean checks the constants and inequalities listed above. The probabilistic and lattice statements are not checked in Lean: the inequalities of Hoeffding and Pinsker, the Gaussian divergence, the module structure, the steps taken from [1], and step 5(e). Theorems 1, 5 and 7 and Corollaries 4 and 6 inherit all hypotheses and bounds of [1, Theorem C] and [1, Section 10], and Theorem 5 those of Lemmas 22, 23 and 25 of [cyclotomic-conductors-module-lattices](../cyclotomic-conductors-module-lattices/).
 
 ## References
 

@@ -114,7 +114,25 @@ Let 0 ≤ q < n. Deciding whether r ≥ q + 1 needs Ω(√(n − q)) quantum ind
   - at most 2⌈√r⌉ + 2 phases, with the largest observed ratio of phases to √r being 0.95.
 - [sim/check_lb.py](sim/check_lb.py) checks for the instance of Theorem 4 with |C| ≤ 2 and |D| ≤ 4: the matroid axioms, the value of r, and that every independence query depends on at most one bit of x.
 
-**Not formalized:** Theorems 1, 2 and 4, Lemma 3 and Corollary 3 are Claims.
+## Lean
+
+The library `MatroidIntersect` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) uses only the axioms propext, Classical.choice and Quot.sound (`lean/axioms.txt`).
+
+- Lemmas A and B: `exchange_or_iff` proves Lemma A for Mathlib's `Matroid`; `layer_test` proves the matroid part of Lemma B for every `Y ⊆ S`, empty or not.
+- Distances: `Walk` and `dist` give distances in a directed graph with values in ℕ ∪ {∞}; `dist_triangle`, `dist_le_of_adj_right`, `dist_le_of_adj_left` and `exists_adj_of_dist_succ` are the facts about them used below.
+- Lemma 3: `Phase` holds the exchange graphs `G τ` after `τ` augmentations of a phase, the source, the sink and the phase distance `d`. `hopeless_mono` is part (i), `on_path` is part (ii), and `hopeless_of_forall_next` and `hopeless_last` are part (iii). `hopeless_after_change` covers the elements of an augmented path, and `phase_end` and `phase_end_even` give `d_S(s, t) > d`, and `≥ d + 2` when all `s`-`t` walks have even length.
+- Group testing: `gtFind_eq_filter` shows that recursive halving reports exactly the positive elements, and `gtTests_le` shows that it makes at most `1 + 2k⌈log₂ m⌉` tests.
+- Phases, abort rule and errors: `phase_bound` shows that there are at most `2⌈√r⌉ + 1` phases, given F2 in the form `(d_j − 2)(r − |S|) ≤ 2|S|` and a growth of `d` by `2` per phase. With `f2_late`, `abort_c_ok` shows that rule (c) never fires. `error_sum_lt` shows `Σ_j 1/(10 j²) < 1/5`.
+- Theorem 4: for the instance of the proof, `lb_query_empty`, `lb_query_single` and `lb_query_many` show that every query answers `1`, `x_e` or `0`, and `lb_max` shows that `C ∪ A` is a largest common independent set, of size `|C| + |A|`.
+- Assuming: `Phase.F3`, the monotonicity of distances under augmentation along a shortest path, F3 = [1, Lemma 9] with `D = d`; and F2 = [1, Lemma 7], as a hypothesis of `phase_bound`.
+- Non-vacuity:
+  - `exchange_or_iff_holds` and `exchange_or_iff_fails` give matroids in which the hypotheses of Lemma A hold and its two sides are both true or both false.
+  - `examplePhase_end_hyps` gives a phase on three vertices that satisfies all hypotheses of `phase_end`, with a finite `d`.
+  - `hopeless_can_fail` gives an element that is not hopeless.
+  - `phase_bound_example` satisfies the hypotheses of `phase_bound` with `r = 4`.
+  - `lb_example` shows that the instance of Theorem 4 has queries answering both `0` and `1`.
+
+**Not formalized:** Theorems 1, 2 and 4 and Corollary 3 are Claims. For Lemma 3, Lean checks the persistence argument (i) to (iii) and the end of a phase. That the removed and passed-over elements of the phase satisfy the hypotheses of (iii) is proved on paper only. Also on paper only: the count of searches per phase, the assembly of the query bounds, the search primitive, and the OR lower bound of [11].
 
 ## References
 
