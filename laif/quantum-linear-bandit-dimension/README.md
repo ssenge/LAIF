@@ -130,6 +130,17 @@ Since ⟨x_j⁺ − x_j⁻, θ⟩ = 2 sin s ⟨u_j, θ⟩, this gives E|θ̂_new
 
 *Regret of a phase.* A pair has regret r(x_j⁺) + r(x_j⁻) = |θ| − cos s ⟨c, θ⟩ ≤ |θ|(s² + |c − n|²)/2, and the centre has regret at most |θ| |c − n|²/2. So a phase costs at most 5 M d |θ| (s² + |c − n|²). With the previous error e = θ̂ − θ, E|e|² ≤ 4a², one gets E[|θ| s / a] ≤ 6 and E[|θ| |c − n|² / (s a)] ≤ 40, so the expected regret of a phase is at most 5K(6 + 40) d^{3/2} + 25 d ≤ 6923 d^{3/2} + 25 d. Phase ℓ uses M ≥ 2^ℓ, and its centre estimate alone takes 5(2M − 1) ≥ 2^{ℓ+1} rounds, so phase ℓ starts only if 2^ℓ < T. At most log₂ T + 1 phases start before round T, which proves Theorem 2.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`).
+
+- `regret_geom`: for |x| ≤ 1, a unit vector n and s ≥ 0, (s − ⟨x, s n⟩)/2 ≥ (s/4)|x − n|², in any real inner product space (the regret of an action).
+- `mean_range`: |x| ≤ 1 and |θ| ≤ 1/2 give (1 + ⟨x, θ⟩)/2 ∈ [1/4, 3/4].
+- `slope`: μ(1 − μ) ≥ 3/16 on [1/4, 3/4], so the slope 1/(2√(μ(1 − μ))) of arcsin √μ is at most 2/√3.
+- `pou`, `pou_grad`: cos²u + cos²(u − π/2) = 1 and sin²u + sin²(u − π/2) = 1, the partition of unity of the cells and the identity behind Σ_k |∇√W_k|² = D (π/(2ε))².
+- `first_coord`: |y|² ≤ 1/4 gives n₁ = √(1 − |y|²) ≥ √3/2.
+- Non-vacuity: `regret_geom_tight` shows equality at x = n, `slope_tight` that the bound 3/16 is attained at μ = 1/4, and `mean_range_needs` that the hypothesis |θ| ≤ 1/2 is needed.
+
 ## Check
 
 `sim/lbconst.py` recomputes every constant of the proof, with asserts: the choice of ε_t, the bound on Y_t, the factor b_t, the constants of Lemma S. Times are handled in logarithmic form, so the check runs for every D from 2 to 4999. For D ≥ 5000 the script bounds each scaled quantity by its closed form, which is monotone in D, and gets a constant of at least 6.3 · 10⁻⁶. The constant is smallest at D = 2 (3.608 · 10⁻⁶). Run `python sim/lbconst.py`.
@@ -139,7 +150,7 @@ Since ⟨x_j⁺ − x_j⁻, θ⟩ = 2 sin s ⟨u_j, θ⟩, this gives E|θ̂_new
 ## Scope
 
 - **Assuming:** the entropic uncertainty relation with quantum memory for position and momentum, in the coarse-grained form above [4, 5], for Theorem 1, and the error bound of amplitude estimation [6] for Theorem 2. Everything else is proved here on paper.
-- **Not formalized:** Theorems 1 and 2 have no Lean proof.
+- **Not formalized:** the purification, the uncertainty relation, the momentum and position estimates, the summation over rounds, and the phase algorithm of Theorem 2. Theorems 1 and 2 are Claims; the scalar steps above are in Lean.
 - The lower bound grows like log T only up to T = t₁. The thin radial prior, which keeps the oracle at the best action uninformative, limits the range.
 - The constant is small and t₀ ≈ 1000 D^{3/2}. The bound is stated for one action set, the ball above. For finite action sets with K actions, the bound O(m log T log(KT)) of [1] shows that the dimension enters differently.
 
