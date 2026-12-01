@@ -10,7 +10,7 @@ Written 1 Dec 2026.
 | Thm 2 | λ_st and a minimum s-t cut, when λ_st ≤ δ/16 | Õ(n + min{m, n^{3/2}}) [3]; Õ(n + √(mn(λ_st+1))) [6] | Õ(n + √(mn(λ_st+1)/δ)) queries | Claim; checked by script |
 | Thm 3 | lower bound for graphs with λ ≤ Λ | Ω(n) [1]; Ω(n^{3/2}) at Λ = Θ(n) [3] | Ω(n√(Λ+1)) on graphs with δ ≥ n/5 − 1, for every Λ ≤ n/10 | Claim; checked by script |
 | Cor 4 | graphs with m = O(nδ), in particular graphs with δ = Ω(n) | as above | Θ̃(n√(Λ+1)) in the worst case over graphs with λ ≤ Λ, for each Λ ≤ n/10 | Claim |
-| Thm 5 | minimum multicut C for any set of demand pairs, when C ≤ δ/16 | Õ(n + min{m, n^{3/2}√k}) for k demands [3] | Õ(n + √(mn(C+1)/δ)) queries, independent of k | Claim |
+| Thm 5 | minimum multicut C for any set of demand pairs, when C ≤ δ/16 | Õ(n + min{m, n^{3/2}√k}) for k demands [3] | Õ(n + √(mn(C+1)/δ)) queries, independent of k | Claim; checked by script |
 
 Up to logarithmic factors, Theorem 1 uses fewer queries than [2] by a factor of √(δ/(λ+1)), and fewer than the O(n(λ+1)^{3/2} log n) of [6] unless m > nδ(λ+1)². On graphs with δ = Ω(n), the bound Θ̃(n^{3/2}) of [3] is the case Λ = Θ(n) of Corollary 4.
 
@@ -77,6 +77,8 @@ Theorem 5 compares with Õ(n + min{m, n^{3/2}√|R|}) of [3], which is tight on 
 `sim/dense_cut.py` runs the 2-out contraction with an exact quotient on dense random graphs with planted cuts (two or three blocks, 200 to 400 vertices, λ ≤ 3), asserts that every quotient value is the size of a real cut of G and that the output equals λ, and reports t δ/n and the fraction of repetitions that keep a minimum cut. It also builds the graphs of Theorem 3 for q ∈ {8, 10, 12} and every r ≤ q/2 at both weights, and asserts the minimum degree, λ = min{2|x|, r}, that λ < r exactly at weight p − 1, and that the minimum cut is unique among the cuts that keep the five cliques whole.
 
 `sim/quotient_scan.py` adds the capped scan on the quotient multigraph. It asserts that every level F_i is a forest, the certificate bound λ(H_k) ≥ min{k, λ(Q)}, λ(H_k) = λ(Q) when λ(H_k) < k, and the output λ, and reports the scan cost Σ_i √(N_i (t_i + 1)) against √(2mtk). Its test graphs have 150 to 350 vertices and λ ≤ 6. In both scripts λ lies far below δ.
+
+`sim/multicut_check.py` takes 2-out quotients with three to eight parts of random graphs with 60 or 90 vertices, random demands between parts and caps T ∈ {1, 2, 4, 8}. Over all feasible partitions of the parts it asserts cost_H(g) ≤ cost_Q(g), equality whenever cost_H(g) ≤ T, and that the least cost in H equals the least cost in Q whenever the latter is at most T.
 
 **Not formalized:** all theorems and lemmas above, Fact A [4], the search of [7], and the certificate lemma for multigraphs.
 
