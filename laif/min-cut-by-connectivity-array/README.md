@@ -8,7 +8,7 @@ Written 1 Dec 2026.
 |---|---|---|---|---|
 | Thm 1 | λ and a minimum cut, simple graphs | Õ(√(mn)) [2]; O(n(λ+1)^{3/2} log n) [6]; lower bounds Ω(n) [1], and Ω(n^{3/2}) on dense graphs with λ = Θ(n) [3] | Õ(n + √(mn(λ+1)/δ)) queries, with no knowledge of λ | Claim; checked by script |
 | Thm 2 | λ_st and a minimum s-t cut, when λ_st ≤ δ/16 | Õ(n + min{m, n^{3/2}}) [3]; Õ(n + √(mn(λ_st+1))) [6] | Õ(n + √(mn(λ_st+1)/δ)) queries | Claim; checked by script |
-| Thm 3 | lower bound for graphs with λ ≤ Λ | Ω(n) [1]; Ω(n^{3/2}) at Λ = Θ(n) [3] | Ω(n√(Λ+1)) on graphs with δ ≥ n/5 − 1, for every Λ ≤ n/10 | Claim; checked by script |
+| Thm 3 | lower bound for graphs with λ ≤ Λ | Ω(n) [1]; Ω(n^{3/2}) at Λ = Θ(n) [3] | Ω(n√(Λ+1)) on graphs with δ ≥ n/5 − 1, for every Λ ≤ n/10 | Claim; checked by script; cut values of the core in Lean |
 | Cor 4 | graphs with m = O(nδ), in particular graphs with δ = Ω(n) | as above | Θ̃(n√(Λ+1)) in the worst case over graphs with λ ≤ Λ, for each Λ ≤ n/10 | Claim |
 | Thm 5 | minimum multicut C for any set of demand pairs, when C ≤ δ/16 | Õ(n + min{m, n^{3/2}√k}) for k demands [3] | Õ(n + √(mn(C+1)/δ)) queries, independent of k | Claim; checked by script; certificate step in Lean |
 
@@ -82,15 +82,22 @@ Theorem 5 compares with Õ(n + min{m, n^{3/2}√|R|}) of [3], which is tight on 
 
 ## Lean
 
-`lean/MinCutLambda` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the step of Theorem 5 that turns a cheap partition of the certificate into one of the multigraph. A multigraph is a finite set of edge indices with endpoints; `IsCert ends E H k` says that `H ⊆ E` and that every vertex set has at least min{k, c} edges of H across it when it has c edges of E across it.
+`lean/MinCutLambda` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the cut values of the switch core in Theorem 3 and the step of Theorem 5 that turns a cheap partition of the certificate into one of the multigraph.
+
+`LBFamily.lean` models the four cliques A, B, C, D of size q with the switch edges of an input x, and counts the edges across a shore that keeps every clique whole.
+
+- `cut_AD`, `cut_AB`, `cut_AC`, `cut_A`: the shores A ∪ D, A ∪ B, A ∪ C and A have 2|x|, 2(q² − |x|), 2q² and q² crossing edges, for every q and x.
+- `deg_A`: every vertex of A has 2q − 1 neighbours in the core, for every x; `adj_symm`: the adjacency is symmetric.
+
+`Multicut.lean`: A multigraph is a finite set of edge indices with endpoints; `IsCert ends E H k` says that `H ⊆ E` and that every vertex set has at least min{k, c} edges of H across it when it has c edges of E across it.
 
 - `cost_eq_of_lt`: if H is a k-certificate of E and fewer than k edges of H join different labels of a labelling g, then H and E have the same edges between different labels.
 - `min_cost_eq`: if some labelling in a finite family costs less than k in E, a labelling of least cost in H has the same cost in E and is of least cost in E.
-- Non-vacuity (`NonVacuity.lean`): `isCert_self` shows that the hypothesis holds for E itself; `cost_eq_of_lt_sat` applies the theorem to one edge with two labels; `cert_needed` shows that without the certificate hypothesis the conclusion fails on one edge.
+- Non-vacuity (`NonVacuity.lean`): `cut_AD_content` evaluates the shore A ∪ D on two inputs with q = 2 (0 and 2 edges) and the shore A (4 edges); `isCert_self` shows that the hypothesis holds for E itself; `cost_eq_of_lt_sat` applies the theorem to one edge with two labels; `cert_needed` shows that without the certificate hypothesis the conclusion fails on one edge.
 
-`lean/axioms.txt` lists the axioms of all six theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/axioms.txt` lists the axioms of all fourteen theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Not formalized:** all theorems and lemmas above except the certificate step of Theorem 5, Fact A [4], the search of [7], and the certificate lemma for multigraphs [5].
+**Not formalized:** all theorems and lemmas above except the cut values and degrees of the switch core in Theorem 3 and the certificate step of Theorem 5; the cuts that split a clique, the clique Z and the query simulation; Fact A [4], the search of [7], and the certificate lemma for multigraphs [5].
 
 ## Use of AI
 

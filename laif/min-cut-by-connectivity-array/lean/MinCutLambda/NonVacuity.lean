@@ -1,9 +1,12 @@
 import MinCutLambda.Multicut
+import MinCutLambda.LBFamily
 
 /-!
 # Non-vacuity for `MinCutLambda.Multicut`
 
 * `isCert_self`: every edge set is a `k`-certificate of itself, so the hypothesis can hold.
+* `cut_AD_content`: on two switch inputs with `q = 2` the shore `A ∪ D` has 0 and 2 crossing edges, so the
+  cut value of `cut_AD` depends on the input, and the shore `A` alone has 4.
 * `cert_needed`: without the certificate hypothesis the conclusion of `cost_eq_of_lt` fails: on one edge
   between two vertices, the empty subset has no edge between different labels while the edge set has one.
 -/
@@ -28,5 +31,15 @@ theorem cert_needed :
 theorem cost_eq_of_lt_sat : cost oneEdge {()} (id : Fin 2 → Fin 2) = cost oneEdge {()} id ∧
     (cost oneEdge {()} (id : Fin 2 → Fin 2)).card = 1 :=
   ⟨cost_eq_of_lt oneEdge (isCert_self oneEdge {()} 2) id (by decide), by decide⟩
+
+/-- The cut of the shore `A ∪ D` reads the weight of the input. -/
+theorem cut_AD_content :
+    cutVal (q := 2) (fun _ _ => false) ![true, false, false, true] = 0 ∧
+      cutVal (q := 2) (fun i j => decide (i = 0 ∧ j = 0)) ![true, false, false, true] = 2 ∧
+      cutVal (q := 2) (fun i j => decide (i = 0 ∧ j = 0)) ![true, false, false, false] = 4 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [cut_AD]; decide
+  · rw [cut_AD]; decide
+  · rw [cut_A]; rfl
 
 end MinCutLambda
