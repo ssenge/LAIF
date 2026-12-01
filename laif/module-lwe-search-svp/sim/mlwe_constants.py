@@ -296,4 +296,121 @@ for N, d in ((8, 1), (16, 2), (32, 4)):
 #    and ||w|| <= |||w||| gives the final nearest-plane step of [1, Lemma 21.8].
 margin = 1 / 32
 assert 1 / 8 + 2 * margin < 1 / 4
+
+
+# 10. Theorem 5 (conductor c): the normalized canonical norm ||x||^2 = (1/N) sum_sigma |sigma(x)|^2
+#     on Q(zeta_c), N = phi(c), elements given by power-basis coefficients.
+import sympy
+
+
+def conductor_setup(c):
+    phi = [int(v) for v in sympy.Poly(sympy.cyclotomic_poly(c, sympy.Symbol("y")), sympy.Symbol("y")).all_coeffs()[::-1]]
+    N = len(phi) - 1
+    Mz = np.zeros((N, N))                                   # multiplication by zeta on coefficients
+    for a in range(N - 1):
+        Mz[a + 1, a] = 1
+    Mz[:, N - 1] = -np.array(phi[:N], dtype=float)
+    units = [g for g in range(1, c) if math.gcd(g, c) == 1]
+    om = np.exp(2j * np.pi / c)
+    V = np.array([[om ** (g * a) for a in range(N)] for g in units])     # all N embeddings
+    G = np.real(V.conj().T @ V) / N                                     # Gram matrix of the power basis
+    reps = [g for g in units if g < c / 2]                              # one embedding per slot
+    Vinv = np.linalg.inv(V)
+    P = []
+    for g in reps:
+        mask = np.array([1.0 if h in (g, c - g) else 0.0 for h in units])
+        P.append(np.real(Vinv @ np.diag(mask) @ V))
+    Mzi = np.linalg.inv(Mz)
+    Mconj = np.stack([np.linalg.matrix_power(Mzi, a)[:, 0] for a in range(N)], axis=1)
+    def M(t):                                                           # multiplication by t
+        return sum(t[a] * np.linalg.matrix_power(Mz, a) for a in range(N))
+    def sig(x, j):
+        return np.array([om ** (reps[j] * a) for a in range(N)]) @ x
+    return N, Mz, G, P, Mconj, M, sig, reps
+
+
+for c in (3, 8, 9, 12, 15):
+    N, Mz, G, P, Mconj, M, sig, reps = conductor_setup(c)
+    nrm2 = lambda x: x @ G @ x
+    assert np.allclose(Mz.T @ G @ Mz, G)                              # zeta is an isometry
+    if c != 8:
+        signed_perm = np.all(np.isin(np.round(Mz, 9), (-1, 0, 1))) and np.all(np.sum(np.abs(Mz) > 1e-9, axis=0) == 1)
+        assert not signed_perm                                          # no coordinate rotation for c != 2^a
+    for j in range(N // 2):
+        assert np.allclose(P[j] @ P[j], P[j]) and np.allclose(G @ P[j], (G @ P[j]).T)   # orthogonal projection
+        assert np.allclose(Mz @ P[j], P[j] @ Mz)
+        for a in range(N):                                               # ||P_j zeta^a||^2 = 2/N
+            e = np.linalg.matrix_power(Mz, a)[:, 0]
+            assert math.isclose(nrm2(P[j] @ e), 2 / N, rel_tol=1e-9)
+    for _ in range(10):
+        x = rng.normal(size=N); y = rng.normal(size=N)
+        assert np.allclose(sum(P), np.eye(N))
+        for j in range(N // 2):
+            assert math.isclose(nrm2(P[j] @ x), (2 / N) * abs(sig(x, j)) ** 2, rel_tol=1e-8)
+            # |xy|_j = |x|_j |y|_j with |x|_j = sqrt(N/2) ||P_j x||
+            lhs = math.sqrt(N / 2 * nrm2(P[j] @ (M(x) @ y)))
+            rhs = math.sqrt(N / 2 * nrm2(P[j] @ x)) * math.sqrt(N / 2 * nrm2(P[j] @ y))
+            assert math.isclose(lhs, rhs, rel_tol=1e-8)
+    # R* = dual of R for the normalized trace form: basis G^{-1}; it is an R-module (zeta maps it to itself)
+    D = np.linalg.inv(G)
+    Z = np.linalg.solve(D, Mz @ D)
+    assert np.allclose(Z, np.round(Z))
+    # adjoint of J p = (p, -h(p,u)) with h(p,u) = p conj(u): <Jp,(y,t)> = <p, y - t u>  (d = 1)
+    for _ in range(5):
+        p_, y_, t_, u_ = (rng.normal(size=N) for _ in range(4))
+        hpu = M(Mconj @ u_) @ p_
+        lhs = p_ @ G @ y_ - hpu @ G @ t_
+        rhs = p_ @ G @ (y_ - M(t_) @ u_)
+        assert math.isclose(lhs, rhs, rel_tol=1e-9, abs_tol=1e-9)
+    # step 5 of Theorem 5, for an arbitrary G-self-adjoint Gamma on V + K_R (d = 2):
+    # P_i K^T Gamma (0,t) = (P_i E Gamma (0,t)) * P_i u_mu + P_i J_mu^T Gamma (0,t), P_i u_mu = e^{-mu} P_i u_0
+    d = 2
+    Gb = np.kron(np.eye(d + 1), G)
+    S = rng.normal(size=((d + 1) * N, (d + 1) * N)); S = S + S.T
+    Gam = np.linalg.solve(Gb, S)
+    i = N // 2 - 1
+    u0 = [rng.normal(size=N) for _ in range(d)]
+    for mu in (0.0, 0.7, 1.9):
+        um = [u - (1 - math.exp(-mu)) * (P[i] @ u) for u in u0]
+        assert all(np.allclose(P[i] @ a, math.exp(-mu) * (P[i] @ b)) for a, b in zip(um, u0))
+        t_ = P[i] @ rng.normal(size=N)
+        v = Gam @ np.concatenate([np.zeros(d * N), t_])
+        vz, ve = v[:d * N].reshape(d, N), v[d * N:]
+        JT = [vz[k] - M(ve) @ um[k] for k in range(d)]               # J^T(y,t) = y - t u
+        for k in range(d):
+            lhs = P[i] @ vz[k] - P[i] @ JT[k]
+            rhs = M(P[i] @ ve) @ (P[i] @ um[k])
+            assert np.allclose(lhs, rhs)
+    # sampling: slot rates of h(z,u) and the width (2/N) sum r_j^2 of the coordinates <e, zeta^a>
+    U = np.linalg.cholesky(G).T                                         # G = U^T U, orthonormal coordinates U x
+    Ui = np.linalg.inv(U)
+    T_ = 40000; sg = 1.1
+    Zs = (Ui @ (rng.normal(size=(N, T_)) * sg / math.sqrt(2 * math.pi)))   # spherical width sg
+    u_ = rng.normal(size=N) * 0.5
+    Hs = M(Mconj @ u_) @ Zs                                             # h(z,u) = z conj(u)
+    for j in range(N // 2):
+        emp = np.mean(np.einsum('it,ij,jt->t', P[j] @ Hs, G, P[j] @ Hs))
+        pred = 2 * (sg ** 2 / (2 * math.pi)) * (N / 2) * nrm2(P[j] @ u_)
+        assert abs(emp / pred - 1) < 0.04
+    r = rng.uniform(0.5, 1.5, size=N // 2)
+    E_ = np.zeros((N, T_))
+    for j in range(N // 2):
+        B = Ui @ np.linalg.svd(U @ P[j] @ Ui)[0][:, :2]                 # orthonormal basis of slot j
+        E_ += B @ (rng.normal(size=(2, T_)) * r[j] / math.sqrt(2 * math.pi))
+    for a in range(N):
+        za = np.linalg.matrix_power(Mz, a)[:, 0]
+        var = np.var(za @ G @ E_)
+        assert abs(var / ((2 / N) * np.sum(r ** 2) / (2 * math.pi)) - 1) < 0.04
+
+# decoding in a slot without rotation: top eigenvector of the 2x2 matrix B~ (trace Theta)
+for _ in range(50):
+    Bm = rng.normal(size=(2, 2)); Bm = Bm + Bm.T + 3 * np.eye(2)
+    lam, vec = np.linalg.eigh(Bm)
+    assert lam[-1] >= np.trace(Bm) / 2 - 1e-12
+    tc = vec[0, -1] + 1j * vec[1, -1]
+    ui = rng.normal(size=3) + 1j * rng.normal(size=3)
+    Bt = Bm @ vec[:, -1]
+    A_ = (Bt[0] + 1j * Bt[1]) * ui
+    assert np.allclose(A_ / (lam[-1] * tc), ui)
+assert (1 / 16 + 2 / 160) / (1 / 2 - 1 / 160) < 1 / 4
 print("mlwe_constants: all asserts passed")
