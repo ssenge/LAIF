@@ -71,6 +71,20 @@ On the same circuits, the range of failure shown in [1], p < 0.1835, thus extend
    - In part 3 the width k is a constant for each fixed p, but it grows like (1 − p)^{−4} as p → 1. For gates of width bounded independently of p, and for deeper circuits, the worst-case threshold is not treated here.
 2. **Why the leading term undercounts.** The coefficients of G_k^K have fixed signs by degree. So one of two neighbouring tails is at least half the largest single term, which is at least Ĝ_k(z)^K/N. The bound in [1] uses only the leading term ((3/2)z²)^K.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`).
+
+- `threshold_root`, `p_star_bounds`, `old_threshold`: t = (√17 − 3)/2 solves (3/2)t + t²/2 = 1, so Ĝ₃(z) = 1 at z² = t, and 0.2505 < p* < 0.2507, while 1 − √(2/3) < 0.1836.
+- `I_pow_odd`: i^{1+j} = −(−1)^{(j−1)/2} for odd j (Signs).
+- `pigeon`, `half_tail`: some of N nonnegative terms is at least their sum over N, and |a − b| ≥ c gives |a| ≥ c/2 or |b| ≥ c/2 (Part 1).
+- `tail_le`: Σ_{w>ℓ} a_w r^w ≤ r^ℓ Σ_{w>ℓ} a_w for a ≥ 0 and 0 ≤ r ≤ 1 (Part 2).
+- `central_binom_sq`, `level_one`: 16^m ≤ 4m C(2m, m)², that is C(2m, m)/4^m ≥ 1/(2√m), and so the first level of majority on k = 2m + 1 bits is at least √(k/2) (Part 3).
+- `every_rate`: k > 2z^{−4} gives z²√(k/2) > 1.
+- Non-vacuity: `central_binom_tight` shows that the binomial bound is attained at m = 1, `tail_le_strict` that the tail bound can be strict, and `every_rate_can_fail` that z²√(k/2) > 1 fails below the threshold on k.
+
+Not formalized: the path expansion of the circuits, the coefficients of majority taken from [2], Lemma 2 and the smallest widths k listed in Theorem 1.
+
 ## Check
 
 `sim/threshold_check.py` works in exact rational arithmetic and asserts the following.
