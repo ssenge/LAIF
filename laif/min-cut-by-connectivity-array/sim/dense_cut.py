@@ -44,7 +44,10 @@ def run_once(G, rng, k, T):
         A, B = uf[a], uf[b]
         if A != B: Q.add_edge(A, B, weight=Q[A][B]["weight"] + c if Q.has_edge(A, B) else c)
     if Q.number_of_nodes() < 2: return None, t
-    lq = 0 if not nx.is_connected(Q) else nx.stoer_wagner(Q)[0]
+    if nx.is_connected(Q): lq, (side, _) = nx.stoer_wagner(Q)
+    else: lq, side = 0, next(iter(nx.connected_components(Q)))
+    side = set(side); S = {v for v in G if uf[comp[v]] in side}
+    assert 0 < len(S) < len(G) and sum(1 for u, v in G.edges() if (u in S) != (v in S)) == lq   # a real cut of G
     return (lq if lq <= T else None), t
 
 def theorem_a(G, rng, true):
@@ -89,7 +92,7 @@ if __name__ == "__main__":
     print("Theorem 1 checks passed:", ok)
     print("(t delta / n, fraction of repetitions keeping a minimum cut):", sorted(rates))
     for q in (8, 10, 12):
-        for r in range(2, q // 2 + 1):
+        for r in range(1, q // 2 + 1):
             p = (r + 1) // 2
             for wgt in (p - 1, p + 1):
                 cells = rng.sample(range(q * q), wgt); x = [[0] * q for _ in range(q)]
@@ -99,4 +102,11 @@ if __name__ == "__main__":
                 lam = mincut(G)
                 assert lam == min(2 * wgt, r), (q, r, wgt, lam)
                 assert (lam < r) == (wgt == p - 1)
+                assert q - 1 > r                     # a cut splitting a clique costs more than Z alone
+                cl = {"a": 0, "b": 1, "c": 2, "d": 3, "z": 4}
+                vals = []
+                for mask in range(1, 16):            # shores that keep all five cliques whole (z on the far side)
+                    S = {v for v in G if mask >> cl[v[0]] & 1}
+                    vals.append(sum(1 for u, v in G.edges() if (u in S) != (v in S)))
+                assert min(vals) == lam and vals.count(lam) == 1, (q, r, wgt, sorted(vals)[:3])   # unique minimum cut
     print("Theorem 3 family checks passed")
