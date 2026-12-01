@@ -3,21 +3,21 @@
 1 December 2026
 
 A feedforward spiking network represents every Boolean function with at most r ones on n inputs
-with O(√r + n log r) neurons and O(r + n√r + n² log r) non-zero weights, in six layers and for
+with O(√r + n log(2r)) neurons and O(r + n√r + n² log(2r)) non-zero weights, in six layers and for
 every memory coefficient. With the memory module of [1] this carries over to the spike-train
 functions with Markovian memory studied there. A counting bound shows that both sizes are best
 possible up to constant factors in a wide range of r.
 
 | Quantity | Previous best bound | Here | Status |
 |---|---|---|---|
-| Neurons for all r-sparse m-Markovian functions of d spike trains | O(d m² + r) [1, Thm 3.6] | O(d m² + m d log r + √r) (Corollary 2) | Claim |
-| Non-zero weights for the same class | O(d m² r) [1, Thm 3.6] | O(d m² + r + m d √r + m² d² log r) (Corollary 2) | Claim |
+| Neurons for all r-sparse m-Markovian functions of d spike trains | O(d m² + r) [1, Thm 3.6] | O(d m² + m d log(2r) + √r) (Corollary 2) | Claim |
+| Non-zero weights for the same class | O(d m² r) [1, Thm 3.6] | O(d m² + r + m d √r + m² d² log(2r)) (Corollary 2) | Claim |
 | Neurons for a Boolean function with r ones on n inputs | O(n + r), four layers [1, Lemma 6.2] | at most 28√r + (3n + 1)(log₂ r + 1) + 4n + 5, six layers (Theorem 1) | Claim, checked by script |
 | Lower bound on the weights, for r ≤ (2^d − 1)^(m/2) | r / (5 m d) [1, Thm 3.7] | r / 13, and more than √(2r/13) neurons at depth 3 or more (Proposition 3, using [1, Thm 6.5]) | Claim |
 
-In [1] it is remarked that more intricate connectivity should allow fewer neurons, and that the
+In [1] the belief is stated that more intricate connectivity allows fewer neurons, and that the
 lower bound leaves room down to the order of √(r / (d m)). Corollary 2 and Proposition 3 together
-give Θ(√r) neurons and Θ(r) weights whenever d⁴ m⁴ ≤ r ≤ (2^d − 1)^(m/2).
+give Θ(√r) neurons and Θ(r) weights whenever d ≥ 2 and d⁴ m⁴ ≤ r ≤ (2^d − 1)^(m/2).
 
 ## Model
 
@@ -42,7 +42,7 @@ x(t) = (1(t ∈ I_1), ..., 1(t ∈ I_n)) satisfies F(x(t)) = 1.
 
 **Theorem 1.** Let n, r ≥ 1 and h ∈ [0, ∞]. There is an architecture with six layers, at most
 
-28√r + (3n + 1)(log₂ r + 1) + 4n + 5 neurons and 24 r + 56 (n + 1)√r + (n + 5)² (log₂ r + 1) + 5n non-zero weights,
+28√r + (3n + 1)(log₂ r + 1) + 4n + 5 neurons outside the input layer and 24 r + 56 (n + 1)√r + (n + 5)² (log₂ r + 1) + 5n non-zero weights,
 
 all integers, such that every Boolean function F on n bits with F(0) = 0 and at most r ones is
 represented by a network of this architecture.
@@ -50,7 +50,7 @@ represented by a network of this architecture.
 **Corollary 2.** Let d, m ≥ 1, r ≥ 1, and h ∈ (0, ∞], or h = 0 and m = 1. Every function in the
 class F_mm(d, m, r) of [1, Def. 3.5] (input-dominated, causal, monotone scaling, m-Markovian,
 r-sparse) is represented by a feedforward network of one fixed architecture with depth
-O(1 + log m), O(d m² + m d log r + √r) neurons and O(d m² + r + m d √r + m² d² log r) non-zero
+O(1 + log m), O(d m² + m d log(2r) + √r) neurons and O(d m² + r + m d √r + m² d² log(2r)) non-zero
 weights.
 
 *Proof.* In the proof of [1, Thm 3.6] the function is written as a Boolean function F_B on n = m d
@@ -60,8 +60,9 @@ bits with F_B(0) = 0 and at most r ones, applied to the outputs of the memory mo
 
 **Proposition 3.** Let d ≥ 2, m ≥ 1 and 1 ≤ r ≤ (2^d − 1)^(m/2). If every function in
 F_mm(d, m, r) is represented by a network with one fixed architecture (L, p) and at most s
-non-zero weights, in the setting of [1, Thm 6.5], then s ≥ r / 13. For L ≥ 3 the network has more
-than √(2r/13) neurons.
+non-zero weights, where s ≥ Σ_ℓ max(p_{ℓ−1}, p_ℓ) as required in [1, Thm 6.5], then
+s* = min(s, Σ_ℓ p_{ℓ−1} p_ℓ) ≥ r / 13. The number of neurons, inputs included, is more than
+√(2r/13) for L ≥ 3 and more than r / (13 (d + 1)) for L ≤ 2.
 
 ## Proof of Theorem 1
 
@@ -98,8 +99,8 @@ G_k = 1( W(z − ρ) + X − N_k(ρ) ≥ W k B ),  G_k⁺ = 1( W(z − ρ) + X �
 
 Then Σ_k (G_k − G_k⁺) = 1(X = N(q, ρ)).
 
-*Proof.* Here z − ρ = qB. For q > k the left side is at least W B − 2^n > 1, so G_k = G_k⁺ = 1.
-For q < k it is at most −W B + 2^n < 0, so both are 0. For q = k, G_k = 1(X ≥ N(k, ρ)) and
+*Proof.* Here z − ρ = qB. Let D = W(z − ρ) + X − N_k(ρ) − W k B. For q > k, D ≥ W B − 2^n > 1,
+so G_k = G_k⁺ = 1. For q < k, D ≤ −W B + 2^n < 0, so both are 0. For q = k, G_k = 1(X ≥ N(k, ρ)) and
 G_k⁺ = 1(X ≥ N(k, ρ) + 1). ∎
 
 **Sizes.** Put r_1 = r and r_{j+1} = ⌊(r_j − 1)/2⌋ as long as r_j ≥ 1; this gives R ≤ log₂ r + 1
@@ -135,7 +136,8 @@ the output: at most 4(n + 1) + 3(n − 1)R + 4 Σ B_j + 1. Weights: 5n + 3 for c
 
 ## Proof of Proposition 3
 
-Let M = (2^d − 1)^m be the number of d-tuples of spike trains in {1, ..., m} whose union is
+The class with at most s non-zero weights equals the class with at most s* of them, and s* still
+satisfies the condition of [1, Thm 6.5], so assume s = s*. Let M = (2^d − 1)^m be the number of d-tuples of spike trains in {1, ..., m} whose union is
 {1, ..., m}. For a set A of at most r such tuples, let F_A spike at the k-th time of the union of
 its inputs if and only if k ≥ m and the last m union times, with their membership vectors, form a
 tuple in A. Then F_A lies in F_mm(d, m, r), and on the M tuples it outputs {m} on A and nothing
@@ -146,8 +148,8 @@ then with r ≤ √M
 s · ln(8e r² M (m + 1)²) ≥ r ln(M/r) ≥ (r/2) ln M,
 
 and ln(8e) ≤ 2.81 ln M, 2 ln r ≤ ln M, 2 ln(m + 1) ≤ 1.27 ln M because ln M ≥ m ln 3. So
-s ≥ r / 12.2. The neuron bound follows from s ≤ (number of neurons)² / 2 for L ≥ 3
-[1, Lemma 6.7]. ∎
+s ≥ r / 12.2. The neuron bounds follow from [1, Lemma 6.7]: 2 s* is less than the square of the
+number of neurons for L ≥ 3, and s* is less than d + 1 times that number for L ≤ 2. ∎
 
 ## Numerical check
 
@@ -168,9 +170,12 @@ The columns n + r and n r are the orders of the previous bounds without their co
 
 ## Scope
 
+- Theorem 1 counts the neurons outside the input layer; the O-bounds hold with or without the
+  inputs. For m and d fixed the lower bound of r / (13 (d + 1)) neurons at depth at most 2 exceeds
+  √r, so the range above holds at every depth.
 - The gain is asymptotic in r. For small r the network of [1, Lemma 6.2] is smaller, and it has
   four layers where Theorem 1 uses six.
-- The weights are integers of up to about 2n + log₂ r bits. The construction of [1] uses small
+- The weights are integers of up to n + log₂ r + O(1) bits. The construction of [1] uses small
   integer weights.
 - Corollary 2 takes the memory module and the reduction to a Boolean function from [1] as stated
   there. Proposition 3 takes the counting bound [1, Thm 6.5] as stated there.
