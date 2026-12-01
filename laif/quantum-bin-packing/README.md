@@ -1,0 +1,95 @@
+# Quantum exact Bin Packing below 2^n
+
+Written 1 Dec 2026.
+
+Bin Packing gets n items with integer sizes 1 ≤ s_i ≤ C and asks for the least number of bins of capacity C that hold all items, or whether k bins suffice. Classically it can be solved in O*(2^n) time by inclusion and exclusion over set partitions [1], and to our knowledge no algorithm in time O((2 − ε)^n) is known for the general problem. For a fixed number m of bins, randomized time O(2^{(1 − σ_m)n}) with a very small σ_m > 0 is known [2]. Quantum dynamic programming over subsets with precomputed tables gives O*(1.817^n) for vertex ordering problems and paths in the hypercube [3]. In Bin Packing the cost of an item depends on the load of the open bin, that is, on the whole history, so the problem does not have that form directly. A next-fit dynamic program with a lexicographic state removes this obstacle.
+
+**Model.** Time counts quantum gates and classical operations, and an algorithm must answer correctly with probability at least 2/3. Theorem 1 uses quantum random access to classical memory (QRACM): a classical table is written once by a classical computation and then read in superposition, each read costing polylog of the table size. Corollary 2 uses the stronger writable QRAM (QRAQM) of [4], whose cells serve as reversible quantum workspace. Polynomial factors in n and log C are hidden in O*.
+
+## Results
+
+| Problem | Previous best bound | Quantum bound |
+|---|---|---|
+| Bin Packing, QRACM | O*(2^n) classical [1] | O(1.78659^n poly(n, log C)) time, table of 1.78657^n entries (Theorem 1) |
+| Bin Packing, writable QRAM | O*(2^n) classical [1] | O(1.784^n) time, O(1.430^n) QRAM, implied by [4] (Corollary 2) |
+
+Theorem 1 is the bound with read-only classical memory. In the stronger writable QRAM model, Corollary 2 is faster.
+
+### The next-fit dynamic program
+
+A state is a pair (b, l): b bins are open so far and the last one holds load l. The start state is (0, C), meaning that no bin is open. States are compared lexicographically, and one item of size s acts by
+
+  ext((b, l), s) = (b, l + s) if l + s ≤ C, and (b + 1, s) otherwise.
+
+For a set W of items and a state σ, let Ext_W(σ) be the lexicographic minimum of the final state of next fit from σ over all orders of W, and dp(X) = Ext_X((0, C)). Let OPT(X) be the least number of bins for X, and m_X the least load of a bin over all packings of X into OPT(X) bins.
+
+**Lemma 1.** (a) σ ≤ σ′ implies ext(σ, s) ≤ ext(σ′, s). (b) dp(X) = min_{i ∈ X} ext(dp(X − i), s_i), and for every 0 ≤ p ≤ |X|, Ext_X(σ) = min_{Y ⊆ X, |Y| = p} Ext_{X∖Y}(Ext_Y(σ)). (c) dp(X) = (OPT(X), m_X) for nonempty X.
+
+*Proof.* (a) If b = b′ then l ≤ l′, and an item that fits after l′ also fits after l. If b < b′, the image of σ has first entry at most b + 1 ≤ b′; when b + 1 = b′ it is (b′, s), which is at most both (b′, l′ + s) and (b′ + 1, s). (b) Split each order after p items. By (a), next fit is monotone in its start state, so the minimum over the first part may be taken first. (c) Every run of next fit is a packing whose open bin is one of its bins, so dp(X) ≥ (OPT(X), m_X). Conversely, take an optimal packing B_1, ..., B_m with a lightest bin last and list its items bin by bin. By induction and (a), the state after B_1, ..., B_i is at most (i, s(B_i)): the first item x of B_{i+1} gives at most ext((i, C), x) = (i + 1, x), and the remaining items of B_{i+1} fit. ∎
+
+**Lemma 2 (merge).** For every 0 ≤ k ≤ |X|, with dp(S) = (b_S, l_S), dp(X ∖ S) = (b_T, l_T),
+
+  OPT(X) = min_{S ⊆ X, |S| = k} b_S + b_T − [b_S, b_T ≥ 1 and l_S + l_T ≤ C].
+
+*Proof.* Each term counts the bins of a real packing: pack both parts optimally and merge their lightest bins when they fit. Conversely, list an optimal packing B_1, ..., B_m bin by bin and let S be its first k items. The bin B_j that is cut splits into P ⊆ S and Q ⊆ X ∖ S. Then dp(S) ≤ (j, s(P)), and reading the list backwards gives dp(X ∖ S) ≤ (m − j + 1, s(Q)). If both first entries are attained, l_S + l_T ≤ s(B_j) ≤ C and the term is m; otherwise the term is at most m anyway. ∎
+
+**Lemma 3 (segment).** For every state (b, l) and set W, Ext_W((b, l)) is the minimum over F ⊆ W with l + s(F) ≤ C (and F = ∅ when b = 0) of (b + b_Z, l_Z), where (b_Z, l_Z) = dp(W ∖ F), and of (b, l + s(F)) when F = W.
+
+*Proof.* Each candidate bounds a run of next fit from above: take the items of F first, which fit into the open bin and leave a state at most (b, C), then the items of W ∖ F in the order that attains dp(W ∖ F). Next fit from (b, C) is next fit from (0, C) shifted by b, so by Lemma 1(a) this run ends at most at (b + b_Z, l_Z). Conversely, in an optimal run from (b, l) the open bin receives some set F*, and the rest is a packing of W ∖ F* into new bins, which with a lightest bin last ends at or above (b + b_Z, l_Z) by Lemma 1(c). ∎
+
+Lemma 3 extends a known state across a segment W with one quantum minimum finding over the 2^|W| subsets F, provided every dp(W ∖ F) is available.
+
+### Theorem 1
+
+There is a bounded-error quantum algorithm in the QRACM model that solves Bin Packing in time O(1.78659^n · poly(n, log C)). It uses a classical table of at most 1.78657^n entries of O(log n + log C) bits, computed classically in O*(1.78657^n) time, and poly(n, log C) qubits.
+
+*Algorithm.* Fix k_0 = 0.26704, k_1 = 0.26739, k_2 = 0.27156, k_3 = 0.30683 and k_4 = 1/2. Every gap k_i − k_{i−1} is at most k_0. Sizes below are ⌊k_i n⌋.
+1. Classically compute dp(Y) for all |Y| ≤ k_0 n by Lemma 1(b), in O*(Σ_{j ≤ k_0 n} C(n, j)) ≤ O*(2^{H(k_0)n}) time, and store it in QRACM. A set Y of size j sits at offset Σ_{i<j} C(n, i) + rank(Y), where rank is the combinatorial number system; ranking is a reversible poly(n) circuit.
+2. For a set X of size k_i n with i ≥ 1, compute dp(X) as the minimum over Y ⊆ X with |Y| = k_{i−1} n of Ext_{X∖Y}(dp(Y)) (Lemma 1(b)). Here dp(Y) comes from level i − 1 (a table lookup at level 0), and Ext_{X∖Y} from Lemma 3 with one quantum minimum finding over F ⊆ X ∖ Y. Every dp((X ∖ Y) ∖ F) is a table lookup, because |X ∖ Y| ≤ k_0 n.
+3. Output the minimum over S with |S| = ⌊n/2⌋ of the merge of dp(S) and dp([n] ∖ S) (Lemma 2). For odd n, the chain has one more level ⌈n/2⌉ with a gap of one item.
+
+All minima use quantum minimum finding [7]. A state is encoded as the integer b(C + 1) + l, so the lexicographic order is the integer order, and an infeasible candidate in Lemma 3 gets a value above every state code.
+
+*Errors.* An outer minimum finding calls an inner routine up to 2^{O(n)} times. Each inner call is therefore repeated O(n) times, the returned values are combined by a coherent majority vote (the minimum value is unique), and the garbage is uncomputed. This brings the error of each call to 2^{−Ω(n)}. The recursion has constant depth, so the overhead is a factor n^{O(1)}.
+
+*Cost.* Let T_i be the time for one dp(X) at level i. Then T_0 = polylog, a segment at level i costs O*(2^{(k_i − k_{i−1})n/2}), and
+
+  T_i = O*(C(k_i n, k_{i−1} n)^{1/2} (T_{i−1} + 2^{(k_i − k_{i−1})n/2})),  total O*(2^{H(k_0)n} + C(n, n/2)^{1/2} T_4).
+
+With C(a, b) ≤ 2^{a H(b/a)} the exponent is max(H(k_0), 1/2 + e_4), where e_0 = 0 and e_i = (k_i/2) H(k_{i−1}/k_i) + max(e_{i−1}, (k_i − k_{i−1})/2). The values are 2^{H(k_0)} = 1.786561 for the table and 2^{1/2 + e_4} = 1.786588 for the quantum part. ∎
+
+### Corollary 2
+
+**Lemma 4 (restricted program).** Let F be a family of subsets of [n] with ∅ ∈ F. Set dp_F(∅) = (0, C) and, for X ∈ F, let dp_F(X) be the minimum of ext(dp_F(X − i), s_i) over all i ∈ X with X − i ∈ F and dp_F(X − i) finite, or +∞ if there is no such i. Then dp_F(X) is the minimum of the next-fit state over all orders of X whose prefix sets all lie in F, and +∞ if there is none.
+
+*Proof.* Induction on |X|. Such an order of X is such an order of X − i followed by its last item i, with X − i ∈ F. By Lemma 1(a), ext(·, s_i) is monotone, so the minimum over the prefixes can be taken first, and it equals dp_F(X − i). ∎
+
+dp_F([n]) takes |F| · poly(n, log C) time and space. If F_1, ..., F_q together support every order of [n], then min_j dp_{F_j}([n]) = (OPT, m_[n]) by Lemma 1(c): every finite value is a next-fit state, and an optimal order is supported by some F_j.
+
+**Corollary 2.** With writable QRAM, Bin Packing can be solved with bounded error in time 2^{(0.515617 + 0.638624/2)n + o(n)} ≤ O(1.784^n), using 2^{0.515617n + o(n)} ≤ O(1.430^n) QRAM.
+
+*Proof.* The time bound of [4] for permutation problems runs quantum minimum finding over a family F_1, ..., F_q of set systems that together support all permutations, with q ≤ P_S^{n+o(n)} and |F_j| ≤ S^{n+o(n)} [5]. Each value A(j) is computed by a dynamic program restricted to F_j, evaluated reversibly in writable QRAM. That proof uses only two facts: the restricted program returns the minimum over the supported orders, and the minimum over j is the optimum. For Bin Packing, Lemma 4 gives the first and Lemma 1(c) the second, with A(j) = dp_{F_j}([n]) encoded as an integer. With the bound P_S ≤ 2^{0.638624} at S = 2^{0.515617} from [6], the time is S^n P_S^{n/2} 2^{o(n)} and the space S^{n+o(n)}, up to factors poly(n, log C). ∎
+
+## Scope
+
+- Theorem 1 needs QRACM of 1.78657^n entries; without random access memory the scheme gives no speedup. The table is written classically before any quantum step.
+- Corollary 2 holds at the single point S = 2^{0.515617} of [4]. Other points of the space and time tradeoff there are not covered. It rests on [4], [5] and [6] as stated there.
+- The constant of Theorem 1 is the optimum of the stated family of schedules up to 10^{−5}, not a lower bound for Bin Packing.
+- Sizes are integers in [1, C]. Items of size 0 can be removed, and an item larger than C makes the instance infeasible.
+
+## Checks
+
+- [sim/check_identities.py](sim/check_identities.py) tests Lemma 1(c) against brute force over bin assignments, and Lemma 2 for every split size, Lemma 3 from random start states and the chain identity of Lemma 1(b) for every p. It runs the whole algorithm of Theorem 1 with each quantum minimum finding replaced by an exhaustive minimum, for odd and even n, and tests Lemma 4 against all supported orders for random families and unions of random chains. It covers 600 random instances with n ≤ 8 and C from 1 to 64, including all-equal sizes and large items.
+- [sim/constants.py](sim/constants.py) recomputes both exponents of Theorem 1 from the fixed schedule and asserts the stated bases 1.78659 and 1.78657. It re-optimizes the schedule over depths 1 to 5, and recomputes the space and time bases of Corollary 2.
+
+**Not formalized:** Theorem 1, Lemmas 1 to 4 and Corollary 2 are Claims. Quantum minimum finding [7] and the results of [4], [5] and [6] are used as stated there.
+
+## References
+
+1. A. Björklund, T. Husfeldt, M. Koivisto. Set partitioning via inclusion-exclusion. SIAM Journal on Computing 39 (2009).
+2. J. Nederlof, J. Pawlewicz, C. M. F. Swennenhuis, K. Węgrzycki. A faster exponential time algorithm for bin packing with a constant number of bins via additive combinatorics. SODA 2021. arXiv:2007.08204.
+3. A. Ambainis, K. Balodis, J. Iraids, M. Kokainis, K. Prūsis, J. Vihrovs. Quantum speedups for exponential-time dynamic programming algorithms. SODA 2019. arXiv:1807.05209.
+4. J. Dallant. Quantum space-time tradeoffs for TSP and hypercube path via extremal set systems. arXiv:2607.12374.
+5. J. Dallant, L. Kozma. Improved space-time tradeoff for TSP via extremal set systems. arXiv:2604.05645.
+6. A. Andoni, J. Dallant, L. Kozma, H. Yu. Optimal chain density, entropy, and space-time tradeoffs for the TSP. arXiv:2607.11311.
+7. C. Dürr, P. Høyer. A quantum algorithm for finding the minimum. arXiv:quant-ph/9607014.
