@@ -10,9 +10,9 @@ Coalition structure generation, or weighted set partition, gets a value v(B) for
 
 | Problem | Previous best bound | Quantum bound |
 |---|---|---|
-| Coalition structure generation, real values, QRACM | O(3^n) classical [1, 2] | O*(1.95^n) time, QRACM of C(n, ⌊n/4⌋) ≤ 1.7548^n entries, quantum precomputation O*(1.9136^n) (Theorem 1) |
+| Coalition structure generation, real values, QRACM | O(3^n) classical [1, 2] | O*(1.95^n) time, QRACM of Σ_{j ≤ n/4} C(n, j) ≤ 1.7548^n entries, quantum precomputation O*(1.9136^n) (Theorem 1) |
 | Coalition structure generation, integer values of b bits, QRACM | O*(2.9987^n poly(b)) classical, expected time, implied by [4]; O*(2^n M) classical for values in [−M, M] [3] | O*(1.95^n poly(b)) time, same table (Theorem 1) |
-| Lower bound, values in {0, 1} | | Ω(2^{n/2}) oracle calls (Theorem 3) |
+| Lower bound, values in {0, 1} given by an oracle | | Ω(2^{n/2}) oracle calls (Theorem 3) |
 
 The constant 1.95 comes from a computer-assisted certificate (Theorem 2). For this algorithm the analysis cannot go below 1.94661^n: five blocks of size n/5 attain √5 / 2^{1/5} = 1.946610...
 
@@ -50,17 +50,17 @@ with sizes taken as fractions of n. The tree has depth at most k − 1 ≤ 6, so
 
 For k ≤ 7 let φ_k be the largest value, over u_1 ≥ ... ≥ u_k ≥ 0 with sum 1, of the least cost_T(u) over all trees T. Then φ_k ≤ log₂ 1.95 = 0.963474 for every k ≤ 7, and φ_5 ≥ ½ H(2/5) + (3/10) log₂ 3 = 0.960964 at u = (1/5, ..., 1/5).
 
-*Proof (computer-assisted).* For a fixed tree, cost_T is nondecreasing in every coordinate of u on [0, ∞)^k. Each term x log₂((x + r)/x), with r the total size of the other children, is nondecreasing in x because ln(1 + t) ≥ t/(1 + t), and it is nondecreasing in r. Child sizes are sums of coordinates, and sums and maxima keep monotonicity. So on a box of the sorted simplex, the value of one tree at an upper corner bounds that tree on the whole box. [sim/cert.py](sim/cert.py) runs a branch and bound over boxes in (u_1, ..., u_{k−1}), with u_k = 1 − u_1 − ... − u_{k−1}. It tightens the upper corner by the order of the coordinates, the sum constraint and u_j ≤ 1/j. It takes the optimal tree at the centre of each box and accepts the box when that tree's value at the upper corner is at most log₂ 1.95 − 10^{−9}, or else splits the box. Every evaluation involves fewer than 60 floating point operations, so its rounding error is far below the margin. The boxes with slack below 10^{−5} are evaluated again in interval arithmetic. For k = 2, ..., 7 the script accepts 64 881 boxes, the smallest slack is 3.1 · 10^{−7}, and it asserts every step. The lower bound at five equal blocks is exact: all 52 trees over five leaves are evaluated. ∎
+*Proof (computer-assisted).* For a fixed tree, cost_T is nondecreasing in every coordinate of u on [0, ∞)^k. Each term x log₂((x + r)/x), with r the total size of the other children, is nondecreasing in x because ln(1 + t) ≥ t/(1 + t), and it is nondecreasing in r. Child sizes are sums of coordinates, and sums and maxima keep monotonicity. So on a box of the sorted simplex, the value of one tree at an upper corner bounds that tree on the whole box. [sim/cert.py](sim/cert.py) runs a branch and bound over boxes in (u_1, ..., u_{k−1}), with u_k = 1 − u_1 − ... − u_{k−1}. It tightens the upper corner by the order of the coordinates, the sum constraint and u_j ≤ 1/j. It takes the optimal tree at the centre of each box and accepts the box when that tree's value at the upper corner is at most log₂ 1.95 − 10^{−9}, or else splits the box. Every evaluation involves fewer than 60 floating point operations, so its rounding error is far below the margin. The boxes with slack below 10^{−5} are evaluated again in interval arithmetic. For k = 2, ..., 7 the script accepts 64 881 boxes, the smallest slack is 3.1 · 10^{−7}, and it asserts every step. The lower bound at five equal blocks is exact: the minimum over all trees on five leaves is computed by dynamic programming over subsets. Boxes rejected by the tightening meet the feasible region at most in a face of measure zero, and the cost is continuous, so the bound extends to the closed simplex. ∎
 
 ### Theorem 1
 
-Coalition structure generation on n agents can be solved with bounded error in time O*(1.95^n) in the model above, using a QRACM table of C(n, ⌊n/4⌋) ≤ 1.7548^n entries computed in time O*(1.9136^n). The algorithm also outputs an optimal partition.
+Coalition structure generation on n agents can be solved with bounded error in time O*(1.95^n) in the model above, using a QRACM table of Σ_{j ≤ n/4} C(n, j) ≤ 1.7548^n entries computed in time O*(1.9136^n). The algorithm also outputs an optimal partition.
 
 *Proof.* Compute the table of Lemma 1. For k = 1 the only candidate is v([n]). For every 2 ≤ k ≤ 7 and every vector a_1 ≥ ... ≥ a_k of positive integers with sum n (O(n^6) vectors), choose a tree T_a of least cost at a/n (constant time) and run Eval(root, [n]) with failure probability at most n^{−7}. Output the largest value. By Lemma 2, an optimal partition has units with some size vector a, so the run for a returns f([n]) with probability at least 1 − n^{−7}. All other runs return values of real partitions, so they never exceed f([n]). By Theorem 2 each run takes time O*(2^{0.963474 n}). To output the partition, keep the maximizing tuple at the root, repeat the maximum finding below each child to get its maximizing tuple, and expand table leaves through the stored blocks T*(X). ∎
 
 ### Theorem 3 (lower bound)
 
-Every quantum algorithm for coalition structure generation needs Ω(2^{n/2}) oracle calls, already for values in {0, 1}.
+Every quantum algorithm for coalition structure generation needs Ω(2^{n/2}) oracle calls, already for values in {0, 1}. The bound concerns oracle access to v; it does not apply when v is given as a circuit.
 
 *Proof.* Given bits x_A for the 2^{n−1} sets A that contain agent 1, put v(A) = x_A for these sets and v(C) = 0 for the other sets. Every partition has exactly one block containing agent 1, so f([n]) is the OR of the bits. One oracle call to v answers one query to x, and the OR of N bits needs Ω(√N) quantum queries [10]. ∎
 
@@ -68,7 +68,7 @@ Every quantum algorithm for coalition structure generation needs Ω(2^{n/2}) ora
 
 - The constant 1.95 is certified by computer, with floating point evaluation under a margin of 10^{−9} and interval arithmetic for the boxes with the smallest slack. It is not proved by hand.
 - For this algorithm the bound cannot drop below 1.94661^n, which five blocks of size n/5 attain. Theorem 3 leaves a gap between 2^{n/2} and 1.95^n.
-- The table has C(n, ⌊n/4⌋) ≤ 1.7548^n entries, each a value and a block. It is filled by a quantum precomputation of time O*(1.9136^n), with each entry measured and written classically. Without random access memory the method gives no speedup.
+- The table has Σ_{j ≤ n/4} C(n, j) ≤ 1.7548^n entries, each a value and a block. It is filled by a quantum precomputation of time O*(1.9136^n), with each entry measured and written classically. Without random access memory the method gives no speedup.
 - The integer bound implied by [4] is for values of b bits and is an expected time bound. For real values the classical comparison is O(3^n).
 
 ## Checks
