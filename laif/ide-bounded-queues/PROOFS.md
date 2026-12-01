@@ -447,8 +447,9 @@ G(y) − G(x) ≤ r (y − x) + C for all x ≤ y, holds volume at most B at all
 3. (Series) A chain of blocks H_1, …, H_k (as in Section 8.2) whose blocks are all window-stable at r is
    window-stable at r.
 4. (Fans) Let H consist of m internally disjoint paths π_1, …, π_m from a, where π_i ends at a node w(i), together
-   with networks R_1, …, R_k, where R_j runs from w_j to b and R_1, …, R_k are pairwise disjoint except for b, and
-   meet the paths only at their end nodes (a path may also end at b). Let c_i be the bottleneck of π_i,
+   with networks R_1, …, R_k, where R_j runs from w_j to b, the R_j are pairwise disjoint except for b, a lies in
+   no R_j, every path ends at some w_j or at b (w(i) ∈ {w_1, …, w_k, b}), and paths and networks R_j share no
+   nodes other than these end nodes. Let c_i be the bottleneck of π_i,
    κ_j := Σ_{i : w(i) = w_j} c_i, and let R_j be window-stable at κ_j with minimum w_j-b cut at least κ_j. Then the
    minimum a-b cut of H is Σ_i c_i, and H is window-stable at every r ≤ Σ_i c_i.
 

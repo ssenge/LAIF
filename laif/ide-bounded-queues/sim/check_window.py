@@ -1,6 +1,6 @@
 """Theorem 3b (PROOFS.md, Section 8.3): parallel paths whose inflow obeys only the window bound
-G(b) - G(a) <= kappa (b - a) + C. Exact simulations with on/off inflow at rate gbar, switched on only while the window
-bound allows it and a state rule holds (unique active first edge, coin flip, or small source label). Asserts at every
+G(b) - G(a) <= kappa (b - a) + C. Exact simulations with on/off inflow at the largest rate up to gbar that the window
+bound allows, switched on only while a state rule holds (unique active first edge, coin flip, or small source label). Asserts at every
 sample time b the steps of Lemma Y and the final bound B3b:
 (F) a path that idles in (b - dt, b] has Psi_j(b) <= K0 + gbar dt;
 (Y1) for every threshold K with I = {i : Psi_i(b) > K} nonempty, tau = max_{i in I} theta_i and no path of I
@@ -63,8 +63,8 @@ def run(paths, kappa, gbar, C, rule, T, dt):
     checks = 0
     while th < T:
         lab = S.labels()
-        on = G + gbar * dt - kappa * (th + dt) <= low + C and rule(S, lab, [ix[0] for ix in idx])
-        S.u["s"] = gbar if on else F(0)
+        rate = min(gbar, kappa + (low + C - (G - kappa * th)) / dt)  # largest rate the window bound allows
+        S.u["s"] = rate if rate > 0 and rule(S, lab, [ix[0] for ix in idx]) else F(0)
         idle = []
         for j in range(m):  # exit rate in (th, th+dt] is the queue-leaving rate of the last edge tau earlier
             i = idx[j][-1]; tau_l = S.E[i][2]; h = S.hist[i]; lo, hi = th - tau_l, th + dt - tau_l
@@ -101,14 +101,14 @@ def run(paths, kappa, gbar, C, rule, T, dt):
                 checks += 1
             for j in range(m):
                 assert Psi[istar] <= nubar * (Tp[j] + Psi[j] / c[j] + (th - tau)) + Pp[istar], "Y2"
-    assert peak <= B3b
-    return peak, B3b, checks
+    assert peak <= B3b, (peak, B3b)
+    return peak, B3b, checks, G > 0
 
 
 if __name__ == "__main__":
     seed, N, T = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     rng = random.Random(seed)
-    tot = 0
+    tot, nfed, nruns = 0, 0, 0
     for it in range(N):
         kappa = rng.randint(2, 4)
         parts = sorted(rng.sample(range(1, kappa), rng.randint(1, min(2, kappa - 1))))
@@ -117,7 +117,8 @@ if __name__ == "__main__":
         gbar = kappa * rng.choice([F(3, 2), 2, 3])
         C = F(rng.randint(0, 4))
         for name, rule in rules(rng).items():
-            pk, B, n = run(paths, kappa, gbar, C, rule, T, F(1, 4))
-            tot += n
+            pk, B, n, fed = run(paths, kappa, gbar, C, rule, T, F(1, 4))
+            tot += n; nfed += fed; nruns += 1
             print(it, name, len(paths), "peak %.2f" % pk, "B3b %.3g" % B, "checks", n, flush=True)
-    print("all asserts passed; Y1 checks:", tot)
+    assert 3 * nfed >= 2 * nruns   # the unique-edge rule never switches on when two first edges tie from the start
+    print("all asserts passed; Y1 checks:", tot, "; runs with inflow:", nfed, "of", nruns)

@@ -51,14 +51,17 @@ minimum cut κ. The proof extends Theorems 1 and 3 to inflows that stay within a
 **Theorem 3b (parallel paths with pausing inflow).** On a network of parallel paths with minimum cut κ, let the
 inflow at the source have a bounded rate and satisfy only G(b) − G(a) ≤ κ(b − a) + C over every window, so that it
 may pause for arbitrarily long. Then every IDE flow from the empty network holds at most an explicit constant
-B3b(m, τ, ν, C) at all times. The proof works at times of record volume and does not need the bound of the volume
+B3b(m, τ, ν, ḡ, C) at all times, where ḡ bounds the inflow rate. The proof works at times of record volume and does not need the bound of the volume
 by the source label used for Theorem 3; with constant inflow κ it gives a second proof of Theorem 3.
 
-**Theorem 5 (fans at the minimum cut).** Call a network window-stable if every inflow with the window bound of
-Theorem 3b leads to bounded volume. Networks of parallel paths and networks with a larger minimum cut are
-window-stable, and so are series compositions of window-stable networks and *fans*: m internally disjoint paths
-from the source whose end nodes w_1, …, w_k are each followed by a window-stable network R_j to the sink (disjoint
-except at the sink) with minimum cut at least the sum κ_j of the bottlenecks of the paths ending at w_j. The
+**Theorem 5 (fans at the minimum cut).** Call a network window-stable at rate r if for every bound ḡ on the inflow
+rate and every C there is one constant that bounds the volume of every IDE flow from the empty network whose inflow
+satisfies G(b) − G(a) ≤ r(b − a) + C over every window. Networks of parallel paths with minimum cut at least r and
+networks with minimum cut above r are window-stable at rate r, and so are series compositions of networks that are
+window-stable at rate r, and *fans*: m internally disjoint paths from the source whose end nodes w_1, …, w_k are
+each followed by a network R_j to the sink (disjoint except at the sink) that has minimum cut at least the sum κ_j
+of the bottlenecks of the paths ending at w_j and is window-stable at rate κ_j; a fan is window-stable at every
+rate up to the sum of the bottlenecks of its paths. The
 construction may be applied recursively. If u = κ, every IDE flow on such a network has bounded volume. The paths
 feed each R_j at a rate of at most κ_j, so R_j stays bounded and only shifts the labels the source sees by a bounded
 amount, which the proof of Theorem 3b absorbs.
@@ -110,12 +113,14 @@ non-negative function that starts at 0 and never increases while positive. Full 
   every block with minimum cut κ (`python check_chain.py 1 300 400`; the largest ratio of block volume to bound is
   0.33, and the peak volume on [200, 400] is at most 1.4% above that on [0, 200]).
 - `sim/check_window.py` asserts every step of the proof of Theorem 3b on exact simulations of 2 and 3 parallel paths
-  whose inflow switches on and off while respecting the window bound (by a coin flip, only when a single first edge
-  is active, or only when the source label is small) (`python check_window.py 11 8 400`).
+  whose inflow is on at the largest rate up to ḡ that the window bound allows, and switches on by a coin flip, only
+  when a single first edge is active, or only when the source label is small (`python check_window.py 11 8 400`;
+  38445 instances of the drain inequality of Lemma Y).
 - `sim/check_fan.py` simulates 300 random fans exactly from the empty network with u = κ (2 to 4 paths, one or two
   groups, each followed by a chain of one or two blocks) and asserts at every phase boundary the label decomposition
-  of each block after a group, the bound κ_j on the rate into w_j, and the bounds of Theorem 3b and Theorem 5
-  (`python check_fan.py 1 300 400`; the largest ratio of volume to bound is 0.33).
+  of each block after a group, the bound κ_j on the rate into w_j, the bound B3b(Λ) on the volume of the paths with Λ
+  the largest observed label of a w_j, and B3b for every tight block after a group (`python check_fan.py 1 300 400`;
+  the largest ratio of volume to bound is 0.33). The blocks after a group are parallel-path networks.
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
   Theorems 1 to 5 are written proofs.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
