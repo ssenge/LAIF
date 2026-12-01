@@ -1,4 +1,4 @@
-"""Rigorous lower bound on the continuum value V(1,0) (README, Theorem 3) by a piecewise-linear calibration.
+"""Rigorous lower bound on the continuum value V(1,0) (README, independent check of Theorem 3) by a piecewise-linear calibration.
 Unit box system: |p'| <= 2r, |s'| <= 2r, r^2 = R = 1 - p^2 - (K-1)s^2, start (1,0), target s = p (paths stay in 0 <= s <= p).
 Triangulation of {0 <= s <= p <= 1} with rational nodes (the line s = p is made of edges). W piecewise linear;
 if on every triangle T meeting {R >= 0}: (|W_p| + |W_s|) * 2 sqrt(Rmax(T)) <= 1, and W <= 0 on the line s = p,

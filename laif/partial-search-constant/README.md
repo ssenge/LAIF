@@ -1,4 +1,4 @@
-# Partial quantum search: an upper bound on the saved queries for every algorithm
+# Partial quantum search: the optimal saving of exact algorithms
 
 2 Dec 2026
 
@@ -13,9 +13,9 @@ Here the algorithm is arbitrary: any number of workspace qubits, adaptive unitar
 | Quantity | Previous best bound | This folder |
 |---|---|---|
 | Saved queries (π/4)√N − T of partial search, every K | at most (π/4)√b + o(√N) for error O(N^{−1/4}) [1] | at most c_0(K)√b + O(1) for exact algorithms and c_0(K)√b + O(√(δN)) for error δ, c_0(K) = (√K/2) arcsin(1/√K) ≤ 0.5554 (Theorem 1) |
-| Saved queries of exact algorithms, K = 2, 3, 4, 8 | at most (π/4)√b + o(√N), implied by [1] | at most c_K√b + (√K/2) b^{1/4}√(1 + b^{−1/2}) for every b, c_K = 0.3368, 0.3529, 0.3449, 0.3666 (Theorem 3); the algorithm of [1, 2] saves c_GRK√b + o(√b) |
+| Saved queries of exact algorithms, every K | at most (π/4)√b + o(√N), implied by [1]; the algorithm of [1, 2] saves c_GRK√b + o(√b) | **at most c_GRK(K)√b + (√K/2) b^{1/4}√(1 + b^{−1/2})** for every b (Theorem 3) |
 
-For K = 4, every exact algorithm saves at most 0.3449√b + O(b^{1/4}) queries, and the algorithm of [1, 2] saves 0.3398√b.
+So no exact algorithm saves more than the constant c_GRK(K) of [1, 2], for any K and any strategy.
 
 ## Notation
 
@@ -39,31 +39,43 @@ Unitaries of the algorithm act on the workspace only and leave p, s, r unchanged
 
 For K = N this is the familiar bound for exact search of one marked item.
 
-**Continuum problem.** Call a path (p(τ), s(τ)) with 0 ≤ s ≤ p admissible if |p'|, |s'| ≤ 2√(1 − p² − (K − 1)s²). Let V_K(p_0) be the least time in which an admissible path from (p_0, 0) reaches the line s = p, and V_K = V_K(1). The global Grover step moves along s = 0 and shows V_K ≤ arccos(p_0)/2 + V_K(p_0). The algorithm of [1, 2] corresponds to an admissible path of time τ_GRK = π/4 − c_GRK(K)/√K, so V_K ≤ τ_GRK.
+**Continuum problem.** Call an absolutely continuous path (p(τ), s(τ)) with 0 ≤ s ≤ p and p² + (K − 1)s² < 1 for τ > 0 admissible if |p'|, |s'| ≤ 2√(1 − p² − (K − 1)s²). Let V_K(p_0) be the least time in which an admissible path from (p_0, 0) reaches the line s = p, and V_K = V_K(1). The global Grover step moves along s = 0 and shows V_K ≤ arccos(p_0)/2 + V_K(p_0). The algorithm of [1, 2] corresponds to an admissible path of time τ_GRK = π/4 − c_GRK(K)/√K, so V_K ≤ τ_GRK.
 
 **Theorem 2 (every N = Kb).** Every exact partial-search algorithm makes T ≥ √N V_K − (√N/2)√(e + e²) queries, e = b^{−1/2}. Equivalently T ≥ (π/4)√N − c√b − (√K/2) b^{1/4} √(1 + b^{−1/2}) for every c with V_K ≥ π/4 − c/√K.
 
 *Proof.* With r = √(1 − p² − (K − 1)s²), g is a concave function of (p, s), and with e = b^{−1/2}, g ≤ e√(1 − r²) + r ≤ √(r² + e + e²) = √(ρ² − p² − (K − 1)s²), where ρ² = 1 + e + e². Interpolate (p_t, s_t) linearly between queries, with τ = t/√N. By Lemma A (b) at both ends of a step and concavity, the interpolated path satisfies |p'|, |s'| ≤ 2√(ρ² − p² − (K − 1)s²). Dividing p and s by ρ gives an admissible path from (1/ρ, 0) that reaches s = p by time T/√N (Lemma B). So T/√N ≥ V_K(1/ρ) ≥ V_K − arccos(1/ρ)/2 ≥ V_K − √(ρ² − 1)/2. ∎
 
-**Theorem 3 (computer-assisted).** V_K ≥ 0.547270, 0.581704, 0.612969, 0.655794 for K = 2, 3, 4, 8. Hence every exact algorithm makes T ≥ (π/4)√N − c_K√b − (√K/2) b^{1/4} √(1 + b^{−1/2}) queries for every b, with c_K = 0.3368, 0.3529, 0.3449, 0.3666.
+**Theorem 3 (every K ≥ 2).** V_K = τ_GRK. Hence every exact partial-search algorithm makes T ≥ (π/4)√N − c_GRK(K)√b − (√K/2) b^{1/4} √(1 + b^{−1/2}) queries, for every N = Kb.
 
-*Proof.* Let W be continuous and piecewise linear on a triangulation of {0 ≤ s ≤ p ≤ 1} whose edges include the line s = p, with W ≤ 0 on s = p and, on every triangle T, (|W_p| + |W_s|) · 2√(R_max(T)) ≤ 1, where R_max(T) = 1 − p_min² − (K − 1)s_min² bounds 1 − p² − (K − 1)s² on T. Along every admissible path, dW/dτ ≥ −1, so the path needs time at least W(1, 0). The program `sim/lpcal.py` maximizes W(1, 0) by a linear program on a rational mesh (uniform with width 1/n, refined near p = 1), shrinks the solution slightly and checks every constraint in exact rational arithmetic. The mesh is n = 100 for K = 2, 3, 8 and n = 400 for K = 4. Then c_K = √K (π/4 − V_K), rounded up; the lower bounds on V_K are rounded down. ∎
+*Proof.* Change coordinates to u = √((K − 1)/K)(p − s) and w = √((K − 1)/K)(p + s), and set c = (K − 2)/K, V² = 1 − c² − u² − w² + 2cuw and f = 1/V. Then V = 2√(K − 1) r/K with r² = 1 − p² − (K − 1)s², and the speed limit |p'|, |s'| ≤ 2r becomes exactly |u'| + |w'| ≤ 2√K V. So the time of a path is at least its cost ∫ f (|du| + |dw|) divided by 2√K. The domain is D = {0 ≤ u ≤ w, V > 0} (the wall u = w is s = 0), the target is u = 0, and the start (1, 0) is u = w = u_0 = √((K − 1)/K).
 
-**Numerical observation.** The value V_K equals τ_GRK to within the mesh error for every K tested, and a calibration built from the global-local-global path satisfies the required gradient bound on 40 × 40 grids for K = 2, 3, 4, 5, 6, 8, 16, 64 to a relative violation of at most 6·10⁻⁷ (`sim/calib.py`). The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_GRK = 0.3253, 0.3398, 0.3418, 0.3424.
+Two families of strategies reach the target from (u, w) ∈ D. Strategy G(w_1), for u ≤ w_1 ≤ min(w, m) with m = √(1 − c²), lowers w to w_1 and then u to 0. Strategy H(t), for 0 ≤ t ≤ min(u, m), lowers w to u, follows the wall u = w down to (t, t), and then lowers u to 0. On the wall, H is the global Grover step followed by the local one, as in [1, 2]. Every leg has a closed-form arcsin cost, since V² is a concave quadratic along each leg. Let W(u, w) be the least cost over both families. It is continuous on D: the parameter ranges vary continuously, except that for K > 4 the range of G shrinks to the single point m as u rises to m, and G(m) coincides with H(m). On the target W = 0.
+
+Three elementary facts drive the proof. (i) ∂_w V² = 2(cx − w) < 0 for x ≤ w, so f(x, ·) increases on [x, ∞) and so does L(u, w) = ∫_0^u f(x, w) dx in w ≥ u. (ii) For the cost F of G(w_1), with f_u = (u − cy)/V³ and f_y = (y − cu)/V³,
+F_u − f(u, w) = (1 + c) ∫_{w_1}^{w} (u − y)/V(u, y)³ dy ≤ 0 and F_u + f(u, w) = 2f(u, w_1) + (1 − c) ∫_{w_1}^{w} (u + y)/V(u, y)³ dy ≥ 0,
+so |F_u| ≤ f(u, w). (iii) The same identities with w_1 = u give |E_u| ≤ f(u, w) for the cost E of H(t). Fact (ii) says that a move in w is cheaper early, which is why the optimal path starts along the wall.
+
+From these, for every axis step from Y ∈ D to X = Y ± h e_u or Y ± h e_w in D, a strategy optimal at Y can be adapted at X (prepend the step, shorten the first leg, or keep the parameter) so that W(X) ≤ W(Y) + ∫_{[X, Y]} f. A continuous function whose upper Dini derivative along a segment is bounded in this way satisfies |W(X) − W(Y)| ≤ ∫_{[X, Y]} f on every axis segment in D. For Y, Z ∈ D one of the two corners (u_Y, w_Z), (u_Z, w_Y) lies in D, so W is locally Lipschitz, W∘γ is absolutely continuous along every admissible path γ, and (W∘γ)' ≥ −f (|u'| + |w'|) ≥ −2√K. So every admissible path from a point Y to the target takes time at least W(Y)/(2√K), and W(Y) is attained by a strategy.
+
+It remains to evaluate W at the start. On D, W(u, w) ≥ W(u, u) = Φ(u), the least cost of the family H on the wall, and Φ is continuous, so V_K ≥ Φ(u_0)/(2√K). Write the switch point as t = u_0 sin θ and k = (K − 2)/2. Then Φ(u_0) = √K π/2 − max_θ J(θ) with J = √K θ − arcsin σ − arcsin(kσ) and σ = sin θ/√(1 + (K − 1)cos² θ). With x = cos² θ, the sign of J' is the sign of (K − 1)² x[(1 − k²) + (K²/4)x] − k²K, which increases in x on the admissible range, so J has a single maximum, at tan θ = √(3K − 4)/(K − 2) = tan(2η_K/√K). There cos(arcsin σ + arcsin kσ) = (K − 2)/(2(K − 1)) = cos 2α_K, so max J = 2(η_K − α_K) = 2c_GRK and Φ(u_0)/(2√K) = π/4 − c_GRK/√K = τ_GRK. With V_K ≤ τ_GRK this gives V_K = τ_GRK, and Theorem 2 gives the bound. ∎
+
+`sim/analytic.py` checks the closed forms, facts (ii) and (iii) at random points, and the step inequality at numerically minimized W, for several K. An independent, computer-assisted lower bound on V_K from an exact linear-programming certificate (`sim/lpcal.py`) agrees: for example V_4 ≥ 0.612969 against τ_GRK = 0.615479.
+
+**Numerical observation.** The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_GRK = 0.3253, 0.3398, 0.3418, 0.3424, so exact algorithms appear to reach the constant c_GRK.
 
 ## Scope
 
-- Theorems 1 and 2 have written proofs; `sim/lemma_a.py` checks Lemma A on random instances with workspace. Theorem 3 rests on an exact rational check of a linear-programming certificate, for K = 2, 3, 4, 8 only.
+- Theorems 1 to 3 have written proofs; `sim/lemma_a.py` checks Lemma A on random instances with workspace, and `sim/analytic.py` checks the facts used in Theorem 3.
 - Theorems 2 and 3 are for exact (zero-error) algorithms; for algorithms with error, Theorem 1 (b) applies. Fractional-phase queries and query counts that depend on the input are not covered.
-- That the constant of [1, 2] is optimal for every algorithm, c\*(K) = c_GRK(K), is supported numerically only.
+- A matching exact algorithm with saving c_GRK√b − o(√b) is supported numerically; the algorithm of [1, 2] reaches this saving with error o(1).
 - The error term of Theorems 2 and 3 grows like b^{1/4}; Theorem 1 has an O(1) error.
 
 ## Files
 
 - `sim/lemma_a.py`: Lemma A on 300 random instances.
 - `sim/bound.py`: the bounds of Theorems 1 and 2 against the exact optimum of the symmetric program and against the algorithm of [1, 2].
-- `sim/lpcal.py K n [grade]`: the certificate of Theorem 3 (`lpcal.py 4 400 800` takes about 20 minutes and 2 GB; `lpcal.py 2 100 200` a few seconds).
-- `sim/calib.py K [grid]`: the numerical calibration check.
+- `sim/analytic.py`: the closed-form leg costs, facts (ii) and (iii), and the step inequality of Theorem 3.
+- `sim/lpcal.py K n [grade]`: the independent linear-programming certificate (`lpcal.py 4 400 800` takes about 20 minutes and 2 GB; `lpcal.py 2 100 200` a few seconds).
 - `sim/psym.py`, `sim/scan.py`: the symmetry-reduced semidefinite program of exact partial search and its savings constant.
 
 ## References
