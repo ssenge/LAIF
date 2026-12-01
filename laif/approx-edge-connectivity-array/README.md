@@ -7,6 +7,7 @@ Written 1 Dec 2026.
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm 1 | (1 ± ε)-approximation of λ, simple graphs | Õ(√(mn)/ε) by quantum cut sparsification [3]; λ exactly in Õ(√(mn)) [2] and in O(n(λ+1)^{3/2} log n) [5] | O(n ε^{−2} log⁵ n + n ε^{−3} log^{5/2} n) queries | Claim; counting inequalities in Lean |
+| Thm 3 | (1 ± ε)-approximation of the weight λ of a minimum cut, weights in {1, …, τ} | Õ(√(mn)/ε) [3]; exactly in Õ(√(mnτ)) [2] | O(n√τ ε^{−2} log⁵ n + n ε^{−3} log^{11/2} n) queries | Claim |
 | Thm 2 | lower bound for the (1 ± ε)-approximation of λ | Ω(n) from connectivity [1] | Ω(n/(ε√L)) on simple graphs with λ ∈ [L, 4L], 2/ε ≤ L ≤ n/16; Ω(n/√ε) for ε ≥ 32/n | Claim |
 
 With the Ω(n) lower bound for connectivity [1], which any approximation of λ decides, the approximate edge connectivity of a simple graph is Θ̃(n) queries for constant ε. Computing λ exactly needs Ω(n^{3/2}) queries on dense graphs [4, 6], so on dense simple graphs approximation is cheaper than exact computation by a factor of about √n. The question whether a minimum cut of an unweighted graph can be approximated with fewer than √(mn) queries is Open Problem 3 of [2].
@@ -61,6 +62,41 @@ Let N = t². The weight w lies farther from N/2 than w + Δ. By [13, Theorem 1.1
 
 Up to logarithmic factors, a factor of at most ε^{−3/2} remains between Theorems 1 and 2 when δ ≥ k₀, and at most ε^{−5/2} otherwise.
 
+## Weighted graphs
+
+Now G is a simple graph in which each edge has an integer weight in {1, …, τ}, and an array entry returns the neighbour and the weight. Write w(v) for the weighted degree of v, δ_w = min_v w(v), and λ for the weight of a minimum cut.
+
+**Theorem 3.** With bounded error, a (1 ± ε)-approximation of λ takes O(n√τ ε^{−2} log⁵ n + n ε^{−3} log^{11/2} n) queries.
+
+This is fewer than the Õ(√(mn)/ε) of [3] when m is larger than about nτ/ε², and it is below the Õ(√(mnτ)) of [2] for exact computation.
+
+The algorithm is the one of Theorem 1, with three changes.
+
+1. **Weighted degrees.** Amplitude estimation of the mean of w_j/τ over the array of v gives w(v) within 1 ± ε with O(√τ/ε · log n) queries [14], since w(v) ≥ deg(v). The minimum of these is δ̃_w ∈ (1 ± ε)δ_w, and it replaces δ, also in the cap of the stages. The exact branch is dropped.
+2. **Weighted 2-out.** Each vertex picks two neighbours independently, each with probability proportional to the weight of its edge. A pick is rejection sampling (a uniform entry j, accepted with probability w_j/τ, which succeeds with probability w(v)/(τ deg(v)) ≥ 1/τ) under amplitude amplification, so it takes O(√τ) expected queries [10].
+3. **Sampling.** G′ is treated as a multigraph with w_e copies of each edge e, and each copy is kept with probability p. An entry is a solution of a search if its edge has a kept copy that is in no earlier forest. A forest uses one copy of each of its edges.
+
+**Lemma 3 (weighted 2-out).**
+
+(a) Fix a non-singleton minimum cut (S, V ∖ S). It survives the contraction with probability at least 4^{−4}.
+
+(b) If δ_w ≥ τ, the contraction has O(nτ/δ_w) vertices with high probability.
+
+*Proof.* (a) Let c_v be the weight of the edges from v to the other side. If c_v > w(v)/2 for some v ∈ S, then S ∖ {v} is non-empty and has cut weight λ − c_v + (w(v) − c_v) < λ, a contradiction. The same holds on the other side. So x_v = c_v/w(v) ≤ 1/2 for every v, and Σ_v x_v ≤ 2λ/δ_w ≤ 2. All picks stay on their own side with probability Π_v (1 − x_v)² ≥ Π_v 4^{−2x_v} ≥ 4^{−4}, using 1 − x ≥ 4^{−x} on [0, 1/2].
+
+(b) The proof of [7, Lemma 2.5] uses only one property of a pick: it lands in a fixed set of x − 1 vertices with probability at most (x − 1)/δ. For weighted picks this probability is at most τ(x − 1)/δ_w. So the same proof applies with δ_w/τ in place of δ. ∎
+
+*Proof of Theorem 3.* Correctness is as for Theorem 1. Lemma 3(a) replaces (C), and (K) applies to the multigraph G′.
+
+For the cost, kept copies per edge are at most b = 2pτ + 4 ln n with high probability, by a Chernoff bound. Let C be a component, D_C the number of entries in the arrays of C₀, and c(C) the weight of its cut in G′. Since G is simple and weights are at least 1, D_C ≤ |C₀|² + c(C).
+
+- **Fresh case.** If the used copies are at most half of the s_C ≥ (1 − ε)p c(C) kept copies that leave C, then at least p c(C)/(3b) entries are solutions. Hence D_C/r ≤ 3b|C₀|²/(p c(C)) + 3b/p. Also b/(p c(C)) ≤ 2τ/λ′ + 1, as p c(C) ≥ pλ′ ≥ k₀/2. So the search costs O(|C₀|√τ + √τ + √(log n/p)).
+- **Exhausted case.** Otherwise c(C) ≤ 3u_C/p, as before, and the search costs O((|C₀| + √(u_C/p)) log n).
+
+Now 1/p ≤ max{1, 4δ_w/k₀}. If δ_w ≥ τ, then N′ = O(nτ/δ_w) by Lemma 3(b), and N′√(δ_w/k₀) · √(log n) = O(n√τ). Otherwise N′ ≤ n and δ_w < τ, with the same bound. With Cauchy-Schwarz for Σ√(u_C/p) as in Theorem 1, a phase costs O((n√τ + n√k) log n).
+
+Multiplying by k forests, O(log n) phases, O(log n) stages and O(log n) repetitions gives the bound. The degrees take O(n√τ ε^{−1} log n), and the picks take O(n√τ log n). ∎
+
 ## Lean
 
 The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
@@ -74,7 +110,7 @@ The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 
 `lean/SmallCut/Certificate.lean` is the module of the same name from `laif/small-cuts-array-queries`, which supplies the sum of square roots used here.
 
-**Not formalized:** Theorem 2, the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
+**Not formalized:** Theorems 2 and 3, Lemma 3, the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
 
 ## Scripts
 
@@ -87,6 +123,14 @@ The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 - `lowdeg`: a dense clique with attached vertices of degree √n.
 
 It uses the constant k₀ = ln n/ε² and k = 2k₀, smaller than in the proof. It charges each search √(D/max(r, 1)) and asserts that the estimate lies within 1 ± 2ε of λ. It reports the cost divided by n · k · stages · log₂ n, which stays at most 0.11 on these families. The output is in `sim/out_approx_cut.txt`.
+
+`sim/approx_cut_w.py` runs the weighted variant with τ ∈ {4, 16} on three families, with n up to 160:
+
+- a ring of cliques with random weights;
+- two halves, each with a heavy perfect matching and light random edges;
+- two weighted cliques joined by heavy edges.
+
+It asserts the estimate within 1 ± 2ε. It reports the number N′ of super-vertices, which stays below nτ/δ_w, and the cost divided by n√τ · k · stages · log₂ n, which stays below 0.08. The output is in `sim/out_approx_cut_w.txt`.
 
 ## Use of AI
 
@@ -119,3 +163,5 @@ Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approa
 [12] R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf. Quantum lower bounds by polynomials. Journal of the ACM 48(4), 2001. arXiv:quant-ph/9802049.
 
 [13] A. Nayak, F. Wu. The quantum query complexity of approximating the median and related statistics. STOC 1999. arXiv:quant-ph/9804066.
+
+[14] G. Brassard, P. Høyer, M. Mosca, A. Tapp. Quantum amplitude amplification and estimation. Contemporary Mathematics 305, 2002. arXiv:quant-ph/0005055.

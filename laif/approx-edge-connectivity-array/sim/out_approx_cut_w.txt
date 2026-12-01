@@ -1,0 +1,13 @@
+heavymatch n 80 tau 4 lam 8 delta_w 8 N1 1 n*tau/delta_w 40.0 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.013
+heavymatch n 160 tau 4 lam 5 delta_w 5 N1 1 n*tau/delta_w 128.0 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.013
+heavymatch n 80 tau 16 lam 8 delta_w 20 N1 5 n*tau/delta_w 64.0 est/lam 1.125 cost/(n sqrt(tau) k stages log n) 0.041
+heavymatch n 160 tau 16 lam 6 delta_w 17 N1 6 n*tau/delta_w 150.6 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.027
+ringw n 80 tau 4 lam 6 delta_w 15 N1 3 n*tau/delta_w 21.3 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.072
+ringw n 160 tau 4 lam 6 delta_w 34 N1 6 n*tau/delta_w 18.8 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.072
+ringw n 80 tau 16 lam 6 delta_w 46 N1 7 n*tau/delta_w 27.8 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.053
+ringw n 160 tau 16 lam 6 delta_w 103 N1 7 n*tau/delta_w 24.9 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.046
+twoclw n 80 tau 4 lam 16 delta_w 82 N1 2 n*tau/delta_w 3.9 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.029
+twoclw n 160 tau 4 lam 16 delta_w 175 N1 2 n*tau/delta_w 3.7 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.059
+twoclw n 80 tau 16 lam 64 delta_w 276 N1 2 n*tau/delta_w 4.6 est/lam 0.799 cost/(n sqrt(tau) k stages log n) 0.013
+twoclw n 160 tau 16 lam 64 delta_w 571 N1 2 n*tau/delta_w 4.5 est/lam 0.690 cost/(n sqrt(tau) k stages log n) 0.017
+twoclw n 80 tau 16 lam 64 delta_w 276 N1 2 n*tau/delta_w 4.6 est/lam 1.000 cost/(n sqrt(tau) k stages log n) 0.038
