@@ -96,6 +96,17 @@ For example, at q = 0.9 and κ = 0.05 the exact value (1/k) ln(1/F*) is 2.09, 2.
 - *Why r ≫ k helps.* At error fraction s, noise adds about r[h₂(s + p(1 − 2s)) − h₂(s)] bits of entropy per step to the r copies (h₂ is the binary entropy), and k′ fresh qubits remove k′ bits. For large r the error weight settles at a typical fraction well below ½, where compression removes as much entropy as noise adds. A majority flip then needs a large deviation over one or several steps, and its cost grows with r. Writing κ = k′/r, a large-deviation computation (`sim/ldp.py`) gives an exponent per input qubit that increases as κ decreases: at κ = 0.01 it is about 0.28 at q = 0.5 and 6.1 at q = 0.9. These are estimates, not part of Proposition 1 or Theorem 2.
 - *What it means for the open problem.* α_q is the exact rate of the majority-vote repetition reservoir [1, Sec. III G]. The classical reservoirs here have a larger exponent, γ_q or more, so the question in [1] whether quantum codes can do better may be read relative to this larger classical exponent. The remaining factor (1 + q²)/(q(1 − q)) between the exponents is open.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks the scalar steps with only the standard axioms (`lean/axioms.txt`), for 0 < q < 1.
+
+- `alpha_le`, `gamma_ge`: α_q ≤ q²/(2(1 − q²)), so γ_q ≥ 2 ln 2 · α_q.
+- `ratio`: β_q ln 2/γ_q = (1 + q²)/(q(1 − q)).
+- `union_bias`, `bias_cond`, `depth_from_bias`: the union bound for both bits gives bias at least 1 − 2(t + 1)λ; this exceeds ε exactly when t + 1 < (1 − ε)/(2λ); and if every such t lies below W, then W ≥ ⌈(1 − ε)/(2λ)⌉ − 1 (Proposition 1).
+- Non-vacuity: `alpha_pos_half` shows that α_q > 0 at q = 1/2, and `depth_example` that the depth bound is 2 at (1 − ε)/(2λ) = 5/2.
+
+Not formalized: the reservoir and its random walk, the stationary distribution, the values of λ (computed exactly by the scripts) and Theorem 2.
+
 ## Check
 
 `sim/check.py` (about 10 minutes) checks:
