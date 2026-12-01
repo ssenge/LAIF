@@ -4,7 +4,7 @@
 
 ## Setting
 
-Quantum purity amplification [1] maps n copies of an unknown mixed state ρ on C^d to m copies of a chosen eigenvector ψ_k of ρ. The figure of merit is the worst case over the unitary orbit of a fixed spectrum p. The all-site utility is inf Tr[ψ_k^{⊗m} T(ρ^{⊗n})], over channels T from (C^d)^{⊗n} to (C^d)^{⊗m}. The one-site utility restricts the output to the symmetric subspace and scores one output copy. By symmetry the optimal channel is covariant. It acts separately on each Schur–Weyl sector, labelled by a Young diagram s with n boxes and at most d rows. In each sector the covariant channels form a simplex whose vertices are labelled by the admissible environment diagrams μ (s/μ a horizontal strip of m boxes, with the conventions of [1]). The rule of overhang removal [1, Def. 2] picks one vertex μ\* in every sector. In [1] it is proved asymptotically optimal, exactly optimal for depolarized inputs, and sector-wise optimal under row-gap conditions. For the eigenstate with the second largest eigenvalue it can fail. For the principal eigenstate (k = 1), exact optimality for every n is expected [1, Outlook].
+Quantum purity amplification [1] maps n copies of an unknown mixed state ρ on C^d to m copies of a chosen eigenvector ψ_k of ρ. The figure of merit is the worst case over the unitary orbit of a fixed spectrum p. The all-site utility is inf Tr[ψ_k^{⊗m} T(ρ^{⊗n})], over channels T from (C^d)^{⊗n} to (C^d)^{⊗m}. The one-site utility restricts the output to the symmetric subspace and scores one output copy. By symmetry the optimal channel is covariant. It acts separately on each Schur-Weyl sector, labelled by a Young diagram s with n boxes and at most d rows. In each sector the covariant channels form a simplex whose vertices are labelled by the admissible environment diagrams μ (s/μ a horizontal strip of m boxes, with the conventions of [1]). The rule of overhang removal [1, Def. 2] picks one vertex μ\* in every sector. In [1] it is proved asymptotically optimal, exactly optimal for depolarized inputs, and sector-wise optimal under row-gap conditions. For the eigenstate with the second largest eigenvalue it can fail. For the principal eigenstate (k = 1), exact optimality for every n is expected [1, Outlook].
 
 ## Results
 
@@ -23,7 +23,7 @@ with x the other eigenvalues, ν running over the diagrams interlacing s with d 
 
 *Proof.* The utility is linear on the simplex of each sector and a covariant channel scores the same at every point of the orbit, so it suffices to compare vertices at each spectrum. Substitute t = z_0 + x_1, x_i = z_i + x_{i+1}, x_{d−1} = z_{d−1}, which maps z ≥ 0 onto the ordered cone with p_1 maximal (the Schur polynomials are symmetric in x, so the order of x is no restriction). For every pair (s, μ ≠ μ\*) in the ranges, every coefficient of N_{μ\*} − N_μ in z is a nonnegative rational, computed exactly (`sim/cert_all.py`, `sim/cert_one.py`). This covers 13,123 all-site and 4,493 one-site pairs. ∎
 
-**Checks of the formulas.** The product formula for α_ν agrees with an orthonormal Gelfand–Tsetlin construction to 3·10⁻¹⁵ (`sim/alpha_fit.py`), with SU(2) Clebsch–Gordan coefficients for d = 2 (`sim/d2check.py`), and with a channel built directly in tensor space for d = 3, n ≤ 4, m ≤ 3, all μ, both utilities (`sim/brute_force.py`). The same code reproduces the failure window of [1] for the second eigenstate, from l = 5(7 − √7)/42 at spectrum (1 − l, 4l/5, l/5) (`sim/k2check.py`); there the certificate fails, as it should.
+**Checks of the formulas.** The product formula for α_ν agrees with an orthonormal Gelfand-Tsetlin construction to 3·10⁻¹⁵ (`sim/alpha_fit.py`), with SU(2) Clebsch-Gordan coefficients for d = 2 (`sim/d2check.py`), and with a channel built directly in tensor space for d = 3, n ≤ 4, m ≤ 3, all μ, both utilities (`sim/brute_force.py`). The same code reproduces the failure window of [1] for the second eigenstate, from l = 5(7 − √7)/42 at spectrum (1 − l, 4l/5, l/5) (`sim/k2check.py`); there the certificate fails, as it should.
 
 **Theorem 2 (every n and d).** Let k = 1 and let p_1 be maximal. (a) For m = 1, in every sector, f_{μ\*} ≥ f_{s−e_d}. (b) For the all-site utility and every m, in every sector with s_1 − s_2 ≥ m (where μ\* = s − m e_1), f_{μ\*} ≥ f_{s−m e_d}.
 
@@ -39,7 +39,7 @@ For d = 2 and m = 1, Theorem 2 covers every sector, as does [1]. For d = 3 and m
 
 ## Files
 
-- `sim/qpa.py`: Gelfand–Tsetlin construction of the covariant channels and their sector utilities.
+- `sim/qpa.py`: Gelfand-Tsetlin construction of the covariant channels and their sector utilities.
 - `sim/cert_all.py d nmax m1,m2,...`: certificates of Theorem 1, all-site (for example `cert_all.py 3 18 1,2,3,4,5,6`).
 - `sim/cert_one.py d nmax m1,m2,...`: certificates of Theorem 1, one-site, with the closed-form weights.
 - `sim/alpha_fit.py`, `sim/d2check.py`, `sim/brute_force.py`, `sim/k2check.py`: the checks of the formulas.
