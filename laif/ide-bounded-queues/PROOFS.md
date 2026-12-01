@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 6 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 6 and Proposition 7 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -550,3 +550,35 @@ paths [capacity 1] and [capacity 2, capacity 1] from w to t, with u = κ = 3. Th
 below the capacity 3 of the edge before it, so it is not a fan, but it is a free tree, and its volume is bounded.
 `sim/check_tree.py` simulates this network and random free trees of depth up to 3 exactly from the empty network and
 asserts that inner segments never queue, the chain inequality (T3), the inequality of (Y2) and the bound B_T.
+
+## 11. Proposition 7: no steady or periodic state below the minimum cut
+
+Theorem 4.5 of [2] gives a network with u = κ on which the IDE flow never reaches a periodic state (queue lengths
+q_e(θ + kp) = q_e(θ) for all θ after some time). Theorem 1 bounds the queues when u < κ; they still need not settle.
+
+**Proposition 7.** On the network of [2, Theorem 4.5] (edges sv, sw with (τ, ν) = (1, 2) and vt, wx, xt with
+(1, 1); κ = 2), consider the IDE flow computed by water-filling at the nodes, which in these instances never has a free
+choice of the split.
+
+1. For u = 3/2 the flow is periodic with period 4 from time 3 on, with non-constant queues, so it never reaches a
+   steady state, although a steady state exists (flow 1 on s, v, t and 1/2 on s, w, x, t with no queues).
+2. For u = 9/5 the flow never reaches a periodic state. Its queues converge to a periodic orbit of length 18/5, and
+   the distance to it shrinks by the factor 4/9 per cycle.
+
+*Proof (computer-assisted, exact arithmetic).* 1. The exact simulation shows that the queues and edge inflow rates of
+the 6 phases in [3, 7) repeat in [7, 11). All transit times are 1 < 4, so the state at time 7 (queues and the inflow
+of the last time unit on every edge) equals that at time 3, and the flow is periodic from time 3 on.
+
+2. Let cycle k start when the edge sv is switched on for the k-th time. The exact simulation reaches the start of
+cycle 3. Write the state at a cycle start (queues and, relative to the start, the times and rates of the recent edge
+outflow pieces) as an affine function S(ε) through the states of cycles 3 and 4, with S(1) the state of cycle 3 and
+S(4/9) that of cycle 4. The simulator of `sim/ide_sim.py` is run for one cycle from S(ε) with numbers a + bε, for all
+ε ∈ (0, 1] at once: every comparison it makes, including all IDE conditions it asserts, must have the same outcome
+on the whole interval (an affine function has constant sign on (0, 1] if it does at the ends), and no product or
+quotient of two ε-dependent numbers occurs. The cycle has 9 phases, length 18/5 − (1792/295245) ε, and ends in
+S(4ε/9). By induction the start of cycle 3 + j is S((4/9)^j) for all j. In every phase of the cycle q_vt is below
+52/25, and its value at one phase boundary is 52/25 − cε with c > 0. So sup_{θ ≥ θ̃} q_vt(θ) = 52/25 is not attained
+for any θ̃. A periodic continuous function attains its supremum, so no periodic state is reached. ∎
+
+`sim/check_aperiodic.py` carries out both parts with asserts, including the absence of free choices in the
+water-filling.

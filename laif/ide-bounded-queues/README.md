@@ -73,6 +73,11 @@ paths, every IDE flow has volume at most an explicit constant, and Theorem 5 hol
 paths of a fan. This covers a block of minimum cut below the capacity of the edge before it, for example an edge of
 capacity 3 into two paths with minimum cut 2, beside a path of bottleneck 1, at u = 3.
 
+**Proposition 7 (no steady state below the minimum cut).** Bounded queues do not mean that the flow settles. On the
+network of [2] with u = 3/2 < κ = 2 the IDE flow (computed by water-filling, which has no free choice there) becomes periodic with period 4 and never reaches a steady state, and
+with u = 9/5 it never even becomes periodic: its queues converge to a periodic orbit of length 18/5, getting closer
+by the factor 4/9 per cycle. In [2] the absence of a periodic state is shown for u = κ.
+
 The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
 ## Proof sketch
@@ -131,16 +136,18 @@ non-negative function that starts at 0 and never increases while positive. Full 
 - `sim/check_tree.py` simulates the example of Theorem 6 and random free trees of depth up to 3 exactly from the
   empty network and asserts that the paths before a branching node never queue, the chain inequality of the proof,
   the inequality that bounds the last-fed path, and the bound of Theorem 6 (`python check_tree.py 1 40 300 3`).
+- `sim/check_aperiodic.py` proves Proposition 7 by exact computation. One cycle of the flow at u = 9/5 is simulated in
+  arithmetic that is affine in a parameter ε, for all ε in (0, 1] at once, and shown to map the state S(ε) to S(4ε/9).
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 6 are written proofs.
+  Theorems 1 to 6 are written proofs; Proposition 7 is computer-assisted.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b and Lemma W).
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b and Lemma W) and of Proposition 7.
 - `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
-- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py` (Python 3, networkx).
+- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py`, `sim/check_aperiodic.py` (Python 3, networkx).
 
 ## References
 
