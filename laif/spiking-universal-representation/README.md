@@ -12,7 +12,7 @@ possible up to constant factors in a wide range of r.
 |---|---|---|---|
 | Neurons for all r-sparse m-Markovian functions of d spike trains | O(d m² + r) [1, Thm 3.6] | O(d m² + m d log(2r) + √r) (Corollary 2) | Claim |
 | Non-zero weights for the same class | O(d m² r) [1, Thm 3.6] | O(d m² + r + m d √r + m² d² log(2r)) (Corollary 2) | Claim |
-| Neurons for a Boolean function with r ones on n inputs | O(n + r), four layers [1, Lemma 6.2] | at most 28√r + (3n + 1)(log₂ r + 1) + 4n + 5, six layers (Theorem 1) | Claim, checked by script |
+| Neurons for a Boolean function with r ones on n inputs | O(n + r), four layers [1, Lemma 6.2] | at most 28√r + (3n + 1)(log₂ r + 1) + 4n + 5, six layers (Theorem 1) | Claim, checked by script; Lemma C in Lean |
 | Lower bound on the weight budget s of the architecture, for r ≤ (2^d − 1)^(m/2) | r / (5 m d) [1, Thm 3.7] | r / 13, and more than √(2r/13) neurons at depth 3 or more (Proposition 3, using [1, Thm 6.5]) | Claim |
 
 In [1] the belief is stated that more intricate connectivity allows fewer neurons, and that the
@@ -168,6 +168,21 @@ run; for larger n a sample of ones, their one-bit neighbours and random vectors.
 
 The columns n + r and n r are the orders of the previous bounds without their constants.
 
+## Lean
+
+`lean/SpikeTable/Compare.lean` (Lean 4 with Mathlib) checks the arithmetic core of Theorem 1, with
+only the standard axioms (`lean/axioms.txt`):
+
+- `unit_total`: the total of a threshold unit is at least 2 or at most 0.
+- `rows_count`: the row units sum to ⌊z / B⌋.
+- `telescope`: the integer combination of the column units equals the table entry N(k, ρ).
+- `compare_row`, `table_compare`: Lemma C, for any W ≥ H + 1 with entries in [0, H] and
+  0 ≤ X < H (the note uses H = 2^n, W = 2^(n+1)).
+- `table_compare_hit`: the sum is 1 when the input equals the entry, so the comparison has content.
+
+Not formalized: the model of [1] and Lemma A, the hashing of Lemma B, the assembly of the network
+and its size count, Corollary 2 and Proposition 3.
+
 ## Scope
 
 - Theorem 1 counts the neurons outside the input layer; the O-bounds hold with or without the
@@ -184,7 +199,8 @@ The columns n + r and n r are the orders of the previous bounds without their co
   there. Proposition 3 takes the counting bound [1, Thm 6.5] as stated there.
 - The comparison of Lemma C follows the classical telescoping technique for threshold circuits
   [2], and the rounds of Lemma B follow universal hashing [3].
-- The proofs are written proofs; Theorem 1 is also checked by the script on the instances above.
+- The proofs are written proofs. Theorem 1 is also checked by the script on the instances above,
+  and its arithmetic core is checked in Lean.
 
 ## References
 
