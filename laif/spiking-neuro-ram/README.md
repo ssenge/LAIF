@@ -94,8 +94,7 @@ behaviours, and that the number of good inputs is at most this number.
   biases, with or without the sign constraints on outgoing synapses and on the biases of [1].
 - The network of [1, Thm 6] succeeds with probability 1 − 1/n^c for a constant c, which is at
   least 1 − 1/(2n) for c ≥ 1 and n ≥ 2, so Theorem 1 applies to it.
-- The bound says nothing for t above about 2^(2√n). With 2^(n−1) rounds and thresholds that
-  change from round to round, a single neuron can read all of X.
+- The bound says nothing for t above about 2^(2√n).
 - It uses that X stays fixed during the t rounds, as in the indexing problem of [1].
 - For t below about √n / log² n the bound of [1, Thm 8] is larger. The bound here is Ω(√n) for all
   t ≤ 2^√n.
