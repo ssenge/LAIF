@@ -84,6 +84,7 @@ def make_Q(tree):
 
 def check(tree, T, tb, strict):
     K = consts(tree)
+    assert not strict or (K["inQ"] and K["okB"]), "tree outside the class of Theorem 6c"
     c, kids, kappa, Tseg, par = K["c"], K["kids"], K["kappa"], K["T"], K["par"]
     n = len(tree)
     E, first, last = edges_of(tree)
@@ -108,7 +109,7 @@ def check(tree, T, tb, strict):
         d = drawdown(f)
         rep["N"] = max(rep["N"], d / K["Ew"][m] if K["Ew"][m] else d)
         if d > tol: rep["N0"] += 1
-        if strict and K["okB"]: assert d <= K["Ew"][m] + tol, ("N*", m, float(d), float(K["Ew"][m]))
+        if strict: assert d <= K["Ew"][m] + tol, ("N*", m, float(d), float(K["Ew"][m]))
     for m in inner:   # report: Lemma N with the cut kappa_w in place of b_w
         w = tree[m][1]
         kw = info(tree)[2][m]
@@ -124,7 +125,7 @@ def check(tree, T, tb, strict):
         d = drawdown(f)
         rep["R"] = max(rep["R"], d / K["e"][m] if K["e"][m] else (d if d > tol else F(0)))
         if d > tol: rep["R0"] += 1
-        if strict and K["okB"]: assert d <= K["e"][m] + tol, ("R*", m, float(d), float(K["e"][m]))
+        if strict: assert d <= K["e"][m] + tol, ("R*", m, float(d), float(K["e"][m]))
     # (Ab): h(y) = S (y + l_s(y)) - kappa y, prefix maximum <= S (A(b) + b) + C - kappa b
     S, C = K["S"], K["C"]
     hmax, pmax = None, None
@@ -136,7 +137,7 @@ def check(tree, T, tb, strict):
         A = pmax - b
         slack = S * (A + b) + C - kappa * b - hmax
         rep["Ab"] = min(rep["Ab"], slack)
-        if strict and K["okB"]: assert slack >= -tol, ("Ab", float(b), float(slack))
+        if strict: assert slack >= -tol, ("Ab", float(b), float(slack))
     # (W*), (TT): trace back from phase midpoints with an arrival at w_q
     arrive = {m: [ts[i] + Tseg[m] + W[m][i] for i in range(len(ts))] for m in range(n)}   # exit time of entry at ts[i]
     def entry(m, t):

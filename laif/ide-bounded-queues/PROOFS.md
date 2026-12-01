@@ -662,12 +662,13 @@ negative times).
 R_σ(θ₁) ≤ R_σ(θ₂) + (θ₂ − θ₁) + κ T_σ/c_σ for an inner σ.
 
 *Proof.* The first from W' ≥ −1. For the second, W_σ(θ − T_σ) + ℓ_w(θ) + θ is non-decreasing by Lemma G, and
-W_σ(θ) − W_σ(θ − T_σ) lies in [−T_σ, (κ/c_σ − 1) T_σ] by (S2) and x_σ ≤ κ. ∎
+W_σ(θ) − W_σ(θ − T_σ) lies in [−T_σ, max(0, κ/c_σ − 1) T_σ] by (S2) and x_σ ≤ κ (if c_σ ≥ κ, then W_σ ≡ 0). ∎
 
 **Lemma OL (an inner segment above a small leaf).** Let σ be inner and suppose a child j has Ψ_j(b) ≤ K. Then
 Ψ_σ(b) ≤ B_OL(K), an explicit constant of the network and K.
 
-*Proof.* Let ε := c_σ − κ_σ > 0 and K₀ as in Section 8.3 for the children. Put h := (Ψ_σ(b) − K₀)/u; if h ≤ 0 we
+*Proof.* Let ε := c_σ − κ_σ > 0 and let K₀ be the constant of Fact F (Section 8.3) taken over σ and its children, so
+that Fact F applies to σ as well. Put h := (Ψ_σ(b) − K₀)/u; if h ≤ 0 we
 are done. As Ψ_σ' ≤ u, Ψ_σ > K₀ on (b − h, b], so σ exits at rate c_σ there (Fact F), and h ≤ b. Peel the children:
 I^q := {k : Ψ_k(b) > K'_q}, τ_q the last feed time of a child in I^q, attained by i*. On (max(τ_q, b − h), b] the
 other children receive all the inflow of w, at least κ_σ + ε, and exit at most κ_σ − c(I^q), so they gain at least
@@ -701,7 +702,8 @@ every IDE flow from the empty network has bounded volume, with an explicit bound
 
 *Proof.* Run the record argument of Theorem 3b (Section 8.3) with all n segments as units: Steps 1 to 3, (2) and
 Fact F hold for every segment, since each is a path fed at rate at most u from the empty state, and (Y1) holds
-because a big unit that is not fed exits at its bottleneck into children that are not fed either. This gives a
+because a big unit that is not fed exits at its bottleneck, and its exit leaves the volume of the big units: every
+child that is big is not fed after τ either. This gives a
 record time b, a leaf j with Ψ_j(b) ≤ K₀, and for each peeling level q a unit i* fed last at τ with
 b − τ ≤ Δ_q := ((n − 1) K_q + δ')/c_min. First, (*) holds with A* := (largest transit time of a route) +
 (K₀ + B_OL(K₀))/c_min + max_σ κ T_σ/c_σ: if j is a root leaf, ℓ_s(θ) ≤ T_j + Ψ_j(θ)/c_j ≤ T_j + K₀/c_j + (b − θ),
@@ -781,7 +783,8 @@ gives X_σ(θ_σ) − X_σ(y) ≤ β_σ (A + b − y − ℓ_s(y) + e_σ). The s
 
 **Lemma TT (travel time against the label).** Let flow that leaves s at y_s pass the segments σ₁, ..., σ_m and then
 σ_{m+1} = q, entering σ_i at t_{i−1} (t₀ = y_s, t_i = t_{i−1} + label_{σ_i}(t_{i−1}) by (S3)), and reach w_q at τ; let
-y_q := t_m. Then
+y_q := t_m. If several entry times lead to the same exit time (a segment holding a queue with no inflow), take
+the one at which the segment is active, a limit of feed times. Then
 
   ℓ_{w_q}(τ) ≤ ℓ_s(y_s) + (ρ̄ − 1)(τ − y_s)   and   (τ − y_s) − ℓ_s(y_s) ≤ ρ̄ (y_q − y_s).
 
@@ -790,7 +793,7 @@ y_q := t_m. Then
 for i ≤ m gives ℓ_s(y_s) ≥ ℓ_{v_m}(y_q) + (1 − ρ̄)(y_q − y_s), and ℓ_{v_m}(y_q) = label_q(y_q) + ℓ_{w_q}(y_q) ≥ τ − y_q. ∎
 
 **Lemma OL\*.** Let q be queue-capable with ε := c_q − κ_q > 0, let the subtree below w_q consist of delay lines (total
-transit time T_in(q)) and n_q leaves, and let a leaf j below q have Ψ_j(b) ≤ K. Then
+transit time T_in(q)) and n_q leaves, and let a leaf j below q have Ψ_j(b) ≤ K. With K₀ the constant of Fact F over q and the segments below it,
 Ψ_q(b) ≤ K₀ + ā_{a_q} (n_q K'_{n_q−1} + c_q T_in(q))/ε with K'_0 := max(K, K₀) and
 K'_{p+1} := max(K'_p, ν̄ (D + K/c_min + (ρ̄ + 2) H + (n_q K'_p + c_q T_in(q))/ε) + P).
 
