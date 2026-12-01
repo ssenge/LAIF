@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 6, Theorems 6b and 6c and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 6, Theorems 6b to 6d and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -824,3 +824,74 @@ defines K_{p+1} (with the maximum with K_p), and the rest of the proof of Theore
 `sim/check_depth3.py` simulates random trees of depth 3 in the class of Theorem 6c exactly from the empty network and
 asserts both inequalities of Lemma R\* (as drawdowns of the potentials), Lemma Ab for all pairs y ≤ b, and both
 inequalities of Lemma TT, after tracing the flow back to the source.
+
+## 15. Theorem 6d: several queue-capable segments on a route
+
+Setting and constants of Section 14 (leaves and queue-capable segments simple, queue-capable segments strictly loose,
+u = κ), now with any number of queue-capable segments on a route. For a node v let ρ_v be the largest sum, over a
+route from v, of (ā_{a_σ}/c_σ − 1)⁺ over its queue-capable segments and its leaf, so that
+ℓ_v(θ₂) ≤ ℓ_v(θ₁) + ρ_v (θ₂ − θ₁) for θ₁ ≤ θ₂, and ρ_v ≤ ρ̄. For a queue-capable q let π_q be the product of (1 + ρ_{w_σ})
+over the queue-capable σ strictly above q (1 if there is none), π̄ := max_q π_q, and λ := 1 − κ/S with S, C as in
+Lemma Ab (S ≥ κ, since b_w ≥ κ_w by induction). Two conditions:
+
+- **(B'ₛ)** b_{w_σ} < c_σ for every queue-capable σ;
+- **(C)** λ π̄ < 1.
+
+Both hold automatically in the class of Theorem 6c (π̄ = 1, and b_w = κ_w < c_σ there).
+
+**Theorem 6d.** Let u = κ, let every leaf and every queue-capable segment be simple, let every queue-capable segment
+be strictly loose, and let (B'ₛ) and (C) hold. Then every IDE flow from the empty network has bounded volume, with an
+explicit bound in terms of the network.
+
+**Lemma Ab'.** Under the hypotheses of Lemma Ab, ℓ_s(y) ≤ A + C/S + λ (b − y) for all y ∈ [0, b].
+*Proof.* Rearrange κ (b − y) ≤ S (A + b − y − ℓ_s(y)) + C. ∎
+
+**Lemma TT\*.** Let flow that leaves s at y_s = t₀ pass σ₁, ..., σ_m and then the queue-capable q, entering σ_i at
+t_{i−1}, entering q at t_m and reaching w_q at τ' (entry times chosen as in Lemma TT), and let H_dl be the transit
+time of the delay lines among σ₁, ..., σ_m. Then
+
+  τ' − y_s ≤ π_q (ℓ_s(y_s) + ρ̄ H_dl)   and   ℓ_{w_q}(τ') ≤ max(1, ρ̄) π_q (ℓ_s(y_s) + ρ̄ H_dl).
+
+*Proof.* Put e_i := (t_i − t₀) + ℓ_{v_i}(t_i), so e₀ = ℓ_s(y_s). Activity gives ℓ_{v_{i−1}}(t_{i−1}) = (t_i − t_{i−1}) +
+ℓ_{v_i}(t_{i−1}), hence e_i ≤ e_{i−1} + ρ_{v_i} (t_i − t_{i−1}). For a delay line t_i − t_{i−1} = T_{σ_i}. For a
+queue-capable σ_i, t_i − t_{i−1} = label_{σ_i}(t_{i−1}) ≤ ℓ_{v_{i−1}}(t_{i−1}) ≤ e_{i−1}, so e_i ≤ (1 + ρ_{v_i}) e_{i−1}. By
+induction e_m ≤ π_q (e₀ + ρ̄ H_dl). Activity at a_q gives τ' − t_m = label_q(t_m) ≤ ℓ_{a_q}(t_m), so τ' − y_s ≤ e_m, and
+ℓ_{w_q}(τ') ≤ ℓ_{w_q}(t_m) + ρ̄ (τ' − t_m) = ℓ_{a_q}(t_m) + (ρ̄ − 1) label_q(t_m) ≤ max(1, ρ̄) e_m. ∎
+
+**Lemma TT2.** Assume (B'), (C), (*) on [0, b] with constant A, and the flow of Lemma TT\* with τ' ≤ b. Then
+
+  ℓ_s(y_s) ≤ (A + C/S + λ (b − τ') + λ π_q ρ̄ H_dl)/(1 − λ π_q).
+
+*Proof.* With L := ℓ_s(y_s), Lemma Ab' at y = y_s and Lemma TT\* give
+L ≤ A + C/S + λ ((b − τ') + (τ' − y_s)) ≤ A + C/S + λ (b − τ') + λ π_q (L + ρ̄ H_dl). Solve for L, using λ π_q < 1. ∎
+
+**Lemma OLB (a queue-capable segment above a pinned node).** Let u be queue-capable and simple with
+b_w < c_u for w := w_u, let (B') hold below w, let k be a child of w and C_w := Σ_{children k' of w} β_{k'} e_{k'}. Then
+
+  Ψ_u(b) ≤ c_u T_u + ā_{a_u} (T_u + (b_w (R_k(b) + e_k) + C_w)/(c_u − b_w)).
+
+*Proof.* The volume of u outside the queue of its first edge has left that queue during the last T_u at rate at most
+c_u (S1, S3), so Ψ_u ≤ c_u W_u + c_u T_u. Put h := (Ψ_u(b) − c_u T_u)/ā_{a_u} and assume h > T_u. As Ψ_u' ≤ ā_{a_u} and
+Ψ_u(0) = 0, W_u > 0 on (b − h, b] and h ≤ b, so by (S3) the node w receives exactly c_u on [y, b], y := b − h + T_u. By
+Lemma R\* for k, ℓ_w(θ) ≤ R_k(θ) ≤ A_w + b − θ for θ ≤ b, with A_w := R_k(b) + e_k. A child k' of w fed in [y, b], last at
+θ_{k'}, has R_{k'}(θ_{k'}) = ℓ_w(θ_{k'}) ≤ A_w + b − θ_{k'} and R_{k'}(y) ≥ 0, so Lemma R\* gives
+ΔX_{k'} ≤ β_{k'} (A_w + b − y + e_{k'}). Every arrival at w in [y, b] enters such a child, so
+c_u (b − y) ≤ b_w (A_w + b − y) + C_w, that is (c_u − b_w)(h − T_u) ≤ b_w A_w + C_w. ∎
+
+**The pin for any leaf.** Let j be a leaf with Ψ_j(b) ≤ K on the route s = v₀ →σ₁→ ... →σ_r = j. Put B_r := T_j + K/c_j
+and, for i = r − 1, ..., 1, B_i := T_{σ_i} + B_{i+1} for a delay line and B_i := T_{σ_i} + Ψ̄_i/c_{σ_i} + B_{i+1} for a
+queue-capable σ_i, where Ψ̄_i is the bound of Lemma OLB for u = σ_i, k = σ_{i+1} and R_k(b) ≤ B_{i+1}. Since W ≤ Ψ/c (S1),
+R_{σ_i}(b) ≤ B_i for all i, and Lemma R\* for σ₁ gives (*) with A*(K) := B₁ + e_{σ₁}.
+
+*Proof of Theorem 6d.* As the proof of Theorem 6c, with two changes. The pin (*) holds with A* := A*(K₀). For the unit
+i* fed last at τ from a node a with b − τ ≤ Δ_p: if the route from s to a has no queue-capable segment, as in
+Theorem 6c. Otherwise let q be the lowest queue-capable segment on it and τ' := τ − H(w_q → a), so b − τ' ≤ Δ_p + H.
+Lemma TT2 gives L_p := ℓ_s(y_s) ≤ (A* + C/S + λ (Δ_p + H) + λ π̄ ρ̄ H)/(1 − λ π̄), Lemma TT\* gives
+ℓ_{w_q}(τ') ≤ max(1, ρ̄) π̄ (L_p + ρ̄ H), and the delay lines from w_q to a give
+label_{i*}(τ) ≤ ℓ_a(τ) ≤ Λ_p := max(1, ρ̄) π̄ (L_p + ρ̄ H) + (ρ̄ − 1)⁺ H. Then
+K_{p+1} := max(K_p, ν̄ Λ_p + P, ν̄ (A* + Δ_p + ρ̄ H) + P), and the rest of the proof of Theorem 3b applies word for
+word. ∎
+
+`sim/check_depth3.py` also simulates random depth-3 trees with two queue-capable segments on a route that satisfy
+(B'ₛ) and (C), and asserts there, besides the inequalities of Section 14, Lemma TT\*, the bound of Lemma TT2 and
+Lemma OLB.

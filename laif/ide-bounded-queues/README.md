@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Setting | Previous result | Our result | Status |
 |---|---|---|---|
-| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5), and on free trees, where the paths may branch behind edges of capacity at least κ (Theorem 6), and on trees whose branches sit behind edges that can queue, provided these segments are strictly loose and all queueing segments and leaves are simple (bottleneck on the first edge), at depth 2 (Theorem 6b) and at any depth with one such segment per route (Theorem 6c) | Claim |
+| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5), and on free trees, where the paths may branch behind edges of capacity at least κ (Theorem 6), and on trees whose branches sit behind edges that can queue, provided these segments are strictly loose and all queueing segments and leaves are simple (bottleneck on the first edge), at depth 2 (Theorem 6b), at any depth with one such segment per route (Theorem 6c), and with several under explicit capacity conditions (Theorem 6d) | Claim |
 
 ## Model
 
@@ -87,6 +87,12 @@ simple and strictly loose, and the leaves simple. Then the volume stays bounded 
 proof replaces the derivative bounds of Theorem 6b by integrated ones, which tolerate the transit times of the inner
 segments.
 
+**Theorem 6d (several queueing segments on a route).** The restriction to one queueing segment per route can be
+replaced by two explicit conditions on the capacities: every queueing segment is wider than the combined route
+capacity β of its children (defined in Section 15), and a product of rate ratios along the routes, weighted by the slack 1 − κ/S of the
+root routes, stays below 1. Under these conditions the volume stays bounded at u = κ on trees of any depth with
+any number of queueing segments per route. The conditions hold automatically in the class of Theorem 6c.
+
 **Proposition 7 (no steady state below the minimum cut).** Bounded queues do not mean that the flow settles. On the
 network of [2] with u = 3/2 < κ = 2 the IDE flow (computed by water-filling, which has no free choice there) becomes periodic with period 4 and never reaches a steady state, and
 with u = 9/5 it never even becomes periodic: its queues converge to a periodic orbit of length 18/5, getting closer
@@ -160,21 +166,22 @@ non-negative function that starts at 0 and never increases while positive. Full 
 - `sim/check_depth2.py` simulates random depth-2 trees of Theorem 6b with queueing inner segments exactly from the
   empty network and asserts the two monotone potentials and the drain and label bounds of the proof at every phase
   start (`python check_depth2.py 11 10 150`).
-- `sim/check_depth3.py` simulates random depth-3 trees of Theorem 6c exactly and asserts the integrated potentials,
-  the absorption inequality at the source and the travel-time inequalities of its proof (`python check_depth3.py 1 8 150`).
+- `sim/check_depth3.py` simulates random depth-3 trees of Theorems 6c and 6d exactly and asserts the integrated
+  potentials, the absorption inequality at the source, the travel-time inequalities and the segment bound of their
+  proofs (`python check_depth3.py 3 6 150`).
 - `sim/check_aperiodic.py` proves Proposition 7 by exact computation. One cycle of the flow at u = 9/5 is simulated in
   arithmetic that is affine in a parameter ε, for all ε in (0, 1] at once, and shown to map the state S(ε) to S(4ε/9).
 - `sim/check_multisink.py` approximates IDE with several sinks in discrete time on 40 random instances of
   Proposition 8 and asserts the decrease of the potential of the proof, draining within its time bound, and bounded
   volume from the empty network (`python check_multisink.py 2 40`).
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 6, Theorems 6b and 6c and Proposition 8 are written proofs; Proposition 7 is computer-assisted.
+  Theorems 1 to 6, Theorems 6b to 6d and Proposition 8 are written proofs; Proposition 7 is computer-assisted.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b, 6b, 6c and Lemma W) and of Propositions 7 and 8.
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 6 (with Theorems 1a, 3a, 3b, 6b to 6d and Lemma W) and of Propositions 7 and 8.
 - `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
 - `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py`, `sim/check_tree.py`, `sim/check_depth2.py`, `sim/check_depth3.py`, `sim/check_aperiodic.py`, `sim/check_multisink.py` (Python 3, networkx; the last also numpy and scipy).
 
