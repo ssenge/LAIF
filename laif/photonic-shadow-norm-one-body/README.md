@@ -71,6 +71,19 @@ For n = 1 the protocol is a classical shadow with uniformly random bases of ℂ^
 
 Output in `sim/deg1_out.txt`. In these cases the exact ratio ‖O_0‖²_P/‖O_0‖²_∞ lies between 2.0 and 4.47, against (m² − 1)(m + 1) from 9 to 245.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`). Write c = (m + 1)/(m + 2), a = ‖h_0‖₂², b = ‖h_0‖² and r = a/b.
+
+- `counts_cs`: (Σ_i s_i x_i)² ≤ (Σ_i s_i)(Σ_i s_i x_i²) for counts s_i ≥ 0 (upper bound).
+- `trace_cyclic`: tr(h_0γh_0) = tr(γh_0²), used in (∗).
+- `rows_sum`, `upper_arith`, `lower_arith`: the sum of (∗) over the m rows, and the factors n²c(a + 2b) and nc(a + 2b) of the two bounds.
+- `ratio_le_n`, `ratio_le_two`: the ratio nc(r + 2)/(c(r + 2) + n − 1) of the bounds is at most n, and at most 2c(r + 2) for n ≥ 2.
+- `cor2`, `hopping`, `occupation`: c(r + 2) ≤ m + 1 for r ≤ m, c · 4 ≤ 4 for hopping terms, and m/(m − 1) ≤ 2 for occupation numbers (Corollary 2).
+- Non-vacuity: `counts_cs_strict` shows that the inequality over the counts can be strict, and `ratio_tight_one` that the bounds coincide for n = 1.
+
+Not formalized: the moments of a uniform unit vector, the photon-counting statistics and the reduction to the diagonal of UhU†.
+
 ## Scope
 
 - Written proof with numerical checks. The form of the measurement channel and its eigenvalue s_{λ_1} = 1/(m + 1) are taken from [1].
