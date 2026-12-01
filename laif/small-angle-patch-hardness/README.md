@@ -99,6 +99,19 @@ This gives parts 1 and 2. Since 0.01/D ≤ D^{−r}/2, Q lies in B_r. □
 5. **Size.** For constant r, L = O((s n^r)^{1/(1−r)}), so D = O(nL) is polynomial; for r → 1 the degree grows like 1/(1 − r).
 6. **Related statements.** Writing a rotation as many small ones with the same generator is standard, as in product-formula simulation. [5] notes qualitatively that some architectures avoid barren plateaus and are worst-case hard to simulate, including deep circuits with small-angle initialization. Trainable and BQP-hard models built from two separate circuits are given in [4]. Theorems 1 and 2 are explicit versions for small-angle patches of a standard ansatz.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`).
+
+- `cz_phase`: on eigenvalues z_a, z_b ∈ {1, −1}, the phase e^{iπ/4} e^{−iπz_a/4} e^{−iπz_b/4} e^{iπz_az_b/4} is −1 if z_a = z_b = −1 and 1 otherwise, the diagonal of CZ.
+- `accumulate`: K ≥ |φ|/σ slots of angle φ/K each have |φ/K| ≤ σ (Lemma 1).
+- `layer_choice`, `layer_budget`: L ≥ a^{1/(1−r)} b^{r/(1−r)} gives L^{1−r} ≥ ab^r, and L^{1−r} ≥ 8πP(4n)^r with L ≥ 8πP gives 2P(πD^r + 2) ≤ L for D = 4nL (Theorem 1).
+- `thm2_values`: for |z| ≥ 0.98 and x² ≤ 1 − z², |cos(π/4)z − sin(π/4)x| ≥ 0.55 and |−2 sin(π/4)z − 2 cos(π/4)x| ≥ 1.10 (Theorem 2).
+- `thm2_box`, `slot_count`: 0.55 − 0.02 ≥ 0.53, 1.10 − 0.04 ≥ 1, 0.01/D ≤ D^{−r}/2 for D ≥ 1, r ≤ 1, and (π/8)/(D^{−r}/2) = (π/4)D^r.
+- Non-vacuity: `cz_phase_nontrivial` shows that the phase takes the value −1, `thm2_hyps_sat` gives an instance of the hypotheses of `thm2_values`, and `thm2_needs_z` that the value vanishes at z = x = 1/√2, so the hypothesis |z| ≥ 0.98 is needed.
+
+Not formalized: the compilation of a circuit into the ansatz, the observable form, and the derivative bounds |∂_j C| ≤ 2, |∂_j ∂_k C| ≤ 4.
+
 ## Check
 
 `sim/smallangle_check.py` has two parts.

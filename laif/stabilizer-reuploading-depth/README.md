@@ -88,6 +88,20 @@ The proof of Lemma 1 then applies with k′_1 = max{0, ⌈ln(5κ/(2δ²))/ln 829
 
 The target r cos(Dx) comes from V_0 = R_y(π/2), D encoding calls and V_D = R_y(−π/2). The constant c comes from V_0 = R_y(arccos(c/r)) with D = 0.
 
+## Lean
+
+`lean/` (Lean 4, Mathlib revision d875a8de) checks these steps with only the standard axioms (`lean/axioms.txt`).
+
+- `factor_A`, `factor_P`, `factor_Q`, `factor_F`: 1 − G(t) = (1 − t)P(t) with explicit P, P_A(1) = P_P(1) = 26, P_Q(1) = 32, and 1 − G_Q(G_P(t)) = (1 − t)P_P(t)P_Q(G_P(t)) with slope 832 at t = 1.
+- `fixed_A`, `fixed_B`: G_A(1/√2) = G_B(1/√2) = 1/√2.
+- `one_sub_cos`: 1 − cos x ≥ 2x²/5 for |x| ≤ 1, the start of Lemma 1.
+- `quad_iter`: if |G(t) − a| ≤ M(t − a)² on a set that G maps into itself, then M|G^j(t) − a| ≤ (M|t − a|)^{2^j}, the B-steps of Lemma 1.
+- `escape_count`: 10^{⌈ln(5κ/(2δ²))/ln b⌉} ≤ 10(1/δ²)^{ln 10/ln b} for κ ≤ 2/5 and δ ≤ 1, the count of escape steps in Lemmas 1 and 1′.
+- `thm2a`, `thm2b`, `thm2c`, `card_circuits`: the arithmetic of Theorem 2, with 24^{L+1} stabilizer-only circuits of depth L.
+- Non-vacuity: `quad_iter_instance` applies `quad_iter` to a concrete map, `one_sub_cos_pos` shows 1 − cos 1 > 0, `thm2b_hyps_sat` gives an instance of the hypotheses of `thm2b`, and `GQ_not_fixed` that G_Q does not fix 1/√2.
+
+Not formalized: the interval certificates (checked by `sim/certify.py` and `sim/certify2.py`), the reduction to one coordinate, the gate-set approximation, and the trigonometric-polynomial facts of Theorem 2.
+
 ## Check
 
 - `sim/poly.py` derives G_A, G_B and the map of [1] exactly. It checks G_A(1) = 1, G_A′(1) = 26, G_B(1/√2) = 1/√2 and G_B′(1/√2) = 0, and that the map of [1] matches [1, Eq. (F.2)].
