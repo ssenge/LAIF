@@ -250,3 +250,4 @@ import SsspFlow.ExactOffsets
 import SsspFlow.ExactDist
 import SsspFlow.ExactSize
 import SsspFlow.FlowConserve
+import SsspFlow.ExactWhole
