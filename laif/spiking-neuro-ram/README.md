@@ -1,22 +1,23 @@
-# Indexing in stochastic spiking networks needs about √n neurons for every running time
+# Indexing in stochastic spiking networks needs about √n neurons, also with many more rounds
 
 1 December 2026
 
 The indexing problem (neuro-RAM) asks a spiking network to output the bit X_i of an input
 X ∈ {0, 1}^n, given the index i in binary. In [1] a network with O(n/t) auxiliary neurons and t
 rounds is given for t ≤ √n, with a lower bound of Ω(n / (t log² n)) auxiliary neurons. This note
-shows that every network needs at least √(n − 1) − (3 + log₂(n t))/2 auxiliary neurons, whatever
-the number t of rounds. So the network of [1] with O(√n) neurons and 5√n rounds has the least
-possible number of neurons up to a constant factor, and more rounds do not allow fewer neurons.
+shows that every network that solves indexing in t rounds with probability at least 1 − 1/(2n)
+needs at least √(n − 1) − (3 + log₂(n t))/2 auxiliary neurons. This is Ω(√n) for every t ≤ 2^√n.
+So the network of [1] with O(√n) neurons and 5√n rounds has the least possible number of neurons
+up to a constant factor, and up to 2^√n rounds do not allow fewer than about √n / 2 neurons.
 
 | Quantity | Previous best bound | Here | Status |
 |---|---|---|---|
 | Auxiliary neurons for indexing in t rounds, success probability 1 − 1/(2n), lower bound | Ω(n / (t log² n)) [1, Thm 8] | √(n − 1) − (3 + log₂(n t))/2 (Theorem 1) | Claim |
 | The same at t = 5√n, where O(√n) neurons suffice [1, Thm 6] | Ω(√n / log² n), implied by [1, Thm 8] | Θ(√n) | Claim |
-| Product of the number k of neurons with a synapse from X and the number ℓ + 1 of all non-input neurons | | k (ℓ + 2 + log₂(n t)) ≥ n − 1 (Theorem 1) | Claim |
+| Number k of neurons with a synapse from X against the number ℓ of auxiliary neurons | | k (ℓ + 2 + log₂(n t)) ≥ n − 1 (Theorem 1) | Claim |
 
 The bound of [1] is the stronger one for t below about √n / log² n; Theorem 1 is the stronger one
-for all larger t.
+for larger t up to 2^√n.
 
 ## Model
 
@@ -41,8 +42,9 @@ and in particular ℓ ≥ √(n − 1) − (3 + log₂(n t))/2.
 
 **Corollary 2.** For success probability 2/3, ℓ = Ω(√n / log n) for all t ≤ 2^√n.
 
-*Proof.* As in [1, Cor. 9], Θ(log n) copies and one majority neuron give success probability
-1 − 1/(2n) with O(ℓ log n) auxiliary neurons and one more round, and Theorem 1 applies. ∎
+*Proof.* As in [1, Cor. 9], Θ(log n) copies and one majority neuron with suitably scaled weights
+give success probability 1 − 1/(2n) with O((ℓ + 1) log n) auxiliary neurons, the outputs of the
+copies among them, and t + 1 rounds. Theorem 1 applies. ∎
 
 ## Proof of Theorem 1
 
@@ -88,8 +90,12 @@ behaviours, and that the number of good inputs is at most this number.
 
 ## Scope
 
-- The bound holds for the model of [1] as described above, for every choice of weights and
-  biases, with or without the sign constraints on outgoing synapses.
+- The bound holds for the model of [1] as described above, for every choice of real weights and
+  biases, with or without the sign constraints on outgoing synapses and on the biases of [1].
+- The network of [1, Thm 6] succeeds with probability 1 − 1/n^c for a constant c, which is at
+  least 1 − 1/(2n) for c ≥ 1 and n ≥ 2, so Theorem 1 applies to it.
+- The bound says nothing for t above about 2^(2√n). With 2^(n−1) rounds and thresholds that
+  change from round to round, a single neuron can read all of X.
 - It uses that X stays fixed during the t rounds, as in the indexing problem of [1].
 - For t below about √n / log² n the bound of [1, Thm 8] is larger. The bound here is Ω(√n) for all
   t ≤ 2^√n.
