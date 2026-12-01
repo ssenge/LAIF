@@ -10,7 +10,7 @@ Quantum purity amplification [1] maps n copies of an unknown mixed state ρ on C
 
 | Quantity | Previous best bound | This folder |
 |---|---|---|
-| Exact optimality of overhang removal, k = 1, every spectrum | depolarized spectra (every n, m, d), sectors with row gaps [1] | **every spectrum**: all-site d = 3, n ≤ 18, m ≤ 6; d = 4, n ≤ 11, m ≤ 4; d = 5, n ≤ 8, m ≤ 3; one-site d = 3, n ≤ 14, m ≤ 5; d = 4, n ≤ 9, m ≤ 4; d = 5, n ≤ 7, m ≤ 3 (Theorem 1) |
+| Exact optimality of overhang removal, k = 1, every spectrum | depolarized spectra (every n, m, d), sectors with row gaps [1] | **every spectrum**: all-site d = 3, n ≤ 18, m ≤ 6; d = 4, n ≤ 11, m ≤ 4; d = 5, n ≤ 8, m ≤ 3; one-site d = 3, n ≤ 14, m ≤ 5; d = 4, n ≤ 9, m ≤ 4; d = 5, n ≤ 7, m ≤ 3 (Theorem 1); **d = 3, one output: every n ≤ 100**, and every sector with s_1 + s_2 − 2s_3 ≤ 100 (Theorem 3) |
 | Comparison with removal from the last row, k = 1 | | **overhang removal wins in every sector, for every n, d and spectrum**: m = 1, and every m when the first row exceeds the second by at least m (Theorem 2) |
 
 Write f_μ(s, p) for the utility of the vertex μ in sector s at spectrum p. With the target placed in coordinate d and t = p_1 its eigenvalue, f_μ = N_μ / s_s(p), where s_s is the Schur polynomial and
@@ -31,11 +31,15 @@ with x the other eigenvalues, ν running over the diagrams interlacing s with d 
 
 For d = 2 and m = 1, Theorem 2 covers every sector, as does [1]. For d = 3 and m = 1 it leaves only the comparison of removal from the first and the second row in sectors with three distinct row lengths.
 
+**Theorem 3 (d = 3, one output).** Let d = 3, m = 1, k = 1. Overhang removal is exactly optimal, for every spectrum, in every sector s with s_1 + s_2 − 2s_3 ≤ 100; in particular for every n ≤ 100.
+
+*Proof.* Adding a full column, s → s + (1, 1, 1), leaves every f_μ unchanged: α_ν depends only on differences of row lengths, the diagrams ν shift by (1, 1), and both N_μ and the Schur polynomial s_s gain the factor t·x_1·x_2. So it suffices to take s = (A, B, 0). Comparisons with removal from the last row are covered by Theorem 2, and for A = B the only alternative is removal from the last row. For A > B > 0 and A + B ≤ 100, all 2,450 comparisons of removal from row 1 (the overhang choice) with removal from row 2 have nonnegative rational coefficients on the ordered cone (`sim/cert_d3_row12.py 100`). The difference vanishes at the spectrum (1/2, 1/2, 0), so the inequality is tight there. ∎
+
 ## Scope
 
 - Theorem 1 is computer-assisted: exact rational arithmetic for the listed ranges of (d, n, m). The weights of the one-site utility are taken from [1, Lemma S2.1] and checked against an independent construction.
 - Theorem 2 is a written proof; `sim/proof_check.py` checks its steps (1) to (3) in exact arithmetic on sampled sectors.
-- The full statement for every n, beyond Theorem 2, is not covered.
+- The full statement for every n, beyond Theorems 2 and 3, is not covered; for d = 3 and one output copy it is open only in sectors with s_1 + s_2 − 2s_3 > 100.
 
 ## Files
 
@@ -43,6 +47,7 @@ For d = 2 and m = 1, Theorem 2 covers every sector, as does [1]. For d = 3 and m
 - `sim/cert_all.py d nmax m1,m2,...`: certificates of Theorem 1, all-site (for example `cert_all.py 3 18 1,2,3,4,5,6`).
 - `sim/cert_one.py d nmax m1,m2,...`: certificates of Theorem 1, one-site, with the closed-form weights.
 - `sim/alpha_fit.py`, `sim/d2check.py`, `sim/brute_force.py`, `sim/k2check.py`: the checks of the formulas.
+- `sim/cert_d3_row12.py NMAX`: the certificates of Theorem 3 (about 7 minutes for NMAX = 100).
 - `sim/proof_check.py`: the steps of Theorem 2.
 - `sim/scan.py`: partitions and a numerical scan over spectra.
 
