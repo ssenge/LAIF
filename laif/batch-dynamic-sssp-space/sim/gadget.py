@@ -8,7 +8,7 @@ Update (alpha = 1, a decrease): w(s,v_i) := 1.
 
 Asserted:
  (1) d'(s, x_j) = W + M[i][j] + l + 2 for x_j = c_{j,l}, every i, j  (Lemma 1);
- (2) hop diameter <= 2h + 7  (all pairs BFS);
+ (2) hop diameter <= 2h + 6  (all pairs BFS);
  (3) moving cut: with B_t = {c_{j,c}: c >= t} u {tree u: hi(u) >= t}, every edge (w,u) with u in B_{t+1},
      w notin B_t has w a tree node (left child of u), and there are <= h - 1 of them per round  (Lemma 2);
  (4) one-way simulation: for an arbitrary deterministic message/state rule, Bob's states computed from
@@ -151,7 +151,7 @@ for (N, p, h, W) in [(3, 2, 1, 4), (6, 4, 2, 8), (10, 6, 3, 16), (20, 8, 4, 32),
         adj[s][('v', i)] = adj[('v', i)][s] = H
     # (2) hop diameter
     D = max(ecc(adj, u) for u in adj)
-    assert D <= 2 * h + 7, (D, h)
+    assert D <= 2 * h + 6, (D, h)
     # (3) boundary of the moving cut
     worst = 0
     for t in range(l):

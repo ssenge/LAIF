@@ -25,8 +25,9 @@ synchronous rounds, in which every edge carries B = b⌈log n⌉ bits per round 
 integers in {0, ..., n^C}. An algorithm keeps an auxiliary state x(v) at each node. The states must determine the
 output for the current weights, and any valid family of states may be the starting point. A batch changes the
 weights of α edges; only the endpoints of a changed edge see the change. The nodes then communicate until every
-node halts with a valid new state. The time is the last round in which a node halts. The space is the largest
-number of bits of a state x(v).
+node halts with a valid new state. The time is the last round in which a node halts. States are written in one fixed
+binary code, part of the algorithm and independent of the network and the weights; the space is the largest length
+of the code of a state x(v).
 
 Single-source shortest paths: the source s is the node with the smallest identifier, and the output of every node
 v is the exact distance d(s, v).
@@ -35,7 +36,7 @@ v is the exact distance d(s, v).
 
 Let λ = ⌊log n⌋ and L = λ − 2.
 
-**Theorem 1 (deterministic).** Let n ≥ 256, b ≥ 1 and S + 1 ≤ nL/64. For every deterministic batch-dynamic
+**Theorem 1 (deterministic).** Let n ≥ 256, b ≥ 1, C ≥ 1 and S + 1 ≤ nL/64. For every deterministic batch-dynamic
 algorithm for exact single-source shortest paths with space at most S bits per node there are an n-node
 instance with weights in {1, ..., n} and hop diameter at most log n + 5, a valid state for it, and one weight
 decrease (α = 1), on which the algorithm runs for at least
@@ -54,7 +55,7 @@ and the optimal space O(log n) at once, even up to polylogarithmic factors.
 
 The bound holds against every family of states with at most S bits per node, whether or not an earlier run can
 produce it. It also holds for the weaker task in which only the new distances must be correct and the new state
-need not be valid.
+need not be valid, provided every instance has some permitted starting state with at most S bits per node.
 
 ## Proof
 
