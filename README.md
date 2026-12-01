@@ -9,6 +9,7 @@
 
 [![Lean 4](https://img.shields.io/badge/proofs-Lean%204%20%2B%20Mathlib-8a2be2.svg)](https://leanprover-community.github.io/)
 [![Issues](https://img.shields.io/badge/questions-open%20an%20issue-orange.svg)](https://github.com/ssenge/LAIF/issues)
+[![Paper](https://img.shields.io/badge/paper-10.5281%2Fzenodo.24700912-1f3a5f.svg)](https://doi.org/10.5281/zenodo.24700912)
 
 <!-- stats:start -->
 
