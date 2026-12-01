@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 6, Theorem 6b and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 6, Theorems 6b and 6c and Propositions 7 and 8 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -717,3 +717,107 @@ Theorem 3b applies word for word. ∎
 `sim/check_depth2.py` simulates random depth-2 trees of simple segments with strictly loose inner segments that
 queue (c_σ < κ), exactly, from the empty network, and asserts the monotonicity of Lemma G, the drain bound and the
 label bound of Proposition 6c at every phase start.
+
+## 14. Theorem 6c: any depth, one queue-capable segment per route
+
+Out-trees of segments as in Section 13 (constant inflow u = κ, leaves end at t), now of any depth. For a node v let
+the *rate bound* be ā_s := κ and ā_{w_σ} := min(c_σ, ā_{a_σ}). By (S3) and induction, the arrival rate at v and the
+inflow of every segment starting at v are at most ā_v. An inner segment σ is a *delay line* if c_σ ≥ ā_{a_σ}: its
+inflow never exceeds any of its capacities, so it never queues, label_σ ≡ T_σ, and its exit at θ is x_σ(θ − T_σ).
+Otherwise σ is *queue-capable*.
+
+**Theorem 6c.** Let u = κ, let every leaf and every queue-capable segment be simple, let every queue-capable
+segment be strictly loose (κ_σ < c_σ), and let every route from s to a leaf contain at most one queue-capable
+segment. Then every IDE flow from the empty network has bounded volume, with an explicit bound in terms of the
+network.
+
+This contains Theorem 6b and, at u = κ with simple leaves, Theorem 6, and adds for example queue-capable root segments above
+subtrees of delay lines of any depth, and queue-capable segments at any depth below delay lines.
+
+**Constants (from the leaves up).** Leaf λ: β_λ := c_λ, e_λ := 0. For an inner σ with end w: b_w := Σ_{children k}
+β_k and E_w := 2 max_k e_k; for a delay line β_σ := b_w and e_σ := ā_{a_σ} T_σ/b_w + E_w; for a queue-capable σ,
+γ_σ := c_σ/ā_{a_σ} < 1, 1/β_σ := (1 − γ_σ)/c_σ + γ_σ/b_w and e_σ := c_σ T_σ/b_w + E_w. Under the assumptions of
+Theorem 6c, the subtree below a queue-capable σ has only delay lines and leaves, so b_w = κ_w at every node w in it
+(induction), and therefore
+
+  (B')  b_{w_σ} ≤ c_σ for every queue-capable σ,   hence b_{w_σ} ≤ β_σ ≤ c_σ.
+
+ρ̄ is the largest sum, over a route from s, of (ā_{a_σ}/c_σ − 1)⁺ over its queue-capable segment and its leaf. By
+(S2), every route label and hence every ℓ_v satisfies ℓ_v(θ₂) ≤ ℓ_v(θ₁) + ρ̄ (θ₂ − θ₁) for θ₁ ≤ θ₂. H is the largest
+transit time of a route.
+
+**Lemma R\* (integrated potentials).** Assume (B'). For every segment k (route label R_k := label_k + ℓ_{w_k},
+ℓ_t := 0) and every inner node w (cumulative arrivals A_w), and θ₁ ≤ θ₂,
+
+  R_k(θ₂) + θ₂ − R_k(θ₁) − θ₁ ≥ (X_k(θ₂) − X_k(θ₁))/β_k − e_k,
+  ℓ_w(θ₂) + θ₂ − ℓ_w(θ₁) − θ₁ ≥ (A_w(θ₂) − A_w(θ₁))/b_w − E_w.
+
+*Proof.* Induction on height. For a leaf this is Lemma G (g_λ is non-decreasing). Node w whose children satisfy the
+first inequality: (i) since X_k is non-decreasing, R_k + θ falls by at most e_k, so ℓ_w + θ = min_k (R_k + θ) falls by
+at most ε := max_k e_k (take the minimizer at the later time). (ii) Let J be the children fed in [θ₁, θ₂] and t_k the
+essential supremum of the feed times of k there. By activity and continuity R_k(t_k) = ℓ_w(t_k), so
+ℓ_w(t_k) + t_k ≥ R_k(θ₁) + θ₁ + ΔX_k/β_k − e_k ≥ ℓ_w(θ₁) + θ₁ + ΔX_k/β_k − e_k, and ℓ_w(θ₂) + θ₂ ≥ ℓ_w(t_k) + t_k − ε by
+(i). For the k ∈ J with the largest ΔX_k/β_k, this ratio is at least Σ_J ΔX_k/Σ_J β_k ≥ ΔA_w/b_w, since every arrival at
+w in [θ₁, θ₂] enters a child in J. This is the second inequality with E_w = 2ε (if J is empty, ΔA_w = 0 and (i)
+suffices).
+Inner σ with end w, given the second inequality at w: let O_σ := X_σ − c_σ W_σ be the cumulative outflow of its queue
+(S1). It is non-decreasing with rate at most c' (c' := c_σ if σ is queue-capable, c' := ā_{a_σ} for a delay line, where
+O_σ = X_σ), and A_w(θ) = O_σ(θ − T_σ) by (S3), so ΔA_w ≥ ΔO_σ − c' T_σ. With W_σ = (X_σ − O_σ)/c_σ,
+
+  Δ(R_σ + θ) = Δ(W_σ + θ) + Δℓ_w ≥ ΔX_σ/c_σ + ΔO_σ (1/b_w − 1/c_σ) − c' T_σ/b_w − E_w.
+
+For a delay line O_σ = X_σ and W_σ = 0, which gives ΔX_σ/b_w − e_σ. For a queue-capable σ the coefficient of ΔO_σ is
+non-negative by (B'), and ΔO_σ ≥ γ_σ ΔX_σ: if t* is the last time in [θ₁, θ₂] with an empty queue, O_σ gains at least
+the inflow on [θ₁, t*] and grows at rate c_σ ≥ γ_σ x_σ on [t*, θ₂] (x_σ ≤ ā_{a_σ}); if there is no such time,
+ΔO_σ = c_σ Δθ ≥ γ_σ ΔX_σ. This gives the first inequality for σ. ∎
+
+**Lemma Ab (absorption at the source).** Assume (B') and (*) ℓ_s(θ) ≤ A + b − θ on [0, b]. Then for every y ∈ [0, b],
+with S := Σ_{root σ} β_σ and C := Σ_{root σ} β_σ e_σ,
+
+  κ (b − y) ≤ S (A + b − y − ℓ_s(y)) + C.
+
+*Proof.* A root segment σ fed in [y, b], last at θ_σ, has R_σ(θ_σ) = ℓ_s(θ_σ) ≤ A + b − θ_σ and R_σ(y) ≥ ℓ_s(y), so Lemma R\*
+gives X_σ(θ_σ) − X_σ(y) ≤ β_σ (A + b − y − ℓ_s(y) + e_σ). The source sends κ (b − y) into the root segments. ∎
+
+**Lemma TT (travel time against the label).** Let flow that leaves s at y_s pass the segments σ₁, ..., σ_m and then
+σ_{m+1} = q, entering σ_i at t_{i−1} (t₀ = y_s, t_i = t_{i−1} + label_{σ_i}(t_{i−1}) by (S3)), and reach w_q at τ; let
+y_q := t_m. Then
+
+  ℓ_{w_q}(τ) ≤ ℓ_s(y_s) + (ρ̄ − 1)(τ − y_s)   and   (τ − y_s) − ℓ_s(y_s) ≤ ρ̄ (y_q − y_s).
+
+*Proof.* Activity gives ℓ_{v_{i−1}}(t_{i−1}) = (t_i − t_{i−1}) + ℓ_{v_i}(t_{i−1}). With ℓ_{v_i}(t_i) ≤ ℓ_{v_i}(t_{i−1}) +
+ρ̄ (t_i − t_{i−1}), summing over all m + 1 segments gives the first inequality. Reading the Lipschitz bound the other way
+for i ≤ m gives ℓ_s(y_s) ≥ ℓ_{v_m}(y_q) + (1 − ρ̄)(y_q − y_s), and ℓ_{v_m}(y_q) = label_q(y_q) + ℓ_{w_q}(y_q) ≥ τ − y_q. ∎
+
+**Lemma OL\*.** Let q be queue-capable with ε := c_q − κ_q > 0, let the subtree below w_q consist of delay lines (total
+transit time T_in(q)) and n_q leaves, and let a leaf j below q have Ψ_j(b) ≤ K. Then
+Ψ_q(b) ≤ K₀ + ā_{a_q} (n_q K'_{n_q−1} + c_q T_in(q))/ε with K'_0 := max(K, K₀) and
+K'_{p+1} := max(K'_p, ν̄ (D + K/c_min + (ρ̄ + 2) H + (n_q K'_p + c_q T_in(q))/ε) + P).
+
+*Proof.* As Lemma OL (Section 13), with h := (Ψ_q(b) − K₀)/ā_{a_q}, and two changes. On (max(τ_p, b − h), b] the node w_q
+receives c_q (Fact F and (S3)), the leaves in I^p receive nothing, and the other leaves exit at most κ_q − c(I^p), so
+the volume of the delay lines (at most c_q T_in(q)) and of the leaves outside I^p grows at rate at least ε. And for
+i* fed at τ_p from a node a of the subtree, the first inequality of Lemma TT along the delay lines from w_q and the
+route to j give label_{i*}(τ_p) ≤ ℓ_a(τ_p) ≤ T_j + K/c_j + (b − τ_p) + (ρ̄ + 2) H. ∎
+
+*Proof of Theorem 6c.* Run the record argument of Theorem 6b with all n segments as units (a delay line holds at most
+ā T ≤ K₀ and is never big): a record time b, a leaf j with Ψ_j(b) ≤ K₀, and at level p the unit i* fed last at τ from
+a node a, with b − τ ≤ Δ_p := ((n − 1) K_p + δ')/c_min.
+*The pin (*).* Let σ₁ be the root segment on the route to j. By Lemma R\*, ℓ_s(θ) ≤ R_{σ₁}(θ) ≤ R_{σ₁}(b) + (b − θ) + e_{σ₁},
+and R_{σ₁}(b) is at most the route label to j at b: transit times, at most one queue-capable q₀ with
+W_{q₀}(b) ≤ B_{OL\*}(K₀)/c_{q₀} (Lemma OL\*), and label_j(b) ≤ T_j + K₀/c_j. So (*) holds with
+A* := H + D + (K₀ + B_{OL\*}(K₀))/c_min + max_σ e_σ.
+*(Y2) with a constant.* If the route from s to a has no queue-capable segment, Lemma TT along delay lines (y_s = τ minus
+the transit time from s to a) gives label_{i*}(τ) ≤ ℓ_a(τ) ≤ A* + Δ_p + ρ̄ H. Otherwise let q be the queue-capable
+segment on it. The flow feeding i* at τ reached w_q at τ' := τ − H(w_q → a) and left s at y_s with y_q − y_s ≤ H. By
+Lemma TT, ℓ_s(y_s) ≥ τ' − y_s − ρ̄ H, so Lemma Ab with y = y_s gives
+
+  b − y_s ≤ Y_p := (S (A* + Δ_p + (ρ̄ + 1) H) + C)/κ,
+
+and the first inequality of Lemma TT with ℓ_s(y_s) ≤ A* + (b − y_s), followed by the delay lines from w_q to a, gives
+label_{i*}(τ) ≤ ℓ_a(τ) ≤ Λ_p := A* + (1 + (ρ̄ − 1)⁺) Y_p + ρ̄ H. In all cases Ψ_{i*}(b) ≤ Ψ_{i*}(τ) ≤ ν̄ Λ_p + P, which
+defines K_{p+1} (with the maximum with K_p), and the rest of the proof of Theorem 3b applies word for word. ∎
+
+`sim/check_depth3.py` simulates random trees of depth 3 in the class of Theorem 6c exactly from the empty network and
+asserts both inequalities of Lemma R\* (as drawdowns of the potentials), Lemma Ab for all pairs y ≤ b, and both
+inequalities of Lemma TT, after tracing the flow back to the source.
