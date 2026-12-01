@@ -12,7 +12,7 @@ up to a constant factor, and up to 2^√n rounds do not allow fewer than about �
 
 | Quantity | Previous best bound | Here | Status |
 |---|---|---|---|
-| Auxiliary neurons for indexing in t rounds, success probability 1 − 1/(2n), lower bound | Ω(n / (t log² n)) [1, Thm 8] | √(n − 1) − (3 + log₂(n t))/2 (Theorem 1) | Claim |
+| Auxiliary neurons for indexing in t rounds, success probability 1 − 1/(2n), lower bound | Ω(n / (t log² n)) [1, Thm 8] | √(n − 1) − (3 + log₂(n t))/2 (Theorem 1) | Claim; counting core in Lean |
 | The same at t = 5√n, where O(√n) neurons suffice [1, Thm 6] | Ω(√n / log² n), implied by [1, Thm 8] | Θ(√n) | Claim |
 | Number k of neurons with a synapse from X against the number ℓ of auxiliary neurons | | k (ℓ + 2 + log₂(n t)) ≥ n − 1 (Theorem 1) | Claim |
 
@@ -88,6 +88,20 @@ m ≥ √(n − 1 + L²/4) − L/2 ≥ √(n − 1) − L/2. ∎
 asserts the lemma (equal rank vectors give equal outputs), the bound on the number of different
 behaviours, and that the number of good inputs is at most this number.
 
+## Lean
+
+`lean/NeuroRam/Rank.lean` (Lean 4 with Mathlib) checks the deterministic core of the proof, with
+only the standard axioms (`lean/axioms.txt`). A network is given by the potentials θ_u(X) and
+arbitrary thresholds c_u(τ, Y, s).
+
+- `state_eq`: the lemma "ranks decide", for inputs on the same side of all thresholds.
+- `same_of_rank`: equal rank vectors put two inputs on the same side of all thresholds in T_u.
+- `card_le_prod`, `card_le_pow`: a set of inputs that the output tells apart pairwise in round t
+  has at most ∏_u (|T_u| + 1) ≤ (M + 1)^m elements, for m neurons with at most M thresholds each.
+
+Not formalized: the stochastic model and the step that fixes the randomness, the bound
+|T_u| ≤ t n 2^{ℓ+1}, the restriction to the k neurons with a synapse from X, and the final algebra.
+
 ## Scope
 
 - The bound holds for the model of [1] as described above, for every choice of real weights and
@@ -100,7 +114,8 @@ behaviours, and that the number of good inputs is at most this number.
   t ≤ 2^√n.
 - Between the lower bound √n − O(log(n t)) and the O(√n) neurons of [1, Thm 6] a constant factor
   remains.
-- The proofs are written proofs; the lemma is also checked by the script on small random networks.
+- The proof is a written proof. Its lemma and counting step are checked in Lean, and the lemma
+  also by the script on small random networks.
 
 ## References
 
