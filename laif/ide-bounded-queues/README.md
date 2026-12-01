@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Setting | Previous result | Our result | Status |
 |---|---|---|---|
-| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4) | Claim |
+| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5) | Claim |
 
 ## Model
 
@@ -47,6 +47,21 @@ and let every block whose own minimum cut equals κ be a network of parallel pat
 (cycles allowed). Then every IDE flow holds bounded volume at all times. The bound is explicit when every block has
 minimum cut κ. The proof extends Theorems 1 and 3 to inflows that stay within a bounded distance of a constant rate
 (Theorems 1a and 3a in [PROOFS.md](PROOFS.md)) and feeds each block the outflow of the one before.
+
+**Theorem 3b (parallel paths with pausing inflow).** On a network of parallel paths with minimum cut κ, let the
+inflow at the source have a bounded rate and satisfy only G(b) − G(a) ≤ κ(b − a) + C over every window, so that it
+may pause for arbitrarily long. Then every IDE flow from the empty network holds at most an explicit constant
+B3b(m, τ, ν, C) at all times. The proof works at times of record volume and does not need the bound of the volume
+by the source label used for Theorem 3; with constant inflow κ it gives a second proof of Theorem 3.
+
+**Theorem 5 (fans at the minimum cut).** Call a network window-stable if every inflow with the window bound of
+Theorem 3b leads to bounded volume. Networks of parallel paths and networks with a larger minimum cut are
+window-stable, and so are series compositions of window-stable networks and *fans*: m internally disjoint paths
+from the source whose end nodes w_1, …, w_k are each followed by a window-stable network R_j to the sink (disjoint
+except at the sink) with minimum cut at least the sum κ_j of the bottlenecks of the paths ending at w_j. The
+construction may be applied recursively. If u = κ, every IDE flow on such a network has bounded volume. The paths
+feed each R_j at a rate of at most κ_j, so R_j stays bounded and only shifts the labels the source sees by a bounded
+amount, which the proof of Theorem 3b absorbs.
 
 The bound B of Theorem 1 is not explicit. For general networks with u = κ, Theorem 2 gives sublinear growth.
 
@@ -94,16 +109,23 @@ non-negative function that starts at 0 and never increases while positive. Full 
   the proof of Theorem 4 and that block inflow rates obey their bound, and it asserts the bound of Theorem 3a for
   every block with minimum cut κ (`python check_chain.py 1 300 400`; the largest ratio of block volume to bound is
   0.33, and the peak volume on [200, 400] is at most 1.4% above that on [0, 200]).
+- `sim/check_window.py` asserts every step of the proof of Theorem 3b on exact simulations of 2 and 3 parallel paths
+  whose inflow switches on and off while respecting the window bound (by a coin flip, only when a single first edge
+  is active, or only when the source label is small) (`python check_window.py 11 8 400`).
+- `sim/check_fan.py` simulates 300 random fans exactly from the empty network with u = κ (2 to 4 paths, one or two
+  groups, each followed by a chain of one or two blocks) and asserts at every phase boundary the label decomposition
+  of each block after a group, the bound κ_j on the rate into w_j, and the bounds of Theorem 3b and Theorem 5
+  (`python check_fan.py 1 300 400`; the largest ratio of volume to bound is 0.33).
 - **Not formalized:** the fluid limit (Lemma 1), the derivation of the pointwise rate facts for a fluid IDE, and
-  Theorems 1 to 4 are written proofs.
+  Theorems 1 to 5 are written proofs.
 - A remark in [PROOFS.md](PROOFS.md) notes one entry of Table 1 of [2] that appears to differ from the value
   forced by the neighbouring rows.
 
 ## Files
 
-- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 4 (with Theorems 1a and 3a).
+- `PROOFS.md`: model, fluid limit (Lemma 1), drift (Lemma 2), proofs of Theorems 1 to 5 (with Theorems 1a, 3a, 3b and Lemma W).
 - `lean/IdeDrift/Drift.lean`: the drift identity and bound of Lemma 2; `lean/IdeDrift/Axioms.lean`, `lean/axioms.txt`.
-- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py` (Python 3, networkx).
+- `sim/ide_sim.py`, `sim/instances.py`, `sim/check_fluid.py`, `sim/check_bounded_lt.py`, `sim/check_parallel.py`, `sim/check_chain.py`, `sim/check_window.py`, `sim/check_fan.py` (Python 3, networkx).
 
 ## References
 

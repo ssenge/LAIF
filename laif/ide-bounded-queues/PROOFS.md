@@ -1,6 +1,6 @@
 # Proofs
 
-This page proves Theorems 1 to 4 of the [README](README.md). Model and notation follow [1] and [2] of the README
+This page proves Theorems 1 to 5 of the [README](README.md). Model and notation follow [1] and [2] of the README
 (Vickrey point queues, single sink).
 
 ## 1. Setting
@@ -373,3 +373,113 @@ such blocks with arbitrary blocks of larger minimum cut (cycles allowed inside t
 simulates such chains exactly from the empty network, asserts at every phase boundary that the labels decompose
 block by block as in the proof and that the inflow rate into each block is at most ḡ_i, and asserts the bound
 B' of Theorem 3a for every tight block with C the largest volume of the blocks before it.
+
+### 8.3 Inflow with only an upper window bound
+
+Theorem 3a asks the inflow to stay within C of κθ from both sides. The lower side is not needed: the inflow may
+pause for arbitrarily long.
+
+**Theorem 3b.** Let the network consist of m internally disjoint s-t paths (notation of Section 7), empty at time 0,
+and let the inflow at s have a measurable rate 0 ≤ g ≤ ḡ whose cumulative inflow satisfies only
+
+  G(b) − G(a) ≤ κ (b − a) + C  for all 0 ≤ a ≤ b.
+
+Put K₀ := max_i (ν̄ (m_i − 1) T_i + P_i + ḡ T_i), δ := 2C + κD and, for s = 0, …, m − 2,
+
+  K_{s+1} := max(K_s, ν̄ (D + K₀/c_min + ((m − 1) K_s + δ)/c_min) + P).
+
+Then every IDE flow satisfies V(θ) ≤ B3b := m K_{m−1} + δ for all θ ≥ 0.
+
+*Proof.* Steps 1 to 3 and inequality (2) of Section 7 use only the queue dynamics of the paths from the empty
+network, so they hold unchanged. V is ρ-Lipschitz with ρ := max(ḡ, κ), since V' = g − Σ_i e_i ∈ [−κ, ḡ].
+
+Fact F (a path that idles holds little). For a.e. s with e_i(s) < c_i, Ψ_i(s) ≤ K₀. If s ≥ T_i, Step 3 gives
+W_i(s − T_i) ≤ (m_i − 1) T_i, so Ψ_i(s − T_i) ≤ ν̄ (m_i − 1) T_i + P_i by (2), and the path receives at most ḡ T_i on
+[s − T_i, s]. If s < T_i, then Ψ_i(s) ≤ X_i(s) ≤ ḡ T_i.
+
+Lemma Y (near a record, one small path bounds all). Let b ≥ 0, M ≥ max_{[0,b]} V and δ' ≥ M − V(b), and let some
+path j satisfy Ψ_j(b) ≤ K₀. Then V(b) ≤ m K_{m−1}, where the K_s are built with δ' in place of δ.
+
+For each path i let θ_i be its last feed time before b as in Step 4. Path i is unfed on [θ_i, b], so Ψ_i is
+non-increasing there, and if X_i(b) > 0 then θ_i > 0 and label_i(θ_i) = L(θ_i) as in (3). Put
+I_s := {i : Ψ_i(b) > K_s}. Then j ∉ I_s, so |I_0| ≤ m − 1. Suppose I_s ≠ ∅ and let τ := max_{i∈I_s} θ_i, attained
+at i*; every path of I_s was fed, so τ > 0.
+
+(Y1) Every i ∈ I_s is unfed on [τ, b] and holds Ψ_i ≥ Ψ_i(b) > K₀ there, so by Fact F and Step 1 it exits at rate
+c_i a.e. on [τ, b]. Hence Σ_{i∈I_s} Ψ_i(b) = Σ_{i∈I_s} Ψ_i(τ) − (b − τ) Σ_{i∈I_s} c_i ≤ M − c_min (b − τ). The at most
+m − 1 paths outside I_s hold at most K_s each, and V(b) ≥ M − δ', so b − τ ≤ ((m − 1) K_s + δ')/c_min.
+
+(Y2) Path j exits at rate at most c_j, so Ψ_j(τ) ≤ Ψ_j(b) + c_j (b − τ), and by (2)
+label_j(τ) ≤ T_j + Ψ_j(τ)/c_j ≤ D + K₀/c_min + (b − τ). Since label_{i*}(τ) = L(τ) ≤ label_j(τ),
+
+  Ψ_{i*}(b) ≤ Ψ_{i*}(τ) ≤ ν̄ label_{i*}(τ) + P ≤ ν̄ (D + K₀/c_min + ((m − 1) K_s + δ')/c_min) + P ≤ K_{s+1}.
+
+So I_{s+1} ⊆ I_s ∖ {i*}. After at most m − 1 rounds no path holds more than K_{m−1}, and V(b) ≤ m K_{m−1}.
+
+Record argument. Fix θ, let M := max_{[0,θ]} V = V(θ₀) with θ₀ ≤ θ, and N := {s : Σ_i e_i(s) < κ}. If N ∩ [0, θ₀]
+is null, then M = G(θ₀) − κθ₀ ≤ C. Otherwise let θ* be the essential supremum of N ∩ [0, θ₀]. No path idles on
+[θ*, θ₀], so M − V(θ*) = G(θ₀) − G(θ*) − κ(θ₀ − θ*) ≤ C. For ε > 0 pick θ' ∈ N ∩ (θ* − ε, θ*] at which some path j
+idles and Step 3 holds; then V(θ') ≥ M − C − ρε. If θ' < T_j, then M ≤ G(θ') + C + ρε ≤ κD + 2C + ρε. Otherwise
+put b := θ' − T_j. Step 3 and (2) give Ψ_j(b) ≤ K₀, and V(θ') ≤ V(b) + G(θ') − G(b) ≤ V(b) + κ T_j + C gives
+V(b) ≥ M − (δ + ρε), while max_{[0,b]} V ≤ M. Lemma Y with δ' = δ + ρε gives M ≤ m K_{m−1} + δ + ρε, with K_{m−1}
+built from δ'. K_{m−1} depends continuously on δ', so ε → 0 gives V(θ) ≤ M ≤ B3b. ∎
+
+The window bound enters only twice: M − V(θ*) ≤ C and G(θ') − G(b) ≤ κT_j + C. With C = 0 and g ≡ κ the argument
+is a second proof of Theorem 3 that does not use Lemma X, with the bound B3b in place of B; for the instance of [2]
+B3b = 232.
+
+**Label perturbation.** The proof uses the source labels only in (Y2), through label_{i*}(τ) ≤ label_j(τ). Suppose
+path i ends at a node w(i) instead of t, the source sees label_i + β_i with β_i(θ) := ℓ_{w(i)}(θ), path i is active
+at s iff label_i + β_i = L, and 0 ≤ β_i ≤ Λ with each β_i continuous. Then (Y2) holds with D + Λ in place of D, and
+Theorem 3b holds for the volume on the paths with K_{s+1} := max(K_s, ν̄ (D + Λ + K₀/c_min + ((m − 1) K_s + δ)/c_min)
++ P), which defines B3b(Λ).
+
+## 9. Theorem 5: fans and series compositions
+
+A two-terminal network H with source a and sink b is *window-stable at rate r* if for all ḡ, C ≥ 0 there is a
+constant B such that every IDE flow of H from the empty network, with inflow at a of rate in [0, ḡ] and
+G(y) − G(x) ≤ r (y − x) + C for all x ≤ y, holds volume at most B at all times.
+
+**Lemma W.**
+
+1. A network whose minimum a-b cut exceeds r is window-stable at r.
+2. A parallel-path network whose minimum cut is at least r is window-stable at r.
+3. (Series) A chain of blocks H_1, …, H_k (as in Section 8.2) whose blocks are all window-stable at r is
+   window-stable at r.
+4. (Fans) Let H consist of m internally disjoint paths π_1, …, π_m from a, where π_i ends at a node w(i), together
+   with networks R_1, …, R_k, where R_j runs from w_j to b and R_1, …, R_k are pairwise disjoint except for b, and
+   meet the paths only at their end nodes (a path may also end at b). Let c_i be the bottleneck of π_i,
+   κ_j := Σ_{i : w(i) = w_j} c_i, and let R_j be window-stable at κ_j with minimum w_j-b cut at least κ_j. Then the
+   minimum a-b cut of H is Σ_i c_i, and H is window-stable at every r ≤ Σ_i c_i.
+
+*Proof.* 1 is Theorem 1a. 2 is Theorem 3b, since a window bound at rate r ≤ κ is also one at rate κ.
+
+3. As in the proof of Theorem 4: the flow restricted to H_i is an IDE of H_i from the empty network whose inflow
+rate is at most the capacity entering w_{i−1}, and if the blocks before H_i hold at most S_{i−1}, then
+G_i(y) − G_i(x) = G(y) − G(x) − (V_{<i}(y) − V_{<i}(x)) ≤ r (y − x) + C + S_{i−1}. Induction on i.
+
+4. The cut through the bottleneck edges has capacity Σ_i c_i, and c_i along every π_i followed by a flow of value
+κ_j through each R_j is an a-b flow of that value, so the minimum cut is Σ_i c_i. Every edge leaving a node of
+R_j other than b lies in R_j, so the labels in R_j are its own labels towards b, and the flow restricted to R_j is
+an IDE of R_j from the empty network with inflow at w_j equal to the total exit rate of the paths ending there.
+By Step 1 this rate is at most κ_j at all times, a window bound at rate κ_j with C = 0, so R_j holds at most some
+B_j, every queue of R_j is at most B_j, and 0 ≤ ℓ_{w_j} ≤ Λ_j := Σ_{e∈R_j} τ_e + B_j/min_{e∈R_j} ν_e. The paths then
+form a parallel-path network with label perturbations β_i = ℓ_{w(i)} ∈ [0, Λ], Λ := max_j Λ_j, and inflow with a
+window bound at rate r ≤ Σ_i c_i. By Section 8.3 they hold at most B3b(Λ), and H holds at most
+B3b(Λ) + Σ_j B_j. ∎
+
+**Theorem 5.** Let u = κ and let the network be built from blocks of minimum cut larger than the rate they
+carry and from parallel-path networks by series composition and fans as in Lemma W (applied recursively, so the
+networks R_j of a fan may themselves be chains of fans). Then every IDE flow from the empty network has bounded
+volume.
+
+*Proof.* Constant inflow κ satisfies the window bound at rate κ with C = 0. ∎
+
+Theorem 5 contains Theorems 3 and 4. It also covers networks in which parallel paths from the source merge in
+groups and each group continues through its own chain of blocks, for example two paths of bottleneck 1 that merge
+and continue through a parallel-path block of minimum cut 2, beside a third path straight to the sink.
+`sim/check_window.py` asserts Fact F, (Y1), (Y2) and B3b on exact simulations of 2 and 3 parallel paths with on/off
+inflow that respects the window bound. `sim/check_fan.py` simulates 300 random fans exactly from the empty network
+(2 to 4 paths, one or two groups, each followed by a chain of one or two blocks, with u = κ) and asserts at every
+phase boundary the label decomposition of each tail block, the bound κ_j on the rate into w_j, the bound B3b(Λ) on
+the volume of the paths (with Λ the largest label of a w_j observed), and B3b for every tight tail block.
