@@ -2,7 +2,7 @@
 
 Written 1 Dec 2026.
 
-Let G be a graph with n vertices, m edges and C ≥ 1 cliques on k vertices. The task is to output Ĉ with |Ĉ − C| ≤ εC. Classically this takes Θ*(n/C^{1/k} + m^{k/2}/C) queries [1], and for graphs of arboricity at most α it takes Θ*(min{nα^{k−1}/C, n/C^{1/k} + mα^{k−2}/C}) queries [2]. For triangles (k = 3) the classical bound goes back to [3], and a quantum algorithm with O*(√n/C^{1/6} + m^{3/4}/√C) queries and a nearly matching lower bound are known [5]. Here the quantum bounds are extended to every fixed k, for general graphs, for graphs of bounded arboricity and for graphs of bounded degree, together with quantum lower bounds for all three classes. For bounded arboricity, a k-clique close to uniform in total variation can be sampled at the same cost as counting.
+Let G be a graph with n vertices, m edges and C ≥ 1 cliques on k vertices. The task is to output Ĉ with |Ĉ − C| ≤ εC. Classically this takes Θ*(n/C^{1/k} + m^{k/2}/C) queries [1], and for graphs of arboricity at most α it takes Θ*(min{nα^{k−1}/C, n/C^{1/k} + mα^{k−2}/C}) queries [2]. For triangles (k = 3) the classical bound goes back to [3], and a quantum algorithm with O*(√n/C^{1/6} + m^{3/4}/√C) queries and a nearly matching lower bound are known [5]. Here the quantum bounds are extended to every fixed k, for general graphs, for graphs of bounded arboricity and for graphs of bounded degree, together with quantum lower bounds for all three classes. For bounded arboricity, a k-clique close to uniform in total variation can be sampled at the same cost as counting. For every motif with a cycle through all its vertices, the classical algorithm is sped up quadratically in its m-term and by the exponent k/(k+1) in its n-term, and the sampling cost per copy is the square root of the classical one.
 
 **Model.** Quantum general graph model: unitary oracles for degree queries v ↦ d_v, neighbour queries (v, i) ↦ the i-th neighbour of v (or a null symbol if i > d_v), and pair queries (u, v) ↦ [uv ∈ E]. The cost is the number of queries. The vertex set is [n] and n is known; m and C are not. An algorithm succeeds with probability at least 2/3 (Theorem 1: at least 1 − 1/log n). O*(·) hides factors polynomial in log n and 1/ε and a factor e^{O(k)}; k ≥ 3 is a constant.
 
@@ -14,6 +14,7 @@ Let G be a graph with n vertices, m edges and C ≥ 1 cliques on k vertices. The
 | The same, maximum degree at most Δ, k ≥ 3 | O*(√n/C^{1/6} + m^{3/4}/√C) quantum for k = 3 [5]; O*(min{nα^{k−1}/C, n/C^{1/k} + mα^{k−2}/C}) classical [2], with α ≤ Δ | O*(min{√(nΔ^{k−1}/C), √n/C^{1/(2k)} + √(mΔ^{k−2}/C)}) (Theorem 2) |
 | The same, arboricity at most α, k ≥ 3 | O*(min{nα^{k−1}/C, n/C^{1/k}} + mα^{k−2}/C) classical [2] | O(min{√(nα^{k−1}/C), √n/C^{1/(2k)}} + √(mα^{k−2}/C)) · (log n/ε)^{O(k)} · k^{O(k²)} (Theorem 4); matches Theorem 3(b) up to polylog n, poly(1/ε) and k^{O(k²)} for C ≥ (α/k)^{k−2} |
 | Sampling a k-clique ε-close in total variation to uniform, arboricity at most α, k ≥ 3 | O*(min{nα, max{((nα)^{k/2}/C)^{1/(k−1)}, nα^{k−1}/C}}) classical, pointwise close to uniform, for m = O(nα) [11] | O(min{√(nα^{k−1}/C), √n/C^{1/(2k)}} + √(mα^{k−2}/C)) · (log n/ε)^{O(k)} · k^{O(k²)} expected (Theorem 5); matches Theorem 3(b) in the same range as Theorem 4 |
+| Approximate counting of a Hamiltonian motif F on k vertices (cycles C_k, k ≥ 4, chorded cycles) | O*(min{n/n_F^{1/k} + m^{k/2}/n_F, n + m}) classical [12] | O*(min{(n/n_F^{1/k})^{k/(k+1)} + n/√m + m^{k/4}/√n_F, n + m}) (Theorem 6); lower bound Ω̃(√(n/(k n_F^{1/k}))) (Theorem 8) |
 | Lower bound, general graphs, k ≥ 4 | quantum lower bound for k = 3 only [5] | Ω̃_k(√n/C^{1/(2k)} + min{m^{k/4}/√C, √m}) (Theorem 3(a)); tight for C ≥ (√m/k)^{k−2} |
 | Lower bound, arboricity at most α, or maximum degree at most 3α, k ≥ 3 | Ω(min{nα^{k−1}/(k^k C), n/(kC^{1/k})} + min{m(α/k)^{k−2}/C, m}) classical [2] | Ω̃(min{√(nα^{k−1}/(k^k C)), √(n/(kC^{1/k}))} + min{√(m(α/k)^{k−2}/C), √m}) (Theorem 3(b), (c)) |
 
@@ -225,6 +226,52 @@ With probability 1 − O(ε) over its first step, no k-clique is output with pro
 
 The proof uses one fixed threshold and a constant ε′: the sure cliques are found for every value of u. For the lower bound, stop the sampler after three times its expected cost; on the graphs of Theorem 3(b) with C cliques it then outputs a k-clique with probability at least 2/3 − ε, which binom(k, 2) pair queries verify, and on the graphs without k-cliques it outputs none. A constant number of repetitions tells the two cases apart with probability 2/3, so Theorem 3(b) bounds the cost of Theorem 5 from below, and Theorem 5 is tight in the range C ≥ (α/k)^{k−2}.
 
+## Hamiltonian motifs
+
+A motif F on k ≥ 3 vertices is Hamiltonian if it has a cycle through all k vertices: cycles C_k, k-cliques, and cycles with chords are examples. A copy of F is a subgraph of G isomorphic to F, and n_F is the number of copies. Here m counts ordered edges, m̄ ∈ [m, 4m] is an estimate, and O* also hides factors k^{O(k)}. Classically, (1 ± ε)-approximate counting of a Hamiltonian F takes O*(min{n/n_F^{1/k} + m^{k/2}/n_F, n + m}) queries [12], where n + m is the cost of reading the graph.
+
+**The samplers of [12].** Fix an integer γ ≤ √m̄. Let κ_F ≤ k! be the number of copies of F in K_k that contain a fixed Hamiltonian cycle.
+- A copy is *low* if all its vertices have degree at most γ. The low sampler draws a uniform vertex and walks k − 1 steps, each choosing an index in [γ] and failing if it exceeds the degree or reaches a vertex of degree above γ. It closes the cycle with a pair query, chooses a copy of F through the cycle with probability 1/κ_F, and keeps it with a fixed probability. Every low copy is output with probability exactly 1/(nγ^{k−1}κ_F).
+- A copy is *mixed* otherwise. A degree structure is built from a multiset of O*(n/γ) uniform vertices and their degrees. After that, a vertex v with d(v) > γ is drawn with probability (1 ± ε)d(v)/(2m) at unit cost. The mixed sampler covers a copy by paths. Each path starts at a vertex of degree above γ drawn from the structure, and continues through vertices of degree at most √m̄, each step taken with probability 1/(2√m̄). The paths are joined by pair queries, and a copy is kept with probability inverse to the number of its path covers. Every mixed copy is output with probability (1 ± ε)^k/B_>, where B_> = Θ_k(m̄^{k/2}κ_F).
+- The combined sampler runs one of the two and outputs every copy with probability (1 ± ε)^k/B, where B = nγ^{k−1}κ_F + B_>. Each run makes O(k²) queries.
+
+**Theorem 6.** Let F be a Hamiltonian motif on k ≥ 3 vertices. A quantum algorithm outputs a (1 ± ε)-estimate of n_F with probability at least 2/3 using an expected
+
+O*(min{n/γ* + m^{k/4}/√n_F, n + m}) queries, where γ* = min{(n·n_F)^{1/(k+1)}, √m}.
+
+The first term n/γ* is (n/n_F^{1/k})^{k/(k+1)} when n·n_F ≤ m^{(k+1)/2}, and n/√m otherwise. The bound is never above the classical bound of [12]. It is below it by a polynomial factor exactly when n_F ≤ m^{k/2}/n^{Ω(1)} and m^{k/2}/n_F ≤ (n + m)^{2−Ω(1)}.
+
+*Proof.*
+- **Advice.** Given m̄ and a guess n̄_F, set γ = min{(n·n̄_F)^{1/(k+1)}, √m̄}. Build the degree structure classically with O*(n/γ) queries; the construction of [12] needs only γ ≤ √m̄. The combined sampler uses a fixed number of random bits and O(k²) queries. With the structure stored classically, it runs as a unitary, and every copy is accepted with probability (1 ± ε/(6k))^k/B. Amplitude estimation [8] with O(√(B/n̄_F)/ε) iterations estimates the acceptance probability P to relative error ε/3 when n̄_F ≤ n_F, and the output is B times the estimate.
+- **Cost.** The cost is O*(n/γ + √(B/n̄_F)) = O*(n/γ + √(nγ^{k−1}/n̄_F) + m̄^{k/4}/√n̄_F). At γ = (n·n̄_F)^{1/(k+1)} the first two terms are equal to (n/n̄_F^{1/k})^{k/(k+1)}. If this γ is above √m̄, then γ = √m̄ and the second term is at most the first, n/√m̄.
+- **Search.** An estimate m̄ costs O*(√n/m^{1/4}) [5], which is at most n/√m. The guesses n̄_F halve from κ_F m̄^{k/2}, and the search stops at the first guess with n̂ ≥ n̄_F/2.
+  - At each guess, the decision uses 20√(B/n̄_F) iterations, so the additive error is at most (π/20 + π²/400)·n̄_F/B. A guess n̄_F > 4n_F then gives n̂ < n̄_F/2, and a guess n̄_F ≤ n_F gives n̂ ≥ n̄_F/2.
+  - The search therefore stops at some n̄_F ∈ [n_F/2, 4n_F], where the final estimate is taken with ε.
+  - Each of the O(k log n) guesses builds its own structure and estimates with failure probability 1/(20k log n). The cost grows by a factor of at most √2 per guess, so the total is O(k) times the cost at the last guess.
+- **Reading the graph.** If the cost computed from n, m̄ and n̄_F would exceed n + m̄, the algorithm reads all degrees and neighbour lists and counts exactly.
+- **Comparison.** (n·n_F)^{1/(k+1)} ≥ n_F^{1/k}, since n_F ≤ n^k, and √m ≥ n_F^{1/k}, since n_F ≤ m^{k/2}. So n/γ* ≤ n/n_F^{1/k}, and the second term is the square root of the classical one. ∎
+
+**Theorem 7.** Let F be a Hamiltonian motif on k ≥ 3 vertices. There is a preprocessing step: Theorem 6, then the classical degree structure with γ = n̄_F^{1/k}, at cost O*(n/n_F^{1/k}) classical queries plus the cost of Theorem 6. It succeeds with probability 1 − δ. After it, each further copy of F is output with an expected O*(√(n/n_F^{1/k}) + m^{k/4}/√n_F) queries. Every copy has probability in (1 ± ε)/n_F, and the samples are independent.
+
+*Proof.* Given the structure, the combined sampler accepts every copy f with probability q_f ∈ (1 ± ε/(6k))^k/B, and in total with P ≥ n_F/(2B). Amplitude amplification with an unknown success probability [8] returns an accepted outcome after an expected O(√(B/n_F)) runs. Each amplification step multiplies the accepted part by one scalar, so the output is f with probability exactly q_f/P. With γ = n_F^{1/k}, B/n_F = O*(n/n_F^{1/k} + m^{k/2}/n_F). ∎
+
+At the same γ this is the square root of the classical cost per sample [12]. A smaller γ trades a cheaper sample for a larger preprocessing cost n/γ, both classically and here.
+
+**Theorem 8.** Let F be a Hamiltonian motif on k ≥ 3 vertices, and let C ≥ 1 with binom(n/2, k) ≥ C. Let w ≤ kC^{1/k} be the least integer with binom(w, k) ≥ C. Every quantum algorithm that tells n_F = 0 from n_F ≥ C with probability 2/3 makes Ω(√(n/(kC^{1/k}))/log n) queries, on graphs with Θ(M + w²) edges, where
+- M ≤ n²/16 is arbitrary if F is not bipartite, and
+- M ≤ ex(n/2, F), the largest number of edges of a graph on n/2 vertices without a copy of F, if F is bipartite (for C_4 this is Θ(n^{3/2})).
+
+The same bound holds for every algorithm that outputs a copy of F with probability at least 2/3 whenever one exists.
+
+*Proof.* Split the vertices into two halves.
+- On the first half, put a fixed graph H with M edges and no copy of F: a bipartite graph if F is not bipartite, and an extremal graph without F otherwise.
+- On the second half, put N = ⌊n/(2w)⌋ blocks of w vertices. Block i is K_w if x_i y_i = 1 and has no edges otherwise.
+- No edges join the halves, and F is connected, so every copy of F lies in one block. For x ∧ y = 0 there is no copy, and for |x ∧ y| = 1 there are binom(w, k)·n_F(K_k) ≥ C.
+- Queries on H do not depend on the input, and queries on block i depend on (x_i, y_i) only. So, as in the proof of Theorem 3, q queries give a protocol for INT_1^N with O(q log n) qubits [6], which needs Ω(√N) qubits [7].
+- A sampler gives such an algorithm: its output is checked with binom(k, 2) pair queries. ∎
+
+For F = K_k, Theorem 3(a) adds the lower bound for the m-term.
+
 ## Scope
 
 - Theorems 1 and 3(a) match for C ≥ (√m/k)^{k−2}, up to a factor k^{Θ(k)}, polylogarithmic factors and poly(1/ε). For smaller C the bounds m^{k/4}/√C and √m differ; for triangles this range is open as well [5].
@@ -233,6 +280,9 @@ The proof uses one fixed threshold and a constant ε′: the sure cliques are fo
 - Theorem 4 counts queries and carries the factor (log n/ε)^{O(k)}·k^{O(k²)}: (log n/ε)^{O(k)} comes from one amplifier per level of the chain (Lemmas 7 and 8), and k^{O(k²)} from the thresholds of [2] and the width of the threshold range in Lemma 11. Its ε-exponent grows with k. The arboricity bound α is part of the input.
 - Theorem 4 uses [2, Claim 3.1, Lemma 6.1, Claim 6.2] and the search over count estimates of [2, Section 7] as stated there, and the variable-time mean estimation of [5, Thm 5.4.4] as stated there, with the estimates of Lemma 7 kept in a register of the variable-time algorithm. Branches in superposition run different numbers of amplification rounds, which is counted in the variable-time model of [5, Def. 5.2.1].
 - Theorem 5 gives closeness in total variation. Sampling where every k-clique is output with probability (1 ± ε)/C, the notion of [11], is not covered. Its cost bound is in expectation, and the worst-case form adds a factor O(1/ε).
+- In Theorem 6 the n-term has the exponent k/(k+1) of the classical n-term (or is n/√m), while Theorem 8 gives the exponent 1/2. Theorem 7 gives the square root per sample, after a classical preprocessing of cost O*(n/n_F^{1/k}).
+- A quantum lower bound for the m-term m^{k/4}/√n_F of Theorem 6 is covered for k-cliques (Theorem 3(a)); for odd cycles it is not covered. For bipartite F, Theorem 8 holds for edge counts up to ex(n/2, F).
+- Theorems 6 and 7 use the samplers, the degree structure and the search of [12] (Lemmas 3.2 to 3.9 and Theorem 3.10 there) as stated. For F = K_k, Theorem 1 gives the stronger bound.
 - Theorem 3 holds for ε = 1/2 and success probability 2/3, and loses a factor log n from the simulation of queries by communication.
 - Theorem 1 relies on the variable-time mean estimators of [5, Chapter 5] and on the parts of the analysis of [5, Section 6.4] that use only the coefficient of variation and the ℓ2-average stopping time of the estimators.
 
@@ -250,6 +300,8 @@ The proof uses one fixed threshold and a constant ε′: the sure cliques are fo
 - [sim/amp_fresh_copy.py](sim/amp_fresh_copy.py) models one amplifier stage on one qubit. With the estimation on a fresh copy, the accepted mass equals the calibrated mixture of Lemma 7. With the estimation on the main register (phase register kept, or the estimate copied and the estimation undone) it is 0.50 to 0.57, resp. 0.11 to 0.38, instead of 0.08 to 0.23, for success probabilities from 10⁻³ to 0.027.
 - [sim/samp_tv.py](sim/samp_tv.py) computes the output distribution of the base sampler of Theorem 5 exactly on six graph families for k = 3, 4: one amplification per node, the leaf test with one answer per prefix, and answers with probability 1/2 at prefixes near the threshold. It asserts Σ_o Pr[leaf test accepts o] ≤ 1, w_K ≤ 1, ε₁ ≤ 3η (largest value 10⁻⁴) and the bound TV ≤ ε₁ + (number of cliques that are not sure)/C.
 - [sim/samp_adv.py](sim/samp_adv.py) repeats this with a random schedule at every node (N ∈ {N₀, N₀ + 2, N₀ + 4}, coin A/N²) and answers near the threshold that say Active with probability 10⁻³, 0.999 or uniform in [0, 1]. It asserts w_K ≤ 1, the total variation bound and W ≥ (1 − ε₁)·(number of sure cliques) for every threshold. Both scripts scale the thresholds of [2] down and set sociable prefixes inactive, as (N2) gives at the real thresholds; they do not model the staged estimates of Lemma 7, the top level or the cost.
+- [sim/hm_samplers.py](sim/hm_samplers.py) follows the low and mixed samplers of [12] step by step with exact fractions, with a degree structure that draws v with probability exactly d(v)/(2m̄), on 42 runs: graphs with 7 to 12 vertices, F ∈ {C_3, C_4, C_4 with a chord, K_4, C_5, C_5 with a chord}, and several γ ≤ √m̄. Every low copy has probability exactly 1/(nγ^{k−1}κ_F), every mixed copy exactly 1/(2^{2k−1}m̄^{k/2}κ_F), and nothing else is output (11 low and 724 mixed copies). The sampled structure of [12], amplitude estimation and the search are not modelled.
+- [sim/hm_bounds.py](sim/hm_bounds.py) compares the exponents of the classical bound, Theorem 6 and Theorem 8 for k = 3 to 8 on a grid of m and n_F, all capped at n + m. It asserts that Theorem 6 is never above the classical bound, that it is strictly below exactly in the range stated after Theorem 6, that it is never below Theorem 8 where Theorem 8 is proved, and the identity for the first term. It also checks the copy counts of the blocks of Theorem 8, that forests and a complete bipartite graph contain no copy of the non-bipartite motifs, and the stopping rule of the search.
 
 ## Lean
 
@@ -283,7 +335,7 @@ The library `KCliqueCount` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) check
 
 lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
 
-**Not formalized:** Theorems 1 to 5, Fact 1 and Lemmas 1 to 11 are Claims. Lean checks the inequalities listed above. On paper only: the sampler and the probabilistic content of Lemmas 1 to 5 (expectations, independence, the chain structure of the k-cliques), the bound Φ ≤ √(2m) of Fact 1, the moment bound E[N_v²] ≤ k M^k E[N_v] of Lemma 5, the weighted variant, the search, bucket and cost analysis of Theorem 1, the estimator of Theorem 2, the families B and E of Theorem 3 with their clique counts, the amplifiers of Lemmas 7 and 8, the chain from I and Lemmas 9 to 11, the estimates and cost analysis of Theorem 4, and the leaf test, top level and total variation bound of Theorem 5. The variable-time mean estimators and the triangle analysis of [5], amplitude estimation [8], the simulation of [6], the communication bounds of [7] and [4], the lemmas of [2] named in Theorem 4 and the clique bounds of [10] are used as stated there.
+**Not formalized:** Theorems 1 to 8, Fact 1 and Lemmas 1 to 11 are Claims. Lean checks the inequalities listed above. On paper only: the sampler and the probabilistic content of Lemmas 1 to 5 (expectations, independence, the chain structure of the k-cliques), the bound Φ ≤ √(2m) of Fact 1, the moment bound E[N_v²] ≤ k M^k E[N_v] of Lemma 5, the weighted variant, the search, bucket and cost analysis of Theorem 1, the estimator of Theorem 2, the families B and E of Theorem 3 with their clique counts, the amplifiers of Lemmas 7 and 8, the chain from I and Lemmas 9 to 11, the estimates and cost analysis of Theorem 4, the leaf test, top level and total variation bound of Theorem 5, and Theorems 6 to 8. The variable-time mean estimators and the triangle analysis of [5], amplitude estimation [8], the simulation of [6], the communication bounds of [7] and [4], the lemmas of [2] named in Theorem 4, the clique bounds of [10] and the samplers, degree structure and search of [12] are used as stated there.
 
 ## References
 
@@ -298,3 +350,4 @@ lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
 9. A. Ambainis. Variable time amplitude amplification and a faster quantum algorithm for solving systems of linear equations. STACS 2012. arXiv:1010.4458.
 10. N. Chiba, T. Nishizeki. Arboricity and subgraph listing algorithms. SIAM Journal on Computing 14(1), 1985, pages 210 to 223.
 11. T. Eden, D. Ron, W. Rosenbaum. Almost optimal bounds for sublinear-time sampling of k-cliques in bounded arboricity graphs. ICALP 2022. arXiv:2012.04090.
+12. T. Eden, R. Levi, D. Ron, R. Rubinfeld. Approximately counting and sampling Hamiltonian motifs in sublinear time. STOC 2025. arXiv:2503.09810.
