@@ -58,52 +58,53 @@ class Sys:
 def tau_grk(K): return np.pi / 4 - c_grk(K) / np.sqrt(K)
 
 
-for K in (2, 3, 4, 5, 8, 16, 64, 1000):
-    S = Sys(K)
-    # 1. coordinates: start, V = 2 sqrt(K-1) r / K, speed bound |du| + |dw| <= 2 sqrt K V
-    for _ in range(200):
-        p, s_ = rng.uniform(0, 1, 2)
-        if p * p + (K - 1) * s_ * s_ >= 1: continue
-        r = np.sqrt(1 - p * p - (K - 1) * s_ * s_)
-        u, w = np.sqrt((K - 1) / K) * (p - s_), np.sqrt((K - 1) / K) * (p + s_)
-        assert abs(np.sqrt(S.V2(u, w)) - 2 * np.sqrt(K - 1) * r / K) < 1e-12
-        dp, ds = rng.uniform(-1, 1, 2) * 2 * r
-        du, dw = np.sqrt((K - 1) / K) * (dp - ds), np.sqrt((K - 1) / K) * (dp + ds)
-        assert abs(du) + abs(dw) <= 2 * np.sqrt(K) * np.sqrt(S.V2(u, w)) + 1e-12
-    # 2. W(start) = H family at the start = GRK; time units match tau_GRK
-    phi = minimize_scalar(lambda t: S.diag(t, S.u0) + S.L(t, t), bounds=(0, min(S.u0, S.m)),
-                          method="bounded", options={"xatol": 1e-14}).fun
-    phi = min(phi, S.diag(0, S.u0))
-    assert abs(phi / (2 * np.sqrt(K)) - tau_grk(K)) < 1e-9, (K, phi / (2 * np.sqrt(K)), tau_grk(K))
-    # Grover leg in time units: diag(u0/rho, u0)/(2 sqrt K) = arccos(1/rho)/2
-    for rho in (1.001, 1.1, 1.5):
-        assert abs(S.diag(S.u0 / rho, S.u0) / (2 * np.sqrt(K)) - np.arccos(1 / rho) / 2) < 1e-12
-    # 3. pointwise lemmas: L increasing in w; |F_u| <= f(u, w) for w1 >= u; |E_u| <= f(u, w)
-    h = 1e-7
-    worst = 0.0
-    for _ in range(3000):
-        u, w = S.rand_point()
-        if w < S.m:
-            w1 = rng.uniform(u, w)
-            assert S.L(u, w1) <= S.L(u, w) + 1e-13
-            Fu = (S.F(u + h, w, w1) - S.F(u - h, w, w1)) / (2 * h)
-            worst = max(worst, abs(Fu) * np.sqrt(S.V2(u, w)) - 1)
-        t = rng.uniform(0, min(u, S.m))
-        Eu = (S.E(u + h, w, t) - S.E(u - h, w, t)) / (2 * h)
-        worst = max(worst, abs(Eu) * np.sqrt(S.V2(u, w)) - 1)
-    assert worst < 1e-5, worst
-    # 4. Bellman closure (numerical): W(X) <= W(Y) + cost of the axis move X -> Y
-    viol = 0.0
-    for _ in range(300):
-        u, w = S.rand_point()
-        hh = 1e-3 * rng.uniform(0.1, 1)
-        WY = S.W(u, w)
-        for X in ((u, w + hh), (u, w - hh), (u + hh, w), (u - hh, w)):
-            if not (0 <= X[0] <= X[1]) or S.V2(*X) <= 1e-4: continue
-            seg = S.wleg(u, min(w, X[1]), max(w, X[1])) if X[0] == u else \
-                abs(S.L(max(u, X[0]), w) - S.L(min(u, X[0]), w))
-            viol = max(viol, S.W(*X) - WY - seg)
-    assert viol < 1e-9, viol
-    print(f"K={K}: tau(W start)={phi / (2 * np.sqrt(K)):.12f} tau_GRK={tau_grk(K):.12f} "
-          f"max |F_u|,|E_u| V - 1 = {worst:.1e}, closure violation {viol:.1e}")
-print("ok")
+if __name__ == "__main__":
+    for K in (2, 3, 4, 5, 8, 16, 64, 1000):
+        S = Sys(K)
+        # 1. coordinates: start, V = 2 sqrt(K-1) r / K, speed bound |du| + |dw| <= 2 sqrt K V
+        for _ in range(200):
+            p, s_ = rng.uniform(0, 1, 2)
+            if p * p + (K - 1) * s_ * s_ >= 1: continue
+            r = np.sqrt(1 - p * p - (K - 1) * s_ * s_)
+            u, w = np.sqrt((K - 1) / K) * (p - s_), np.sqrt((K - 1) / K) * (p + s_)
+            assert abs(np.sqrt(S.V2(u, w)) - 2 * np.sqrt(K - 1) * r / K) < 1e-12
+            dp, ds = rng.uniform(-1, 1, 2) * 2 * r
+            du, dw = np.sqrt((K - 1) / K) * (dp - ds), np.sqrt((K - 1) / K) * (dp + ds)
+            assert abs(du) + abs(dw) <= 2 * np.sqrt(K) * np.sqrt(S.V2(u, w)) + 1e-12
+        # 2. W(start) = H family at the start = GRK; time units match tau_GRK
+        phi = minimize_scalar(lambda t: S.diag(t, S.u0) + S.L(t, t), bounds=(0, min(S.u0, S.m)),
+                              method="bounded", options={"xatol": 1e-14}).fun
+        phi = min(phi, S.diag(0, S.u0))
+        assert abs(phi / (2 * np.sqrt(K)) - tau_grk(K)) < 1e-9, (K, phi / (2 * np.sqrt(K)), tau_grk(K))
+        # Grover leg in time units: diag(u0/rho, u0)/(2 sqrt K) = arccos(1/rho)/2
+        for rho in (1.001, 1.1, 1.5):
+            assert abs(S.diag(S.u0 / rho, S.u0) / (2 * np.sqrt(K)) - np.arccos(1 / rho) / 2) < 1e-12
+        # 3. pointwise lemmas: L increasing in w; |F_u| <= f(u, w) for w1 >= u; |E_u| <= f(u, w)
+        h = 1e-7
+        worst = 0.0
+        for _ in range(3000):
+            u, w = S.rand_point()
+            if w < S.m:
+                w1 = rng.uniform(u, w)
+                assert S.L(u, w1) <= S.L(u, w) + 1e-13
+                Fu = (S.F(u + h, w, w1) - S.F(u - h, w, w1)) / (2 * h)
+                worst = max(worst, abs(Fu) * np.sqrt(S.V2(u, w)) - 1)
+            t = rng.uniform(0, min(u, S.m))
+            Eu = (S.E(u + h, w, t) - S.E(u - h, w, t)) / (2 * h)
+            worst = max(worst, abs(Eu) * np.sqrt(S.V2(u, w)) - 1)
+        assert worst < 1e-5, worst
+        # 4. Bellman closure (numerical): W(X) <= W(Y) + cost of the axis move X -> Y
+        viol = 0.0
+        for _ in range(300):
+            u, w = S.rand_point()
+            hh = 1e-3 * rng.uniform(0.1, 1)
+            WY = S.W(u, w)
+            for X in ((u, w + hh), (u, w - hh), (u + hh, w), (u - hh, w)):
+                if not (0 <= X[0] <= X[1]) or S.V2(*X) <= 1e-4: continue
+                seg = S.wleg(u, min(w, X[1]), max(w, X[1])) if X[0] == u else \
+                    abs(S.L(max(u, X[0]), w) - S.L(min(u, X[0]), w))
+                viol = max(viol, S.W(*X) - WY - seg)
+        assert viol < 1e-9, viol
+        print(f"K={K}: tau(W start)={phi / (2 * np.sqrt(K)):.12f} tau_GRK={tau_grk(K):.12f} "
+              f"max |F_u|,|E_u| V - 1 = {worst:.1e}, closure violation {viol:.1e}")
+    print("ok")

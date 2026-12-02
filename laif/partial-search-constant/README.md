@@ -1,4 +1,4 @@
-# Partial quantum search: the optimal saving of exact algorithms
+# Partial quantum search: the optimal saving constant
 
 2 Dec 2026
 
@@ -6,7 +6,7 @@
 
 A database of N = Kb items is split into K blocks of b items. One item x is marked, and the task is to name the block of x with as few oracle queries as possible. Finding x itself needs about (π/4)√N queries, and naming only its block saves a multiple of √b. The best known algorithm [1, 2] uses (π/4)√N − c_GRK(K)√b + o(√b) queries, where c_GRK(K) = η_K − α_K with tan(2η_K/√K) = √(3K − 4)/(K − 2) and cos 2α_K = (K − 2)/(2(K − 1)): c_GRK = 0.3253, 0.3370, 0.3398, 0.3418 for K = 2, 3, 4, 8, and √3/2 − π/6 = 0.3424 as K → ∞ [2, Eq. (21)]. In [1] it is shown that every algorithm with error O(N^{−1/4}) needs at least (π/4)(1 − 1/√K)√N − o(√N) queries, so the saving is at most (π/4)√b + o(√N). In the large-block limit, the algorithm of [1, 2] is optimal among algorithms built from global and local Grover steps [3].
 
-Here the algorithm is arbitrary: any number of workspace qubits, adaptive unitaries, intermediate measurements, and a phase, bit or controlled oracle, with a number of queries T fixed in advance. The answer must be exact (zero error), except in Theorem 1 (b), which allows error δ on every input.
+Here the algorithm is arbitrary: any number of workspace qubits, adaptive unitaries, intermediate measurements, and a phase, bit or controlled oracle, with a number of queries T fixed in advance. The answer must be exact (zero error) in Theorems 1 (a), 2 and 3; Theorems 1 (b) and 4 allow an error δ on every input.
 
 ## Results
 
@@ -14,8 +14,9 @@ Here the algorithm is arbitrary: any number of workspace qubits, adaptive unitar
 |---|---|---|
 | Saved queries (π/4)√N − T of partial search, every K | at most (π/4)√b + o(√N) for error O(N^{−1/4}) [1] | at most c_0(K)√b + O(1) for exact algorithms and c_0(K)√b + O(√(δN)) for error δ, c_0(K) = (√K/2) arcsin(1/√K) ≤ 0.5554 (Theorem 1) |
 | Saved queries of exact algorithms, every K | at most (π/4)√b + o(√N), implied by [1]; the algorithm of [1, 2] saves c_GRK√b + o(√b) | **at most c_GRK(K)√b + (√K/2) b^{1/4}√(1 + b^{−1/2})** for every b (Theorem 3) |
+| Saved queries with error δ → 0, every K | at most (π/4)√b + o(√N) [1]; the algorithm of [1, 2] saves c_GRK√b + o(√b) with error o(1) | **at most c_GRK(K)√b + ε_K(δ)√N + O(b^{1/4})** with ε_K(δ) = O(δ^{1/4}) for K ≥ 3 and O(δ^{1/6}) for K = 2 (Theorem 4) |
 
-So no exact algorithm saves more than the constant c_GRK(K) of [1, 2], for any K and any strategy.
+So no exact algorithm saves more than the constant c_GRK(K) of [1, 2], for any K and any strategy, and for algorithms whose error tends to 0 the optimal constant is exactly c_GRK(K).
 
 ## Notation
 
@@ -61,12 +62,26 @@ It remains to evaluate W at the start. On D, W(u, w) ≥ W(u, u) = Φ(u), the le
 
 `sim/analytic.py` checks the closed forms, facts (ii) and (iii) at random points, and the step inequality at numerically minimized W, for several K. An independent, computer-assisted lower bound on V_K from an exact linear-programming certificate (`sim/lpcal.py`) agrees: for example V_4 ≥ 0.612969 against τ_GRK = 0.615479.
 
+**Lemma D (end condition with error).** If the algorithm names the block with average error δ over the inputs, then at the end u = √((K − 1)/K)(p − s) ≤ √δ.
+
+*Proof.* Let φ_k be the average of ψ_x over block k and φ̄ the average of the φ_k, so p = ‖φ̄‖ and K(K − 1)s² = Σ_k ‖φ_k − φ̄‖². Let {M_i} be the final measurement, with outcome i naming block i, and put y_j = √M_i φ_j, a_i = ‖y_i‖ and ε_i = ‖z_i‖ with z_i the average of y_j over j ≠ i. Convexity gives Σ_j ‖y_j − √M_i φ̄‖² ≥ ((K − 1)/K)(a_i − ε_i)₊², and summing over i gives s ≥ ‖(a − ε)₊‖/K. Also ‖√M_i φ̄‖ ≤ (a_i + (K − 1)ε_i)/K, so p ≤ ‖a + (K − 1)ε‖/K, and p − s ≤ ‖ε‖ by the triangle inequality. Finally ε_i² ≤ (1/(K − 1)) Σ_{j≠i} ‖√M_i φ_j‖² and ‖√M_i φ_j‖² is at most the average over x in block j of the probability of outcome i, so ‖ε‖² ≤ Kδ/(K − 1). ∎
+
+**Theorem 4 (error δ, every K ≥ 2).** Let m = 2√(K − 1)/K and suppose √δ < min(m, √((K − 1)/(3K))). Every partial-search algorithm with error at most δ on average makes
+T ≥ (π/4)√N − c_GRK(K)√b − ε_K(δ)√N − (√K/2) b^{1/4} √(1 + b^{−1/2})
+queries, where ε_K(δ) = B(√δ)/(2√K) and
+B(ũ) = min over 0 < t ≤ m − ũ of π[√((t + cũ)/(2m√(1 − ũ²))) + √(ũ/(2m√(c² + mt)))].
+For K ≥ 3, ε_K(δ) = O(δ^{1/4}); for K = 2, ε_2(δ) = O(δ^{1/6}). For example ε_2 ≤ 0.32, 0.07 and ε_4 ≤ 0.13, 0.013 at δ = 10⁻⁴, 10⁻⁸. So for every error δ = δ(N) → 0 the saving is at most c_GRK(K)√b + o(√b), and the algorithm of [1, 2] attains this constant.
+
+*Proof.* Lemmas A and C do not use exactness, so the rescaled path of Theorem 2 starts on the wall at u_0/ρ > √δ and, by Lemma D, ends with u ≤ √δ. Stop it when it first reaches u = ũ = √δ, at a point Z. As in Theorem 3, its time is at least (W(start) − W(Z))/(2√K). To bound W(Z), use the strategy G(w_1) with w_1 = min(w, m − t): both legs have arcsin costs, and |arcsin a − arcsin a'| ≤ π√(|a − a'|/2) on [−1, 1]. The w-leg moves the arcsin argument by at most (t + cũ)/(m√(1 − ũ²)), since V² ≥ 0 forces w ≤ m + cũ, and the u-leg by at most ũ/(m√(c² + mt)), since 1 − w_1² ≥ c² + mt. This gives W(Z) ≤ B(ũ), uniformly up to the boundary r = 0. ∎
+
+`sim/bounded_error.py` checks Lemma D on random instances, the arcsin inequality, W ≤ B on the line u = ũ up to r = 0, and the values of ε_K. Numerically the supremum of W on that line gives ε_K(δ) ≈ 0.7 δ^{1/4} for K = 2 and 4.
+
 **Numerical observation.** The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_GRK = 0.3253, 0.3398, 0.3418, 0.3424, so exact algorithms appear to reach the constant c_GRK.
 
 ## Scope
 
-- Theorems 1 to 3 have written proofs; `sim/lemma_a.py` checks Lemma A on random instances with workspace, and `sim/analytic.py` checks the facts used in Theorem 3.
-- Theorems 2 and 3 are for exact (zero-error) algorithms; for algorithms with error, Theorem 1 (b) applies. Fractional-phase queries and query counts that depend on the input are not covered.
+- Theorems 1 to 4 have written proofs; `sim/lemma_a.py` checks Lemma A on random instances with workspace, `sim/analytic.py` the facts used in Theorem 3, and `sim/bounded_error.py` those of Theorem 4.
+- Theorems 2 and 3 are for exact algorithms. Theorem 4 covers error δ, with a term ε_K(δ)√N that vanishes only as δ → 0; for a fixed error such as 1/3 it gives no useful bound, and Theorem 1 (b) applies. Fractional-phase queries and query counts that depend on the input are not covered.
 - A matching exact algorithm with saving c_GRK√b − o(√b) is supported numerically; the algorithm of [1, 2] reaches this saving with error o(1).
 - The error term of Theorems 2 and 3 grows like b^{1/4}; Theorem 1 has an O(1) error.
 
@@ -74,6 +89,7 @@ It remains to evaluate W at the start. On D, W(u, w) ≥ W(u, u) = Φ(u), the le
 
 - `sim/lemma_a.py`: Lemma A on 300 random instances.
 - `sim/bound.py`: the bounds of Theorems 1 and 2 against the exact optimum of the symmetric program and against the algorithm of [1, 2].
+- `sim/bounded_error.py`: the checks of Lemma D and Theorem 4.
 - `sim/analytic.py`: the closed-form leg costs, facts (ii) and (iii), and the step inequality of Theorem 3.
 - `sim/lpcal.py K n [grade]`: the independent linear-programming certificate (`lpcal.py 4 400 800` takes about 20 minutes and 2 GB; `lpcal.py 2 100 200` a few seconds).
 - `sim/psym.py`, `sim/scan.py`: the symmetry-reduced semidefinite program of exact partial search and its savings constant.
