@@ -2,7 +2,7 @@
 
 2 Dec 2026
 
-A zero-error search algorithm must halt with probability 1 and output a marked item with certainty. When the number k of marked items among N is known, the optimal expected number of queries is (π/8 + 1/4)·√(N/k)·(1 + o(1)), so the constant is 0.6427 ([zero-error-search-constant](../zero-error-search-constant)). Search with an unknown number of marked items in O(√(N/k)) expected queries goes back to [2]. The optimal leading constant for unknown k is open, and [1, Sec. 1.4] asks whether its adaptive schedule is optimal among all schedules. To our knowledge, this folder gives the first lower bounds that use the fact that k is unknown. Already for k ∈ {1, 4}, every zero-error algorithm pays at least 9% more than the known-count optimum, and for k ∈ {1, 4, 16, 64} it pays at least 24% more, by exact certificates at fixed N.
+A zero-error search algorithm must halt with probability 1 and output a marked item with certainty. When the number k of marked items among N is known, the optimal expected number of queries is (π/8 + 1/4)·√(N/k)·(1 + o(1)), so the constant is 0.6427 ([zero-error-search-constant](../zero-error-search-constant)). Search with an unknown number of marked items in O(√(N/k)) expected queries goes back to [2]. The optimal leading constant for unknown k is open, and [1, Sec. 1.4] asks whether its adaptive schedule is optimal among all schedules. To our knowledge, this folder gives the first lower bounds that use the fact that k is unknown. Already for k ∈ {1, 4}, every zero-error algorithm pays at least 9% more than the known-count optimum at fixed N, and at least 7.6% more for every N ≥ 1024. For k ∈ {1, 4, 16, 64} it pays at least 24% more. The fixed-N bounds come from exact certificates, and the bound for every N ≥ 1024 from a potential in rescaled time, checked by interval arithmetic.
 
 ## Setting
 
@@ -20,6 +20,7 @@ In [1] the setting is amplitude amplification: the cost is the number of calls t
 |---|---|---|
 | Zero-error search, k ∈ {1, 4} unknown: min over algorithms of max_k E_k √(k/N), at N = 4096 | at least 0.6427 − o(1), the known-count optimum ([zero-error-search-constant](../zero-error-search-constant)) | **at least 0.701678** (exact certificate, Theorem 1) |
 | The same for k ∈ {1, 4, 16, 64}, at N = 4096 | at least 0.6427 − o(1) | **at least 0.802261** (Theorem 1) |
+| k ∈ {1, 4}, every N ≥ 1024 | at least 0.6427 − o(1) | **at least 0.691832** (Theorem 2) |
 | Completely unknown p, amplitude amplification model (Grover iterations per 1/√p) | at most 1.01 for the schedules of [1, Theorem 5.11] | different cost model, see Setting |
 | k ∈ {1, 4}, optimum of the reduced program, numerical, N = 64 to 4096 | | 0.7280, 0.7078, 0.7035, 0.7020, levelling off near 0.700 |
 
@@ -64,6 +65,34 @@ where A, A_Z and A_H are the maps above (before the call, after the call, haltin
 
 The reduced maps agree with the unreduced matrices for N = 6, 7, 8, and for a single count the program reproduces the optima of [zero-error-search-constant](../zero-error-search-constant). At N = 6 and S = {1, 2}, the unreduced program over all 21 inputs, with the worst case over inputs and no symmetry assumed, stopped after 4 calls, has optimum 0.9618. The certificate from the reduced program gives 0.961773.
 
+## Every N ≥ 1024
+
+**Theorem 2.** For S = {1, 4} and every N ≥ 1024, every zero-error search algorithm in the setting above satisfies max over k ∈ {1, 4} of E_k[queries]·√(k/N) ≥ 0.691832, a ratio of 1.0764 to π/8 + 1/4.
+
+**Proof.** The certificates of Theorem 1 are replaced by one potential in rescaled time.
+
+*A potential in rescaled time.* Let s = 1/√N and τ = t·s, and take Ỹ_t = Y_t = F(t·s) for all t ≥ 0. Here F(τ) has a 2 × 2 block for l = 0 and for l = 1 (counts 1 and 4) and a 1 × 1 block for l = 2, 3, 4 (count 4). Each of its nine entries has the form
+
+  x_0 + Σ_{a ∈ {0.1, 1}} Σ_{k=1}^{6} x_{a,k} T_k(2ρ_a − 1), ρ_a = a/(τ + a),
+
+with T_k the Chebyshev polynomials, so F is smooth and bounded on [0, ∞], including τ = ∞. For S = {1, 4} the weights √(k/N) are exactly s and 2s, so D = s·D̂ with D̂ = diag(λ, 2(1 − λ)) on the blocks l = 0, 1 and 2(1 − λ) on l = 2, 3, 4. The condition Y_{t+1} − Ỹ_{t+1} ⪰ 0 holds with equality. Dividing the other three by s > 0, with the divided difference dF(τ) = (F(τ + s) − F(τ))/s, they read
+
+  D̂ + dF(τ) ⪰ 0,
+  Σ_{l ∈ {l′, l′+1}} c_{l,l′}(a, b) c_{l,l′}(a′, b′) [(D̂ + dF(τ))_l(a, a′) − (2/s)·[b ≠ b′]·F_l(τ + s)(a, a′)] ⪰ 0 for each l′,
+  −Σ_{l ∈ {l′, l′+1}} c_{l,l′}(a, b) c_{l,l′}(a′, b′) F_l(τ + s)(a, a′) ⪰ 0 on the labels with b = b′ = 1.
+
+Each Clebsch-Gordan coefficient has the form ±s^e·√((n_0 + n_1 s²)/(d_0 + d_1 s²)) with integers n_i, d_i and e ∈ {0, 1}; for instance √((a − l)/(N − 2l)) = s·√(a − l)/√(1 − 2l s²). When b ≠ b′, exactly one of the two coefficients carries the factor s, so (2/s)·c·c has no pole. The divided difference has the closed form (T_k(u′) − T_k(u))/(u′ − u) · (−2ρ_a ρ′_a/a), with u = 2ρ_a(τ) − 1, u′ = 2ρ_a(τ + s) − 1 and ρ′_a = ρ_a(τ + s). So all condition matrices are continuous functions of (τ, s) on [0, ∞] × [0, 1/32]. For N ≥ 1024 the labels and formulas are those of every N ≥ 9, and at τ = t·s the matrices are the conditions of Theorem 1 divided by s.
+
+*Infinite horizon.* With Y_T = F(T·s) in place of 0, summing the step inequality over t < T gives Σ_{t<T} ⟨D, C̃_t⟩ ≥ ⟨Y_0, C̃_0⟩ − ⟨F(T·s), C̃_T⟩. The blocks of C̃_T are positive semidefinite, and their traces add up to the sum over a ∈ S of the probability that the algorithm has not halted before call T on an input with a marked items. If some E_a is infinite there is nothing to prove. Otherwise these probabilities tend to 0, and since F is bounded the last term tends to 0 as T → ∞. Hence
+
+  max_k √(k/N)·E_k ≥ λ s E_1 + (1 − λ)·2s E_4 ≥ ⟨F(0), C̃_0⟩ = F_0(0)_{11} + 2F_0(0)_{14} + F_0(0)_{44}.
+
+At τ = 0, ρ_a = 1 and T_k(1) = 1, so the right side is the sum of the coefficients of the three l = 0 entries. The coefficients are multiples of 2⁻³⁰ and λ = 83655/131072, so the bound is the exact dyadic rational 371424971/536870912 = 0.6918329....
+
+*Interval check.* Every condition matrix is shown to be positive definite on τ ∈ [0, 10⁷], s ∈ [0, 1/32] by a subdivision into boxes. On a box with centre c, M(c + Δ) = M(c) + J(c)Δ + R, with J the gradient at c and R the second-order remainder. R is enclosed by interval bounds on all second derivatives over the box, from forward-mode differentiation in interval arithmetic. The affine part takes its values in the convex hull of its values at the four corners, and the positive definite matrices form a convex cone. It therefore suffices that each of the four corner matrices, plus the enclosure of R, is positive definite. This is checked by an interval Cholesky factorization: positive pivots certify every symmetric matrix in the interval matrix. Boxes that fail are bisected along the longer side. For τ ∈ [10⁷, ∞], a single interval in τ suffices (ρ_a ≤ 10⁻⁷), with [0, 1/32] split into 16 parts. All arithmetic is IEEE 754 double precision, where +, −, ×, ÷ and √ are correctly rounded, and every result is widened outward by one unit in the last place. No other library functions are used. The check covers 1,533,962 boxes and 16 tail boxes. ∎
+
+Taken as standard: correct rounding of the IEEE 754 operations, together with outward rounding by one unit in the last place, and the interval Cholesky criterion for positive definiteness. As a consistency check with independent code, inserting Y_t = F(t·s) into the conditions of Theorem 1, built from the reduced maps at fixed N, gives smallest eigenvalues (divided by s) of about 9·10⁻⁵ at N = 1024 and 4096 and 7.9·10⁻⁵ at N = 65536, over t < 60√N. The bound 0.691832 lies below the fixed-N bounds 0.703432 (N = 1024) and 0.701678 (N = 4096) of Theorem 1. The fit that produced F bounds its entries by 20 in absolute value on a grid in τ. Potentials of this form with larger entries reach slightly higher values numerically (about 0.6935 with entries up to 50), and the values of the program suggest a limit near 0.700.
+
 ## Numerical observations
 
 - For S = {1, 4} the optimum of the program is 0.7280, 0.7078, 0.7035 and 0.7020 at N = 64, 256, 1024 and 4096. The differences shrink by a factor of about 3 per step, which points to a limit near 0.700, a ratio of about 1.089 to the known-count constant.
@@ -72,9 +101,9 @@ The reduced maps agree with the unreduced matrices for N = 6, 7, 8, and for a si
 
 ## Scope
 
-- Theorem 1 holds at the listed values of N and S. The limit N → ∞ and sets S of unbounded width are not covered; the numerical values above suggest how the constant behaves there.
+- Theorem 1 holds at the listed values of N and S. Theorem 2 holds for S = {1, 4} and every N ≥ 1024, so the constant for S = {1, 4} is at least 0.691832 also in the limit N → ∞. For N < 1024, S = {1, 4} is covered only at N = 64 and 256, by Theorem 1. Other sets S are covered only at the listed N, and sets S of unbounded width are not covered; the numerical values above suggest how the constant behaves there.
 - The program and its derivation (normal form, symmetrization, Schur-Weyl blocks, Clebsch-Gordan maps) are proved on paper. Only the direction "every algorithm gives a feasible point" is used for the bounds.
-- The bounds are computer-assisted: rational certificates checked in exact arithmetic, with 60-digit outward-rounded interval arithmetic for the square roots of the Clebsch-Gordan coefficients. No Lean formalization.
+- The bounds are computer-assisted. Theorem 1 uses rational certificates checked in exact arithmetic, with 60-digit outward-rounded interval arithmetic for the square roots of the Clebsch-Gordan coefficients. Theorem 2 uses outward-rounded double-precision interval arithmetic over boxes in (τ, s); the rescaling, the continuity of the conditions and the infinite-horizon limit are proved on paper. No Lean formalization.
 - The known-count column and the numerical observations come from a semidefinite program in double precision, with values accurate to about 10⁻³ for the runs that the solver reports as optimal. The comparison with a known count also uses the converse direction: every feasible point of the single-count program is realized by an algorithm, since Gram matrices of states with the halting and zero-error conditions determine the states up to an x-independent isometry ([zero-error-search-constant](../zero-error-search-constant)). The gap between the certified bounds and that column is at least 0.059, far above the solver accuracy.
 
 ## Files
@@ -84,6 +113,10 @@ The reduced maps agree with the unreduced matrices for N = 6, 7, 8, and for a si
 - `sim/cert_N*_S*.json`: the eleven certificates of Theorem 1 (λ, Y_t and Ỹ_t as exact fractions, and the bound).
 - `sim/densecheck.py N T k1 k2 ...`: the unreduced program over all inputs at small N, compared with the reduced program and with the certificate (`densecheck.py 6 4 1 2`, about 30 minutes).
 - `sim/run2.py N T free tol k1 k2 ...`: one timed numerical solve of the reduced program (the numerical observations).
+- `sim/unif63.py`: the rescaled conditions of Theorem 2 and the fit of F. `unif63.py selftest` compares the Clebsch-Gordan factors with those of `multiw.py` at N = 64 and 1024, and the rescaled condition matrices, multiplied by s, with the finite maps at N = 400 for random F. `unif63.py fititer <cert.json>` fits F on a grid in (τ, s) with cutting planes and writes a certificate rounded to dyadic coefficients.
+- `sim/unifv63.py`: the interval check of Theorem 2. `unifv63.py ucert_S1-4_Nge1024.json 0.03125 6000000` recomputes the bound exactly, checks every condition on τ ∈ [0, ∞], s ∈ [0, 1/32] and prints PASS (1,533,962 boxes and 16 tail boxes, about 12 minutes on one core, under 200 MB). `unifv63.py ucert_S1-4_Nge1024.json 0.03125 6000000 --tamper 0.01` raises the bound by 0.01 and must fail; it stops after about 2 minutes at a box near τ = 3.4·10⁻⁵, s = 0 that cannot be certified.
+- `sim/iv63.py`: outward-rounded interval arithmetic and second-order forward differentiation in (τ, s); `iv63.py` runs its self-tests.
+- `sim/ucert_S1-4_Nge1024.json`: the certificate of Theorem 2 (λ, the 9 × 13 coefficients of F, the scales a and the exact bound).
 
 Requirements: Python 3 with numpy, cvxpy (Clarabel and SCS) and mpmath.
 
