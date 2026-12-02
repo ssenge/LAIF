@@ -132,7 +132,30 @@ For (a) take α = √m in Family E and a bipartite base graph in Family B. For (
 - [sim/check_exhaustive.py](sim/check_exhaustive.py) is an independent implementation. On all 1023 graphs with 5 vertices it enumerates the full joint distribution of (F, Q, N) and compares it with a moment recursion; on all 32767 graphs with 6 vertices it checks Lemmas 1, 3, 4 and 5 for k = 3, 4, 5 and θ ∈ {0.5, 1, √(m/4), √m, 2√m}. Largest ratios: 0.50 (Lemma 3), 0.943 and 0.061 (Lemma 5).
 - [sim/lower_bound_families.py](sim/lower_bound_families.py) builds Family E slot by slot for k = 3, 4, 5 and asserts: the k-clique count is r(α/k)^{k−2} for |x ∧ y| = r up to N/2 and 0 for disjoint inputs; neighbour lists are symmetric and duplicate-free; degrees do not depend on the input; every neighbour slot and every pair query depends on one bit index only; the degeneracy is at most α; the copy variant has maximum degree at most 3α. For Family B it asserts the clique count r binom(w, k) ≥ rC with the least admissible w, that all changes stay inside the blocks of x ∧ y, and degeneracy at most α.
 
-**Not formalized:** Theorems 1 to 3, Fact 1 and Lemmas 1 to 5 are Claims. The variable-time mean estimators and the triangle analysis of [5], amplitude estimation [8], the simulation of [6] and the communication bounds of [7] and [4] are used as stated there.
+## Lean
+
+The library `KCliqueCount` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) checks the finite inequalities behind the estimator and the threshold arithmetic of Theorem 1.
+
+- Repetitions: `D_div_r_le` and `r_div_D_le` give D/r ≤ θ and r/D ≤ 2/θ for D ≥ θ > 0 and r = ⌈D/θ⌉.
+- Fact 1: `fact1_count` (with `card_gt_mul_le_sum`) shows that at most √(2m) vertices have degree above √(2m) when the degrees sum to 2m.
+- Lemma 1: `trial_mean` gives the mean Σ_x (1/D)·D·f(Tx) = f(T) of one trial.
+- Lemma 2: `mean_of_copies_le` and `second_moment_step` give E[F²] = E[Y²]/r + (1 − 1/r)E[Y]² ≤ f(T)² + θ Σ_x E[F(Tx)²]. `second_moment_unroll` and `second_moment_bound` (with `geomSum_succ` and `geomSum_le`) unroll this over any tree of chains in which f is additive over extensions and f(T) ≤ Φ^{k−|T|}, and give E[F(T)²] ≤ (k − |T| + 1) L^{k−|T|} f(T) with L = max(θ, Φ).
+- Lemma 3: `lemma3_avg` gives (1/d_v) Σ_w d_v² E[F((v, w))²] ≤ B d_v c_v from the per-neighbour bound E[F((v, w))²] ≤ B f((v, w)). For θ = √m̄ with m ≤ 4m̄ and Φ ≤ √(2m), `phi_div_theta_le`, `rho_le` and `M_le` give Φ/θ ≤ √8, ρ ≤ 1 + √8 and M ≤ 2√8.
+- Lemma 4: `aSeq_le` and `bSeq_le` give a_i ≤ (ρ + 1)^i and b_i ≤ (ρ + 2)^{2i}, and `Qv_const` gives 2 + 2 b_j · 18 ≤ 38 · 36^j for 0 ≤ ρ ≤ 1 + √8. `mean_r_sq_le` gives E_w[r((v, w))²] ≤ 18 from r_w ≤ 1 + min(d_v, d_w)/θ, Σ_{w ∈ N(v)} d_w ≤ 2m and m ≤ 4θ².
+- Lemma 5: `mu_le_M_pow` gives (2/θ)^j f(T) ≤ M^j for f(T) ≤ Φ^j.
+- Theorem 1, step (ii): `degHeavy_weight` gives |H₁| τ⁺ ≤ εC/(100k) from |H₁| ≤ 8 ε^{1+1/k} C^{1/k}/γ_k and τ⁺ ≤ 2.02 c_k C^{1−1/k}/ε^{1/k}, with γ_k = 2^{11} k c_k.
+- Theorem 1, step (iii): `heavy_count` gives |H₂| ≤ kC/τ when Σ_v c_v = kC, `cliques_inside_le` bounds the k-cliques inside a vertex set H by |H|^k/k!, and `allHeavy_small` (with `pow_le_exp_mul_factorial`, k! ≥ (k/e)^k) gives |H₂|^k/k! ≤ εC/(100k) for k ≥ 2 from τ^k ε ≥ c_k^k C̄^{k−1}, c_k = 96ek, C̄ ≥ C/(12k) and |H₂| τ ≤ kC. The hypothesis on τ is the k-th power of τ⁻ ≥ c_k C̄^{1−1/k}/ε^{1/k}.
+- Theorems 1 and 3(a): `lb_sq_mul` shows that the square of the lower-bound term, m(√m/k)^{k−2}/C, times k^{k−2} equals the square m^{k/2}/C of the upper-bound term, and `lb_le_sqrt_m` shows that the minimum in Theorem 3(a) is its first term for C ≥ (√m/k)^{k−2}.
+- Non-vacuity:
+  - `unroll_instance`: a path of chains with θ = Φ = 1, f = 1 and E[F²] = |path| + 1 satisfies every hypothesis of `second_moment_unroll`, and the bound holds with equality.
+  - `mean_r_sq_instance`: a vertex with one neighbour of degree 1 satisfies the hypotheses of `mean_r_sq_le`.
+  - `allHeavy_instance`: k = 3, ε = C = C̄ = 1, τ = 288e and |H₂| = 3/(288e) > 0 satisfy all hypotheses of `allHeavy_small`, which then gives |H₂|³/3! ≤ εC/300.
+  - `degHeavy_instance`: k = 3, c_k = 96ek, ε = C = 1, |H₁| = 8/(2^{11} · 3 · c_k) > 0 and τ⁺ = 2.02 c_k satisfy all hypotheses of `degHeavy_weight`, which then gives |H₁| τ⁺ ≤ εC/300.
+  - `cliques_inside_instance`: the triangle of K_3 is counted, so the set bounded by `cliques_inside_le` is not empty.
+
+lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
+
+**Not formalized:** Theorems 1 to 3, Fact 1 and Lemmas 1 to 5 are Claims. Lean checks the inequalities listed above. On paper only: the sampler and the probabilistic content of Lemmas 1 to 5 (expectations, independence, the chain structure of the k-cliques), the bound Φ ≤ √(2m) of Fact 1, the moment bound E[N_v²] ≤ k M^k E[N_v] of Lemma 5, the weighted variant, the search, bucket and cost analysis of Theorem 1, the estimator of Theorem 2, and the families B and E of Theorem 3 with their clique counts. The variable-time mean estimators and the triangle analysis of [5], amplitude estimation [8], the simulation of [6] and the communication bounds of [7] and [4] are used as stated there.
 
 ## References
 

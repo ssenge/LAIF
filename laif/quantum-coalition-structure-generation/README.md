@@ -78,7 +78,21 @@ Every quantum algorithm for coalition structure generation needs Ω(2^{n/2}) ora
 - [sim/regress.py](sim/regress.py) checks profiles with many blocks. Up to 80 equal blocks are evaluated with optimal trees, and the worst is five blocks. Lemma 2 is checked on 3000 random profiles with up to 80 blocks, asserting at most seven units, valid units and a unit cost at most log₂ 1.95. For profiles with at most 8 blocks it also asserts that the optimal tree over all blocks costs at most the tree over units.
 - [sim/lam_explore.py](sim/lam_explore.py) and [sim/cont_search.py](sim/cont_search.py) compute optimal trees over all profiles on a grid of n/G and over up to eight real blocks, with the equal block family up to 80 blocks.
 
-**Not formalized:** Theorems 1 to 3 and Lemmas 1 and 2 are Claims, with the constant of Theorem 2 certified by computer. Quantum maximum finding [9] and the lower bound for OR [10] are used as stated there.
+## Lean
+
+The library `CoalitionCert` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) checks the exponents, Lemma 2 and the monotonicity behind the certificate.
+
+- Lemma 1: `table_exponent_eq`, `table_exponent_le` and `table_exponent_lt` give H(1/4) + 1/8 = (1/8) log₂(2¹⁷/3⁶) ≤ log₂ 1.9136 < log₂ 1.95. `table_size_eq` and `table_size_le` give H(1/4) = (1/4) log₂(256/27) ≤ log₂ 1.7548. `top_term_dominates` (with `choose_mono_left`) shows that for 2K ≤ n the sum Σ_{k ≤ K} C(n, k) 2^{k/2} is at most K + 1 times its last term, so the term k = ⌊n/4⌋ dominates.
+- Lemma 2: `merge_bins` shows that bins of total at most n/4 can be merged until any two bins total more than n/4, keeping the blocks. `pairs_count` and `at_most_seven_units` show that for block sizes with total n there are big blocks (each larger than n/4) and bins (each of total at most n/4), together exactly the given blocks, with ⌊b/2⌋ + g ≤ 3 and b + g ≤ 7.
+- Theorem 2, the certificate: `nodeTerm_mono_x` and `nodeTerm_mono_r` (with `natTerm_mono`, from ln y ≥ 1 − 1/y) show that x log₂((x + r)/x) is nondecreasing in x and in r on [0, ∞), and `nodeSum_mono` shows that the node cost Σ_j s_j log₂(s/s_j) is nondecreasing in every child size. At x = 0 the term is 0, its limit as x → 0⁺.
+- Theorem 2, the lower value: `exponent_five_blocks` gives ½ H(2/5) + (3/10) log₂ 3 = (1/10) log₂(5⁵/4), the logarithm of √5/2^{1/5}, and `five_blocks_gt` and `five_blocks_lt` place it strictly between log₂ 1.946 and log₂ 1.95.
+- Non-vacuity:
+  - `seven_attained`: for seven blocks of size 1 (n = 7), every split as in `at_most_seven_units` has at least seven units, so the bound 7 is attained.
+  - `nodeTerm_instance`: the node term at x = r = 1 equals 1.
+
+lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
+
+**Not formalized:** Theorems 1 to 3 and Lemma 1 are Claims, and Lemma 2 is machine-checked on block sizes. Lean checks the arithmetic and the monotonicity listed above. The bound φ_k ≤ log₂ 1.95 of Theorem 2 is certified by computer in [sim/cert.py](sim/cert.py), not in Lean; how the node costs combine over a tree (sums and maxima), the optimality of the tree at five equal blocks, the binomial bound Σ_{j ≤ n/4} C(n, j) ≤ 2^{H(1/4)n}, the quantum precomputation and its error bound, and Theorems 1 and 3 are on paper only. Quantum maximum finding [9] and the lower bound for OR [10] are used as stated there.
 
 ## References
 

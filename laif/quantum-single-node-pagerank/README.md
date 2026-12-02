@@ -154,7 +154,23 @@ With Theorem 2 (part (a), and part (b) with D = 1), Theorem 3 gives Θ~(n^{1/4})
 - [sim/gap_lb_trees.py](sim/gap_lb_trees.py) builds the family of Theorem 2(b) with its in-trees and the constant κ_δ (δ from Δ_in = n^δ) for ten parameter sets: D from 1 to 64, K from 1 to 120, Δ_in from 40 to 64, n up to 3.5·10⁶, including D > K (fillers padded to the sinks), K = 1 and D = Δ_in. For x = 0 against x = e_i (at least three slots each) it asserts equal node sets, degrees and list lengths; that only w(i) and s_i change their child lists and only v_a and z_i their parent lists, at one position each; no multi-edges; every out-degree 1 when D = 1; tree depths at most L; the bound on π_x(t)/π_0(t) above; and a gap above F² = 2 (observed at least 14.4). The ratio √N/(nD)^{1/4} is at least 0.30 on these graphs.
 - [sim/check_tree_walk.py](sim/check_tree_walk.py) applies the gate list of Lemma B to every path-labelled basis state and compares the result with R_A and R_B, built independently from the stars, to 10⁻¹². It asserts that each gate is a bijection on its support and that states stay valid with clean registers. The number of oracle gates is counted by executing the list with counting oracles: at most 6 per reflection, with no gate making two calls. The trees have degree up to 400. In the model of this page they include t with a self-loop and t on a 3-cycle with an in-degree-44 hub at depths 1 to 6; in the children-only model of [10] they include a broom and a heavy-tailed random tree. The script also asserts two facts used by [10]: the bound α_w²T ≤ sin^{-2}(θ/2) ≤ (α_w² + h)T for the smallest nonzero phase θ of R_B R_A, and an overlap of at least 4/9 of e_{T+1} with the corresponding eigenspace.
 
-**Not formalized:** Theorems 1, 2 and 3 and Lemma B are Claims. The push facts (P1) and (P2) of [1, 3], amplitude estimation [4], the OR lower bounds [5, 6], the classical bound of [2] and the analysis of the tree-size estimator of [10] are used as stated there.
+## Lean
+
+The library `PageRankLB` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) checks the arithmetic of Theorem 2.
+
+- Theorem 2, gap of G_x: `gap_kd` shows (1 − α)²((1 − α)κK + 1 − 1/d)/(1 + (1 − α)(2 − α)K) ≥ (1 − α)³κ/3 for K, d ≥ 1, and `gap_k1` shows (1 − α)³κd/(1 + (1 − α)(1 + (1 − α)d)) ≥ (1 − α)³κ/3 for d ≥ 1. `kappa_gap` gives (1 − α)³κ/3 = F² for κ = 3F²/(1 − α)³, and `intervals_disjoint` shows that π_x(t) > F² π_0(t) makes [π_0/F, Fπ_0] and [π_x/F, Fπ_x] disjoint.
+- Theorem 2(b), gap: `phi_t_bound` gives Φ_0(t) = (1 + (1 − α) Σ_c Φ(c))/α ≤ (1 + 4K)/α from Σ_c Φ(c) ≤ 4K. `ratio_from_phi` turns a growth of Φ(t) by (1 − α)^e y/α into π_x(t)/π_0(t) ≥ 1 + (1 − α)^e y/(1 + 4K), and `ratio_depth` gives at least 1 + (1 − α)^{2L+1} y/(5K) for L_t, L_s ≤ L and K ≥ 1. `kappa_delta_gap` shows (1 − α)^{2L+1} y/(5K) > F² for κ_δ = ⌈5F²(1 − α)^{−(2L+1)}⌉ + 1 and y = κ_δ K.
+- Theorem 2(b), sizes: with `K_ceil_bounds` for K = ⌈√(n/(κ_δ D))⌉, `N_sq_ge` gives κ_δ (DK)² ≥ nD, so √N ≥ (nD/κ_δ)^{1/4} for N = DK, and `nodes_ge` and `nodes_le` give n ≤ κ_δ D K² ≤ 2n + 2κ_δ D.
+- Theorem 2(b), in-trees: `depth_exponent` shows n ≤ Δ^{⌈1/δ⌉} when n^δ ≤ Δ, n ≥ 1 and Δ ≥ 1. On the levels i ↦ ⌊i/Δ^j⌋ of N ≤ Δ^h leaves, `parent_level` shows that the parent of level j is level j + 1, `fiber_card_le` that every node has at most Δ children, and `root_level` that level h is a single root.
+- Non-vacuity:
+  - `gap_instance`: α = 1/2 and F = 2 give the excess F² = 4 for κ = 3F²/(1 − α)³, and 1 + F² > F².
+  - `kappa_delta_instance`: α = 1/2, K = 1 and L = L_t = L_s = 1 satisfy the hypotheses of `kappa_delta_gap` and `ratio_depth`.
+  - `depth_instance`: n = 2, δ = 1 and Δ = 2 satisfy the hypotheses of `depth_exponent`.
+  - `tree_instance`: for four leaves and Δ = 2, leaves 2 and 3 share the parent 1, node 1 has exactly two children, and the root is reached at level 2.
+
+lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
+
+**Not formalized:** Theorems 1, 2 and 3 and Lemma B are Claims. Lean checks the arithmetic of Theorem 2 listed above. On paper only: the construction of G_x (the wiring, that degrees and list positions do not depend on x, and that each answer reads one bit), the exact PageRank ratios for x = 0 and x = e_i, the bound Σ_c Φ(c) ≤ 4K and the growth of Φ(t) through the in-trees, the self-loop slot of t, the padding, the reduction from OR, and Theorems 1 and 3 with Lemma B. The push facts (P1) and (P2) of [1, 3], amplitude estimation [4], the OR lower bounds [5, 6], the classical bound of [2] and the analysis of the tree-size estimator of [10] are used as stated there.
 
 ## References
 

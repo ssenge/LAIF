@@ -78,7 +78,7 @@ The total is I = O~(ε^{-1}) levels at O~(√n ζ^{-4}) = O~(√n ε^{-8}) each,
 Approximating metric MST weight within any constant factor B needs Ω(√n) quantum queries. Approximating it within a factor 1 + ε needs Ω(√(n/ε)) quantum queries for 1/n ≤ ε ≤ 1/10.
 
 *Proof.* For x ∈ {0, 1}^n let d(i, j) = 1 if x_i = x_j = 0 and d(i, j) = D otherwise, for i ≠ j. Every triangle with an edge of length D has at least two such edges, so d is a metric, and mst = (n − |x| − 1) + D|x| for |x| ≤ n − 1. Each distance query costs two queries to x.
-- With |x| ∈ {0, 1} and D = 2Bn, mst is n − 1 or n − 2 + 2Bn > B(n − 1), so a factor-B estimate computes the OR of n bits, which needs Ω(√n) queries [6].
+- With |x| ∈ {0, 1} and D = 2B²n, mst is n − 1 or n − 2 + 2B²n > B²(n − 1), so an estimate within [mst/B, B·mst] computes the OR of n bits, which needs Ω(√n) queries [6].
 - With |x| ∈ {k, k + 1} for k = ⌊1/(5ε)⌋ and D = n², the estimates for weight k and weight k + 1 do not overlap, (1 + ε) mst_k < (1 − ε) mst_{k+1}. Distinguishing Hamming weight k from k + 1 needs Ω(√(k(n − k))) queries [6, 7], which is Ω(√(n/ε)). ∎
 
 The same instances give Ω(√n) for metric TSP and Steiner tree with any constant factor.
@@ -103,7 +103,28 @@ In a (1,2)-metric, let G₁ be the graph of pairs at distance 1, with maximum ma
 - [sim/truncation_check.py](sim/truncation_check.py) forces K ∈ {1, 2, 3, 6}, so that traversals are truncated on 622 levels, and asserts Lemma 2 (i) and (iii) and both sides of (★) there. It also asserts the (1,2)-TSP lower bound of Corollary 4 on odd cycles.
 - [sim/lower_bound.py](sim/lower_bound.py) asserts that the instances of Theorem 2 are metrics, their MST formula, TSP ≥ mst by brute force for n ≤ 7, and both gaps.
 
-**Not formalized:** Theorems 1 and 2 and Corollaries 3 and 4 are Claims. The variable-time mean estimation of [4], Grover search and quantum counting [8, 9], and the lower bounds of [6, 7] are used as stated there.
+## Lean
+
+The library `MetricMST` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) checks Lemma 3, (4a) and the arithmetic of Theorems 1 and 2 and Corollaries 3 and 4.
+
+- Lemma 3: `sep_walk` and `separated_card_le` show that if a walk visits every point of a δ-separated set S, then (|S| − 1)δ is at most the length of the walk, by the triangle inequality along the shortcut path in visiting order. `separated_card_le_div` gives |S| ≤ 1 + 2 mst/δ for a walk of length at most 2 mst.
+- (4a): `exists_maximal_separated` gives an r-separated subset that is within r of every point, `sum_inv_nbhd_le` shows that the points assigned to one centre contribute at most 1 when 2r ≤ t, and `inv_degree_sum` gives Σ_p 1/(deg_t(p) + 1) ≤ 1 + 4 mst/(εt) for 0 < ε ≤ 1.
+- Lemma 1: `level_integral_bounds` gives (b − a)(c(b) − 1) ≤ ∫_a^b (c − 1) ≤ (b − a)(c(a) − 1) for c nonincreasing on [a, b], which is Lemma 1 with a = t_i and b = (1 + ε)t_i.
+- Normalization: `below_t0` gives (n − 1)t₀ ≤ ε mst for t₀ = εW̃/n and W̃ ≤ mst, and `levels_reach` gives t₀(1 + ε)^I ≥ Δ for I = ⌈ln(2n/ε)/ln(1 + ε)⌉ and Δ/2 ≤ W̃.
+- Theorem 2: `hardDist_symm` and `hardDist_triangle` show that the instance d ∈ {1, D} is a metric for D ≥ 1. `gap_factorB_two_sided` gives n − 2 + 2B²n > B²(n − 1) for B ≥ 1 and n ≥ 2, the gap for D = 2B²n. `gap_eps` (with `floor_k` for k = ⌊1/(5ε)⌋) gives (1 + ε) mst_k < (1 − ε) mst_{k+1} for D = n², n ≥ 2 and 0 < ε ≤ 1/10. `gap_factorB` gives the one-sided gap n − 2 + 2Bn > B(n − 1).
+- Corollary 3: `tsp_factor` shows that M/(1 + ε) ≤ TSP ≤ (2 + 5ε) M/(1 + ε) when |M − mst| ≤ ε mst and mst ≤ TSP ≤ 2 mst, and `steiner_factor` shows the same for M/(2(1 + ε)) and mst(S)/2 ≤ ST ≤ mst(S), both for 0 ≤ ε ≤ 1/10. This is the factor 2 + ε of Corollary 3 after replacing ε by ε/5.
+- Corollary 4: `tsp12_factor` shows TSP ≤ 2n − μ̂ ≤ (1.75 + 3ε) TSP when max(n, 2n − 2μ − 1) ≤ TSP ≤ 2n − μ, μ/2 − εn ≤ μ̂ ≤ μ and εn ≥ 1.
+- Assuming: a walk of length at most 2 mst through all points (an Euler tour of the doubled minimum spanning tree), as the hypotheses `hvisit` and `hwalk` of `separated_card_le_div` and `inv_degree_sum`.
+- Non-vacuity:
+  - `separated_instance`: on the real line the walk 0, 1 visits the 1-separated set {0, 1}, and Lemma 3 holds with equality.
+  - `hardDist_instance`: the instance takes both values 1 and D = 2.
+  - `gap_eps_instance`: n = 2, ε = 1/10 and k = 2 satisfy the hypotheses of `gap_eps`.
+  - `factor_instance` and `tsp12_instance`: concrete values satisfy all hypotheses of Corollaries 3 and 4.
+  - In `inv_degree_sum` every neighbourhood contains p, so no division by zero enters.
+
+lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
+
+**Not formalized:** Theorems 1 and 2 and Corollaries 3 and 4 are Claims. Lean checks Lemma 3, (4a) and the arithmetic listed above. On paper only: the identity mst = ∫₀^∞ (c(t) − 1) dt, the bound c(t) ≤ 1 + mst/t, the walk of length 2 mst through all points, (4b), Lemma 2 and the sandwich (★), the sampler with its cost and error analysis, the MST weight (n − |x| − 1) + D|x| of the instances of Theorem 2, the reductions to OR and to Hamming weight, the bounds TSP ∈ [mst, 2 mst] and Steiner tree ∈ [mst(S)/2, mst(S)], and the bounds on TSP in a (1,2)-metric. The variable-time mean estimation of [4], Grover search and quantum counting [8, 9], the lower bounds of [6, 7] and the matching-size estimator of Corollary 4 are used as stated there.
 
 ## References
 
