@@ -78,9 +78,19 @@ For K ≥ 3, ε_K(δ) = O(δ^{1/4}); for K = 2, ε_2(δ) = O(δ^{1/6}). For exam
 
 **Numerical observation.** The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_GRK = 0.3253, 0.3398, 0.3418, 0.3424, so exact algorithms appear to reach the constant c_GRK.
 
+## Lean
+
+The folder `lean/` (Lean 4 with Mathlib, only the standard axioms, see `lean/PartialSearch/axioms.txt`) checks the analytic core of the proofs.
+
+- `PartialSearch/AngleBound.lean`: the identity cos w − 2 sin θ sin(w + θ) = cos(w + 2θ), the one-step bound and its telescoped form (`arccos_telescope`), the Cauchy-Schwarz bound g ≤ sin(arccos p + arcsin(1/√N)) (`g_le_sin`), and Theorem 1 for any sequence that satisfies Lemma A (c) at every step: `exact_query_bound` (T ≥ arccos(1/√K)/(2 arcsin(1/√N))) and `error_query_bound` (part (b)). The end condition in Gram form, for unit vectors whose inner products across blocks are at most ε in modulus (`block_sum_sq_le`). Non-vacuity: one query for N = K = 4 meets every hypothesis and the bound is tight there (`exact_query_bound_instance`), and the conclusion fails for T = 0 (`exact_query_bound_content`).
+- `PartialSearch/ValueFunction.lean`: fact (i) (`deriv_Vsq_snd_neg`, `Vsq_strictAntiOn`, `Lcost_mono`), the partial derivatives of f and the identities for f_u ± f_y (`fV_partial_identities`), the closed-form leg costs (`integral_fV_snd`), and the u-steps of facts (ii) and (iii): |F(u') − F(u)| ≤ ∫_u^{u'} f(x, w) dx for the strategies G(w_1) and H(t) (`Fcost_step`, `Ecost_step`), with explicit instances for K = 4.
+- `PartialSearch/GrkIdentity.lean`: the sign lemma for the derivative of J (`gsign_strictMonoOn`, `gsign_root`, `gsign_sign`) and the identity cos(arcsin σ + arcsin kσ) = (K − 2)/(2(K − 1)) at tan θ = √(3K − 4)/(K − 2) (`grk_identity`, `grk_identity_two` for K = 2), with `grk_angle_exists` for every K > 2.
+
+Not formalized: Lemma A and the link between the quantum state and (p, s, r), which enter Theorem 1 as hypotheses on the sequence; Lemmas C and D and Theorems 2 and 4; from Theorem 3 the w-steps, the continuity of W, the Dini and staircase argument, and the reduction of the value at the start to J.
+
 ## Scope
 
-- Theorems 1 to 4 have written proofs; `sim/lemma_a.py` checks Lemma A on random instances with workspace, `sim/analytic.py` the facts used in Theorem 3, and `sim/bounded_error.py` those of Theorem 4.
+- Theorems 1 to 4 have written proofs, and the parts listed in the section Lean are machine-checked; `sim/lemma_a.py` checks Lemma A on random instances with workspace, `sim/analytic.py` the facts used in Theorem 3, and `sim/bounded_error.py` those of Theorem 4.
 - Theorems 2 and 3 are for exact algorithms. Theorem 4 covers error δ, with a term ε_K(δ)√N that vanishes only as δ → 0; for a fixed error such as 1/3 it gives no useful bound, and Theorem 1 (b) applies. Fractional-phase queries and query counts that depend on the input are not covered.
 - A matching exact algorithm with saving c_GRK√b − o(√b) is supported numerically; the algorithm of [1, 2] reaches this saving with error o(1).
 - The error term of Theorems 2 and 3 grows like b^{1/4}; Theorem 1 has an O(1) error.
@@ -92,6 +102,7 @@ For K ≥ 3, ε_K(δ) = O(δ^{1/4}); for K = 2, ε_2(δ) = O(δ^{1/6}). For exam
 - `sim/bounded_error.py`: the checks of Lemma D and Theorem 4.
 - `sim/analytic.py`: the closed-form leg costs, facts (ii) and (iii), and the step inequality of Theorem 3.
 - `sim/lpcal.py K n [grade]`: the independent linear-programming certificate (`lpcal.py 4 400 800` takes about 20 minutes and 2 GB; `lpcal.py 2 100 200` a few seconds).
+- `lean/`: the Lean library `PartialSearch` (build with `lake exe cache get`, then `lake build`).
 - `sim/psym.py`, `sim/scan.py`: the symmetry-reduced semidefinite program of exact partial search and its savings constant.
 
 ## References
