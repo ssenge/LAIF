@@ -8,7 +8,7 @@ Let G be a simple directed graph on n vertices, with no loops and at most one ar
 
 Õ(n^{3/2} · √(min{f, n^{2/3}} + 1))
 
-quantum queries, without knowledge of f. This is Õ(n^{11/6}) on every graph, and Õ(n^{3/2}) for bounded f, which matches the lower bound Ω(n^{3/2}) for deciding whether s and t are connected [1].
+quantum queries, without knowledge of f. This is Õ(n^{11/6}) on every graph, and Õ(n^{3/2}) for bounded f, which matches the lower bound Ω(n^{3/2}) for deciding whether s and t are connected [1]. The bound O(min{n^{3/2} m^{1/4}, n^{11/6}}) for unit capacities, with m arcs, is Theorem 6.9 of [6], by the decision-tree method applied to the same blocking-flow algorithm, and with at most f + 1 phases that method also gives the dependence on f. Theorem 1 is the tool for Theorem 2.
 
 **Theorem 2.** Let λ be the edge connectivity of G (the least number of arcs leaving a nonempty proper subset of the vertices) and δ the least in- or out-degree. If δ ≥ 1, there is a quantum algorithm that with probability at least 2/3 outputs λ and a minimum cut after at most
 
@@ -22,9 +22,8 @@ Status: Claim. The query count of the classical part and the cut structure behin
 
 | Problem | Previous best bound | This work |
 |---|---|---|
-| Maximum s-t flow, simple directed graph, adjacency matrix | O(n²) by reading the matrix; Õ((f+1) n^{3/2}) by f + 1 searches for augmenting paths, each a directed reachability search with O(n^{3/2}) queries [1]; Ω(n^{3/2}) [1] | Õ(n^{3/2} √(min{f, n^{2/3}} + 1)), so Õ(n^{11/6}) |
-| Maximum s-t flow, simple undirected graph, adjacency matrix | Õ((f+1) n^{3/2}) as above; for the value f and a minimum cut, not the flow: Õ(n^{11/6}) [3], and Õ(n^{3/2}) with adjacency array queries [8] | the same bound for the flow |
 | Edge connectivity λ, simple directed graph, adjacency matrix | O(n²) by reading the matrix; Ω(n^{3/2}) from strong connectivity [1]; for undirected graphs Θ̃(n^{3/2}) [7] | Õ(n² √(min{λ+1, n^{2/3}}/δ)), δ ≥ 1 the least degree |
+| Maximum s-t flow, unit capacities, simple directed or undirected graph, adjacency matrix | O(min{n^{3/2} m^{1/4}, n^{11/6}}) [6, Theorem 6.9]; Õ(n^{3/2} √(min{f, n^{2/3}} + 1)), implied by [6] with at most f + 1 phases; Ω(n^{3/2}) [1] | the same bound by OR-queries (Theorem 1) |
 
 The quantum algorithm of [4] for directed maximum flow uses adjacency lists, and on dense graphs its bound is above n². For the adjacency array model see [`small-cuts-array-queries`](../small-cuts-array-queries/), and for running time [`quantum-st-minimum-cut-time`](../quantum-st-minimum-cut-time/), Theorem 2.
 
@@ -73,7 +72,7 @@ A run stopped at value k has at most k phases, and by Lemmas 2 to 4 with f repla
 
 ## Remarks
 
-- The same bound follows from the decision-tree method of [6] with T ≤ n² queries and G = Õ(n · min{f + 1, n^{2/3}}) wrong guesses (guess "no arc" for every pair).
+- The bound of Theorem 1 follows from the decision-tree method of [6] with T ≤ n² queries and G = Õ(n · min{f + 1, n^{2/3}}) wrong guesses (guess "no arc" for every pair); [6, Theorem 6.9] states O(min{n^{3/2} m^{1/4}, n^{11/6}}) with m arcs.
 - Up to logarithmic factors, the bound improves on f + 1 augmenting path searches by the factor √(f + 1) for f ≤ n^{2/3}, and it is below n² for every f. For undirected graphs the value f alone is easier: [8] computes it and a minimum cut with Õ(n^{3/2}) adjacency array queries, and Theorem 1 matches this for bounded f while also giving the flow.
 - Theorem 2 is below n² when δ is larger than min{λ + 1, n^{2/3}} by more than a polylogarithmic factor; for λ close to δ it gives n² up to logarithmic factors.
 - Only the classical algorithm uses unbounded computation; the bound is a query bound.
@@ -104,7 +103,7 @@ Theorems 1 and 2, Lemmas 1 and 2, and the parts of Lemmas 3 and 4 outside the Le
 3. S. Apers, A. Auza, T. Lee. A sublinear query quantum algorithm for s-t minimum cut on dense simple graphs. arXiv:2110.15587.
 4. A. Ambainis, R. Špalek. Quantum algorithms for matching and network flows. STACS 2006. arXiv:quant-ph/0508205.
 5. E. A. Dinic. Algorithm for solution of a problem of maximum flow in networks with power estimation. Soviet Math. Doklady 11, 1970. S. Even, R. E. Tarjan. Network flow and testing graph connectivity. SIAM J. Comput. 4(4), 1975.
-6. C. Y.-Y. Lin, H.-H. Lin. Upper bounds on quantum query complexity inspired by the Elitzur-Vaidman bomb tester. CCC 2015. arXiv:1410.0932. S. Beigi, L. Taghavi. Quantum speedup based on classical decision trees. Quantum 4, 2020. arXiv:1905.13095.
+6. C. Y.-Y. Lin, H.-H. Lin. Upper bounds on quantum query complexity inspired by the Elitzur-Vaidman bomb tester. CCC 2015; Theory of Computing 12(18), 2016. arXiv:1410.0932. S. Beigi, L. Taghavi. Quantum speedup based on classical decision trees. Quantum 4, 2020. arXiv:1905.13095.
 7. S. Apers, T. Lee. Quantum complexity of minimum cut. CCC 2021. arXiv:2011.09823.
 8. T. Lu, R. Ren, S. Liu. Tight quantum query bounds for minimum cut and multicut on dense graphs. arXiv:2611.17845.
 
