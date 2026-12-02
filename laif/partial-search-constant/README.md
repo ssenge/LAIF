@@ -4,7 +4,7 @@
 
 ## Setting
 
-A database of N = Kb items is split into K blocks of b items. One item x is marked, and the task is to name the block of x with as few oracle queries as possible. Finding x itself needs about (π/4)√N queries, and naming only its block saves a multiple of √b. The best known algorithm [1, 2] uses (π/4)√N − c_*(K)√b + o(√b) queries, where c_*(K) = η_K − α_K with tan(2η_K/√K) = √(3K − 4)/(K − 2) and cos 2α_K = (K − 2)/(2(K − 1)): c_* = 0.3253, 0.3370, 0.3398, 0.3418 for K = 2, 3, 4, 8, and √3/2 − π/6 = 0.3424 as K → ∞ [2, Eq. (21)]. In [1] it is shown that every algorithm with error O(N^{−1/4}) needs at least (π/4)(1 − 1/√K)√N − o(√N) queries, so the saving is at most (π/4)√b + o(√N). In the large-block limit, the algorithm of [1, 2] is optimal among algorithms built from global and local amplitude-amplification steps [3].
+A database of N = Kb items is split into K blocks of b items. One item x is marked, and the task is to name the block of x with as few oracle queries as possible. Finding x itself needs about (π/4)√N queries, and naming only its block saves a multiple of √b. The best known algorithm [1, 2] uses (π/4)√N − c_\*(K)√b + o(√b) queries, where c_\*(K) = η_K − α_K with tan(2η_K/√K) = √(3K − 4)/(K − 2) and cos 2α_K = (K − 2)/(2(K − 1)): c_\* = 0.3253, 0.3370, 0.3398, 0.3418 for K = 2, 3, 4, 8, and √3/2 − π/6 = 0.3424 as K → ∞ [2, Eq. (21)]. In [1] it is shown that every algorithm with error O(N^{−1/4}) needs at least (π/4)(1 − 1/√K)√N − o(√N) queries, so the saving is at most (π/4)√b + o(√N). In the large-block limit, the algorithm of [1, 2] is optimal among algorithms built from global and local amplitude-amplification steps [3].
 
 Here the algorithm is arbitrary: any number of workspace qubits, adaptive unitaries, intermediate measurements, and a phase, bit or controlled oracle, with a number of queries T fixed in advance. The answer must be exact (zero error) in Theorems 1 (a), 2 and 3; Theorems 1 (b) and 4 allow an error δ on every input.
 
@@ -13,10 +13,10 @@ Here the algorithm is arbitrary: any number of workspace qubits, adaptive unitar
 | Quantity | Previous best bound | This folder |
 |---|---|---|
 | Saved queries (π/4)√N − T of partial search, every K | at most (π/4)√b + o(√N) for error O(N^{−1/4}) [1] | at most c_0(K)√b + O(1) for exact algorithms and c_0(K)√b + O(√(δN)) for error δ, c_0(K) = (√K/2) arcsin(1/√K) ≤ 0.5554 (Theorem 1) |
-| Saved queries of exact algorithms, every K | at most (π/4)√b + o(√N), implied by [1]; the algorithm of [1, 2] saves c_*√b + o(√b) | **at most c_*(K)√b + (√K/2) b^{1/4}√(1 + b^{−1/2})** for every b (Theorem 3) |
-| Saved queries with error δ → 0, every K | at most (π/4)√b + o(√N) for error O(N^{−1/4}) [1]; the algorithm of [1, 2] saves c_*√b + o(√b) with error o(1) | **at most c_*(K)√b + ε_K(δ)√N + O(b^{1/4})** with ε_K(δ) = O(δ^{1/4}) for K ≥ 3 and O(δ^{1/6}) for K = 2 (Theorem 4) |
+| Saved queries of exact algorithms, every K | at most (π/4)√b + o(√N), implied by [1]; the algorithm of [1, 2] saves c_\*√b + o(√b) | **at most c_\*(K)√b + (√K/2) b^{1/4}√(1 + b^{−1/2})** for every b (Theorem 3) |
+| Saved queries with error δ → 0, every K | at most (π/4)√b + o(√N) for error O(N^{−1/4}) [1]; the algorithm of [1, 2] saves c_\*√b + o(√b) with error o(1) | **at most c_\*(K)√b + ε_K(δ)√N + O(b^{1/4})** with ε_K(δ) = O(δ^{1/4}) for K ≥ 3 and O(δ^{1/6}) for K = 2 (Theorem 4) |
 
-So no exact algorithm saves more than the constant c_*(K) of [1, 2], for any K and any strategy, and for algorithms whose error tends to 0 the optimal constant is exactly c_*(K).
+So no exact algorithm saves more than the constant c_\*(K) of [1, 2], for any K and any strategy, and for algorithms whose error tends to 0 the optimal constant is exactly c_\*(K).
 
 ## Notation
 
@@ -40,13 +40,13 @@ Unitaries of the algorithm act on the workspace only and leave p, s, r unchanged
 
 For K = N this is the familiar bound for exact search of one marked item.
 
-**Continuum problem.** Call an absolutely continuous path (p(τ), s(τ)) with 0 ≤ s ≤ p and p² + (K − 1)s² < 1 for τ > 0 admissible if |p'|, |s'| ≤ 2√(1 − p² − (K − 1)s²). Let V_K(p_0) be the least time in which an admissible path from (p_0, 0) reaches the line s = p, and V_K = V_K(1). The global search step (amplitude amplification over all items) moves along s = 0 and shows V_K ≤ arccos(p_0)/2 + V_K(p_0). The algorithm of [1, 2] corresponds to an admissible path of time τ_* = π/4 − c_*(K)/√K, so V_K ≤ τ_*.
+**Continuum problem.** Call an absolutely continuous path (p(τ), s(τ)) with 0 ≤ s ≤ p and p² + (K − 1)s² < 1 for τ > 0 admissible if |p'|, |s'| ≤ 2√(1 − p² − (K − 1)s²). Let V_K(p_0) be the least time in which an admissible path from (p_0, 0) reaches the line s = p, and V_K = V_K(1). The global search step (amplitude amplification over all items) moves along s = 0 and shows V_K ≤ arccos(p_0)/2 + V_K(p_0). The algorithm of [1, 2] corresponds to an admissible path of time τ_\* = π/4 − c_\*(K)/√K, so V_K ≤ τ_\*.
 
 **Theorem 2 (every N = Kb).** Every exact partial-search algorithm makes T ≥ √N V_K − (√N/2)√(e + e²) queries, e = b^{−1/2}. Equivalently T ≥ (π/4)√N − c√b − (√K/2) b^{1/4} √(1 + b^{−1/2}) for every c with V_K ≥ π/4 − c/√K.
 
 *Proof.* With r = √(1 − p² − (K − 1)s²), g is a concave function of (p, s), and with e = b^{−1/2}, g ≤ e√(1 − r²) + r ≤ √(r² + e + e²) = √(ρ² − p² − (K − 1)s²), where ρ² = 1 + e + e². Interpolate (p_t, s_t) linearly between queries, with τ = t/√N. By Lemma A (b) at both ends of a step and concavity, the interpolated path satisfies |p'|, |s'| ≤ 2√(ρ² − p² − (K − 1)s²). Dividing p and s by ρ gives an admissible path from (1/ρ, 0) that reaches s = p by time T/√N (Lemma B). So T/√N ≥ V_K(1/ρ) ≥ V_K − arccos(1/ρ)/2 ≥ V_K − √(ρ² − 1)/2. ∎
 
-**Theorem 3 (every K ≥ 2).** V_K = τ_*. Hence every exact partial-search algorithm makes T ≥ (π/4)√N − c_*(K)√b − (√K/2) b^{1/4} √(1 + b^{−1/2}) queries, for every N = Kb.
+**Theorem 3 (every K ≥ 2).** V_K = τ_\*. Hence every exact partial-search algorithm makes T ≥ (π/4)√N − c_\*(K)√b − (√K/2) b^{1/4} √(1 + b^{−1/2}) queries, for every N = Kb.
 
 *Proof.* Change coordinates to u = √((K − 1)/K)(p − s) and w = √((K − 1)/K)(p + s), and set c = (K − 2)/K, V² = 1 − c² − u² − w² + 2cuw and f = 1/V. Then V = 2√(K − 1) r/K with r² = 1 − p² − (K − 1)s², and the speed limit |p'|, |s'| ≤ 2r becomes exactly |u'| + |w'| ≤ 2√K V. So the time of a path is at least its cost ∫ f (|du| + |dw|) divided by 2√K. The domain is D = {0 ≤ u ≤ w, V > 0} (the wall u = w is s = 0), the target is u = 0, and the start (1, 0) is u = w = u_0 = √((K − 1)/K).
 
@@ -58,25 +58,33 @@ so |F_u| ≤ f(u, w). (iii) The same identities with w_1 = u give |E_u| ≤ f(u,
 
 From these, for every axis step from Y ∈ D to X = Y ± h e_u or Y ± h e_w in D, a strategy optimal at Y can be adapted at X (prepend the step, shorten the first leg, or keep the parameter) so that W(X) ≤ W(Y) + ∫_{[X, Y]} f. A continuous function whose upper Dini derivative along a segment is bounded in this way satisfies |W(X) − W(Y)| ≤ ∫_{[X, Y]} f on every axis segment in D. For Y, Z ∈ D one of the two corners (u_Y, w_Z), (u_Z, w_Y) lies in D, so W is locally Lipschitz, W∘γ is absolutely continuous along every admissible path γ, and (W∘γ)' ≥ −f (|u'| + |w'|) ≥ −2√K. So every admissible path from a point Y to the target takes time at least W(Y)/(2√K), and W(Y) is attained by a strategy.
 
-It remains to evaluate W at the start. On D, W(u, w) ≥ W(u, u) = Φ(u), the least cost of the family H on the wall, and Φ is continuous, so V_K ≥ Φ(u_0)/(2√K). Write the switch point as t = u_0 sin θ and k = (K − 2)/2. Then Φ(u_0) = √K π/2 − max_θ J(θ) with J = √K θ − arcsin σ − arcsin(kσ) and σ = sin θ/√(1 + (K − 1)cos² θ). With x = cos² θ, the sign of J' is the sign of (K − 1)² x[(1 − k²) + (K²/4)x] − k²K, which increases in x on the admissible range, so J has a single maximum, at tan θ = √(3K − 4)/(K − 2) = tan(2η_K/√K). There cos(arcsin σ + arcsin kσ) = (K − 2)/(2(K − 1)) = cos 2α_K, so max J = 2(η_K − α_K) = 2c_* and Φ(u_0)/(2√K) = π/4 − c_*/√K = τ_*. With V_K ≤ τ_* this gives V_K = τ_*, and Theorem 2 gives the bound. ∎
+It remains to evaluate W at the start. On D, W(u, w) ≥ W(u, u) = Φ(u), the least cost of the family H on the wall, and Φ is continuous, so V_K ≥ Φ(u_0)/(2√K). Write the switch point as t = u_0 sin θ and k = (K − 2)/2. Then Φ(u_0) = √K π/2 − max_θ J(θ) with J = √K θ − arcsin σ − arcsin(kσ) and σ = sin θ/√(1 + (K − 1)cos² θ). With x = cos² θ, the sign of J' is the sign of (K − 1)² x[(1 − k²) + (K²/4)x] − k²K, which increases in x on the admissible range, so J has a single maximum, at tan θ = √(3K − 4)/(K − 2) = tan(2η_K/√K). There cos(arcsin σ + arcsin kσ) = (K − 2)/(2(K − 1)) = cos 2α_K, so max J = 2(η_K − α_K) = 2c_\* and Φ(u_0)/(2√K) = π/4 − c_\*/√K = τ_\*. With V_K ≤ τ_\* this gives V_K = τ_\*, and Theorem 2 gives the bound. ∎
 
-`sim/analytic.py` checks the closed forms, facts (ii) and (iii) at random points, and the step inequality at numerically minimized W, for several K. An independent, computer-assisted lower bound on V_K from an exact linear-programming certificate (`sim/lpcal.py`) agrees: for example V_4 ≥ 0.612969 against τ_* = 0.615479.
+`sim/analytic.py` checks the closed forms, facts (ii) and (iii) at random points, and the step inequality at numerically minimized W, for several K. An independent, computer-assisted lower bound on V_K from an exact linear-programming certificate (`sim/lpcal.py`) agrees: for example V_4 ≥ 0.612969 against τ_\* = 0.615479.
 
 **Lemma D (end condition with error).** If the algorithm names the block with average error δ over the inputs, then at the end u = √((K − 1)/K)(p − s) ≤ √δ.
 
 *Proof.* Let φ_k be the average of ψ_x over block k and φ̄ the average of the φ_k, so p = ‖φ̄‖ and K(K − 1)s² = Σ_k ‖φ_k − φ̄‖². Let {M_i} be the final measurement, with outcome i naming block i, and put y_j = √M_i φ_j, a_i = ‖y_i‖ and ε_i = ‖z_i‖ with z_i the average of y_j over j ≠ i. Convexity gives Σ_j ‖y_j − √M_i φ̄‖² ≥ ((K − 1)/K)(a_i − ε_i)₊², and summing over i gives s ≥ ‖(a − ε)₊‖/K. Also ‖√M_i φ̄‖ ≤ (a_i + (K − 1)ε_i)/K, so p ≤ ‖a + (K − 1)ε‖/K, and p − s ≤ ‖ε‖ by the triangle inequality. Finally ε_i² ≤ (1/(K − 1)) Σ_{j≠i} ‖√M_i φ_j‖² and ‖√M_i φ_j‖² is at most the average over x in block j of the probability of outcome i, so ‖ε‖² ≤ Kδ/(K − 1). ∎
 
 **Theorem 4 (error δ, every K ≥ 2).** Let m = 2√(K − 1)/K and suppose √δ < min(m, √((K − 1)/(3K))). Every partial-search algorithm with error at most δ on average makes
-T ≥ (π/4)√N − c_*(K)√b − ε_K(δ)√N − (√K/2) b^{1/4} √(1 + b^{−1/2})
+T ≥ (π/4)√N − c_\*(K)√b − ε_K(δ)√N − (√K/2) b^{1/4} √(1 + b^{−1/2})
 queries, where ε_K(δ) = B(√δ)/(2√K) and
 B(ũ) = min over 0 < t ≤ m − ũ of π[√((t + cũ)/(2m√(1 − ũ²))) + √(ũ/(2m√(c² + mt)))].
-For K ≥ 3, ε_K(δ) = O(δ^{1/4}); for K = 2, ε_2(δ) = O(δ^{1/6}). For example ε_2 ≤ 0.32, 0.07 and ε_4 ≤ 0.13, 0.013 at δ = 10⁻⁴, 10⁻⁸. So for every error δ = δ(N) → 0 the saving is at most c_*(K)√b + o(√b), and the algorithm of [1, 2] attains this constant.
+For K ≥ 3, ε_K(δ) = O(δ^{1/4}); for K = 2, ε_2(δ) = O(δ^{1/6}). For example ε_2 ≤ 0.32, 0.07 and ε_4 ≤ 0.13, 0.013 at δ = 10⁻⁴, 10⁻⁸. So for every error δ = δ(N) → 0 the saving is at most c_\*(K)√b + o(√b), and the algorithm of [1, 2] attains this constant.
 
 *Proof.* Lemmas A and C do not use exactness, so the rescaled path of Theorem 2 starts on the wall at u_0/ρ > √δ and, by Lemma D, ends with u ≤ √δ. Stop it when it first reaches u = ũ = √δ, at a point Z. As in Theorem 3, its time is at least (W(start) − W(Z))/(2√K). To bound W(Z), use the strategy G(w_1) with w_1 = min(w, m − t): both legs have arcsin costs, and |arcsin a − arcsin a'| ≤ π√(|a − a'|/2) on [−1, 1]. The w-leg moves the arcsin argument by at most (t + cũ)/(m√(1 − ũ²)), since V² ≥ 0 forces w ≤ m + cũ, and the u-leg by at most ũ/(m√(c² + mt)), since 1 − w_1² ≥ c² + mt. This gives W(Z) ≤ B(ũ), uniformly up to the boundary r = 0. ∎
 
 `sim/bounded_error.py` checks Lemma D on random instances, the arcsin inequality, W ≤ B on the line u = ũ up to r = 0, and the values of ε_K. Numerically the supremum of W on that line gives ε_K(δ) ≈ 0.7 δ^{1/4} for K = 2 and 4.
 
-**Numerical observation.** The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_* = 0.3253, 0.3398, 0.3418, 0.3424, so exact algorithms appear to reach the constant c_*.
+**Theorem 5 (logarithmic error term, every K ≥ 2).** Let σ = 2√(K − 1)/(K√b), f_σ = 1/(√(V² + σ²) + σ) and Φ_σ(u_0) = min over t of [2∫_t^{u_0} f_σ(y, y) dy + ∫_0^t f_σ(x, t) dx], the cost of the wall strategies H(t) with weight f_σ. Every exact partial-search algorithm makes
+T ≥ √N Φ_σ(u_0)/(2√K) ≥ (π/4)√N − c_\*(K)√b − 6√K ln(1 + K√b/(2√(K − 1)))
+queries. For fixed K the error term is O(log b), in place of b^{1/4} in Theorem 3.
+
+*Proof.* With e = b^{−1/2}, the function g of Lemma A satisfies g ≤ r + e, since p + (K − 1)s ≤ √K. So the interpolated path of Theorem 2, now without rescaling, satisfies |u'| + |w'| ≤ 2√K (V + σ) and takes time T/√N. Since f_σ ≤ 1/(V + σ), its time is at least its cost with weight f_σ, divided by 2√K. The proof of Theorem 3 uses the weight only through f = h(V²) with h positive and decreasing, since then f_u = 2|h'|(u − cy) and f_y = 2|h'|(y − cu), so facts (i) to (iii) and the step inequality hold for f_σ. Now f_σ ≤ 1/(2σ) is bounded, the least cost W_σ is Lipschitz on the closed domain, and the path, a polygon of chords of the ellipse p² + (K − 1)s² ≤ 1, meets r = 0 at finitely many vertices at most; on the pieces between them the argument of Theorem 3 applies, and continuity of W_σ gives T/√N ≥ W_σ(start)/(2√K) = Φ_σ(u_0)/(2√K). Finally f − f_σ ≤ 2σ/(V(V + σ)); on the wall V(y, y)² ≥ a(u_0 − y) and on the local leg V² ≥ A_t·dist(x, roots) with A_t ≥ a/2, a = 2(1 − c)u_0, so Φ(u_0) − Φ_σ(u_0) ≤ (24σ/a) ln(1 + 1/σ), and √Nσ/a = K/2. ∎
+
+The closed form is loose (by a factor of about 10 for K ≤ 8); the computed value √N Φ_σ(u_0)/(2√K) (`sim/logerr.py`) is the useful bound. It lies within (√K/4) ln b + O(1) of √N τ_\* and exceeds the bound of Theorem 3 from moderate N on, for example 608.4 against 593.0 for K = 4 and N = 10⁶. The same weight improves Theorem 4 in the same way, since W_σ ≤ W. For small b, Theorem 1 can be the strongest of these bounds.
+
+**Numerical observation.** The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_\* = 0.3253, 0.3398, 0.3418, 0.3424, so exact algorithms appear to reach the constant c_\*.
 
 ## Lean
 
@@ -90,16 +98,17 @@ Not formalized: Lemmas A and B and the link between the quantum state and (p, s,
 
 ## Scope
 
-- Theorems 1 to 4 have written proofs, and the parts listed in the section Lean are machine-checked; `sim/lemma_a.py` checks Lemma A on random instances with workspace, `sim/analytic.py` the facts used in Theorem 3, and `sim/bounded_error.py` those of Theorem 4.
+- Theorems 1 to 5 have written proofs, and the parts listed in the section Lean are machine-checked; `sim/lemma_a.py` checks Lemma A on random instances with workspace, `sim/analytic.py` the facts used in Theorem 3, and `sim/bounded_error.py` those of Theorem 4.
 - Theorems 2 and 3 are for exact algorithms. Theorem 4 covers error δ, with a term ε_K(δ)√N that vanishes only as δ → 0; for a fixed error such as 1/3 it gives no useful bound, and the weaker Theorem 1 (b) applies. Fractional-phase queries and query counts that depend on the input are not covered.
-- A matching exact algorithm with saving c_*√b − o(√b) is supported numerically; the algorithm of [1, 2] reaches this saving with error o(1).
-- The error term of Theorems 2 and 3 grows like b^{1/4}; Theorem 1 has an O(1) error.
+- A matching exact algorithm with saving c_\*√b − o(√b) is supported numerically; the algorithm of [1, 2] reaches this saving with error o(1).
+- The error term is O(log b) in Theorem 5 and b^{1/4} in Theorems 2 to 4; Theorem 1 has an O(1) error. The optimum of the symmetric program lies within 0.05 queries of √N τ_\* in the tested cases, so the true error term appears to be O(1).
 
 ## Files
 
 - `sim/lemma_a.py`: Lemma A on 300 random instances.
 - `sim/bound.py`: the bounds of Theorems 1 and 2 against the exact optimum of the symmetric program and against the algorithm of [1, 2].
 - `sim/bounded_error.py`: the checks of Lemma D and Theorem 4.
+- `sim/logerr.py`: the bound of Theorem 5 by quadrature, its closed form, and g ≤ r + b^{−1/2} on random points.
 - `sim/analytic.py`: the closed-form leg costs, facts (ii) and (iii), and the step inequality of Theorem 3.
 - `sim/lpcal.py K n [grade]`: the independent linear-programming certificate (`lpcal.py 4 400 800` takes about 20 minutes and 2 GB; `lpcal.py 2 100 200` a few seconds).
 - `lean/`: the Lean library `PartialSearch` (build with `lake exe cache get`, then `lake build`).
