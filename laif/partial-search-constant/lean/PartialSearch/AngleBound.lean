@@ -12,6 +12,7 @@ A database of `N = K b` items is split into `K` blocks. For the joint state afte
 * `g_le_sin`: `g(p, s, r) ≤ sin (arccos p + θ)` (Cauchy-Schwarz).
 * `query_angle_bound`: the telescoped bound `arccos a ≤ 2 arcsin (1 / √N) T` when `p_T ≤ a`.
 * `exact_query_bound`, `error_query_bound`: Theorem 1 (a) and (b).
+* `block_sum_sq_le'`, `error_query_bound'`: the sharper end condition `p² ≤ 1 / K + (1 - 1 / K) ε`.
 * `block_sum_sq_le`: the end condition in Gram-matrix form: unit vectors `ψ (k, i)` whose inner products
   across different blocks have modulus at most `ε` satisfy `(‖∑ ψ‖ / N)² ≤ 1 / K + ε`.
 -/
@@ -242,5 +243,87 @@ theorem block_sum_sq_le_instance :
   refine ⟨fun x => EuclideanSpace.single x.1 1, fun x => by simp, ?_⟩
   intro k l i j hkl
   simp [EuclideanSpace.inner_single_left, hkl]
+
+/-! ## Sharper end condition: only cross-block pairs carry the overlap -/
+
+/-- Only the `K (K - 1) b²` cross-block pairs carry the overlap bound:
+`‖∑ ψ‖² ≤ K b² + K (K - 1) b² ε`. -/
+theorem block_sum_norm_sq_le' {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {K b : ℕ}
+    (ψ : Fin K × Fin b → E) (hψ : ∀ x, ‖ψ x‖ = 1) {ε : ℝ} (hε : 0 ≤ ε)
+    (hcross : ∀ k l i j, k ≠ l → ‖⟪ψ (k, i), ψ (l, j)⟫_ℂ‖ ≤ ε) :
+    ‖∑ x, ψ x‖ ^ 2 ≤ K * b ^ 2 + (K : ℝ) * (K - 1) * b ^ 2 * ε := by
+  set S : Fin K → E := fun k => ∑ i, ψ (k, i) with hS
+  have hsum : ∑ x, ψ x = ∑ k, S k := Fintype.sum_prod_type _
+  have hSn : ∀ k, ‖S k‖ ≤ b := fun k => by
+    calc ‖S k‖ ≤ ∑ i, ‖ψ (k, i)‖ := norm_sum_le _ _
+      _ = b := by simp [hψ]
+  have hpair : ∀ k l, RCLike.re ⟪S k, S l⟫_ℂ ≤
+      (if k = l then (b : ℝ) ^ 2 - b ^ 2 * ε else 0) + b ^ 2 * ε := by
+    intro k l
+    by_cases hkl : k = l
+    · subst hkl
+      simp only [↓reduceIte, sub_add_cancel]; rw [inner_self_eq_norm_sq]
+      exact pow_le_pow_left₀ (norm_nonneg _) (hSn k) 2
+    · simp only [hkl, ↓reduceIte, zero_add]
+      have h1 : ⟪S k, S l⟫_ℂ = ∑ i, ∑ j, ⟪ψ (k, i), ψ (l, j)⟫_ℂ := by
+        simp only [hS, sum_inner, inner_sum]; exact Finset.sum_comm
+      calc RCLike.re ⟪S k, S l⟫_ℂ ≤ ‖⟪S k, S l⟫_ℂ‖ := RCLike.re_le_norm _
+        _ ≤ ∑ i, ∑ j, ‖⟪ψ (k, i), ψ (l, j)⟫_ℂ‖ := by
+          rw [h1]; exact (norm_sum_le _ _).trans (sum_le_sum fun i _ => norm_sum_le _ _)
+        _ ≤ ∑ _i : Fin b, ∑ _j : Fin b, ε :=
+          sum_le_sum fun i _ => sum_le_sum fun j _ => hcross k l i j hkl
+        _ = b ^ 2 * ε := by simp; ring
+  have hexp : ‖∑ x, ψ x‖ ^ 2 = ∑ k, ∑ l, RCLike.re ⟪S k, S l⟫_ℂ := by
+    rw [hsum, ← inner_self_eq_norm_sq (𝕜 := ℂ), sum_inner]
+    simp only [inner_sum, map_sum]
+  rw [hexp]
+  calc ∑ k, ∑ l, RCLike.re ⟪S k, S l⟫_ℂ
+      ≤ ∑ k : Fin K, ∑ l : Fin K,
+          ((if k = l then (b : ℝ) ^ 2 - b ^ 2 * ε else 0) + b ^ 2 * ε) :=
+        sum_le_sum fun k _ => sum_le_sum fun l _ => hpair k l
+    _ = K * b ^ 2 + (K : ℝ) * (K - 1) * b ^ 2 * ε := by
+        simp only [sum_add_distrib, sum_ite_eq, mem_univ, ite_true, sum_const, card_univ,
+          Fintype.card_fin, nsmul_eq_mul]
+        ring
+
+/-- Sharper end condition: `p² = (‖∑ ψ‖ / N)² ≤ 1 / K + (1 - 1 / K) ε`. -/
+theorem block_sum_sq_le' {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {K b : ℕ}
+    (hK : 0 < K) (hb : 0 < b) (ψ : Fin K × Fin b → E) (hψ : ∀ x, ‖ψ x‖ = 1) {ε : ℝ} (hε : 0 ≤ ε)
+    (hcross : ∀ k l i j, k ≠ l → ‖⟪ψ (k, i), ψ (l, j)⟫_ℂ‖ ≤ ε) :
+    (‖∑ x, ψ x‖ / (K * b)) ^ 2 ≤ 1 / K + (1 - 1 / K) * ε := by
+  have h := block_sum_norm_sq_le' ψ hψ hε hcross
+  have hK' : (0 : ℝ) < K := by exact_mod_cast hK
+  have hb' : (0 : ℝ) < b := by exact_mod_cast hb
+  rw [div_pow, div_le_iff₀ (by positivity)]
+  calc ‖∑ x, ψ x‖ ^ 2 ≤ K * b ^ 2 + (K : ℝ) * (K - 1) * b ^ 2 * ε := h
+    _ = (1 / K + (1 - 1 / K) * ε) * (K * b) ^ 2 := by field_simp
+
+/-- Theorem 1 (b) with the sharper end condition `p_T² ≤ 1 / K + (1 - 1 / K) · 2 √(δ (1 - δ))`. -/
+theorem error_query_bound' {K N δ : ℝ} (hK : 1 ≤ K) (hKN : K ≤ N) {T : ℕ} {p s r : ℕ → ℝ}
+    (hnorm : ∀ t < T, p t ^ 2 + (K - 1) * s t ^ 2 + r t ^ 2 = 1) (h0 : p 0 = 1)
+    (hstep : ∀ t < T, p t - 2 / √N * gq K N (p t) (s t) (r t) ≤ p (t + 1))
+    (hend : p T ^ 2 ≤ 1 / K + (1 - 1 / K) * (2 * √(δ * (1 - δ)))) :
+    arccos √(1 / K + (1 - 1 / K) * (2 * √(δ * (1 - δ)))) / (2 * arcsin (1 / √N)) ≤ T := by
+  have hN : 0 < N := by linarith
+  have hθ : 0 < arcsin (1 / √N) := arcsin_pos.2 (by positivity)
+  rw [div_le_iff₀ (by positivity)]
+  have hend' : p T ≤ √(1 / K + (1 - 1 / K) * (2 * √(δ * (1 - δ)))) :=
+    (le_abs_self _).trans ((sqrt_sq_eq_abs (p T)).symm ▸ sqrt_le_sqrt hend)
+  have := query_angle_bound hK hKN hnorm h0 hstep hend'
+  linarith
+
+/-- Non-vacuity of `error_query_bound'`: one Grover query for `N = K = 4` with `δ = 0`. -/
+theorem error_query_bound'_instance :
+    ∃ p s r : ℕ → ℝ, (∀ t < 1, p t ^ 2 + (4 - 1) * s t ^ 2 + r t ^ 2 = 1) ∧ p 0 = 1 ∧
+      (∀ t < 1, p t - 2 / √4 * gq 4 4 (p t) (s t) (r t) ≤ p (t + 1)) ∧
+      p 1 ^ 2 ≤ 1 / 4 + (1 - 1 / 4) * (2 * √((0 : ℝ) * (1 - 0))) := by
+  have h4 : √(4 : ℝ) = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, sqrt_sq (by norm_num)]
+  refine ⟨fun t => if t = 0 then 1 else 1 / 2, fun _ => 0, fun _ => 0, ?_, by simp, ?_, ?_⟩
+  · intro t ht; obtain rfl : t = 0 := by omega
+    norm_num
+  · intro t ht; obtain rfl : t = 0 := by omega
+    simp [gq, h4]; norm_num
+  · norm_num
 
 end PartialSearch
