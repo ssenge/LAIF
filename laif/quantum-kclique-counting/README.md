@@ -2,7 +2,7 @@
 
 Written 1 Dec 2026.
 
-Let G be a graph with n vertices, m edges and C ≥ 1 cliques on k vertices. The task is to output Ĉ with |Ĉ − C| ≤ εC. Classically this takes Θ*(n/C^{1/k} + m^{k/2}/C) queries [1], and for graphs of arboricity at most α it takes Θ*(min{nα^{k−1}/C, n/C^{1/k} + mα^{k−2}/C}) queries [2]. For triangles (k = 3) the classical bound goes back to [3], and a quantum algorithm with O*(√n/C^{1/6} + m^{3/4}/√C) queries and a nearly matching lower bound are known [5]. Here the quantum bounds are extended to every fixed k, together with quantum lower bounds for graphs of bounded arboricity and bounded degree.
+Let G be a graph with n vertices, m edges and C ≥ 1 cliques on k vertices. The task is to output Ĉ with |Ĉ − C| ≤ εC. Classically this takes Θ*(n/C^{1/k} + m^{k/2}/C) queries [1], and for graphs of arboricity at most α it takes Θ*(min{nα^{k−1}/C, n/C^{1/k} + mα^{k−2}/C}) queries [2]. For triangles (k = 3) the classical bound goes back to [3], and a quantum algorithm with O*(√n/C^{1/6} + m^{3/4}/√C) queries and a nearly matching lower bound are known [5]. Here the quantum bounds are extended to every fixed k, for general graphs, for graphs of bounded arboricity and for graphs of bounded degree, together with quantum lower bounds for all three classes.
 
 **Model.** Quantum general graph model: unitary oracles for degree queries v ↦ d_v, neighbour queries (v, i) ↦ the i-th neighbour of v (or a null symbol if i > d_v), and pair queries (u, v) ↦ [uv ∈ E]. The cost is the number of queries. The vertex set is [n] and n is known; m and C are not. An algorithm succeeds with probability at least 2/3 (Theorem 1: at least 1 − 1/log n). O*(·) hides factors polynomial in log n and 1/ε and a factor e^{O(k)}; k ≥ 3 is a constant.
 
@@ -12,10 +12,11 @@ Let G be a graph with n vertices, m edges and C ≥ 1 cliques on k vertices. The
 |---|---|---|
 | (1 ± ε)-approximate count of k-cliques, k ≥ 4, general graphs | O*(n/C^{1/k} + m^{k/2}/C) classical [1] | O*(√n/C^{1/(2k)} + m^{k/4}/√C) (Theorem 1) |
 | The same, maximum degree at most Δ, k ≥ 3 | O*(√n/C^{1/6} + m^{3/4}/√C) quantum for k = 3 [5]; O*(min{nα^{k−1}/C, n/C^{1/k} + mα^{k−2}/C}) classical [2], with α ≤ Δ | O*(min{√(nΔ^{k−1}/C), √n/C^{1/(2k)} + √(mΔ^{k−2}/C)}) (Theorem 2) |
+| The same, arboricity at most α, k ≥ 3 | O*(min{nα^{k−1}/C, n/C^{1/k}} + mα^{k−2}/C) classical [2] | O(min{√(nα^{k−1}/C), √n/C^{1/(2k)}} + √(mα^{k−2}/C)) · (log n/ε)^{O(k)} · k^{O(k²)} (Theorem 4); matches Theorem 3(b) up to polylog n, poly(1/ε) and k^{O(k²)} for C ≥ (α/k)^{k−2} |
 | Lower bound, general graphs, k ≥ 4 | quantum lower bound for k = 3 only [5] | Ω̃_k(√n/C^{1/(2k)} + min{m^{k/4}/√C, √m}) (Theorem 3(a)); tight for C ≥ (√m/k)^{k−2} |
 | Lower bound, arboricity at most α, or maximum degree at most 3α, k ≥ 3 | Ω(min{nα^{k−1}/(k^k C), n/(kC^{1/k})} + min{m(α/k)^{k−2}/C, m}) classical [2] | Ω̃(min{√(nα^{k−1}/(k^k C)), √(n/(kC^{1/k}))} + min{√(m(α/k)^{k−2}/C), √m}) (Theorem 3(b), (c)) |
 
-Ω̃ hides a factor 1/log n. For general graphs and C ≥ (√m/k)^{k−2}, Theorems 1 and 3(a) give Θ̃(√n/C^{1/(2k)} + m^{k/4}/√C) up to a factor k^{Θ(k)} and poly(1/ε): a quadratic speedup over [1]. For maximum degree Δ and C ≥ (Δ/(3k))^{k−2}, Theorems 2 and 3(c) match in the same sense.
+Ω̃ hides a factor 1/log n. For general graphs and C ≥ (√m/k)^{k−2}, Theorems 1 and 3(a) give Θ̃(√n/C^{1/(2k)} + m^{k/4}/√C) up to a factor k^{Θ(k)} and poly(1/ε): a quadratic speedup over [1]. For maximum degree Δ and C ≥ (Δ/(3k))^{k−2}, Theorems 2 and 3(c) match in the same sense. For arboricity α and C ≥ (α/k)^{k−2}, Theorems 4 and 3(b) match up to polylog n, poly(1/ε) and k^{O(k²)}.
 
 ## Notation
 
@@ -117,12 +118,102 @@ Here K = O(k log⁴ n/ε) is the number of buckets. The k-specific facts are the
 
 For (a) take α = √m in Family E and a bipartite base graph in Family B. For (b) take both families as stated. For (c), Family B already has maximum degree at most α; Family E is replaced by m/α² disjoint copies with M = α² edges each and the input split across the copies, which keeps every degree at most 3α and every intersection worth (α/k)^{k−2} k-cliques. ∎
 
+## Theorem 4
+
+**Theorem 4.** Let k ≥ 3 be fixed and let an upper bound α on the arboricity be given. (1 ± ε)-approximate k-clique counting takes
+
+O( (min{√(nα^{k−1}/C), √n/C^{1/(2k)}} + √(mα^{k−2}/C)) · (log n/ε)^{O(k)} · k^{O(k²)} )
+
+queries. For triangles this is Õ(min{√(nα²/C), √n/C^{1/6}} + √(mα/C)) · poly(1/ε).
+
+The algorithm is a quantum form of the algorithm of [2]. We recall what it uses from [2, Section 6], with γ = ε/(16k·k!) and β = 1/(6k).
+- **Thresholds.** τ^U_t = k^{4k}α^{k−t}/(β^kγ²) for 2 ≤ t ≤ k − 1, τ^U_1 = (k^{4k}/(kγ²))·min{α^{k−1}, ñ_k^{(k−1)/k}} for an estimate ñ_k of C, τ^U_k = 1, and τ^L_t = β^kτ^U_t/(4(k!)²).
+- **Sociable cliques.** An ordered t-clique T is sociable if c_k(T) > τ^U_t and non-sociable if c_k(T) ≤ τ^L_t, where c_k(T) is the number of k-cliques that contain T.
+- **Costly cliques.** An i-clique I is costly if d(C_j(I))/c_k(I) > 2mα^{j−1}/(γñ_k) for some j ∈ [i, k − 1]. Here d(T) is the least degree of a vertex of T, and d(C_j(I)) sums d over the j-cliques that contain I.
+- **Active sets.** A set A of ordered cliques assigns each k-clique to its first ordering whose prefixes all lie in A; ω^A(T) counts the k-cliques assigned through T. The two conditions are (N1): A contains every non-sociable ordered clique that is not costly, and (N2): A contains no sociable ordered clique. By [2, Lemma 6.1, Claim 6.2], (N1) and (N2) give ω^A(V) ≥ (1 − ε/2)C when ñ_k ∈ [C/4, C], and ω^A(T) ≤ τ^U_t for every T ∈ A. Cliques that are in neither class, and costly cliques, may lie on either side, but A has to be one fixed set.
+
+A variable-time algorithm is as in [5, Def. 5.2.1]: each branch stops at its own time t, T₂ = √E[t²] is the ℓ2-average stopping time, and s = ⌈log₂ T_max⌉ = O(log n).
+
+**Lemma 6 (the amplified chain).** Fix A with ω^A(T) ≤ τ_t for all T ∈ A, and thresholds τ_t (τ_k = 1). At an ordered t-clique T, the sampler S_T draws u uniformly from the neighbours of the least-degree vertex of T, runs S_{(T,u)} if (T, u) is an ordered clique, and multiplies its success probability by A_T = d(T)τ_{t+1}/τ_t. At a k-clique it accepts if A assigns its clique to this ordering. Then S_v succeeds with probability ω^A(v)/τ_1. If every node pays a factor A_T in squared time, c(T)² = A_T(1 + E_u c(T, u)²), then c(T)² equals the expected number of draws W(T) = Σ_t (τ_{t+1}/τ_{|T|})·d(O_t(T)) of the same process with Poisson(A_T) draws per node, where O_t(T) is the set of ordered t-cliques that extend T. With the thresholds above, E_v W(v) = O_k(mα^{k−2}/(nτ_1γ²)), by d(C_t) ≤ 2mα^{t−1} [2, Claim 3.1].
+
+*Proof.* Downward induction. ω^A(T) = Σ_u ω^A(T, u), and every extension (T, u) has u adjacent to the least-degree vertex of T. The recursion for c² is the one for W, and W(v) collects d(T)τ_{t+1}/τ_1 over T ∈ O_t(v), with d(O_t(v)) = t!·d(C_t(v)). ∎
+
+**Lemma 7 (linear variable-time amplifier).** Let U be a variable-time algorithm that accepts with probability p, and let A ≥ 1, η > 0 and δ > 0 with Ap ≤ η/8 and sη ≤ 1/4. There is a variable-time algorithm U′ with:
+- (a) Pr[U′ accepts] ≤ Ap for every outcome of its internal estimates;
+- (b) the mean of Pr[U′ accepts] over the estimates is at least Ap(1 − sη/2 − sδ);
+- (c) the accepted part of U′ is a scalar multiple of the accepted part of U, output by output;
+- (d) T₂(U′)² ≤ 2τ*² + 2A(1 + sη)T₂(U)², with τ* = O(s^{3/2}·log(1/δ)·√A·T₂(U)/η).
+There is no T_max term.
+
+*Construction.* Pad the stopping times to t_i = 2^i, i ≤ s. Let A_0 be the identity and Φ_0 = 1. At stage i, B_i is U truncated at t_i after A_{i−1}, a fixed-time algorithm, and b_i is the probability that B_i has not rejected. Estimate b_i within a factor 2 with failure probability δ by amplitude estimation [8].
+- If A b̃_i/Φ_{i−1} ≤ η/2, take the least odd N with Φ_{i−1}N² ≥ A and the coin c = A/(Φ_{i−1}N²) ∈ (1/9, 1]. Amplify coin ∘ B_i with (N − 1)/2 rounds towards "accepted or still running". Then stop amplifying.
+- Otherwise, if b̃_i ≤ η/18, take the least odd N with N²b̃_i ≥ η/18, amplify B_i with (N − 1)/2 rounds and set Φ_i = Φ_{i−1}N².
+- Otherwise set A_i = B_i and Φ_i = Φ_{i−1}.
+After the capped stage i*, the branches still running continue with U, without amplification, and stop at their own times. This is the staged construction of [9] as presented in [5, Alg. 5.3], with the factor fixed in advance and the tail left variable-time.
+
+*Proof.*
+- (a) Amplitude amplification with N = 2j + 1 maps the mass b = sin²θ to sin²(Nθ) ≤ N²b and rescales the whole component "accepted or running" by one factor. The factors N² and the coin multiply to exactly A.
+- (b) When every estimate is within a factor 2, every amplified stage has N²b ≤ η, and sin²(Nθ) ≥ N²θ²(1 − N²θ²/3) gives each factor up to 1 − η/2. The cap fires by stage s, since Ap ≤ η/8.
+- (c) Amplification rescales the component uniformly.
+- (d) The prefix time is Σ_i (t_i − t_{i−1})·Π_{l ≥ i} N_l, and Π_{l≥i} N_l ≤ 3√(A/Φ_{i−1}). After each stage the mass not yet rejected is at least η/40, and it equals Φ_{i−1}r_{i−1}(1 ± O(sη)) with r_{i−1} = Pr_U[not rejected by t_{i−1}] ≤ p + T₂²/t_{i−1}². Cauchy-Schwarz over the dyadic stages bounds the T₂ part by O(√(As/η)·T₂). The capped stage has A·Pr_U[T > t_{i*−1}] = Ω(η), so t_{i*} = O(T₂√(A/η)), and the p part is O(√(A/η)·T₂). Each estimate costs O(log(1/δ)/√η) runs of the current prefix, which gives τ*. A branch of U that stops at t > t_{i*} stops in U′ at τ* + t − t_{i*}, with mass at most A(1 + sη)·Pr_U[T = t]. ∎
+
+Inside another algorithm the estimates are computed coherently and kept in a register. Properties (a) to (c) hold for each value of that register, and so for the mixture.
+
+**Lemma 8 (saturating amplifier).** Change Lemma 7 as follows: at each stage, also estimate the accepted mass P_i within a factor 2, and if A P̃_i/Φ_{i−1} > η/16, accept with probability η/64 and stop. Then, for every p ∈ [0, 1] and with probability at least 1 − sδ over the estimates, (1 − O(sη))·min{Ap, η/64} ≤ Pr[accept] ≤ Ap, and (d) of Lemma 7 holds.
+
+*Proof.* Saturation needs AP_i/Φ > η/32, so Ap > η/64. A run that neither saturates nor caps at stage i has A·Pr_U[T > t_i] ≥ η/8, which gives the bound on t_i used in (d). At stage s nothing is running, so the cap fires unless the run has saturated. ∎
+
+**The chain from I.** For t < k let Z_t = 64(k − t)!τ^U_t/η, and Z_k = 1. For an ordered i-clique I, S_I is the sampler of Lemma 6 started at I, with factors A_T = d(T)Z_{t+1}/Z_t, the amplifier of Lemma 8, and acceptance at every k-clique. Let g(I) be its acceptance probability. It is a number determined by I.
+
+**Lemma 9 (sandwich).** Let G*(I) be the number of ordered extensions of I to k-cliques whose prefixes of lengths i + 1 to k − 1 are all non-sociable. Take δ = η·n^{−3k} and sη ≤ 1/(8kc) for the constant c of Lemma 8. Then
+
+(7/8)·min{G*(I)/Z_i, η/64} − e ≤ g(I) ≤ (k − i)!·c_k(I)/Z_i + e,
+
+with e ≤ k·n^{−2k}·poly(n)·η = o(η/n^k). Hence a non-sociable I has g(I) ≤ (η/64)·τ^L_i/τ^U_i + e, and a sociable I has g(I) ≥ (7/8)(1 − kγ)(η/64)/(k − i)! − e. The two bounds differ by a factor of at least 3(6k)^k.
+
+*Proof.*
+- **Upper bound.** By Lemma 8, g(T) ≤ A_T·E_u g(T, u). This telescopes to the number of ordered extensions of T over Z_t.
+- **Lower bound.** g(T) ≥ (1 − O(sη))·min{A_T·E_u g(T, u), η/64}. The mean only grows if the sum is restricted to non-sociable children. For a non-sociable child, G*(T, u)/Z_{t+1} ≤ (k − t − 1)!τ^U_{t+1}/Z_{t+1} = η/64, so the minimum is not attained below the root.
+- **Failure events.** A failed estimate adds at most sδη/64 at one node. The telescoping multiplies it by Z_t/Z_i ≤ poly(n) and sums it over at most n^k nodes, which gives e.
+- **Consequences.** [2, Lemma 6.1], applied to the set of all non-sociable ordered cliques, gives G*(I) ≥ (1 − kγ)c_k(I). The ratio of the two bounds is (7/8)(1 − kγ)τ^U_i/((k − i)!τ^L_i) with τ^U/τ^L = 4(k!)²(6k)^k. ∎
+
+**Lemma 10 (time cap and costly cliques).**
+- (a) Let W(I) = Σ_{t=i}^{k−1} (Z_{t+1}/Z_i)·d(O_t(I)). If c_k(I) ≤ τ^U_i and I is not costly, then W(I) ≤ W_max(i) := (2m/(γñ_k))·Σ_{t=i}^{k−1} τ^U_{t+1}α^{t−1} = O_k(mα^{k−2}/(γ³ñ_k)). Moreover T₂(S_I)² ≤ (4K)^k(1 + 2W(I)) with K = O(s³log²(1/δ)/η²).
+- (b) Let B_i = (4K)^k(1 + 2W_max(i)), and let S^c_I be S_I stopped at τ_c = 2√(B_i/x_lo,i), where every branch still running accepts (x_lo,i is defined in Lemma 11). Its acceptance probability g_c(I) satisfies g(I) ≤ g_c(I) ≤ g(I) + T₂(S_I)²/τ_c². So g_c(I) ≤ g(I) + x_lo,i/4 for every I as in (a), and g_c(I) ≥ g(I) for every I.
+- (c) Every set A that satisfies (N2) and contains all non-sociable cliques that are not costly loses, compared with A ∪ {costly cliques}, at most the k-cliques that contain a costly clique. By [2, Claim 6.2] there are at most 2^{k+1}γñ_k ≤ εñ_k/18 of them.
+
+*Proof.*
+- (a) Not costly means d(C_t(I)) ≤ c_k(I)·2mα^{t−1}/(γñ_k) ≤ τ^U_i·2mα^{t−1}/(γñ_k). Also d(O_t(I)) = (t − i)!·d(C_t(I)), and (t − i)!(k − t − 1)! ≤ (k − i)!. The bound on T₂ follows from Lemmas 6 and 8, with 1 + 2W covering nodes where A_T < 1.
+- (b) Stopping moves the mass still running at τ_c to "accept". By Markov's inequality for t², that mass is at most T₂²/τ_c².
+- (c) The assignment of a k-clique depends only on its own prefixes. ∎
+
+**Lemma 11 (one fixed threshold).** Let x_lo,i = 4(η/64)·τ^L_i/τ^U_i and x_hi,i = (7/16)(1 − kγ)(η/64)/(k − i)!, and let L = min_i ln(x_hi,i/x_lo,i) ≥ ln((7/16)·k·k!·(6k)^k). Draw one u uniformly from [0, 1], classically and once, and set x_i = x_lo,i(x_hi,i/x_lo,i)^u. Is-Active(I) estimates g_c(I) to additive error ε′x_i by amplitude estimation on S^c_I [8], takes the median of O(k log n) runs, and returns Active if the median is at most x_i. Let A_x = {I : g_c(I) ≤ x_{|I|}} and F_x = {I : |g_c(I) − x_{|I|}| ≤ ε′x_{|I|}}. Then:
+- (a) a call on I ∉ F_x returns [I ∈ A_x], except with probability n^{−4k};
+- (b) A_x satisfies (N1) and (N2);
+- (c) Pr_u[I ∈ F_x] ≤ ln((1 + ε′)/(1 − ε′))/L for every I;
+- (d) a call takes O(√(B_i/x_lo,i)·k log n/(ε′√x_i)) = O(√(mα^{k−2}/ñ_k)·(log n/ε)^{O(k)}·k^{O(k²)}) queries, in the worst case.
+
+*Proof.*
+- (a) Accuracy of amplitude estimation, then the median.
+- (b) For (N1): a non-sociable I that is not costly has g_c(I) ≤ x_lo,i/4 + e + x_lo,i/4 < x_i(1 − ε′), by Lemmas 9 and 10(b). For (N2): a sociable I has g_c(I) ≥ g(I) ≥ 2x_hi,i > x_i(1 + ε′).
+- (c) The cap τ_c does not depend on u, so g_c(I) is a number determined by I, and x_i is log-uniform on a range of log-length at least L.
+- (d) The circuit S^c_I runs for τ_c steps, and amplitude estimation needs O(1/(ε′√x_i)) runs. Also B_i = O_k(polylog(n)·η^{−2k}·mα^{k−2}/(γ³ñ_k)), and x_lo,i, x_hi,i = Θ_k(η). ∎
+
+*Proof of Theorem 4.*
+- **Estimates.** An estimate m̄ ∈ [m, 4m] comes from X = n·d_v·[v ≺ w] for v uniform and w a uniform neighbour of v. Then E[X] = m and E[X²] ≤ n·Σ_{uw ∈ E} min{d_u, d_w} ≤ 2nαm [10]. Quantum mean estimation with this relative variance [5, Ch. 5] costs O*(√(nα/m)) ≤ O*(√(nα^{k−1}/C)), since C ≤ mα^{k−2} [10]. The edge estimate of Theorem 1 costs O*(√n/m^{1/4}) ≤ O*(√n/C^{1/(2k)}). A larger m̄ only weakens "costly" and enlarges B_i. The count estimate ñ_k is found by the search over guesses of [2, Section 7] and Theorem 1. A guess above C keeps (N2), so its output stays below the guess with high probability. For each guess, the median is taken over O(log log n) draws of u.
+- **Active set.** Fix u and let A = A_x. By Lemma 11(b), [2, Lemma 6.1, Claim 6.2] and Lemma 10(c), ω^A(V) ≥ (1 − ε/2)C, and ω^A(T) ≤ τ^U_t for T ∈ A.
+- **Main sampler.** Use the sampler of Lemma 6 with thresholds τ′_t = 8·k!·τ^U_t/η, the amplifier of Lemma 7 at every node, and a leaf test that calls Is-Active on the at most k·k! prefixes of the orderings of the clique. Every node has Ap ≤ η/8, since its subtree succeeds with probability at most k!·c_k(T)/τ′_t. A k-clique none of whose prefixes lies in F_x contributes exactly as under A. Any other k-clique contributes between 0 and k! units. A clique has at most e·k! prefixes, so by Lemma 11(c) the expected bias over u is at most e(k!)²·2.1ε′·C/L. With ε′ = ε/(100(k!)²) this is at most εC/100, and by Markov's inequality it is at most εC/10 with probability 9/10. The total error of all Is-Active calls in one run is at most n^{−k}.
+- **Cost.** By Lemma 6 and Lemma 7(d) at each of the k levels, the squared ℓ2-average time is at most (4K)^k(1 + 2E_v W(v)) + (4K)^k·(k!C/(nτ′_1))·(k·k!·T_IA)², where T_IA is the cost of Lemma 11(d). Variable-time mean estimation [5, Thm 5.4.4] with success probability p = (1 ± ε/2)·C/(nτ′_1) costs Õ(√(E[t²]/p))·poly(1/ε). This gives (4K)^{k/2}·(√(nτ_1/C)·√(1 + E_v W(v)) + k^{O(k)}T_IA). The product √(nτ_1/C)·√(E_v W(v)) is O_k(√(mα^{k−2}/C)/γ) by Lemma 6. The thresholds give τ_1 = Θ_k(min{α^{k−1}, C^{(k−1)/k}}/γ²), and (4K)^{k/2} = (log n/ε)^{O(k)}. ∎
+
+Theorem 4 matches Theorem 3(b) up to polylog n, poly(1/ε) and k^{O(k²)} when C ≥ (α/k)^{k−2}. It implies Theorem 1, since α ≤ √(2m), and it implies the second branch of Theorem 2, since α ≤ Δ.
+
 ## Scope
 
 - Theorems 1 and 3(a) match for C ≥ (√m/k)^{k−2}, up to a factor k^{Θ(k)}, polylogarithmic factors and poly(1/ε). For smaller C the bounds m^{k/4}/√C and √m differ; for triangles this range is open as well [5].
 - The factor hidden in O* grows as e^{O(k)} in Theorems 1 and 2, and the lower bounds of Theorem 3 carry factors k^{−(k−2)/2} and k^{−1/2}.
 - The dependence on ε is polynomial, with the exponent of the triangle algorithm [5] and extra factors ε^{−1/k} and ε^{−(1+1/k)} from the thresholds. No explicit exponent is stated.
-- Theorem 3(b) is a lower bound. No upper bound in terms of the arboricity is stated here; Theorem 2 uses the maximum degree.
+- Theorem 4 counts queries and carries the factor (log n/ε)^{O(k)}·k^{O(k²)}: (log n/ε)^{O(k)} comes from one amplifier per level of the chain (Lemmas 7 and 8), and k^{O(k²)} from the thresholds of [2] and the width of the threshold range in Lemma 11. Its ε-exponent grows with k. The arboricity bound α is part of the input.
+- Theorem 4 uses [2, Claim 3.1, Lemma 6.1, Claim 6.2] and the search over count estimates of [2, Section 7] as stated there, and the variable-time mean estimation of [5, Thm 5.4.4] as stated there, with the estimates of Lemma 7 kept in a register of the variable-time algorithm. Branches in superposition run different numbers of amplification rounds, which is counted in the variable-time model of [5, Def. 5.2.1].
 - Theorem 3 holds for ε = 1/2 and success probability 2/3, and loses a factor log n from the simulation of queries by communication.
 - Theorem 1 relies on the variable-time mean estimators of [5, Chapter 5] and on the parts of the analysis of [5, Section 6.4] that use only the coefficient of variation and the ℓ2-average stopping time of the estimators.
 
@@ -131,6 +222,12 @@ For (a) take α = √m in Family E and a bipartite base graph in Family B. For (
 - [sim/estimator_moments.py](sim/estimator_moments.py) computes E[X_v], E[X_v²], E[Q_v²], E[N_v] and E[N_v²] exactly, by recursion over all chains, for every vertex of 8 graph families and k = 3, 4, 5, at θ = √m, θ = √(m/4) and θ = Δ where Δ ≤ √(m/4). It asserts Lemma 1 exactly and the bounds of Fact 1 and Lemmas 3, 4, 5. The families include a clique with many pendant leaves per vertex (pivots of high degree, r > 1), random graphs, preferential attachment, power-law cluster graphs, K_{k−2} joined with a cycle, a grid with both diagonals (with an apex for k = 5), a (k − 1)-clique whose vertices share 40 hubs, and a complete 4-partite graph with in-part edges; every row has C > 0. Largest ratios to the bounds: 0.56 (Lemma 3), 0.998 and 0.06 (Lemma 5); largest E[Q_v²] is 93. A Monte Carlo run of the sampler for k = 4 lands within 0.7 standard deviations of c_v.
 - [sim/check_exhaustive.py](sim/check_exhaustive.py) is an independent implementation. On all 1023 graphs with 5 vertices it enumerates the full joint distribution of (F, Q, N) and compares it with a moment recursion; on all 32767 graphs with 6 vertices it checks Lemmas 1, 3, 4 and 5 for k = 3, 4, 5 and θ ∈ {0.5, 1, √(m/4), √m, 2√m}. Largest ratios: 0.50 (Lemma 3), 0.943 and 0.061 (Lemma 5).
 - [sim/lower_bound_families.py](sim/lower_bound_families.py) builds Family E slot by slot for k = 3, 4, 5 and asserts: the k-clique count is r(α/k)^{k−2} for |x ∧ y| = r up to N/2 and 0 for disjoint inputs; neighbour lists are symmetric and duplicate-free; degrees do not depend on the input; every neighbour slot and every pair query depends on one bit index only; the degeneracy is at most α; the copy variant has maximum degree at most 3α. For Family B it asserts the clique count r binom(w, k) ≥ rC with the least admissible w, that all changes stay inside the blocks of x ∧ y, and degeneracy at most α.
+
+- [sim/amp_linvtaa.py](sim/amp_linvtaa.py) simulates the amplifier of Lemma 7 exactly in the two-dimensional rotation picture of each stage, on 2014 random variable-time profiles with s ≤ 16 stages and η ∈ {0.01, 0.02, 0.05}. It asserts |Pr[accept]/(Ap) − 1| ≤ 2sη (largest value 0.04·sη), proportionality of the accepted part per stopping stage to 10⁻⁹, T₂(U′)² ≤ 64(A/η)·s·T₂² (largest 5.4) and a prefix time at most 8√(As/η)·T₂ (largest 2.3). With estimates off by up to a factor 2, and wild with probability 0.01, the mean of Pr[accept]/(Ap) stays within 0.025 of 1. The option `sat=True` gives the amplifier of Lemma 8.
+- [sim/amp_heavy.py](sim/amp_heavy.py) runs both amplifiers on 6567 heavy-tailed profiles (running mass proportional to 4^{−i}i^{−σ}, σ ∈ {0, 0.5, 1.1, 2}), with Ap from η/64 to 4η and noisy estimates. Pr[accept] ≤ Ap holds in every run, the smallest ratio Pr[accept]/min{Ap, η/64} is 0.935, and T₂(U′)² ≤ 4.7·(A/η)·s·T₂².
+- [sim/arb_moments.py](sim/arb_moments.py) computes, by exact recursion over all ordered cliques of five graph families (grid with diagonals, random Apollonian networks, cliques with hubs, random graphs of bounded degeneracy, cliques with pendant leaves) for k = 3, 4, the mean, second moment and expected number of draws of the sampler of Lemma 6 in its Poisson form, and asserts the success probability ω^A(v)/τ_1, the identity c(T)² = W(T) and the bound on E_v W(v). A Monte Carlo run checks the mean.
+- [sim/arb_ia_check.py](sim/arb_ia_check.py) checks Lemma 8 on 2259 profiles with Ap over six orders of magnitude, and Lemmas 9 to 11 on six graph families (including one with costly cliques) for k = 3, 4: the upper value (k − i)!c_k(I)/Z_i exactly, the lower envelope of Lemma 9, the bound W(I) ≤ W_max(i) for every I that is not costly with c_k(I) ≤ τ^U_i, [2, Claim 6.2], and that the change of the assignment under the time cap is at most the number of k-cliques with a costly prefix. For the threshold it gives every prefix a straggler profile that uses its whole time budget (and an unbounded one for costly prefixes): with τ_c = 2√(B_i/x_lo,i) it asserts (N1), (N2) and Pr_u[I ∈ F_x] ≤ ln((1 + ε′)/(1 − ε′))/L exactly for every prefix, and that a cap depending on x would exceed this bound (by a factor of up to 159 on these profiles). The script uses thresholds scaled down from those of [2] so that all classes of cliques occur in small graphs; the separation in Lemma 9 at the real thresholds is analytic.
+- [sim/arb_xdep.py](sim/arb_xdep.py) computes, for one prefix with a straggler profile inside its budget, Pr_u[I ∈ F_x] with the cap τ_c = 2√(B_i/x_lo,i) (5.0·10⁻⁶, against the bound 5.2·10⁻⁶ at k = 3, ε = 0.1) and with a cap 2√(B_i/x) that depends on the threshold (0.023), which shows why the cap is fixed.
 
 ## Lean
 
@@ -155,7 +252,7 @@ The library `KCliqueCount` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) check
 
 lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
 
-**Not formalized:** Theorems 1 to 3, Fact 1 and Lemmas 1 to 5 are Claims. Lean checks the inequalities listed above. On paper only: the sampler and the probabilistic content of Lemmas 1 to 5 (expectations, independence, the chain structure of the k-cliques), the bound Φ ≤ √(2m) of Fact 1, the moment bound E[N_v²] ≤ k M^k E[N_v] of Lemma 5, the weighted variant, the search, bucket and cost analysis of Theorem 1, the estimator of Theorem 2, and the families B and E of Theorem 3 with their clique counts. The variable-time mean estimators and the triangle analysis of [5], amplitude estimation [8], the simulation of [6] and the communication bounds of [7] and [4] are used as stated there.
+**Not formalized:** Theorems 1 to 4, Fact 1 and Lemmas 1 to 11 are Claims. Lean checks the inequalities listed above. On paper only: the sampler and the probabilistic content of Lemmas 1 to 5 (expectations, independence, the chain structure of the k-cliques), the bound Φ ≤ √(2m) of Fact 1, the moment bound E[N_v²] ≤ k M^k E[N_v] of Lemma 5, the weighted variant, the search, bucket and cost analysis of Theorem 1, the estimator of Theorem 2, the families B and E of Theorem 3 with their clique counts, the amplifiers of Lemmas 7 and 8, the chain from I and Lemmas 9 to 11, and the estimates and cost analysis of Theorem 4. The variable-time mean estimators and the triangle analysis of [5], amplitude estimation [8], the simulation of [6], the communication bounds of [7] and [4], the lemmas of [2] named in Theorem 4 and the clique bounds of [10] are used as stated there.
 
 ## References
 
@@ -167,3 +264,5 @@ lean/axioms.txt lists only propext, Classical.choice and Quot.sound.
 6. H. Buhrman, R. Cleve, A. Wigderson. Quantum vs. classical communication and computation. STOC 1998, pages 63 to 68.
 7. A. A. Razborov. Quantum communication complexity of symmetric predicates. Izvestiya: Mathematics 67(1), 2003, pages 145 to 159.
 8. G. Brassard, P. Høyer, M. Mosca, A. Tapp. Quantum amplitude amplification and estimation. Contemporary Mathematics 305 (2002).
+9. A. Ambainis. Variable time amplitude amplification and a faster quantum algorithm for solving systems of linear equations. STACS 2012. arXiv:1010.4458.
+10. N. Chiba, T. Nishizeki. Arboricity and subgraph listing algorithms. SIAM Journal on Computing 14(1), 1985, pages 210 to 223.
