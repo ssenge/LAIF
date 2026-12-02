@@ -6,7 +6,7 @@ Posted 2026-12-02.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Batch-dynamic CONGEST [1], exact single-source shortest paths, one weight decrease per batch (or ⌈log₂ n⌉ increases), S bits of stored state per node, hop diameter O(log n) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; Ω(D) rounds; no lower bound in terms of space | Every algorithm with S bits per node needs Ω(min(√n / log n, n log n / (S + 1))) rounds for a single decrease, deterministic or randomized, on graphs of hop diameter O(log n) | Claim; the counting step and the parameter choice in Lean |
+| Batch-dynamic CONGEST [1], exact single-source shortest paths, one weight decrease or one weight increase per batch, S bits of stored state per node, hop diameter O(log n) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; Ω(D) rounds; no lower bound in terms of space | Every algorithm with S bits per node needs Ω(min(√n / log n, n log n / (S + 1))) rounds for a single decrease or increase, deterministic or randomized, on graphs of hop diameter O(log n) | Claim; the counting step and the parameter choice in Lean |
 
 The model of [1] asks whether some problem has a time-space tradeoff, that is, optimal time and optimal space
 cannot be reached by one algorithm. Exact single-source shortest paths is such a problem. With unrestricted state,
@@ -48,8 +48,9 @@ algorithms with running time T and success probability at least 2/3 (public coin
 algorithms whose running time is at most T with probability at least 2/3. With expected running time T it holds
 for 3T.
 
-**Theorem 4 (batches of increases).** Theorems 1 and 2 also hold, on graphs of hop diameter at most 2 log n + 3,
-for batches of α weight increases and no decreases, for every α with ⌈log₂ n⌉ ≤ α ≤ n/16.
+**Theorem 4 (increases).** Let C ≥ 2. Theorems 1 and 2 also hold, with weights in {1, ..., n²}, for one weight
+increase in place of the decrease, and for batches of α weight increases and no decreases with 1 ≤ α ≤ n/16, on
+graphs of hop diameter at most log n + 4.
 
 **Corollary 3.** On these instances D = O(log n). An algorithm with O(√n log n) bits per node needs Ω(√n / log n)
 rounds for one decrease, and an algorithm that handles every decrease in τ rounds needs
@@ -106,21 +107,23 @@ N((1 − δ)pL − 1) ≤ (S + 1)|P| + N T h (B + 2) for error probability δ �
 rounds with probability 2/3 gives a Monte Carlo algorithm by reading the outputs at round T, and an expected time T
 gives time 3T with probability 2/3 by Markov's inequality.
 
-**Batches of increases (Theorem 4).** Replace the edges s v_i by a complete binary tree (heap layout) with
-root s and leaves v_1, ..., v_N, so that every leaf has depth ⌊log₂ N⌋ or ⌈log₂ N⌉, with unit weights except on leaf
-edges, which are raised so that every leaf has distance
-K = ⌈log₂ N⌉ from s, and let H = 2W + ℓ + K + 2. Batch i raises to H the edge from each inner node on the path from s
-to v_i to its child off the path (at most K edges), and raises the weights of enough pendant padding nodes from 1
-to 2 to make α changes. Every other leaf is then reached from s only through a raised edge or through the
-bipartite part, so d(s, x_j) = K + W + M_ij + ℓ + 1 after batch i. All changed edges lie in Q, so Lemma 2 and the
-counting apply unchanged; the tree adds N − 2 inner nodes, and with the same parameters the instance has at most n
-nodes, weights at most n, and hop diameter at most 2h + K + 5.
+**Increases (Theorem 4).** Replace the edges s v_i by a path s = c_0, c_1, ..., c_N with unit weights, join c_N to
+every a_j with weight W, and join v_i to c_{i−1} with weight o_i = (N − i)(W + N) + 1. Let
+H = (N + 1)(W + N) + 2W + ℓ + 4. Update i raises the weight of the edge c_{i−1} c_i to H; a batch of α changes also
+raises the weights of α − 1 pendant padding nodes from 1 to 2. Before the update d(s, x_j) = N + W + ℓ + 1 for every
+j. After update i, a path that avoids the edges of weight H stays among the padding nodes, c_0, ..., c_{i−1} and
+v_1, ..., v_i until it first reaches a node a_{j'}, which it does through an edge v_k a_{j'} with k ≤ i, at cost at
+least (k − 1) + o_k + W + M_kj'. For k < i this is at least (i − 1) + o_i + 2W, since o_k − o_i ≥ (i − k)(W + N),
+and continuing past the first a node costs at least 2W more. So
+d(s, x_j) = (i − 1) + o_i + W + M_ij + ℓ + 1, and the outputs reveal row i. The changed edges lie in Q, so Lemma 2
+and the counting apply unchanged. The path adds N nodes, the weights are at most n², and the hop diameter is at
+most 2h + 6.
 
 **Why the space bound matters.** With S at least the size of a distance, each node can store its distance to s and
 more. Before the update the outputs at x_j reveal only the minimum of column j of M. The N possible updates reveal
 all NpL bits of M, of which the states of P can hold only half; the rest has to cross a cut of h − 1 edges per
-round. With unrestricted state the same updates take O(D) = O(log n) rounds, and batches of α changes take O(α + D)
-rounds [1, Thm 5.2], so for batches of increases the two regimes separate while α = o(√n / log n). The bound is a
+round. With unrestricted state the same updates, decreases and increases alike, take O(D) = O(log n) rounds
+[1, Thm 5.2]. The bound is a
 statement about space and not a disguised form of the static lower bound for shortest paths [2].
 
 ## Checks
@@ -129,8 +132,9 @@ statement about space and not a disguised form of the static lower bound for sho
   the hop diameter bound by breadth-first search from every node, the boundary sets of Lemma 2 for every round
   (the largest boundary has h − 1 edges), and the one-way computation of Lemma 2 against a full run of an
   arbitrary deterministic message rule.
-- `sim/inc.py` builds the instance of Theorem 4 for six sizes and asserts the distances after every batch, the hop
-  diameter bound 2h + K + 5, the moving cut and the one-way computation of Lemma 2, and the node count.
+- `sim/increase.py` builds the instance of Theorem 4 for nine sizes (including N > W) and four kinds of matrices
+  (random, all 0, all W − 1, alternating) and asserts the distances after every update, the hop diameter bound
+  2h + 6, the moving cut and the one-way computation of Lemma 2, the node count and the weight bound.
 - `sim/params.py` recomputes the parameter choice in exact arithmetic for 5010 settings of n (from 2^8 to 2^61),
   S and b, and asserts the node count, the weight range, the half-information condition and both closed-form
   bounds.
@@ -143,8 +147,8 @@ statement about space and not a disguised form of the static lower bound for sho
     number 2^{S+1} − 1 (`card_bitStr`). `count_bound_nonvacuous` attains the bound with equality, and
     `no_decoder_without_information` shows that without advice and messages no matrix can be decoded.
   - `BdspSpace/Params.lean` checks the parameter choice (`param_choice`): for n ≥ 256, b ≥ 1 and S + 1 ≤ nL/64, with
-    ℓ + 1 = 2^h, p and N as above and B = b⌈log n⌉, the instances of Theorems 1 and 4 have at most n nodes and
-    weights at most n, and
+    ℓ + 1 = 2^h, p and N as above and B = b⌈log n⌉, the instance of Theorem 1 has at most n nodes and weights at
+    most n, the instance of Theorem 4 (with up to n/16 padding nodes) has at most n nodes and weights at most n², and
     T ≥ ℓ + 1 or (★) implies the bound of Theorem 1. `param_choice_nonvacuous` shows that all hypotheses hold for
     n = 2^16, S = 0, b = 1, where the bound exceeds 2.
 
@@ -154,14 +158,13 @@ statement about space and not a disguised form of the static lower bound for sho
   analogues for the instance of Theorem 4, and so
   the hypothesis of `count_bound_states` that each row can be decoded; Theorem 2 (Fano's inequality and the chain
   rule) and Corollary 3 are written proofs.
-- For weight decreases the bound holds already for a single change. For weight increases it needs batches of at
-  least ⌈log₂ n⌉ changes; single increases are not covered.
+- Theorem 1 uses weights up to n, Theorem 4 weights up to n².
 - For √n log n ≲ S ≲ n log n, no matching upper bound of order n/S is known.
 
 ## Files
 
 - `README.md`: this page with the proofs.
-- `sim/gadget.py`, `sim/inc.py`, `sim/params.py`: the checks above (Python 3, standard library only).
+- `sim/gadget.py`, `sim/increase.py`, `sim/params.py`: the checks above (Python 3, standard library only).
 - `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/Params.lean`: the counting step and the parameter choice;
   `lean/BdspSpace/Axioms.lean`, `lean/axioms.txt`.
 

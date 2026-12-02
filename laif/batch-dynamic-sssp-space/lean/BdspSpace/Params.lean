@@ -7,9 +7,9 @@ With `λ = ⌊log₂ n⌋`, `L = λ - 2`, `X = min (√n / 2) (n L / (32 (S + 1)
 `X` (so `ℓ + 1 = 2 ^ h`), `p = ⌊n / (4 · 2 ^ h)⌋`, `N` the least integer with `N L ≥ 4 (S + 1) 2 ^ h` and
 `B = b ⌈log₂ n⌉`, the instance `G(M)` has at most `n` nodes (`1 + N + p + |P|` with
 `|P| = p 2 ^ h + 2 ^ (h + 1) - 1`), its weights are at most `n` (`H = 2 · 2 ^ L + 2 ^ h + 1`), and
-inequality (★) or `T ≥ ℓ + 1` gives the bound of Theorem 1. The same holds for the instance of Theorem 4, in which
-a binary tree with `2 N - 1` nodes joins `s` to the nodes `v_i`, at most `n / 16` pendant nodes pad the batches, and
-`H = 2 · 2 ^ L + 2 ^ h + ⌈log₂ N⌉ + 1`.
+inequality (★) or `T ≥ ℓ + 1` gives the bound of Theorem 1. For the instance of Theorem 4, in which a chain of `N`
+further nodes starts at `s`, at most `n / 16` pendant nodes pad the batches, and
+`H = (N + 1)(2 ^ L + N) + 2 · 2 ^ L + 2 ^ h + 3`, the node count is at most `n` and the weights are at most `n ^ 2`.
 
 * `log_facts`: `⌊log₂ n⌋` and `⌈log₂ n⌉` against `logb 2 n`.
 * `param_choice`: the statements above, for both instances.
@@ -46,9 +46,9 @@ theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
     (hN1 : 4 * (S + 1) * 2 ^ h ≤ N * (Nat.log 2 n - 2))
     (hN2 : N * (Nat.log 2 n - 2) < 4 * (S + 1) * 2 ^ h + (Nat.log 2 n - 2)) :
     (1 + N + p + (p * 2 ^ h + (2 ^ (h + 1) - 1)) ≤ n ∧
-      1 + (2 * N - 2) + p + (p * 2 ^ h + (2 ^ (h + 1) - 1)) + n / 16 ≤ n) ∧
+      1 + 2 * N + p + (p * 2 ^ h + (2 ^ (h + 1) - 1)) + n / 16 ≤ n) ∧
     (2 * 2 ^ (Nat.log 2 n - 2) + 2 ^ h + 1 ≤ n ∧
-      2 * 2 ^ (Nat.log 2 n - 2) + 2 ^ h + Nat.clog 2 N + 1 ≤ n) ∧
+      (N + 1) * (2 ^ (Nat.log 2 n - 2) + N) + 2 * 2 ^ (Nat.log 2 n - 2) + 2 ^ h + 3 ≤ n ^ 2) ∧
     ∀ T : ℕ, (2 ^ h ≤ T ∨ N * p * (Nat.log 2 n - 2) ≤
         (S + 1) * (p * 2 ^ h + (2 ^ (h + 1) - 1)) + N * T * h * (b * Nat.clog 2 n + 2)) →
       min (√(n : ℝ) / (5 * (b * logb 2 n + b + 2))) ((n : ℝ) * (logb 2 n - 3) / (64 * (S + 1))) ≤ T := by
@@ -130,11 +130,10 @@ theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
     have hR : (1 : ℝ) + N + p + 2 * (p * 2 ^ h) < n := by linarith
     have hR' : 1 + N + p + 2 * (p * 2 ^ h) < n := by exact_mod_cast hR
     linarith
-  · -- node count of the increase-only instance (tree of 2 N - 1 nodes, at most n / 16 pads)
+  · -- node count of the instance of Theorem 4 (chain of N nodes beside s, at most n / 16 pads)
     have h16 : ((n / 16 : ℕ) : ℝ) ≤ n / 16 := Nat.cast_div_le
     have hR : (1 : ℝ) + 2 * N + p + 2 * (p * 2 ^ h) + ((n / 16 : ℕ) : ℝ) ≤ n := by linarith
     have hR' : 1 + 2 * N + p + 2 * (p * 2 ^ h) + n / 16 ≤ n := by exact_mod_cast hR
-    have : 2 * N - 2 ≤ 2 * N := Nat.sub_le _ _
     linarith
   · -- weights
     have e0 : (2 : ℝ) ^ lam = 2 ^ L * 4 := by
@@ -142,13 +141,17 @@ theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
     have e1 : (2 : ℝ) ^ lam ≤ n := by exact_mod_cast Nat.pow_log_le_self 2 (show n ≠ 0 by omega)
     have : ((2 * 2 ^ L + 2 ^ h + 1 : ℕ) : ℝ) ≤ n := by push_cast; linarith
     exact_mod_cast this
-  · -- weights of the increase-only instance, H = 2 W + l + K + 2 with K = ⌈log₂ N⌉ ≤ N
+  · -- weights of the instance of Theorem 4, H = (N + 1)(W + N) + 2 W + l + 4 ≤ n ^ 2
     have e0 : (2 : ℝ) ^ lam = 2 ^ L * 4 := by
       rw [show lam = L + 2 by omega, pow_add]; norm_num
     have e1 : (2 : ℝ) ^ lam ≤ n := by exact_mod_cast Nat.pow_log_le_self 2 (show n ≠ 0 by omega)
-    have hK : Nat.clog 2 N ≤ N := Nat.clog_le_of_le_pow (Nat.lt_two_pow_self).le
-    have hKr : ((Nat.clog 2 N : ℕ) : ℝ) ≤ N := by exact_mod_cast hK
-    have : ((2 * 2 ^ L + 2 ^ h + Nat.clog 2 N + 1 : ℕ) : ℝ) ≤ n := by push_cast; linarith
+    have hW : (2 : ℝ) ^ L ≤ n / 4 := by linarith
+    have hA : (N : ℝ) + 1 ≤ n / 4 := by linarith
+    have hB : (2 : ℝ) ^ L + N ≤ n / 2 := by linarith
+    have hAB : ((N : ℝ) + 1) * (2 ^ L + N) ≤ n / 4 * (n / 2) :=
+      mul_le_mul hA hB (by positivity) (by positivity)
+    have : (((N + 1) * (2 ^ L + N) + 2 * 2 ^ L + 2 ^ h + 3 : ℕ) : ℝ) ≤ ((n ^ 2 : ℕ) : ℝ) := by
+      push_cast; nlinarith
     exact_mod_cast this
   · intro T hT
     have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast hb
