@@ -7,10 +7,12 @@ With `λ = ⌊log₂ n⌋`, `L = λ - 2`, `X = min (√n / 2) (n L / (32 (S + 1)
 `X` (so `ℓ + 1 = 2 ^ h`), `p = ⌊n / (4 · 2 ^ h)⌋`, `N` the least integer with `N L ≥ 4 (S + 1) 2 ^ h` and
 `B = b ⌈log₂ n⌉`, the instance `G(M)` has at most `n` nodes (`1 + N + p + |P|` with
 `|P| = p 2 ^ h + 2 ^ (h + 1) - 1`), its weights are at most `n` (`H = 2 · 2 ^ L + 2 ^ h + 1`), and
-inequality (★) or `T ≥ ℓ + 1` gives the bound of Theorem 1.
+inequality (★) or `T ≥ ℓ + 1` gives the bound of Theorem 1. The same holds for the instance of Theorem 4, in which
+a binary tree with `2 N - 1` nodes joins `s` to the nodes `v_i`, at most `n / 16` pendant nodes pad the batches, and
+`H = 2 · 2 ^ L + 2 ^ h + ⌈log₂ N⌉ + 1`.
 
 * `log_facts`: `⌊log₂ n⌋` and `⌈log₂ n⌉` against `logb 2 n`.
-* `param_choice`: the three statements above.
+* `param_choice`: the statements above, for both instances.
 * `param_choice_nonvacuous`: all hypotheses hold for `n = 2 ^ 16`, `S = 0`, `b = 1`, and the bound exceeds 2.
 -/
 
@@ -35,6 +37,7 @@ theorem log_facts (n : ℕ) (hn : 256 ≤ n) :
   have : ((Nat.clog 2 n : ℕ) : ℝ) ≤ (Nat.log 2 n : ℝ) + 1 := by exact_mod_cast this
   linarith
 
+set_option maxHeartbeats 800000 in
 theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
     (hS : 64 * (S + 1) ≤ n * (Nat.log 2 n - 2))
     (hh1 : (2 : ℝ) ^ h ≤ min (√(n : ℝ) / 2) ((n : ℝ) * ((Nat.log 2 n - 2 : ℕ) : ℝ) / (32 * (S + 1))))
@@ -42,8 +45,10 @@ theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
     (hp : p = n / (4 * 2 ^ h))
     (hN1 : 4 * (S + 1) * 2 ^ h ≤ N * (Nat.log 2 n - 2))
     (hN2 : N * (Nat.log 2 n - 2) < 4 * (S + 1) * 2 ^ h + (Nat.log 2 n - 2)) :
-    1 + N + p + (p * 2 ^ h + (2 ^ (h + 1) - 1)) ≤ n ∧
-    2 * 2 ^ (Nat.log 2 n - 2) + 2 ^ h + 1 ≤ n ∧
+    (1 + N + p + (p * 2 ^ h + (2 ^ (h + 1) - 1)) ≤ n ∧
+      1 + (2 * N - 2) + p + (p * 2 ^ h + (2 ^ (h + 1) - 1)) + n / 16 ≤ n) ∧
+    (2 * 2 ^ (Nat.log 2 n - 2) + 2 ^ h + 1 ≤ n ∧
+      2 * 2 ^ (Nat.log 2 n - 2) + 2 ^ h + Nat.clog 2 N + 1 ≤ n) ∧
     ∀ T : ℕ, (2 ^ h ≤ T ∨ N * p * (Nat.log 2 n - 2) ≤
         (S + 1) * (p * 2 ^ h + (2 ^ (h + 1) - 1)) + N * T * h * (b * Nat.clog 2 n + 2)) →
       min (√(n : ℝ) / (5 * (b * logb 2 n + b + 2))) ((n : ℝ) * (logb 2 n - 3) / (64 * (S + 1))) ≤ T := by
@@ -109,27 +114,41 @@ theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
   have hq2 : (2 : ℝ) ≤ 2 ^ h :=
     calc (2 : ℝ) = 2 ^ 1 := by norm_num
       _ ≤ 2 ^ h := pow_le_pow_right₀ (by norm_num) hh
-  refine ⟨?_, ?_, ?_⟩
+  have hNr : (N : ℝ) * L < 4 * (S + 1) * 2 ^ h + L := by exact_mod_cast hN2
+  have hq : 4 * ((S : ℝ) + 1) * 2 ^ h ≤ n * L / 8 := by
+    have := mul_le_mul_of_nonneg_left h2b (by positivity : (0 : ℝ) ≤ 4 * (S + 1))
+    calc 4 * ((S : ℝ) + 1) * 2 ^ h ≤ 4 * (S + 1) * ((n : ℝ) * L / (32 * (S + 1))) := this
+      _ = n * L / 8 := by field_simp; ring
+  have hN8 : (N : ℝ) < n / 8 + 1 := by
+    have : (N : ℝ) * L < (n / 8 + 1) * L := by linarith
+    exact lt_of_mul_lt_mul_right this (by linarith)
+  have hp8 : (p : ℝ) ≤ n / 8 := by
+    have := mul_le_mul_of_nonneg_right hq2 (by positivity : (0 : ℝ) ≤ p)
+    linarith
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
   · -- node count
-    have hNr : (N : ℝ) * L < 4 * (S + 1) * 2 ^ h + L := by exact_mod_cast hN2
-    have hq : 4 * ((S : ℝ) + 1) * 2 ^ h ≤ n * L / 8 := by
-      have := mul_le_mul_of_nonneg_left h2b (by positivity : (0 : ℝ) ≤ 4 * (S + 1))
-      calc 4 * ((S : ℝ) + 1) * 2 ^ h ≤ 4 * (S + 1) * ((n : ℝ) * L / (32 * (S + 1))) := this
-        _ = n * L / 8 := by field_simp; ring
-    have hN8 : (N : ℝ) < n / 8 + 1 := by
-      have : (N : ℝ) * L < (n / 8 + 1) * L := by linarith
-      exact lt_of_mul_lt_mul_right this (by linarith)
-    have hp8 : (p : ℝ) ≤ n / 8 := by
-      have := mul_le_mul_of_nonneg_right hq2 (by positivity : (0 : ℝ) ≤ p)
-      linarith
     have hR : (1 : ℝ) + N + p + 2 * (p * 2 ^ h) < n := by linarith
     have hR' : 1 + N + p + 2 * (p * 2 ^ h) < n := by exact_mod_cast hR
+    linarith
+  · -- node count of the increase-only instance (tree of 2 N - 1 nodes, at most n / 16 pads)
+    have h16 : ((n / 16 : ℕ) : ℝ) ≤ n / 16 := Nat.cast_div_le
+    have hR : (1 : ℝ) + 2 * N + p + 2 * (p * 2 ^ h) + ((n / 16 : ℕ) : ℝ) ≤ n := by linarith
+    have hR' : 1 + 2 * N + p + 2 * (p * 2 ^ h) + n / 16 ≤ n := by exact_mod_cast hR
+    have : 2 * N - 2 ≤ 2 * N := Nat.sub_le _ _
     linarith
   · -- weights
     have e0 : (2 : ℝ) ^ lam = 2 ^ L * 4 := by
       rw [show lam = L + 2 by omega, pow_add]; norm_num
     have e1 : (2 : ℝ) ^ lam ≤ n := by exact_mod_cast Nat.pow_log_le_self 2 (show n ≠ 0 by omega)
     have : ((2 * 2 ^ L + 2 ^ h + 1 : ℕ) : ℝ) ≤ n := by push_cast; linarith
+    exact_mod_cast this
+  · -- weights of the increase-only instance, H = 2 W + l + K + 2 with K = ⌈log₂ N⌉ ≤ N
+    have e0 : (2 : ℝ) ^ lam = 2 ^ L * 4 := by
+      rw [show lam = L + 2 by omega, pow_add]; norm_num
+    have e1 : (2 : ℝ) ^ lam ≤ n := by exact_mod_cast Nat.pow_log_le_self 2 (show n ≠ 0 by omega)
+    have hK : Nat.clog 2 N ≤ N := Nat.clog_le_of_le_pow (Nat.lt_two_pow_self).le
+    have hKr : ((Nat.clog 2 N : ℕ) : ℝ) ≤ N := by exact_mod_cast hK
+    have : ((2 * 2 ^ L + 2 ^ h + Nat.clog 2 N + 1 : ℕ) : ℝ) ≤ n := by push_cast; linarith
     exact_mod_cast this
   · intro T hT
     have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast hb
@@ -180,13 +199,13 @@ theorem param_choice (n b S h p N : ℕ) (hn : 256 ≤ n) (hb : 1 ≤ b)
           _ ≤ T * (ln - 2) * (b * ln + b + 2) :=
             mul_le_mul (mul_le_mul_of_nonneg_left this hT0) hBr hc (mul_nonneg hT0 (by linarith))
       have s3 : √(n : ℝ) / 5 * (ln - 2) ≤ T * (b * ln + b + 2) * (ln - 2) := by
-        have h4 := mul_le_mul_of_nonneg_left (show ln - 2 ≤ 2 * (ln - 3) by linarith) (Real.sqrt_nonneg (n : ℝ))
-        have : √(n : ℝ) / 5 * (ln - 2) ≤ √(n : ℝ) * 2 / 5 * (ln - 3) := by linarith
+        have h4 := mul_le_mul_of_nonneg_left (show ln - 2 ≤ 2 * (ln - 3) by linarith only [hln8]) (Real.sqrt_nonneg (n : ℝ))
+        have : √(n : ℝ) / 5 * (ln - 2) ≤ √(n : ℝ) * 2 / 5 * (ln - 3) := by linarith only [h4]
         have e : (T : ℝ) * (ln - 2) * (b * ln + b + 2) = T * (b * ln + b + 2) * (ln - 2) := by ring
-        linarith
-      have s4 : √(n : ℝ) / 5 ≤ T * (b * ln + b + 2) := le_of_mul_le_mul_right s3 (by linarith)
+        linarith only [this, s1, keyr, s2, e]
+      have s4 : √(n : ℝ) / 5 ≤ T * (b * ln + b + 2) := le_of_mul_le_mul_right s3 (by linarith only [hln8])
       refine le_trans (min_le_left _ _) ?_
-      rw [div_le_iff₀ (by positivity)]; linarith
+      rw [div_le_iff₀ (by positivity)]; linarith only [s4]
 
 /-- The hypotheses of `param_choice` hold for `n = 2 ^ 16`, `b = 1`, `S = 0`, `h = 7`, `p = 128`, `N = 37`, and the
 bound it gives exceeds 2, so the conclusion is not met by every `T`. -/

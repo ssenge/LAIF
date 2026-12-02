@@ -134,35 +134,36 @@ def run_bob(adj, init_P, T, full_states):
     return sent_bits
 
 
-random.seed(11)
-for (N, p, h, W) in [(3, 2, 1, 4), (6, 4, 2, 8), (10, 6, 3, 16), (20, 8, 4, 32), (12, 16, 5, 64)]:
-    M = [[random.randrange(W) for _ in range(p)] for _ in range(N)]
-    adj, l, H = build(N, p, h, W, M, pad=3)
-    s = 's'
-    # (1) distances after the decrease
-    d0 = dijkstra(adj, s)
-    for j in range(p):
-        assert d0[('c', j, l)] == H + W + min(M[i][j] for i in range(N)) + l + 1
-    for i in range(N):
-        adj[s][('v', i)] = adj[('v', i)][s] = 1
-        d1 = dijkstra(adj, s)
+if __name__ == "__main__":
+    random.seed(11)
+    for (N, p, h, W) in [(3, 2, 1, 4), (6, 4, 2, 8), (10, 6, 3, 16), (20, 8, 4, 32), (12, 16, 5, 64)]:
+        M = [[random.randrange(W) for _ in range(p)] for _ in range(N)]
+        adj, l, H = build(N, p, h, W, M, pad=3)
+        s = 's'
+        # (1) distances after the decrease
+        d0 = dijkstra(adj, s)
         for j in range(p):
-            assert d1[('c', j, l)] == W + M[i][j] + l + 2, (i, j)
-        adj[s][('v', i)] = adj[('v', i)][s] = H
-    # (2) hop diameter
-    D = max(ecc(adj, u) for u in adj)
-    assert D <= 2 * h + 6, (D, h)
-    # (3) boundary of the moving cut
-    worst = 0
-    for t in range(l):
-        bd = boundary(adj, l, t)
-        for (w, u) in bd:
-            assert w[0] == 'T' and u[0] == 'T' and w[1] == u[1] - 1 and lo_hi(w)[1] < t <= lo_hi(u)[1], (t, w, u)
-        assert len(bd) <= max(h - 1, 0), (t, len(bd))
-        worst = max(worst, len(bd))
-    # (4) one-way simulation, T = l rounds (x_j = c_{j,l} in B_l)
-    init = {u: H64('init', u, random.random()) for u in adj}
-    full = run_full(adj, init, l)
-    msgs = run_bob(adj, {u: init[u] for u in adj if in_B(u, 0)}, l, full)
-    assert msgs <= l * max(h - 1, 0)
-    print(f"N={N} p={p} l={l} h={h} W={W} n={len(adj)} hopdiam={D} max_boundary={worst} msgs={msgs} ok")
+            assert d0[('c', j, l)] == H + W + min(M[i][j] for i in range(N)) + l + 1
+        for i in range(N):
+            adj[s][('v', i)] = adj[('v', i)][s] = 1
+            d1 = dijkstra(adj, s)
+            for j in range(p):
+                assert d1[('c', j, l)] == W + M[i][j] + l + 2, (i, j)
+            adj[s][('v', i)] = adj[('v', i)][s] = H
+        # (2) hop diameter
+        D = max(ecc(adj, u) for u in adj)
+        assert D <= 2 * h + 6, (D, h)
+        # (3) boundary of the moving cut
+        worst = 0
+        for t in range(l):
+            bd = boundary(adj, l, t)
+            for (w, u) in bd:
+                assert w[0] == 'T' and u[0] == 'T' and w[1] == u[1] - 1 and lo_hi(w)[1] < t <= lo_hi(u)[1], (t, w, u)
+            assert len(bd) <= max(h - 1, 0), (t, len(bd))
+            worst = max(worst, len(bd))
+        # (4) one-way simulation, T = l rounds (x_j = c_{j,l} in B_l)
+        init = {u: H64('init', u, random.random()) for u in adj}
+        full = run_full(adj, init, l)
+        msgs = run_bob(adj, {u: init[u] for u in adj if in_B(u, 0)}, l, full)
+        assert msgs <= l * max(h - 1, 0)
+        print(f"N={N} p={p} l={l} h={h} W={W} n={len(adj)} hopdiam={D} max_boundary={worst} msgs={msgs} ok")
