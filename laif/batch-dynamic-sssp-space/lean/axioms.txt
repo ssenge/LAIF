@@ -7,3 +7,5 @@
 'BdspSpace.log_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BdspSpace.param_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BdspSpace.param_choice_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BdspSpace.param_choice_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BdspSpace.param_choice_bit_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

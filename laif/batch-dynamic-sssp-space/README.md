@@ -7,12 +7,14 @@ Posted 2026-12-02.
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
 | Batch-dynamic CONGEST [1], exact single-source shortest paths, one weight decrease or one weight increase per batch, S bits of stored state per node, hop diameter O(log n) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; Ω(D) rounds; no lower bound in terms of space | Every algorithm with S bits per node needs Ω(min(√n / log n, n log n / (S + 1))) rounds for a single decrease or increase, deterministic or randomized, on graphs of hop diameter O(log n) | Claim; the counting step and the parameter choice in Lean |
+| Same model, unweighted breadth-first distances (one edge marked per batch) and (3 − ε)-approximate distances (one weight decrease) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; no lower bound in terms of space | Ω(min(√n / log² n, n / (S + 1))) rounds, deterministic or randomized, on graphs of hop diameter O(log n) | Claim; the counting step and the parameter choice in Lean |
 
 The model of [1] asks whether some problem has a time-space tradeoff, that is, optimal time and optimal space
 cannot be reached by one algorithm. Exact single-source shortest paths is such a problem. With unrestricted state,
 one weight decrease is handled in O(D) rounds [1]. With O(log n) bits per node, which is enough to store the
 distance to the source, the same decrease costs Ω(√n / log n) rounds on graphs whose hop diameter is O(log n),
-and an update in O(log n) rounds needs Ω(n) bits at some node.
+and an update in O(log n) rounds needs Ω(n) bits at some node. The same tradeoff holds, with one more logarithmic
+factor, for unweighted breadth-first distances and for (3 − ε)-approximate distances.
 
 In static CONGEST with a bound on the memory of each node during the computation, round lower bounds for listing
 cliques were shown in [3]. Here local computation and working memory during an update are unbounded, and only the
@@ -31,6 +33,11 @@ of the code of a state x(v).
 
 Single-source shortest paths: the source s is the node with the smallest identifier, and the output of every node
 v is the exact distance d(s, v).
+
+For breadth-first distances the labels mark a subgraph of the network instead of giving weights: every edge is
+marked or unmarked, a batch changes the marks of α edges, and the output of v is its hop distance from s in the
+marked subgraph, or ∞ if there is none. For (3 − ε)-approximate distances the output of v is any value between
+d(s, v) and (3 − ε) d(s, v).
 
 ## Theorems
 
@@ -51,6 +58,22 @@ for 3T.
 **Theorem 4 (increases).** Let C ≥ 2. Theorems 1 and 2 also hold, with weights in {1, ..., n²}, for one weight
 increase in place of the decrease, and for batches of α weight increases and no decreases with 1 ≤ α ≤ n/16, on
 graphs of hop diameter at most log n + 4.
+
+**Theorem 5 (breadth-first distances).** Let n ≥ 256, b ≥ 1 and S + 1 ≤ n/64. For every deterministic batch-dynamic
+algorithm for breadth-first distances with space at most S bits per node there are an n-node network of hop
+diameter at most log n + 5, a marking with a valid state, and one batch that marks a single further edge (α = 1),
+on which the algorithm runs for at least
+
+  min( √n / (2.5 log n (b log n + b + 2)) , n / (64(S + 1)) )  rounds.
+
+For randomized algorithms as in Theorem 2 and n ≥ 2^14 the bound holds with 9 in place of 2.5.
+
+**Theorem 6 (approximate distances).** Let n ≥ 256, b ≥ 1, C ≥ 1, S + 1 ≤ n/64 and 8/√n ≤ ε < 2. Theorem 5 holds
+for (3 − ε)-approximate single-source shortest paths, with weights in {1, ..., n} and one weight decrease in place of
+the marked edge.
+
+In both settings an algorithm that handles every such update in O(log n) rounds needs Ω(n / log n) bits at some
+node, while O(D) rounds suffice with unrestricted state [1, Thm 5.2].
 
 **Corollary 3.** On these instances D = O(log n). An algorithm with O(√n log n) bits per node needs Ω(√n / log n)
 rounds for one decrease, and an algorithm that handles every decrease in τ rounds needs
@@ -119,6 +142,22 @@ d(s, x_j) = (i − 1) + o_i + W + M_ij + ℓ + 1, and the outputs reveal row i. 
 and the counting apply unchanged. The path adds N nodes, the weights are at most n², and the hop diameter is at
 most 2h + 6.
 
+**One bit per entry (Theorems 5 and 6).** Take M ∈ {0, 1}^{N×p} and the network of G(M) with all edges v_i a_j.
+For Theorem 5 the marked subgraph contains the paths, the edges a_j c_{j,0}, the padding edges and exactly those
+edges v_i a_j with M_ij = 1. The tree, the leaf edges and the edges s v_i are unmarked and only carry messages.
+Update i marks s v_i. Then d(s, x_j) = ℓ + 3 if M_ij = 1. Otherwise every path from v_i to a_j in the marked
+bipartite part has at least three edges, so d(s, x_j) ≥ ℓ + 5 or x_j is unreachable. For Theorem 6 let
+K = ⌈2(ℓ + 2)/ε⌉. The edge v_i a_j has weight K if M_ij = 1 and 3K otherwise, the tree, leaf and s v_i edges have
+weight H = 3K + ℓ + 3, all other edges weight 1, and update i lowers s v_i to 1. Then d(s, x_j) = K + ℓ + 2 or
+d(s, x_j) ≥ 3K + ℓ + 2, and (3 − ε)(K + ℓ + 2) < 3K + ℓ + 2, so a (3 − ε)-approximate output at x_j still reveals
+M_ij. All labels on P are independent of M, so Lemma 2 applies unchanged, and the counting gives
+
+  N p ≤ (S + 1)|P| + N T h (B + 2)  or  T ≥ ℓ + 1.
+
+With ℓ + 1 the largest power of two at most min(√n/2, n/(32(S + 1))), p = ⌊n/(4(ℓ + 1))⌋ and N = 4(S + 1)(ℓ + 1),
+the states of P hold at most half of the Np bits of M, the instance has at most n nodes, the weights are at most n
+for ε ≥ 8/√n, and the bound of Theorem 5 follows. The randomized form has N((1 − δ)p − 1) on the left.
+
 **Why the space bound matters.** With S at least the size of a distance, each node can store its distance to s and
 more. Before the update the outputs at x_j reveal only the minimum of column j of M. The N possible updates reveal
 all NpL bits of M, of which the states of P can hold only half; the rest has to cross a cut of h − 1 edges per
@@ -138,6 +177,12 @@ statement about space and not a disguised form of the static lower bound for sho
 - `sim/params.py` recomputes the parameter choice in exact arithmetic for 5010 settings of n (from 2^8 to 2^61),
   S and b, and asserts the node count, the weight range, the half-information condition and both closed-form
   bounds.
+- `sim/bits.py` builds both one-bit instances for five sizes, three values of ε and twelve matrices each (random,
+  all 0, all 1) and asserts the distance claims of Theorems 5 and 6 for every update i and every output j, and the
+  separation (3 − ε)(K + ℓ + 2) < 3K + ℓ + 2 in exact arithmetic.
+- `sim/params_bit.py` recomputes the parameter choice of Theorems 5 and 6 in exact arithmetic for 3579 settings of n
+  (from 2^8 to 2^61), S and b, with square roots and logarithms bounded on the safe side, and asserts the node count,
+  the half-information condition, the weight bound for ε ≥ 8/√n and both closed-form bounds.
 
 - **Lean** (`lean/`, Lean 4 with Mathlib, standard axioms only, `lean/axioms.txt`):
   - `BdspSpace/Counting.lean` checks the counting step: if each row of a matrix of N rows of p entries with L bits
@@ -151,21 +196,30 @@ statement about space and not a disguised form of the static lower bound for sho
     most n, the instance of Theorem 4 (with up to n/16 padding nodes) has at most n nodes and weights at most n², and
     T ≥ ℓ + 1 or (★) implies the bound of Theorem 1. `param_choice_nonvacuous` shows that all hypotheses hold for
     n = 2^16, S = 0, b = 1, where the bound exceeds 2.
+  - `BdspSpace/ParamsBit.lean` checks the parameter choice of Theorems 5 and 6 (`param_choice_bit`): for n ≥ 256,
+    b ≥ 1 and S + 1 ≤ n/64, with N = 4(S + 1)(ℓ + 1), the instance has at most n nodes, 2(S + 1)|P| ≤ Np, every
+    K ≥ 2(ℓ + 2)/ε separates K + ℓ + 2 and 3K + ℓ + 2 by more than the factor 3 − ε, the largest weight 3K + ℓ + 3 is
+    at most n for ε ≥ 8/√n, and T ≥ ℓ + 1 or the one-bit form of (★) implies the bound of Theorem 5. The counting
+    step is `count_bound` with L = 1. `param_choice_bit_nonvacuous` shows that all hypotheses hold for n = 2^40,
+    S = 0, b = 1, where the bound exceeds 2.
 
 ## Scope
 
 - **Not formalized:** Lemmas 1 and 2 (the distances in G(M), the hop diameter and the one-way simulation) and their
   analogues for the instance of Theorem 4, and so
   the hypothesis of `count_bound_states` that each row can be decoded; Theorem 2 (Fano's inequality and the chain
-  rule) and Corollary 3 are written proofs.
-- Theorem 1 uses weights up to n, Theorem 4 weights up to n².
+  rule) and Corollary 3 are written proofs. The same holds for the distance claims and the randomized form of
+  Theorems 5 and 6.
+- Theorems 1 and 6 use weights up to n, Theorem 4 weights up to n².
 - For √n log n ≲ S ≲ n log n, no matching upper bound of order n/S is known.
 
 ## Files
 
 - `README.md`: this page with the proofs.
-- `sim/gadget.py`, `sim/increase.py`, `sim/params.py`: the checks above (Python 3, standard library only).
-- `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/Params.lean`: the counting step and the parameter choice;
+- `sim/gadget.py`, `sim/increase.py`, `sim/params.py`, `sim/bits.py`, `sim/params_bit.py`: the checks above
+  (Python 3, standard library only).
+- `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/Params.lean`, `lean/BdspSpace/ParamsBit.lean`: the counting step
+  and the parameter choices;
   `lean/BdspSpace/Axioms.lean`, `lean/axioms.txt`.
 
 ## References
