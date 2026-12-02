@@ -20,7 +20,7 @@ In [1] the setting is amplitude amplification: the cost is the number of calls t
 |---|---|---|
 | Zero-error search, k ∈ {1, 4} unknown: min over algorithms of max_k E_k √(k/N), at N = 4096 | at least 0.6427 − o(1), the known-count optimum ([zero-error-search-constant](../zero-error-search-constant)) | **at least 0.701678** (exact certificate, Theorem 1) |
 | The same for k ∈ {1, 4, 16, 64}, at N = 4096 | at least 0.6427 − o(1) | **at least 0.802261** (Theorem 1) |
-| Completely unknown p, amplitude amplification model (Grover iterations per 1/√p) | at most 1.01 for the schedules of [1, Theorem 5.11] | |
+| Completely unknown p, amplitude amplification model (Grover iterations per 1/√p) | at most 1.01 for the schedules of [1, Theorem 5.11] | different cost model, see Setting |
 | k ∈ {1, 4}, optimum of the reduced program, numerical, N = 64 to 4096 | | 0.7280, 0.7078, 0.7035, 0.7020, levelling off near 0.700 |
 
 **Theorem 1.** For each row of the table, every zero-error search algorithm in the setting above, with any number of queries, satisfies max over k ∈ S of E_k[queries]·√(k/N) ≥ the bound in the row.
@@ -67,7 +67,7 @@ The reduced maps agree with the unreduced matrices for N = 6, 7, 8, and for a si
 ## Numerical observations
 
 - For S = {1, 4} the optimum of the program is 0.7280, 0.7078, 0.7035 and 0.7020 at N = 64, 256, 1024 and 4096. The differences shrink by a factor of about 3 per step, which points to a limit near 0.700, a ratio of about 1.089 to the known-count constant.
-- The cost grows with the width of S: at N = 1024 the bound is 3.6% above the known-count constant for {1, 2}, 9.5% for {1, 4}, 14% for {1, 9} and {1, 16}, and 18% for {1, 4, 16}; at N = 4096 it is 25% for {1, 4, 16, 64}. Adding the middle count, S = {1, 2, 4}, gives the same value as {1, 4} (0.7037 at N = 1024).
+- The cost grows with the width of S: at N = 1024 the bound is 3.6% above the known-count constant for {1, 2}, 9.5% for {1, 4}, 14% for {1, 9} and {1, 16}, and 18% for {1, 4, 16}; at N = 4096 it is 25% for {1, 4, 16, 64}. Adding the middle count, S = {1, 2, 4}, gives the same value as {1, 4} up to solver accuracy (0.7037 against 0.7035 at N = 1024).
 - The optimal weights λ move towards the smaller count as N grows: λ = (0.50, 0.50) at N = 64 and λ = (9/14, 5/14) at N = 4096 for S = {1, 4}.
 
 ## Scope
@@ -75,7 +75,7 @@ The reduced maps agree with the unreduced matrices for N = 6, 7, 8, and for a si
 - Theorem 1 holds at the listed values of N and S. The limit N → ∞ and sets S of unbounded width are not covered; the numerical values above suggest how the constant behaves there.
 - The program and its derivation (normal form, symmetrization, Schur-Weyl blocks, Clebsch-Gordan maps) are proved on paper. Only the direction "every algorithm gives a feasible point" is used for the bounds.
 - The bounds are computer-assisted: rational certificates checked in exact arithmetic, with 60-digit outward-rounded interval arithmetic for the square roots of the Clebsch-Gordan coefficients. No Lean formalization.
-- The known-count column and the numerical observations come from a semidefinite program in double precision, with values accurate to about 10⁻³.
+- The known-count column and the numerical observations come from a semidefinite program in double precision, with values accurate to about 10⁻³ for the runs that the solver reports as optimal. The comparison with a known count also uses the converse direction: every feasible point of the single-count program is realized by an algorithm, since Gram matrices of states with the halting and zero-error conditions determine the states up to an x-independent isometry ([zero-error-search-constant](../zero-error-search-constant)). The gap between the certified bounds and that column is at least 0.059, far above the solver accuracy.
 
 ## Files
 

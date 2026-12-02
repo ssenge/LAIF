@@ -62,6 +62,7 @@ def ivends(x):
 def ldl_psd(Mq):
     """exact: Mq (Fractions, symmetric) positive definite?"""
     A = [row[:] for row in Mq]; n = len(A)
+    if any(A[i][j] != A[j][i] for i in range(n) for j in range(i)): return False   # only symmetric matrices are certified
     for k in range(n):
         if A[k][k] <= 0: return False
         for i in range(k + 1, n):
@@ -101,6 +102,7 @@ def check(N, T, S, lq, Yq, Ytq):
                     E[p][q] = E[p][q] + sg * cp_ * cgi(l, lp, a2, b2) * ivq(Zq[i][j])
         ends = [[ivends(E[p][q]) for q in range(n)] for p in range(n)]
         mid = [[(lo + hi) / 2 for lo, hi in row] for row in ends]
+        mid = [[(mid[p][q] + mid[q][p]) / 2 for q in range(n)] for p in range(n)]   # the true matrix is symmetric and lies within rad of this
         rad = max((hi - lo) / 2 for row in ends for lo, hi in row)
         assert rad < Fr(1, 10 ** 30), rad
         return ldl_psd([[mid[p][q] - (n * rad if p == q else 0) for q in range(n)] for p in range(n)])
