@@ -53,6 +53,11 @@ rounds for one decrease, and an algorithm that handles every decrease in τ roun
 S + 1 ≥ n(log n − 3)/(64τ) whenever τ < √n / (5(b log n + b + 2)). So no algorithm reaches the optimal time O(D)
 and the optimal space O(log n) at once, even up to polylogarithmic factors.
 
+**Remark (low space).** With the states x(v) = d(s, v), which take O(log n) bits, an update can recompute all
+distances from scratch with a static algorithm for exact single-source shortest paths, which takes Õ(√(nD) + D)
+rounds with high probability [4]. On the graphs of Theorem 1 this is Õ(√n) rounds, so for S = Θ(log n) the bound of
+Theorem 2 is tight up to polylogarithmic factors.
+
 The bound holds against every family of states with at most S bits per node, whether or not an earlier run can
 produce it. It also holds for the weaker task in which only the new distances must be correct and the new state
 need not be valid, provided every instance has some permitted starting state with at most S bits per node.
@@ -149,6 +154,7 @@ statement about space and not a disguised form of the static lower bound for sho
    Verification and Hardness of Distributed Approximation. SIAM J. Comput. 41(5) (2012).
 3. R. Ben Basat, K. Censor-Hillel, Y.-J. Chang, W. Han, D. Leitersdorf, G. Schwartzman. Bounded Memory in
    Distributed Networks. SPAA 2025. arXiv:2506.11644.
+4. S. Forster, D. Nanongkai. A Faster Distributed Single-Source Shortest Paths Algorithm. FOCS 2018.
 
 ## Use of AI
 
