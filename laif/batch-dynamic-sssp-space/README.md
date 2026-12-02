@@ -6,7 +6,7 @@ Posted 2026-12-02.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Batch-dynamic CONGEST [1], exact single-source shortest paths, one weight decrease per batch, S bits of stored state per node, hop diameter O(log n) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; Ω(D) rounds; no lower bound in terms of space | Every algorithm with S bits per node needs Ω(min(√n / log n, n log n / (S + 1))) rounds for a single decrease, deterministic or randomized, on graphs of hop diameter O(log n) | Claim |
+| Batch-dynamic CONGEST [1], exact single-source shortest paths, one weight decrease per batch, S bits of stored state per node, hop diameter O(log n) | O(D) rounds with O(m log n) bits per node [1, Thm 5.2]; Ω(D) rounds; no lower bound in terms of space | Every algorithm with S bits per node needs Ω(min(√n / log n, n log n / (S + 1))) rounds for a single decrease, deterministic or randomized, on graphs of hop diameter O(log n) | Claim; the counting step and the parameter choice in Lean |
 
 The model of [1] asks whether some problem has a time-space tradeoff, that is, optimal time and optimal space
 cannot be reached by one algorithm. Exact single-source shortest paths is such a problem. With unrestricted state,
@@ -114,9 +114,23 @@ statement about space and not a disguised form of the static lower bound for sho
   S and b, and asserts the node count, the weight range, the half-information condition and both closed-form
   bounds.
 
+- **Lean** (`lean/`, Lean 4 with Mathlib, standard axioms only, `lean/axioms.txt`):
+  - `BdspSpace/Counting.lean` checks the counting step: if each row of a matrix of N rows of p entries with L bits
+    can be decoded from advice taken from a set of size at most 2^A and one string of K bits per row, then
+    NpL ≤ A + NK (`count_bound`); with one state of at most S bits for each of Q nodes this is
+    NpL ≤ (S + 1)Q + NK (`count_bound_states`, inequality (★) with K = T h (B + 2)). Strings of at most S bits
+    number 2^{S+1} − 1 (`card_bitStr`). `count_bound_nonvacuous` attains the bound with equality, and
+    `no_decoder_without_information` shows that without advice and messages no matrix can be decoded.
+  - `BdspSpace/Params.lean` checks the parameter choice (`param_choice`): for n ≥ 256, b ≥ 1 and S + 1 ≤ nL/64, with
+    ℓ + 1 = 2^h, p and N as above and B = b⌈log n⌉, the instance has at most n nodes and weights at most n, and
+    T ≥ ℓ + 1 or (★) implies the bound of Theorem 1. `param_choice_nonvacuous` shows that all hypotheses hold for
+    n = 2^16, S = 0, b = 1, where the bound exceeds 2.
+
 ## Scope
 
-- **Not formalized:** Theorems 1 and 2 and Corollary 3 are written proofs.
+- **Not formalized:** Lemmas 1 and 2 (the distances in G(M), the hop diameter and the one-way simulation), and so
+  the hypothesis of `count_bound_states` that each row can be decoded; Theorem 2 (Fano's inequality and the chain
+  rule) and Corollary 3 are written proofs.
 - The bound concerns one weight decrease. Batches of weight increases only are not covered.
 - For √n log n ≲ S ≲ n log n, no matching upper bound of order n/S is known.
 
@@ -124,6 +138,8 @@ statement about space and not a disguised form of the static lower bound for sho
 
 - `README.md`: this page with the proofs.
 - `sim/gadget.py`, `sim/params.py`: the checks above (Python 3, standard library only).
+- `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/Params.lean`: the counting step and the parameter choice;
+  `lean/BdspSpace/Axioms.lean`, `lean/axioms.txt`.
 
 ## References
 
