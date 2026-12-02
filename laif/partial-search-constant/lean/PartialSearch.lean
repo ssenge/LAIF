@@ -5,3 +5,7 @@ import PartialSearch.QueryStep
 import PartialSearch.SpeedBound
 import PartialSearch.BoundedError
 import PartialSearch.ExactStep
+import PartialSearch.Trajectory
+import PartialSearch.Bellman
+import PartialSearch.WallValue
+import PartialSearch.Legs
