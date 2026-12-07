@@ -6,10 +6,10 @@ Written 8 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | list all 4-cycles | O(min{n² + t, (m^{4/3} + t) log² n}) time classically [2], which nearly matches conditional lower bounds for classical algorithms under the 3SUM hypothesis (see [2]); a quantum speedup is stated as open in [1] | Õ(n + P^{2/3} t^{2/3} + t√n) time, with P ≤ n²/2 + 4t and P ≤ mΔ | Claim; checked by script; counting steps in Lean |
-| Cor 2 | the same, in terms of n | as above | Õ(n + n^{4/3} t^{2/3}) for t ≤ n², polynomially below n² + t whenever t ≤ n^{1−ε}; Õ(n^{4/3}) when t is polylogarithmic | Claim |
+| Thm 1 | list all 4-cycles | O(min{n² + t, (m^{4/3} + t) log² n}) time classically [2], which nearly matches conditional lower bounds for classical algorithms under the 3SUM hypothesis (see [2]); a quantum speedup is stated as open in [1] | Õ(n + P^{2/3} (1+t)^{2/3} + t√n) time, with P ≤ n²/2 + 4t and P ≤ mΔ | Claim; checked by script; counting steps in Lean |
+| Cor 2 | the same, in terms of n | as above | Õ(n + n^{4/3} (1+t)^{2/3}) for t ≤ n², polynomially below n² + t whenever t ≤ n^{1−ε}; Õ(n^{4/3}) when t is polylogarithmic | Claim |
 
-To our knowledge this is the first quantum algorithm for listing 4-cycles. Deciding whether G has a 4-cycle (t = 0 against t ≥ 1) is a different task: Õ(n^{5/4}) queries suffice in the adjacency matrix model [6], and the algorithm here decides it in Õ(n + P^{2/3}) time, which is Õ(n^{4/3}) since a graph without 4-cycles has P ≤ C(n, 2). Against the classical bound O(m^{4/3} + t), Corollary 2 is smaller when t ≤ (m/n)², for example for t polylogarithmic and m ≥ n^{1+ε}.
+To our knowledge this is the first quantum algorithm for listing 4-cycles. Deciding whether G has a 4-cycle (t = 0 against t ≥ 1) is a different task: Õ(n^{5/4}) queries suffice in the adjacency matrix model [6], and the algorithm here decides it in Õ(n^{4/3}) time: if P > C(n, 2), two 2-paths share their endpoints and a 4-cycle exists by Lemma 1, and otherwise one walk of Lemma 2 with F empty takes Õ(n + P^{2/3}). Against the classical bound O(m^{4/3} + t), Corollary 2 is polynomially smaller when t ≤ (m/n)² n^{−ε}, for example for t polylogarithmic and m ≥ n^{1+ε}.
 
 ## 1. 2-paths and their classes
 
@@ -24,19 +24,19 @@ Query all degrees and store the prefix sums of C(d(v), 2) in QRAM. An index x �
 
 **Lemma 2.** Let F be a set of pairs stored in QRAM, and let L' ≥ 1 classes lie outside F. A quantum walk finds a class outside F, with two of its 2-paths, in Õ(P^{2/3} L'^{−1/3}) expected time; with L' unknown the same bound holds, and if L' = 0 the walk reports this with error n^{−c} in Õ(P^{2/3}) time.
 
-*Proof.* Use the walk of [3] on the Johnson graph of r-subsets of [P] with the search framework of [4]: setup S = O(r) queries, update U = O(1) queries, spectral gap Ω(1/r), and a subset is marked if it holds two 2-paths with the same value outside F. The data structure of [3] keeps the values of the subset with their counts, so updates and checks take Õ(1) time with QRAM, and membership in F is one QRAM lookup. To bound the marked fraction ε, fix two 2-paths in each class outside F, which gives L' disjoint pairs, and let X be the number of these pairs inside a uniformly random r-subset. A fixed pair lies in it with probability q = r(r−1)/(P(P−1)) ≥ r²/(4P²) for 2 ≤ r ≤ P, and two disjoint pairs with probability at most q². So E X = L'q and E X² ≤ L'q + (L'q)², and by the second-moment bound ε ≥ P(X > 0) ≥ (L'q)²/(L'q + (L'q)²) ≥ min{1, L'q}/2. The cost of [4] is S + ε^{−1/2}(√r U + C) = O(r + P/√(rL')), which is O(P^{2/3} L'^{−1/3}) at r = ⌈P^{2/3} L'^{−1/3}⌉. For unknown L', run with the guesses g = 2^i for i from ⌈log₂ P²⌉ down to 0, repeating each a constant number of times; the guesses above L' cost a geometric sum dominated by the last one, and a guess in [L', 2L'] succeeds with constant probability. ∎
+*Proof.* Use the walk of [3] on the Johnson graph of r-subsets of [P] with the search framework of [4]: setup S = O(r) queries, update U = O(1) queries, spectral gap Ω(1/r), and a subset is marked if it holds two 2-paths with the same value outside F. The data structure of [3] keeps the values of the subset with their counts, so updates and checks take Õ(1) time with QRAM, and membership in F is one QRAM lookup. To bound the marked fraction ε, fix two 2-paths in each class outside F, which gives L' disjoint pairs, and let X be the number of these pairs inside a uniformly random r-subset. A fixed pair lies in it with probability q = r(r−1)/(P(P−1)) ≥ r²/(4P²) for 2 ≤ r ≤ P, and two disjoint pairs with probability at most q². So E X = L'q and E X² ≤ L'q + (L'q)², and by the second-moment bound ε ≥ P(X > 0) ≥ (L'q)²/(L'q + (L'q)²) ≥ min{1, L'q}/2. The cost of [4] is S + ε^{−1/2}(√r U + C) = O(r + P/√(rL')), which is O(P^{2/3} L'^{−1/3}) at r = ⌈P^{2/3} L'^{−1/3}⌉. For unknown L', run with the guesses g = 2^i for i from ⌊log₂ (P/2)⌋ down to 0 (L' ≤ P/2 since classes are disjoint sets of at least two 2-paths, so r ≥ 2), repeating each a constant number of times; the guesses above L' cost a geometric sum dominated by the last one, and a guess in [L', 2L'] succeeds with constant probability. ∎
 
 ## 3. Listing
 
-**Theorem 1.** With high probability, all 4-cycles of G can be listed in Õ(n + P^{2/3} t^{2/3} + t√n) time.
+**Theorem 1.** All 4-cycles of G can be listed, correctly with high probability, in Õ(n + P^{2/3} (1+t)^{2/3} + t√n) expected time; cutting each walk off at a constant times its expected time and repeating it O(log n) times gives the same bound with high probability.
 
 *Proof.* Start with F empty and repeat: find a class {u, w} outside F with Lemma 2, find all common neighbours of u and w by searching the list of the endpoint of smaller degree with adjacency queries to the other endpoint, one at a time with [5] (O(√(nc_uw)) time for all c_uw of them and a final search that finds nothing), output the 4-cycles u v w v' for all pairs of these common neighbours that are not yet listed (a set of listed cycles in QRAM), and add {u, w} to F. Stop when Lemma 2 reports that no class is left.
 
 By Lemma 1 every 4-cycle is output, from both of its classes, and listed once. There are L ≤ 2t rounds, and in round l at least L − l + 1 classes lie outside F, so the walks cost Σ_{l=1}^{L} Õ(P^{2/3} l^{−1/3}) ≤ Õ(P^{2/3} L^{2/3}) by Σ_{l ≤ L} l^{−1/3} ≤ (3/2) L^{2/3}, plus Õ(P^{2/3}) for the last one. The common neighbours cost Σ O(√(n c_uw)) ≤ O(√n Σ c_uw(c_uw − 1)) = O(t√n), using √c ≤ c(c − 1) for c ≥ 2 and Lemma 1(a), and the output costs O(t). With error n^{−c} for each of the O(n⁴) steps, at a further factor O(log n), the run is correct with high probability. Finally P ≤ Σ_v d(v)²/2 ≤ mΔ. ∎
 
-**Corollary 2.** For t ≤ n², the time is Õ(n + n^{4/3} t^{2/3}).
+**Corollary 2.** For t ≤ n², the time is Õ(n + n^{4/3} (1+t)^{2/3}).
 
-*Proof.* By Lemma 1(b), P^{2/3} t^{2/3} ≤ (n²/2 + 4t)^{2/3} t^{2/3} = O(n^{4/3} t^{2/3} + t^{4/3}), and t^{4/3} ≤ n^{4/3} t^{2/3} for t ≤ n². Also t√n ≤ n^{4/3} t^{2/3} when t ≤ n^{5/2}. ∎
+*Proof.* By Lemma 1(b), P^{2/3} (1+t)^{2/3} ≤ (n²/2 + 4t)^{2/3} (1+t)^{2/3} = O(n^{4/3} (1+t)^{2/3} + (1+t)^{4/3}), and t^{4/3} ≤ n^{4/3} t^{2/3} for t ≤ n². Also t√n ≤ n^{4/3} t^{2/3} when t ≤ n^{5/2}. ∎
 
 ## Scripts
 
