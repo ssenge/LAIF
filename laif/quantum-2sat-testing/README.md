@@ -1,4 +1,4 @@
-# Quantum one-sided testing of 2SAT
+# Quantum satisfiability testing of 2SAT and other bounded-degree CSPs
 
 Written 2 Dec 2026.
 
@@ -16,6 +16,8 @@ The tester of [1] rejects when two random walks in the implication graph from a 
 |---|---|---|
 | One-sided satisfiability testing of 2CNF formulas with n variables and maximum degree Δ, constant ε | classical Õ_{ε,Δ,ν}(n^{1/2+ν}) for every ν ∈ (0, 1/2) [1]; quantum: none known to us | O_{ε,Δ,ν}(n^{1/3+7ν/12} · log² n) quantum queries for every ν ∈ (0, 1/2), one-sided; on rejection an unsatisfiable set of O(log² n) clauses is output (Theorem 1) |
 | Lower bound for 2SAT testing, one-sided or two-sided error | classical Ω(√n) [3]; quantum: none known to us | Ω(n^{1/3}/log n) quantum queries for Δ ≥ 6 and constant ε ≤ 0.0065/Δ (Theorem 2, implied by [2] and [1]) |
+| Satisfiability testing of every CSP template of unbounded width, bounded degree, one-sided or two-sided error | classical Ω(n) [8]; quantum: Ω(n) for 3LIN over Z₂ and for 3-colourability [11] | Ω(n) quantum queries for every such template (Theorem 4, implied by [8] with the polynomial method) |
+| One-sided satisfiability testing of k-EQU with literals, k ≥ 2, maximum degree d | classical O(√n polylog n) one-sided [12], Ω(√n) [3] | quantum O_{k,d,ε}(n^{1/3} polylog n) one-sided and Ω(n^{1/3}/log n) for d ≥ 3, ε ≤ 0.026/(d(3k − 5)) (Corollary 5, implied by [12], [4] and [2]) |
 
 For every fixed ν > 0, the one-sided quantum query complexity of 2SAT testing with constant ε and Δ lies between Ω(n^{1/3}/log n) and O(n^{1/3+ν}), against Ω(√n) and O(n^{1/2+ν}) classically (Corollary 3).
 
@@ -79,12 +81,41 @@ The following variant starts one step earlier and does not use the reduction fro
 
 *Proof.* Theorems 1 and 2. ∎
 
+## Other constraint satisfaction problems
+
+A template (D, Γ) is a finite domain D with a finite set Γ of relations on D. An instance of CSP(Γ) has variables and constraints, each constraint a relation of Γ applied to a tuple of variables. The bounded-degree model is the one above: every variable has d slots, and the query (v, i) returns the constraint in slot i of v, given by its relation and its tuple of variables, or ⊥. An instance is ε-far from satisfiable if at least εdn constraints must be removed to make it satisfiable.
+
+For classical testers, the satisfiability testing problems of all such templates fall into three groups. Templates solved by the basic linear programming relaxation have testers with a constant number of queries, and every other template needs Ω(√n) queries [3, 15]. Templates of unbounded width need Ω(n) queries [8]. The quantum counterpart of the last group follows from the reduction of [8] and the polynomial method, as was shown in [11] for 3-colourability.
+
+| Templates | Classical | Quantum |
+|---|---|---|
+| Solved by the basic linear programming relaxation | Θ(1) [3, 15] | Θ(1) |
+| 2SAT | Ω(√n) [3], O(n^{1/2+ν}) one-sided [1] | Ω(n^{1/3}/log n), O(n^{1/3+ν}) one-sided (Corollary 3) |
+| k-EQU with literals, every k ≥ 2 (this includes bipartiteness) | O(√n polylog n) one-sided [12], Ω(√n) [3] | Ω(n^{1/3}/log n), Õ(n^{1/3}) one-sided (Corollary 5) |
+| Unbounded width (for example 3SAT, 3LIN over any nontrivial finite Abelian group (over Z₂ in [11]), k-colourability of ℓ-uniform hypergraphs for k, ℓ ≥ 2 with (k, ℓ) ≠ (2, 2)) | Θ(n) [8] | Θ(n) (Theorem 4) |
+
+**Theorem 4 (implied by [8] with the polynomial method).** For every template (D, Γ) of unbounded width there are constants d ≥ 1, ε > 0 and γ > 0 such that every quantum algorithm that accepts every satisfiable instance of CSP(Γ) on n variables of maximum degree d with probability at least 2/3 and rejects every ε-far one with probability at least 2/3 makes at least γn queries, for all large n.
+
+*Proof.*
+1. *The base pair.* Fix a finite Abelian group G and the relations S_b = {(x₁, x₂, x₃) : x₁ + x₂ + x₃ = b} for b ∈ G. Following [13], the pair distribution of [8, Definition 4.3] draws d independent uniform perfect matchings M⁽¹⁾, ..., M⁽ᵈ⁾ of the complete 3-partite 3-uniform hypergraph on [n] × [3], shared by both instances, and places S_{b_C} on every hyperedge C. In the YES instance b_C = τ(v₁) + τ(v₂) + τ(v₃) for a uniform τ : [n] × [3] → G, and in the NO instance the b_C are uniform and independent. Slot i of a variable holds its hyperedge of M⁽ⁱ⁾. YES instances are satisfiable, and NO instances have value at most 1/|G| + ε₀ with probability 1 − o(1) for d large enough [8, Proposition 4.4 and Lemma 4.5].
+2. *Bounded independence.* Let E be the event that the matchings satisfy condition (D.1) of [8, Lemma D.1], with δ = 10⁻⁶d⁻². It depends on the matchings only, and Pr[E] = 1 − o(1). Assume E and take a set S of t ≤ δn/3 hyperedges. Their vertices form a set U with |U| ≤ δn, so by [8, Proposition D.2], applied to the hyperedges inside U (its proof uses only |U| ≤ δn), the hyperedges of S have an order in which each one contains a vertex u_C that lies in no earlier hyperedge of S. Start from τ = 0 and go through S in this order, setting τ(u_C) so that the sum on C takes any prescribed value. A later step changes only u_C, which lies in no earlier hyperedge, so the map τ ↦ (b_C)_{C ∈ S} from G^U to G^S is onto. It is a group homomorphism, so the image of the uniform τ is uniform. Given the matchings, the YES right-hand sides on any t ≤ δn/3 hyperedges are therefore uniform and independent, exactly as the NO ones are.
+3. *Polynomial method.* Fix matchings in E. The answer to a query (v, i) is the tuple of the hyperedge C of M⁽ⁱ⁾ at v, which is fixed, together with b_C. The acceptance probability of a T-query algorithm is a polynomial of degree at most 2T in the indicators [b_C = g] [14], and each monomial involves at most 2T hyperedges. For 2T ≤ δn/3, step 2 gives every monomial the same expectation under YES and NO. The acceptance probabilities therefore differ by at most Pr[not E] = o(1), and distinguishing the two distributions with success probability 2/3 needs more than δn/6 queries.
+4. *Transfer.* Let (D, Γ) be a core. The map T of [8, Section 5.2] turns every base instance I into an instance T[I] of CSP(Γ) on βn variables with maximum degree d′ and at least αβn constraints, where α, β and d′ depend only on (D, Γ), and it uses a fixed hypergraph gadget that does not depend on I. YES instances map to satisfiable instances, and NO instances map to instances of value at most 1 − ε₁ with probability 1 − o(1) [8, Lemmas 5.5 and 5.6], so these are (ε₁α/d′)-far. As in the proof of [8, Lemma 5.7], the constraints at every variable of T[I] are determined by the fixed gadget and the constraints at one variable of I: at (j, 1) for the constant variables (j, t, x) and the first auxiliary variables (i, j, t), at v itself for an original variable v, and at no variable for the second auxiliary variables. At every variable of T[I], order the slots first by the gadget copies Q_C that meet it, sorted by the slot of the original constraint C at the governing variable of I, then by a fixed order inside each Q_C, and last the constraints of the fixed copies Q_v of the expander gadget, in a fixed order. A query to T[I] is then answered by querying the d slots of one variable of I, reading off the answer and uncomputing, with 2d queries. A T-query tester for CSP(Γ) thus gives a 2dT-query algorithm that tells the base YES and NO distributions apart, so T ≥ δn/(12d). A template that is not a core has the same instances as its core and the same value on each of them [8, Section 5.4]. The repetition step of [8, Appendix B] replaces every variable v by m copies, and the constraints at a copy of v are determined by the constraints at v, so it also costs at most 2d queries per query. The instances so built exist for every n that is a multiple of a constant c depending on (D, Γ); for other n, add fewer than c isolated variables, which keeps satisfiability and keeps the instances (ε/2)-far. ∎
+
+The same argument shows that approximating the value of CSP(Γ) within the gap [1 − ε₁, 1] needs Ω(n) quantum queries, since steps 1 to 3 never use the far condition. For G = Z₂, step 3 is [11, Lemma 5.8], and [11] derives the bound for 3-colourability from it.
+
+**Corollary 5 (implied by [12], [4] and [2]).** For every k ≥ 2, d ≥ 1 and ε > 0, satisfiability of k-EQU instances with literals (each constraint asks k literals to be equal) with maximum degree d has a one-sided quantum tester with O_{k,d,ε}(n^{1/3} · polylog n) queries. For every k ≥ 2, d ≥ 3 and ε ≤ 0.026/(d(3k − 5)), every quantum tester needs Ω(n^{1/3}/log n) queries.
+
+*Proof.* Upper bound: a constraint that contains a variable and its complement is unsatisfiable on its own. If at least εdn/2 constraints are of this kind, a uniform slot of a uniform variable holds one with probability at least ε/2, and O(1/ε) classical queries find one. Otherwise remove them, which leaves an (ε/2)-far instance. Following [12, Appendix E], replace each remaining constraint by its k(k − 1)/2 pairwise equalities and build the graph on the 2n literals with an edge between x and x̄ for every variable and two edges for every pairwise equality, merging parallel edges. Satisfiability is kept both ways. A violated k-EQU constraint breaks at least k − 1 of its pairwise equalities, a removed variable edge can be traded for the at most 2d(k − 1) constraint edges at x as in the proof of [12, Lemma E.2], and an edge is merged with at most d others, so the graph is ε′-far for a constant ε′ > 0 that depends only on k, d and ε. The neighbours of a literal are determined by the d slots of its variable, so a neighbour query costs d queries, or 2d coherently. The bipartiteness tester of [4] makes Õ(N^{1/3}) queries on N vertices for constant degree and distance, and it rejects only when it has found an odd cycle, which maps back to an unsatisfiable set of constraints. Lower bound: the hard signed graphs of [2, Section 3.1] have degree at most 3 and at most 1.5N edges. Write an edge uv with sign b as the constraint x_u = x_v ⊕ b padded with k − 2 new variables, one set for each edge. A best assignment of the new variables violates a constraint exactly when the edge is frustrated, so the removal distance is the frustration index, which is at least 0.026N on the NO instances [2, (23)]. The new variables of an edge get the names (u, c, i) with i ∈ [k − 2], where u is the endpoint that comes first, so the instance has n = N(3k − 5) variable names, unused names being isolated variables, and maximum degree 3. It is ε-far for ε ≤ 0.026/(d(3k − 5)) in the degree-d model. Each query is answered by one query (u, c) to the signed graph, or two coherently, and the proof of [2, Theorem 3.2] gives Ω(N^{1/3}/log N) = Ω(n^{1/3}/log n). ∎
+
 ## Scope
 
 - All bounds count queries. No bound on the number of gates is stated. In Theorem 1 the coins are quantum data read by the item oracle; the classical-loop variant reads them as classical data.
 - The dependence on ε, Δ and ν is the one of [1]: the weight oracle costs O(D^{T₀+2}) queries with T₀ = ⌈288D/(k²β²)⌉, where k = (δ₀/4)e^{−4/δ₀}, δ₀ = min{ε′, 1/4} and β is proportional to ν. The constants are not made explicit here.
 - Theorem 1 uses the guarantee of [1] on far inputs, (43) and (44) with Theorems 3.2, 4.1 and 5.1 and Lemmas 6.1 to 6.3 of [1], as stated there.
 - Theorem 2 rests on the lemmas behind [2, Theorems 3.1 and 3.2] as stated there. It says nothing about the dependence on ε.
+- Theorem 4 uses [8, Proposition 4.4, Lemmas 4.5, 5.5 and 5.6, Lemma D.1, Proposition D.2, Section 5.4, Appendix B] and the universal-algebraic lemma behind the construction of [8, Section 5.2], as stated there. Its constants d, ε and γ are not made explicit.
+- The table covers only the template classes listed. For templates that the basic linear programming relaxation does not solve and that have bounded width, other than 2SAT and k-EQU, the classical bound Ω(√n) of [3, 15] is the only one stated here.
 
 ## Checks
 
@@ -94,12 +125,14 @@ The following variant starts one step earlier and does not use the reduction fro
   - Every pair of walks with complementary endpoints yields a path s ⇝ s̄ that is checked arc by arc against the clauses, and every rejection yields a clause set that a strongly connected component check finds unsatisfiable.
   - An unbalanced far family: a random unsatisfiable core with 3n/2 clauses on half of the variables, plus clauses (ℓ̄ ∨ y) that send walks to literals y with no outgoing arcs. With 2000 and 8000 variables, seeds drawn from µ_π find complementary pairs from both s and s̄ within 20√(2n) walks per batch for 27 and 25 of 30 seeds with the weights of [1] at T = 300, with median batch size 1.9√(2n) and 3.3√(2n). Uniform weights give 4 and 2 of 30. The weights put 21 % to 23 % of the total weight on the clauses into the absorbing literals, against 56 % for uniform weights. T = 300 is far below the T₀ of [1], so this does not test the constants of [1].
 - [sim/reduction_check.py](sim/reduction_check.py) checks both reductions of Theorem 2 by brute force: on 300 random graphs with up to 12 vertices and gaps in the ports, τ(F_G) equals the distance from bipartiteness and F_G has degree 2d; on 200 signed graphs that are unions of 3 random partial matchings, with parallel edges, τ equals the frustration index, the degree is at most 6, no clause repeats, each clause is seen from both of its variables, and each slot costs one query.
+- [sim/csp_map_check.py](sim/csp_map_check.py) checks the two combinatorial steps behind Theorem 4 and Corollary 5. On a union of 3 random 3-partite perfect matchings with n = 40, 2400 sampled families of 1 to 12 hyperedges with the ordering of step 2 have incidence matrices of full rank over Z₃, and on a small family every right-hand side vector has the same number of preimages; a family that covers every vertex twice has no such ordering and is dependent over Z₂. On 150 random small instances, padding signed edges into k-EQU constraints keeps the removal distance, and the reduction of [12, Appendix E] keeps satisfiability both ways and the distance within its stated factors, by brute force.
 - [sim/collision_cost.py](sim/collision_cost.py) estimates the collision probability of [1, Lemma 6.3] at M = ⌈√N/a + 1/a²⌉ for 20 pairs of distributions on up to 20000 points, among them 8 pairs with affinity a = 0.05 and 0.02 where the term 1/a² matters. All frequencies are at least 0.73, against the bound 1/4. It also checks the walk cap, the exponents 1/3 + 7ν/12 and 1/3 + 5ν/6 in exact arithmetic, the precision bound 0.01375 − 0.001 ≥ 1/80 of step 3, and by sampling the truncation coupling of step 3.
 
-**Not formalized:** Lemma T′, Theorems 1 and 2 and Corollary 3 are Claims. The following are used as stated there:
+**Not formalized:** Lemma T′, Theorems 1, 2 and 4 and Corollaries 3 and 5 are Claims. The following are used as stated there:
 - Theorems 3.2, 4.1 and 5.1, Lemmas 6.1, 6.2 and 6.3, Section 6.4 and the parameter choices (38) to (44) of [1];
 - Theorems 3.1 and 3.2 of [2] and the lemmas behind them;
-- the search theorem of [5] and Lemma 2 of [7].
+- the search theorem of [5] and Lemma 2 of [7];
+- the results of [8] listed under Scope, the reductions of [12, Appendix E], the bipartiteness tester of [4] and the polynomial method of [14].
 
 ## References
 
@@ -113,3 +146,8 @@ The following variant starts one step earlier and does not use the reduction fro
 8. Y. Fei. Unbounded-width CSPs are untestable in a sublinear number of queries. APPROX/RANDOM 2026, LIPIcs 392, pages 31:1-31:9.
 9. Y. Fei, R. Rubinfeld. Testing bipartiteness in logarithmic rounds. SODA 2027, to appear. arXiv:2606.13583.
 10. B. Aspvall, M. F. Plass, R. E. Tarjan. A linear-time algorithm for testing the truth of certain quantified Boolean formulas. Information Processing Letters 8(3):121-123, 1979.
+11. S. Apers, F. Magniez, S. Sen, D. Szabó. Quantum property testing in sparse directed graphs. arXiv:2410.05001.
+12. Y. Yoshida. Lower bounds on query complexity for testing bounded-degree CSPs. arXiv:1007.3292.
+13. A. Bogdanov, K. Obata, L. Trevisan. A lower bound for testing 3-colorability in bounded-degree graphs. FOCS 2002, pages 93-102.
+14. R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf. Quantum lower bounds by polynomials. Journal of the ACM 48(4):778-797, 2001.
+15. Z. Brady. Notes on CSPs and polymorphisms. arXiv:2210.07383.
