@@ -17,8 +17,12 @@ Without growth variation ($\omega \equiv 1$, the strict height hierarchy) the mo
 number of coexisting species, and in the limit of a rich species pool a continuum of them. In [1] the growth factor
 carries a parameter $\theta$, with variation vanishing as $\theta \to \infty$. Two conjectures are stated there,
 with simulations in support. First, the infinite diversity of the strict hierarchy is structurally unstable under
-any $\theta < \infty$. Second, small variation still supports large numbers of coexisting species. The results
-below prove both.
+any $\theta < \infty$. Second, small variation still supports large numbers of coexisting species. Theorems 1 to 3
+prove both. For two species, [1] states that with growth variation the limit to similarity between a resident and
+a successful invader never vanishes, since an evolutionarily stable strategy emerges. Theorem 4 shows that this limit
+does vanish at that strategy: arbitrarily similar pairs of species coexist there, for every amount of lognormal
+variation. This hints at a possible gap in the two-species statement of [1]; the limit to similarity is positive
+away from the singular strategy.
 
 ## Results
 
@@ -28,9 +32,11 @@ below prove both.
 | Theorem 1 | If $\log\omega$ has a density that extends analytically to a strip (lognormal, or gamma of any shape $\theta$) and $K$ is real-analytic with $K \to 0$ at the tall end of the trade-off, then every equilibrium has finitely many species in every compact trait range | Claim; Lean for the analytic core |
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
+| Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for the sign of $D$ given the properties of the normal law |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
-species pools in a fixed trait range, and the bound grows without limit as the variation vanishes.
+species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
+not mean well separated: at the singular strategy coexisting species can be arbitrarily similar.
 
 ### Lemma 1
 
@@ -71,6 +77,39 @@ strict hierarchy, and rank overlap between species decays like $e^{-d^2/(4\delta
 A hyperbolic stable fixed point persists under $C^1$-small perturbations. With small enough steps in $k$, the
 invasion conditions admit arbitrarily many species in a bounded trait range.
 
+### Theorem 4
+
+Let a resident of trait $x$ (with $u = \log r$) sit at equilibrium with crown mass $m(x) = Nk$, and let $s(y, x)$ be
+the log per-capita growth of a rare mutant $y$. With $\kappa = \log K$ and
+$\psi(z, m) = \log\int q(t - z)\,\min\{1/(mG(t)), T^\gamma\}\,dt$, where $G(t) = \int_t^\infty q$, one has
+$s(y, x) = \log F + \kappa(y) + \psi(y - x, m(x))$. Differentiating the equilibrium condition
+$\kappa(x) + \psi(0, m(x)) + \log F = 0$ twice removes $\kappa''$, and at a singular point ($\kappa' = -\psi_z$)
+
+$$s_{xx} + s_{yy} = 2\Big(\psi_{zz} - \frac{\psi_{zm}\,\psi_z}{\psi_m}\Big).$$
+
+For lognormal $\omega$, $q$ is a multiple of a normal density with standard deviation $\tau = \delta\sigma$. In
+standardized units the right side equals $\frac{2}{\tau^2}D(M)$ and depends only on the canopy load
+$M = m\,\mathbb E[\omega^\gamma]\,T^\gamma$; the canopy closes within the season if and only if $M > 1$. Let
+$\Phi$ and $\varphi$ be the standard normal distribution and density, $\rho = \varphi/(1 - \Phi)$ the normal hazard,
+$L = -\log(1 - \Phi)$, $v_0 = L^{-1}(\log M)$, and $A(v_0) = \int_{-\infty}^{v_0} L$, $B(v_0) = \int_{-\infty}^{v_0}
+(v_0 - v)L(v)\,dv$. Then $D(M) > 0$ if and only if
+
+$$G(v_0) = 2L(v_0)B(v_0) - A(v_0)^2 + \rho(v_0)A(v_0) - L(v_0)^2 > 0.$$
+
+With $r = \rho - v$ one has $\rho' = r\rho$, $G' = \rho\,(2B + rA - L)$, $(2B + rA - L)' = (2 + r')A + rL - \rho$ and
+$\big((2 + r')A + rL - \rho\big)' = \rho''A + 2\rho'L$. The normal hazard is increasing and strictly convex: convexity
+is equivalent to $\rho(v) > (3v + \sqrt{v^2 + 8})/4$, a bound proved in [4] for $v \ge 0$, trivial for $v \le -1$,
+and checked on $[-1, 0]$ by a monotone certificate. All three functions tend to $0$ at $-\infty$, so each is positive,
+and $G > 0$. Replacing $L$ by $\Phi$ makes $G$ vanish identically, so the sign comes from the curvature of
+$-\log(1 - \Phi)$.
+
+Near $x^*$, $s(a, b) = \tfrac12(a - b)(s_{yy}a - s_{xx}b)$ up to third order in the deviations from $x^*$, so
+$s(x^* - \varepsilon, x^* + \varepsilon)$ and $s(x^* + \varepsilon, x^* - \varepsilon)$ both equal
+$\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3) > 0$ [3]. A positive equilibrium of the pair follows from the
+intermediate value theorem applied to the frequency of one species, with the total mass fixed by mean growth one.
+For $k = c\,r^{-1/a}$ the selection gradient $-1/a + \psi_z(0, m(x))$ is negative where the canopy just closes and
+tends to $+\infty$ at the short end, so a singular strategy exists.
+
 ## Scripts
 
 `sim/check_finite.py` (fixed seeds, asserts):
@@ -81,6 +120,16 @@ invasion conditions admit arbitrarily many species in a bounded trait range.
   communities;
 - Theorem 3 for five strict-hierarchy species at $\sigma = 0.04, 0.02, 0.01$: positive equilibrium, residual below
   $10^{-8}$, spectral radius of the Jacobian about 0.70, densities converging to the strict-hierarchy values.
+
+`sim/pair.py` (asserts): for $k = 1/r$, $\gamma = 2$, $\delta = T = 1$ and $(\sigma, F) = (0.1, 2), (0.2, 20), (0.4, 4),
+(0.8, 8)$ it finds the singular strategy, which is evolutionarily stable and convergence stable
+($s_{yy} < 0 < s_{xx} + s_{yy}$), and solves the two-species equilibrium of $x^* \pm \varepsilon$ for
+$\varepsilon/\tau = 0.1, 0.05, 0.02, 0.01$: both densities positive and the equilibrium stable, with spectral radius
+below one.
+
+`sim/check_similarity.py` (asserts): the closed form of $s_{xx} + s_{yy}$ against finite differences of the full model
+(relative difference below $2 \cdot 10^{-3}$), $G > 0$ on a grid in $[-8, 100]$ at 60 digits, and the convexity
+certificate on $[-1, 0]$.
 
 ## Lean
 
@@ -93,18 +142,26 @@ invasion conditions admit arbitrarily many species in a bounded trait range.
   $\{u \in [c,d] : F K(u) J(u) = 1\}$ is finite;
 - `hierarchy_factor`: $0 < x/((1+x)\log(1+x)) < 1$ for $x > 0$ (stability in Theorem 3);
 - `log_sum_le`: $\log(e^A + 2e^B) \le A + B + \log 3$ for $A, B \ge 0$ (last step of Theorem 2);
+- `LightCompetition/Similarity.lean`: `similarity_term_pos` proves $2LB - A^2 + \rho A - L^2 > 0$ from the
+  derivative relations $B' = A$, $A' = L$, $L' = \rho$, $\rho' = r\rho$, from $\rho > 0$, $r'' \ge 0$, $1 + r' > 0$
+  and the limits at $-\infty$ (the sign step of Theorem 4); `pos_of_hasDerivAt_pos_tendsto` is the monotonicity
+  lemma behind it, and `similarity_term_nonvacuous` with `similarity_term_pos_exp` gives an instance of all
+  hypotheses;
 - non-vacuity: `finite_coexisting_nonvacuous` gives concrete $K$, $J$, $F$ satisfying the hypotheses with a
   solution in the range, and `not_finite_of_constant` shows that the conclusion fails without $K \to 0$.
 
 `axioms.txt` lists the axioms of each theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 Not formalized: Lemma 1, the analyticity of $J$, Jensen's formula and the growth estimate in Theorem 2, and the
-perturbation argument of Theorem 3.
+perturbation argument of Theorem 3, the reduction of $s_{xx} + s_{yy}$ to $G$, the properties of the normal law used in
+Theorem 4 (convexity of the hazard, the tail limits) and its coexistence step.
 
 ## Related work
 
 The general principle that analytic fitness functions rule out the coexistence of infinitely many strategies goes
-back to [2]. Theorems 1 to 3 apply it to the light competition model of [1] and make it quantitative there.
+back to [2]. Theorems 1 to 3 apply it to the light competition model of [1] and make it quantitative there. The
+condition $s_{xx} + s_{yy} > 0$ for coexistence of similar strategies near a singular point is the classical
+mutual-invasibility criterion of adaptive dynamics [3]; Theorem 4 shows that it holds in this model for all parameters.
 
 ## References
 
@@ -113,6 +170,12 @@ competition for light. Ecological Monographs.
 
 [2] M. Gyllenberg, G. Meszéna. On the impossibility of coexistence of infinitely many strategies. Journal of
 Mathematical Biology, 2005.
+
+[3] S. A. H. Geritz, É. Kisdi, G. Meszéna, J. A. J. Metz. Evolutionarily singular strategies and the adaptive
+growth and branching of the evolutionary tree. Evolutionary Ecology, 1998.
+
+[4] M. R. Sampford. Some inequalities on Mill's ratio and related functions. Annals of Mathematical Statistics,
+1953.
 
 ## Use of AI
 

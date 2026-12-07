@@ -1,1 +1,2 @@
 import LightCompetition.Finite
+import LightCompetition.Similarity

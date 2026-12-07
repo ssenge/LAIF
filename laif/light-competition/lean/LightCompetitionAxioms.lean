@@ -9,3 +9,7 @@ open LightCompetition
 #print axioms finite_coexisting_nonvacuous
 #print axioms hierarchy_factor
 #print axioms log_sum_le
+#print axioms pos_of_hasDerivAt_pos_tendsto
+#print axioms similarity_term_pos
+#print axioms similarity_term_nonvacuous
+#print axioms similarity_term_pos_exp
