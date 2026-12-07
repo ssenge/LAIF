@@ -12,7 +12,8 @@ a sum of independent geometric variables, and the tail bounds of [2] for such su
 variance bound. For counters in the streaming model the base 1 + Θ(1/log(1/δ)) and the resulting
 O(log log n + log log(1/δ)) bits of memory are known from [3]; the contribution here is the
 transfer to the neural counter of [1], where the random neuron gives the increment probability
-1/(1 + α^Z) and some spikes are ignored. To our knowledge this bound on the number of neurons is
+1/(1 + α^Z) and some spikes are ignored. Neural counters also serve as modules of the
+streaming networks of [4], which use the exact counter. To our knowledge this bound on the number of neurons is
 new.
 
 | Quantity | Previous best bound | Here | Status |
@@ -146,6 +147,8 @@ geometric sums on the exact distribution of S_k. The results are in `sim/results
 [2] S. Janson, Tail bounds for sums of geometric and exponential variables, Statistics and Probability Letters 135 (2018).
 
 [3] J. Nelson, H. Yu, Optimal bounds for approximate counting, arXiv:2010.02116 (2020).
+
+[4] Y. Hitron, C. Musco, M. Parter, Spiking neural networks through the lens of streaming algorithms, arXiv:2010.01423 (2020).
 
 ## Use of AI
 
