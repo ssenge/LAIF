@@ -1,0 +1,145 @@
+# Register size and stabilization time for self-stabilizing shortest-path distances
+
+Posted 2026-12-08.
+
+## Result
+
+| Setting | Previous bound | Our bound | Status |
+|---|---|---|---|
+| Self-stabilizing exact single-source shortest-path distances, synchronous state model, registers of S bits with 72(S + 1) ≤ n, weights in {1, ..., n} | Ω(D) rounds; Ω(log n) bits per register for silent algorithms for spanning trees and related tasks [1]; no lower bound on the stabilization time in terms of the register size | Every deterministic algorithm with S-bit registers has stabilization time greater than √(n / (72(S + 1))) on some instance of hop diameter at most log n + 5, even from a configuration that was stabilized before a single weight decrease | Claim; the counting step and the parameter choice in Lean |
+
+For S = O(log n) registers this gives Ω(√(n / log n)) rounds on networks whose hop diameter is O(log n), and
+stabilization within polylogarithmically many rounds needs registers of n / polylog(n) bits. The bound comes
+from information alone: whatever the registers cannot store about the weights has to be read across a cut of few
+edges, one register per edge and round.
+
+## Model
+
+A connected network of n nodes with unique identifiers. Each node v has constant inputs: its identifier, a bit
+that says whether v is the source s, and the weights of its incident edges, which are integers in {1, ..., n} and
+known at both endpoints. The mutable state of v is a register of at most S bits. In every round each node reads
+its own register, its inputs and the registers of all its neighbours, and writes a new register. The output of v
+is a function of its register and its inputs; for single-source shortest paths it must equal d(s, v).
+
+An algorithm is self-stabilizing if from every configuration, that is, every assignment of registers, the outputs
+eventually become correct and stay correct while the inputs do not change. Its stabilization time is the largest
+number of rounds, over all configurations, until this happens. A configuration is stabilized if from it the outputs
+are correct in every round.
+
+The synchronous execution, in which every node moves in every round, is also an execution under the distributed
+daemon, and in it every step is a round. So the bound below also holds for stabilization time in rounds under the
+distributed daemon.
+
+## Theorem
+
+Let λ = ⌊log n⌋ and L = λ − 2.
+
+**Theorem 1.** Let n ≥ 256 and 72(S + 1) ≤ n. For every deterministic self-stabilizing algorithm for exact
+single-source shortest paths in the synchronous state model with registers of at most S bits there are an n-node
+instance with weights in {1, ..., n} and hop diameter at most log n + 5, a configuration that is stabilized for it,
+and one weight decrease, such that the algorithm, started from this configuration on the changed instance, has not
+stabilized within
+
+  ⌊√(n / (72(S + 1)))⌋  rounds.
+
+In particular the stabilization time of the algorithm exceeds √(n / (72(S + 1))).
+
+**Corollary 2.** With S = O(log n) the stabilization time is Ω(√(n / log n)) on graphs of hop diameter O(log n).
+An algorithm that stabilizes within τ rounds on all instances of this family needs S + 1 > n / (72 τ²).
+
+## Proof
+
+**The instance G(M).** This is the instance of the [batch-dynamic tradeoff](../batch-dynamic-sssp-space/). Choose
+h ≥ 1, Y = ℓ + 1 = 2^h, p, N, W = 2^L and H = 2W + ℓ + 2, and a matrix M ∈ {0, ..., W − 1}^{N×p}.
+
+- The public part P: p paths c_{j,0}, ..., c_{j,ℓ} with unit weights, a complete binary tree with leaves
+  t_0, ..., t_ℓ, and an edge from t_c to every c_{j,c}. Tree and leaf edges have weight H.
+- The private part Q: the source s, nodes v_1, ..., v_N and a_1, ..., a_p, and pendant padding nodes at s with
+  weight 1. Edges s v_i of weight H, v_i a_j of weight W + M_ij for all i and j, and a_j c_{j,0} of weight 1.
+- Update i lowers the weight of s v_i to 1. The outputs are read at x_j = c_{j,ℓ}.
+
+Every input on P is independent of M and of i, and so is the topology.
+
+**Lemma 1.** After update i, d(s, x_j) = W + M_ij + ℓ + 2 for every j. A path through an edge of weight H costs at
+least H, which is more, and a path from v_i to a_j inside the bipartite part with three or more edges costs at
+least 3W. So the p outputs reveal row i of M.
+
+**Lemma 2 (one-way cut).** Let B_t contain the path nodes c_{j,c} with c ≥ t and the tree nodes whose leaf interval
+reaches t or beyond. Then B_{t+1} ⊆ B_t, the set B_t contains no node of Q, and every edge from outside B_t into
+B_{t+1} is a tree edge from a left child to its parent, at most h − 1 per round. A party that knows P, its inputs,
+the registers of P in the starting configuration and, for each round t < T and each such edge, the register of
+its outer endpoint after t rounds, computes the registers of B_t after t rounds for every t ≤ T ≤ ℓ. In particular
+it computes the outputs at x_1, ..., x_p after T rounds. A register of at most S bits is one of fewer than 2^{S+1}
+strings, so each of these reads costs S + 1 bits.
+
+**Choice of the configuration.** For each M run the algorithm on G(M), with every s v_i of weight H, from a fixed
+configuration until it is stabilized, and call the result C_M. It does not depend on i. Update i then starts the
+algorithm from C_M.
+
+**Counting.** Suppose that for every M and i the outputs at the nodes x_j are correct after T ≤ ℓ rounds. One
+party holds M and computes every register in every round. The other receives the registers of P in C_M, fewer than
+2^{(S+1)|P|} possibilities, and for each update i the T(h − 1)(S + 1) bits of Lemma 2, from which it recovers row i
+by Lemma 1. The map from M to this information is injective, so
+
+  N p L ≤ (S + 1)|P| + N T h (S + 1).
+
+**Parameters.** Let Y be the largest power of two with 18(S + 1)Y² ≤ n, so Y ≥ 2 and Y² > n / (72(S + 1)). Let
+p = ⌊n / (4Y)⌋ and N = ⌈4(S + 1)Y / L⌉, so that |P| + 1 = pY + 2Y. Then the instance has at most n nodes, the
+registers of P hold at most half of the NpL bits of M, so pL ≤ 2Th(S + 1), and pL ≥ 2Yh(S + 1) since h ≤ L + 2. Hence
+T ≥ Y > ℓ, which contradicts T ≤ ℓ. So for some M and i the outputs after ℓ rounds are not all correct, and
+ℓ + 1 = Y > √(n / (72(S + 1))), so ℓ ≥ ⌊√(n / (72(S + 1)))⌋. The weights are at most 2W + Y + 1 ≤ n, and the hop diameter of G(M) is at most
+2h + 6 ≤ log n + 5: a padding node reaches t_0 through s, v_1, a_1 and c_{1,0} in five hops,
+any two tree nodes are at most 2h hops apart, and one leaf edge reaches any path node.
+
+**Why registers matter.** In the state model a register is both the memory of a node and what its neighbours see,
+so S enters twice: the registers of P can hold (S + 1)|P| bits about M, and each boundary edge carries S + 1 bits
+per round. Both are needed for the balance Y² ≈ n/S. Without the bound on the register, a node could store and
+show all weights it has ever seen.
+
+## Checks
+
+- `sim/gadget.py` builds G(M) for five sizes up to 607 nodes and asserts Lemma 1 for every row by exact Dijkstra,
+  the hop diameter bound, the boundary sets of Lemma 2 for every round, and that the one-way simulation reproduces
+  the states of B_t of a generic deterministic algorithm whose message on an edge is any function of the sender's
+  state, which includes reading the sender's register.
+- `sim/params_ss.py` recomputes the parameter choice in exact integer arithmetic for 5707 settings of n (from 2^8 to
+  2^64) and S and asserts the node count, the half-information condition, pL ≥ 2Yh(S + 1), the closed form
+  Y² > n / (72(S + 1)) and the weight bound.
+- `lean/BdspSpace/Counting.lean`: `count_bound_states` proves the counting inequality N p L ≤ (S + 1)Q + N K for any
+  advice made of Q states of at most S bits and K message bits per row; `count_bound_nonvacuous` shows that it can
+  hold with equality.
+- `lean/BdspSpace/ParamsSS.lean`: `param_choice_ss` proves that under 18(S + 1)Y² ≤ n, p = ⌊n / (4Y)⌋ and
+  4(S + 1)Y ≤ LN ≤ 4(S + 1)YL the instance has at most n nodes, the registers of P hold at most half of the bits of
+  M, the counting inequality with K = T h (S + 1) forces Y ≤ T, and the weights are at most n.
+  `param_choice_ss_nonvacuous` shows that all hypotheses hold for n = 2^40 and S = 63 with Y = 2^14.
+- `lean/axioms.txt`: all these theorems use only propext, Classical.choice and Quot.sound.
+
+## Scope
+
+- **Not formalized:** Lemmas 1 and 2 (the distances in G(M), the hop diameter and the one-way simulation), the
+  choice of the stabilized configuration, and so the hypothesis of `count_bound_states` that each row can be
+  decoded. These are written proofs, with the numerical checks above.
+- The theorem is stated for deterministic algorithms and for the synchronous execution.
+- The outputs are the distances. The bound does not apply to algorithms that only output a shortest-path tree.
+- The weights are integers up to n. The bound says nothing about networks whose shortest paths have few hops.
+
+## Files
+
+- `README.md`: this page with the proof.
+- `sim/gadget.py`, `sim/params_ss.py`: the checks above (Python 3, standard library only).
+- `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/ParamsSS.lean`: the counting step and the parameter choice;
+  `lean/BdspSpace/Axioms.lean`, `lean/axioms.txt`.
+
+## References
+
+1. S. Dolev, M. G. Gouda, M. Schneider. Memory requirements for silent stabilization. Acta Informatica 36, 1999.
+2. L. Blin, L. Feuilloley, G. Le Bouder. Optimal space lower bound for deterministic self-stabilizing leader
+   election algorithms. arXiv:1905.08563.
+3. S. Devismes, D. Ilcinkas, C. Johnen. Self-stabilizing disconnected components detection and rooted
+   shortest-path tree maintenance in polynomial steps. arXiv:1703.03315.
+4. K.-T. Foerster, J. H. Korhonen, A. Paz, J. Rybicki, S. Schmid. Input-dynamic distributed algorithms for
+   communication networks. Proc. ACM Meas. Anal. Comput. Syst. 5(1), 2021.
+
+## Use of AI
+
+The theorem, the proofs, the checks and this page were produced with Claude Opus 5.5.
