@@ -96,6 +96,7 @@ def rich_merge(adj, comp0, kk, K, rng):
         members[f(v)].append(v)
     final, recorded = set(), set()
     cost, events, procs, waste_lower = 0.0, 0, 0, 0
+    inparts = [0] * n
     while True:
         live = [r for r in members if r not in final]
         if not live:
@@ -113,6 +114,8 @@ def rich_merge(adj, comp0, kk, K, rng):
                     assert ru in final  # every lower part is final
                     waste_lower += 1
         procs += 1
+        for v in members[w]:
+            inparts[v] += 1
         S = len(sol); j = min(K * kk, S)
         cost += sum(math.sqrt(N / (S - l)) for l in range(j))
         if S >= K * kk:
@@ -126,6 +129,7 @@ def rich_merge(adj, comp0, kk, K, rng):
             cost += math.sqrt(max(N, 1))
             final.add(w)
             recorded.update(frozenset(e) for e in sol)
+    assert max(inparts) <= n.bit_length()  # Lemma 3(b): at most floor(log2 n) + 1 processed parts
     comp = [f(v) for v in range(n)]
     actual = {frozenset((v, u)) for v in range(n) for u in adj[v] if comp[v] != comp[u]}
     assert actual == recorded, (len(actual), len(recorded))
@@ -213,7 +217,7 @@ def main():
         n = len(adj); m = sum(map(len, adj)) // 2; delta = min(map(len, adj))
         G = nx.Graph((v, u) for v in range(n) for u in adj[v] if v < u)
         lam = nx.edge_connectivity(G)
-        kk = lam + 1; K = int(os.environ.get("K", 0)) or max(2, int(2 * math.log2(n)))
+        kk = lam + 1; K = int(os.environ.get("K", 0)) or 8 * math.ceil(math.log2(n)) + 8
         hits, costs = 0, []
         reps = 6
         for _ in range(reps):
@@ -221,6 +225,7 @@ def main():
             lq, cost, procs, ev, rec, wl = rich_merge(adj, comp0, kk, K, rng)
             assert lq >= lam
             hits += (min(lq, delta) == lam); costs.append(cost)
+        assert hits >= 1  # the minimum over the repetitions is lambda
         c = max(costs) / (n * math.sqrt(kk))
         a = math.sqrt(m * n * kk / delta) / (n * math.sqrt(kk))
         print(f"{name:9} {n:5d} {m:7d} {delta:4d} {lam:3d} {kk:3d} {t0:4d} {hits:2d}/{reps:<2d} "

@@ -9,8 +9,8 @@ Written 1 Dec 2026.
 | Thm 6 (i) | λ and a minimum cut, simple graphs | Õ(√(mn)) [2]; O(n(λ+1)^{3/2} log n) [6]; lower bounds Ω(n) [1], and Ω(n^{3/2}) on dense graphs with λ = Θ(n) [3] | Õ(n√(λ+1)) queries, with no knowledge of λ | Claim; checked by script |
 | Thm 6 (ii) | λ_st and a minimum s-t cut, when λ_st ≤ δ/16 | Õ(n + min{m, n^{3/2}}) [3]; Õ(n + √(mn(λ_st+1))) [6] | Õ(n√(λ_st+1)) queries | Claim; checked by script |
 | Thm 6 (iii) | minimum multicut C for any set of demand pairs, when C ≤ δ/16 | Õ(n + min{m, n^{3/2}√k}) for k demands [3] | Õ(n√(C+1)) queries, independent of k | Claim; checked by script; certificate step of Theorem 5 in Lean |
-| Thm 3 | lower bound for graphs with λ ≤ Λ | Ω(n) [1]; Ω(n^{3/2}) at Λ = Θ(n) [3] | Ω(n√(Λ+1)) on graphs with δ ≥ n/5 − 1, for every Λ ≤ n/10 | Claim; checked by script; cut values of the core in Lean |
-| Cor 7 | worst case over simple graphs with λ ≤ Λ | as above | Θ̃(n√(Λ+1)) for each Λ ≤ n/10 | Claim |
+| Thm 3 | lower bound for graphs with λ ≤ Λ | Ω(n) [1]; Ω(n^{3/2}) at Λ = Θ(n) [3] | Ω(n√Λ) on graphs with δ ≥ n/5 − 1, for every 1 ≤ Λ ≤ n/10 (n = 5q, q ≥ 8) | Claim; checked by script; cut values of the core in Lean |
+| Cor 7 | worst case over simple graphs with λ ≤ Λ | as above | Θ̃(n√Λ) for each 1 ≤ Λ ≤ n/10 (n = 5q, q ≥ 8) | Claim |
 
 Up to logarithmic factors, Theorem 6 uses fewer queries than [2] whenever λ + 1 < m/n, and fewer than the O(n(λ+1)^{3/2} log n) of [6] by a factor of √(λ+1). On graphs with δ = Ω(n), the bound Θ̃(n^{3/2}) of [3] is the case Λ = Θ(n) of Corollary 7. Theorems 1, 2 and 5 (Sections 2, 3 and 5) give the bounds Õ(n + √(mn(·+1)/δ)) with a certificate scan on the quotient; these are at least as large as those of Theorem 6, since m ≥ nδ/2.
 
@@ -52,7 +52,7 @@ By Fact A, t = O(n/δ) in every repetition with high probability. A stage with c
 
 ## 4. Lower bound
 
-**Theorem 3.** For integers q ≥ 8 and 1 ≤ r ≤ q/2 there is a family of simple graphs on n = 5q vertices with minimum degree q − 1 and Θ(q²) edges, with λ ∈ {2⌈r/2⌉ − 2, r}, on which computing λ, deciding whether λ < r, or outputting a minimum cut shore requires Ω(q√r) quantum queries. The same holds for λ_st with s and t fixed. Hence for every Λ ≤ n/10, computing λ on graphs with λ ≤ Λ and δ ≥ n/5 − 1 requires Ω(n√(Λ+1)) queries.
+**Theorem 3.** For integers q ≥ 8 and 1 ≤ r ≤ q/2 there is a family of simple graphs on n = 5q vertices with minimum degree q − 1 and Θ(q²) edges, with λ ∈ {2⌈r/2⌉ − 2, r}, on which computing λ, deciding whether λ < r, or outputting a minimum cut shore requires Ω(q√r) quantum queries. The same holds for λ_st with s and t fixed. Hence for every 1 ≤ Λ ≤ n/10, computing λ on graphs with λ ≤ Λ and δ ≥ n/5 − 1 requires Ω(n√Λ) queries.
 
 *Proof.* The construction is the one of [3, Section 5] with the threshold r as a parameter and the vertex z replaced by a clique. Take four cliques A, B, C, D of size q, and for x ∈ {0, 1}^{q×q} add, for each (i, j), the edges a_i b_j and c_i d_j if x_{ij} = 1, and a_i d_j and c_i b_j if x_{ij} = 0. Add a fifth clique Z = {z_1, …, z_q} and the edges z_i a_i for i ≤ r. Every degree is independent of x: 2q − 1 in the core (2q for a_1, …, a_r), and q − 1 or q in Z. Let p = ⌈r/2⌉ and promise that x has Hamming weight p − 1 or p + 1, so 2(p − 1) < r < 2(p + 1).
 
@@ -60,7 +60,7 @@ A cut that splits one of the five cliques has at least q − 1 > r edges. Among 
 
 Each degree or neighbour query is answered with two queries to x, as in Lemma 4.3 of [3]: the arrays of Z are fixed, and a_1, …, a_r get z_i in a fixed last slot. Distinguishing Hamming weight p − 1 from p + 1 on q² bits needs Ω(√((q² − p + 1)(p + 1))) = Ω(q√r) queries [3, Lemma 4.1], since 1 ≤ p ≤ q² − 1. For the last sentence take r = max{1, ⌊Λ⌋}. ∎
 
-**Corollary 4.** On graphs with m = O(nδ), in particular on graphs with δ = Ω(n), the worst case over graphs with λ ≤ Λ is Θ̃(n√(Λ+1)) for each Λ ≤ n/10. The upper bound is Theorem 1, since √(mn(λ+1)/δ) = O(n√(λ+1)) there, and the lower bound is Theorem 3, whose graphs have δ ≥ n/5 − 1. On a fixed λ the two shores of Theorem 3 do not depend on x; the bound concerns the worst case up to Λ.
+**Corollary 4.** On graphs with m = O(nδ), in particular on graphs with δ = Ω(n), the worst case over graphs with λ ≤ Λ is Θ̃(n√Λ) for each 1 ≤ Λ ≤ n/10 and n = 5q with q ≥ 8. The upper bound is Theorem 1, since √(mn(λ+1)/δ) = O(n√(λ+1)) there, and the lower bound is Theorem 3, whose graphs have δ ≥ n/5 − 1. On a fixed λ the two shores of Theorem 3 do not depend on x; the bound concerns the worst case up to Λ.
 
 ## 5. Multicut
 
@@ -82,17 +82,17 @@ Start from the parts of Section 1, and let k ≥ 1 and K = 8⌈log₂ n⌉ + 8. 
 
 (b) Every vertex lies in at most ⌊log₂ n⌋ + 1 processed parts.
 
-(c) Let S be a union of parts with c < k edges of G across it. The probability that a merge joins a part inside S with a part outside is at most 2c⌊log₂ n⌋/(Kk) < 1/4.
+(c) Let the vertex set be split into classes, each a union of parts, with c < k edges of G between different classes (two classes for a cut). The probability that a merge joins parts of different classes is at most 2c⌊log₂ n⌋/(Kk) < 1/4.
 
-(d) The searches use O((n√k + kt) log^{3/2} n) queries in expectation, for error O(1/n) after a further factor O(log n).
+(d) The searches use O((n√k + kt) log^{3/2} n) queries in expectation. With error at most n^{−3} for each search, which costs a further factor O(log n), all O(kt log n + t) searches succeed with probability 1 − O(1/n).
 
-*Proof.* (a) A merge of w into a gives a part with more vertices than a and the identifier of a, so its rank is above that of a, and the rank of a is above that of w. Hence every unprocessed part ranks above every final part: this holds at the start, holds after w becomes final since w was the least unprocessed part, and holds after a merge since a, which ranks above w, was unprocessed. Final parts never change, and the rank of a part never decreases, so a part that ranked above a final part u when u became final still ranks above it. Let u be final and e an edge from u to another final part u'. If u' became final before u, then e was found at u', since the end of e outside u' lay in a part of higher rank. Otherwise e was found at u. Each final part has fewer than Kk found entries.
+*Proof.* (a) A merge of w into a gives a part with more vertices than a and the identifier of a, so its rank is at least that of a, and the rank of a is above that of w. Hence every unprocessed part ranks above every final part: this holds at the start, holds after w becomes final since w was the least unprocessed part, and holds after a merge since a, which ranks above w, was unprocessed. Final parts never change, and the rank of a part never decreases, so a part that ranked above a final part u when u became final still ranks above it. Let u be final and e an edge from u to another final part u'. If u' became final before u, then e was found at u', since the end of e outside u' lay in a part of higher rank. Otherwise e was found at u. Each final part has fewer than Kk found entries.
 
 (b) If w merges into a, then a ranks above w, so |a| ≥ 2^c for c = ⌊log₂ |w|⌋, and the merged part has at least 2^{c+1} vertices. So the value ⌊log₂ |·|⌋ of the part of a vertex rises with every rich part that contains it, and it lies between 0 and ⌊log₂ n⌋.
 
-(c) As long as no merge has crossed S, every part lies on one side of S. Let w be rich with s ≥ Kk entries into parts of higher rank, c_w of them on edges across S. The first output of the search of [7] is uniform among the solutions, so the merge of w crosses S with probability at most c_w/s ≤ c_w/(Kk). Each edge across S has two ends, and by (b) each end lies in at most ⌊log₂ n⌋ rich parts, so the conditional probabilities sum to at most 2c⌊log₂ n⌋/(Kk) < 2⌊log₂ n⌋/K < 1/4.
+(c) As long as no merge has joined parts of different classes, every part lies inside one class. Let w be rich with s ≥ Kk entries into parts of higher rank, c_w of them on edges between classes. The first output of the search of [7] is uniform among the solutions, so the merge of w joins parts of different classes with probability at most c_w/s ≤ c_w/(Kk). Each edge between classes has two ends, and by (b) each end lies in at most ⌊log₂ n⌋ rich parts, so the conditional probabilities sum to at most 2c⌊log₂ n⌋/(Kk) < 2⌊log₂ n⌋/K < 1/4.
 
-(d) For a processed part w let N_w = Σ_{v ∈ w} d(v), let s_w be the number of its entries into parts of higher rank, W_w = N_w − s_w and j_w = min{Kk, s_w}. Finding j_w of the s_w solutions one at a time with [7] costs O(Σ_{l < j_w} √(N_w/(s_w − l))) = O(j_w √(N_w/s_w)) = O(j_w + √(j_w W_w)), since j_w ≤ s_w. A final part ends with a search that finds nothing, O(√N_w) = O(√W_w + √(Kk)). The entries counted in W_w lie inside w, at most |w|², or lead to parts of lower rank, which are final by (a). An entry of the second kind is on an edge found at a final part, of which there are fewer than Kkt in all, and by (b) each such edge is counted at no more than ⌊log₂ n⌋ + 1 processed parts. Every merge removes a part, so at most 2t parts are processed. Hence Σ_w j_w ≤ 2Kkt, and by Cauchy-Schwarz Σ_w √W_w ≤ Σ_w |w| + √(2t · Kkt(⌊log₂ n⌋ + 1)) ≤ n(⌊log₂ n⌋ + 1) + O(t √(k) log n). With K = O(log n) this gives the bound. ∎
+(d) For a processed part w let N_w = Σ_{v ∈ w} d(v), let s_w be the number of its entries into parts of higher rank, W_w = N_w − s_w and j_w = min{Kk, s_w}. Finding j_w of the s_w solutions one at a time with [7] costs O(Σ_{l < j_w} √(N_w/(s_w − l))) = O(j_w √(N_w/s_w)) = O(j_w + √(j_w W_w)), since j_w ≤ s_w. A final part ends with a search that finds nothing, O(√N_w) = O(√W_w + √(Kk)). The entries counted in W_w lie inside w, at most |w|², or lead to parts of lower rank, which are final by (a). An entry of the second kind is on an edge found at a final part, of which there are fewer than Kkt in all, and by (b) each such edge is counted at no more than 2(⌊log₂ n⌋ + 1) processed parts, at most ⌊log₂ n⌋ + 1 for each end. Every merge removes a part, so at most 2t parts are processed. Hence Σ_w j_w ≤ 2Kkt, Σ_w √(j_w W_w) ≤ √(Kk) Σ_w √W_w since j_w ≤ Kk, and by Cauchy-Schwarz Σ_w √W_w ≤ Σ_w |w| + √(2t · 2Kkt(⌊log₂ n⌋ + 1)) ≤ n(⌊log₂ n⌋ + 1) + O(t √k log n). With K = O(log n) this gives the bound. ∎
 
 **Theorem 6.** With bounded error and with no knowledge of the optimum,
 
@@ -104,11 +104,11 @@ Start from the parts of Section 1, and let k ≥ 1 and K = 8⌈log₂ n⌉ + 8. 
 
 *Proof.* Run the stages of Theorems 1, 2 and 5 with cap T, but in each repetition, after sampling the parts, run Lemma 3 with k = T + 1 and compute offline from Q' the value λ(Q'), the value λ_st(Q') (no value if s and t lie in one part), or the least cost of a partition of the final parts in which no part contains a demand pair (no value if some part does). Stop at the first stage in which some repetition gives a value of at most T. In (i) output the smaller of this value and δ, with its cut, and output δ if no stage with T ≤ 2δ stops.
 
-Every value is the size of a real cut or feasible partition of G, since the final parts are disjoint vertex sets, so it is at least the optimum. Let the optimum be at most T, and fix an optimal cut, or the edges between the classes of an optimal partition. In (i) with λ < δ, Fact A keeps the cut with probability at least p₀; in (ii) and (iii), T ≤ δ/8 and Lemma 1 keeps it with probability at least 1/2. Given that, Lemma 3(c) with c ≤ T < k keeps it through the merges with probability at least 3/4, and then the value equals the optimum, since every class of the optimal partition is a union of final parts. Over O(log n) repetitions a stage with T at least the optimum stops with high probability, so the last stage has T ≤ 2·optimum + 2, and the output is correct with high probability.
+Every value is the size of a real cut or feasible partition of G, since the final parts are disjoint vertex sets, so it is at least the optimum. Let the optimum be at most T, and fix an optimal cut, or the edges between the classes of an optimal partition. In (i) with λ < δ, Fact A keeps the cut with probability at least p₀; in (ii) and (iii), T ≤ δ/8 and Lemma 1 keeps it with probability at least 1/2. Given that, Lemma 3(c) with c ≤ T < k, applied to the two sides of the cut or to the classes of the partition, keeps it through the merges with probability at least 3/4, and then the value equals the optimum, since every class of the optimal partition is a union of final parts. Over O(log n) repetitions a stage with T at least the optimum stops with high probability, so the last stage has T ≤ 2·optimum + 2, and the output is correct with high probability.
 
 A stage costs O(n) for the degrees and samples and, by Lemma 3(d) with t = O(n/δ) from Fact A, Õ(n√T + Tn/δ) = Õ(n√T), since T ≤ 2δ. The costs grow geometrically in T. ∎
 
-**Corollary 7.** For each Λ ≤ n/10, the worst case over simple graphs with λ ≤ Λ is Θ̃(n√(Λ+1)): the upper bound is Theorem 6, and the lower bound is Theorem 3. The same holds for λ_st with Λ ≤ n/100, since the graphs of Theorem 3 have δ ≥ n/5 − 1 ≥ n/6.25 for n ≥ 25.
+**Corollary 7.** For each 1 ≤ Λ ≤ n/10 and n = 5q with q ≥ 8, the worst case over simple graphs with λ ≤ Λ is Θ̃(n√Λ): the upper bound is Theorem 6, and the lower bound is Theorem 3. For 1 ≤ Λ ≤ n/100, the same holds for λ_st over simple graphs with λ_st ≤ Λ ≤ δ/16, since the graphs of Theorem 3 have δ ≥ n/5 − 1 ≥ 16Λ. At Λ = 0 the bound is Θ̃(n), with the lower bound of [1].
 
 ## Scripts
 
@@ -118,7 +118,7 @@ A stage costs O(n) for the degrees and samples and, by Lemma 3(d) with t = O(n/�
 
 `sim/multicut_check.py` takes 2-out quotients with three to eight parts of random graphs with 60 or 90 vertices, random demands between parts and caps T ∈ {1, 2, 4, 8}. Over all feasible partitions of the parts it asserts cost_H(g) ≤ cost_Q(g), equality whenever cost_H(g) ≤ T, and that the least cost in H equals the least cost in Q whenever the latter is at most T.
 
-`sim/rich_merge.py` runs the 2-out contraction and then the procedure of Lemma 3 on five families with 1,200 to 6,400 vertices and λ ≤ 29: cliques in a ring with hub vertices, √q cliques of size s√q with q cliques of size s each joined to three of them, a clique core with a periphery of small cliques, cliques of size s with s edges each to distinct cliques of size 2s, and two halves of small cliques with hubs. It asserts that every part of lower rank is final when a part is processed, that the found entries are exactly the edges of Q', and that λ(Q') ≥ λ, and it reports how often λ(Q') = λ and the search cost Σ_l √(N_w/(s_w − l)) plus √N_w per final part, divided by n√(λ+1). On the clique core family this ratio stays between 0.88 and 0.95 for n from 1,200 to 4,800, while √(mn(λ+1)/δ)/(n√(λ+1)) grows from 2.9 to 5.6. With K = 1 or 2 in place of 8⌈log₂ n⌉ + 8 it forces merges and checks the same assertions.
+`sim/rich_merge.py` runs the 2-out contraction and then the procedure of Lemma 3 on five families with 1,200 to 6,400 vertices and λ ≤ 29: cliques in a ring with hub vertices, √q cliques of size s√q with q cliques of size s each joined to three of them, a clique core with a periphery of small cliques, cliques of size s with s edges each to distinct cliques of size 2s, and two halves of small cliques with hubs. It asserts that every part of lower rank is final when a part is processed, that the found entries are exactly the edges of Q', that every vertex lies in at most ⌊log₂ n⌋ + 1 processed parts, that λ(Q') ≥ λ, and that the least value over six repetitions is λ, and it reports how often λ(Q') = λ and the search cost Σ_l √(N_w/(s_w − l)) plus √N_w per final part, divided by n√(λ+1). On the clique core family this ratio stays between 0.88 and 0.95 for n from 1,200 to 4,800, while √(mn(λ+1)/δ)/(n√(λ+1)) grows from 2.9 to 5.6. With the default K = 8⌈log₂ n⌉ + 8 no part of these families is rich, so Q' is the 2-out quotient; with K = 1 or 2 merges occur (up to 14 per run) and the same assertions hold, with λ(Q') = λ in 5 or 6 of 6 repetitions.
 
 ## Lean
 
@@ -135,9 +135,16 @@ A stage costs O(n) for the degrees and samples and, by Lemma 3(d) with t = O(n/�
 - `min_cost_eq`: if some labelling in a finite family costs less than k in E, a labelling of least cost in H has the same cost in E and is of least cost in E.
 - Non-vacuity (`NonVacuity.lean`): `cut_AD_content` evaluates the shore A ∪ D on two inputs with q = 2 (0 and 2 edges) and the shore A (4 edges); `isCert_self` shows that the hypothesis holds for E itself; `cost_eq_of_lt_sat` applies the theorem to one edge with two labels; `cert_needed` shows that without the certificate hypothesis the conclusion fails on one edge.
 
-`lean/axioms.txt` lists the axioms of all fourteen theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+`RichMerge.lean`: the counting steps of Lemma 3.
 
-**Not formalized:** all theorems and lemmas above, including Lemma 3, Theorem 6 and Corollary 7, except the cut values and degrees of the switch core in Theorem 3 and the certificate step of Theorem 5; the cuts that split a clique, the clique Z and the query simulation; Fact A [4], the search of [7], and the certificate lemma for multigraphs [5].
+- `log_lt_log_add`: if x, y ≥ 1 and ⌊log₂ x⌋ ≤ ⌊log₂ y⌋, then ⌊log₂ x⌋ < ⌊log₂ (x + y)⌋, the step of Lemma 3(b); `processed_parts_le`: sizes at most n with strictly increasing ⌊log₂ ·⌋ number at most ⌊log₂ n⌋ + 1.
+- `sum_inv_sqrt_le`: Σ_{l < j} 1/√(s − l) ≤ 2(√s − √(s − j)) for j ≤ s; `sub_sqrt_le`: √s (√s − √(s − j)) ≤ j; `find_cost_le`: j √((W + s)/s) ≤ j + √(jW) for 0 ≤ j ≤ s, the cost step of Lemma 3(d).
+- `merge_prob_lt`: 8cL < (8L + 8)k when c < k, the bound 2cL/(Kk) < 1/4 of Lemma 3(c) with L = ⌊log₂ n⌋.
+- Non-vacuity: `processed_parts_content` shows that the bound ⌊log₂ n⌋ + 1 is attained (sizes 1, 2, 4 with n = 4), and `log_merge_needs_pos` that `log_lt_log_add` fails without y ≥ 1.
+
+`lean/axioms.txt` lists the axioms of all twenty-four theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Not formalized:** all theorems and lemmas above, including Lemma 3 apart from the counting steps in `RichMerge.lean`, Theorem 6 and Corollary 7, except the cut values and degrees of the switch core in Theorem 3 and the certificate step of Theorem 5; the cuts that split a clique, the clique Z and the query simulation; Fact A [4], the search of [7], and the certificate lemma for multigraphs [5].
 
 ## Use of AI
 
