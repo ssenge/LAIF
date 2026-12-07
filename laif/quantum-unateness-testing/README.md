@@ -12,7 +12,7 @@ The tester of [1] finds a violation as a collision between two independent trial
 
 | Problem | Previous best bound | Ours |
 |---|---|---|
-| One-sided unateness testing, adaptive | Õ(n^{2/3}/ε²) classical [2]; Ω̃(n^{2/3}) for every classical adaptive tester at constant ε [3] | O(√n · log^{11} n · log²(n/ε) · ε^{-4/3}) + Õ(√n) quantum queries, one-sided (Theorem 1, under Assumption A) |
+| One-sided unateness testing, adaptive | Õ(n^{2/3}/ε²) classical [2]; Ω̃(n^{2/3}) for every classical adaptive tester at constant ε [3] | O(√n · log^{12} n · log²(n/ε) · ε^{-4/3}) + Õ(√n) quantum queries, one-sided (Theorem 1) |
 | Quantum lower bound for unateness testing, two-sided error | none known to us | Ω(n^{1/3}) queries for every ε ≤ 1/(32√(log₂ n)) (Theorem 2); Ω(ε^{-1/2}) for 2^{-n} ≤ ε ≤ 1/4 (Proposition 3) |
 
 Theorem 1 separates quantum and classical query complexity for unateness testing at constant ε: Õ(√n) against Ω̃(n^{2/3}). The dependence on ε, ε^{-4/3} against ε^{-2}, is also smaller than in [1, 2]. The Õ(√n) term is the classical algorithm of Lemma 1 of [1] for functions of high total influence, which does not depend on ε.
@@ -34,9 +34,9 @@ For bipartiteness and expansion of bounded-degree graphs, the same combination o
 
 ## Theorem 1
 
-**Assumption A.** The algorithm of [1, Section V] (Figures 5 and 6 there) and Lemmas 1 and 2 of [1] are as stated in the FOCS 2017 version of [1], with the query bound (4) there. The proofs of Lemmas 1 and 2 are given in the full version of [1].
+**Numbering.** References to [1] use the numbering of its FOCS 2017 version. In the full version, arXiv:1708.05786, Lemmas 1, 2 and 3 of [1] are Lemmas 2.1, 4.3 and 5.1, the subroutine AE-Search and the algorithms Alg-Case-1 and Alg-Case-2 are Figures 3, 4 and 5, Fact 1 is Fact 3.1, the correctness lemmas are those of Sections 5.4 and 5.5, and the bound (4) reads O(n^{3/4} log^{16} n · log²(n/ε) · ε^{-2}). The full version gives the proofs of all of them.
 
-**Theorem 1.** Under Assumption A, there is a quantum algorithm that, given ε > 0 and query access to f: {0,1}^n → {0,1}, accepts every unate f with probability 1, rejects every f that is ε-far from unate with probability at least 2/3, and makes O(√n · polylog(n/ε) · ε^{-4/3}) queries, more precisely O(√n · log^{11} n · log²(n/ε) · ε^{-4/3}) + Õ(√n), where the last term is the query bound of Lemma 1 of [1].
+**Theorem 1.** There is a quantum algorithm that, given ε > 0 and query access to f: {0,1}^n → {0,1}, accepts every unate f with probability 1, rejects every f that is ε-far from unate with probability at least 2/3, and makes O(√n · polylog(n/ε) · ε^{-4/3}) queries, more precisely O(√n · log^{12} n · log²(n/ε) · ε^{-4/3}) + Õ(√n), where the last term is the query bound of Lemma 1 of [1].
 
 **The tester of [1].** It rejects only when it has found an edge violation, so it is one-sided. It has three parts.
 - Lemma 1 of [1]: if the total influence I_f exceeds 6√n, a non-adaptive algorithm with Õ(√n) queries finds an edge violation with probability at least 2/3.
@@ -50,7 +50,7 @@ For bipartiteness and expansion of bounded-degree graphs, the same combination o
 2. The trial counts M, M′ and K depend on α. Run every value α′ that is a power of 2 in [ε̃²/(2√n), √n], where ε̃ is the parameter of [1, Section V] (Lemma 3 of [1] gives α ≥ ε̃²/(2√n), and α ≤ 2^t ≤ √n). Use 2α′ where a count grows with α and α′ where it shrinks. For the value α′ ≤ α < 2α′, every count is at least the one of [1], and additional trials can only add pairs. This multiplies the number of trials by O(log(n/ε)).
 3. Let D be the distribution of all seeds of all trials of both cases, over all parameter values and all repetitions. A seed holds the parameter values, the iteration, the set S of that iteration, the side, the point, the set T for the second side, and the random sets and coin of AE-Search. No set is drawn with queries, so D is a distribution of pre-sampled seeds as in Lemma T. The value of a trial is "none" or the pair (i, orientation) of the edge it has found, translated back to f for the runs on f(x ⊕ 1^n), with c = L + 2.
 4. Let R relate (i, σ) and (i′, σ′) when i = i′ and σ ≠ σ′. Both edges are bichromatic edges of f, so a pair with R is an edge violation, and R is a certificate for unateness. Whenever the tester of [1] rejects, its outputs contain such a pair, so p_f is at least its rejection probability, at least 2/3 for every f that is ε-far from unate with I_f ≤ 6√n.
-5. By bound (4) of [1], the number of trials per value of α′ is O(n^{3/4} log^{15} n · log²(n/ε) · ε^{-2}), so N = O(n^{3/4} log^{15} n · log³(n/ε) · ε^{-2}) in total. Lemma T gives O(c · N^{2/3}) = O(√n · log^{11} n · log²(n/ε) · ε^{-4/3}) queries.
+5. The number of trials per value of α′ is at most the number of queries, so by bound (4) of [1] it is O(n^{3/4} log^{16} n · log²(n/ε) · ε^{-2}), and N = O(n^{3/4} log^{16} n · log³(n/ε) · ε^{-2}) in total. Lemma T gives O(c · N^{2/3}) = O(√n · log^{35/3} n · log²(n/ε) · ε^{-4/3}) ⊆ O(√n · log^{12} n · log²(n/ε) · ε^{-4/3}) queries.
 6. Both parts reject only on an edge violation, so the algorithm is one-sided. A constant number of repetitions raises the success probability to 2/3. ∎
 
 ## Theorem 2
@@ -79,7 +79,7 @@ The region where f depends on y is the middle layer of the address cube. This ke
 ## Scope
 
 - All bounds count queries to f. No bound on the number of gates is stated. The walk of Lemma T reads the pre-sampled seeds as classical data.
-- Theorem 1 holds under Assumption A: the algorithm, Lemmas 1 and 2 and the query bound (4) of [1] as stated in its FOCS 2017 version. The polylogarithmic factor of the Õ(√n) term is that of Lemma 1 of [1].
+- Theorem 1 uses the algorithm, Lemmas 1, 2 and 3, the correctness lemmas and the query bound (4) of [1] as stated in its full version. The polylogarithmic factor of the Õ(√n) term is that of Lemma 1 of [1].
 - The exponents 11 and 2 of the logarithms in Theorem 1 come from the bound (4) of [1] and the enumeration of α. They are not optimized.
 - Theorem 2 holds for ε ≤ 1/(32√(log₂ n)), not for constant ε. It does not match Theorem 1.
 
