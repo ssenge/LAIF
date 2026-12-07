@@ -13,7 +13,7 @@ In the two-view spiked model `x_v = A s + B_v n_v + σ e_v` with isotropic noise
   times `σ²/(4(a² + σ²))`.
 * `str_dir_lt`: that factor is below `1/4`.
 * `pls_ratio`: the constant `σ⁴/(a²(a² + σ²))` of the unwhitened cross-covariance (`λ → ∞`) is `4(a² + σ²)/(2a² + σ²)` times
-  the bound, a factor between `2` and `4` (`pls_ratio_bounds`).
+  the bound, a factor strictly between `2` and `4` (`pls_ratio_bounds`).
 -/
 
 open Matrix
@@ -54,12 +54,12 @@ theorem pls_ratio {a s2 : ℝ} (ha : a ≠ 0) (hs : 0 < s2) :
   have h2 : 2 * a ^ 2 + s2 ≠ 0 := by positivity
   field_simp
 
-/-- The factor lies in `[2, 4)`. -/
+/-- The factor lies in `(2, 4)`. -/
 theorem pls_ratio_bounds {a s2 : ℝ} (ha : a ≠ 0) (hs : 0 < s2) :
-    2 ≤ 4 * (a ^ 2 + s2) / (2 * a ^ 2 + s2) ∧ 4 * (a ^ 2 + s2) / (2 * a ^ 2 + s2) < 4 := by
+    2 < 4 * (a ^ 2 + s2) / (2 * a ^ 2 + s2) ∧ 4 * (a ^ 2 + s2) / (2 * a ^ 2 + s2) < 4 := by
   have : 0 < a ^ 2 := by positivity
   constructor
-  · rw [le_div_iff₀ (by positivity)]; nlinarith
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
 
 /-! ### Non-vacuity -/
