@@ -3,6 +3,7 @@ import MaskThr.Excess
 import MaskThr.Equivariance
 import MaskThr.Ridge
 import MaskThr.Efficiency
+import MaskThr.Structured
 #print axioms MaskThr.probeGain_mul_left
 #print axioms MaskThr.probeGain_perturb
 #print axioms MaskThr.proj_kills
@@ -38,3 +39,10 @@ import MaskThr.Efficiency
 #print axioms MaskThr.mle_encoder
 #print axioms MaskThr.mle_gain
 #print axioms MaskThr.mle_gain_content
+#print axioms MaskThr.fisher_dir
+#print axioms MaskThr.fisher_dir_inv
+#print axioms MaskThr.str_dir_eq
+#print axioms MaskThr.str_dir_lt
+#print axioms MaskThr.pls_ratio
+#print axioms MaskThr.pls_ratio_bounds
+#print axioms MaskThr.structured_content
