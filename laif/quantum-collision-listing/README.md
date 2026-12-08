@@ -1,0 +1,75 @@
+# Quantum listing of all collisions of a function
+
+Written 8 Dec 2026.
+
+**Setting.** A function f : [N] → [M] is given by queries x ↦ f(x). A *class* is a value u with c_u ≥ 2 preimages; L is the number of classes and K = Σ_u C(c_u, 2) the number of colliding pairs. The task is to output every class with all its preimages. As in [1], a quantum algorithm may use a quantum random access memory (QRAM) that reads classical data written during the run, and time counts queries, elementary gates and QRAM operations.
+
+| | Problem | Previous best bound | This folder | Status |
+|---|---|---|---|---|
+| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Claim; checked by script |
+| Cor 2 | the same, with the promise that every class has two elements | Õ(N^{2/3} (1+K)^{2/3}), implied by [2] | Θ̃(N^{2/3} K^{1/3}) queries and time for 1 ≤ K ≤ N^{2/5} pairs, with the lower bound implied by [4, Theorem 12] | Claim |
+
+The algorithm of [1] reuses the state of a quantum walk after each collision it outputs, and its analysis uses that f is random. Corollary 2 gives the same bound for every function whose classes have two elements, and Theorem 1 extends it to all functions, by removing each class completely from the domain of the walk and by keeping the marked fraction of every walk bounded away from 1.
+
+## 1. One walk
+
+Let D ⊆ [N] be stored in QRAM, given by its complement, with |D| ≥ N/2. The walk of [2] runs on the Johnson graph J(D, r) of r-subsets of D, and a subset is *marked* if two of its elements have the same value. With the search framework of [3] it has setup O(r) queries, update O(1) queries and spectral gap Ω(1/r). The quantum radix tree of [1, Section 5] keeps the subset with the counts of its values, handles a domain given by its complement, and makes updates and checks take Õ(1) time with QRAM. Write q = r(r−1)/(|D|(|D|−1)), and for a class with c ≥ 2 elements in D let μ_c = C(c, 2) q, the expected number of its pairs in a random r-subset. The marked fraction is ε ≤ Σ_c μ_c.
+
+**Lemma 2.** If L' ≥ 1 classes have at least two elements in D, then ε ≥ min{1, L'q}/2.
+
+*Proof.* Fix two elements of D in each such class, which gives L' disjoint pairs, and let X be the number of these pairs inside a uniformly random r-subset. A fixed pair lies in it with probability q, and two disjoint pairs with probability at most q². So E X = L'q and E X² ≤ L'q + (L'q)², and ε ≥ P(X > 0) ≥ (E X)²/E X² ≥ min{1, L'q}/2. ∎
+
+**Lemma 3.** Let r ≤ |D|/2 and η = 1/1500. If a uniformly random r-subset of D is marked with probability at most 2η, then Σ_c μ_c ≤ 1/32.
+
+*Proof.* Let K_c be the number of elements of class c in the random subset, and p_c = P(K_c ≥ 2). The counts of a sample without replacement are negatively associated [5], and the indicators of K_c ≤ 1 are non-increasing functions of disjoint coordinates, so 1 − 2η ≤ P(all K_c ≤ 1) ≤ Π_c (1 − p_c) ≤ exp(−Σ_c p_c), and Σ_c p_c ≤ 4η < 1/352. Write λ_c = c r/|D|. If λ_c ≤ 1, let Y = C(K_c, 2). Then E Y = μ_c ≥ λ_c²/8, and from C(K, 2)² = C(K, 2) + 6 C(K, 3) + 6 C(K, 4) and E C(K_c, j) ≤ λ_c^j/j! we get E Y² ≤ μ_c + λ_c³ + λ_c⁴/4 ≤ 11 μ_c, so p_c ≥ (E Y)²/E Y² ≥ μ_c/11. If λ_c > 1, a subset of ⌊|D|/r⌋ ≥ 2 elements of the class has λ ∈ [1/2, 1], so p_c ≥ 1/352 by the first case and monotonicity, which is impossible. Hence Σ_c μ_c ≤ 11 Σ_c p_c ≤ 44η ≤ 1/32. ∎
+
+## 2. Chained walks
+
+**Lemma 4.** Let |ψ⟩ be the uniform superposition over the marked r-subsets of D. For a marked S let X(S) be the elements of S whose value occurs at least twice in S, let U(S) be their values, and let D' be D without all elements whose value lies in U(S). Measuring X(S) gives some X, and leaves the uniform superposition over the unmarked (r − |X|)-subsets of D'.
+
+*Proof.* For fixed X with values U, the map S ↦ S \ X is a bijection from the marked S with X(S) = X onto the unmarked (r − |X|)-subsets of D'. It is well defined: S \ X has no repeated value, since every repeated value of S is in U, and S \ X contains no element with a value in U, since such an element would be in X. It is onto: for an unmarked S' ⊆ D' of size r − |X|, the set S' ∪ X is marked and its repeated values are exactly U, so X(S' ∪ X) = X. It is injective since S = S' ∪ X. All amplitudes are equal. ∎
+
+A search that fails leaves the uniform superposition over the unmarked r-subsets, since the check is measured [1, Section 4]. In both cases the next search starts from the uniform superposition |U⟩ over the unmarked vertices of the current Johnson graph. From |U⟩ the search runs by phase estimation of the search iterate of [3], whose two eigenvectors in the plane of |U⟩ and the marked state have eigenphases ±2θ with sin² θ = ε and give |U⟩ with equal weight. If ε ≤ 1/2, then 0 < θ ≤ π/4 and the two eigenphases are 4θ apart, and estimating the phase with precision 2^{−i} for i = 1, 2, …, each level twice, and measuring the check finds a marked vertex with probability at least 1/3 once 2^{−i} < θ/4; otherwise the check returns |U⟩. This takes O(ε^{−1/2} √r) expected time, and when no class is left a precision r/(8N) certifies this with error N^{−3} after O(log N) repetitions, in Õ(N/√r) time.
+
+## 3. Listing
+
+**Theorem 1.** All classes of f, with all their preimages, can be listed, correctly with high probability, in Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) expected time, and with the promise that every class has two elements in Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4}) expected time. Running this algorithm and the one with a new walk for each class alternately, with doubling time budgets, gives the minimum of the two bounds; neither bound is smaller for all f, since one class of N^{0.3} elements favours the second.
+
+*Proof.* If N < 12, read f. Otherwise start with D = [N]. For a guess g = 1, 2, 4, … of K, set r_g = min{⌈N^{2/3} g^{1/3}⌉, ⌈N/√g⌉, ⌊N/4⌋}; if g ≥ N^{2/3}, read the rest of f in O(N) time and finish, and otherwise r_g ≥ 2 and a stage runs. It starts with a test: draw O(log N/η) uniformly random r_g-subsets of D classically, in Õ(r_g) time; if more than a fraction 3η/2 of them are marked, double g and start again. Otherwise, with high probability, the hypothesis of Lemma 3 holds; set up the walk on J(D, r_g) and repeat the search of Section 2. After each find with outcome X and values U, find the remaining preimages of every u ∈ U by Grover search over [N], one at a time [6] (O(√(N c_u)) time for all of them and a final search that finds nothing; with the promise, X already holds both preimages and nothing is searched), output the class, and remove all its preimages from D, with their entries in the walk's state as in Lemma 4. A stage ends when no class is left, which ends the run, or after 2g classes, which starts the next stage with 2g. When the walk's subsets shrink below r_g/2 elements, the walk is set up again on the current D in O(r_g) time. If D drops below N/2, more than N/2 elements lie in classes; since c ≤ 2C(c, 2) for c ≥ 2, this gives N ≤ 4K, and reading the rest of f in O(N) = O(N^{1/2} K^{1/2}) time finishes the run.
+
+Let D_0 be the set D at the start of a stage. Within the stage D keeps at least N/2 ≥ |D_0|/2 ≥ 6 elements and the walk's subsets have at most r_g elements, so q grows by a factor at most 12 and, by Lemma 3, ε ≤ 12 Σ_c μ_c ≤ 3/8 for every search of the stage, as Section 2 requires. A test fails only if ε > η for the r_g-subsets, and ε ≤ Σ_c μ_c ≤ K · 8 r_g²/N² ≤ 32 K/g by ⌈N/√g⌉ ≤ 2N/√g, so tests fail only for g ≤ 32 K/η. In particular g reaches N^{2/3} only after a failed test or after a stage that found 2g classes, so then K = Ω(N^{2/3}) and reading f in O(N) = O(N^{1/2} K^{3/4}) time is within the bound. A stage that is not ended by its last search finds 2g ≤ 2L ≤ 2K classes. So the run ends with g = O(K + 1), and failed tests cost Õ(r_g) each, within the cost of their stage.
+
+In a stage with guess g, at most 2g classes are found, the classes are found while l = L', L' − 1, … classes are left, and by Lemma 2 the l-th find from the end costs O(√r_g + N/√(r_g l)) expected time. Since Σ_{l ≤ k} l^{−1/2} ≤ 2√k, a stage costs O(r_g + g√r_g + N √(g/r_g)) including its set-ups, its last search Õ(N/√r_g), and set-ups after shrinking, at O(r_g) per r_g/2 removed elements. With r_g as chosen, this is O(N^{2/3} g^{1/3}) when g ≤ N^{2/5} and O(N^{1/2} g^{3/4}) otherwise, so the stages add up to Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4}). The Grover searches for the remaining preimages cost Σ_u O(√(N c_u)), and nothing with the promise. With error N^{−c} for each of the poly(N) steps, at a further factor O(log N), the run is correct with high probability. ∎
+
+**Corollary 2.** With the promise that every class has two elements and that there are at most K ≤ N^{2/5} colliding pairs, K ≥ 1, all collisions can be listed in Õ(N^{2/3} K^{1/3}) time, and Ω(N^{2/3} K^{1/3}) queries are needed.
+
+*Proof.* The upper bound is Theorem 1 with the promise, since N^{1/2} K^{3/4} ≤ N^{2/3} K^{1/3} for K ≤ N^{2/5}. For the lower bound, let f : [N] → [M] be uniformly random with M = ⌈N²/K⌉, and let Z be its number of colliding pairs. The pair indicators are pairwise independent, so Z has mean μ = C(N, 2)/M ∈ [K/4, K/2] (for N ≥ 4K) and variance at most μ. The expected number of triples with equal values is at most N³/M² ≤ K²/N ≤ N^{−1/5}. We show that with probability at least a constant c > 0, j ≤ Z ≤ K and all classes have two elements, where j = ⌈K/8⌉ for K ≥ 64 and j = 1 otherwise:
+- K ≥ 64: by Chebyshev, P(Z < μ/2) ≤ 4/μ ≤ 16/K and P(Z > K) ≤ μ/(K − μ)² ≤ 2/K, so c = 1/2 − o(1).
+- 3 ≤ K < 64: P(Z ≥ 1) ≥ μ²/E Z² ≥ μ/(1 + μ) ≥ K/(K + 4) and, by Markov, P(Z > K) ≤ μ/(K + 1) ≤ K/(2K + 2), so c ≥ 3/7 − 3/8 − o(1).
+- K ∈ {1, 2}: P(Z ≥ 1) ≥ μ/(1 + μ) ≥ K/(K + 4), and P(Z ≥ K + 1) ≤ E C(Z, K + 1) ≤ μ^{K+1}/(K + 1)! + o(1), where the main term counts K + 1 disjoint pairs, and K + 1 pairs that share elements span v elements in c' < v/2 groups of equal values, which happen with probability M^{c' − v} among at most N^v choices, so they add O(1/N); so c ≥ 1/5 − 1/8 − o(1) for K = 1 and c ≥ 1/3 − 1/6 − o(1) for K = 2.
+
+An algorithm for Corollary 2 that is correct with probability 2/3 therefore finds j 2-collisions of a random function into a set of size M with probability at least 2c/3, and this needs Ω(j^{2/3} M^{1/3}) = Ω(N^{2/3} K^{1/3}) queries by [4, Theorem 12], which holds for random functions on any domain. ∎
+
+## Scripts
+
+`sim/reuse_check.py` checks Lemma 4 and Lemma 2 exhaustively for 400 random functions on 3 to 11 elements and every subset size r: for every outcome X of the extraction, the sets S \ X over the marked S with X(S) = X are exactly the unmarked (r − |X|)-subsets of D', each once (75,249 outcomes in 2,924 instances), and the marked fraction lies between min{1, L'q}/2 and the number of colliding pairs times q.
+
+`sim/lemma3_check.py` checks the per-class steps of Lemma 3 exactly with hypergeometric counts, for all sets of up to 120 elements, class sizes c ≥ 2 and 2 ≤ r ≤ N/2 (279,070 cases): E C(K, j) ≤ λ^j/j! for j = 3, 4, μ_c ≥ λ²/8, and P(K ≥ 2) ≥ μ_c/11 for λ ≤ 1 and ≥ 1/352 for λ > 1. For random class structures with up to 3,000 elements it computes the marked fraction exactly and asserts Σ_c μ_c ≤ 1/32 whenever the fraction is at most 2η.
+
+## Use of AI
+
+Claude Opus 5.5 (Anthropic) was used to develop the algorithm and proofs, to write the check scripts, and to draft the text.
+
+## References
+
+[1] X. Bonnetain, A. Chailloux, A. Schrottenloher, Y. Shen. Finding many collisions via reusable quantum walks. EUROCRYPT 2023. arXiv:2205.14023.
+
+[2] A. Ambainis. Quantum walk algorithm for element distinctness. SIAM J. Comput. 37(1), 2007. arXiv:quant-ph/0311001.
+
+[3] F. Magniez, A. Nayak, J. Roland, M. Santha. Search via quantum walk. SIAM J. Comput. 40(1), 2011. arXiv:quant-ph/0608026.
+
+[4] Q. Liu, M. Zhandry. On finding quantum multi-collisions. EUROCRYPT 2019. arXiv:1811.05385.
+
+[5] K. Joag-Dev, F. Proschan. Negative association of random variables, with applications. Annals of Statistics 11(1), 1983.
+
+[6] M. Boyer, G. Brassard, P. Høyer, A. Tapp. Tight bounds on quantum searching. Fortschr. Phys. 46(4-5), 1998. arXiv:quant-ph/9605034.
