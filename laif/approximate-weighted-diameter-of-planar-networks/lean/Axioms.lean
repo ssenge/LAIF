@@ -19,3 +19,7 @@ import WDiamLevels
 #print axioms WDiamLevels.weight_le_pow
 #print axioms WDiamLevels.depth_bound
 #print axioms WDiamLevels.depth_bound_nonvacuous
+#print axioms WDiamLevels.child_weight_le
+#print axioms WDiamLevels.chain_depth_bound
+#print axioms WDiamLevels.child_weight_le_nonvacuous
+#print axioms WDiamLevels.chain_depth_bound_nonvacuous

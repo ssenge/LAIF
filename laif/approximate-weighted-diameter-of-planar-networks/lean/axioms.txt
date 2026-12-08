@@ -16,3 +16,7 @@
 'WDiamLevels.weight_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamLevels.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamLevels.depth_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.child_weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.chain_depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.child_weight_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.chain_depth_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
