@@ -10,11 +10,11 @@ Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`
 
 So the diameter and the radius are found within a factor 1 + ε in the same bound, by one more convergecast. Õ hides factors polylogarithmic in n.
 
-The term D² is the cost of the recursive decomposition of [1, Section 6] on a spanning tree of unbounded depth. [1, Appendix B.2] states that a direct use of the separator algorithm of [5], with shortcuts for all faces of one level, computes it in Õ(D) rounds. With that bound the theorem gives Õ(D/ε⁵).
+The term D² is the cost of the recursive decomposition of [1, Section 6] on a spanning tree of unbounded depth. [1, Appendix B.2] remarks that it can be computed in Õ(D) rounds by computing the shortcuts for all faces of the bags of one level together. With such a bound the theorem gives Õ(D/ε⁵).
 
 | Problem | Previous best bound | Here |
 |---|---|---|
-| (1 + ε)-approximate diameter, weighted planar, CONGEST | Õ(D³) + poly(log n/ε)·D² [1, Theorem 1.5] | Õ(D² + D/ε⁵), and every eccentricity |
+| (1 + ε)-approximate diameter, weighted planar, CONGEST | Õ(D³) + poly(log(nW)/ε)·D² [1, Theorem 1.5], for the diameter | Õ(D² + D/ε⁵), and every eccentricity |
 
 **Where the improvement comes from.** The algorithm of [1] computes exact distance labels of Õ(D) words, in Õ(D³) rounds, to obtain an exact shortest path tree and exact distances on both sides of each separator, and its shortcuts carry these labels. Here every distance is approximate, from the (1 + δ)-approximate shortest paths of [2] in Õ(D/δ²) rounds. Two facts make approximate values enough.
 - The separators are paths of an approximate shortest path tree T, so their total length is O(Δ log² n), where Δ is the eccentricity of the root. Portals spaced ρ apart along them are Õ(1/ε) many. No shortest path property of the separators is used, only this length bound and the fact that the values of a vertex change by at most the length walked along the separator.
@@ -24,7 +24,7 @@ The term D² is the cost of the recursive decomposition of [1, Section 6] on a s
 
 Each tool runs in all bags of one depth of the decomposition at once, by the graph Ĝ of [1, Lemma 6.1]: it is planar, has hop diameter O(D), maps the bags of one depth to node-disjoint subgraphs, and is simulated on G with a factor 2.
 
-- **(T1) Approximate shortest paths** [2], in the form of [3, Theorem 5 and Corollary 6]. For node-disjoint connected subgraphs of a planar network and at most ℓ source sets in each, a deterministic algorithm computes, in Õ(ℓ·δ⁻²·D) rounds, for each source set a forest inside its subgraph in which every vertex learns a value between its distance from the set and 1 + δ times it. A source y with an offset a is modelled by a pendant vertex at y with an edge of length a, simulated by y. This keeps the network planar and raises the hop diameter by one.
+- **(T1) Approximate shortest paths** [2], in the form of [3, Theorem 5 and Corollary 6]. For node-disjoint connected subgraphs of a planar network and at most ℓ source sets in each, an algorithm computes with high probability, in Õ(ℓ·δ⁻²·D) rounds, for each source set a forest inside its subgraph in which every vertex learns a value between its distance from the set and 1 + δ times it. A source y with an offset a is modelled by a pendant vertex at y with an edge of length a, simulated by y. This keeps the network planar and raises the hop diameter by one.
 - **(T2) Aggregation and tree operations** [3, Theorem 3 and Lemma 4], from [4]. For disjoint connected parts, one aggregation (sum, minimum or maximum) per part takes Õ(D) rounds with high probability. On a forest with known roots, ancestor and subtree sums for an associative operation also take Õ(D) rounds. So k words are broadcast in every part in Õ(kD) rounds.
 - **(T3) Decomposition** [1, Definition 4.1, Section 6 and Appendix B.2], computed on a given spanning tree T in Õ(D²) rounds with high probability. The separator algorithm of [5] runs on the given tree, whatever its depth. It is a tree of bags of height O(log n), with root bag V, such that:
   - G[X] is connected, and the child bags of a non-leaf X cover G[X] (every edge of G[X] lies in some G[Y] for a child Y);
@@ -36,7 +36,7 @@ Each tool runs in all bags of one depth of the decomposition at once, by the gra
 
 ## 2. Setup
 
-Fix a vertex r and δ ∈ (0, 1] as in Section 6. By (T1), T is a spanning tree with root r in which the tree path from r to v has length ℓ(v) ≤ (1 + δ)·d(r, v). Every vertex learns ℓ(v) by ancestor sums. Let Δ_r = ecc(r) and Δ̃ = max ℓ, found by one convergecast. Then Δ_r ≤ Δ̃ ≤ 2Δ_r, and
+Fix a vertex r. By (T1) with accuracy 1, T is a spanning tree with root r in which the tree path from r to v has length ℓ(v) ≤ 2·d(r, v). Every vertex learns ℓ(v) by ancestor sums. Let Δ_r = ecc(r) and Δ̃ = max ℓ, found by one convergecast. Then Δ_r ≤ Δ̃ ≤ 2Δ_r, and
 
     ecc(u) ≥ diam/2 ≥ Δ_r/2 ≥ Δ̃/4   for every u.
 
@@ -59,13 +59,13 @@ The proof is the one of Fact 0 in [`DIAMETER.md`](../exact-shortest-paths-and-fl
 
 **Walk and corners.** Since P_X is a tree, its complement in the plane is one open region, bounded by a closed walk around P_X of length L_X = 2w(P_X) ≤ 2κΔ̃. The walk passes one corner per step. A corner (an *occurrence* o, at the vertex x(o)) is the angle at a vertex x of P_X between two edges of P_X that are consecutive around x, or the full angle at a vertex of degree 1. An edge of G outside P_X at x lies in exactly one corner of x. walk(o, o′) is the distance along the closed walk, in either direction.
 
-**Portals.** Let ρ > 0 be as in Section 6. The portal vertices Π_X are:
+**Portals.** Let ρ > 0 be as in Section 6. The portal vertices Π_X are those of Π_A for the parent A (none at the root), together with:
 - (i) r, and every x ∈ P_X with ⌊ℓ(x)/ρ⌋ > ⌊ℓ(p)/ρ⌋ for its parent p in T;
 - (ii) every vertex of P_X whose degree in P_X is not 2;
-- (iii) for every bag A on the path from the root to X, every vertex of P_X ∩ A whose parent in T lies outside A;
+- (iii) for every bag A on the path from the root to X, X included, every vertex of P_X ∩ A whose parent in T lies outside A;
 - (iv) for a leaf X, all vertices of X°.
 
-So Π_A ⊆ Π_X for the parent A. Every tree path from r has at most Δ̃/ρ + 1 vertices of type (i), and P_X is the union of κ such paths, so |Π_X ∖ X°| ≤ κ(Δ̃/ρ + 3) + O(H log n). The *portal occurrences* are the corners of portal vertices. Their number is m_X ≤ 2|Π_X| + 2κ, since the degrees in P_X sum to less than twice its number of vertices plus twice its leaves.
+So Π_A ⊆ Π_X for the parent A. Every tree path from r has at most Δ̃/ρ + 1 vertices of type (i), P_X is the union of κ such paths, and P_X ⊇ P_A, so |Π_X ∖ X°| ≤ κ(Δ̃/ρ + 3) + O(Hκ + H log n). The *portal occurrences* are the corners of portal vertices. Their number is m_X ≤ 2|Π_X| + 2κ, since the degrees in P_X sum to less than twice its number of vertices plus twice its leaves.
 
 **Lemma B (portal above).** Let o be a corner at x ∈ P_X ∩ X. Walking from o along the walk towards r, on the side of o, reaches a portal occurrence p(o) at a vertex p(x) ∈ X ∩ Π_X after length ℓ(x) − ℓ(p(x)) < ρ, through vertices of degree 2 only.
 
@@ -77,7 +77,7 @@ So Π_A ⊆ Π_X for the parent A. Every tree path from r has at most Δ̃/ρ + 
 
 ## 3. Values on one bag
 
-Let X be a non-leaf bag and I_X = X ∖ P_X. Then I_X ⊆ X° ∖ S_X. As in Section 3 of the unweighted note, W′_X has the vertices of I_X, the edges of G between them, and for every edge from y ∈ I_X to x ∈ P_X an edge from y to the occurrence of its corner. The graph W″_X adds a cycle with one node ō per occurrence of the walk, in walk order, with edges in both directions between consecutive nodes of the length of the edge of P_X passed, and an arc from o to ō of length 0. Let f_v(o) be the distance from v to o in W′_X and
+Let X be a non-leaf bag and I_X = X ∖ P_X. Then I_X ⊆ X° ∖ S_X. As in Section 3 of the unweighted note, W′_X has the vertices of I_X, the edges of G between them, and for every edge from y ∈ I_X to x ∈ P_X an arc from y to the occurrence of its corner, so occurrences are sinks. The graph W″_X adds a cycle with one node ō per occurrence of the walk, in walk order, with edges in both directions between consecutive nodes of the length of the edge of P_X passed, and an arc from o to ō of length 0. Let f_v(o) be the distance from v to o in W′_X and
 
     τ_v(o) = min_{o′} f_v(o′) + walk(o′, o) = dist from v to ō in W″_X.
 
@@ -90,7 +90,7 @@ W″_X is a directed plane graph in a closed disc with the cycle as its boundary
 
     d(u, v) = min { d(u, x(o)) + τ_v(o) : o a corner with x(o) ∈ X }.
 
-*Proof.* Each term is at least d(u, v) by (F1). A shortest path π from u to v meets S_X ⊆ P_X, since otherwise it lies in the child of u by Fact 0. Let b be its last vertex on P_X. The part from b to v has no vertex on P_X before b, so by Fact 0 it lies in G[X], and its vertices other than b lie in I_X. It is a path in W′_X from v to the occurrence o of the corner that holds its last edge. Since b ∈ X, the term at o is at most d(u, b) + d(b, v). ∎
+*Proof.* Each term is at least d(u, v) by (F1). A shortest path π from u to v meets S_X ⊆ P_X, and so P_X, since otherwise it lies in the child of u by Fact 0. Let b be its last vertex on P_X. The part from b to v has no vertex on P_X before b, so by Fact 0 it lies in G[X], and its vertices other than b lie in I_X. It is a path in W′_X from v to the occurrence o of the corner that holds its last edge. Since b ∈ X, the term at o is at most d(u, b) + d(b, v). ∎
 
 **Lemma 2 (single crossing) and Lemma 3 (count)** are Lemmas 2 to 4 of [`APPROX_DIAMETER.md`](../exact-shortest-paths-and-flows-on-planar-graphs/notes/APPROX_DIAMETER.md), whose proofs do not use unit lengths: for u, v ∈ I_X the sequence of τ_u − τ_v over the portal occurrences ô₁, …, ô_m, in walk order from a fixed first one, minus its value at ô₁, changes sign at most once. Let g_v(i) = τ_v(ô_i) − τ_v(ô₁), so |g_v(i)| ≤ L_X/2 by (F2), and let r_v(i) = ⌊g_v(i)/ρ⌋, with Y ≤ L_X/ρ + 2 values. Then the vectors r_v, v ∈ I_X, take at most 1 + N + N(N − 1)/2 values, with N = mY.
 
@@ -127,12 +127,12 @@ In each case the sum is at most d(v, c) + 2ρ + η + err_A. ∎
 
 *Proof.* Two centres are more than 2k₀ apart in the maximum norm. Two vertices with equal r have r̂ within 2k₀. So the centres have distinct vectors r, and Lemma 3 bounds their number. ∎
 
-**Tokens.** For each centre C with vector R_C, compute by aggregations over X the largest offset τ̂_v(1) among the vertices assigned to C, the child of a vertex that attains it, and the largest offset among assigned vertices in another child. All of it, with the vectors R_C, is broadcast in X.
+**Tokens.** For each centre C with vector R_C, compute by aggregations over X (on the image of X in Ĝ, since I_X need not be connected) the largest offset τ̂_v(1) among the vertices assigned to C, the child of a vertex that attains it, and the largest offset among assigned vertices in another child. All of it, with the vectors R_C, is broadcast in X.
 
 For u and a bag X on its chain, let E_X(u) be the maximum of:
 - (a) e_u(c) for c ∈ Π_X;
 - (b) if X is no leaf and u ∈ P_X: max_{v ∈ X°} e_v(p(u)), one aggregation per portal;
-- (c) if X is no leaf and u ∈ I_X: for each centre C, val(u, C) = min_i e_u(x(ô_i)) + w + ρ·R_C(i), where w is the largest offset of the token in a child other than that of u.
+- (c) if X is no leaf and u ∈ I_X: for each centre C, val(u, C) = min_i e_u(x(ô_i)) + w + ρ·R_C(i), where w is the largest offset of the token in a child other than that of u; a centre with no assigned vertex outside the child of u is skipped.
 
 Let E′(u) = max over the chain, and Ẽ(u) = E′(u) + η + (2k₀ + 1)ρ. All of this is local.
 
@@ -150,12 +150,12 @@ Let E′(u) = max over the chain, and Ẽ(u) = E′(u) + η + (2k₀ + 1)ρ. All
 
 ## 6. Parameters and rounds
 
-Let ρ = εΔ̃/(176H) and δ = ρ/(4κΔ̃) = ε/(704κH). Then τ_max + ρ ≤ 4κΔ̃, so η ≤ 3ρ, k₀ ≤ 7, 4δΔ̃ ≤ ρ/κ ≤ ρ, and err ≤ H(2ρ + 3ρ + ρ) + ρ ≤ 7Hρ. By Lemma 5,
+Here H and κ stand for the a-priori bounds O(log n) on the height and O(log² n) on the number of ends, known to every vertex. Let ρ = εΔ̃/(176H) and δ = ρ/(4κΔ̃) = ε/(704κH). Then τ_max + ρ ≤ 4κΔ̃, so η ≤ 3ρ, k₀ ≤ 7, 4δΔ̃ ≤ ρ/κ ≤ ρ, and err ≤ H(2ρ + 3ρ + ρ) + ρ ≤ 7Hρ. By Lemma 5,
 
     ecc(u) ≤ Ẽ(u) ≤ ecc(u) + (4k₀ + 3)ρ + 2η + err ≤ ecc(u) + 44Hρ = ecc(u) + εΔ̃/4 ≤ (1 + ε)·ecc(u).
 
 Here m_X = Õ(1/ε) and Y = Õ(1/ε), so N = Õ(1/ε²) and there are Õ(1/ε⁴) centres. The rounds, with all bags of one depth in parallel and O(log n) depths:
-- the tree T: Õ(D/δ²) = Õ(D/ε²);
+- the tree T: Õ(D);
 - the decomposition (T3): Õ(D²);
 - Lemma D: Õ(D/ε);
 - Lemma C: Õ(m_X·D/δ²) = Õ(D/ε³);

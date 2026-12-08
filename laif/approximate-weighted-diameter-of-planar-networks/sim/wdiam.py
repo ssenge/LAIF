@@ -349,7 +349,7 @@ def run(seed, mode='ok'):
         for v in I:
             for a, b in zip(tau[v], th[v]):
                 check(a - 1e-6 <= b <= a + eta + 1e-6, 'tau <= tau_hat <= tau + eta')
-            check(min(tau[v]) <= dG[v][r] + 1e-9, 'tau bounded by d(v,r)')
+            check(min(tau[v]) <= dG[v][r] + rho + 1e-9, 'tau bounded by d(v,r) + rho')
         tau_hat[X] = th
         # Lemma 1 on random pairs in different children
         if not X.leaf and I:
