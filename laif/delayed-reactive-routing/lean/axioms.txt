@@ -1,0 +1,5 @@
+'StaleRouting.cycle_length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.cycle_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.cycle_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.ratio_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
