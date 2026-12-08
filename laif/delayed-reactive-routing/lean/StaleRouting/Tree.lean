@@ -12,7 +12,9 @@ edges have capacity `b ^ (h - l - 1) ν`. Per node, the total queue lies between
 * `tree_lower`, `tree_upper`: summed over the `h` levels, `h b ^ h (b - 1) / 2` and `h b ^ (h + 1)`.
 * `tree_below_flat`: for `b = 2` and `h ≥ 5` the upper bound `2 h` of the hierarchy is below the lower bound
   `(2 ^ h - 1) / 2` of the flat split (Theorem 5 with `m = 2 ^ h`).
-* `deficit_step`: the conservation step that keeps the inflow deficit of every node finite.
+* `split_share`: for a split with `k` outgoing edges of capacity `c / k` each (Theorem 12), the per-node bounds
+  `k (k - 1) (c / k) / 2` and `k ^ 2 (c / k)` equal `(k - 1) c / 2` and `k c`.
+* `deficit_step`: the arithmetic step of the deficit bound (the conservation identity itself is not formalized).
 -/
 
 namespace StaleRouting
@@ -49,10 +51,14 @@ theorem tree_below_flat (h : ℕ) (hh : 5 ≤ h) : (2 : ℝ) * h < ((2 : ℝ) ^ 
   have := key k
   push_cast; linarith
 
-/-- Conservation at a node: the outflow deficit of its edges equals the inflow deficit plus the growth of its total
-queue, so over `[0, t]` it is at most the inflow deficit plus the bound on the queue. -/
+/-- Arithmetic step of the deficit bound at a node: if the outflow deficit equals the inflow deficit plus the growth
+`Qt - Q0` of the total queue, and `Qt ≤ Qmax`, `Q0 ≥ 0`, then it is at most the inflow deficit plus `Qmax`. -/
 theorem deficit_step (inDef Qt Q0 Qmax : ℝ) (hQ : Qt ≤ Qmax) (h0 : 0 ≤ Q0) :
     inDef + (Qt - Q0) ≤ inDef + Qmax := by linarith
+
+theorem split_share (k c : ℝ) (hk : 0 < k) :
+    k * (k - 1) * (c / k) / 2 = (k - 1) * c / 2 ∧ k ^ 2 * (c / k) = k * c := by
+  constructor <;> field_simp <;> ring
 
 /-- The bounds are not vacuous: for `b = 2`, `h = 3` the lower total is `12` and the upper total is `48`. -/
 theorem tree_nonvacuous :

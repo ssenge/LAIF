@@ -31,3 +31,4 @@ import StaleRouting.Tree
 #print axioms StaleRouting.tree_below_flat
 #print axioms StaleRouting.deficit_step
 #print axioms StaleRouting.tree_nonvacuous
+#print axioms StaleRouting.split_share

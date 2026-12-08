@@ -27,3 +27,4 @@
 'StaleRouting.tree_below_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.deficit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.tree_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.split_share' depends on axioms: [propext, Classical.choice, Quot.sound]
