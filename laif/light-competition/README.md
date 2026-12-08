@@ -39,6 +39,7 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
 | Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other, and the community with species $k$ replaced by them has a positive equilibrium, for every small $\varepsilon > 0$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; stability of the split community is numerical |
+| Theorem 6 | Forest model of [1] (patches reset by disturbance, one cohort per patch, seed set proportional to crown area while in the canopy) with periodic or random disturbance: per-capita growth is $F\,K(u)\int q(s - u)\,\Phi(B(e^s))\,ds$ with a nonincreasing bounded light response $\Phi$. Theorem 1, the bound of Theorem 2 (with $T^\gamma$ replaced by $\Phi(0)$) and Theorem 5 with its coexistence part hold for every such $\Phi$ | Claim; numerical checks for periodic and exponential disturbance |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -169,6 +170,30 @@ $x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilo
 growth, two arbitrarily similar types invade each other, and in this example the split gives a stable community of
 four species.
 
+### Theorem 6
+
+In the forest model of [1], disturbance kills all trees of a patch and the surviving seeds and juveniles germinate
+together, so each patch holds one cohort. Heights keep their order, a plant of rank $\rho$ is in the canopy until
+$B(\rho)\,t^\gamma$ reaches one, and while in the canopy it sets seed at a rate proportional to its crown area
+$k(\omega t)^\gamma$. If the patch is disturbed at age $\tau$, the plant sets
+$f k\omega^\gamma \min\{\tau, B(\rho)^{-1/\gamma}\}^{\gamma + 1}/(\gamma + 1)$ seeds. Averaging over the patch lifetime,
+and over any seed survival or initial density factor that acts on all species alike, gives
+$\lambda(u) = F\,K(u)\int q(s - u)\,\Phi(B(e^s))\,ds$. For periodic ($\tau = t_0$) or random disturbance,
+$\Phi(b) = \mathbb E\,[\min\{\tau, b^{-1/\gamma}\}^{\gamma + 1}]/(\gamma + 1)$. In general $\Phi$ is an average of
+nonincreasing functions of $b$, bounded by $\Phi(0) = \mathbb E[\tau^{\gamma + 1}]/(\gamma + 1)$.
+
+The proofs above use only these properties of the light response:
+- Theorem 1 uses boundedness.
+- Theorem 2 uses the bound $|E| \le \Phi(0)$, so its constant $J_{\max}$ becomes $\mathbb E[\omega^\gamma]\,\Phi(0)$.
+- Theorem 5 uses $\Phi' \le 0$, with $\Phi' < 0$ where the canopy closes before the patch is disturbed, and twice
+  differentiable growth rates. A kink of $\Phi$, as at $b = t_0^{-\gamma}$ for periodic disturbance, is crossed
+  transversally because $B$ is strictly decreasing, and the Gaussian average keeps the growth rates twice
+  differentiable. In step 2 the weight $\Phi'(B) \le 0$ again cannot add sign changes. Equality of all counts forces
+  $h$ to be nonzero on every sign interval of $B'$, so step 3 is unchanged.
+
+Hence, with lognormal growth variation under periodic or random disturbance, every singular point of every
+equilibrium community admits pairs of arbitrarily similar types that invade each other and coexist.
+
 ## Scripts
 
 `sim/check_finite.py` (fixed seeds, asserts):
@@ -191,6 +216,11 @@ and mean one, at $(\sigma, F) = (0.2, 20), (0.4, 4), (0.8, 8)$.
 (one species: $1.4788$ against $1.4790$; four species: $0.0505$ against $0.0502$). `sim/triple.py` (asserts) builds
 the four-species example: positive densities, residual below $10^{-10}$, spectral radius below one for every
 $\varepsilon$.
+
+`sim/forest.py` (asserts): forest model with periodic disturbance ($t_0 = 1$) and exponential disturbance (mean 1),
+$\sigma = 0.2, 0.4, 0.8$: the singular strategy, $s_{xx} + s_{yy} > 0$ by finite differences and by the formula of
+Theorem 5 (agreement to within $10^{-2}$ relative), and stable coexistence of $x^* \pm \varepsilon$ for
+$\varepsilon/\tau = 0.1, 0.05, 0.02$.
 
 `sim/check_similarity.py` (asserts): the closed form of $s_{xx} + s_{yy}$ against finite differences of the full model
 (relative difference below $2 \cdot 10^{-3}$), $G > 0$ on a grid in $[-8, 100]$ at 60 digits, and the convexity
@@ -219,7 +249,7 @@ certificate on $[-1, 0]$.
 
 Not formalized: Lemma 1, the analyticity of $J$, Jensen's formula and the growth estimate in Theorem 2, and the
 perturbation argument of Theorem 3, the reduction of $s_{xx} + s_{yy}$ to $G$, the properties of the normal law used in
-Theorem 4 (convexity of the hazard, the tail limits) and its coexistence step.
+Theorem 4 (convexity of the hazard, the tail limits) and its coexistence step, Theorems 5 and 6.
 
 ## Related work
 
