@@ -13,6 +13,10 @@ difference `g` rises at rate at least `(u - ν) / ν` for `Δ` time units after 
 * `ratio_bound`: with mean travel time at least `τ + a - b` and optimum at most `τ + d`, the ratio is at least
   `1 + (a - b - d) / (τ + d)`.
 * `cycle_nonvacuous`: the hypotheses hold for `ν = 1`, `u = 2`, `Δ = 1`.
+* `orbit_map_fixed`, `orbit_map_continuous`: the zero-state map `x ↦ a (x + a Δ) / u` below `ν Δ` and
+  `x ↦ x - (ν - a) Δ` above it (with `u = ν + a`) agree at `ν Δ` and fix `x* = a² Δ / ν`.
+* `orbit_mean_wait`: on the limit orbit the integral of `Q` over a half-cycle of length `u Δ / ν`, divided by that
+  length and by `u`, is `u a Δ / (2 ν²)`.
 * `ratio_bound_nonvacuous`: the hypotheses of `ratio_bound` hold with `a - b - d ≥ 0`, so its first alternative
   has content.
 -/
@@ -64,6 +68,36 @@ theorem cycle_nonvacuous :
     ∃ u ν Δ P L : ℝ, 0 < ν ∧ ν < u ∧ 0 < Δ ∧ (u - ν) * Δ / ν ≤ P ∧ P ≤ u * Δ / ν ∧
       L = Δ + P * ν / (u - ν) ∧ L = Δ * (2 * u - ν) / (u - ν) :=
   ⟨2, 1, 1, 2, 3, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+theorem orbit_map_fixed (a ν Δ : ℝ) (hν : 0 < ν) (ha : 0 < a) :
+    a * (a ^ 2 * Δ / ν + a * Δ) / (ν + a) = a ^ 2 * Δ / ν := by
+  have h1 : ν + a ≠ 0 := by positivity
+  have h2 : ν ≠ 0 := hν.ne'
+  field_simp; ring
+
+theorem orbit_map_continuous (a ν Δ : ℝ) (hν : 0 < ν) (ha : 0 < a) :
+    a * (ν * Δ + a * Δ) / (ν + a) = ν * Δ - (ν - a) * Δ := by
+  have h1 : ν + a ≠ 0 := by positivity
+  field_simp; ring
+
+/-- The limit orbit: at a zero both queues equal `x = a² Δ / ν`. During the rise (length `Δ`) the chosen queue
+grows at rate `a` and the other drains at rate `ν` until it is empty at time `x / ν < Δ`; during the fall (length
+`s = a Δ / ν`) the queues move at rates `-ν` and `a`. The three pieces of the integral of `Q` sum to
+`a Δ² (ν + a)³ / (2 ν³)`, and dividing by the half-cycle length `(ν + a) Δ / ν` and by `u = ν + a` gives the mean
+waiting time. -/
+theorem orbit_mean_wait (a ν Δ : ℝ) (hν : 0 < ν) (ha : 0 < a) (hΔ : 0 < Δ) :
+    let x := a ^ 2 * Δ / ν
+    let s := a * Δ / ν
+    let I1 := 2 * x ^ 2 / ν + (a - ν) * x ^ 2 / (2 * ν ^ 2)
+    let I2 := x * (Δ - x / ν) + a * (Δ ^ 2 - x ^ 2 / ν ^ 2) / 2
+    let I3 := (x + a * Δ) * s + (a - ν) * s ^ 2 / 2
+    (I1 + I2 + I3) / ((ν + a) * Δ / ν) / (ν + a) = (ν + a) * a * Δ / (2 * ν ^ 2) := by
+  intro x s I1 I2 I3
+  have h1 : ν + a ≠ 0 := by positivity
+  have h2 : ν ≠ 0 := hν.ne'
+  have h3 : Δ ≠ 0 := hΔ.ne'
+  simp only [x, s, I1, I2, I3]
+  field_simp; ring
 
 /-- The hypotheses of `ratio_bound` hold with `a - b - d ≥ 0`: `τ = 1`, `a = 1`, `b = d = 0`, `m = 2`, `o = 1`,
 where the bound `1 + 1 ≤ 2` is attained. -/

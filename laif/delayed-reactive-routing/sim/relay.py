@@ -25,7 +25,7 @@ def run(tau, delta, nu, u, D, T):
     zeros = []; route = 0           # g(-D .. 0) = -delta < 0: link 1 (index 0)
     switches = []                   # switch times still to come (zero + D)
     intQ = F(0); maxQ = F(0); intabsg = []  # per-cycle integrals of |g|
-    Qprev = F(0); mono = True
+    Qprev = F(0); mono = True; zq = []
     cyc_int = F(0)
     while t < T:
         # rates under current route
@@ -58,12 +58,12 @@ def run(tau, delta, nu, u, D, T):
         Qprev = q[0] + q[1]
         if g() == 0 and gr != 0 and (not zeros or zeros[-1] != t):
             if zeros: intabsg.append((zeros[-1], t, cyc_int))
-            zeros.append(t); switches.append(t + D); cyc_int = F(0)
+            zeros.append(t); zq.append(min(q)); switches.append(t + D); cyc_int = F(0)
             want = 0 if gr > 0 else 1     # g rising means routing to link 1 at the zero
             assert route == want
         if switches and switches[0] == t:
             switches.pop(0); route = 1 - route
-    return zeros, intabsg, intQ, maxQ, mono, q[0] + q[1]
+    return zeros, intabsg, intQ, maxQ, mono, q[0] + q[1], zq
 
 
 if __name__ == "__main__":
@@ -76,7 +76,7 @@ if __name__ == "__main__":
         T = 30 * cyc
         if rng.random() < 0.3: u = 2 * nu
         cyc = D * (2 * u - nu) / (u - nu); T = 30 * cyc
-        zeros, ints, intQ, maxQ, mono, QT = run(tau, delta, nu, u, D, T)
+        zeros, ints, intQ, maxQ, mono, QT, _ = run(tau, delta, nu, u, D, T)
         if u == 2 * nu:                                                              # (5)
             assert mono and 2 * nu * D - nu * delta - 2 * nu * D / 10 <= QT <= 2 * nu * D + nu * delta, (QT, D)
             full += 1

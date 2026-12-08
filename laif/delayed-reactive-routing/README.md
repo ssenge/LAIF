@@ -6,11 +6,14 @@ Posted 2026-12-08.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6]; to our knowledge no exact gap to the system optimum | At full load u = 2ν the mean travel time exceeds the optimum by Δ in the limit, so the ratio tends to 1 + Δ/τ; for ν < u ≤ 2ν the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ. With current travel times the same rule is optimal up to an arbitrarily small term | Claim; exact simulation; the cycle arithmetic in Lean |
+| Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6]; to our knowledge no exact gap to the system optimum | The mean travel time exceeds the optimum by u(u − ν)Δ / (2ν²) in the limit, which is Δ at full load u = 2ν, so the ratio tends to 1 + u(u − ν)Δ / (2ν²τ); for every horizon the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ. With current travel times the same rule is optimal up to an arbitrarily small term | Claim; exact simulation; the cycle arithmetic in Lean |
+| The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum is at least (m − 1)Δ/2 in the limit, so the ratio is at least 1 + (m − 1)Δ/(2τ): the loss grows linearly with the number of routes | Claim; exact simulation; the counting step in Lean |
 
 In words: when route choice reacts to travel times that are Δ old, the inflow swings from one link to the other,
-and queues of order uΔ build and drain in every swing. At full load each particle loses Δ on average, while the
-system optimum loses almost nothing. So the ratio to central routing grows without bound as Δ/τ grows.
+and queues of order uΔ build and drain in every swing. Each particle loses u(u − ν)Δ / (2ν²) on average, Δ at full
+load, while the system optimum loses almost nothing. So the ratio to central routing grows without bound as Δ/τ grows.
+With m parallel routes at full load the loss is at least (m − 1)Δ/2, so more alternatives make delayed reactive
+routing worse, not better.
 
 ## Model
 
@@ -29,6 +32,11 @@ g(θ − Δ) < 0 and link 2 if g(θ − Δ) > 0, as with a routing table of trav
 current travel times (Δ = 0) the rule is the instantaneous equilibrium: it sends the inflow to the faster link
 and splits it at ties so that equal travel times stay equal. If queues sit at the exits instead and the rule reads
 the current queues, these readings are about τ_e old, and the effective delay is Δ + τ_e.
+
+**Several links (Theorem 5).** Links e = 1, ..., m from s to t with the same free-flow time τ and capacity ν, the
+same point queues, and inflow u = mν. The routing table A(t) holds a link with the smallest queue at time t; it
+changes only when another link has a strictly smaller queue, and then to the cheapest link with the lowest index.
+All particles entering at θ take the link A(θ − Δ). Before time 0 the network is empty and A is link 1.
 
 **Measure.** m_T is the mean travel time of the particles that enter during [0, T]. The dynamic system optimum
 minimizes this mean over all flows over time with the same inflow; OPT_T denotes its value. Every particle needs
@@ -52,6 +60,20 @@ with ε_T, ε'_T → 0 as T → ∞, uniformly in δ ≤ 1. So liminf m_T / OPT_
 and limsup m_T / OPT_T ≤ 1 + (Δ + O(δ))/τ.
 
 **Proposition 3 (current travel times).** With Δ = 0 the rule has m_T ≤ τ + δ.
+
+**Theorem 4 (exact limit, any load).** Let ν < u ≤ 2ν. Then
+
+  lim_{δ→0} lim_{T→∞} (m_T − τ) = u(u − ν)Δ / (2ν²),
+
+and the ratio m_T / OPT_T tends to 1 + u(u − ν)Δ / (2ν²τ) in the same limit. On the limit cycle both queues equal
+(u − ν)²Δ/ν at every zero of g, and the inflow switches links every uΔ/ν time units.
+
+**Theorem 5 (m links, full load).** In the model with several links, the total queue Q never decreases, and
+
+  liminf_{T→∞} (m_T − τ) ≥ (m − 1)Δ/2,  OPT_T = τ,
+
+so liminf m_T / OPT_T ≥ 1 + (m − 1)Δ/(2τ). In the exact simulations Q tends to (m − 1)(m + 2)νΔ/2, a mean
+waiting time of (m − 1)(m + 2)Δ/(2m), for 2 ≤ m ≤ 8.
 
 So for every Δ > 0, for fixed u/ν, the excess of delayed reactive routing over the system optimum is Θ(Δ), and
 the ratio is unbounded over instances with Δ/τ → ∞. With current travel times the same rule is optimal up to δ.
@@ -91,6 +113,43 @@ the waiting-time accounting of Theorem 1, and the partial cycles at both ends ch
 bound. The first zero comes at t_1 = νδ/(u − ν), so ε_T does not depend on δ ≤ 1. The upper bound follows from
 Q ≤ uΔ + νδ and the same accounting. `ratio_bound` turns the bounds into the ratios.
 
+**Theorem 4.** Let a = u − ν and write y_k for the smaller queue at the zero t_k; at a zero, d = νδ, so the
+queues are y_k and y_k + νδ. Take δ = 0 first. If y_k < νΔ, the queue without inflow empties during the rise, the
+switch finds the queues at y_k + aΔ and 0, and both then move at rates −ν and a until they meet after
+(y_k + aΔ)/u, at y_{k+1} = a(y_k + aΔ)/u. If y_k ≥ νΔ, both queues stay positive, the fall takes Δ, and
+y_{k+1} = y_k − (ν − a)Δ. The two pieces agree at νΔ (`orbit_map_continuous`), the second decreases y by the fixed
+amount (2ν − u)Δ > 0 for u < 2ν, and the first is a contraction with factor a/u < 1 and fixed point
+x* = a²Δ/ν < νΔ (`orbit_map_fixed`). So y_k → x*, and the half-cycles tend to length Δ + aΔ/ν = uΔ/ν. On this
+cycle Q is piecewise linear: 2x* + (a − ν)θ until the queue without inflow empties at x*/ν, then x* + aθ until Δ,
+then x* + aΔ + (a − ν)θ during the fall. Its average over the half-cycle, divided by u, is u a Δ / (2ν²)
+(`orbit_mean_wait`), and by the waiting-time accounting of Theorem 1 this is the limit of m_T − τ (the free-flow
+time τ + δ of link 2 adds O(δ)). For δ > 0 the two half-cycle maps differ from the map above by O(νδ) in their
+constant terms, so the sequence y_k ends within O(δ) of x* and the cycle average within O(δ) of the value above;
+letting δ → 0 gives the theorem. For u = 2ν the value is Δ, as in Theorem 1.
+
+**Theorem 5.** Here OPT_T = τ, since rate ν on every link creates no queue. Write C(θ) = A(θ − Δ) for the link
+that receives the inflow.
+
+*Q never decreases.* The link C grows at rate (m − 1)ν, every other link with a positive queue shrinks at rate ν,
+and an empty link that receives no inflow stays empty. So Q' = ν times the number of empty links other than C.
+
+*Every holding lasts at least Δ.* A holding of A is a maximal interval on which A is constant. A is always a
+cheapest link. Suppose A switches from c to k at time s and the holding of c lasted at least Δ. Then C = c on
+[s, s + Δ), so every link other than c receives no inflow there, and its queue is max(0, q(s) − ν(θ − s)). Since
+q_k(s) ≤ q_j(s) for all j, no such j becomes strictly cheaper than k, and c, which grows, does not either. So A = k
+on [s, s + Δ], and the holding of k lasts at least Δ. The first holding (link 1, before time 0) is unbounded, so by
+induction every holding of A lasts at least Δ, and so does every holding of C, which is the same sequence shifted
+by Δ.
+
+*Counting.* Let s be a time at which C switches to a link c, and for each of the other m − 1 links j let b_j be
+the first time after s at which C = j. These are starts of holdings of C after the one of c, for different links,
+so the i-th smallest of them is at least s + iΔ (`start_le`). During [s, b_j) link j receives no inflow and is
+empty for (b_j − s − q_j(s)/ν)^+ time units, each of which raises Q at rate at least ν. So the limit of Q is at
+least the sum over j of q_j(s) + ν(b_j − s − q_j(s)/ν)^+ ≥ ν(b_j − s) (`link_contrib`), which is at least
+νΔ(1 + 2 + ... + (m − 1)) = m(m − 1)νΔ/2 (`deadline_sum`). If some b_j is infinite, Q is unbounded. By the
+waiting-time accounting of Theorem 1, the mean waiting time of the particles entering in [0, T] is at least the
+average of Q over [0, T] divided by u = mν, which tends to at least (m − 1)Δ/2.
+
 **Proposition 3.** With Δ = 0 the rule sends all particles to link 1 until q_1 = δν. From then on it keeps
 c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no particle needs more than τ + δ.
 
@@ -105,30 +164,45 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   - the lower bound of Theorem 2 for the lower estimate τ + (integral of Q over [0, T])/(uT) of the mean travel
     time, with the end cycles charged explicitly;
   - for u = 2ν, that Q never decreases and ends within the range of Theorem 1.
+- `sim/orbit.py` runs 60 random instances with ν < u < 2ν and δ = 10^{−4} for 80 half-cycles and asserts that the
+  smaller queue at the late zeros of g is within 2% of x* = (u − ν)²Δ/ν, that the late half-cycles have length
+  within 2% of uΔ/ν, and that the average of Q/u over the second half of the run is within 3% of
+  u(u − ν)Δ/(2ν²). The largest observed errors are 2.2% (x*, for small u − ν where δ matters) and below 10^{−5}
+  (mean waiting time).
+- `sim/mlinks.py` runs the rule of Theorem 5 exactly for 40 random instances with 2 ≤ m ≤ 8, each for 60mΔ time
+  units, and asserts that Q never decreases, that every holding of C lasts at least Δ, that the final Q is at least
+  m(m − 1)νΔ/2, and that it is within 1% of (m − 1)(m + 2)νΔ/2.
+- `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of
+  Theorem 5; `deadline_sum_nonvacuous` shows that its hypotheses can hold with the bound attained.
 - `lean/StaleRouting/Relay.lean`:
   - `cycle_length_le` bounds the cycle length.
   - `cycle_average` is the arithmetic step from the integral over the rise to the per-cycle average.
   - `ratio_bound` turns bounds on m_T and OPT_T into a bound on the ratio.
+  - `orbit_map_fixed`, `orbit_map_continuous` and `orbit_mean_wait` are the algebra of Theorem 4: the fixed point
+    of the zero-state map, the agreement of its two pieces, and the average of Q on the limit cycle.
   - `cycle_nonvacuous` and `ratio_bound_nonvacuous` show that the hypotheses can hold, with the bounds attained.
   - `lean/axioms.txt`: all of them use only propext, Classical.choice and Quot.sound.
 
 ## Scope
 
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
-  argument of Theorem 1 and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument of
+  Theorem 5, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
-- The instances are two parallel links with equal capacities and inflow ν < u ≤ 2ν. The bounds hold on this
-  family and do not bound the ratio on other networks.
-- The lower bound of Theorem 2 is not tight in its constant. In the simulations the excess is close to Δ at
-  u = 2ν, as Theorem 1 states.
+- The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links at full
+  load. The bounds hold on these families and do not bound the ratio on other networks. Theorem 5 is a lower
+  bound; the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
+- Theorem 2 holds for every T and δ; Theorem 4 is a limit. The lower constant of Theorem 2 is not tight, and
+  Theorem 4 gives the exact value.
 - The rule sends all particles entering at the same time to one link, as a best response does. Rules that split
   the inflow smoothly, as in [1, 2, 6], or that average information over time, behave differently.
 
 ## Files
 
 - `README.md`: this page with the proofs.
-- `sim/relay.py`: the exact simulation (Python 3, standard library only).
-- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`: the exact simulations and the limit-cycle check (Python 3,
+  standard library only).
+- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 
