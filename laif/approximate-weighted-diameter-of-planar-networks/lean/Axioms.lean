@@ -1,5 +1,6 @@
 import WDiamCore
 import WDiamCount
+import WDiamLevels
 #print axioms WDiamCore.tauHat_bounds
 #print axioms WDiamCore.tauHat_bounds_nonvacuous
 #print axioms WDiamCore.card_centres_le
@@ -14,3 +15,7 @@ import WDiamCount
 #print axioms WDiamCount.card_levelSets_le
 #print axioms WDiamCount.card_levelSets_le_nonvacuous
 #print axioms WDiamCount.card_bound_needs_crossing
+#print axioms WDiamLevels.proper_of_card
+#print axioms WDiamLevels.weight_le_pow
+#print axioms WDiamLevels.depth_bound
+#print axioms WDiamLevels.depth_bound_nonvacuous

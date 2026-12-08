@@ -12,3 +12,7 @@
 'WDiamCount.card_levelSets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamCount.card_levelSets_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamCount.card_bound_needs_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.proper_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.weight_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamLevels.depth_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
