@@ -23,8 +23,9 @@ dissimilar by a finite amount, since an evolutionarily stable strategy emerges, 
 coexistence in its invasion plots never touch the diagonal. Theorem 4 shows that pairs of arbitrarily similar
 species coexist near that strategy, one on each side of it, for every amount of lognormal variation in the model
 above with seed set proportional to crown area; the region of coexistence is a cone with its tip on the diagonal.
-The scripts show the same for gamma variation. The law of the growth factor in [1] is specified in its appendix. Theorem 5 extends this to every singular point of a community of any size, while [1] conjectures that the limits to
-similarity stay positive in communities of more than two species. For each resident away from the singular strategy the limit to similarity is
+The scripts show the same for gamma variation. The law of the growth factor in [1] is specified in its appendix. Theorem 5 extends the mutual invasion of arbitrarily similar types to every singular point of a community of any
+size with lognormal growth, and one example splits a three-species community into four coexisting species, while
+[1] conjectures that the limits to similarity stay positive in communities of more than two species. For each resident away from the singular strategy the limit to similarity is
 positive, but it tends to zero as the resident approaches it, so no positive bound holds uniformly. Read as such a
 uniform bound, the two-species statement of [1] hints at a possible gap.
 
@@ -37,7 +38,7 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
-| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence a resident at a singular point can be replaced by two arbitrarily similar species that invade each other; under the power trade-off, a three-species community splits into four species, two of them arbitrarily similar, at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step |
+| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other for every small $\varepsilon$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; the four-species example is numerical |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -131,14 +132,16 @@ where $c_i$ are the density changes that keep every species at growth one, so $f
 For lognormal $\omega$ the kernel $q(s - y)$ is Gaussian and extended totally positive [5]. The proof counts sign
 changes.
 
-1. $\partial_s B'$ is a combination of the Gaussians $q(\cdot - x_i)$ and of $\partial_x q(\cdot - x_k)$. By the
-   Descartes rule for extended totally positive systems [5], its sign changes are at most those of the coefficient
-   sequence ordered by height, in which the pair at $x_k$ counts as $(-, +)$ because $m_k > 0$. That is at most $n$.
-   Since $B'(+\infty) = 0$, $B'$ has at most $n$ sign changes as well.
+1. $-\partial_s B' = \sum_i c_i\,q(\cdot - x_i) + m_k\,\partial_x q(\cdot - x_k)$, since $\partial_s G = -q$ and
+   $\partial_s q(s - x) = -\partial_x q(s - x)$. By the Descartes rule for extended totally positive systems [5], its
+   sign changes are at most those of the coefficient sequence ordered by height, in which the pair at $x_k$ counts as
+   $(-, +)$ whatever the sign of $c_k$, because $m_k > 0$ (approximate $\partial_x q$ by a difference quotient). That
+   is at most $n$. Since $B'(+\infty) = 0$, Rolle's theorem gives at most $n$ sign changes of $B'$, and $B'$ starts
+   with the sign with which $-\partial_s B'$ starts.
 2. $\phi' < 0$ where the canopy is closed and $\phi' = 0$ above, so $h$ has at most $n$ sign changes. The function
    $f$ has the $n$ zeros $x_i$, and the variation-diminishing property of the Gaussian kernel [5] bounds the zeros
-   of $f$, with multiplicity, by the sign changes of $h$. Hence all counts equal $n$, the zeros of $f$ are simple, and
-   $f$, $h$, $B'$ and the coefficient sequence share their sign arrangement.
+   of $f$, with multiplicity, by the sign changes of $h$. Hence all counts equal $n$, the zeros of $f$ are simple, $B'$ has the
+   sign arrangement of the coefficient sequence, and $h$ and $f$ have the opposite one, since $\phi' < 0$.
 3. The coefficient sequence then alternates, so if species $k$ is the $j$-th shortest, $B'$ starts with sign $(-1)^j$
    and $f$ starts with sign $-(-1)^j$. After the $j$ zeros up to $x_k$, $f$ is negative just above $x_k$, so
    $f'(x_k) < 0$ and $s_{xx} + s_{yy} > 0$.
@@ -151,9 +154,9 @@ $\sigma \in \{0.1, 0.2, 0.4, 0.8\}$, trade-off fitted to the community), and the
 all 233 of them whose linear system is well conditioned. The value is tiny when the light environment of species
 $k$ is set almost entirely by the others. Under $k = e^{-u}$ with $\sigma = 0.4$ and $F = 4$, the tallest species of
 the community $\{x, 0.2, -1.0\}$ is singular at $x^* = 1.27083$, where $s_{xx} + s_{yy} = 0.913$. Splitting it into
-$x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.1$ down to $0.01$. So limits
-to similarity are not positive in communities of more than two species either: near every singular point of every
-community, two arbitrarily similar species can take the place of one.
+$x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.1$ down to $0.01$. So at every singular point of a community with lognormal
+growth, two arbitrarily similar types invade each other, and in this example the split gives a stable community of
+four species.
 
 ## Scripts
 
@@ -212,7 +215,8 @@ Theorem 4 (convexity of the hazard, the tail limits) and its coexistence step.
 The general principle that analytic fitness functions rule out the coexistence of infinitely many strategies goes
 back to [2]. Theorems 1 to 3 apply it to the light competition model of [1] and make it quantitative there. The
 condition $s_{xx} + s_{yy} > 0$ for coexistence of similar strategies near a singular point is the classical
-mutual-invasibility criterion of adaptive dynamics [3]; Theorems 4 and 5 show that it holds in this model for all parameters and at every singular point.
+mutual-invasibility criterion of adaptive dynamics [3]; Theorems 4 and 5 show that it holds in this model with lognormal growth, for all parameters and at every singular
+point.
 
 ## References
 
