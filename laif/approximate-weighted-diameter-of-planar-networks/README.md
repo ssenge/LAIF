@@ -4,7 +4,7 @@ Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`
 
 ## Result
 
-**Weighted Eccentricity Theorem.** Let G be a connected undirected planar network in the CONGEST model, with n vertices, hop diameter D, a known embedding and integer edge lengths in [1, W], W ≤ n^{O(1)}. For every ε ∈ (0, 1] with 1/ε ≤ n^{O(1)} there is an algorithm that, in Õ(D/ε⁵) rounds and with high probability, lets every vertex u learn a value Ẽ(u) with
+**Weighted Eccentricity Theorem.** Let G be a connected undirected planar network in the CONGEST model, with n vertices, hop diameter D, a known embedding and integer edge lengths in [1, W], W ≤ n^{O(1)}. For every ε ∈ (0, 1] with 1/ε ≤ n^{O(1)} there is an algorithm that, in Õ(D/ε⁵) rounds and deterministically, lets every vertex u learn a value Ẽ(u) with
 
     ecc(u) ≤ Ẽ(u) ≤ (1 + ε)·ecc(u).
 
@@ -24,9 +24,9 @@ The recursive decomposition of [1, Section 6] on a spanning tree of unbounded de
 
 Each tool runs in all bags of one depth of the decomposition at once, by the graph Ĝ of [1, Lemma 6.1]: it is planar, has hop diameter O(D), maps the bags of one depth to node-disjoint subgraphs, and is simulated on G with a factor 2.
 
-- **(T1) Approximate shortest paths** [2], in the form of [3, Theorem 5 and Corollary 6]. For node-disjoint connected subgraphs of a planar network and at most ℓ source sets in each, an algorithm computes with high probability, in Õ(ℓ·δ⁻²·D) rounds, for each source set a forest inside its subgraph in which every vertex learns a value between its distance from the set and 1 + δ times it. A source y with an offset a is modelled by a pendant vertex at y with an edge of length a, simulated by y. This keeps the network planar and raises the hop diameter by one.
-- **(T2) Aggregation and tree operations** [3, Theorem 3 and Lemma 4], from [4]. For disjoint connected parts, one aggregation (sum, minimum or maximum) per part takes Õ(D) rounds with high probability. On a forest with known roots, ancestor and subtree sums for an associative operation also take Õ(D) rounds. So k words are broadcast in every part in Õ(kD) rounds.
-- **(T3) Decomposition** [1, Definition 4.1, Section 6 and Appendix B.2], computed on a given spanning tree T in Õ(D) rounds with high probability by Lemma G. It is a tree of bags of height O(log n), with root bag V, such that:
+- **(T1) Approximate shortest paths** [2], in the form of [3, Theorem 5 and Corollary 6]. For node-disjoint connected subgraphs of a planar network and at most ℓ source sets in each, a deterministic algorithm computes, in Õ(ℓ·δ⁻²·D) rounds, for each source set a forest inside its subgraph in which every vertex learns a value between its distance from the set and 1 + δ times it. The ℓ executions of [3, Corollary 6] are combined by minor aggregations, which reduce to part-wise aggregations, so the bound and determinism carry over through (T2). A source y with an offset a is modelled by a pendant vertex at y with an edge of length a, simulated by y. This keeps the network planar and raises the hop diameter by one.
+- **(T2) Aggregation and tree operations** [6, Lemmas 6 to 8], from [4] and deterministic shortcut constructions. For disjoint connected parts, one aggregation (sum, minimum or maximum) per part takes Õ(D) rounds deterministically. On a forest with known roots, ancestor and subtree sums for an associative operation also take Õ(D) rounds. So k words are broadcast in every part in Õ(kD) rounds.
+- **(T3) Decomposition** [1, Definition 4.1, Section 6 and Appendix B.2], computed deterministically on a given spanning tree T in Õ(D) rounds by Lemma G. It is a tree of bags of height O(log n), with root bag V, such that:
   - G[X] is connected, and the child bags of a non-leaf X cover G[X] (every edge of G[X] lies in some G[Y] for a child Y);
   - the separator S_X, the set of vertices of X in more than one child, is the disjoint union of O(log n) paths of T;
   - T[X] has O(log n) components;
@@ -34,7 +34,7 @@ Each tool runs in all bags of one depth of the decomposition at once, by the gra
   - a leaf has O(ε⁻¹ log² n) vertices that lie on no separator of its ancestors;
   - every vertex knows the bags that hold it.
 
-**Lemma G (decomposition in Õ(D)).** The decomposition (T3) on a given spanning tree T, of any depth, takes Õ(D) rounds with high probability.
+**Lemma G (decomposition in Õ(D)).** The decomposition (T3) on a given spanning tree T, of any depth, takes Õ(D) rounds deterministically.
 
 *Proof.* [1, Section 4.2, Section 6 and Appendix B.2] builds the bags level by level, O(log n) levels. In a bag X, the vertices on separators of ancestor bags have weight 0 and the others weight 1, and the forest T[X], which has O(log n) components, is completed to a spanning tree T′_X of G[X] by O(log n) edges of G[X]. The separator of X is a path P_X of T′_X that, with one more edge e_X (possibly not in G, drawn in a face of G[X]), closes a fundamental cycle whose interior and exterior each carry at most a constant fraction of the weight. Without its edges outside T, P_X is the union of O(log n) paths of T. Then the child bags are formed from the components inside and outside the cycle and from a connectivity computation on an auxiliary graph in which some separator vertices are split. In [1] the separator algorithm of [5] and the connectivity algorithm run as black boxes in each bag, which costs Õ(D²); [1] remarks that a direct implementation gives Õ(D).
 
@@ -173,7 +173,7 @@ Here m_X = Õ(1/ε) and Y = Õ(1/ε), so N = Õ(1/ε²) and there are Õ(1/ε⁴
 - the nets: each of the Õ(1/ε⁴) centres broadcasts m_X words, Õ(D/ε⁵);
 - tokens and (b): Õ(D/ε⁴).
 
-The total is Õ(D/ε⁵). The high probability comes from (T2) and (T3).
+The total is Õ(D/ε⁵). Every step is deterministic: the approximate shortest paths of [2] are deterministic [3, Theorem 5], and they and all other steps consist of part-wise aggregations, tree operations and local computation, which are deterministic by (T2). Connected components and Borůvka merges use the deterministic star merging of [6, Section 5.1] in place of coin flips, and the face and dual tree operations are the deterministic ones of [6, Lemmas 9 to 11]. The greedy nets are deterministic by construction.
 
 ## 7. Checks
 
@@ -197,7 +197,7 @@ python3 -I wdiam.py ctl SEED SECS
 
 ## 8. Scope
 
-- The decomposition (T3) and its steps other than the separators are taken from [1], the separators in all bags of one level from [6, Theorem 3], the approximate shortest paths from [2] and [3], and the aggregation and tree operations from [3] and [4], as stated there. [1] builds the decomposition on an exact shortest path tree; here it runs on the approximate tree, and [1] notes that the separator algorithm of [5] does not depend on the tree.
+- The decomposition (T3) and its steps other than the separators are taken from [1], the separators in all bags of one level from [6, Theorem 3], the approximate shortest paths from [2] and [3], and the aggregation and tree operations from [4] and [6], and the derandomized steps from [6], as stated there. [1] builds the decomposition on an exact shortest path tree; here it runs on the approximate tree, and [1] notes that the separator algorithm of [5] does not depend on the tree.
 - The simulation checks the lemmas of Sections 2 to 5 on a simpler decomposition and with simulated errors. It does not run the distributed algorithm and does not measure rounds.
 - Lean covers the value bounds of Lemmas C and F and the rounding step, in the abstract form of the [Lean](#lean) section. Not formalized: the decomposition, the walk and its portals, Lemmas A, B, D, E, 1 to 3 and 5, the round counts, and the cited tools.
 
