@@ -12,6 +12,9 @@ The arithmetic of the invariant of Lemma E, in abstract form.
   error at most `4δΔ̃`.
 * `lemmaE_bound`: errors that grow by at most `2ρ + η + 4δΔ̃` per level from `4δΔ̃` at the
   root are at most `k (2ρ + η + 4δΔ̃) + 4δΔ̃` at depth `k`.
+* `lemmaB_gap`: along the tree path up from `x`, with values `ℓ` that never increase, if the
+  bucket `⌊ℓ/ρ⌋` does not drop before the vertex `z`, then every vertex `y` up to `z` has
+  `ℓ(x) - ℓ(y) < ρ`.
 * `lemma5_upper_c`, `lemma5_lower_c`: the two bounds of case (c) of Lemma 5.
 * `lemma5_max`: an estimate that is the maximum of values, each at most some distance plus `A`,
   and for every vertex at least one value at least its distance minus `B`, lies within
@@ -68,6 +71,50 @@ theorem lemmaE_bound_nonvacuous (K t : ℝ) :
     (fun k : ℕ => (k : ℝ) * K + t) 0 ≤ t ∧
       ∀ k, (fun k : ℕ => (k : ℝ) * K + t) (k + 1) ≤ (fun k : ℕ => (k : ℝ) * K + t) k + K := by
   refine ⟨by simp, fun k => by push_cast; linarith⟩
+
+/-- **Lemma B, gap.** `s i` is the value `ℓ` of the `i`-th vertex on the tree path up from
+`x = 0`. Values never increase, and the bucket `⌊s/ρ⌋` stays the same up to index `j` (the
+vertex `z`). Then every vertex `y` at index `i ≤ j` (the first portal lies between `x` and
+`z`) has `s 0 - s i < ρ`. -/
+theorem lemmaB_gap (s : ℕ → ℝ) (ρ : ℝ) (hρ : 0 < ρ) (j : ℕ)
+    (hmono : ∀ i, s (i + 1) ≤ s i)
+    (hbucket : ∀ i < j, ⌊s (i + 1) / ρ⌋ = ⌊s i / ρ⌋) :
+    ∀ i ≤ j, s 0 - s i < ρ := by
+  have hb : ∀ i ≤ j, ⌊s i / ρ⌋ = ⌊s 0 / ρ⌋ := by
+    intro i
+    induction i with
+    | zero => intro _; rfl
+    | succ i ih => intro hi; rw [hbucket i (by omega), ih (by omega)]
+  have hanti : ∀ i, s i ≤ s 0 := by
+    intro i
+    induction i with
+    | zero => exact le_refl _
+    | succ i ih => exact (hmono i).trans ih
+  intro i hi
+  have h1 := hb i hi
+  have hlo : (⌊s 0 / ρ⌋ : ℝ) * ρ ≤ s i := by
+    rw [← h1]
+    have := Int.floor_le (s i / ρ)
+    rwa [le_div_iff₀ hρ] at this
+  have hhi : s 0 < ((⌊s 0 / ρ⌋ : ℝ) + 1) * ρ := by
+    have := Int.lt_floor_add_one (s 0 / ρ)
+    rwa [div_lt_iff₀ hρ] at this
+  nlinarith
+
+/-- The hypotheses of `lemmaB_gap` hold for the values `2.9, 2.5, 2.1` with `ρ = 1` up to
+`j = 2`, where the gap `0.8` is close to `ρ`; and a drop of the bucket at index `3` breaks
+the bound: `2.9 - 1.5 ≥ 1`. -/
+theorem lemmaB_gap_nonvacuous :
+    let s : ℕ → ℝ := fun i => if i = 0 then 2.9 else if i = 1 then 2.5 else if i = 2 then 2.1
+      else 1.5
+    (∀ i, s (i + 1) ≤ s i) ∧ (∀ i < 2, ⌊s (i + 1) / 1⌋ = ⌊s i / 1⌋) ∧ s 0 - s 2 > 0.7 ∧
+      ¬ (s 0 - s 3 < 1) := by
+  intro s
+  refine ⟨?_, ?_, by norm_num [s], by norm_num [s]⟩
+  · intro i
+    rcases i with _ | _ | _ | i <;> norm_num [s]
+  · intro i hi
+    interval_cases i <;> norm_num [s, Int.floor_eq_iff]
 
 /-- **Lemma 5 (c), upper bound.** `val ≤ e_u(p(b)) + w + ρR_C(i)` for the index `i` of
 `p(o_b)`, with `w + ρR_C(i) ≤ τ_{v′}(ô_i) + η + 2k₀ρ`, `τ_{v′}(p(o_b)) < d(v′, b) + ρ` and
