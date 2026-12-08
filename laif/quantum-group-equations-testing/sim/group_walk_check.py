@@ -1,4 +1,4 @@
-"""Checks for Theorem 7 (equations x_v = g x_u over a finite group).
+"""Checks for Theorem 1 (equations x_v = g x_u over a finite group).
 
 The labelled walk tester: K lazy walks of length L from a seed s, each step picks a uniform slot of [2d] and
 moves along the constraint in it (a slot beyond d, an empty slot or a loop keeps the walk in place); the label
