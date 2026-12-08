@@ -33,3 +33,5 @@ import InstClose.Tail
 #print axioms InstClose.gap_argmax_sat
 #print axioms InstClose.self_norm_power
 #print axioms InstClose.self_norm_power_sat
+#print axioms InstClose.batch_union
+#print axioms InstClose.batch_union_tight

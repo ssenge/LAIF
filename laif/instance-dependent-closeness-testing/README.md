@@ -10,12 +10,13 @@
 |---|---|---|
 | Closeness testing, general measurements | O(min(d, r_ε(σ))/ε²), implied by [3] | Õ(min(d/ε², ‖σ*‖_{1/2}/ε² + d^{4/3}/ε^{4/3})) (Theorem 1) |
 | Closeness testing, σ with K eigenvalues (1 − μ)/K and D = d − K eigenvalues μ/D | O(D/ε²), implied by [3] | O((K + Dμ)/ε² + DK√μ/ε + lower-order terms), tight up to logarithmic factors in the range of Corollary 3, also with σ completely unknown (Theorem 2, Corollary 3, Theorem 4) |
+| Closeness testing, σ unknown with a spectral gap at some K | O(min(d, r_ε(σ))/ε²), implied by [3] | O(log d · min_K n_2(σ, K)), with n_2 the bound of Theorem 2 (Theorem 5) |
 
 Here r_ε(σ) is the smallest r such that the eigenvalues of σ outside its r largest ones sum to at most ε/(8√r). The previous bound follows from the Hilbert-Schmidt test of [3]: if σ_r keeps the r largest eigenvalues and τ = tr(σ − σ_r), then ρ − σ_r has a negative part of rank at most r and trace norm at least (ε − 2τ)/2, so ‖ρ − σ‖_2 ≥ (ε − 2τ)/(2√r) − τ ≥ ε/(4√r) when τ ≤ ε/(8√r).
 
 The copy complexity of closeness testing is at least that of certifying σ, so it is Ω̃(‖σ_low‖_{1/2}/ε²) by [2] for ε < 1/12. Theorem 1 therefore matches the certification bounds of [2], with the same gap between σ* and σ_low, for every σ with ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}. Below this threshold the second term of Theorem 1 is the price of learning the eigenspaces of σ from its copies. Theorem 1 improves on the previous bound for states with a few heavy directions and a light part spread over many dimensions. For the spectrum (1 − ε, ε/(d − 1), …, ε/(d − 1)), for example, r_ε(σ) ≥ d/2 and ‖σ*‖_{1/2} ≤ 2(1 + εd), so for d^{−2} ≤ ε ≤ d^{−1/2} the bound is Õ(d^{4/3}/ε^{4/3}), a factor of order (d ε²)^{−1/3} below the previous bound up to logarithmic factors.
 
-For states with a spectral gap, Theorem 2 removes the learning term. Its tester never estimates the eigenvectors of σ: it applies weak Schur sampling to the copies and keeps only the rows of the Young diagram below the K heavy rows. On two-level spectra in the range of Corollary 3 it matches the certification lower bound of [2], so there closeness testing costs no more than certification, up to logarithmic factors.
+For states with a spectral gap, Theorem 2 removes the learning term. Its tester never estimates the eigenvectors of σ: it applies weak Schur sampling to the copies and keeps only the rows of the Young diagram below the K heavy rows. On two-level spectra in the range of Corollary 3 it matches the certification lower bound of [2], so there closeness testing costs no more than certification, up to logarithmic factors. Theorem 5 runs the tail test at every cut at once, so the tester needs no knowledge of σ, at the price of a factor log d.
 
 **Status.** Claim (written proofs below). The scalar steps are checked in Lean (`lean/`), and the scripts in `sim/` check the deterministic inequalities of both theorems on random instances, the tableau facts and moment formulas of Theorem 2, and the test statistic of Theorem 2 on two-level spectra.
 
@@ -145,12 +146,28 @@ where n_3(σ) is the bound of Corollary 3 and C is an absolute constant (the upp
 
 The last sum is at most 8Rs². By Markov's inequality, Σc_i² ≤ 20 · 3Rs²/144 except with probability 1/20, and Σ|e_i| ≤ Rs/40 except with probability 0.036. Since 6R/(3R − 1) ≤ 3, this gives V ≤ 76Rs² + R²s²/100. The light parts of S have variance at most Rs²/9 and its error parts are at most 4Σ|e_i| ≤ Rs/10, so S ≥ Rs/2 except with probability 7/R by Chebyshev's inequality. Hence, with probability at least 0.9, S ≥ Rs/2 and V ≤ c₁Rs² + R²s²/100 with c₁ = 76, and the first test rejects once R ≥ 100c₁. If |δ| > 3s, the same argument applies to the second test, with |E S₂| = R|δ| and all fluctuations of order s < |δ|/3.
 
+## Theorem 5 (any spectral gap, no knowledge of σ)
+
+There is a tester that receives only d, ε and a budget n. For every pair of states it accepts ρ = σ with probability at least 2/3. For every σ and every K < d with g > 0 at K and d − K ≥ log n, it rejects every ρ with ‖ρ − σ‖_1 ≥ ε with probability at least 2/3 once
+
+n ≥ C n_2(σ, K) log d,
+
+where n_2(σ, K) is the bound of Theorem 2 at the cut K and C is an absolute constant. So the copy complexity is O(log d · min_K n_2(σ, K)), with no knowledge of the cut, the gap, the light mass or the spectrum of σ.
+
+**Proof.** Part A of Theorem 2 runs once, at η = (C'/n)^{1/2} with error probability 1/6. The rest of the budget is split into B = ⌈18 ln(12d)⌉ batches. Each batch runs the three groups of Part B, R times each, as in Theorem 4, and keeps the 3R diagrams. For every cut K' ∈ {1, …, d − 1} the batch evaluates the tail statistic at K' on the same diagrams and runs the two self-normalized tests of Theorem 4. Cut K' fires if its tests reject in at least B/3 batches, and the tester rejects if Part A rejects or some cut fires.
+
+*Null hypothesis.* For a fixed cut the values of one batch are independent and identically distributed, so by Theorem 4 the batch rejects with probability at most 1/6, whatever σ is. The batches use disjoint copies, so by Hoeffding's inequality the cut fires with probability at most exp(−2B(1/3 − 1/6)²) = exp(−B/18) ≤ 1/(12d). A union bound over the d − 1 cuts and Part A gives error at most 1/6 + 1/12 = 1/4.
+
+*Alternative.* Fix the cut K of the statement. If Part A accepts, then ‖Δ‖_2 < (C'/n)^{1/2}, which is below the η of Theorem 2 at K once n ≥ C n_2(σ, K). Each batch has M ≥ n/(C'' R log d) slots per group, which meets the requirements of the proof of Theorem 2 at K. By the power argument of Theorem 4, each batch rejects at the cut K with probability at least 0.9. By Hoeffding's inequality, fewer than B/3 of the B batches reject with probability at most exp(−2B(0.9 − 1/3)²) < 0.01.
+
+Theorem 5 covers Corollary 3 with σ unknown, at the price of a factor log d instead of the terms K² + K³μ and the condition D ≥ c₀Kμ of Theorem 4.
+
 ## Scope
 
 - The second term d^{4/3}/ε^{4/3} comes from learning σ in Frobenius norm and does not depend on σ. The bound matches the certification bounds of [2] when ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}, which needs ε ≤ d^{−1/2}. For smaller ‖σ*‖_{1/2} the exact instance-dependent complexity of closeness testing is open.
 - The tester is adaptive across its stages, and the measurements within a stage are entangled across copies.
 - Step 4 does not use the relevance of the buckets; it bounds Σ_a D_a w_a over all buckets.
-- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ. Theorem 4 removes this for the two-level spectra of Corollary 3, at the price of the terms K² + K³μ and the condition D ≥ c₀Kμ; for general spectra with a gap it is not covered. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows, and the term μ³/ε⁴ from the binomial number of light copies.
+- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ. Theorem 4 removes this for the two-level spectra of Corollary 3, at the price of the terms K² + K³μ and the condition D ≥ c₀Kμ. Theorem 5 removes it for every spectrum with a gap, at the price of a factor log d. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows, and the term μ³/ε⁴ from the binomial number of light copies.
 - Constants and logarithmic factors are not optimized.
 
 ## Lean
@@ -174,9 +191,10 @@ Module `InstClose.Tail` (Theorem 2):
 - `lis_ratio`: the ratio of the first-moment bound for increasing subsequences is at most 1/4, attained in `lis_ratio_sat`.
 - `binom_var`: the variance of N(N − 1) for binomial N is at most 4m³p³ + 2m²p².
 - `gap_argmax`: for non-increasing non-negative rows with Λ_1 ≤ ν_1 + A, Λ_K ≥ ν_K, ν_1 − ν_K ≤ F, Λ_{K+1} ≤ B and ν_K − B > max(F + A, B), the largest gap between consecutive rows is at K (Theorem 4); `gap_argmax_sat` gives rows that satisfy all hypotheses. `self_norm_power`: S ≥ Rs/2, V ≤ c₁Rs² + R²s²/100 and R ≥ 100c₁ give S² > 12V; `self_norm_power_sat`.
+- `batch_union`: d·exp(−B/18) ≤ 1/12 for B ≥ 18 log(12d), the union bound over the cuts in Theorem 5; `batch_union_tight`: equality at B = 18 log(12d), and the Hoeffding exponent 2(1/3 − 1/6)² equals 1/18.
 - `flat_extra`, `gap_regime`: the term D√(Kμ̄/g)/ε is at most 2√2 DK√μ/ε in Corollary 3, and at most Dμ/ε² when Kε ≤ √μ, both with equality cases.
 
-Not formalized for Theorems 2 and 4: the tableau facts, the bounds of [6], the moment formulas, the interlacing and block steps for matrices, the permutation variance identity, the concentration of the rows, the test of [3] and the probability bookkeeping.
+Not formalized for Theorems 2, 4 and 5: the tableau facts, the bounds of [6], the moment formulas, the interlacing and block steps for matrices, the permutation variance identity, the concentration of the rows, the test of [3], Hoeffding's inequality and the probability bookkeeping.
 
 ## Simulations
 

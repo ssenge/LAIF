@@ -179,4 +179,21 @@ theorem self_norm_power_sat :
       V ≤ c1 * R * s ^ 2 + R ^ 2 * s ^ 2 / 100 ∧ 12 * V < S ^ 2 :=
   ⟨100, 1, 1, 50, 200, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
+/-- Union bound of Theorem 5: with `B ≥ 18 log(12 d)` batches, `d` cuts that each fire with probability at most
+`exp(−B/18)` (Hoeffding at margin `1/3 − 1/6`) fire together with probability at most `1/12`. -/
+theorem batch_union {d B : ℝ} (hd : 0 < d) (hB : 18 * Real.log (12 * d) ≤ B) :
+    d * Real.exp (-(B / 18)) ≤ 1 / 12 := by
+  have h2 : Real.exp (-(B / 18)) ≤ Real.exp (-Real.log (12 * d)) := Real.exp_le_exp.mpr (by linarith)
+  rw [Real.exp_neg (Real.log (12 * d)), Real.exp_log (by positivity)] at h2
+  calc d * Real.exp (-(B / 18)) ≤ d * (12 * d)⁻¹ := mul_le_mul_of_nonneg_left h2 hd.le
+    _ = 1 / 12 := by field_simp
+
+/-- `batch_union` is tight: at `B = 18 log(12 d)` the bound holds with equality, and the Hoeffding exponent
+`2 (1/3 − 1/6)²` equals `1/18`. -/
+theorem batch_union_tight {d : ℝ} (hd : 0 < d) :
+    d * Real.exp (-(18 * Real.log (12 * d) / 18)) = 1 / 12 ∧ 2 * ((1 : ℝ) / 3 - 1 / 6) ^ 2 = 1 / 18 := by
+  refine ⟨?_, by norm_num⟩
+  rw [show 18 * Real.log (12 * d) / 18 = Real.log (12 * d) by ring, Real.exp_neg, Real.exp_log (by positivity)]
+  field_simp
+
 end InstClose
