@@ -1,0 +1,10 @@
+name = "noisegrowth"
+defaultTargets = ["NoiseGrowth"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "NoiseGrowth"

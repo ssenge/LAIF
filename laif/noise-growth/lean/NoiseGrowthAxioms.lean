@@ -1,0 +1,9 @@
+import NoiseGrowth
+
+open NoiseGrowth
+
+#print axioms lt_of_convex_of_quadratic
+#print axioms weighted_variance_eq
+#print axioms weighted_variance_nonneg_and_eq_zero
+#print axioms lt_of_convex_of_quadratic_nonvacuous
+#print axioms weighted_variance_pos_example

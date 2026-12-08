@@ -1,0 +1,5 @@
+'NoiseGrowth.lt_of_convex_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseGrowth.weighted_variance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseGrowth.weighted_variance_nonneg_and_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseGrowth.lt_of_convex_of_quadratic_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NoiseGrowth.weighted_variance_pos_example' depends on axioms: [propext, Classical.choice, Quot.sound]
