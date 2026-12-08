@@ -38,7 +38,7 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
-| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other, and the community with species $k$ replaced by them has a positive equilibrium, for every small $\varepsilon > 0$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; stability of the split community is numerical |
+| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other, and the community with species $k$ replaced by them has a positive equilibrium, for every small $\varepsilon > 0$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; Lean for the mutual-invasion and intermediate value steps given the expansion and the equilibrium family; stability of the split community is numerical |
 | Theorem 6 | Forest model of [1] with the growth factor added (patches reset by disturbance, one cohort per patch as in [1], seed set proportional to crown area while in the canopy, survival factors common to all species) with periodic or random disturbance, $\mathbb E[\tau^{\gamma+1}] < \infty$: per-capita growth is $F\,K(u)\int q(s - u)\,\Phi(B(e^s))\,ds$ with a nonincreasing bounded light response $\Phi$. Theorem 1, the bound of Theorem 2 (with $T^\gamma$ replaced by $\Phi(0)$) and Theorem 5 with its coexistence part hold for every such $\Phi$, under the hypotheses of Theorem 5 and a canopy that closes before disturbance | Claim; numerical checks for periodic and exponential disturbance |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
@@ -249,6 +249,12 @@ certificate on $[-1, 0]$.
   and the limits at $-\infty$ (the sign step of Theorem 4); `pos_of_hasDerivAt_pos_tendsto` is the monotonicity
   lemma behind it, and `similarity_term_nonvacuous` with `similarity_term_pos_exp` gives an instance of all
   hypotheses;
+- `LightCompetition/Coexist.lean`: `mutual_invasion_of_quadratic` shows that if
+  $|s(a,b) - \tfrac12(a-b)(Aa - Db)| \le C(|a|+|b|)^3$ for $|a|, |b| \le \delta$ and $8C\varepsilon < A + D$ with
+  $0 < \varepsilon \le \delta$, then $s(-\varepsilon, \varepsilon) > 0$ and $s(\varepsilon, -\varepsilon) > 0$ (mutual invasion
+  in Theorems 4 and 5); `split_coexists` adds the intermediate value step: a function $\Delta$ continuous on $[0,1]$
+  with $\Delta(0) = s(-\varepsilon,\varepsilon)$ and $\Delta(1) = -s(\varepsilon,-\varepsilon)$ vanishes at some $p \in (0,1)$
+  (coexistence part of Theorem 5); `split_coexists_nonvacuous` gives an instance of all hypotheses;
 - non-vacuity: `finite_coexisting_nonvacuous` gives concrete $K$, $J$, $F$ satisfying the hypotheses with a
   solution in the range, and `not_finite_of_constant` shows that the conclusion fails without $K \to 0$.
 
@@ -256,7 +262,8 @@ certificate on $[-1, 0]$.
 
 Not formalized: Lemma 1, the analyticity of $J$, Jensen's formula and the growth estimate in Theorem 2, and the
 perturbation argument of Theorem 3, the reduction of $s_{xx} + s_{yy}$ to $G$, the properties of the normal law used in
-Theorem 4 (convexity of the hazard, the tail limits) and its coexistence step, Theorems 5 and 6.
+Theorem 4 (convexity of the hazard, the tail limits), the Taylor expansion and the implicit function theorem
+that give the hypotheses of `split_coexists`, the total positivity argument of Theorem 5, and Theorem 6.
 
 ## Related work
 

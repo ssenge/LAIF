@@ -13,3 +13,7 @@ open LightCompetition
 #print axioms similarity_term_pos
 #print axioms similarity_term_nonvacuous
 #print axioms similarity_term_pos_exp
+#print axioms mutual_invasion_of_quadratic
+#print axioms coexistence_of_sign_change
+#print axioms split_coexists
+#print axioms split_coexists_nonvacuous
