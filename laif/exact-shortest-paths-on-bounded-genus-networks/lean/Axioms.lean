@@ -1,0 +1,10 @@
+import GenusCount
+
+#print axioms GenusCount.card_leftover_eq
+#print axioms GenusCount.card_union_paths_le
+#print axioms GenusCount.runs_le
+#print axioms GenusCount.runs_le_nonvacuous
+#print axioms GenusCount.iterate_le
+#print axioms GenusCount.pieces_le_card
+#print axioms GenusCount.iterate_exact
+#print axioms GenusCount.iterate_exact_nonvacuous

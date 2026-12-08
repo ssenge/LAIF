@@ -1,0 +1,8 @@
+'GenusCount.card_leftover_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenusCount.card_union_paths_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenusCount.runs_le' depends on axioms: [propext, Quot.sound]
+'GenusCount.runs_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenusCount.iterate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenusCount.pieces_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenusCount.iterate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenusCount.iterate_exact_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

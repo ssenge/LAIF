@@ -1,6 +1,6 @@
 # Exact shortest paths on bounded-genus networks
 
-Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/).
+Posted 8 Dec 2026. Status: Claim, with the proof below, the checks in [`sim/`](sim/) and the counting and iteration in [Lean](#lean).
 
 ## Result
 
@@ -57,7 +57,7 @@ The output of v is d(v) after the last run.
 
 **Lemma 4.** After R runs, d(v) = d_G(s, v) for every v.
 
-*Proof.* Every value is the length of a walk in G from s to v, since a path in G_Z maps to a walk in G of the same weight and moving between copies of one vertex costs nothing. So d(v) ≥ d_G(s, v). Let P be a shortest path from s to v. Cut P at every vertex of Z on it. Each piece starts and ends at a vertex of Z or at an end of P and has no vertex of Z inside. So its edges are edges of G not in Z, or it is a single edge of Z, and in both cases it is a path in G_Z between copies of its ends. P has at most |V(Z)| + 1 pieces. By induction on j, after run j every copy of the end of the j-th piece has offset at most the length of the first j pieces. ∎
+*Proof.* Every value is the length of a walk in G from s to v, since a path in G_Z maps to a walk in G of the same weight and moving between copies of one vertex costs nothing. So d(v) ≥ d_G(s, v). Let P be a shortest path from s to v. Cut P at every vertex of Z on it. Each piece starts and ends at a vertex of Z or at an end of P and has no vertex of Z inside. So its edges are edges of G not in Z, or it is a single edge of Z, and in both cases it is a path in G_Z between copies of its ends. P has at most |V(Z)| + 1 pieces. Every node keeps its own offset as a candidate in (O), so values never increase from one run to the next. By induction on j, after run j every copy of the end of the j-th piece has offset at most the length of the first j pieces. ∎
 
 ## 4. Rounds
 
@@ -87,7 +87,18 @@ python3 -I gsssp.py SEED SECS
 - Theorem A and Lemma V are used as stated in the planar folder, with their three cited results. Part-wise aggregation on genus-g graphs is taken from [1, 5].
 - The embedding is part of the input. Computing an embedding of a bounded-genus network in this model is not covered.
 - The simulation checks the cut graph and the iteration sequentially. It does not run the distributed algorithm or measure rounds.
-- Nothing here is formalized in Lean.
+- Lean covers the arithmetic of Lemma 1, the arithmetic of R ≤ 4gD + 2 from the edge count of Z, and the iteration of Lemma 4 for an abstract planar oracle, in the form of the [Lean](#lean) section. Not formalized: the tools (O) and (P), the corner graph and cotree, Lemmas 2 and 3, that Z is connected with |V(Z)| − 1 + 2g edges and is a union of L and at most 4g tree paths, that the values of (O) are walk lengths that never increase, that each piece of P is a path of G_Z, and the round counts.
+
+## Lean
+
+[`lean/GenusCount.lean`](lean/GenusCount.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)).
+
+- `card_leftover_eq` (Lemma 1, arithmetic). For integers with n − m + f = 2 − 2g, t = n − 1 and c = f − 1, m − t − c = 2g.
+- `card_union_paths_le`. A union of k edge sets of at most D edges each has at most kD edges; with k = 4g tree paths this is the bound on the subtree part of Z.
+- `runs_le` (Rounds). If Z has v vertices and v − 1 + 2g edges (connected, cycle rank 2g) and at most 2g + 4gD edges, then R = v + 1 ≤ 4gD + 2. `runs_le_nonvacuous` shows that the bound is attained and that it fails without the edge bound.
+- `iterate_exact` (Lemma 4, iteration). Values `runs k v` after k runs never fall below the true distances d and never increase from one run to the next; the start has value at most 0; a shortest path to a vertex is cut into m pieces whose inner cut points are distinct vertices of a set Z, and every run relaxes every piece (`runs (k+1) (end of piece i) ≤ runs k (start of piece i) + length of piece i`). Then after |Z| + 1 runs the value of the vertex is its exact distance; here the Lean `Z` is the vertex set V(Z), so this is R = |V(Z)| + 1. `pieces_le_card` gives m ≤ |Z| + 1 and `iterate_le` the induction over runs. `iterate_exact_nonvacuous` gives a path with two pieces where all hypotheses hold and one run is not enough.
+
+The oracle (O) enters only through these hypotheses on the values: soundness (values never fall below d, since each is the length of a walk), monotonicity (every node keeps its own offset as a candidate, so values never increase), the start (offset 0 on the copies of s), and the relaxation of each piece (a piece is a path of G_Z between copies of its ends, and all copies of a vertex get its value).
 
 ## References
 
