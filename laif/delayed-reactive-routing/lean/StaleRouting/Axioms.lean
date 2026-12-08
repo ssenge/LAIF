@@ -13,3 +13,8 @@ import StaleRouting.Links
 #print axioms StaleRouting.deadline_sum
 #print axioms StaleRouting.deadline_sum_nonvacuous
 #print axioms StaleRouting.sum_succ_range
+#print axioms StaleRouting.expiry_new_le
+#print axioms StaleRouting.expiry_old_le
+#print axioms StaleRouting.value_le
+#print axioms StaleRouting.growth_bound
+#print axioms StaleRouting.growth_bound_nonvacuous

@@ -11,3 +11,8 @@
 'StaleRouting.deadline_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.deadline_sum_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.sum_succ_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.expiry_new_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.expiry_old_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.growth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.growth_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

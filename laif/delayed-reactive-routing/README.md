@@ -7,12 +7,13 @@ Posted 2026-12-08.
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
 | Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6]; to our knowledge no exact gap to the system optimum | As T → ∞ and then δ → 0, the mean travel time exceeds the optimum by u(u − ν)Δ / (2ν²), which is Δ at full load u = 2ν, so the ratio tends to 1 + u(u − ν)Δ / (2ν²τ); for large T the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ up to O(δ) terms. With current travel times the same rule is optimal up to an arbitrarily small term | Claim; exact simulation; the cycle arithmetic in Lean |
-| The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum is at least (m − 1)Δ/2 in the limit, so the ratio is at least 1 + (m − 1)Δ/(2τ), growing at least linearly in m. If routes are fixed at departure with exact current travel times, behind a common approach of free-flow time τ₀, the ratio is at least 1 + (m − 1)τ₀/(2(τ₀ + τ)), which tends to (m + 1)/2; choosing at the branch point is optimal | Claim; exact simulation; the counting step in Lean |
+| The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum lies between (m − 1)Δ/2 in the limit and mΔ, so the ratio lies between 1 + (m − 1)Δ/(2τ) and 1 + mΔ/τ: the loss grows linearly in m. If routes are fixed at departure with exact current travel times, behind a common approach of free-flow time τ₀, the ratio is at least 1 + (m − 1)τ₀/(2(τ₀ + τ)), which tends to (m + 1)/2; choosing at the branch point is optimal | Claim; exact simulation; the counting steps in Lean |
 
 In words: when route choice reacts to travel times that are Δ old, the inflow swings from one link to the other,
 and queues of order (u − ν)Δ build and drain in every swing. Each particle loses u(u − ν)Δ / (2ν²) on average, Δ at full
 load, while the system optimum loses almost nothing. So the ratio to central routing grows without bound as Δ/τ grows.
-With m parallel routes at full load the loss is at least (m − 1)Δ/2, which for m ≥ 4 exceeds the two-link loss Δ.
+With m parallel routes at full load the loss lies between (m − 1)Δ/2 and mΔ, so it grows linearly with the number of
+routes; for m ≥ 4 it exceeds the two-link loss Δ.
 The same holds for routes fixed at departure with exact current travel times: by the time a driver reaches the
 branch point, the information is as old as the drive there.
 
@@ -71,18 +72,20 @@ and lim_{δ→0} liminf_{T→∞} m_T / OPT_T = lim_{δ→0} limsup_{T→∞} m_
 limit cycle has both queues equal to (u − ν)²Δ/ν at every zero of g, and the inflow switches links every uΔ/ν time
 units.
 
-**Theorem 5 (m links, full load).** In the model with several links, the total queue Q never decreases, and
+**Theorem 5 (m links, full load).** In the model with several links, the total queue Q never decreases,
+Q ≤ m²νΔ at all times, and
 
-  liminf_{T→∞} (m_T − τ) ≥ (m − 1)Δ/2,  OPT_T = τ,
+  (m − 1)Δ/2 ≤ liminf_{T→∞} (m_T − τ) ≤ limsup_{T→∞} (m_T − τ) ≤ mΔ,  OPT_T = τ,
 
-so liminf m_T / OPT_T ≥ 1 + (m − 1)Δ/(2τ). In the exact simulations Q tends to (m − 1)(m + 2)νΔ/2, a mean
+so the ratio m_T / OPT_T lies between 1 + (m − 1)Δ/(2τ) and 1 + mΔ/τ in the limit. In the exact simulations Q tends to (m − 1)(m + 2)νΔ/2, a mean
 waiting time of (m − 1)(m + 2)Δ/(2m), for 2 ≤ m ≤ 12.
 
 **Corollary 6 (routes fixed at departure).** Let a common approach link of free-flow time τ₀ and capacity at least
 mν lead from s to the branch point of the m links of Theorem 5, inflow mν. If every particle fixes its route at
 departure, choosing the route with the smallest current travel time (the same table rule, with Δ = 0), then
 
-  liminf_{T→∞} m_T / OPT_T ≥ 1 + (m − 1)τ₀ / (2(τ₀ + τ)),  OPT_T = τ₀ + τ.
+  1 + (m − 1)τ₀ / (2(τ₀ + τ)) ≤ liminf_{T→∞} m_T / OPT_T ≤ limsup_{T→∞} m_T / OPT_T ≤ 1 + mτ₀ / (τ₀ + τ),
+  OPT_T = τ₀ + τ.
 
 If the choice is made at the branch point with current travel times, splitting the inflow at ties, every link
 receives rate ν, no queue forms, and m_T = OPT_T. For two links with offsets as in Theorem 4 and any load
@@ -167,11 +170,32 @@ least the sum over j of q_j(s) + ν(b_j − s − q_j(s)/ν)^+ ≥ ν(b_j − s)
 waiting-time accounting of Theorem 1, the mean waiting time of the particles entering in [0, T] is at least the
 average of Q over [0, T] divided by u = mν, which tends to at least (m − 1)Δ/2.
 
+*Upper bound (Lemma 7).* For a link j without inflow, let its expiry E_j be the time at which its queue would
+empty: the end of its last holding plus its queue then divided by ν, so q_j(t) = ν max(0, E_j − t). A changes only
+while A = C: links without inflow drain in parallel, so their order by queue does not change, and tied links never
+trigger a change. So when A switches from c to k at time s, link c receives the inflow and q_c(s) = q_k(s) =
+ν max(0, E_k − s). Link c keeps the inflow until s + Δ and then holds q_c(s) + (m − 1)νΔ, so its new expiry is
+max(s, E_k) + mΔ. **Lemma 7.** At every time t, every link j other than C satisfies E_j ≤ max(t, E_min) + mΔ,
+where E_min is the smallest expiry among these links; hence q_j(t) ≤ min over them of q + mνΔ. Proof by
+induction over the switches of C. At time 0 all queues are 0. The set of links without inflow changes only at
+s + Δ, when k leaves it and c joins it. The smallest expiry does not decrease, since E_c ≥ E_k, so old links keep
+the invariant (`expiry_old_le`). For c, max(s, E_k) ≤ max(s + Δ, E') with E' the new smallest expiry: either
+E_k ≤ s + Δ, or k still has a queue at s + Δ, and then every other link had at least the queue of k at s, so
+E' ≥ E_k (`expiry_new_le`). Between switches t grows and the invariant only gets weaker; `value_le` turns it into
+the bound on queues.
+
+*Q ≤ m²νΔ.* Q grows only while some link j other than C is empty. Then j has received no inflow during
+[t − Δ, t]: a holding lasts at least Δ, so after a holding during that window j would still hold more than
+(m − 2)νΔ ≥ 0. So q_j(t − Δ) ≤ νΔ, link C(t) = A(t − Δ) was cheapest at t − Δ, and q_C(t) ≤ νΔ + (m − 1)νΔ = mνΔ.
+By Lemma 7 the other m − 1 links hold at most 0 + mνΔ each, so Q(t) ≤ m²νΔ (`growth_bound`). Since Q never
+decreases and is constant outside these times, Q ≤ m²νΔ always. The particles entering in [0, T] have left the
+queues by T + m²Δ, so their mean waiting time is at most m²νΔ(T + m²Δ)/(mνT), which tends to mΔ.
+
 **Corollary 6.** The approach link never has a queue, so a particle departing at θ reaches the branch point at
 θ + τ₀ and then takes the route chosen with the queues at θ. In terms of arrival times at the branch point this is
 the rule of Theorem 5 with Δ = τ₀, and the inflow there is the constant mν. All routes share the approach, so
 comparing route travel times is comparing the queues of the m links. Theorem 5 then gives a waiting time of at
-least (m − 1)τ₀/2, and OPT_T = τ₀ + τ, since rate ν on each link creates no queue. With the choice at the branch
+least (m − 1)τ₀/2 and at most mτ₀, and OPT_T = τ₀ + τ, since rate ν on each link creates no queue. With the choice at the branch
 point and current travel times, starting from empty queues, splitting the inflow equally keeps all travel times
 equal to τ₀ + τ. The two-link statement is Theorem 4 with Δ = τ₀.
 
@@ -196,9 +220,12 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   (mean waiting time).
 - `sim/mlinks.py` runs the rule of Theorem 5 exactly for 40 random instances with 2 ≤ m ≤ 12, each for 60mΔ time
   units, and asserts that Q never decreases, that every holding of C lasts at least Δ, that the final Q is at least
-  m(m − 1)νΔ/2, and that it is within 1% of (m − 1)(m + 2)νΔ/2.
-- `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of
-  Theorem 5; `deadline_sum_nonvacuous` shows that its hypotheses can hold with the bound attained.
+  m(m − 1)νΔ/2, and that it is within 1% of (m − 1)(m + 2)νΔ/2. At every event it also asserts Lemma 7 for the
+  queues and Q ≤ m²νΔ.
+- `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of the
+  lower bound of Theorem 5; `expiry_new_le`, `expiry_old_le` and `value_le` are the steps of Lemma 7, and
+  `growth_bound` the count of the upper bound. `deadline_sum_nonvacuous` and `growth_bound_nonvacuous` show that
+  the hypotheses can hold with the bounds attained.
 - `lean/StaleRouting/Relay.lean`:
   - `cycle_length_le` bounds the cycle length.
   - `cycle_average` is the arithmetic step from the integral over the rise to the per-cycle average.
@@ -211,12 +238,12 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 ## Scope
 
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
-  argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument of
-  Theorem 5, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument and
+  the expiry induction of Theorem 5, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
 - The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links at full
-  load, in Corollary 6 behind a common approach link. The bounds hold on these families and do not bound the ratio on other networks. Theorem 5 is a lower
-  bound; the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
+  load, in Corollary 6 behind a common approach link. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
+  are not tight: the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
 - Theorem 2 holds for every T and δ; Theorem 4 is a limit. The lower constant of Theorem 2 is not tight, and
   Theorem 4 gives the exact value.
 - The rule sends all particles entering at the same time to one link, as a best response does. Rules that split

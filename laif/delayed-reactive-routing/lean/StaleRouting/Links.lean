@@ -10,7 +10,11 @@ adds `q + ν max(0, b - s - q / ν) ≥ ν (b - s)` to the final total queue.
 * `start_le`: if `b 0 ≥ s + Δ` and `b (i + 1) ≥ b i + Δ`, then `b i ≥ s + (i + 1) Δ`.
 * `link_contrib`: `q + ν max(0, b - s - q / ν) ≥ ν (b - s)` for `ν > 0`.
 * `deadline_sum`: together, the final total queue is at least `ν Δ n (n + 1) / 2`.
-* `sum_succ_range`: `1 + 2 + ... + n = n (n + 1) / 2` over the reals.
+* `expiry_new_le`, `expiry_old_le`, `value_le`: the steps of Lemma 7 (time unit `Δ`, queues divided by `ν`): a
+  link leaving the inflow gets the expiry `max s E_k + m`, the invariant `E ≤ max t E_min + m` survives the switch,
+  and it gives `max 0 (E - t) ≤ max 0 (E_min - t) + m`.
+* `growth_bound`: when a link other than `C` is empty, `C` holds at most `m` and the others at most `m` each, so the
+  total is at most `m ^ 2`; `growth_bound_nonvacuous` attains it.
 * `deadline_sum_nonvacuous`: the hypotheses hold with equality for `b i = s + (i + 1) Δ` and `q = 0`.
 -/
 
@@ -66,5 +70,47 @@ theorem deadline_sum_nonvacuous :
   · intro i hi; simp [hi]
   · intro i j h; simp only; rw [h]; push_cast; linarith
   · simp [Fin.sum_univ_two]; norm_num
+
+/-- The new expiry `max s Ek + m` of the link leaving the inflow satisfies the invariant at the switch time
+`s + 1`, when either `Ek ≤ s + 1` or the new smallest expiry `E'` is at least `Ek`. -/
+theorem expiry_new_le (s Ek E' m : ℝ) (h : Ek ≤ s + 1 ∨ Ek ≤ E') :
+    max s Ek + m ≤ max (s + 1) E' + m := by
+  rcases h with h | h
+  · have : max s Ek ≤ s + 1 := max_le (by linarith) h
+    linarith [le_max_left (s + 1) E']
+  · have : max s Ek ≤ max (s + 1) E' := max_le (by linarith [le_max_left (s + 1) E']) (le_trans h (le_max_right _ _))
+    linarith
+
+/-- An old expiry keeps the invariant when the smallest expiry does not decrease. -/
+theorem expiry_old_le (t E Emin E' m : ℝ) (hE : E ≤ max t Emin + m) (hmin : Emin ≤ E') :
+    E ≤ max t E' + m := by
+  have : max t Emin ≤ max t E' := max_le_max le_rfl hmin
+  linarith
+
+/-- The invariant on expiries bounds the queues: `max 0 (E - t) ≤ max 0 (Emin - t) + m` for `m ≥ 0`. -/
+theorem value_le (t E Emin m : ℝ) (hm : 0 ≤ m) (hE : E ≤ max t Emin + m) :
+    max 0 (E - t) ≤ max 0 (Emin - t) + m := by
+  have h1 : max t Emin - t = max 0 (Emin - t) := by
+    rcases le_total t Emin with h | h
+    · rw [max_eq_right h, max_eq_right (by linarith)]
+    · rw [max_eq_left h, max_eq_left (by linarith)]; ring
+  apply max_le
+  · linarith [le_max_left 0 (Emin - t)]
+  · linarith
+
+/-- When some link other than `C` is empty, the link `C` holds at most `m` and each of the other `m - 1` links at
+most `0 + m`, so the total is at most `m ^ 2`. -/
+theorem growth_bound (m : ℕ) (hm : 1 ≤ m) (xC : ℝ) (x : Fin (m - 1) → ℝ) (hC : xC ≤ m) (hx : ∀ i, x i ≤ m) :
+    xC + ∑ i, x i ≤ (m : ℝ) ^ 2 := by
+  have h1 : ∑ i, x i ≤ ∑ _i : Fin (m - 1), (m : ℝ) := Finset.sum_le_sum fun i _ => hx i
+  have h2 : ∑ _i : Fin (m - 1), (m : ℝ) = ((m - 1 : ℕ) : ℝ) * m := by simp
+  have h3 : ((m - 1 : ℕ) : ℝ) = (m : ℝ) - 1 := by rw [Nat.cast_sub hm]; simp
+  rw [h2, h3] at h1
+  nlinarith
+
+/-- `growth_bound` is attained: `m = 3`, all values equal to `3`. -/
+theorem growth_bound_nonvacuous :
+    (3 : ℝ) + ∑ _i : Fin (3 - 1), (3 : ℝ) = ((3 : ℕ) : ℝ) ^ 2 := by
+  simp; norm_num
 
 end StaleRouting
