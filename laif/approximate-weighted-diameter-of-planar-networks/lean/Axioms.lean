@@ -41,3 +41,5 @@ import WDiamErr
 #print axioms WDiamErr.lemma5_max_nonvacuous
 #print axioms WDiamErr.lemmaB_gap
 #print axioms WDiamErr.lemmaB_gap_nonvacuous
+#print axioms WDiamErr.lemma1_count
+#print axioms WDiamErr.lemma1_count_nonvacuous

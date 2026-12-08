@@ -15,6 +15,7 @@ The arithmetic of the invariant of Lemma E, in abstract form.
 * `lemmaB_gap`: along the tree path up from `x`, with values `ℓ` that never increase, if the
   bucket `⌊ℓ/ρ⌋` does not drop before the vertex `z`, then every vertex `y` up to `z` has
   `ℓ(x) - ℓ(y) < ρ`.
+* `lemma1_count`: the count of net points from disjoint balls (unit lengths, integer `ρ`).
 * `lemma5_upper_c`, `lemma5_lower_c`: the two bounds of case (c) of Lemma 5.
 * `lemma5_max`: an estimate that is the maximum of values, each at most some distance plus `A`,
   and for every vertex at least one value at least its distance minus `B`, lies within
@@ -115,6 +116,42 @@ theorem lemmaB_gap_nonvacuous :
     rcases i with _ | _ | _ | i <;> norm_num [s]
   · intro i hi
     interval_cases i <;> norm_num [s, Int.floor_eq_iff]
+
+/-- **Net count, unit lengths.** `k` net points on a path system with `M` edges. For `ρ = 1`
+there are at most `M + 1` points. For `ρ ≥ 2` and at least two points, the balls of radius
+`⌊ρ/2⌋` around them are disjoint and each holds at least `⌊ρ/2⌋` edges, so
+`k ⌊ρ/2⌋ ≤ M`. Then `k ≤ 1 + 3M/ρ`. -/
+theorem lemma1_count (k M ρ : ℕ) (hρ : 1 ≤ ρ) (h1 : ρ = 1 → k ≤ M + 1)
+    (h2 : 2 ≤ ρ → 2 ≤ k → k * (ρ / 2) ≤ M) : (k : ℝ) ≤ 1 + 3 * M / ρ := by
+  have hρ' : (0 : ℝ) < ρ := by exact_mod_cast hρ
+  have hM : (0 : ℝ) ≤ 3 * M / ρ := by positivity
+  rcases Nat.lt_or_ge ρ 2 with hlt | hge
+  · have : ρ = 1 := by omega
+    subst this
+    have := h1 rfl
+    have : (k : ℝ) ≤ M + 1 := by exact_mod_cast this
+    simp only [Nat.cast_one, div_one]
+    have : (0 : ℝ) ≤ M := Nat.cast_nonneg M
+    linarith
+  · rcases Nat.lt_or_ge k 2 with hk | hk
+    · have : (k : ℝ) ≤ 1 := by exact_mod_cast (by omega : k ≤ 1)
+      linarith
+    · have hb := h2 hge hk
+      have h3 : ρ ≤ 3 * (ρ / 2) := by omega
+      have hkρ : k * ρ ≤ 3 * M := by
+        calc k * ρ ≤ k * (3 * (ρ / 2)) := Nat.mul_le_mul_left k h3
+          _ = 3 * (k * (ρ / 2)) := by ring
+          _ ≤ 3 * M := Nat.mul_le_mul_left 3 hb
+      have : (k : ℝ) * ρ ≤ 3 * M := by exact_mod_cast hkρ
+      have : (k : ℝ) ≤ 3 * M / ρ := by rw [le_div_iff₀ hρ']; linarith
+      linarith
+
+/-- The ball hypothesis of `lemma1_count` holds for `k = 4` points, `M = 8` edges and
+`ρ = 4`; `k = 8` points would break the bound `1 + 3 · 8 / 4 = 7`, and the ball hypothesis
+rules them out. -/
+theorem lemma1_count_nonvacuous :
+    4 * (4 / 2) ≤ 8 ∧ ¬ (((8 : ℕ) : ℝ) ≤ 1 + 3 * (8 : ℕ) / (4 : ℕ)) ∧ ¬ (8 * (4 / 2) ≤ 8) := by
+  refine ⟨by norm_num, by norm_num, by norm_num⟩
 
 /-- **Lemma 5 (c), upper bound.** `val ≤ e_u(p(b)) + w + ρR_C(i)` for the index `i` of
 `p(o_b)`, with `w + ρR_C(i) ≤ τ_{v′}(ô_i) + η + 2k₀ρ`, `τ_{v′}(p(o_b)) < d(v′, b) + ρ` and
