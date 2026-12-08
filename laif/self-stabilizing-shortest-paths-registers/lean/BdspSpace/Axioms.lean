@@ -8,3 +8,5 @@ import BdspSpace.ParamsSS
 #print axioms BdspSpace.no_decoder_without_information
 #print axioms BdspSpace.param_choice_ss
 #print axioms BdspSpace.param_choice_ss_nonvacuous
+#print axioms BdspSpace.param_choice_ss_bit
+#print axioms BdspSpace.param_choice_ss_bit_nonvacuous

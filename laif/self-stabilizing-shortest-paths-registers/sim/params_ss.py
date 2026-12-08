@@ -8,6 +8,10 @@ Asserted:
   (3) p L >= 2 Y h (S + 1), so N p L <= (S + 1) Q + N T h (S + 1) forces T >= Y;
   (4) 18 (S + 1) (2Y)^2 > n, i.e. Y^2 > n / (72 (S + 1));
   (5) the largest weight H = 2W + Y + 1 is at most n, and 4W <= n.
+Theorem 3 (one bit per entry, parent outputs): Y = 2^h the largest power of two with h >= 2 and
+9 h (S + 1) Y^2 <= n (needs 288 (S + 1) <= n), p = floor(n / (4Y)), N = 4 (S + 1) Y, Q = pY + 2Y. Asserted:
+node count 1 + N + p + Q <= n, 2 (S + 1) Q <= N p, p >= 2 Y h (S + 1) (so N p <= (S + 1) Q + N T h (S + 1)
+forces T >= Y), Y^2 > n / (36 lam (S + 1)), and the largest weight Y + 6 <= sqrt n.
 """
 import math
 
@@ -28,6 +32,19 @@ def check(n, S):
     return True
 
 
+def check_bit(n, S):
+    lam = n.bit_length() - 1
+    if 288 * (S + 1) > n: return False
+    Y, h = 4, 2
+    while 9 * (h + 1) * (S + 1) * (2 * Y) ** 2 <= n: Y *= 2; h += 1
+    p = n // (4 * Y); N = 4 * (S + 1) * Y; Q = p * Y + 2 * Y
+    assert 9 * h * (S + 1) * Y * Y <= n and h + 1 <= lam
+    assert 1 + N + p + Q <= n and 2 * (S + 1) * Q <= N * p, (n, S)
+    assert p >= 2 * Y * h * (S + 1), (n, S)
+    assert 36 * lam * (S + 1) * Y * Y > n and Y + 6 <= math.isqrt(n), (n, S)
+    return True
+
+
 if __name__ == "__main__":
     runs = 0
     for e in range(8, 64):
@@ -37,4 +54,12 @@ if __name__ == "__main__":
                 runs += 1; S = 2 * S + 1
             for S in (e, e * e, math.isqrt(n), n // 72 - 1):
                 if S >= 0 and check(n, S): runs += 1
-    print('ok', runs, 'parameter sets')
+    bit = 0
+    for e in range(9, 64):
+        for n in (2 ** e, 2 ** e + 2 ** (e - 1), 2 ** (e + 1) - 1):
+            S = 0
+            while check_bit(n, S):
+                bit += 1; S = 2 * S + 1
+            for S in (e, e * e, math.isqrt(n), n // 288 - 1):
+                if S >= 0 and check_bit(n, S): bit += 1
+    print('ok', runs, 'parameter sets;', bit, 'for Theorem 3')

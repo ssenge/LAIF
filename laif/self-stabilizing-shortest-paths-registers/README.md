@@ -1,4 +1,4 @@
-# Register size and stabilization time for self-stabilizing shortest-path distances
+# Register size and stabilization time for self-stabilizing shortest paths
 
 Posted 2026-12-08.
 
@@ -7,6 +7,7 @@ Posted 2026-12-08.
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
 | Self-stabilizing exact single-source shortest-path distances, synchronous state model, registers of S bits with 72(S + 1) ≤ n, weights in {1, ..., n} | Ω(D) rounds; Ω(log n) bits per register for silent algorithms for spanning trees and related tasks [1]; no lower bound on the stabilization time in terms of the register size | Every deterministic algorithm with S-bit registers has stabilization time greater than √(n / (72(S + 1))) on some instance of hop diameter at most log n + 5, even from a configuration that was stabilized before a single weight decrease | Claim; the counting step and the parameter choice in Lean |
+| Same model, shortest-path trees: every node outputs a neighbour on a shortest path to s | as above | Stabilization time greater than √(n / (36 log n (S + 1))) for 288(S + 1) ≤ n, on the same kind of instances; Ω(√n / log n) rounds with O(log n)-bit registers | Claim; the counting step and the parameter choice in Lean |
 
 For S = O(log n) registers this gives Ω(√(n / log n)) rounds on networks whose hop diameter is O(log n), and
 stabilization within polylogarithmically many rounds needs registers of n / polylog(n) bits. The bound comes
@@ -46,6 +47,14 @@ In particular the stabilization time of the algorithm exceeds √(n / (72(S + 1)
 
 **Corollary 2.** With S = O(log n) the stabilization time is Ω(√(n / log n)) on graphs of hop diameter O(log n).
 An algorithm that stabilizes within τ rounds on all instances of this family needs S + 1 > n / (72 τ²).
+
+**Theorem 3 (shortest-path trees).** Let n ≥ 256 and 288(S + 1) ≤ n. Theorem 1 holds for algorithms in which the
+output of every node v ≠ s is a neighbour of v on a shortest path from v to s, with weights in {1, ..., √n} and
+stabilization time greater than
+
+  √(n / (36 λ (S + 1))).
+
+With S = O(log n) this is Ω(√n / log n).
 
 ## Proof
 
@@ -91,6 +100,24 @@ T ≥ Y > ℓ, which contradicts T ≤ ℓ. So for some M and i the outputs afte
 2h + 6 ≤ log n + 5: a padding node reaches t_0 through s, v_1, a_1 and c_{1,0} in five hops,
 any two tree nodes are at most 2h hops apart, and one leaf edge reaches any path node.
 
+**Shortest-path trees (Theorem 3).** A parent pointer carries one bit about M, so take M ∈ {0, 1}^{N×p} and add
+one public edge s t_ℓ, between the source and the last leaf of the tree. The edges v_i a_j have weight 2 if M_ij = 1
+and 4 otherwise, the leaf edges t_ℓ x_j and the padding, path and a_j c_{j,0} edges weight 1, the edge s t_ℓ weight
+ℓ + 4, and the other tree and leaf edges and the edges s v_i weight H = ℓ + 7. Update i lowers s v_i to 1. Then
+d(s, a_j) is 3 or 5, since a detour through three edges of the bipartite part costs at least 7, and every path that
+uses an edge of weight H costs more than ℓ + 6. So x_j is reached at cost ℓ + 4 along its own path if M_ij = 1, while
+the route s t_ℓ x_j costs ℓ + 5, and at cost ℓ + 5 through t_ℓ if M_ij = 0, while its own path costs ℓ + 6. The
+shortest path is unique in both cases, and the parent of x_j is c_{j,ℓ−1} if M_ij = 1 and t_ℓ otherwise. All
+inputs on P, including the weight of s t_ℓ, are independent of M and i. The leaf t_ℓ lies in B_t for every t ≤ ℓ, so
+the edge s t_ℓ adds one edge to the boundary of Lemma 2, which then has at most h edges per round. The counting gives
+
+  N p ≤ (S + 1)|P| + N T h (S + 1).
+
+Let Y = 2^h be the largest power of two with h ≥ 2 and 9h(S + 1)Y² ≤ n, p = ⌊n / (4Y)⌋ and N = 4(S + 1)Y. Then the
+instance has at most n nodes, the registers of P hold at most half of the Np bits, and p ≥ 2Yh(S + 1), so T ≥ Y > ℓ
+as before. By the choice of Y, 9(h + 1)(S + 1)(2Y)² > n with h + 1 ≤ λ, so Y² > n / (36λ(S + 1)). The largest weight
+is Y + 6 ≤ √n.
+
 **Why registers matter.** In the state model a register is both the memory of a node and what its neighbours see,
 so S enters twice: the registers of P can hold (S + 1)|P| bits about M, and each boundary edge carries S + 1 bits
 per round. Both are needed for the balance Y² ≈ n/S. Without the bound on the register, a node could store and
@@ -104,7 +131,12 @@ show all weights it has ever seen.
   state, which includes reading the sender's register.
 - `sim/params_ss.py` recomputes the parameter choice in exact integer arithmetic for 5707 settings of n (from 2^8 to
   2^64) and S and asserts the node count, the half-information condition, pL ≥ 2Yh(S + 1), the closed form
-  Y² > n / (72(S + 1)) and the weight bound.
+  Y² > n / (72(S + 1)) and the weight bound; for Theorem 3 it checks the same for 5339 settings, with
+  p ≥ 2Yh(S + 1) and Y² > n / (36λ(S + 1)).
+- `sim/parents.py` builds the instance of Theorem 3 for five sizes and twelve matrices each and asserts, for every
+  update i and output j, that x_j has exactly one shortest-path neighbour, c_{j,ℓ−1} if M_ij = 1 and t_ℓ otherwise,
+  that all weights are at most ℓ + 7, that the moving cut with the edge s t_ℓ has at most h boundary edges per
+  round, and that the one-way simulation reproduces the states on B_t for t ≤ ℓ.
 - `lean/BdspSpace/Counting.lean`: `count_bound_states` proves the counting inequality N p L ≤ (S + 1)Q + N K for any
   advice made of Q states of at most S bits and K message bits per row; `count_bound_nonvacuous` shows that it can
   hold with equality.
@@ -112,21 +144,24 @@ show all weights it has ever seen.
   4(S + 1)Y ≤ LN ≤ 4(S + 1)YL the instance has at most n nodes, the registers of P hold at most half of the bits of
   M, the counting inequality with K = T h (S + 1) forces Y ≤ T, and the weights are at most n.
   `param_choice_ss_nonvacuous` shows that all hypotheses hold for n = 2^40 and S = 63 with Y = 2^14.
+  `param_choice_ss_bit` proves the same four statements for Theorem 3 (one bit per entry, 2 ≤ h,
+  9h(S + 1)Y² ≤ n, N = 4(S + 1)Y, largest weight Y + 6), and `param_choice_ss_bit_nonvacuous` instantiates it for
+  n = 2^40 and S = 63 with Y = 2^13.
 - `lean/axioms.txt`: all these theorems use only propext, Classical.choice and Quot.sound.
 
 ## Scope
 
 - **Not formalized:** Lemmas 1 and 2 (the distances in G(M), the hop diameter and the one-way simulation), the
+  unique parents of Theorem 3, the
   choice of the stabilized configuration, and so the hypothesis of `count_bound_states` that each row can be
   decoded. These are written proofs, with the numerical checks above.
 - The theorem is stated for deterministic algorithms and for the synchronous execution.
-- The outputs are the distances. The bound does not apply to algorithms that only output a shortest-path tree.
 - The weights are integers up to n. The bound says nothing about networks whose shortest paths have few hops.
 
 ## Files
 
 - `README.md`: this page with the proof.
-- `sim/gadget.py`, `sim/params_ss.py`: the checks above (Python 3, standard library only).
+- `sim/gadget.py`, `sim/parents.py`, `sim/params_ss.py`: the checks above (Python 3, standard library only).
 - `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/ParamsSS.lean`: the counting step and the parameter choice;
   `lean/BdspSpace/Axioms.lean`, `lean/axioms.txt`.
 

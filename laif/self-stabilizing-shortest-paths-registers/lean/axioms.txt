@@ -6,3 +6,5 @@
 'BdspSpace.no_decoder_without_information' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BdspSpace.param_choice_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BdspSpace.param_choice_ss_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BdspSpace.param_choice_ss_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BdspSpace.param_choice_ss_bit_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
