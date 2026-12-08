@@ -1,0 +1,6 @@
+'WDiamCore.tauHat_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCore.tauHat_bounds_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCore.card_centres_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCore.greedy_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCore.card_centres_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCore.floor_div_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Approximate eccentricities of weighted planar networks
 
-Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/).
+Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/); the value bounds of Lemmas C and F in Lean, in abstract form, see [Lean](#lean).
 
 ## Result
 
@@ -189,7 +189,15 @@ python3 -I wdiam.py ctl SEED SECS
 
 - The decomposition (T3), its Õ(D²) bound and the remark on Õ(D) are taken from [1], the approximate shortest paths from [2] and [3], and the aggregation and tree operations from [3] and [4], as stated there. [1] builds the decomposition on an exact shortest path tree; here it runs on the approximate tree, and [1] notes that the separator algorithm of [5] does not depend on the tree.
 - The simulation checks the lemmas of Sections 2 to 5 on a simpler decomposition and with simulated errors. It does not run the distributed algorithm and does not measure rounds.
-- Nothing here is formalized in Lean.
+- Lean covers the value bounds of Lemmas C and F and the rounding step, in the abstract form of the [Lean](#lean) section. Not formalized: the decomposition, the walk and its portals, Lemmas A, B, D, E, 1 to 3 and 5, the round counts, and the cited tools.
+
+## Lean
+
+[`lean/WDiamCore.lean`](lean/WDiamCore.lean), Lean 4 (v4.36.0-rc1) with Mathlib at revision d875a8d, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)).
+
+- `tauHat_bounds` (Lemma C). For a nonempty finite set S of corners with values f ≥ 0, a symmetric `walk` with the triangle inequality, a portal p(o) with walk(o, p(o)) ≤ ρ for every o ∈ S, δ ≥ 0, and computed values gh with: for every portal j = p(o), some o′ ∈ S with p(o′) = j and f(o′) + walk(o′, j) ≤ gh(j), and gh(p(o)) ≤ (1 + δ)(f(o) + walk(o, p(o))) for every o ∈ S. Then for every i, with τ = min over o ∈ S of f(o) + walk(o, i) and τ̂ = min over portals j of gh(j) + walk(j, i): τ ≤ τ̂ ≤ τ + 2ρ + δ(τ + ρ). Since τ ≤ τ_max, this gives the bound of Lemma C. `tauHat_bounds_nonvacuous` gives an instance with one corner and its portal where all hypotheses hold (ρ = δ = 1) and τ < τ̂.
+- `card_centres_le` (Lemma F). For a finite set C of centres, exact patterns r and computed patterns rh in ℤ^ι with |rh(v)(i) − r(v)(i)| ≤ k for all v ∈ C and i, and any two distinct centres more than 2k apart in some coordinate: |C| is at most the number of distinct exact patterns on C. `greedy_sep` is the pairwise step of the greedy rule: if b is not covered by a, some coordinate differs by more than 2k. `card_centres_le_nonvacuous` gives two centres where the hypotheses hold and the bound is attained, and two points with one exact pattern, so the conclusion is not automatic.
+- `floor_div_sub_le`. For ρ > 0 and |x − y| ≤ e: |⌊x/ρ⌋ − ⌊y/ρ⌋| ≤ ⌈e/ρ⌉ + 1. With e = 2η this gives the bound k₀ of Section 5.
 
 ## References
 
