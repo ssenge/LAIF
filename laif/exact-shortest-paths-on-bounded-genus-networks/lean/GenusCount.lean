@@ -54,6 +54,52 @@ theorem runs_le_nonvacuous :
 
 variable {V : Type*}
 
+/-- **The tree part of `Z`.** A tree edge is named by its lower end `u` (the edge from `u` to
+its parent `par u`). An edge lies in the smallest subtree that holds all ends only if the
+subtree of `u` holds some end `e`, that is, `u = par^[k] e` for some `k` below the depth of
+`e`. With ends of depth at most `D`, the tree part has at most `|ends| * D` edges. -/
+theorem card_steiner_le [DecidableEq V] (par : V → V) (dep : V → ℕ) (D : ℕ) (ends ZT : Finset V)
+    (hZ : ∀ u ∈ ZT, ∃ e ∈ ends, ∃ k < dep e, par^[k] e = u)
+    (hdep : ∀ e ∈ ends, dep e ≤ D) : ZT.card ≤ ends.card * D := by
+  have hsub : ZT ⊆ ends.biUnion fun e => (range (dep e)).image fun k => par^[k] e := by
+    intro u hu
+    obtain ⟨e, he, k, hk, rfl⟩ := hZ u hu
+    exact mem_biUnion.2 ⟨e, he, mem_image.2 ⟨k, mem_range.2 hk, rfl⟩⟩
+  calc ZT.card ≤ _ := card_le_card hsub
+    _ ≤ ∑ e ∈ ends, ((range (dep e)).image fun k => par^[k] e).card := card_biUnion_le
+    _ ≤ ∑ e ∈ ends, dep e := sum_le_sum fun e _ => card_image_le.trans (by simp)
+    _ ≤ ∑ _e ∈ ends, D := sum_le_sum hdep
+    _ = ends.card * D := by simp
+
+/-- **Size of `Z`.** With `|L| = 2g`, at most `2|L|` ends of depth at most `D`, and the tree
+part as in `card_steiner_le`, the cut graph has at most `2g + 4gD` edges. -/
+theorem card_cut_le [DecidableEq V] (par : V → V) (dep : V → ℕ) (D g nL : ℕ) (ends ZT : Finset V)
+    (hL : nL = 2 * g) (hends : ends.card ≤ 2 * nL)
+    (hZ : ∀ u ∈ ZT, ∃ e ∈ ends, ∃ k < dep e, par^[k] e = u)
+    (hdep : ∀ e ∈ ends, dep e ≤ D) : nL + ZT.card ≤ 2 * g + 4 * g * D := by
+  have h := card_steiner_le par dep D ends ZT hZ hdep
+  have h2 : ends.card * D ≤ 4 * g * D := Nat.mul_le_mul_right D (by omega)
+  omega
+
+/-- The hypotheses of `card_steiner_le` hold with equality for a path `3 → 2 → 1 → 0` with one
+end of depth `3` (`D = 3`, tree part `{1, 2, 3}`), and the tree part may not contain a
+vertex above no end. -/
+theorem card_steiner_le_nonvacuous :
+    (∀ u ∈ ({1, 2, 3} : Finset ℕ), ∃ e ∈ ({3} : Finset ℕ), ∃ k < (fun v : ℕ => v) e,
+      (fun v : ℕ => v - 1)^[k] e = u) ∧
+    ({1, 2, 3} : Finset ℕ).card = ({3} : Finset ℕ).card * 3 ∧
+    ¬ ∃ e ∈ ({3} : Finset ℕ), ∃ k < (fun v : ℕ => v) e, (fun v : ℕ => v - 1)^[k] e = 4 := by
+  refine ⟨?_, by decide, ?_⟩
+  · intro u hu
+    simp only [mem_insert, mem_singleton] at hu
+    refine ⟨3, by simp, 3 - u, show 3 - u < 3 by omega, ?_⟩
+    rcases hu with rfl | rfl | rfl <;> rfl
+  · rintro ⟨e, he, k, hk, h⟩
+    simp only [mem_singleton] at he
+    subst he
+    interval_cases k <;> simp_all
+
+
 /-- **Lemma 4, iteration.** `runs k v` is the value of `v` after `k` runs. The path is cut
 at the points `z 0 = s, z 1, …, z m = v`, with pieces of lengths `ℓ i`. If the start has
 value at most `0`, values never increase, and every run relaxes every piece, then after

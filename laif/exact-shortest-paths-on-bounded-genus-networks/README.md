@@ -35,7 +35,7 @@ To our knowledge no bound that depends only on g and D was known for exact short
 
     |Z| ≤ 2g + 4g·D,
 
-since the subtree is a union of at most 4g tree paths to the root. For g = 0, Z is empty.
+since the subtree lies in the union of the tree paths from the at most 4g ends of L to the root, each of at most D edges. For g = 0, Z is empty.
 
 **Lemma 2 (planar cut).** Cutting the surface along Z gives an open disc. Let G_Z be the graph obtained from G by cutting along Z: every vertex z of Z is split into one *copy* per wedge, where a wedge is the set of edges of G at z strictly between two consecutive edges of Z in rotation order. Every edge of G not in Z joins the copies that hold it, and every edge of Z becomes two edges, one on each of its sides. Then G_Z is a connected plane graph whose copies all lie on one face, and its embedding is known locally.
 
@@ -87,14 +87,14 @@ python3 -I gsssp.py SEED SECS
 - Theorem A and Lemma V are used as stated in the planar folder, with their three cited results. Part-wise aggregation on genus-g graphs is taken from [1, 5].
 - The embedding is part of the input. Computing an embedding of a bounded-genus network in this model is not covered.
 - The simulation checks the cut graph and the iteration sequentially. It does not run the distributed algorithm or measure rounds.
-- Lean covers the arithmetic of Lemma 1, the arithmetic of R ≤ 4gD + 2 from the edge count of Z, and the iteration of Lemma 4 for an abstract planar oracle, in the form of the [Lean](#lean) section. Not formalized: the tools (O) and (P), the corner graph and cotree, Lemmas 2 and 3, that Z is connected with |V(Z)| − 1 + 2g edges and is a union of L and at most 4g tree paths, that the values of (O) are walk lengths that never increase, that each piece of P is a path of G_Z, and the round counts.
+- Lean covers the arithmetic of Lemma 1, the bound |Z| ≤ 2g + 4gD from the ends of L, the arithmetic of R ≤ 4gD + 2 from the edge count of Z, and the iteration of Lemma 4 for an abstract planar oracle, in the form of the [Lean](#lean) section. Not formalized: the tools (O) and (P), the corner graph and cotree, Lemmas 2 and 3, that Z is connected with |V(Z)| − 1 + 2g edges, that the convergecast of Section 2 marks exactly the edges of the smallest subtree, that the values of (O) are walk lengths that never increase, that each piece of P is a path of G_Z, and the round counts.
 
 ## Lean
 
 [`lean/GenusCount.lean`](lean/GenusCount.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)).
 
 - `card_leftover_eq` (Lemma 1, arithmetic). For integers with n − m + f = 2 − 2g, t = n − 1 and c = f − 1, m − t − c = 2g.
-- `card_union_paths_le`. A union of k edge sets of at most D edges each has at most kD edges; with k = 4g tree paths this is the bound on the subtree part of Z.
+- `card_steiner_le`, `card_cut_le` (size of Z). A tree edge is named by its lower end u. If every edge of the tree part of Z has some end e of L in the subtree of u, that is, u = par^k(e) for some k below the depth of e, and the ends have depth at most D, then the tree part has at most |ends|·D edges; with |L| = 2g and at most 4g ends, Z has at most 2g + 4gD edges. `card_steiner_le_nonvacuous` gives a path where the bound of `card_steiner_le` holds with equality and shows that a vertex above no end is not in the tree part. `card_union_paths_le` is the general bound: a union of k edge sets of at most D edges each has at most kD edges.
 - `runs_le` (Rounds). If Z has v vertices and v − 1 + 2g edges (connected, cycle rank 2g) and at most 2g + 4gD edges, then R = v + 1 ≤ 4gD + 2. `runs_le_nonvacuous` shows that the bound is attained and that it fails without the edge bound.
 - `iterate_exact` (Lemma 4, iteration). Values `runs k v` after k runs never fall below the true distances d and never increase from one run to the next; the start has value at most 0; a shortest path to a vertex is cut into m pieces whose inner cut points are distinct vertices of a set Z, and every run relaxes every piece (`runs (k+1) (end of piece i) ≤ runs k (start of piece i) + length of piece i`). Then after |Z| + 1 runs the value of the vertex is its exact distance; here the Lean `Z` is the vertex set V(Z), so this is R = |V(Z)| + 1. `pieces_le_card` gives m ≤ |Z| + 1 and `iterate_le` the induction over runs. `iterate_exact_nonvacuous` gives a path with two pieces where all hypotheses hold and one run is not enough.
 

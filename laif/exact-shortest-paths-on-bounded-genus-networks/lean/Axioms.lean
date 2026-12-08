@@ -8,3 +8,6 @@ import GenusCount
 #print axioms GenusCount.pieces_le_card
 #print axioms GenusCount.iterate_exact
 #print axioms GenusCount.iterate_exact_nonvacuous
+#print axioms GenusCount.card_steiner_le
+#print axioms GenusCount.card_cut_le
+#print axioms GenusCount.card_steiner_le_nonvacuous
