@@ -38,7 +38,7 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
-| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other for every small $\varepsilon$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; the four-species example is numerical |
+| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other, and the community with species $k$ replaced by them has a positive equilibrium, for every small $\varepsilon > 0$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; stability of the split community is numerical |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -148,6 +148,17 @@ changes.
 
 For one species this recovers the sign of Theorem 4 by a different route. The pair $x_k \pm \varepsilon$ then invades
 each other with growth rates $\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3)$, as in Theorem 4.
+
+Coexistence of the split community. Replace species $k$ by types $a$ at $x_k - \varepsilon$ and $b$ at
+$x_k + \varepsilon$ with crown masses $pM$ and $(1 - p)M$, $p \in [0, 1]$, and keep the other residents. Consider the
+$n$ equations "every other resident has growth one" and $p\log\lambda_a + (1 - p)\log\lambda_b = 0$, in the unknowns
+$M$ and the other masses. At $\varepsilon = 0$ they do not depend on $p$ and are the equilibrium conditions of the
+original community, whose linearization is invertible. The implicit function theorem, applied uniformly on the compact
+interval $p \in [0, 1]$, gives $\varepsilon_0 > 0$ and a solution continuous in $p$ for all $0 < \varepsilon < \varepsilon_0$.
+Let $\Delta(p) = \log\lambda_a - \log\lambda_b$ along it. At $p = 0$ the solution is the original community with species
+$k$ moved to $x_k + \varepsilon$, so $\Delta(0)$ is the invasion growth of $x_k - \varepsilon$ into it, which is
+$\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3) > 0$. Likewise $\Delta(1) < 0$. The intermediate value theorem gives
+$p^* \in (0, 1)$ with $\Delta(p^*) = 0$. There both types have growth one, and all $n + 1$ masses are positive.
 
 Numerically, the value is positive in each of 269 random communities (2 to 6 species,
 $\sigma \in \{0.1, 0.2, 0.4, 0.8\}$, trade-off fitted to the community), and the sign $(-1)^j$ of step 3 holds in
