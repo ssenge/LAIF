@@ -4,17 +4,17 @@ Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`
 
 ## Result
 
-**Weighted Eccentricity Theorem.** Let G be a connected undirected planar network in the CONGEST model, with n vertices, hop diameter D, a known embedding and integer edge lengths in [1, W], W ≤ n^{O(1)}. For every ε ∈ (0, 1] with 1/ε ≤ n^{O(1)} there is an algorithm that, in Õ(D² + D/ε⁵) rounds and with high probability, lets every vertex u learn a value Ẽ(u) with
+**Weighted Eccentricity Theorem.** Let G be a connected undirected planar network in the CONGEST model, with n vertices, hop diameter D, a known embedding and integer edge lengths in [1, W], W ≤ n^{O(1)}. For every ε ∈ (0, 1] with 1/ε ≤ n^{O(1)} there is an algorithm that, in Õ(D/ε⁵) rounds and with high probability, lets every vertex u learn a value Ẽ(u) with
 
     ecc(u) ≤ Ẽ(u) ≤ (1 + ε)·ecc(u).
 
 So the diameter and the radius are found within a factor 1 + ε in the same bound, by one more convergecast. Õ hides factors polylogarithmic in n.
 
-The term D² is the cost of the recursive decomposition of [1, Section 6] on a spanning tree of unbounded depth. [1, Appendix B.2] remarks that it can be computed in Õ(D) rounds by computing the shortcuts for all faces of the bags of one level together. With such a bound the theorem gives Õ(D/ε⁵).
+The recursive decomposition of [1, Section 6] on a spanning tree of unbounded depth is stated there in Õ(D²) rounds, with a remark [1, Appendix B.2] that computing the shortcuts for all faces of the bags of one level together gives Õ(D). Lemma G below proves that remark with the separator algorithm of [6] for many vertex-disjoint subgraphs at once.
 
 | Problem | Previous best bound | Here |
 |---|---|---|
-| (1 + ε)-approximate diameter, weighted planar, CONGEST | Õ(D³) + poly(log(nW)/ε)·D² [1, Theorem 1.5], for the diameter | Õ(D² + D/ε⁵), and every eccentricity |
+| (1 + ε)-approximate diameter, weighted planar, CONGEST | Õ(D³) + poly(log(nW)/ε)·D² [1, Theorem 1.5], for the diameter | Õ(D/ε⁵), and every eccentricity |
 
 **Where the improvement comes from.** The algorithm of [1] computes exact distance labels of Õ(D) words, in Õ(D³) rounds, to obtain an exact shortest path tree and exact distances on both sides of each separator, and its shortcuts carry these labels. Here every distance is approximate, from the (1 + δ)-approximate shortest paths of [2] in Õ(D/δ²) rounds. Two facts make approximate values enough.
 - The separators are paths of an approximate shortest path tree T, so their total length is O(Δ log² n), where Δ is the eccentricity of the root. Portals spaced ρ apart along them are Õ(1/ε) many. No shortest path property of the separators is used, only this length bound and the fact that the values of a vertex change by at most the length walked along the separator.
@@ -26,13 +26,19 @@ Each tool runs in all bags of one depth of the decomposition at once, by the gra
 
 - **(T1) Approximate shortest paths** [2], in the form of [3, Theorem 5 and Corollary 6]. For node-disjoint connected subgraphs of a planar network and at most ℓ source sets in each, an algorithm computes with high probability, in Õ(ℓ·δ⁻²·D) rounds, for each source set a forest inside its subgraph in which every vertex learns a value between its distance from the set and 1 + δ times it. A source y with an offset a is modelled by a pendant vertex at y with an edge of length a, simulated by y. This keeps the network planar and raises the hop diameter by one.
 - **(T2) Aggregation and tree operations** [3, Theorem 3 and Lemma 4], from [4]. For disjoint connected parts, one aggregation (sum, minimum or maximum) per part takes Õ(D) rounds with high probability. On a forest with known roots, ancestor and subtree sums for an associative operation also take Õ(D) rounds. So k words are broadcast in every part in Õ(kD) rounds.
-- **(T3) Decomposition** [1, Definition 4.1, Section 6 and Appendix B.2], computed on a given spanning tree T in Õ(D²) rounds with high probability. The separator algorithm of [5] runs on the given tree, whatever its depth. It is a tree of bags of height O(log n), with root bag V, such that:
+- **(T3) Decomposition** [1, Definition 4.1, Section 6 and Appendix B.2], computed on a given spanning tree T in Õ(D) rounds with high probability by Lemma G. It is a tree of bags of height O(log n), with root bag V, such that:
   - G[X] is connected, and the child bags of a non-leaf X cover G[X] (every edge of G[X] lies in some G[Y] for a child Y);
   - the separator S_X, the set of vertices of X in more than one child, is the disjoint union of O(log n) paths of T;
   - T[X] has O(log n) components;
   - every edge lies in at most two bags of one depth;
   - a leaf has O(ε⁻¹ log² n) vertices that lie on no separator of its ancestors;
   - every vertex knows the bags that hold it.
+
+**Lemma G (decomposition in Õ(D)).** The decomposition (T3) on a given spanning tree T, of any depth, takes Õ(D) rounds with high probability.
+
+*Proof.* [1, Section 6 and Appendix B.2] builds the bags level by level, O(log n) levels. In a bag X, the vertices on separators of ancestor bags have weight 0 and the others weight 1, and T[X] is completed to a spanning tree T′_X of G[X] by O(log n) virtual edges that keep the embedding planar and are simulated in O(1) rounds [1, Claim B.3]. The separator of X is a path of T′_X that, with one more edge, closes a fundamental cycle whose interior and exterior each carry at most a constant fraction of the weight. Without its virtual edges it is the union of O(log n) paths of T. The child bags then follow from connectivity in an auxiliary graph, by low-congestion shortcuts, in Õ(D) rounds per level [1, Appendix B.2]. Only the separators cost Õ(D²) there, since [5] runs as a black box in each bag.
+
+Instead, for one level, take the planar graph Ĝ of [1, Lemma 6.1]: a vertex in several bags of the level gets one copy per bag. The bags then become vertex-disjoint connected subgraphs of Ĝ, the hop diameter of Ĝ is O(D), and a round on Ĝ takes two rounds on G. Add the virtual edges of all bags of the level to the copies in Ĝ; each is drawn along its simulating path inside the region of its bag, so the result Ĝ⁺ is planar, and a round on Ĝ⁺ takes O(1) rounds on G [1, Claim B.3]. Let the parts be the bags of the level that are not leaves, so each has more than twelve vertices of weight 1 and the weights are 1/12-proper. Every other vertex of Ĝ⁺ joins a part as a vertex of weight 0, through a forest of shortest hop paths to the parts in Ĝ⁺, with its forest edges added to the spanning tree of that part. [6, Theorem 3], applied to Ĝ⁺ and this partition, then finds, in all parts at once and in Õ(D) rounds deterministically, a 3/4-balanced path separator of each part that is a path of its spanning tree and closes a fundamental cycle with one more edge, embedded without crossings. An added vertex has weight 0 and hangs off the bag in the spanning tree, so the path, restricted to the bag, is a path of T′_X with the same balance, and the cycle still separates the vertices of X inside it from those outside. So each level takes Õ(D) rounds, and O(log n) levels take Õ(D). ∎
 
 ## 2. Setup
 
@@ -156,14 +162,14 @@ Here H and κ stand for the a-priori bounds O(log n) on the height and O(log² n
 
 Here m_X = Õ(1/ε) and Y = Õ(1/ε), so N = Õ(1/ε²) and there are Õ(1/ε⁴) centres. The rounds, with all bags of one depth in parallel and O(log n) depths:
 - the tree T: Õ(D);
-- the decomposition (T3): Õ(D²);
+- the decomposition (T3): Õ(D), by Lemma G;
 - Lemma D: Õ(D/ε);
 - Lemma C: Õ(m_X·D/δ²) = Õ(D/ε³);
 - Lemma E: Õ(D/ε³) for the runs and Õ(D/ε²) for the rows;
 - the nets: each of the Õ(1/ε⁴) centres broadcasts m_X words, Õ(D/ε⁵);
 - tokens and (b): Õ(D/ε⁴).
 
-The total is Õ(D² + D/ε⁵). The high probability comes from (T2) and (T3).
+The total is Õ(D/ε⁵). The high probability comes from (T2) and (T3).
 
 ## 7. Checks
 
@@ -187,7 +193,7 @@ python3 -I wdiam.py ctl SEED SECS
 
 ## 8. Scope
 
-- The decomposition (T3), its Õ(D²) bound and the remark on Õ(D) are taken from [1], the approximate shortest paths from [2] and [3], and the aggregation and tree operations from [3] and [4], as stated there. [1] builds the decomposition on an exact shortest path tree; here it runs on the approximate tree, and [1] notes that the separator algorithm of [5] does not depend on the tree.
+- The decomposition (T3) and its steps other than the separators are taken from [1], the separators in all bags of one level from [6, Theorem 3], the approximate shortest paths from [2] and [3], and the aggregation and tree operations from [3] and [4], as stated there. [1] builds the decomposition on an exact shortest path tree; here it runs on the approximate tree, and [1] notes that the separator algorithm of [5] does not depend on the tree.
 - The simulation checks the lemmas of Sections 2 to 5 on a simpler decomposition and with simulated errors. It does not run the distributed algorithm and does not measure rounds.
 - Lean covers the value bounds of Lemmas C and F and the rounding step, in the abstract form of the [Lean](#lean) section. Not formalized: the decomposition, the walk and its portals, Lemmas A, B, D, E, 1 to 3 and 5, the round counts, and the cited tools.
 
@@ -206,3 +212,4 @@ python3 -I wdiam.py ctl SEED SECS
 3. J. Dou, T. Götte, H. Hillebrandt, C. Scheideler, J. Werthmann. Distributed Construction of Near-Optimal Compact Routing Schemes for Planar Graphs. arXiv:2305.02854.
 4. M. Ghaffari, B. Haeupler. Distributed Algorithms for Planar Networks II: Low-Congestion Shortcuts, MST, and Min-Cut. SODA 2016.
 5. M. Ghaffari, M. Parter. Near-Optimal Distributed DFS in Planar Graphs. DISC 2017.
+6. Y. Abd-Elhaleem, M. Dory, O. Weimann. A Simple Distributed Deterministic Planar Separator. SIROCCO 2026, arXiv:2602.22916.
