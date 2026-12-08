@@ -896,7 +896,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 523. J. E. Cohen. Convexity properties of products of random nonnegative matrices. Proc. Natl. Acad. Sci. USA 77 (1980) 3749–3752.
 524. O. Goldreich, D. Ron. A sublinear bipartiteness tester for bounded degree graphs. Combinatorica 19:335-373, 1999.
 525. A. Ambainis, A. M. Childs, Y.-K. Liu. Quantum property testing for bounded-degree graphs. APPROX/RANDOM 2011, pages 365-376. arXiv:1012.3174.
-526. Y. Yoshida. Tolerant testing for unique games. arXiv:2605.17760.
+526. Y. Yoshida. Tolerant testing for bipartiteness and unique games. arXiv:2605.17760.
 
 ## Copyright
 
