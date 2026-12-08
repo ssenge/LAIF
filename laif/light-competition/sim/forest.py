@@ -2,7 +2,7 @@
 disturbance; a canopy plant sets seed at rate f C(t) until overtopped or until the patch is disturbed at age tau.
 Light response Phi(b) = E_tau[min(tau, b^{-1/gam})^{gam+1}]/(gam+1): periodic disturbance (tau = 1) or random
 disturbance (tau exponential with mean 1). Checks: singular strategy, s_xx + s_yy > 0 by the formula of Theorem 5
-and by finite differences, and stable coexistence of x* -+ eps."""
+and by finite differences, and coexistence of x* -+ eps, stable under the generation map N -> N lambda(N)."""
 import numpy as np, sys
 from scipy.special import erfc, gammainc, gamma as Gam
 from scipy.optimize import brentq, fsolve
@@ -48,7 +48,7 @@ def run(regime, sig, F):
             e = np.zeros(2); e[j] = 1e-6*N[j]; Jm[:, j] = (Sm(N + e) - Sm(N - e))/(2*e[j])
         rad = max(abs(np.linalg.eigvals(Jm))); r = np.max(abs(lam(u, u, sol) - 1))
         assert np.all(sol > 0) and r < 1e-9 and rad < 1, (eps, sol, r, rad)
-    print("   pairs x* -+ eps coexist stably for eps/tau = 0.1, 0.05, 0.02")
+    print("   pairs x* -+ eps coexist, stable under the generation map, for eps/tau = 0.1, 0.05, 0.02")
 for regime, sig, F in [("periodic", 0.4, 12.0), ("random", 0.4, 6.0), ("periodic", 0.2, 30.0), ("random", 0.8, 6.0)]:
     run(regime, sig, F)
 print("all checks passed")
