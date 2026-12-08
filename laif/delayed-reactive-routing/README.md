@@ -12,6 +12,7 @@ Posted 2026-12-08.
 In words: when route choice reacts to travel times that are Δ old, the inflow swings from one link to the other,
 and queues of order (u − ν)Δ build and drain in every swing. Each particle loses u(u − ν)Δ / (2ν²) on average, Δ at full
 load, while the system optimum loses almost nothing. So the ratio to central routing grows without bound as Δ/τ grows.
+Below full load, for ν < u ≤ (m − 1)ν, the loss is exactly (u − ν)Δ/(2ν) for every number of routes m ≥ 3.
 With m parallel routes at full load the loss lies between (m − 1)Δ/2 and mΔ, so it grows linearly with the number of
 routes; for m ≥ 4 it exceeds the two-link loss Δ.
 The same holds for routes fixed at departure with exact current travel times: by the time a driver reaches the
@@ -69,6 +70,15 @@ follow the delayed table and the rest split evenly, rate (1 − p)ν on every li
   p(m − 1)Δ/2 ≤ liminf_{T→∞} (m_T − τ) ≤ limsup_{T→∞} (m_T − τ) ≤ pmΔ,  OPT_T = τ.
 
 The loss is proportional to the share of drivers who react to stale travel times.
+
+**Theorem 9 (m links, load up to (m − 1)ν).** In the model of Theorem 5 with m ≥ 3 and inflow ν < u ≤ (m − 1)ν
+instead of mν, every holding of the inflow lasts exactly Δ and starts at an empty link, and for every T that is a
+multiple of Δ
+
+  m_T − τ = (u − ν)Δ / (2ν),  OPT_T = τ.
+
+The loss does not depend on m in this range. For u = (m − 1/2)ν and m = 3, 4 some holdings are longer than Δ, and
+the simulations show a larger loss, rising to the full-load value of Theorem 5.
 
 **Proposition 3 (current travel times).** With Δ = 0 the rule has m_T ≤ τ + δ.
 
@@ -215,6 +225,19 @@ holding of length at least Δ.
 capacity pν, and the table compares queues, so the queues follow the trajectory of Theorem 5 with ν replaced by pν.
 Hence m(m − 1)pνΔ/2 ≤ lim Q ≤ m²pνΔ, and dividing by the inflow mν as in Theorem 5 gives the bounds.
 
+**Theorem 9.** OPT_T = τ, since rate u/m < ν on every link creates no queue. We show by induction over k that the
+holding of C on [kΔ, (k + 1)Δ) is link C_k, which is empty at kΔ, and that A switches at kΔ to an empty link
+C_{k+1} ≠ C_k. At time 0, C_0 = link 1 is empty; it receives the inflow and grows at once, while the other links
+are empty and stay so, so A switches at time 0 to an empty link C_1. Suppose the claim holds up to k. Link C_{k+1}
+received no inflow on [kΔ, (k + 1)Δ), so it is still empty at (k + 1)Δ; it receives the inflow from then on and
+grows at rate u − ν, while A = C_{k+1}. A link left with the queue (u − ν)Δ at the end of its holding empties
+within (u − ν)Δ/ν ≤ (m − 2)Δ (`drain_fits`). So at (k + 1)Δ the links C_k, C_{k−1}, ..., C_{k−m+3} may hold a queue
+and every other link is empty. With C_{k+1} these are at most m − 1 links, so an empty link other than C_{k+1}
+exists; it is strictly cheaper right after (k + 1)Δ, and A switches to it at (k + 1)Δ (links without inflow drain
+in parallel, so A does not change in between). This completes the induction. A particle entering at offset r into a
+holding finds the queue (u − ν)r and waits (u − ν)r/ν; the average over a holding is (u − ν)Δ/(2ν)
+(`holding_wait`).
+
 **Proposition 3.** With Δ = 0 the rule sends all particles to link 1 until q_1 = δν. From then on it keeps
 c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no particle needs more than τ + δ.
 
@@ -242,6 +265,11 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   the final Q equals that of Theorem 5 with capacity pν, lies in [m(m − 1)pνΔ/2, m²pνΔ], and is within 1% of
   (m − 1)(m + 2)pνΔ/2. In the units q/(νΔ) and t/Δ the dynamics of Theorem 5 depends only on m, so the random ν
   and Δ in `mlinks.py` check the scaling, and the coverage is m ≤ 12.
+- `sim/partial.py` runs Theorem 9 exactly for 60 random instances (3 ≤ m ≤ 10, ν < u ≤ (m − 1)ν) and asserts that
+  every holding lasts exactly Δ, starts at an empty link, and that the exact mean waiting time over [0, kΔ] equals
+  (u − ν)Δ/(2ν); for u = (m − 1/2)ν and m = 3, 4 it checks that some holding is longer than Δ.
+- `lean/StaleRouting/Partial.lean`: `holding_wait` (the average waiting time over a holding), `drain_fits` (the
+  condition u ≤ (m − 1)ν), and `holding_wait_nonvacuous`.
 - `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of the
   lower bound of Theorem 5; `expiry_new_le`, `expiry_old_le` and `value_le` are the steps of Lemma 7, and
   `growth_bound` the count of the upper bound. `deadline_sum_nonvacuous` and `growth_bound_nonvacuous` show that
@@ -261,7 +289,7 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
   argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument,
   the expiry induction and the growth-time argument of Theorem 5 (an empty link other than C had no inflow for Δ,
-  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
 - The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links at full
   load, in Corollary 6 behind a common approach link. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
@@ -274,9 +302,9 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 ## Files
 
 - `README.md`: this page with the proofs.
-- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`: the exact simulations and the limit-cycle check (Python 3,
+- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`, `sim/partial.py`: the exact simulations and the limit-cycle check (Python 3,
   standard library only).
-- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Partial.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 

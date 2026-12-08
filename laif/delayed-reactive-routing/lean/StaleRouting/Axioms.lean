@@ -1,5 +1,6 @@
 import StaleRouting.Relay
 import StaleRouting.Links
+import StaleRouting.Partial
 #print axioms StaleRouting.cycle_length_le
 #print axioms StaleRouting.cycle_average
 #print axioms StaleRouting.ratio_bound
@@ -19,3 +20,6 @@ import StaleRouting.Links
 #print axioms StaleRouting.growth_bound
 #print axioms StaleRouting.growth_bound_nonvacuous
 #print axioms StaleRouting.expiry_new_le_needs_hyp
+#print axioms StaleRouting.holding_wait
+#print axioms StaleRouting.drain_fits
+#print axioms StaleRouting.holding_wait_nonvacuous
