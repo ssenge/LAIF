@@ -1,0 +1,4 @@
+'QSpanner.geom_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.geom_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.sum_sqrt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.doubling_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
