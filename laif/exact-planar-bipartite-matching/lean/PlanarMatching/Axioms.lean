@@ -172,4 +172,7 @@ import PlanarMatching
 #print axioms PlanarMatching.chain_le_last
 #print axioms PlanarMatching.chain_and
 #print axioms PlanarMatching.insertion_dist
-#print axioms PlanarMatching.insertion_instance
+#print axioms PlanarMatching.Rounds.sum_sq_le_sq_sum
+#print axioms PlanarMatching.Rounds.card_entries_le
+#print axioms PlanarMatching.Rounds.treewidth_depth_cost
+#print axioms PlanarMatching.Rounds.rounds_nonvacuous
