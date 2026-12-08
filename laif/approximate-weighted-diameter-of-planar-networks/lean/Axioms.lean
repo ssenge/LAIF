@@ -23,3 +23,7 @@ import WDiamLevels
 #print axioms WDiamLevels.chain_depth_bound
 #print axioms WDiamLevels.child_weight_le_nonvacuous
 #print axioms WDiamLevels.chain_depth_bound_nonvacuous
+#print axioms WDiamCount.singleCrossing_shift
+#print axioms WDiamCount.floor_eq_of_levelSet_eq
+#print axioms WDiamCount.card_rounded_le
+#print axioms WDiamCount.card_rounded_le_nonvacuous

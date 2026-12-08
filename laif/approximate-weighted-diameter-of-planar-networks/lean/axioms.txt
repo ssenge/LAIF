@@ -20,3 +20,7 @@
 'WDiamLevels.chain_depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamLevels.child_weight_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamLevels.chain_depth_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCount.singleCrossing_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCount.floor_eq_of_levelSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCount.card_rounded_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCount.card_rounded_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

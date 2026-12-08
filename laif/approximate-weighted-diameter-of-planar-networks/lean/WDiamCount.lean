@@ -210,4 +210,121 @@ theorem card_bound_needs_crossing :
   rw [h]
   simp [Finset.card_univ, Fintype.card_finset]
 
+/-- A common shift keeps the single crossing. -/
+theorem singleCrossing_shift {f g : Fin m → ℝ} (c : ℝ) (h : SingleCrossing f g) :
+    SingleCrossing (fun i => f i - c) (fun i => g i - c) := by
+  intro ⟨i, j, k, hij, hjk, hh⟩
+  apply h
+  refine ⟨i, j, k, hij, hjk, ?_⟩
+  simp only [sub_lt_sub_iff_right] at hh
+  exact hh
+
+/-- For values in `[0, Yρ)`, equal level sets give equal floors. -/
+theorem floor_eq_of_levelSet_eq {ρ : ℝ} (hρ : 0 < ρ) {f g : Fin m → ℝ}
+    (hf : ∀ i, 0 ≤ f i ∧ f i < Y * ρ) (hg : ∀ i, 0 ≤ g i ∧ g i < Y * ρ)
+    (h : levelSet (Y := Y) ρ f = levelSet (Y := Y) ρ g) (i : Fin m) :
+    ⌊f i / ρ⌋ = ⌊g i / ρ⌋ := by
+  have key : ∀ f g : Fin m → ℝ, (∀ i, 0 ≤ f i ∧ f i < Y * ρ) →
+      levelSet (Y := Y) ρ f = levelSet (Y := Y) ρ g → ⌊f i / ρ⌋ ≤ ⌊g i / ρ⌋ := by
+    intro f g hf h
+    set k := ⌊f i / ρ⌋ with hk
+    have h0 : 0 ≤ k := Int.floor_nonneg.2 (div_nonneg (hf i).1 hρ.le)
+    have hlt : k < Y := by
+      rw [hk, Int.floor_lt]; push_cast
+      rw [div_lt_iff₀ hρ]; exact (hf i).2
+    have hkf : (k : ℝ) * ρ ≤ f i := by
+      have := Int.floor_le (f i / ρ); rw [← hk] at this
+      rwa [le_div_iff₀ hρ] at this
+    have hy : k.toNat < Y := by omega
+    have hmem : (i, (⟨k.toNat, hy⟩ : Fin Y)) ∈ levelSet (Y := Y) ρ f := by
+      rw [mem_levelSet]
+      have : ((k.toNat : ℕ) : ℝ) = (k : ℝ) := by exact_mod_cast Int.toNat_of_nonneg h0
+      simpa [this] using hkf
+    rw [h, mem_levelSet] at hmem
+    have : ((k.toNat : ℕ) : ℝ) = (k : ℝ) := by exact_mod_cast Int.toNat_of_nonneg h0
+    simp only [this] at hmem
+    exact Int.le_floor.2 (by rw [le_div_iff₀ hρ]; exact hmem)
+  exact le_antisymm (key f g hf h) (key g f hg h.symm)
+
+/-- **Lemma 3.** Patterns `g v` that pairwise cross at most once and whose rounded values
+`⌊g v i / ρ⌋` lie in `[a, a + Y)` give at most `1 + N + N(N-1)/2` distinct rounded vectors,
+`N = mY`. -/
+theorem card_rounded_le [DecidableEq V] {ρ : ℝ} (hρ : 0 < ρ) (a : ℤ) (g : V → Fin m → ℝ)
+    (S : Finset V) (hsc : ∀ u ∈ S, ∀ v ∈ S, SingleCrossing (g u) (g v))
+    (hrange : ∀ v ∈ S, ∀ i, a ≤ ⌊g v i / ρ⌋ ∧ ⌊g v i / ρ⌋ < a + Y) :
+    (S.image fun v => fun i => ⌊g v i / ρ⌋).card ≤ 1 + m * Y + (m * Y).choose 2 := by
+  classical
+  set f : V → Fin m → ℝ := fun v i => g v i - a * ρ with hfdef
+  have hfl : ∀ v i, ⌊g v i / ρ⌋ = ⌊f v i / ρ⌋ + a := by
+    intro v i
+    have : g v i / ρ = f v i / ρ + a := by
+      simp only [hfdef]; field_simp; ring
+    rw [this, Int.floor_add_intCast]
+  have hfr : ∀ v ∈ S, ∀ i, 0 ≤ f v i ∧ f v i < Y * ρ := by
+    intro v hv i
+    obtain ⟨h1, h2⟩ := hrange v hv i
+    rw [hfl] at h1 h2
+    have h1' : 0 ≤ ⌊f v i / ρ⌋ := by omega
+    have h2' : ⌊f v i / ρ⌋ < Y := by omega
+    constructor
+    · have := Int.floor_nonneg.1 h1'
+      exact (div_nonneg_iff.1 this).elim (fun h => h.1) (fun h => absurd h.2 (not_le.2 hρ))
+    · have := Int.floor_lt.1 h2'
+      push_cast at this
+      rwa [div_lt_iff₀ hρ] at this
+  set A := fun v => levelSet (Y := Y) ρ (f v)
+  set r := fun v => fun i => ⌊g v i / ρ⌋
+  have hdet : ∀ u ∈ S, ∀ v ∈ S, A u = A v → r u = r v := by
+    intro u hu v hv h
+    funext i
+    simp only [r, hfl, floor_eq_of_levelSet_eq hρ (hfr u hu) (hfr v hv) h i]
+  have hpair : ((S.image fun v => (A v, r v)).image Prod.fst) = S.image A := by
+    rw [image_image]; rfl
+  have hinj : Set.InjOn Prod.fst ((S.image fun v => (A v, r v) : Finset _) : Set (Finset (Fin m × Fin Y) × (Fin m → ℤ))) := by
+    intro x hx y hy hxy
+    simp only [coe_image, Set.mem_image, mem_coe] at hx hy
+    obtain ⟨u, hu, rfl⟩ := hx
+    obtain ⟨v, hv, rfl⟩ := hy
+    simp only at hxy
+    simp [hxy, hdet u hu v hv hxy]
+  calc (S.image r).card = ((S.image fun v => (A v, r v)).image Prod.snd).card := by
+        rw [image_image]; rfl
+    _ ≤ (S.image fun v => (A v, r v)).card := card_image_le
+    _ = (S.image A).card := by rw [← hpair, card_image_of_injOn hinj]
+    _ ≤ 1 + m * Y + (m * Y).choose 2 :=
+        card_levelSets_le ρ hρ.le f S (fun u hu v hv => singleCrossing_shift _ (hsc u hu v hv))
+
+/-- The hypotheses of `card_rounded_le` hold for two patterns on three positions, where the
+crossing condition is not automatic, with different rounded vectors in `[0, 2)`. -/
+theorem card_rounded_le_nonvacuous :
+    ∃ (S : Finset (Fin 2)) (g : Fin 2 → Fin 3 → ℝ),
+      (∀ u ∈ S, ∀ v ∈ S, SingleCrossing (g u) (g v)) ∧
+      (∀ v ∈ S, ∀ i, (0 : ℤ) ≤ ⌊g v i / 1⌋ ∧ ⌊g v i / 1⌋ < 0 + (2 : ℕ)) ∧
+      2 ≤ (S.image fun v => fun i => ⌊g v i / 1⌋).card := by
+  refine ⟨univ, fun v i => ((v.val * min i.val 1 : ℕ) : ℝ), ?_, ?_, ?_⟩
+  · intro u _ v _ ⟨i, j, k, hij, hjk, h⟩
+    have hij' : i.val < j.val := hij
+    have hjk' : j.val < k.val := hjk
+    have hk3 : k.val < 3 := k.isLt
+    have hi : i = 0 := Fin.ext (by simp; omega)
+    have hj : j = 1 := Fin.ext (by simp; omega)
+    have hk : k = 2 := Fin.ext (by simp; omega)
+    subst hi hj hk
+    fin_cases u <;> fin_cases v <;> norm_num at h
+  · intro v _ i
+    fin_cases v <;> fin_cases i <;> norm_num
+  · have h0 : (fun i : Fin 3 => ⌊((((0 : Fin 2).val * min i.val 1 : ℕ) : ℝ)) / 1⌋) ∈
+        (univ.image fun v : Fin 2 => fun i : Fin 3 => ⌊(((v.val * min i.val 1 : ℕ) : ℝ)) / 1⌋) :=
+      mem_image_of_mem _ (mem_univ 0)
+    have h1 : (fun i : Fin 3 => ⌊((((1 : Fin 2).val * min i.val 1 : ℕ) : ℝ)) / 1⌋) ∈
+        (univ.image fun v : Fin 2 => fun i : Fin 3 => ⌊(((v.val * min i.val 1 : ℕ) : ℝ)) / 1⌋) :=
+      mem_image_of_mem _ (mem_univ 1)
+    have hne : (fun i : Fin 3 => ⌊((((0 : Fin 2).val * min i.val 1 : ℕ) : ℝ)) / 1⌋) ≠
+        (fun i : Fin 3 => ⌊((((1 : Fin 2).val * min i.val 1 : ℕ) : ℝ)) / 1⌋) := by
+      intro h; have := congrFun h 1; norm_num at this
+    calc 2 = ({_, _} : Finset (Fin 3 → ℤ)).card := (card_pair hne).symm
+      _ ≤ _ := card_le_card (by
+          intro x hx; simp only [mem_insert, mem_singleton] at hx
+          rcases hx with rfl | rfl <;> assumption)
+
 end WDiamCount
