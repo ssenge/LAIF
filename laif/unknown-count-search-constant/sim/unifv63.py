@@ -1,4 +1,4 @@
-"""Rigorous check of an N-uniform certificate of unif63.py: every condition matrix (nul, G, H) is positive definite for
+"""Rigorous check of an N-uniform certificate of unif63.py (count set cert["S"], default {1, 4}): every condition matrix (nul, G, H) is positive definite for
 all tau in [0, inf] and s in [0, s0]. Branch and bound over (tau, s) boxes; each entry is enclosed by the intersection of
 its naive interval value and the centred form g(centre) + dg/dtau(box)[-r_t, r_t] + dg/ds(box)[-r_s, r_s]; positive
 definiteness of every matrix in the enclosure by interval Cholesky (all pivots > 0). The tail tau in [TMAX, inf] is
@@ -49,13 +49,13 @@ def combine(x, ph):
 
 def cond_enclosures(cert, tlo, thi, slo, shi, tail=False):
     """per condition: list of (kind, l, matrix of I enclosures) for a batch of boxes"""
-    A, M, X, lam1 = cert["A"], cert["M"], cert["X"], cert["lam1"]
-    Dh = [[[lam1, 0.0], [0.0, 2 * (1 - lam1)]]] * 2 + [[[2 * (1 - lam1)]]] * 3
+    A, M, X = cert["A"], cert["M"], cert["X"]
+    Dh = U.dh_of(U.lam_of(cert))
     ops_ad = {"h": h_ad, "spow": spow, "zero": 0.0}
     def build(tau, s):
         ph, php, dph = basis_ad(tau, s, A, M)
-        F = U.blocks_from([combine(X[k], ph) for k in range(9)]); Fp = U.blocks_from([combine(X[k], php) for k in range(9)])
-        dF = U.blocks_from([combine(X[k], dph) for k in range(9)])
+        F = U.blocks_from([combine(X[k], ph) for k in range(len(U.ENT))]); Fp = U.blocks_from([combine(X[k], php) for k in range(len(U.ENT))])
+        dF = U.blocks_from([combine(X[k], dph) for k in range(len(U.ENT))])
         return U.conds(F, Fp, dF, Dh, s, ops_ad)
     if tail:
         tau = I(tlo, thi); s = I(slo, shi)
@@ -138,11 +138,11 @@ def h_ad2(n, d, s):
     return (Nn * Dd.recip_pos()).sqrt_pos()
 
 def build2(cert, tau, s):
-    A, M, X, lam1 = cert["A"], cert["M"], cert["X"], cert["lam1"]
-    Dh = [[[lam1, 0.0], [0.0, 2 * (1 - lam1)]]] * 2 + [[[2 * (1 - lam1)]]] * 3
+    A, M, X = cert["A"], cert["M"], cert["X"]
+    Dh = U.dh_of(U.lam_of(cert))
     ph, php, dph = basis_ad(tau, s, A, M)
-    F = U.blocks_from([combine(X[k], ph) for k in range(9)]); Fp = U.blocks_from([combine(X[k], php) for k in range(9)])
-    dF = U.blocks_from([combine(X[k], dph) for k in range(9)])
+    F = U.blocks_from([combine(X[k], ph) for k in range(len(U.ENT))]); Fp = U.blocks_from([combine(X[k], php) for k in range(len(U.ENT))])
+    dF = U.blocks_from([combine(X[k], dph) for k in range(len(U.ENT))])
     return U.conds(F, Fp, dF, Dh, s, {"h": h_ad2, "spow": spow, "zero": 0.0})
 
 def ok2(cert, tlo, thi, slo, shi):
@@ -211,9 +211,11 @@ if __name__ == "__main__":
     mb = int(args[2]) if len(args) > 2 else 5_000_000
     if "--tamper" in sys.argv:                      # negative control: raise the bound by d, the check must fail
         dd = float(sys.argv[sys.argv.index("--tamper") + 1]); cert["X"][0][0] += dd; cert.pop("lb_exact", None)
-    assert all(float(x) == x for row in cert["X"] for x in row)
-    lb = sum(Fr(x) for x in cert["X"][0]) + 2 * sum(Fr(x) for x in cert["X"][1]) + sum(Fr(x) for x in cert["X"][2])
+    U.setS(cert.get("S", [1, 4])); lam = U.lam_of(cert)
+    assert len(cert["X"]) == len(U.ENT) and all(float(x) == x for row in cert["X"] for x in row)
+    assert all(float(x) == x and x >= 0 for x in lam) and sum(Fr(x) for x in lam) == 1      # lam: exact probability vector
+    lb = sum(w * sum(Fr(x) for x in cert["X"][k]) for k, w in U.l0_weights())
     if "lb_exact" in cert: assert Fr(cert["lb_exact"]) == lb
-    print("bound (sum of the l = 0 entries of F(0)) = %s = %.9f, lam = %s" % (lb, float(lb), Fr(cert["lam1"])), flush=True)
+    print("S = %s: bound (sum of the l = 0 entries of F(0)) = %s = %.9f, lam = %s" % (U.SS, lb, float(lb), [str(Fr(x)) for x in lam]), flush=True)
     run2(cert, s0, mb)
     print("PASS: every N >= %d has max_k sqrt(k/N) E_k >= %.6f" % (int(np.ceil(1 / s0 ** 2)), np.floor(float(lb) * 1e6) / 1e6))
