@@ -35,3 +35,7 @@ import WDiamErr
 #print axioms WDiamErr.lemmaE_bound
 #print axioms WDiamErr.lemmaE_step_nonvacuous
 #print axioms WDiamErr.lemmaE_bound_nonvacuous
+#print axioms WDiamErr.lemma5_upper_c
+#print axioms WDiamErr.lemma5_lower_c
+#print axioms WDiamErr.lemma5_max
+#print axioms WDiamErr.lemma5_max_nonvacuous

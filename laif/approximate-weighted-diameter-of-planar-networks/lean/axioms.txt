@@ -31,3 +31,7 @@
 'WDiamErr.lemmaE_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamErr.lemmaE_step_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamErr.lemmaE_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemma5_upper_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemma5_lower_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemma5_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemma5_max_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
