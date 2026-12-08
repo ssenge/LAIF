@@ -23,7 +23,8 @@ dissimilar by a finite amount, since an evolutionarily stable strategy emerges, 
 coexistence in its invasion plots never touch the diagonal. Theorem 4 shows that pairs of arbitrarily similar
 species coexist near that strategy, one on each side of it, for every amount of lognormal variation in the model
 above with seed set proportional to crown area; the region of coexistence is a cone with its tip on the diagonal.
-The scripts show the same for gamma variation. The law of the growth factor in [1] is specified in its appendix. For each resident away from the singular strategy the limit to similarity is
+The scripts show the same for gamma variation. The law of the growth factor in [1] is specified in its appendix. Theorem 5 extends this to every singular point of a community of any size, while [1] conjectures that the limits to
+similarity stay positive in communities of more than two species. For each resident away from the singular strategy the limit to similarity is
 positive, but it tends to zero as the resident approaches it, so no positive bound holds uniformly. Read as such a
 uniform bound, the two-species statement of [1] hints at a possible gap.
 
@@ -36,7 +37,7 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
-| Proposition 5 | Communities of any size, lognormal growth factor: at a singular point of species $k$, $s_{xx} + s_{yy} = -2\,\partial_y r_E[E']$, where $r(y, E)$ is the growth of trait $y$ in light environment $E$ and $E'$ is the response of the equilibrium environment to a shift of species $k$. This value is positive in every one of 269 random communities of 2 to 6 species. Under the power trade-off, a three-species community with a singular species splits into four species, two of them arbitrarily similar, at a stable equilibrium | Claim for the identity; numerical for the sign and the example |
+| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence a resident at a singular point can be replaced by two arbitrarily similar species that invade each other; under the power trade-off, a three-species community splits into four species, two of them arbitrarily similar, at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -115,23 +116,44 @@ intermediate value theorem applied to the frequency of one species, with the tot
 For $k = c\,r^{-1/a}$ the selection gradient $-1/a + \psi_z(0, m(x))$ is negative where the canopy just closes and
 tends to $+\infty$ at the short end, so a singular strategy exists.
 
-### Proposition 5
+### Theorem 5
 
 Write the growth of a rare trait $y$ as $r(y, E)$, where $E = \min\{1/B, T^\gamma\}$ is the light environment of the
 community at equilibrium, and let $E(x)$ be that environment when species $k$ sits at $x$ and all densities have
 re-equilibrated. Then $s(y, x) = r(y, E(x))$ and $r(x, E(x)) = 0$. Differentiating the second identity twice gives
-$s_{xx} = -r_{yy} - 2r_{yE}[E']$, so $s_{xx} + s_{yy} = -2r_{yE}[E']$ at every point and, in this model,
+$s_{xx} = -r_{yy} - 2r_{yE}[E']$, so $s_{xx} + s_{yy} = -2f'(x)$ with $f(y) = r_E(y)[E']$, the first-order change of
+the fitness landscape. In this model
 
-$$s_{xx} + s_{yy} = \frac{2}{J(x)}\int q'(s - x)\,\phi'(B(s))\,B'(s)\,ds, \qquad
-B' = m_k\,q(\cdot - x) + \sum_i m_i'\,G(\cdot - x_i),$$
+$$f(y) = \frac{1}{J(y)}\int q(s - y)\,h(s)\,ds,\qquad h = \phi'(B)\,B',\qquad
+B' = m_k\,q(\cdot - x_k) + \sum_i c_i\,G(\cdot - x_i),$$
 
-where the density changes $m_i'$ solve the linear system that keeps every species at growth one. For one species
-this is the identity of Theorem 4. The value is positive in each of 269 random communities (2 to 6 species,
-$\sigma \in \{0.1, 0.2, 0.4, 0.8\}$, trade-off fitted to the community). It is tiny when the light environment of
-species $k$ is set almost entirely by the others. Under $k = e^{-u}$ with $\sigma = 0.4$ and $F = 4$, the tallest
-species of the community $\{x, 0.2, -1.0\}$ is singular at $x^* = 1.27083$, where $s_{xx} + s_{yy} = 0.913$.
-Splitting it into $x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.1$ down
-to $0.01$. So in this example limits to similarity are not positive in a community of more than two species.
+where $c_i$ are the density changes that keep every species at growth one, so $f(x_i) = 0$ for all $n$ residents.
+For lognormal $\omega$ the kernel $q(s - y)$ is Gaussian and extended totally positive [5]. The proof counts sign
+changes.
+
+1. $\partial_s B'$ is a combination of the Gaussians $q(\cdot - x_i)$ and of $\partial_x q(\cdot - x_k)$. By the
+   Descartes rule for extended totally positive systems [5], its sign changes are at most those of the coefficient
+   sequence ordered by height, in which the pair at $x_k$ counts as $(-, +)$ because $m_k > 0$. That is at most $n$.
+   Since $B'(+\infty) = 0$, $B'$ has at most $n$ sign changes as well.
+2. $\phi' < 0$ where the canopy is closed and $\phi' = 0$ above, so $h$ has at most $n$ sign changes. The function
+   $f$ has the $n$ zeros $x_i$, and the variation-diminishing property of the Gaussian kernel [5] bounds the zeros
+   of $f$, with multiplicity, by the sign changes of $h$. Hence all counts equal $n$, the zeros of $f$ are simple, and
+   $f$, $h$, $B'$ and the coefficient sequence share their sign arrangement.
+3. The coefficient sequence then alternates, so if species $k$ is the $j$-th shortest, $B'$ starts with sign $(-1)^j$
+   and $f$ starts with sign $-(-1)^j$. After the $j$ zeros up to $x_k$, $f$ is negative just above $x_k$, so
+   $f'(x_k) < 0$ and $s_{xx} + s_{yy} > 0$.
+
+For one species this recovers the sign of Theorem 4 by a different route. The pair $x_k \pm \varepsilon$ then invades
+each other with growth rates $\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3)$, as in Theorem 4.
+
+Numerically, the value is positive in each of 269 random communities (2 to 6 species,
+$\sigma \in \{0.1, 0.2, 0.4, 0.8\}$, trade-off fitted to the community), and the sign $(-1)^j$ of step 3 holds in
+all 233 of them whose linear system is well conditioned. The value is tiny when the light environment of species
+$k$ is set almost entirely by the others. Under $k = e^{-u}$ with $\sigma = 0.4$ and $F = 4$, the tallest species of
+the community $\{x, 0.2, -1.0\}$ is singular at $x^* = 1.27083$, where $s_{xx} + s_{yy} = 0.913$. Splitting it into
+$x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.1$ down to $0.01$. So limits
+to similarity are not positive in communities of more than two species either: near every singular point of every
+community, two arbitrarily similar species can take the place of one.
 
 ## Scripts
 
@@ -151,7 +173,7 @@ $\varepsilon/\tau = 0.1, 0.05, 0.02, 0.01$: both densities positive and the equi
 below one. With the third argument `gamma` it does the same for $\omega$ gamma distributed with shape $1/\sigma^2$
 and mean one, at $(\sigma, F) = (0.2, 20), (0.4, 4), (0.8, 8)$.
 
-`sim/poly2.py` (asserts) evaluates the identity of Proposition 5 on the 269 random communities and checks it against finite differences of the full model
+`sim/poly2.py` (asserts) evaluates $s_{xx} + s_{yy}$ by the formula of Theorem 5 on the 269 random communities, checks the sign of step 3, and checks the formula against finite differences of the full model
 (one species: $1.4788$ against $1.4790$; four species: $0.0505$ against $0.0502$). `sim/triple.py` (asserts) builds
 the four-species example: positive densities, residual below $10^{-10}$, spectral radius below one for every
 $\varepsilon$.
@@ -190,7 +212,7 @@ Theorem 4 (convexity of the hazard, the tail limits) and its coexistence step.
 The general principle that analytic fitness functions rule out the coexistence of infinitely many strategies goes
 back to [2]. Theorems 1 to 3 apply it to the light competition model of [1] and make it quantitative there. The
 condition $s_{xx} + s_{yy} > 0$ for coexistence of similar strategies near a singular point is the classical
-mutual-invasibility criterion of adaptive dynamics [3]; Theorem 4 shows that it holds in this model for all parameters.
+mutual-invasibility criterion of adaptive dynamics [3]; Theorems 4 and 5 show that it holds in this model for all parameters and at every singular point.
 
 ## References
 
@@ -205,6 +227,8 @@ growth and branching of the evolutionary tree. Evolutionary Ecology, 1998.
 
 [4] M. R. Sampford. Some inequalities on Mill's ratio and related functions. Annals of Mathematical Statistics,
 1953.
+
+[5] S. Karlin. Total Positivity, Volume I. Stanford University Press, 1968.
 
 ## Use of AI
 
