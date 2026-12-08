@@ -1,4 +1,5 @@
 import InstClose.Basic
+import InstClose.Tail
 
 #print axioms InstClose.skip_sound
 #print axioms InstClose.witness_gap
@@ -13,3 +14,18 @@ import InstClose.Basic
 #print axioms InstClose.witness_gap_sat
 #print axioms InstClose.pair_cost_tight
 #print axioms InstClose.sqrt_perturb_content
+#print axioms InstClose.block_scalar
+#print axioms InstClose.block_scalar_tight
+#print axioms InstClose.parallelogram_half
+#print axioms InstClose.parallelogram_content
+#print axioms InstClose.cs_three
+#print axioms InstClose.trace_budget
+#print axioms InstClose.jensen_absorb
+#print axioms InstClose.jensen_absorb_sat
+#print axioms InstClose.lis_ratio
+#print axioms InstClose.lis_ratio_sat
+#print axioms InstClose.binom_var
+#print axioms InstClose.flat_extra
+#print axioms InstClose.flat_extra_tight
+#print axioms InstClose.gap_regime
+#print axioms InstClose.gap_regime_tight

@@ -1,20 +1,23 @@
 # Instance-dependent closeness testing of quantum states
 
-1 December 2026
+1 December 2026, Theorem 2 added 8 December 2026
 
 **Problem.** Given copies of two unknown d-dimensional states ρ and σ, decide whether ρ = σ or ‖ρ − σ‖_1 ≥ ε. The measurements may act jointly on all copies. In the worst case Θ(d/ε²) copies are necessary and sufficient [3]. For certification, where σ is known, the copy complexity depends on σ: for ε < 1/12 it lies between Ω̃(‖σ_low‖_{1/2}/ε²) and Õ(‖σ*‖_{1/2}/ε²) [2]. Here ‖x‖_{1/2} = (tr √x)² = d F(x, I/d), σ* is σ with its smallest eigenvalues of total mass ε²/20 removed, and σ_low is σ with suitably chosen eigenvalues of total mass at most 12ε removed. [1, Section 1.3] asks whether instance-optimal bounds also hold for closeness testing, where only copies of σ are available.
 
-**Result.**
+**Results.**
 
 | | Previous best bound | This folder |
 |---|---|---|
 | Closeness testing, general measurements | O(min(d, r_ε(σ))/ε²), implied by [3] | Õ(min(d/ε², ‖σ*‖_{1/2}/ε² + d^{4/3}/ε^{4/3})) (Theorem 1) |
+| Closeness testing, σ with K eigenvalues (1 − μ)/K and D = d − K eigenvalues μ/D | O(D/ε²), implied by [3] | O((K + Dμ)/ε² + DK√μ/ε + lower-order terms) for a tester given the spectrum of σ, tight up to logarithmic factors in the range of Corollary 3 (Theorem 2, Corollary 3) |
 
 Here r_ε(σ) is the smallest r such that the eigenvalues of σ outside its r largest ones sum to at most ε/(8√r). The previous bound follows from the Hilbert-Schmidt test of [3]: if σ_r keeps the r largest eigenvalues and τ = tr(σ − σ_r), then ρ − σ_r has a negative part of rank at most r and trace norm at least (ε − 2τ)/2, so ‖ρ − σ‖_2 ≥ (ε − 2τ)/(2√r) − τ ≥ ε/(4√r) when τ ≤ ε/(8√r).
 
 The copy complexity of closeness testing is at least that of certifying σ, so it is Ω̃(‖σ_low‖_{1/2}/ε²) by [2] for ε < 1/12. Theorem 1 therefore matches the certification bounds of [2], with the same gap between σ* and σ_low, for every σ with ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}. Below this threshold the second term of Theorem 1 is the price of learning the eigenspaces of σ from its copies. Theorem 1 improves on the previous bound for states with a few heavy directions and a light part spread over many dimensions. For the spectrum (1 − ε, ε/(d − 1), …, ε/(d − 1)), for example, r_ε(σ) ≥ d/2 and ‖σ*‖_{1/2} ≤ 2(1 + εd), so for d^{−2} ≤ ε ≤ d^{−1/2} the bound is Õ(d^{4/3}/ε^{4/3}), a factor of order (d ε²)^{−1/3} below the previous bound up to logarithmic factors.
 
-**Status.** Claim (written proof below). The scalar steps are checked in Lean (`lean/`), and the script in `sim/` checks the deterministic inequalities of Steps 3 and 4 on random instances.
+For states with a spectral gap, Theorem 2 removes the learning term. Its tester never estimates the eigenvectors of σ: it applies weak Schur sampling to the copies and keeps only the rows of the Young diagram below the K heavy rows. On two-level spectra in the range of Corollary 3 it matches the certification lower bound of [2], so there closeness testing costs no more than certification, up to logarithmic factors.
+
+**Status.** Claim (written proofs below). The scalar steps are checked in Lean (`lean/`), and the scripts in `sim/` check the deterministic inequalities of both theorems on random instances, the tableau facts and moment formulas of Theorem 2, and the test statistic of Theorem 2 on two-level spectra.
 
 ## Theorem 1
 
@@ -68,11 +71,62 @@ Here d² 2^{−J} ≤ ε², and 7 d^{3/2} e ≤ 7√40 d²/√C ≤ 45 d^{4/3} �
 
 **Step 5 (budget).** As usual for instance-dependent bounds, the tester receives a number n of copies, and the claim is that it succeeds once n is at least the bound of Theorem 1 for the unknown σ. If n ≥ K d/ε² for a suitable constant K, the tester runs the closeness test of [3]. Otherwise it runs Steps 1 and 2 and accepts if their planned cost exceeds n. Under the null hypothesis this only lowers the rejection probability. Under the alternative, an overflow requires a failure of the learning step (probability 0.1) or of the weight estimates (probability 0.05), so the error probabilities add up to less than 1/3.
 
+## Theorem 2 (states with a spectral gap)
+
+Let σ have eigenvalues λ_1 ≥ … ≥ λ_d, and let K < d, D = d − K, g = λ_K − λ_{K+1} > 0, l = λ_{K+1} and μ = λ_{K+1} + … + λ_d. There is a tester that knows K, g, l and μ, accepts ρ = σ and rejects ‖ρ − σ‖_1 ≥ ε, each with probability at least 2/3, from
+
+n = O( K/ε² + Dμ̄/ε² + 1/g² + (Dl/g)(1 + Kμ̄)/ε² + √D/(gε) + D √(Kμ̄/g)/ε + K(μ̄√D + lD)/(gε) + K√D/g + (lD)² μ̄/ε⁴ )
+
+copies of each state, where μ̄ = μ + ε and D ≥ log n. Upper bounds on l and μ and a lower bound on g suffice.
+
+**Corollary 3.** Let σ have K eigenvalues (1 − μ)/K and D eigenvalues μ/D, with D ≥ 2K, ε ≤ μ ≤ 1/2 and D ≥ log n. The tester is given K and μ, that is the spectrum of σ but not its eigenvectors. Then 1/g ≤ 4K and lD = μ, and Theorem 2 gives
+
+n = O( (K + Dμ)/ε² + DK√μ/ε + K²√D (1 + μ/ε) + K²μ²/ε² + μ³/ε⁴ ).
+
+If moreover Kε ≤ √μ, μ ≤ √D ε and K²μ ≤ D, every term is O((K + Dμ)/ε²). For ε ≤ 1/48 and μ ≥ 24ε the certification lower bound of [2] is Ω̃((K + Dμ)/ε²) for this σ, so in this range closeness testing has copy complexity Θ̃((K + Dμ)/ε²). Here r_ε(σ) ≥ D/2, so the previous bound O(min(d, r_ε(σ))/ε²) is O(D/ε²), and Corollary 3 is below it by a factor of order min(1/μ, D/K). Compared with Theorem 1, the term d^{4/3}/ε^{4/3} is gone.
+
+## Proof of Theorem 2
+
+Let H be the span of the K top eigenvectors of σ and L its orthogonal complement. Write Δ = ρ − σ and X_HL = P_H X P_L for the blocks. The tester has two parts.
+
+**Part A (Hilbert-Schmidt test).** Run the test of [3, Theorem 1.4] with error probability 1/6 at
+
+η = min{ ε/(6√K), g/8, ε (3g/(256 Dl))^{1/2}, (3gε/(128√D))^{1/2} },
+
+which uses O(1/η²) copies; this gives the first terms of n. If ‖Δ‖_2 ≥ η it rejects with probability at least 5/6. From now on ‖Δ‖_2 < η. The blocks Δ_HH and Δ_HL have rank at most K, and ‖Δ_HH‖_2 + 2‖Δ_HL‖_2 ≤ √3 ‖Δ‖_2, so ‖Δ_LL‖_1 ≥ ε − √3 ε/6 ≥ ε/2 and t := ‖Δ_LL‖_2 ≥ ε/(2√D).
+
+**Part B (tail statistic).** Measure three groups of M slots each with weak Schur sampling: M copies of ρ, M copies of σ, and M slots that each receive a copy of ρ or of σ by a fair coin. The third group is in the state τ^{⊗M} with τ = (ρ + σ)/2. For a Young diagram Λ let Y(Λ) be the content sum of the diagram formed by its rows below row K, that is Σ_{j≥1} [C(Λ_{K+j}, 2) − (j − 1) Λ_{K+j}]. The tester rejects if
+
+Z = Y(Λ^ρ) + Y(Λ^σ) − 2 Y(Λ^τ) > θ := C(M, 2) ε²/(32 D).
+
+*Null hypothesis.* All three groups are M copies of σ, so E Z = 0 exactly.
+
+*The statistic for one state.* For a state x, the diagram obtained by weak Schur sampling of x^{⊗M} has the law of the RSK shape of M independent letters drawn from the eigenvalues of x [4]. Order the letters so that the K heavy ones (largest eigenvalues) are the smallest. Restricted to the heavy letters, the insertion tableau is the insertion tableau of the heavy subword. The light letters form a skew tableau whose rows below row K form a straight tableau T₂; the rest, T₁, lies in the first K rows. Its reading word is that of T₂ followed by that of T₁, so its rectification is T₂ with the letters of T₁ inserted, of shape ℓ, the RSK shape of the light subword [7]. Hence the rows of Λ below row K form a diagram contained in ℓ, with
+
+|ℓ| − (Λ_{K+1} + Λ_{K+2} + …) = A := Λ_1 + … + Λ_K − N_H ≥ 0,
+
+where N_H is the number of heavy letters. Each box of ℓ has content of absolute value at most max(ℓ_1, ℓ'_1) ≤ D + ℓ_1, so |Y(Λ) − c(ℓ)| ≤ A (D + ℓ_1). By [6, Theorem 1.13], E[Λ_1 + … + Λ_K] ≤ M(λ_1(x) + … + λ_K(x)) + Σ_{i≤K<j} λ_j(x)/(λ_i(x) − λ_j(x)) for every sorted spectrum and every M, so E A ≤ K μ_x/g_x with μ_x and g_x the light mass and the gap of x at K. The first moment of the number of weakly increasing light subsequences of length B gives P(ℓ_1 ≥ B) ≤ 4^{−B} for B = O(M l_x + √(M l_x D) + log M), where l_x = λ_{K+1}(x). Given the number N_L of light letters, c(ℓ) has the law of the eigenvalue of Σ_{i<j} SWAP_ij on N copies of the normalized light part, so E c(ℓ) = C(M, 2) Φ(x) with Φ(x) = Σ_{j>K} λ_j(x)², and
+
+Var(c(ℓ) | N_L) = C(N_L, 2) (1 − p₂² + 2(N_L − 2)(p₃ − p₂²)),
+
+with p_k the power sums of the normalized light spectrum, while N_L is binomial.
+
+*Signal.* Write Z = Z₀ + Z₁ with Z₀ the same combination of the light contents c(ℓ) of the three groups. Then E Z₀ = C(M, 2) Γ with Γ = Φ(ρ) + Φ(σ) − 2Φ(τ). For a state x, Φ(x) is the minimum of ‖QxQ‖_2² over projectors Q of rank D, by eigenvalue interlacing, and Φ(σ) = ‖σ_LL‖_2². With the parallelogram identity this gives
+
+Γ ≥ ‖Δ_LL‖_2²/2 − (‖ρ_LL‖_2² − Φ(ρ)).
+
+Interlacing also gives λ_{K+j}(ρ) ≤ λ_j(ρ_LL), so ‖ρ_LL‖_2² − Φ(ρ) ≤ 2λ_max(ρ_LL) (λ_1(ρ) + … + λ_K(ρ) − tr ρ_HH). For a Hermitian block matrix with gap g' = λ_min(ρ_HH) − λ_max(ρ_LL) > 0, the K top eigenvalues exceed tr ρ_HH by at most ‖ρ_HL‖_2²/g': if s is the squared Frobenius norm of the L-part of the top K eigenvectors, the excess is at most −g's + 2‖ρ_HL‖_2 √s. Here ρ_HL = Δ_HL, g' ≥ 3g/4 and λ_max(ρ_LL) ≤ l + t, and the choice of η makes 2(l + t)‖Δ_HL‖_2²/g' ≤ t²/4. So Γ ≥ t²/4 ≥ ε²/(16 D), and E Z₀ ≥ C(M, 2) t²/4 ≥ 2θ.
+
+*Errors.* Weyl's inequality and the Ky Fan principle give g_x ≥ 3g/4, μ_x ≤ μ + √D t, and interlacing gives l_x ≤ l + t for x ∈ {ρ, τ}. Let t₀² = ε²/(4D) under the null hypothesis and t₀ = t under the alternative, so t₀² ≥ ε²/(4D) in both cases. With these bounds, E|Z₁| ≤ 4 max_x E[A(D + ℓ_1)] is at most C(M, 2) t₀²/400 once M is at least a constant times each of the terms D√(Kμ̄/g)/ε, KμlD/(gε²), K(μ̄√D + lD)/(gε) and K√D/g of n. The variance formula bounds the standard deviation of Z₀ by C(M, 2) t₀²/100 once M is at least a constant times Dμ̄/ε² and (lD)²μ̄/ε⁴. Under the null hypothesis θ/2 = C(M, 2) t₀²/16. Under the alternative the margin E Z₀ − θ is at least C(M, 2) t₀²/8. Chebyshev's inequality for Z₀ and Markov's inequality for Z₁ then give error probability at most (16/100)² + 16/400 < 0.07 for Part B under both hypotheses, and with Part A the total error stays below 1/3.
+
+The bounds of Corollary 3 follow by inserting g ≥ (1 − μ)/K − μ/D ≥ 1/(4K), l = μ/D and μ̄ ≤ 2μ. For the lower bound, σ_low removes eigenvalues of total mass at most 12ε ≤ min(μ, 1 − μ)/2, so it keeps at least K/2 heavy and D/2 light eigenvalues and ‖σ_low‖_{1/2} ≥ (√K/(2√2) + √(Dμ)/2)² = Ω(K + Dμ). Closeness testing is at least as hard as certification. For the previous bound, the tail of σ after r eigenvalues stays above ε/(8√r) until r ≥ D/2, since μ ≥ 24ε.
+
 ## Scope
 
 - The second term d^{4/3}/ε^{4/3} comes from learning σ in Frobenius norm and does not depend on σ. The bound matches the certification bounds of [2] when ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}, which needs ε ≤ d^{−1/2}. For smaller ‖σ*‖_{1/2} the exact instance-dependent complexity of closeness testing is open.
 - The tester is adaptive across its stages, and the measurements within a stage are entangled across copies.
 - Step 4 does not use the relevance of the buckets; it bounds Σ_a D_a w_a over all buckets.
+- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ; for the two-level spectra of Corollary 3 this is the spectrum of σ, while its eigenvectors stay unknown. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows, and the term μ³/ε⁴ from the binomial number of light copies.
 - Constants and logarithmic factors are not optimized.
 
 ## Lean
@@ -87,9 +141,25 @@ Here d² 2^{−J} ≤ ε², and 7 d^{3/2} e ≤ 7√40 d²/√C ≤ 45 d^{4/3} �
 
 Not formalized: the operator steps (the triangle inequality over blocks, the block inequality of [5], the Hoffman-Wielandt inequality, the rank bound), the learning bound of [4], the Hilbert-Schmidt test of [3] and the probability bookkeeping.
 
+Module `InstClose.Tail` (Theorem 2):
+
+- `block_scalar`: −g s + 2b√s ≤ b²/g, the scalar step of the block lemma, with equality case `block_scalar_tight`.
+- `parallelogram_half`: ‖x‖² + ‖y‖² − 2‖(x + y)/2‖² = ‖x − y‖²/2 in any real inner product space, with `parallelogram_content`.
+- `cs_three`, `trace_budget`: a + 2b ≤ √3 (a² + 2b²)^{1/2} and ε − √3 ε/6 ≥ ε/2.
+- `jensen_absorb`: g' ≥ 3g/4, ‖Δ_HL‖² ≤ η² and the two conditions on η give 2(l + t)‖Δ_HL‖²/g' ≤ t²/4; `jensen_absorb_sat` gives numbers with t > 0 that satisfy all hypotheses with equality.
+- `lis_ratio`: the ratio of the first-moment bound for increasing subsequences is at most 1/4, attained in `lis_ratio_sat`.
+- `binom_var`: the variance of N(N − 1) for binomial N is at most 4m³p³ + 2m²p².
+- `flat_extra`, `gap_regime`: the term D√(Kμ̄/g)/ε is at most 2√2 DK√μ/ε in Corollary 3, and at most Dμ/ε² when Kε ≤ √μ, both with equality cases.
+
+Not formalized for Theorem 2: the tableau facts, the bound of [6], the moment formulas, the interlacing and block steps for matrices, the test of [3] and the probability bookkeeping.
+
 ## Simulations
 
 - `sim/learned_buckets.py`: on 600 random instances (flat, low-rank, power-law, a pure state with weak noise, and K heavy directions over a light flat part, d up to 64, ε from 10⁻³ to 0.5), with estimates from random Frobenius errors and from rotations of the eigenbasis, it checks the inequality of Step 4, the pair inequality of Step 3 and the perturbation bound for the square roots of the spectra.
+
+- `sim/schur_tail_checks.py`: the tableau facts of Theorem 2 on 3000 random words, the bound E a ≤ Σ λ_j/(λ_i − λ_j) on 60 random gapped spectra (for some of them within 10 percent of equality), the block lemma and the inequality for J on random matrices, and the mean and variance of the content sum.
+- `sim/tail_test_demo.py`: the statistic Z of Theorem 2 on two-level spectra with diagonal alternatives: mean zero under the null hypothesis and mean close to C(M, 2) Γ under the alternative.
+- `sim/explore_schur_light.py`: the tail content against the content of the light subword and against the full content sum, on two-level spectra.
 
 ## References
 
@@ -98,6 +168,8 @@ Not formalized: the operator steps (the triangle inequality over blocks, the blo
 3. C. Bădescu, R. O'Donnell, J. Wright. Quantum state certification. STOC 2019, arXiv:1708.06002.
 4. R. O'Donnell, J. Wright. Efficient quantum tomography. STOC 2016, arXiv:1508.01907.
 5. S. Chen, J. Li, R. O'Donnell. Toward instance-optimal state certification with incoherent measurements. COLT 2022, arXiv:2102.13098.
+6. R. O'Donnell, J. Wright. Efficient quantum tomography II. STOC 2017, arXiv:1612.00034.
+7. W. Fulton. Young Tableaux. Cambridge University Press, 1997.
 
 ## Use of AI
 
