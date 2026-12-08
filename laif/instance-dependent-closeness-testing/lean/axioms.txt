@@ -32,3 +32,8 @@
 'InstClose.self_norm_power_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstClose.batch_union' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstClose.batch_union_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.flat_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.flat_defect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.choose_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.choose_shift_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.flat_defect_nonflat' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # Instance-dependent closeness testing of quantum states
 
-1 December 2026, Theorems 2 to 5 added 8 December 2026
+1 December 2026, Theorems 2 to 6 added 8 December 2026
 
 **Problem.** Given copies of two unknown d-dimensional states ρ and σ, decide whether ρ = σ or ‖ρ − σ‖_1 ≥ ε. The measurements may act jointly on all copies. In the worst case Θ(d/ε²) copies are necessary and sufficient [3]. For certification, where σ is known, the copy complexity depends on σ: for ε < 1/12 it lies between Ω̃(‖σ_low‖_{1/2}/ε²) and Õ(‖σ*‖_{1/2}/ε²) [2]. Here ‖x‖_{1/2} = (tr √x)² = d F(x, I/d), σ* is σ with its smallest eigenvalues of total mass ε²/20 removed, and σ_low is σ with suitably chosen eigenvalues of total mass at most 12ε removed. [1, Section 1.3] asks whether instance-optimal bounds also hold for closeness testing, where only copies of σ are available.
 
@@ -9,16 +9,18 @@
 | | Previous best bound | This folder |
 |---|---|---|
 | Closeness testing, general measurements | O(min(d, r_ε(σ))/ε²), implied by [3] | Õ(min(d/ε², ‖σ*‖_{1/2}/ε² + d^{4/3}/ε^{4/3})) (Theorem 1) |
-| Closeness testing, σ with K eigenvalues (1 − μ)/K and D = d − K eigenvalues μ/D | O(D/ε²), implied by [3] | O((K + Dμ)/ε² + DK√μ/ε + lower-order terms), tight up to logarithmic factors in the range of Corollary 3, also with σ completely unknown (Theorem 2, Corollary 3, Theorem 4) |
+| Closeness testing, σ with K eigenvalues (1 − μ)/K and D = d − K eigenvalues μ/D | O(D/ε²), implied by [3] | O((K + Dμ)/ε² + DK√μ/ε + lower-order terms), tight up to logarithmic factors in the range of Corollary 7, also with σ completely unknown (Theorems 2, 4, 6, Corollaries 3, 7) |
 | Closeness testing, σ unknown with a spectral gap at some K | O(min(d, r_ε(σ))/ε²), implied by [3] | O(min{min(d, r_ε(σ))/ε², log d · min_K n_2(σ, K)}) with σ unknown, n_2 the bound of Theorem 2 and K over the cuts with g > 0 and d − K ≥ log n (Theorem 5) |
 
 Here r_ε(σ) is the smallest r such that the eigenvalues of σ outside its r largest ones sum to at most ε/(8√r). The previous bound follows from the Hilbert-Schmidt test of [3]: if σ_r keeps the r largest eigenvalues and τ = tr(σ − σ_r), then ρ − σ_r has a negative part of rank at most r and trace norm at least (ε − 2τ)/2, so ‖ρ − σ‖_2 ≥ (ε − 2τ)/(2√r) − τ ≥ ε/(4√r) when τ ≤ ε/(8√r).
 
 The copy complexity of closeness testing is at least that of certifying σ, so it is Ω̃(‖σ_low‖_{1/2}/ε²) by [2] for ε < 1/12. Theorem 1 therefore matches the certification bounds of [2], with the same gap between σ* and σ_low, for every σ with ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}. Below this threshold the second term of Theorem 1 is the price of learning the eigenspaces of σ from its copies. Theorem 1 improves on the previous bound for states with a few heavy directions and a light part spread over many dimensions. For the spectrum (1 − ε, ε/(d − 1), …, ε/(d − 1)), for example, r_ε(σ) ≥ d/2 and ‖σ*‖_{1/2} ≤ 2(1 + εd), so for d^{−2} ≤ ε ≤ d^{−1/2} the bound is Õ(d^{4/3}/ε^{4/3}), a factor of order (d ε²)^{−1/3} below the previous bound up to logarithmic factors.
 
-For states with a spectral gap, Theorem 2 removes the learning term. Its tester never estimates the eigenvectors of σ: it applies weak Schur sampling to the copies and keeps only the rows of the Young diagram below the K heavy rows. On two-level spectra in the range of Corollary 3 it matches the certification lower bound of [2], so there closeness testing costs no more than certification, up to logarithmic factors. Theorem 5 runs the tail test at every cut at once, so the tester needs no knowledge of σ, at the price of a factor log d.
+For states with a spectral gap, Theorem 2 removes the learning term. Its tester never estimates the eigenvectors of σ: it applies weak Schur sampling to the copies and keeps only the rows of the Young diagram below the K heavy rows. On two-level spectra in the range of Corollary 7 it matches the certification lower bound of [2], so there closeness testing costs no more than certification, up to logarithmic factors. Theorem 5 runs the tail test at every cut at once, so the tester needs no knowledge of σ, at the price of a factor log d.
 
-**Status.** Claim (written proofs below). The scalar steps are checked in Lean (`lean/`), and the scripts in `sim/` check the deterministic inequalities of Theorems 1 and 2 on random instances, the tableau facts and moment formulas of Theorem 2, the test statistic of Theorem 2 on two-level spectra, and the cut estimate and self-normalized test of Theorem 4.
+Theorem 6 subtracts from the statistic its value for a flat light part with the same number of boxes. This removes the part of the noise of the random number of light letters that a flat light part would produce. On two-level spectra the bound becomes Θ̃((K + Dμ)/ε²) for all ε down to e^{−Ω(D)}, instead of ε ≥ μ/√D (Corollary 7).
+
+**Status.** Claim (written proofs below). The scalar steps are checked in Lean (`lean/`), and the scripts in `sim/` check the deterministic inequalities of Theorems 1 and 2 on random instances, the tableau facts and moment formulas of Theorem 2, the test statistic of Theorems 2 and 6 on two-level spectra, the signal inequality of Theorem 6 on random matrices, and the cut estimate and self-normalized test of Theorem 4.
 
 ## Theorem 1
 
@@ -162,12 +164,48 @@ where n_2(σ, K) is the bound of Theorem 2 at the cut K and C is an absolute con
 
 Theorem 5 covers Corollary 3 with σ unknown, at the price of a factor log d instead of the terms K² + K³μ and the condition D ≥ c₀Kμ of Theorem 4.
 
+## Theorem 6 (count-corrected statistic)
+
+Replace the statistic Y of Part B of Theorem 2 by
+
+Ỹ(Λ) = Y(Λ) − C(R, 2)/D,  R = Λ_{K+1} + Λ_{K+2} + …,
+
+the content sum of the rows below row K minus its value for a flat light part with the same number of boxes. Then Theorem 2 holds, with other absolute constants, when its term (lD)²μ̄/ε⁴ is replaced by
+
+D² l ϖ/ε⁴ + D^{3/2} ϖ/ε³,  ϖ = λ_{K+1}² + … + λ_d² − μ²/D ≥ 0.
+
+Here ϖ is the squared distance of the light eigenvalues of σ from their mean. Since ϖ ≤ lμ, the new terms are at most max((lD)²μ/ε⁴, Dμ/ε²), so the bound is never worse than that of Theorem 2.
+
+**Corollary 7.** For the two-level spectra of Corollary 3, ϖ = 0 and the term μ³/ε⁴ disappears:
+
+n = O( (K + Dμ)/ε² + DK√μ/ε + K²√D (1 + μ/ε) + K²μ²/ε² ).
+
+This is O((K + Dμ)/ε²) whenever Kε ≤ √μ and K²μ ≤ D, so for ε ≤ 1/48 and 24ε ≤ μ ≤ 1/2 the copy complexity is Θ̃((K + Dμ)/ε²) without the condition μ ≤ √D ε of Corollary 3. With D ≥ log n and n ≥ (K + Dμ)/ε², the range of ε is from about √(K + Dμ) e^{−D/2} up to min(√μ/K, μ/24, 1/48); in Corollary 3 its lower end was μ/√D. Theorems 4 and 5 run Part B with Ỹ, so their statements hold with n_3 and n_2 replaced by the bounds of Corollary 7 and Theorem 6, and Theorem 4 no longer needs μ ≤ √D ε.
+
+**Proof.** The null hypothesis is unchanged: the three groups are identically distributed, so E Z = 0. The changes concern one state x, its light count N_L and its light shape ℓ.
+
+*Moments.* Given N_L, c(ℓ) has mean C(N_L, 2) p₂ and the variance of Theorem 2, so c(ℓ) − C(N_L, 2)/D has mean C(N_L, 2)(p₂ − 1/D) ≥ 0 and the same conditional variance. Averaging over N_L, its mean is C(M, 2)(Φ(x) − μ_x²/D). Its variance is at most a constant times M²μ_x² + M³ϑ(x), where, with u_j = λ_{K+j}(x) − μ_x/D,
+
+ϑ(x) = Σ_j λ_{K+j}(x)³ − Φ(x)²/μ_x + (Φ(x) − μ_x²/D)²/μ_x = (μ_x/D) Σ_j u_j² + Σ_j u_j³ ≤ l_x ‖u‖².
+
+In the first expression, Σ_j λ_{K+j}(x)³ − Φ(x)²/μ_x is the heterogeneity term of the conditional variance and (Φ(x) − μ_x²/D)²/μ_x comes from the fluctuation of N_L. For σ, ‖u‖² = ϖ.
+
+*Errors.* The number of boxes below row K is R = N_L − A, so |C(R, 2) − C(N_L, 2)| ≤ A N_L, and N_L/D is at most the largest multiplicity of a light letter, hence at most ℓ_1. So |Ỹ(Λ) − c(ℓ) + C(N_L, 2)/D| ≤ A(D + 2ℓ_1), and the error terms of Theorem 2 change only by a constant factor.
+
+*Signal.* Now E Z₀ = C(M, 2)(Γ − J/D) with J = μ_ρ² + μ_σ² − 2μ_τ². By the block lemma, μ_x = tr x_LL − e_x with 0 ≤ e_x ≤ ‖x_HL‖²/g'. Expanding the squares gives J ≤ (tr Δ_LL)²/2 + e_ρ² + 2(tr ρ_LL + tr σ_LL) e_τ, and (tr ρ_LL + tr σ_LL)/D ≤ 2(l + t). With Δ̊_LL = Δ_LL − (tr Δ_LL/D) I this gives
+
+Γ − J/D ≥ ‖Δ̊_LL‖_2²/2 − 3(l + t)‖Δ_HL‖_2²/g' − e_ρ²/D.
+
+Part A gives ‖Δ_HH‖_2 < η ≤ ε/(6√K), so |tr Δ_LL| = |tr Δ_HH| ≤ ε/6, ‖Δ̊_LL‖_1 ≥ ε/2 − ε/6 = ε/3 and t̊ := ‖Δ̊_LL‖_2 ≥ ε/(3√D). With η smaller by an absolute constant factor than in Theorem 2, the penalties are at most t̊²/4, so E Z₀ ≥ C(M, 2) t̊²/4, and the threshold becomes θ = C(M, 2) ε²/(72D).
+
+*Variance.* By the Hoffman-Wielandt inequality and interlacing, ‖u‖ for x ∈ {ρ, τ} is at most √ϖ + t + e_x ≤ √ϖ + 3t̊, using t² = t̊² + (tr Δ_LL)²/D ≤ 1.25 t̊² and e_x ≤ t̊/8. Also l_x ≤ l + t. So ϑ(x) ≤ 2(l + t)(ϖ + 9t̊²), and the standard deviation of Z₀ is at most C(M, 2) t̊²/100 once M is at least a constant times Dμ̄/ε², D²lϖ/ε⁴, D^{3/2}ϖ/ε³, lD/ε² and √D/ε. The third-to-last of these is at most Dμ̄/ε², since l ≤ μ, and the last at most √D/(gε). Under the null hypothesis ϑ(σ) ≤ lϖ, with the same requirement. The rest of the proof of Theorem 2 is unchanged.
+
 ## Scope
 
 - The second term d^{4/3}/ε^{4/3} comes from learning σ in Frobenius norm and does not depend on σ. The bound matches the certification bounds of [2] when ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}, which needs ε ≤ d^{−1/2}. For smaller ‖σ*‖_{1/2} the exact instance-dependent complexity of closeness testing is open.
 - The tester is adaptive across its stages, and the measurements within a stage are entangled across copies.
 - Step 4 does not use the relevance of the buckets; it bounds Σ_a D_a w_a over all buckets.
-- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ. Theorem 4 removes this for the two-level spectra of Corollary 3, at the price of the terms K² + K³μ and the condition D ≥ c₀Kμ. Theorem 5 removes it for every spectrum with a gap, at the price of a factor log d, and never needs more than the previous bound. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows, and the term μ³/ε⁴ from the binomial number of light copies.
+- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ. Theorem 4 removes this for the two-level spectra of Corollary 3, at the price of the terms K² + K³μ and the condition D ≥ c₀Kμ. Theorem 5 removes it for every spectrum with a gap, at the price of a factor log d, and never needs more than the previous bound. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows.
 - Constants and logarithmic factors are not optimized.
 
 ## Lean
@@ -192,16 +230,19 @@ Module `InstClose.Tail` (Theorem 2):
 - `binom_var`: the variance of N(N − 1) for binomial N is at most 4m³p³ + 2m²p².
 - `gap_argmax`: for non-increasing non-negative rows with Λ_1 ≤ ν_1 + A, Λ_K ≥ ν_K, ν_1 − ν_K ≤ F, Λ_{K+1} ≤ B and ν_K − B > max(F + A, B), the largest gap between consecutive rows is at K (Theorem 4); `gap_argmax_sat` gives rows that satisfy all hypotheses. `self_norm_power`: S ≥ Rs/2, V ≤ c₁Rs² + R²s²/100 and R ≥ 100c₁ give S² > 12V; `self_norm_power_sat`.
 - `batch_union`: d·exp(−B/18) ≤ 1/12 for B ≥ 18 ln(12d), the arithmetic of the union bound over the cuts in Theorem 5; `batch_union_tight`: equality at B = 18 ln(12d), and the Hoeffding exponent 2(1/3 − 1/6)² equals 1/18.
+- `flat_defect`: Σλ³ − Φ²/μ + (Φ − μ²/D)²/μ = (μ/D)Σu² + Σu³ with u = λ − μ/D, the variance identity of Theorem 6; `flat_defect_zero` (both sides vanish for a flat light part) and `flat_defect_nonflat` (value 1/250 for the light eigenvalues 3/10, 1/10). `choose_shift`: C(N, 2) − C(N − A, 2) ≤ AN for A ≥ 0, the count error of Theorem 6; `choose_shift_tight` (the change is N − 1 for A = 1).
 - `flat_extra`, `gap_regime`: the term D√(Kμ̄/g)/ε is at most 2√2 DK√μ/ε in Corollary 3, and at most Dμ/ε² when Kε ≤ √μ, both with equality cases.
 
-Not formalized for Theorems 2, 4 and 5: the tableau facts, the bounds of [6], the moment formulas, the interlacing and block steps for matrices, the permutation variance identity, the concentration of the rows, the test of [3], Hoeffding's inequality and the probability bookkeeping.
+Not formalized for Theorems 2, 4, 5 and 6: the tableau facts, the bounds of [6], the moment formulas, the interlacing and block steps for matrices, the permutation variance identity, the concentration of the rows, the test of [3], Hoeffding's inequality and the probability bookkeeping.
 
 ## Simulations
 
 - `sim/learned_buckets.py`: on 600 random instances (flat, low-rank, power-law, a pure state with weak noise, and K heavy directions over a light flat part, d up to 64, ε from 10⁻³ to 0.5), with estimates from random Frobenius errors and from rotations of the eigenbasis, it checks the inequality of Step 4, the pair inequality of Step 3 and the perturbation bound for the square roots of the spectra.
 
-- `sim/schur_tail_checks.py`: the tableau facts of Theorem 2 on 3000 random words, the bound E a ≤ Σ λ_j/(λ_i − λ_j) on 60 random gapped spectra (for some of them within 10 percent of equality), the block lemma and the inequality for J on random matrices, and the mean and variance of the content sum.
+- `sim/schur_tail_checks.py`: the tableau facts of Theorem 2 on 3000 random words, the bound E a ≤ Σ λ_j/(λ_i − λ_j) on 60 random gapped spectra (for some of them within 10 percent of equality), the block lemma and the lower bound on the Jensen gap Γ on random matrices, and the mean and variance of the content sum.
 - `sim/tail_test_demo.py`: the statistic Z of Theorem 2 on two-level spectra with diagonal alternatives: mean zero under the null hypothesis and mean close to C(M, 2) Γ under the alternative.
+- `sim/corrected_tail_demo.py`: the plain and the count-corrected statistic on a two-level spectrum with μ > √D ε: the correction lowers the null standard deviation by a factor of about 2.7, and the corrected mean under the alternative is close to C(M, 2) ε²/(2D).
+- `sim/corrected_signal_check.py`: Γ − J/D ≥ ‖Δ̊_LL‖²/2 − 3(l + t)‖Δ_HL‖²/g' − e_ρ²/D on random matrices, the identity for ϑ and 0 ≤ ϑ ≤ l‖u‖².
 - `sim/param_free_checks.py`: the largest row gap of the diagram sits at K for two-level spectra (200 samples), and the self-normalized test has level at most α on heavy-tailed exchangeable data, with the permutation variance identity checked exactly.
 - `sim/explore_schur_light.py`: the tail content against the content of the light subword and against the full content sum, on two-level spectra.
 

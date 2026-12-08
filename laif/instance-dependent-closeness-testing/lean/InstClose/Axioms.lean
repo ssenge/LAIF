@@ -35,3 +35,8 @@ import InstClose.Tail
 #print axioms InstClose.self_norm_power_sat
 #print axioms InstClose.batch_union
 #print axioms InstClose.batch_union_tight
+#print axioms InstClose.flat_defect
+#print axioms InstClose.flat_defect_zero
+#print axioms InstClose.choose_shift
+#print axioms InstClose.choose_shift_tight
+#print axioms InstClose.flat_defect_nonflat

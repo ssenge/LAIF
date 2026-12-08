@@ -14,6 +14,8 @@ squared Frobenius norm of the light part of the top `K` eigenvectors of `ρ`.
 * `lis_ratio`: the ratio in the first-moment bound for long increasing subsequences is at most `1/4`.
 * `binom_var`: `Var(N(N−1))` for `N ~ Bin(m, p)` is at most `4 m³ p³ + 2 m² p²`.
 * `gap_argmax`, `self_norm_power`: the cut estimate and the power of the self-normalized tests of Theorem 4.
+* `batch_union`: the arithmetic of the union bound over all cuts in Theorem 5.
+* `flat_defect`, `choose_shift`: the variance identity and the count error of the corrected statistic of Theorem 6.
 * `flat_extra`, `gap_regime`: the simplification of the extra term for two-level spectra, and the range in which it is
   below the main term.
 -/
@@ -195,5 +197,48 @@ theorem batch_union_tight {d : ℝ} (hd : 0 < d) :
   refine ⟨?_, by norm_num⟩
   rw [show 18 * Real.log (12 * d) / 18 = Real.log (12 * d) by ring, Real.exp_neg, Real.exp_log (by positivity)]
   field_simp
+
+/-- Variance identity of Theorem 6: for light eigenvalues `lam i` (`i ∈ s`, `D = |s|`, mass `μ`) and
+`u i = lam i − μ/D`, the heterogeneity term plus the count term equals `(μ/D) Σ u² + Σ u³`. -/
+theorem flat_defect {ι : Type*} (s : Finset ι) (lam : ι → ℝ) {D μ : ℝ} (hD : (s.card : ℝ) = D) (hD0 : D ≠ 0)
+    (hμ : ∑ i ∈ s, lam i = μ) (hμ0 : μ ≠ 0) :
+    ∑ i ∈ s, lam i ^ 3 - (∑ i ∈ s, lam i ^ 2) ^ 2 / μ + (∑ i ∈ s, lam i ^ 2 - μ ^ 2 / D) ^ 2 / μ
+      = μ / D * ∑ i ∈ s, (lam i - μ / D) ^ 2 + ∑ i ∈ s, (lam i - μ / D) ^ 3 := by
+  set c := μ / D with hc
+  have e2 : ∑ i ∈ s, (lam i - c) ^ 2 = ∑ i ∈ s, lam i ^ 2 - 2 * c * ∑ i ∈ s, lam i + D * c ^ 2 := by
+    rw [show ∑ i ∈ s, (lam i - c) ^ 2 = ∑ i ∈ s, (lam i ^ 2 - 2 * c * lam i + c ^ 2) from
+      Finset.sum_congr rfl (fun i _ => by ring)]
+    rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, hD]
+  have e3 : ∑ i ∈ s, (lam i - c) ^ 3
+      = ∑ i ∈ s, lam i ^ 3 - 3 * c * ∑ i ∈ s, lam i ^ 2 + 3 * c ^ 2 * ∑ i ∈ s, lam i - D * c ^ 3 := by
+    rw [show ∑ i ∈ s, (lam i - c) ^ 3 = ∑ i ∈ s, (lam i ^ 3 - 3 * c * lam i ^ 2 + 3 * c ^ 2 * lam i - c ^ 3) from
+      Finset.sum_congr rfl (fun i _ => by ring)]
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul, hD]
+  rw [e2, e3, hμ, hc]
+  field_simp
+  ring
+
+/-- `flat_defect` has content: for a flat light part (`lam i = μ/D` on `s`) both sides vanish. -/
+theorem flat_defect_zero {ι : Type*} (s : Finset ι) (lam : ι → ℝ) {D μ : ℝ} (hflat : ∀ i ∈ s, lam i = μ / D) :
+    μ / D * ∑ i ∈ s, (lam i - μ / D) ^ 2 + ∑ i ∈ s, (lam i - μ / D) ^ 3 = 0 := by
+  rw [Finset.sum_eq_zero (fun i hi => by rw [hflat i hi]; ring),
+    Finset.sum_eq_zero (fun i hi => by rw [hflat i hi]; ring)]
+  ring
+
+/-- `flat_defect` is not degenerate: for light eigenvalues `3/10, 1/10` (`D = 2`, `μ = 2/5`) its left side is `1/250`. -/
+theorem flat_defect_nonflat :
+    let lam : Fin 2 → ℝ := ![3 / 10, 1 / 10]
+    ∑ i, lam i ^ 3 - (∑ i, lam i ^ 2) ^ 2 / (2 / 5) + (∑ i, lam i ^ 2 - (2 / 5) ^ 2 / 2) ^ 2 / (2 / 5) = 1 / 250 := by
+  simp [Fin.sum_univ_two]
+  norm_num
+
+/-- Count error of Theorem 6: removing `A` of `N` boxes changes `C(N, 2)` by at most `A N`. -/
+theorem choose_shift {N A : ℝ} (hA : 0 ≤ A) :
+    N * (N - 1) / 2 - (N - A) * (N - A - 1) / 2 ≤ A * N := by
+  nlinarith [mul_nonneg hA hA]
+
+/-- `choose_shift` has content: for `A = 1` the change is exactly `N − 1`, so the bound `A N` is attained up to `1`. -/
+theorem choose_shift_tight (N : ℝ) : N * (N - 1) / 2 - (N - 1) * (N - 1 - 1) / 2 = N - 1 := by ring
 
 end InstClose
