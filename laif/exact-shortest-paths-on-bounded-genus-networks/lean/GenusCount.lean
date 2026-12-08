@@ -183,4 +183,119 @@ theorem iterate_exact_nonvacuous :
   · intro a _ b _ h; exact h
   · norm_num
 
+section Oracle
+
+variable {C : Type*} [Fintype C] [DecidableEq V]
+
+/-- One run of the planar oracle with copies: every copy `c` of `G_Z` (of the vertex `π c`)
+learns the least `φ (π u) + dH u c` over all copies `u`, and every vertex takes the least
+value over its copies. -/
+noncomputable def oracleNext (π : C → V) (hπ : Function.Surjective π) (dH : C → C → ℝ)
+    (φ : V → ℝ) (v : V) : ℝ := by
+  classical
+  exact (univ.filter fun p : C × C => π p.2 = v).inf'
+    (by obtain ⟨c, hc⟩ := hπ v; exact ⟨(c, c), by simp [hc]⟩)
+    (fun p => φ (π p.1) + dH p.1 p.2)
+
+theorem oracleNext_le (π : C → V) (hπ : Function.Surjective π) (dH : C → C → ℝ)
+    (φ : V → ℝ) (u c : C) : oracleNext π hπ dH φ (π c) ≤ φ (π u) + dH u c := by
+  classical
+  unfold oracleNext
+  have hm : (u, c) ∈ univ.filter fun p : C × C => π p.2 = π c := mem_filter.2 ⟨mem_univ _, rfl⟩
+  exact inf'_le (fun p : C × C => φ (π p.1) + dH p.1 p.2) hm
+
+theorem oracleNext_attained (π : C → V) (hπ : Function.Surjective π) (dH : C → C → ℝ)
+    (φ : V → ℝ) (v : V) : ∃ u c, π c = v ∧ oracleNext π hπ dH φ v = φ (π u) + dH u c := by
+  classical
+  unfold oracleNext
+  obtain ⟨p, hp, hp'⟩ := exists_mem_eq_inf' (s := univ.filter fun p : C × C => π p.2 = v)
+    (by obtain ⟨c, hc⟩ := hπ v; exact ⟨(c, c), by simp [hc]⟩)
+    (fun p => φ (π p.1) + dH p.1 p.2)
+  exact ⟨p.1, p.2, (mem_filter.1 hp).2, hp'⟩
+
+/-- **Lemma 4 with the oracle.** Runs of `oracleNext` from start values `φ0` with
+`φ0 (z 0) ≤ 0` and `d ≤ φ0`, where every path of `G_Z` maps to a walk of `G`
+(`d (π c) ≤ d (π u) + dH u c`), each copy is at distance `0` from itself, and each piece of a
+shortest path to `z m` joins a copy of `z i` to a copy of `z (i+1)` within its length. If the
+inner cut points are distinct points of `Z`, then after `|Z| + 1` runs the value of `z m` is
+`d (z m)`. -/
+theorem oracle_iterate_exact (π : C → V) (hπ : Function.Surjective π) (dH : C → C → ℝ)
+    (d φ0 : V → ℝ) (Z : Finset V) (m : ℕ) (z : ℕ → V) (ℓ : ℕ → ℝ)
+    (htri : ∀ u c, d (π c) ≤ d (π u) + dH u c) (hself : ∀ c, dH c c = 0)
+    (hsound0 : ∀ v, d v ≤ φ0 v) (h0 : φ0 (z 0) ≤ 0)
+    (a b : ℕ → C) (ha : ∀ i < m, π (a i) = z i) (hb : ∀ i < m, π (b i) = z (i + 1))
+    (hpiece : ∀ i < m, dH (a i) (b i) ≤ ℓ i)
+    (hshort : ∑ i ∈ range m, ℓ i = d (z m))
+    (hz : ∀ i, 0 < i → i < m → z i ∈ Z) (hinj : Set.InjOn z (Set.Ioo 0 m)) :
+    (oracleNext π hπ dH)^[Z.card + 1] φ0 (z m) = d (z m) := by
+  set runs : ℕ → V → ℝ := fun k => (oracleNext π hπ dH)^[k] φ0 with hruns
+  have hsucc : ∀ k, runs (k + 1) = oracleNext π hπ dH (runs k) := by
+    intro k; simp only [hruns]; rw [Function.iterate_succ_apply']
+  have hsound : ∀ k v, d v ≤ runs k v := by
+    intro k
+    induction k with
+    | zero => exact hsound0
+    | succ k ih =>
+      intro v
+      obtain ⟨u, c, rfl, h⟩ := oracleNext_attained π hπ dH (runs k) v
+      rw [hsucc, h]
+      linarith [htri u c, ih (π u)]
+  have hmono : ∀ k v, runs (k + 1) v ≤ runs k v := by
+    intro k v
+    obtain ⟨c, rfl⟩ := hπ v
+    rw [hsucc]
+    have := oracleNext_le π hπ dH (runs k) c c
+    rw [hself] at this; linarith
+  have hstep : ∀ k, ∀ i < m, runs (k + 1) (z (i + 1)) ≤ runs k (z i) + ℓ i := by
+    intro k i hi
+    rw [hsucc, ← hb i hi]
+    have := oracleNext_le π hπ dH (runs k) (a i) (b i)
+    rw [ha i hi] at this
+    linarith [hpiece i hi]
+  exact iterate_exact Z d runs m z ℓ hsound (by simpa [hruns] using h0) hstep hmono hshort hz hinj
+
+/-- The hypotheses of `oracle_iterate_exact` hold on the path `0 → 1 → 2` cut at `Z = {1}`:
+vertex `1` has two copies `1` and `2`, `G_Z` has the edges `0 → 1` and `2 → 3` of length `1`
+and no path from `0` to `3`, and the shortest path has two pieces. One run is not enough. -/
+theorem oracle_iterate_exact_nonvacuous :
+    ∃ (π : Fin 4 → Fin 3) (hπ : Function.Surjective π) (dH : Fin 4 → Fin 4 → ℝ)
+      (d φ0 : Fin 3 → ℝ) (Z : Finset (Fin 3)) (z : ℕ → Fin 3) (ℓ : ℕ → ℝ) (a b : ℕ → Fin 4),
+      (∀ u c, d (π c) ≤ d (π u) + dH u c) ∧ (∀ c, dH c c = 0) ∧ (∀ v, d v ≤ φ0 v) ∧
+      φ0 (z 0) ≤ 0 ∧ (∀ i < 2, π (a i) = z i) ∧ (∀ i < 2, π (b i) = z (i + 1)) ∧
+      (∀ i < 2, dH (a i) (b i) ≤ ℓ i) ∧ ∑ i ∈ range 2, ℓ i = d (z 2) ∧
+      (∀ i, 0 < i → i < 2 → z i ∈ Z) ∧ Set.InjOn z (Set.Ioo 0 2) ∧
+      π 1 = π 2 ∧ d (z 2) < oracleNext π hπ dH φ0 (z 2) := by
+  have hπ : Function.Surjective (![0, 1, 1, 2] : Fin 4 → Fin 3) := by
+    intro v; fin_cases v
+    · exact ⟨0, rfl⟩
+    · exact ⟨1, rfl⟩
+    · exact ⟨3, rfl⟩
+  refine ⟨![0, 1, 1, 2], hπ,
+    fun u c => if u = c then 0 else if (u = 0 ∧ c = 1) ∨ (u = 2 ∧ c = 3) then 1 else 10,
+    fun v => ((v : ℕ) : ℝ), fun v => if v = 0 then 0 else 10, {1},
+    fun i => if i = 0 then 0 else if i = 1 then 1 else 2, fun _ => 1,
+    fun i => if i = 0 then 0 else 2, fun i => if i = 0 then 1 else 3,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, rfl, ?_⟩
+  · intro u c; fin_cases u <;> fin_cases c <;> norm_num
+  · intro c; simp
+  · intro v; fin_cases v <;> norm_num
+  · simp
+  · intro i hi; interval_cases i <;> rfl
+  · intro i hi; interval_cases i <;> rfl
+  · intro i hi; interval_cases i <;> norm_num
+  · simp
+  · intro i h1 h2; interval_cases i; simp
+  · intro x hx y hy _
+    simp only [Set.mem_Ioo] at hx hy; omega
+  · obtain ⟨u, c, hc, h⟩ := oracleNext_attained _ hπ
+      (fun u c : Fin 4 => if u = c then (0 : ℝ) else
+        if (u = 0 ∧ c = 1) ∨ (u = 2 ∧ c = 3) then 1 else 10)
+      (fun v : Fin 3 => if v = 0 then (0 : ℝ) else 10) 2
+    simp only [show (2 : ℕ) ≠ 0 from by decide, show (2 : ℕ) ≠ 1 from by decide, ite_false]
+    rw [h]
+    fin_cases c <;> simp at hc
+    fin_cases u <;> norm_num
+
+end Oracle
+
 end GenusCount

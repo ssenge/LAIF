@@ -11,3 +11,7 @@ import GenusCount
 #print axioms GenusCount.card_steiner_le
 #print axioms GenusCount.card_cut_le
 #print axioms GenusCount.card_steiner_le_nonvacuous
+#print axioms GenusCount.oracleNext_le
+#print axioms GenusCount.oracleNext_attained
+#print axioms GenusCount.oracle_iterate_exact
+#print axioms GenusCount.oracle_iterate_exact_nonvacuous
