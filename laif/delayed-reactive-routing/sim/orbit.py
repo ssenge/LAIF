@@ -1,4 +1,4 @@
-"""Checks for README.md, Theorem 2 (exact limit for any load), with relay.run from relay.py.
+"""Checks for README.md, Theorem 4 (exact limit for any load), with relay.run from relay.py.
 
 With a = u - nu, the limit orbit (delta -> 0) has queues q_1 = q_2 = x* = a^2 Delta / nu at the zeros of g,
 half-cycles of length u Delta / nu, and time-average of Q equal to a Delta u^2 / (2 nu^2), so the mean waiting time

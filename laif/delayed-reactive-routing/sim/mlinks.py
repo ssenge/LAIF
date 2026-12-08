@@ -8,7 +8,7 @@ queues becoming empty. Asserted on random instances:
   (1) Q = sum of the queues never decreases;
   (2) every holding of C (maximal interval with C constant) lasts at least Delta;
   (3) at the end, Q >= m (m - 1) nu Delta / 2 (Theorem 5);
-  (4) at the end, Q is within 1% of (m - 1)(m + 2) nu Delta / 2, the value observed for 2 <= m <= 8.
+  (4) at the end, Q is within 1% of (m - 1)(m + 2) nu Delta / 2, the value observed for 2 <= m <= 12.
 """
 from fractions import Fraction as F
 import random
@@ -38,7 +38,7 @@ def run(m, nu, D, T):
 if __name__ == "__main__":
     rng = random.Random(7); runs = 0
     for _ in range(40):
-        m = rng.randint(2, 8); nu = F(rng.randint(1, 5), rng.randint(1, 3)); D = F(rng.randint(1, 12), rng.randint(1, 4))
+        m = rng.randint(2, 12); nu = F(rng.randint(1, 5), rng.randint(1, 3)); D = F(rng.randint(1, 12), rng.randint(1, 4))
         Q, mono, starts = run(m, nu, D, 60 * m * D)
         assert mono                                                                       # (1)
         assert all(b - a >= D for a, b in zip(starts, starts[1:]))                        # (2)
