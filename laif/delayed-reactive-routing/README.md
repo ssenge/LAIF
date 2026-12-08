@@ -107,8 +107,8 @@ lose at least (m − 1)Δ/2; for h ≥ 5 the bound 2hΔ of the binary hierarchy 
 
 **Balanced series-parallel networks (Theorem 12).** A balanced network of capacity c from s to t is a single edge
 of capacity c; a series composition of two balanced networks of capacity c; or a parallel composition of k ≥ 2
-branches, each an edge of capacity c/k from s, followed by a balanced network of capacity c/k or ending at t. Free-flow
-times are arbitrary with the same total τ on every path from s to t. A split is a node with at least two outgoing
+branches, each an edge of capacity c/k from s, followed by a balanced network of capacity c/k or ending at t. Free-flow times τ_e ≥ 0 are arbitrary, with the same total τ on every path from s to t, and every edge has a point
+queue at its entrance as in Theorem 10. A split is a node with at least two outgoing
 edges; by construction they have equal capacities, whose sum c_v is the capacity into v. Every split has a local
 table as in Theorem 10, every other node forwards along its single outgoing edge, and a node where branches meet
 adds their outflows. The inflow at s is c from time 0 into the empty network.
@@ -313,7 +313,8 @@ a constant K, and dividing by mνT, summed over the h levels (`tree_lower`, `tre
 
 **Theorem 12.** OPT_T = τ: sending exactly the capacity along every edge creates no queue. By induction in
 topological order, the inflow of every node is at most the capacity of what follows it: an edge sends out at most
-its capacity, the edges into the end of a parallel composition have capacities summing to c, and the edge leading
+its capacity, the edges into the end of any balanced network of capacity c have capacities summing to c (by induction over the
+composition), and the component leaving a node has the capacity of the edges into it, and the edge leading
 into a branch has the capacity c/k of the branch. So an edge that does not leave a split receives at most its
 capacity and never holds a queue, and every split v receives at most c_v. The inflow deficit of every node is
 finite by the same induction: it is a sum of outflow deficits of the edges into it, plus ν_eτ_e for their free-flow
@@ -386,7 +387,7 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
   argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument,
   the expiry induction and the growth-time argument of Theorem 5 (an empty link other than C had no inflow for Δ,
-  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, Lemma 11 and the deficit induction of Theorems 10 and 12, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, Lemma 11, the capacity and deficit inductions of Theorems 10 and 12, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
 - The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links, in
   Corollary 6 behind a common approach link, complete b-ary hierarchies and balanced series-parallel networks at full
