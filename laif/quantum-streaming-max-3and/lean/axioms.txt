@@ -1,0 +1,7 @@
+'Max3AND.edges_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max3AND.lam_ok' does not depend on any axioms
+'Max3AND.triples_ok' depends on axioms: [propext]
+'Max3AND.records_ok' depends on axioms: [propext]
+'Max3AND.records_fail_above' depends on axioms: [propext]
+'Max3AND.certificate_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max3AND.rho_gt_classical' does not depend on any axioms

@@ -41,7 +41,7 @@ The script solves the linear program and checks every constraint in exact ration
 
 ## Scope
 
-- Theorem 1 is a Claim. Lemma A is checked exactly by a script; the rest uses [1, Lemmas 2 to 4 and Theorem 4] with the predicate changed, as described above.
+- Theorem 1 is a Claim. Lemma A is checked in Lean (below) and by a script in exact arithmetic; the rest uses [1, Lemmas 2 to 4 and Theorem 4] with the predicate changed, as described above.
 - The classical bounds are those of [3, 4] as stated there; 0.23619 is the value of one padded one-wise pair and an upper end of classical streaming approximability, not its exact value.
 - The space bound O(log⁵ n) is the one of [1, Lemma 4] for constant ε and m ≤ poly(n), with n and m known in advance and free public random bits.
 
@@ -50,6 +50,16 @@ The script solves the linear program and checks every constraint in exact ration
 - [sim/lp3and.py](sim/lp3and.py) builds the linear program of Lemma A for any bucket profile, with or without the two-endpoint terms. As a consistency check with [3], its value with one-endpoint terms only stays below 2/9 on every profile tried.
 - [sim/opt2.py](sim/opt2.py) optimizes sign-symmetric rounding profiles by coordinate ascent on buckets with edges sign(x)|x|^{2.2}, x uniform on [−1, 1].
 - [sim/verify3and.py](sim/verify3and.py) rounds the profile to rationals, solves the linear program with a margin, rounds the solution to rationals and checks constraints 1 and 2 exactly; it asserts that the certified ratio exceeds 2/9 and that the one-endpoint value on the same profile stays below 2/9.
+
+## Lean
+
+[lean/](lean/) has no dependencies beyond the Lean core (version in `lean/lean-toolchain`). [lean/Max3AND/Data.lean](lean/Max3AND/Data.lean) holds the certificate of Lemma A as integers (edges and rounding probabilities in units of 1/1000, coefficients and multipliers in units of 10^-9), written by [sim/export_lean.py](sim/export_lean.py), which first checks the same inequalities in Python integers. [lean/Max3AND/Check.lean](lean/Max3AND/Check.lean) proves by kernel evaluation:
+
+- `certificate_ok`: the edges increase from −1 to 1, the rounding probabilities lie in [0, 1], all multipliers are nonnegative, constraint 1 holds for all label triples, and constraint 2 holds for all records with ratio ρ_L = 0.24165 (`edges_ok`, `lam_ok`, `triples_ok`, `records_ok`);
+- `rho_gt_classical`: 0.24165 > 0.23619;
+- `records_fail_above`: the record check fails for a ratio above the value of one satisfied record, so the check has content.
+
+[lean/axioms.txt](lean/axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. Not formalized: the reduction from Lemma A to Theorem 1 ([1, Lemmas 2 to 4 and Theorem 4]) and the classical bounds of [3, 4].
 
 ## Use of AI
 

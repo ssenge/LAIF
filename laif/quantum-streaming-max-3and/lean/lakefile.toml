@@ -1,0 +1,6 @@
+name = "Max3AND"
+defaultTargets = ["Max3AND"]
+
+[[lean_lib]]
+name = "Max3AND"
+globs = ["Max3AND.Data", "Max3AND.Check"]
