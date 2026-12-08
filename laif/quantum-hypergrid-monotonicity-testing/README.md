@@ -4,7 +4,7 @@ Written 8 Dec 2026.
 
 A function f : [n]^d → {0, 1} is monotone if f(x) ≤ f(y) whenever x ⪯ y, that is x_i ≤ y_i for every coordinate i. It is ε-far from monotone if its value must be changed on at least εn^d points to make it monotone. A tester accepts monotone functions and rejects ε-far functions, each with probability at least 2/3, and makes queries x ↦ f(x).
 
-For the hypercube (n = 2), a quantum tester with O(d^{1/4} ε^{-1/2} log d) queries is given in [1], from a feasible solution of the adversary bound that uses the edges of the hypercube and a regular subgraph of violating edges. On the hypergrid, the best classical testers make ε^{-2} d^{1/2+o(1)} queries with no dependence on n [2], and O(ε^{-2} n √d log⁵(nd)) queries [3], both with one-sided error. The analysis of [3] rests on a robust directed isoperimetric theorem and gives a violation subgraph of the fully augmented hypergrid with bounded degrees and many edges [3, Theorem 7.8]. This folder carries the construction of [1] over to hypergrids with that subgraph.
+For the hypercube (n = 2), a quantum tester with O(d^{1/4} ε^{-1/2} log d) queries is given in [1], from a feasible solution of the adversary bound that uses the edges of the hypercube and a regular subgraph of violating edges. On the hypergrid, classical testers make ε^{-2} d^{1/2+o(1)} queries with no dependence on n [2], O(ε^{-2} n √d log⁵(nd)) queries [3], and O((d/ε) log(d/ε)) queries [4], all with one-sided error. The analysis of [3] rests on a robust directed isoperimetric theorem and gives a violation subgraph of the fully augmented hypergrid with bounded degrees and many edges [3, Theorem 7.8]. This folder carries the construction of [1] over to hypergrids with that subgraph.
 
 **Model.** Quantum query access to f through |x, b⟩ ↦ |x, b ⊕ f(x)⟩. Only queries are counted. N = n^d.
 
@@ -12,7 +12,7 @@ For the hypercube (n = 2), a quantum tester with O(d^{1/4} ε^{-1/2} log d) quer
 
 | Problem | Previous best bound | Ours |
 |---|---|---|
-| Monotonicity testing of f : [n]^d → {0, 1}, quantum, bounded error | classical ε^{-2} d^{1/2+o(1)} [2], O(ε^{-2} n √d log⁵(nd)) [3] and O((d/ε) log(d/ε)) [4], all one-sided; quantum: none stated to our knowledge for n ≥ 3; amplitude amplification of these testers gives O(ε^{-1} d^{1/4+o(1)}), O(ε^{-1} √n d^{1/4} log^{5/2}(nd)) and O((d log(d/ε)/ε)^{1/2}), and the embeddings of [5] into hypercubes of dimension d · poly(n) combined with [1] give poly(n) · d^{1/4} · ε^{-1/2} · polylog(dn); for n = 2, O(d^{1/4} ε^{-1/2} log d) [1] | O(√n · d^{1/4} · ε^{-1/2} · log(nd)) for all n, d and ε (Theorem 1) |
+| Monotonicity testing of f : [n]^d → {0, 1}, quantum, bounded error | classical ε^{-2} d^{1/2+o(1)} [2], O(ε^{-2} n √d log⁵(nd)) [3] and O((d/ε) log(d/ε)) [4], all one-sided; quantum: none stated to our knowledge for n ≥ 3; amplitude amplification of these testers gives O(ε^{-1} d^{1/4+o(1)}), O(ε^{-1} √n d^{1/4} log^{5/2}(nd)) and O((d log(d/ε)/ε)^{1/2}); for n = 2, O(d^{1/4} ε^{-1/2} log d) [1] | O(√n · d^{1/4} · ε^{-1/2} · log(nd)) for all n, d and ε (Theorem 1) |
 
 Theorem 1 is smaller than the amplified tester of [3] by a factor ε^{-1/2} log^{3/2}(nd) for all n, d and ε, smaller than the amplified tester of [2] whenever √n log(nd) ≤ d^{o(1)} ε^{-1/2} for the d^{o(1)} of [2], and smaller than the amplified tester of [4] whenever n log²(nd) ≤ √d. The factor √n comes from the number of comparable pairs at which a monotone function changes value (Lemma 2), so the bound is of interest for hypergrids of small side length.
 
@@ -30,7 +30,7 @@ The fully augmented hypergrid has an edge (x, y) for every pair x ≺ y that dif
 
 **Lemma 3 ([3, Theorem 7.8]).** There is an absolute constant C > 0 such that for every g : [n]^d → {0, 1} that is ε-far from monotone there are k ≥ 1, σ > 0 and a violation subgraph G = (X, Y, E) of the fully augmented hypergrid in which every point has degree at most k, |E| ≥ σkN/2, and σ√k ≥ Cε/log²(nd).
 
-In [3] the subgraph is obtained from the robust directed isoperimetric theorem [3, Theorem 1.4], Ω(εN/log n) for every colouring of the violating edges, and the good-subgraph lemma for robust bipartite graphs of [6, Lemma 6.5]; [3, Theorem 7.8] also gives |X| = σN or |Y| = σN, which is not used here. Since every point has at most (n − 1)d edges, k ≤ nd may be assumed.
+In [3] the subgraph is obtained from the robust directed isoperimetric theorem [3, Theorem 1.4], Ω(εN/log n) for every colouring of the violating edges, and the good-subgraph lemma for robust bipartite graphs of [5, Lemma 6.5]; [3, Theorem 7.8] also gives |X| = σN or |Y| = σN, which is not used here. E is not empty, so k ≥ 1.
 
 ## Theorem 1
 
@@ -45,7 +45,7 @@ queries.
 1. *Vertex part.* For every point x let Y_x = ψ_x ψ_x^* with ψ_x[f] = 1/√K for f ∈ 𝒳 and ψ_x[g] = √K deg_g(x)/m_g for g ∈ 𝒴. For f ∈ 𝒳 and g ∈ 𝒴, Σ_{x : f(x) ≠ g(x)} Y_x[f, g] = Σ_{(x, y) ∈ E_g} ([f(x) ≠ g(x)] + [f(y) ≠ g(y)])/m_g.
 2. *Edge part.* For every edge e = (x, y) of the fully augmented hypergrid let Z_e = φ_e φ_e^* with φ_e[f] = −1/√L if f ∈ 𝒳 and e is a (0, 1)-edge of f, φ_e[g] = √L/m_g if g ∈ 𝒴 and e ∈ E_g, and 0 otherwise. Put Z_e at the lower end x. A (0, 1)-edge of f in E_g has f(x) = 0 ≠ 1 = g(x), so Σ_{x : f(x) ≠ g(x)} Z_x[f, g] = −Σ_{e ∈ E_g} [e is a (0, 1)-edge of f]/m_g, where Z_x is the sum of the Z_e with lower end x.
 3. *Feasibility.* Let X_x = Y_x + Z_x. For (x, y) ∈ E_g we have g(x) = 1, g(y) = 0 and f(x) ≤ f(y), so f differs from g at x or at y, and at both exactly when (x, y) is a (0, 1)-edge of f. Steps 1 and 2 then give Σ_{x : f(x) ≠ g(x)} X_x[f, g] = Σ_{e ∈ E_g} 1/m_g = 1.
-4. *Objective.* For f ∈ 𝒳, Σ_x X_x[f, f] = N/K + M_f/L ≤ N/K + N b/L with b = n√d/√3, by Lemma 2. For g ∈ 𝒴, the handshake identity Σ_x deg_g(x) = 2m_g and deg_g ≤ k_g give Σ_x Y_x[g, g] = K Σ_x deg_g(x)²/m_g² ≤ 2K k_g/m_g ≤ 4K/(σ_g N) ≤ 4K √k_g log²(nd)/(CεN) ≤ K·A with A = 4 √(nd) log²(nd)/(CεN), using k_g ≤ nd. Also Σ_x Z_x[g, g] = L/m_g ≤ 2L/(σ_g k_g N) ≤ 2L log²(nd)/(Cε √k_g N) ≤ L·B with B = 2 log²(nd)/(CεN), using k_g ≥ 1.
+4. *Objective.* For f ∈ 𝒳, Σ_x X_x[f, f] = N/K + M_f/L ≤ N/K + N b/L with b = n√d/√3, by Lemma 2. For g ∈ 𝒴, let Δ_g ≤ min(k_g, (n − 1)d) be the largest degree in G_g. The handshake identity Σ_x deg_g(x) = 2m_g gives Σ_x Y_x[g, g] = K Σ_x deg_g(x)²/m_g² ≤ 2K Δ_g/m_g ≤ 4K Δ_g/(σ_g k_g N) ≤ 4K √Δ_g log²(nd)/(CεN) ≤ K·A with A = 4 √(nd) log²(nd)/(CεN), using Δ_g ≤ k_g, so Δ_g/k_g ≤ √Δ_g/√k_g, and Δ_g ≤ nd. Also Σ_x Z_x[g, g] = L/m_g ≤ 2L/(σ_g k_g N) ≤ 2L log²(nd)/(Cε √k_g N) ≤ L·B with B = 2 log²(nd)/(CεN), using k_g ≥ 1.
 5. *Balance.* With K = √(N/A) and L = √(N b/B), both sides are at most √(NA) + √(N b B) = (2 (nd)^{1/4} + (2/√3)^{1/2} √n d^{1/4}) log(nd)/√(Cε) = O(√n d^{1/4} ε^{-1/2} log(nd)). ∎
 
 For n = 2, Lemma 2 is the bound O(√d) on the total influence of a monotone function used in [1], and Theorem 1 gives the bound O(d^{1/4} ε^{-1/2} log d) of [1, Theorem 1.1].
@@ -70,5 +70,4 @@ For n = 2, Lemma 2 is the bound O(√d) on the total influence of a monotone fun
 2. H. Black, D. Chakrabarty, C. Seshadhri. A d^{1/2+o(1)} monotonicity tester for Boolean functions on d-dimensional hypergrids. FOCS 2023. arXiv:2304.01416.
 3. H. Black, D. Chakrabarty, C. Seshadhri. Directed isoperimetric theorems for Boolean functions on the hypergrid and an Õ(n√d) monotonicity tester. STOC 2023. arXiv:2211.05281.
 4. P. Berman, S. Raskhodnikova, G. Yaroslavtsev. Lp-testing. STOC 2014.
-5. M. Braverman, S. Khot, G. Kindler, D. Minzer. Improved monotonicity testers via hypercube embeddings. ITCS 2023, pages 25:1-25:24.
-6. S. Khot, D. Minzer, S. Safra. On monotonicity testing and Boolean isoperimetric type theorems. FOCS 2015.
+5. S. Khot, D. Minzer, S. Safra. On monotonicity testing and Boolean isoperimetric type theorems. FOCS 2015.
