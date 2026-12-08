@@ -10,9 +10,10 @@ adds `q + ν max(0, b - s - q / ν) ≥ ν (b - s)` to the final total queue.
 * `start_le`: if `b 0 ≥ s + Δ` and `b (i + 1) ≥ b i + Δ`, then `b i ≥ s + (i + 1) Δ`.
 * `link_contrib`: `q + ν max(0, b - s - q / ν) ≥ ν (b - s)` for `ν > 0`.
 * `deadline_sum`: together, the final total queue is at least `ν Δ n (n + 1) / 2`.
-* `expiry_new_le`, `expiry_old_le`, `value_le`: the steps of Lemma 7 (time unit `Δ`, queues divided by `ν`): a
-  link leaving the inflow gets the expiry `max s E_k + m`, the invariant `E ≤ max t E_min + m` survives the switch,
-  and it gives `max 0 (E - t) ≤ max 0 (E_min - t) + m`.
+* `expiry_new_le`, `expiry_old_le`, `value_le`: the steps of Lemma 7 (time unit `Δ`, queues divided by `ν`): the
+  expiry `max s E_k + m` of a link leaving the inflow satisfies the invariant `E ≤ max t E_min + m` at the switch,
+  old expiries keep it, and it gives `max 0 (E - t) ≤ max 0 (E_min - t) + m`. `expiry_new_le_needs_hyp` shows that
+  the case hypothesis of `expiry_new_le` cannot be dropped.
 * `growth_bound`: when a link other than `C` is empty, `C` holds at most `m` and the others at most `m` each, so the
   total is at most `m ^ 2`; `growth_bound_nonvacuous` attains it.
 * `deadline_sum_nonvacuous`: the hypotheses hold with equality for `b i = s + (i + 1) Δ` and `q = 0`.
@@ -108,9 +109,14 @@ theorem growth_bound (m : ℕ) (hm : 1 ≤ m) (xC : ℝ) (x : Fin (m - 1) → �
   rw [h2, h3] at h1
   nlinarith
 
-/-- `growth_bound` is attained: `m = 3`, all values equal to `3`. -/
+/-- The hypotheses of `growth_bound` hold for `m = 3` with all values equal to `3`, and the bound `9` is attained. -/
 theorem growth_bound_nonvacuous :
-    (3 : ℝ) + ∑ _i : Fin (3 - 1), (3 : ℝ) = ((3 : ℕ) : ℝ) ^ 2 := by
-  simp; norm_num
+    ∃ (xC : ℝ) (x : Fin (3 - 1) → ℝ), xC ≤ ((3 : ℕ) : ℝ) ∧ (∀ i, x i ≤ ((3 : ℕ) : ℝ)) ∧
+      xC + ∑ i, x i = ((3 : ℕ) : ℝ) ^ 2 :=
+  ⟨3, fun _ => 3, by norm_num, fun _ => by norm_num, by simp; norm_num⟩
+
+/-- Without its case hypothesis the conclusion of `expiry_new_le` fails: `s = 0`, `E_k = 5`, `E' = 0`. -/
+theorem expiry_new_le_needs_hyp : ¬ (max (0 : ℝ) 5 + 1 ≤ max (0 + 1) 0 + 1) := by
+  norm_num
 
 end StaleRouting

@@ -16,3 +16,4 @@
 'StaleRouting.value_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.growth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.growth_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.expiry_new_le_needs_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]

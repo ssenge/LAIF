@@ -18,3 +18,4 @@ import StaleRouting.Links
 #print axioms StaleRouting.value_le
 #print axioms StaleRouting.growth_bound
 #print axioms StaleRouting.growth_bound_nonvacuous
+#print axioms StaleRouting.expiry_new_le_needs_hyp
