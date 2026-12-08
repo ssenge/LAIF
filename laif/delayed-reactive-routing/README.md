@@ -8,11 +8,15 @@ Posted 2026-12-08.
 |---|---|---|---|
 | Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6, 7]; to our knowledge no exact gap to the system optimum | As T → ∞ and then δ → 0, the mean travel time exceeds the optimum by u(u − ν)Δ / (2ν²), which is Δ at full load u = 2ν, so the ratio tends to 1 + u(u − ν)Δ / (2ν²τ); for large T the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ up to O(δ) terms. With current travel times the same rule is optimal up to an arbitrarily small term | Claim; exact simulation; the cycle arithmetic in Lean |
 | The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum lies between (m − 1)Δ/2 in the limit and mΔ, so the ratio lies between 1 + (m − 1)Δ/(2τ) and 1 + mΔ/τ: the loss grows linearly in m. If routes are fixed at departure with exact current travel times, behind a common approach of free-flow time τ₀, the ratio is at least 1 + (m − 1)τ₀/(2(τ₀ + τ)), which tends to (m + 1)/2; choosing at the branch point is optimal | Claim; exact simulation; the counting steps in Lean |
+| Complete b-ary hierarchy of depth h, m = b^h routes, full load; every node has a local table over its own edges, Δ old | A flat choice among the m routes loses at least (m − 1)Δ/2 (Theorem 5) | The loss lies between h(b − 1)Δ/2 and hbΔ (Theorem 10): Θ(log m)·Δ for b = 2 | Claim; exact simulation; the level sums in Lean |
 
 In words: when route choice reacts to travel times that are Δ old, the inflow swings from one link to the other,
 and queues of order (u − ν)Δ build and drain in every swing. Each particle loses u(u − ν)Δ / (2ν²) on average, Δ at full
 load, while the system optimum loses almost nothing. So the ratio to central routing grows without bound as Δ/τ grows.
-Below full load, for ν < u ≤ (m − 1)ν, the loss is exactly (u − ν)Δ/(2ν) for every number of routes m ≥ 3.
+Below full load, for ν < u ≤ (m − 1)ν, the loss is exactly (u − ν)Δ/(2ν) for every number of routes m ≥ 3 (from
+the empty network, for horizons that are multiples of Δ). A hierarchy of local tables limits the loss to the depth of
+the hierarchy: with m = b^h routes in a b-ary hierarchy of depth h it lies between h(b − 1)Δ/2 and hbΔ, against at
+least (m − 1)Δ/2 for a flat choice among the m routes.
 With m parallel routes at full load the loss lies between (m − 1)Δ/2 and mΔ, so it grows linearly with the number of
 routes; for m ≥ 4 it exceeds the two-link loss Δ.
 The same holds for routes fixed at departure with exact current travel times: by the time a driver reaches the
@@ -73,12 +77,30 @@ The loss is proportional to the share of drivers who react to stale travel times
 
 **Theorem 9 (m links, load up to (m − 1)ν).** In the model of Theorem 5 with m ≥ 3 and inflow ν < u ≤ (m − 1)ν
 instead of mν, every holding of the inflow lasts exactly Δ and starts at an empty link, and for every T that is a
-multiple of Δ
+positive multiple of Δ
 
   m_T − τ = (u − ν)Δ / (2ν),  OPT_T = τ.
 
-The loss does not depend on m in this range. For u = (m − 1/2)ν and m = 3, 4 some holdings are longer than Δ, and
-the simulations show a larger loss, rising to the full-load value of Theorem 5.
+The loss does not depend on m in this range. For u = (m − 1/2)ν and m = 3, 4 some holdings are longer than Δ, so the
+proof needs u ≤ (m − 1)ν; in the simulations the loss there exceeds (u − ν)Δ/(2ν).
+
+**Hierarchy (Theorem 10).** A complete b-ary tree with b ≥ 2 and depth h ≥ 1: the source s is the root, every
+internal node v has b outgoing edges, the edges leaving a node at depth l (the root has depth 0) have capacity
+ν_l = b^(h−l−1)ν, and the b^h edges at depth h − 1 lead to t. Free-flow times τ_e ≥ 0 are arbitrary, with the same
+total τ on every path from s to t. Every edge has a point queue at its entrance; a queue with inflow g has
+q' = g − ν_e while q > 0 or g > ν_e and q' = 0 otherwise, and its outflow is ν_e if q > 0 and min(g, ν_e) otherwise.
+The inflow at s is mν with m = b^h, from time 0 on, into the empty network. Every internal node v has a local table
+A_v over its outgoing edges, which compares their queues with the rule of Theorem 5 (all edges at v have the same
+capacity), and sends all flow arriving at time θ along A_v(θ − Δ); before time 0 every table holds the first edge.
+
+**Theorem 10 (hierarchy, full load).** In this model OPT_T = τ, every node v at depth l satisfies
+liminf_{t→∞} Q_v(t) ≥ b(b − 1)ν_lΔ/2 and Q_v(t) ≤ b²ν_lΔ for all t, where Q_v is the total queue on the edges
+leaving v, and
+
+  h(b − 1)Δ/2 ≤ liminf_{T→∞} (m_T − τ) ≤ limsup_{T→∞} (m_T − τ) ≤ hbΔ.
+
+For b = 2 the loss is Θ(log m)·Δ, while a flat choice among the same m routes (Theorem 5) loses at least
+(m − 1)Δ/2; for h ≥ 5 the bound 2hΔ of the binary hierarchy is below (2^h − 1)Δ/2 (`tree_below_flat`).
 
 **Proposition 3 (current travel times).** With Δ = 0 the rule has m_T ≤ τ + δ.
 
@@ -229,14 +251,46 @@ Hence m(m − 1)pνΔ/2 ≤ lim Q ≤ m²pνΔ, and dividing by the inflow mν a
 holding of C on [kΔ, (k + 1)Δ) is link C_k, which is empty at kΔ, and that A switches at kΔ to an empty link
 C_{k+1} ≠ C_k. At time 0, C_0 = link 1 is empty; it receives the inflow and grows at once, while the other links
 are empty and stay so, so A switches at time 0 to an empty link C_1. Suppose the claim holds up to k. Link C_{k+1}
-received no inflow on [kΔ, (k + 1)Δ), so it is still empty at (k + 1)Δ; it receives the inflow from then on and
-grows at rate u − ν, while A = C_{k+1}. A link left with the queue (u − ν)Δ at the end of its holding empties
+received no inflow on [kΔ, (k + 1)Δ), so it is still empty at (k + 1)Δ; it receives the inflow and grows at rate
+u − ν on [(k + 1)Δ, (k + 2)Δ). A link left with the queue (u − ν)Δ at the end of its holding empties
 within (u − ν)Δ/ν ≤ (m − 2)Δ (`drain_fits`). So at (k + 1)Δ the links C_k, C_{k−1}, ..., C_{k−m+3} may hold a queue
 and every other link is empty. With C_{k+1} these are at most m − 1 links, so an empty link other than C_{k+1}
-exists; it is strictly cheaper right after (k + 1)Δ, and A switches to it at (k + 1)Δ (links without inflow drain
-in parallel, so A does not change in between). This completes the induction. A particle entering at offset r into a
+exists; it is strictly cheaper right after (k + 1)Δ, and A switches to it at (k + 1)Δ. It does not switch earlier: on (kΔ, (k + 1)Δ) the link
+A = C_{k+1} is empty and receives no inflow, so (q, q') = (0, 0) is the lexicographic minimum and no link is
+strictly cheaper. This completes the induction. A particle entering at offset r into a
 holding finds the queue (u − ν)r and waits (u − ν)r/ν; the average over a holding is (u − ν)Δ/(2ν)
 (`holding_wait`).
+
+**Theorem 10.** OPT_T = τ: sending exactly ν_e along every edge creates no queue. Fix an internal node v with
+outgoing capacity ν' each and inflow f(t) ∈ [0, bν'] (arrivals at v). The inflow deficit of v is the integral of
+bν' − f over [0, ∞).
+
+*Lemma 11. If the inflow deficit of v is finite, then liminf Q_v ≥ b(b − 1)ν'Δ/2, Q_v ≤ b²ν'Δ always, and the
+outflow deficit of each edge leaving v, the integral of ν' minus its outflow, is finite.* The steps of Theorem 5
+carry over, with inequalities where the inflow is below bν'.
+- Holdings. The argument of Theorem 5 goes through: after a switch of A_v from c to k at s, on [s, s + Δ) the edge
+  c receives f and so drains at most at rate ν', while every other edge drains at rate ν' until empty; so no edge
+  becomes strictly cheaper than k, and every holding lasts at least Δ. A_v changes only while A_v = C_v, and at a
+  switch q_c(s) = q_k(s).
+- Expiries. The leaving edge c holds at most q_c(s) + (b − 1)ν'Δ at s + Δ and at least max(0, q_c(s) − ν'Δ), so
+  max(s, E_k) ≤ E_c ≤ max(s, E_k) + bΔ, and the induction of Lemma 7 goes through with ≤ in place of =.
+- Upper bound. Q_v' ≤ ν' times the number of empty edges other than C_v, so Q_v grows only while such an edge j is
+  empty. A queue falls at rate at most ν', so q_j(t − Δ) ≤ q_j(t) + ν'Δ = ν'Δ; the edge C_v(t) = A_v(t − Δ) was
+  cheapest at t − Δ and grows at rate at most (b − 1)ν', so q_C(t) ≤ bν'Δ, and by Lemma 7 the other edges hold
+  at most bν'Δ each. So Q_v ≤ b²ν'Δ at such times, hence always.
+- Lower bound. Q_v' ≥ (f − bν') + ν' times the number of empty edges other than C_v. For a switch time s of C_v,
+  the counting of Theorem 5 gives liminf Q_v ≥ b(b − 1)ν'Δ/2 − (the inflow deficit after s), and this deficit tends
+  to 0 as s → ∞. Switch times exist arbitrarily late: otherwise an edge without inflow stays empty forever and
+  Q_v grows without bound, against the upper bound.
+- Deficit. Summed over the edges leaving v, the outflow deficit is the inflow deficit plus Q_v(t) − Q_v(0), which is
+  at most the inflow deficit plus b²ν'Δ (`deficit_step`).
+
+The root has no inflow deficit, and the inflow of a child is the outflow of its edge, shifted by τ_e, which adds a
+deficit of ν_e τ_e. So by induction over the depth every node has finite inflow deficit and Lemma 11 applies to all
+of them. Level l has b^l nodes with ν' = ν_l, so the total queue of level l has liminf at least
+b^h(b − 1)νΔ/2 (`level_lower`) and is at most b^(h+1)νΔ (`level_upper`). As in Theorem 1, the total waiting time of
+the particles entering in [0, T] lies between the integrals of the total queue over [0, T] and over [0, T + K] for
+a constant K, and dividing by mνT, summed over the h levels (`tree_lower`, `tree_upper`), gives the bounds.
 
 **Proposition 3.** With Δ = 0 the rule sends all particles to link 1 until q_1 = δν. From then on it keeps
 c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no particle needs more than τ + δ.
@@ -270,6 +324,12 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   (u − ν)Δ/(2ν); for u = (m − 1/2)ν and m = 3, 4 it checks that some holding is longer than Δ.
 - `lean/StaleRouting/Partial.lean`: `holding_wait` (the average waiting time over a holding), `drain_fits` (the
   condition u ≤ (m − 1)ν), and `holding_wait_nonvacuous`.
+- `sim/tree.py` runs Theorem 10 exactly (internal free-flow times 0) for b-ary hierarchies with (b, h) in
+  (2, 1), (2, 2), (2, 3), (2, 4), (3, 2), (4, 2), two instances each, and asserts that the late average waiting time
+  lies in [h(b − 1)Δ/2 − Δ/20, hbΔ], and, at every event and every node, Lemma 7 and Q_v ≤ b²ν_lΔ. For b = 2 the
+  observed loss is Δ per level, as for two links in Theorem 1.
+- `lean/StaleRouting/Tree.lean`: `level_lower`, `level_upper`, `tree_lower`, `tree_upper` (the level sums),
+  `tree_below_flat`, `deficit_step` and `tree_nonvacuous`.
 - `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of the
   lower bound of Theorem 5; `expiry_new_le`, `expiry_old_le` and `value_le` are the steps of Lemma 7, and
   `growth_bound` the count of the upper bound. `deadline_sum_nonvacuous` and `growth_bound_nonvacuous` show that
@@ -289,10 +349,12 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
   argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument,
   the expiry induction and the growth-time argument of Theorem 5 (an empty link other than C had no inflow for Δ,
-  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, Lemma 11 and the deficit induction of Theorem 10, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
-- The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links at full
-  load, in Corollary 6 behind a common approach link. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
+- The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links, in
+  Corollary 6 behind a common approach link, and complete b-ary hierarchies at full load whose tables compare only
+  the queues of their own edges. Tables that add the current travel time beyond the next node behave differently,
+  and Theorem 10 does not cover them. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
   are not tight: the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
 - Theorem 2 holds for every T and δ; Theorem 4 is a limit. The lower constant of Theorem 2 is not tight, and
   Theorem 4 gives the exact value.
@@ -302,9 +364,9 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 ## Files
 
 - `README.md`: this page with the proofs.
-- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`, `sim/partial.py`: the exact simulations and the limit-cycle check (Python 3,
+- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`, `sim/partial.py`, `sim/tree.py`: the exact simulations and the limit-cycle check (Python 3,
   standard library only).
-- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Partial.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Partial.lean`, `lean/StaleRouting/Tree.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 
