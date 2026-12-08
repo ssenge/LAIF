@@ -105,13 +105,13 @@ def main():
             worst = max(worst, mf_bound(n, d, f))
     print(f"(b) max M_f / (N n sqrt d) = {worst:.4f} <= 1/sqrt(3) = {1/math.sqrt(3):.4f}")
     assert worst <= 1 / math.sqrt(3) + 1e-12
-    # (c) objective: f-side N/K + N b/L, g-side A (a K + L); K = sqrt(N/(A a)), L = sqrt(N b / A)
-    for N, A, a, b in ((Fr(10**6), Fr(3, 10**5), Fr(8), Fr(50)), (Fr(4096), Fr(1, 100), Fr(2), Fr(7))):
-        K, L = math.sqrt(N / (A * a)), math.sqrt(N * b / A)
-        fs, gs = float(N) / K + float(N * b) / L, float(A) * (float(a) * K + L)
-        target = math.sqrt(float(N * A)) * (math.sqrt(a) + math.sqrt(b))
+    # (c) objective: f-side N/K + N b/L, g-side A K + B L; K = sqrt(N/A), L = sqrt(N b / B)
+    for N, A, B, b in ((Fr(10**6), Fr(3, 10**5), Fr(7, 10**6), Fr(50)), (Fr(4096), Fr(1, 100), Fr(1, 300), Fr(7))):
+        K, L = math.sqrt(N / A), math.sqrt(N * b / B)
+        fs, gs = float(N) / K + float(N * b) / L, float(A) * K + float(B) * L
+        target = math.sqrt(float(N * A)) + math.sqrt(float(N * b * B))
         assert abs(fs - target) < 1e-6 * target and abs(gs - target) < 1e-6 * target
-    print("(c) balanced objective equals sqrt(N A)(sqrt a + sqrt b)")
+    print("(c) balanced objective equals sqrt(N A) + sqrt(N b B)")
 
 
 if __name__ == "__main__":
