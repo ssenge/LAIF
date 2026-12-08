@@ -27,3 +27,5 @@ import WDiamLevels
 #print axioms WDiamCount.floor_eq_of_levelSet_eq
 #print axioms WDiamCount.card_rounded_le
 #print axioms WDiamCount.card_rounded_le_nonvacuous
+#print axioms WDiamCount.floor_range
+#print axioms WDiamCount.card_rounded_le_of_abs

@@ -24,3 +24,5 @@
 'WDiamCount.floor_eq_of_levelSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamCount.card_rounded_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamCount.card_rounded_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCount.floor_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamCount.card_rounded_le_of_abs' depends on axioms: [propext, Classical.choice, Quot.sound]

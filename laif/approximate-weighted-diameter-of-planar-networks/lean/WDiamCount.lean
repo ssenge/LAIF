@@ -327,4 +327,45 @@ theorem card_rounded_le_nonvacuous :
           intro x hx; simp only [mem_insert, mem_singleton] at hx
           rcases hx with rfl | rfl <;> assumption)
 
+/-- **Range.** Values in `[-L/2, L/2]` with `L ≥ 0` round into `Y` consecutive integers,
+`Y ≤ L/ρ + 2`. -/
+theorem floor_range (ρ L : ℝ) (hρ : 0 < ρ) (hL : 0 ≤ L) :
+    ∃ (a : ℤ) (Y : ℕ), (Y : ℝ) ≤ L / ρ + 2 ∧
+      ∀ x : ℝ, |x| ≤ L / 2 → a ≤ ⌊x / ρ⌋ ∧ ⌊x / ρ⌋ < a + Y := by
+  set a := ⌊-L / (2 * ρ)⌋
+  set b := ⌊L / (2 * ρ)⌋
+  have hab : a ≤ b := Int.floor_le_floor (by
+    apply div_le_div_of_nonneg_right _ (by positivity); linarith)
+  refine ⟨a, (b - a + 1).toNat, ?_, ?_⟩
+  · have h1 : ((b - a + 1).toNat : ℝ) = ((b - a + 1 : ℤ) : ℝ) := by
+      exact_mod_cast Int.toNat_of_nonneg (by omega)
+    rw [h1]; push_cast
+    have hb : (b : ℝ) ≤ L / (2 * ρ) := Int.floor_le _
+    have ha : -L / (2 * ρ) - 1 < (a : ℝ) := Int.sub_one_lt_floor _
+    have : L / (2 * ρ) - (-L / (2 * ρ)) = L / ρ := by field_simp; ring
+    linarith
+  · intro x hx
+    obtain ⟨hx1, hx2⟩ := abs_le.1 hx
+    have hlo : -L / (2 * ρ) ≤ x / ρ := by
+      rw [div_le_div_iff₀ (by positivity) hρ]; nlinarith
+    have hhi : x / ρ ≤ L / (2 * ρ) := by
+      rw [div_le_div_iff₀ hρ (by positivity)]; nlinarith
+    have h1 := Int.floor_le_floor hlo
+    have h2 := Int.floor_le_floor hhi
+    have h3 : ((b - a + 1).toNat : ℤ) = b - a + 1 := Int.toNat_of_nonneg (by omega)
+    constructor
+    · exact h1
+    · rw [h3]; omega
+
+/-- **Lemma 3 from (F2).** If the patterns pairwise cross at most once and all values lie in
+`[-L/2, L/2]`, the rounded vectors take at most `1 + N + N(N-1)/2` values with `N = mY`
+for some `Y ≤ L/ρ + 2`. -/
+theorem card_rounded_le_of_abs [DecidableEq V] {ρ L : ℝ} (hρ : 0 < ρ) (hL : 0 ≤ L)
+    (g : V → Fin m → ℝ) (S : Finset V) (hsc : ∀ u ∈ S, ∀ v ∈ S, SingleCrossing (g u) (g v))
+    (habs : ∀ v ∈ S, ∀ i, |g v i| ≤ L / 2) :
+    ∃ Y : ℕ, (Y : ℝ) ≤ L / ρ + 2 ∧
+      (S.image fun v => fun i => ⌊g v i / ρ⌋).card ≤ 1 + m * Y + (m * Y).choose 2 := by
+  obtain ⟨a, Y, hY, hr⟩ := floor_range ρ L hρ hL
+  exact ⟨Y, hY, card_rounded_le (Y := Y) hρ a g S hsc fun v hv i => hr _ (habs v hv i)⟩
+
 end WDiamCount
