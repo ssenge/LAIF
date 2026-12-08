@@ -26,3 +26,7 @@
 'InstClose.flat_extra_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstClose.gap_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'InstClose.gap_regime_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.gap_argmax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.gap_argmax_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.self_norm_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstClose.self_norm_power_sat' depends on axioms: [propext, Classical.choice, Quot.sound]

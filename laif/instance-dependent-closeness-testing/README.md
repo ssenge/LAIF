@@ -9,7 +9,7 @@
 | | Previous best bound | This folder |
 |---|---|---|
 | Closeness testing, general measurements | O(min(d, r_ε(σ))/ε²), implied by [3] | Õ(min(d/ε², ‖σ*‖_{1/2}/ε² + d^{4/3}/ε^{4/3})) (Theorem 1) |
-| Closeness testing, σ with K eigenvalues (1 − μ)/K and D = d − K eigenvalues μ/D | O(D/ε²), implied by [3] | O((K + Dμ)/ε² + DK√μ/ε + lower-order terms) for a tester given the spectrum of σ, tight up to logarithmic factors in the range of Corollary 3 (Theorem 2, Corollary 3) |
+| Closeness testing, σ with K eigenvalues (1 − μ)/K and D = d − K eigenvalues μ/D | O(D/ε²), implied by [3] | O((K + Dμ)/ε² + DK√μ/ε + lower-order terms), tight up to logarithmic factors in the range of Corollary 3, also with σ completely unknown (Theorem 2, Corollary 3, Theorem 4) |
 
 Here r_ε(σ) is the smallest r such that the eigenvalues of σ outside its r largest ones sum to at most ε/(8√r). The previous bound follows from the Hilbert-Schmidt test of [3]: if σ_r keeps the r largest eigenvalues and τ = tr(σ − σ_r), then ρ − σ_r has a negative part of rank at most r and trace norm at least (ε − 2τ)/2, so ‖ρ − σ‖_2 ≥ (ε − 2τ)/(2√r) − τ ≥ ε/(4√r) when τ ≤ ε/(8√r).
 
@@ -121,12 +121,32 @@ Interlacing also gives λ_{K+j}(ρ) ≤ λ_j(ρ_LL), so ‖ρ_LL‖_2² − Φ(�
 
 The bounds of Corollary 3 follow by inserting g ≥ (1 − μ)/K − μ/D ≥ 1/(4K), l = μ/D and μ̄ ≤ 2μ. For the lower bound, σ_low removes eigenvalues of total mass at most 12ε ≤ min(μ, 1 − μ)/2, so it keeps at least K/2 heavy and D/2 light eigenvalues and ‖σ_low‖_{1/2} ≥ (√K/(2√2) + √(Dμ)/2)² = Ω(K + Dμ). Closeness testing is at least as hard as certification. For the previous bound, the tail of σ after r eigenvalues stays above ε/(8√r) until r ≥ D/2, since μ ≥ 24ε.
 
+## Theorem 4 (no knowledge of σ)
+
+The tester of Corollary 3 can be made oblivious to σ. It receives only d, ε and a budget n. For every pair of states it accepts ρ = σ with probability at least 2/3. Let σ be in the class of Corollary 3 with D ≥ c₀Kμ for an absolute constant c₀. Then it rejects every ρ with ‖ρ − σ‖_1 ≥ ε with probability at least 2/3 once
+
+n ≥ C ( n_3(σ) + K² log d + K³μ ),
+
+where n_3(σ) is the bound of Corollary 3 and C is an absolute constant. In the range of Corollary 3 the extra terms are O((K + Dμ)/ε² · log d), so closeness testing on these states has copy complexity Θ̃((K + Dμ)/ε²) also when σ is unknown.
+
+**Proof.** The tester splits the budget into three parts.
+
+1. *Cut.* Weak Schur sampling of n/10 copies of σ gives a diagram Λ. Let K̂ be the index i that maximizes Λ_i − Λ_{i+1}.
+2. *Part A* of Theorem 2, at η = (C'/n)^{1/2} with n/10 copies.
+3. *Part B* of Theorem 2 with the cut K̂, repeated R times with fresh copies, where R is an absolute constant and each group has M = n/(40R) slots. This gives values Y^ρ_r, Y^σ_r, Y^τ_r for r = 1, …, R. Two self-normalized tests follow. Let S = Σ_r (Y^ρ_r + Y^σ_r − 2Y^τ_r), and let V be (6R/(3R − 1)) times the sum of squared deviations of the 3R values from their mean. The first test rejects if S > (12V)^{1/2}. The second does the same with S₂ = Σ_r (Y^ρ_r − Y^σ_r) and the 2R values of the ρ and σ groups, and rejects if |S₂| > (12V₂)^{1/2}.
+
+*Null hypothesis.* The cut is computed from copies that the groups do not use. Given the cut, all 3R values are independent and identically distributed, hence exchangeable. Conditioned on their multiset, S is the weighted sum under a uniformly random assignment of the weights (1, …, 1, −2, …, −2). Its conditional mean is 0 and its conditional variance is exactly V, because the weights sum to 0. Chebyshev's inequality gives probability at most 1/12 for each test, for every σ and every K̂. Part A errs with probability at most 1/6.
+
+*Alternative, the cut.* Let ν be the shape of the heavy subword. Then Λ_i ≥ ν_i for i ≤ K, and Σ_{i≤K} (Λ_i − ν_i) = A, so Λ_i ∈ [ν_i, ν_i + A]. Moreover Λ_{K+1} ≤ ℓ_1, and ν has the law of the Schur-Weyl distribution of N_H letters with the uniform distribution on K letters. By [6, Theorems 4.3 and 4.4], E ν_1 ≤ N_H/K + 2√N_H and E ν_K ≥ N_H/K − 2√N_H. Here ν_1 and ν_1 + … + ν_{K−1} change by at most 1 when one letter changes, so both concentrate within O((N_H log 40)^{1/2}). With E A ≤ 4K²μ and the bound on ℓ_1 from Theorem 2, each row gap above row K is at most ν_1 − ν_K + A, and each gap below it is at most ℓ_1. Both are smaller than ν_K − ℓ_1, the gap at K, with probability at least 0.95 once n ≥ C(K² log d + K³μ) and D ≥ c₀Kμ. So K̂ = K.
+
+*Alternative, the tests.* If ‖Δ‖_2 ≥ η, Part A rejects with probability at least 5/6. Otherwise n ≥ C n_3(σ) gives η below the threshold of Theorem 2 and M above its requirements. So each group satisfies the bounds of the proof of Theorem 2, with larger constants: s := E(Y^ρ + Y^σ − 2Y^τ) ≥ C(M, 2) t²/8, the light contents have standard deviation at most s/12, and E|Y − c(ℓ)| ≤ s/2000 for each group. Let δ be the difference of the means of Y^ρ and Y^σ. If |δ| ≤ 3s, the three means lie within 4s of each other, since the mean of Y^τ is the average of the other two minus s/2. Then, with probability at least 0.9 by Chebyshev's and Markov's inequalities, S ≥ Rs/2 and V ≤ c₁Rs² + R²s²/100 for an absolute constant c₁, so the first test rejects once R ≥ 100c₁. If |δ| > 3s, the same argument applies to the second test, with |E S₂| = R|δ|.
+
 ## Scope
 
 - The second term d^{4/3}/ε^{4/3} comes from learning σ in Frobenius norm and does not depend on σ. The bound matches the certification bounds of [2] when ‖σ*‖_{1/2} ≥ d^{4/3} ε^{2/3}, which needs ε ≤ d^{−1/2}. For smaller ‖σ*‖_{1/2} the exact instance-dependent complexity of closeness testing is open.
 - The tester is adaptive across its stages, and the measurements within a stage are entangled across copies.
 - Step 4 does not use the relevance of the buckets; it bounds Σ_a D_a w_a over all buckets.
-- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ; for the two-level spectra of Corollary 3 this is the spectrum of σ, while its eigenvectors stay unknown. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows, and the term μ³/ε⁴ from the binomial number of light copies.
+- Theorem 2 is non-adaptive, and its measurements are weak Schur sampling and the test of [3]. Its tester needs K and bounds on g, l and μ. Theorem 4 removes this for the two-level spectra of Corollary 3, at the price of the terms K² log d + K³μ and the condition D ≥ c₀Kμ; for general spectra with a gap it is not covered. The extra term DK√μ/ε comes from the light boxes that stay in the K heavy rows, and the term μ³/ε⁴ from the binomial number of light copies.
 - Constants and logarithmic factors are not optimized.
 
 ## Lean
@@ -149,9 +169,10 @@ Module `InstClose.Tail` (Theorem 2):
 - `jensen_absorb`: g' ≥ 3g/4, ‖Δ_HL‖² ≤ η² and the two conditions on η give 2(l + t)‖Δ_HL‖²/g' ≤ t²/4; `jensen_absorb_sat` gives numbers with t > 0 that satisfy all hypotheses with equality.
 - `lis_ratio`: the ratio of the first-moment bound for increasing subsequences is at most 1/4, attained in `lis_ratio_sat`.
 - `binom_var`: the variance of N(N − 1) for binomial N is at most 4m³p³ + 2m²p².
+- `gap_argmax`: for non-increasing non-negative rows with Λ_1 ≤ ν_1 + A, Λ_K ≥ ν_K, ν_1 − ν_K ≤ F, Λ_{K+1} ≤ B and ν_K − B > max(F + A, B), the largest gap between consecutive rows is at K (Theorem 4); `gap_argmax_sat` gives rows that satisfy all hypotheses. `self_norm_power`: S ≥ Rs/2, V ≤ c₁Rs² + R²s²/100 and R ≥ 100c₁ give S² > 12V; `self_norm_power_sat`.
 - `flat_extra`, `gap_regime`: the term D√(Kμ̄/g)/ε is at most 2√2 DK√μ/ε in Corollary 3, and at most Dμ/ε² when Kε ≤ √μ, both with equality cases.
 
-Not formalized for Theorem 2: the tableau facts, the bound of [6], the moment formulas, the interlacing and block steps for matrices, the test of [3] and the probability bookkeeping.
+Not formalized for Theorems 2 and 4: the tableau facts, the bounds of [6], the moment formulas, the interlacing and block steps for matrices, the permutation variance identity, the concentration of the rows, the test of [3] and the probability bookkeeping.
 
 ## Simulations
 
@@ -159,6 +180,7 @@ Not formalized for Theorem 2: the tableau facts, the bound of [6], the moment fo
 
 - `sim/schur_tail_checks.py`: the tableau facts of Theorem 2 on 3000 random words, the bound E a ≤ Σ λ_j/(λ_i − λ_j) on 60 random gapped spectra (for some of them within 10 percent of equality), the block lemma and the inequality for J on random matrices, and the mean and variance of the content sum.
 - `sim/tail_test_demo.py`: the statistic Z of Theorem 2 on two-level spectra with diagonal alternatives: mean zero under the null hypothesis and mean close to C(M, 2) Γ under the alternative.
+- `sim/param_free_checks.py`: the largest row gap of the diagram sits at K for two-level spectra (200 samples), and the self-normalized test has level at most α on heavy-tailed exchangeable data, with the permutation variance identity checked exactly.
 - `sim/explore_schur_light.py`: the tail content against the content of the light subword and against the full content sum, on two-level spectra.
 
 ## References

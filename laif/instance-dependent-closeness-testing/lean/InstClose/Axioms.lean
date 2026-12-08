@@ -29,3 +29,7 @@ import InstClose.Tail
 #print axioms InstClose.flat_extra_tight
 #print axioms InstClose.gap_regime
 #print axioms InstClose.gap_regime_tight
+#print axioms InstClose.gap_argmax
+#print axioms InstClose.gap_argmax_sat
+#print axioms InstClose.self_norm_power
+#print axioms InstClose.self_norm_power_sat

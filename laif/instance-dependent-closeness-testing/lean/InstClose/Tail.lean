@@ -13,6 +13,7 @@ squared Frobenius norm of the light part of the top `K` eigenvectors of `ρ`.
 * `jensen_absorb`: the heavy-light term `2 (l + t) ‖Δ_HL‖²/g'` is at most `t²/4` under the choice of `η`.
 * `lis_ratio`: the ratio in the first-moment bound for long increasing subsequences is at most `1/4`.
 * `binom_var`: `Var(N(N−1))` for `N ~ Bin(m, p)` is at most `4 m³ p³ + 2 m² p²`.
+* `gap_argmax`, `self_norm_power`: the cut estimate and the power of the self-normalized tests of Theorem 4.
 * `flat_extra`, `gap_regime`: the simplification of the extra term for two-level spectra, and the range in which it is
   below the main term.
 -/
@@ -132,5 +133,50 @@ theorem gap_regime {D K μ ε : ℝ} (hD : 0 ≤ D) (hμ : 0 ≤ μ) (hε : 0 < 
 
 /-- `gap_regime` is attained at `K ε = √μ`. -/
 theorem gap_regime_tight : (1 : ℝ) * 1 * Real.sqrt 1 / 1 = 1 * 1 / 1 ^ 2 := by simp
+
+/-- Cut estimate of Theorem 4: for a non-increasing sequence of row lengths `Λ` with `Λ i ≥ 0`, if the top row is
+at most `ν₁ + A`, row `K` is at least `ν_K`, `ν₁ − ν_K ≤ F`, row `K + 1` is at most `B`, and the margin
+`ν_K − B` exceeds both `F + A` and `B`, then the largest gap between consecutive rows is at `K` (rows from 1). -/
+theorem gap_argmax (Λ : ℕ → ℝ) (K : ℕ) {ν1 νK A F B : ℝ} (hmono : Antitone Λ)
+    (hnn : ∀ i, 0 ≤ Λ i) (htop : Λ 1 ≤ ν1 + A) (hrowK : νK ≤ Λ K) (hF : ν1 - νK ≤ F) (hB : Λ (K + 1) ≤ B)
+    (h1 : F + A < νK - B) (h2 : B < νK - B) :
+    ∀ i, 1 ≤ i → i ≠ K → Λ i - Λ (i + 1) < Λ K - Λ (K + 1) := by
+  intro i hi hiK
+  have hgapK : νK - B ≤ Λ K - Λ (K + 1) := by linarith
+  rcases lt_or_gt_of_ne hiK with hlt | hgt
+  · have a1 : Λ i ≤ Λ 1 := hmono hi
+    have a2 : Λ K ≤ Λ (i + 1) := hmono (by omega)
+    linarith
+  · have a1 : Λ i ≤ Λ (K + 1) := hmono (by omega)
+    have a2 := hnn (i + 1)
+    linarith
+
+/-- `gap_argmax` has content: rows `10, 10, 1, 1, …` with `K = 1` satisfy all hypotheses. -/
+theorem gap_argmax_sat :
+    ∃ Λ : ℕ → ℝ, Antitone Λ ∧ (∀ i, 0 ≤ Λ i) ∧ Λ 1 ≤ 10 + 0 ∧ (10 : ℝ) ≤ Λ 1 ∧ (10 : ℝ) - 10 ≤ 0 ∧
+      Λ (1 + 1) ≤ 1 ∧ (0 : ℝ) + 0 < 10 - 1 ∧ (1 : ℝ) < 10 - 1 := by
+  refine ⟨fun i => if i ≤ 1 then 10 else 1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro a b hab
+    simp only
+    split_ifs <;> first | (exfalso; omega) | norm_num
+  · intro i; simp only; split_ifs <;> norm_num
+  all_goals norm_num
+
+/-- Power of the self-normalized test of Theorem 4: if `S ≥ R s/2`, `V ≤ c₁ R s² + R² s²/100`, `s > 0` and
+`R ≥ 100 c₁`, then `S² > 12 V`, so the test rejects. -/
+theorem self_norm_power {R s c1 S V : ℝ} (hs : 0 < s) (hc1 : 0 ≤ c1) (hR : 100 * c1 ≤ R) (hR0 : 0 < R)
+    (hS : R * s / 2 ≤ S) (hV : V ≤ c1 * R * s ^ 2 + R ^ 2 * s ^ 2 / 100) : 12 * V < S ^ 2 := by
+  have hS0 : 0 ≤ R * s / 2 := by positivity
+  have hSq : (R * s / 2) ^ 2 ≤ S ^ 2 := by nlinarith
+  have hc : c1 * R * s ^ 2 ≤ R ^ 2 * s ^ 2 / 100 := by
+    have : c1 * R ≤ R ^ 2 / 100 := by nlinarith
+    nlinarith [sq_nonneg s]
+  nlinarith [sq_pos_of_pos hs, sq_pos_of_pos hR0, mul_pos (sq_pos_of_pos hR0) (sq_pos_of_pos hs)]
+
+/-- `self_norm_power` has content: `R = 100`, `s = 1`, `c₁ = 1`, `S = 50`, `V = 200` satisfy all hypotheses. -/
+theorem self_norm_power_sat :
+    ∃ R s c1 S V : ℝ, 0 < s ∧ 0 ≤ c1 ∧ 100 * c1 ≤ R ∧ 0 < R ∧ R * s / 2 ≤ S ∧
+      V ≤ c1 * R * s ^ 2 + R ^ 2 * s ^ 2 / 100 ∧ 12 * V < S ^ 2 :=
+  ⟨100, 1, 1, 50, 200, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 end InstClose
