@@ -36,6 +36,7 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
+| Proposition 5 | Communities of any size, lognormal growth factor: at a singular point of species $k$, $s_{xx} + s_{yy} = -2\,\partial_y r_E[E']$, where $r(y, E)$ is the growth of trait $y$ in light environment $E$ and $E'$ is the response of the equilibrium environment to a shift of species $k$. This value is positive in every one of 269 random communities of 2 to 6 species. Under the power trade-off, a three-species community with a singular species splits into four species, two of them arbitrarily similar, at a stable equilibrium | Claim for the identity; numerical for the sign and the example |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -114,6 +115,24 @@ intermediate value theorem applied to the frequency of one species, with the tot
 For $k = c\,r^{-1/a}$ the selection gradient $-1/a + \psi_z(0, m(x))$ is negative where the canopy just closes and
 tends to $+\infty$ at the short end, so a singular strategy exists.
 
+### Proposition 5
+
+Write the growth of a rare trait $y$ as $r(y, E)$, where $E = \min\{1/B, T^\gamma\}$ is the light environment of the
+community at equilibrium, and let $E(x)$ be that environment when species $k$ sits at $x$ and all densities have
+re-equilibrated. Then $s(y, x) = r(y, E(x))$ and $r(x, E(x)) = 0$. Differentiating the second identity twice gives
+$s_{xx} = -r_{yy} - 2r_{yE}[E']$, so $s_{xx} + s_{yy} = -2r_{yE}[E']$ at every point and, in this model,
+
+$$s_{xx} + s_{yy} = \frac{2}{J(x)}\int q'(s - x)\,\phi'(B(s))\,B'(s)\,ds, \qquad
+B' = m_k\,q(\cdot - x) + \sum_i m_i'\,G(\cdot - x_i),$$
+
+where the density changes $m_i'$ solve the linear system that keeps every species at growth one. For one species
+this is the identity of Theorem 4. The value is positive in each of 269 random communities (2 to 6 species,
+$\sigma \in \{0.1, 0.2, 0.4, 0.8\}$, trade-off fitted to the community). It is tiny when the light environment of
+species $k$ is set almost entirely by the others. Under $k = e^{-u}$ with $\sigma = 0.4$ and $F = 4$, the tallest
+species of the community $\{x, 0.2, -1.0\}$ is singular at $x^* = 1.27083$, where $s_{xx} + s_{yy} = 0.913$.
+Splitting it into $x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.1$ down
+to $0.01$. So in this example limits to similarity are not positive in a community of more than two species.
+
 ## Scripts
 
 `sim/check_finite.py` (fixed seeds, asserts):
@@ -131,6 +150,11 @@ tends to $+\infty$ at the short end, so a singular strategy exists.
 $\varepsilon/\tau = 0.1, 0.05, 0.02, 0.01$: both densities positive and the equilibrium stable, with spectral radius
 below one. With the third argument `gamma` it does the same for $\omega$ gamma distributed with shape $1/\sigma^2$
 and mean one, at $(\sigma, F) = (0.2, 20), (0.4, 4), (0.8, 8)$.
+
+`sim/poly2.py` (asserts) evaluates the identity of Proposition 5 on the 269 random communities and checks it against finite differences of the full model
+(one species: $1.4788$ against $1.4790$; four species: $0.0505$ against $0.0502$). `sim/triple.py` (asserts) builds
+the four-species example: positive densities, residual below $10^{-10}$, spectral radius below one for every
+$\varepsilon$.
 
 `sim/check_similarity.py` (asserts): the closed form of $s_{xx} + s_{yy}$ against finite differences of the full model
 (relative difference below $2 \cdot 10^{-3}$), $G > 0$ on a grid in $[-8, 100]$ at 60 digits, and the convexity
