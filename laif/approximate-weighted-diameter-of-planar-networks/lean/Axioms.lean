@@ -1,6 +1,7 @@
 import WDiamCore
 import WDiamCount
 import WDiamLevels
+import WDiamErr
 #print axioms WDiamCore.tauHat_bounds
 #print axioms WDiamCore.tauHat_bounds_nonvacuous
 #print axioms WDiamCore.card_centres_le
@@ -29,3 +30,8 @@ import WDiamLevels
 #print axioms WDiamCount.card_rounded_le_nonvacuous
 #print axioms WDiamCount.floor_range
 #print axioms WDiamCount.card_rounded_le_of_abs
+#print axioms WDiamErr.lemmaE_step
+#print axioms WDiamErr.lemmaE_root
+#print axioms WDiamErr.lemmaE_bound
+#print axioms WDiamErr.lemmaE_step_nonvacuous
+#print axioms WDiamErr.lemmaE_bound_nonvacuous

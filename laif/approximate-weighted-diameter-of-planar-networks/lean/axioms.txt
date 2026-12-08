@@ -26,3 +26,8 @@
 'WDiamCount.card_rounded_le_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamCount.floor_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WDiamCount.card_rounded_le_of_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemmaE_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemmaE_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemmaE_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemmaE_step_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WDiamErr.lemmaE_bound_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
