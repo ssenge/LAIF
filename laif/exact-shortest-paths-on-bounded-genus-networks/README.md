@@ -17,15 +17,15 @@ To our knowledge no bound that depends only on g and D was known for exact short
 ## 1. Tools
 
 - **(O) Exact distances with offsets on planar networks.** On a planar network H with a known embedding, hop diameter D_H and nonnegative integer weights of polynomial size, given offsets φ on a vertex set S, every vertex v learns min_{u∈S} φ(u) + d_H(u, v) in Õ(D_H) rounds. This is Theorem A with Lemma V of the planar folder, from the three cited results of the Label Theorem.
-- **(P) Part-wise aggregation on genus-g graphs** [1]. In a graph of genus at most g and hop diameter D′, for vertex-disjoint connected parts, every part learns a minimum or sum of values of its vertices in Õ(gD′) rounds, with high probability. No embedding is needed.
+- **(P) Part-wise aggregation on genus-g graphs** [1, 5]. Graphs of genus at most g and hop diameter D′ have low-congestion shortcuts of quality Õ(gD′) [5], and [1] constructs them in Õ(gD′) rounds with high probability, with no embedding. Then, for vertex-disjoint connected parts, every part learns a minimum or sum of values of its vertices in Õ(gD′) rounds. With O(log n) such steps, the vertices also learn an identifier of their part when a part is only given by the edges inside it, as connected components are found in the minor-aggregation model.
 
 ## 2. The cut graph
 
 **Corner graph.** Every vertex v replaces itself by a small plane gadget: one node per corner of v (the angle between two consecutive edges), a cycle through these nodes in rotation order, and a balanced binary tree inside the cycle with the corners as leaves. For every edge (u, v) and each of its two sides, a *face edge* joins the corner of u and the corner of v on that side. The corner graph Ĝ is embedded in the same surface without crossings, so its genus is at most g, and its hop diameter is O(D log n). Each vertex simulates its gadget, and every edge of G carries the messages of its two face edges, so a round of Ĝ takes O(1) rounds of G.
 
-**Faces and the tree.** Let T be a BFS tree of G with root r, of depth at most D. The corners of one face, joined by its face edges, form a connected part of Ĝ, and different faces give disjoint parts. By (P), every corner learns the least identifier of its face in Õ(gD) rounds.
+**Faces and the tree.** Let T be a BFS tree of G with root r, of depth at most D. The corners of one face, joined by its face edges, form a connected part of Ĝ, and different faces give disjoint parts. By (P), every corner learns the least identifier of its face in Õ(gD) rounds; the face edges and the corners are known locally, so the parts are given by the edges inside them.
 
-**Cotree.** The dual graph G* restricted to the edges not in T is connected. A spanning tree C of it is found by the Borůvka method in O(log n) phases. A part is a set of faces already joined; it is connected in Ĝ through the face edges of its faces and, for each dual edge e* already chosen, one cycle edge of the gadget at an end of e that joins the two corners on both sides of e. In each phase every part finds, by (P), the least dual edge to another part, with identifiers breaking ties. This takes Õ(gD) rounds.
+**Cotree.** The dual graph G* restricted to the edges not in T is connected. A spanning tree C of it is found by the Borůvka method in O(log n) phases. A part is a set of faces already joined; it is connected in Ĝ through the face edges of its faces and, for each dual edge e* already chosen, one cycle edge of the gadget at an end of e that joins the two corners on both sides of e. In each phase every part finds, by (P), the least dual edge to another part, with identifiers breaking ties, and the merged parts learn new identifiers by (P). This takes Õ(gD) rounds.
 
 **Lemma 1.** The set L of edges in neither T nor C has exactly 2g edges.
 
@@ -62,7 +62,7 @@ The output of v is d(v) after the last run.
 ## 4. Rounds
 
 - BFS tree, faces, cotree and Z: Õ(gD), by (P) and convergecasts.
-- R ≤ 4gD + 2g + 1 runs of (O) on a network of hop diameter at most 4D + |Z| = O(gD), each Õ(gD).
+- R = |V(Z)| + 1 = |Z| − 2g + 2 ≤ 4gD + 2 runs of (O), since Z is connected with cycle rank 2g, on a network of hop diameter at most 4D + |Z| = O(gD), each Õ(gD).
 
 The total is Õ(g²D²) for g ≥ 1. For g = 0, Z is empty, R = 1, G_Z = G and the bound is Õ(D). Since g and |V(Z)| are found by aggregation, every vertex knows R. Aggregation (P) holds with high probability, and the bound holds with the same probability.
 
@@ -72,7 +72,7 @@ The total is Õ(g²D²) for g ≥ 1. For g = 0, Z is empty, R = 1, G_Z = G and t
 - that |L| = 2g;
 - that |Z| ≤ 4gD + 2g;
 - that every edge of G_Z pairs two half-edges;
-- that G_Z is connected and planar (Euler's formula on its rotation system);
+- that G_Z is connected and planar (Euler's formula on its rotation system), with all copies on one face;
 - the hop diameter bound of Lemma 3;
 - that the iteration of Section 3 gives the exact distances of G within |V(Z)| + 1 runs, and within one run for g = 0.
 
@@ -84,7 +84,7 @@ python3 -I gsssp.py SEED SECS
 
 ## 6. Scope
 
-- Theorem A and Lemma V are used as stated in the planar folder, with their three cited results. Part-wise aggregation on genus-g graphs is taken from [1].
+- Theorem A and Lemma V are used as stated in the planar folder, with their three cited results. Part-wise aggregation on genus-g graphs is taken from [1, 5].
 - The embedding is part of the input. Computing an embedding of a bounded-genus network in this model is not covered.
 - The simulation checks the cut graph and the iteration sequentially. It does not run the distributed algorithm or measure rounds.
 - Nothing here is formalized in Lean.
@@ -93,5 +93,6 @@ python3 -I gsssp.py SEED SECS
 
 1. B. Haeupler, T. Izumi, G. Zuzic. Low-Congestion Shortcuts without Embedding. PODC 2016; Distributed Computing 34 (2021), arXiv:1607.07553.
 2. S. Chechik, D. Mukhtar. Single-Source Shortest Paths in the CONGEST Model with Improved Bound. PODC 2020.
-3. N. Cao, J. T. Fineman. Parallel Exact Shortest Paths in Almost Linear Work and Square Root Depth. SODA 2023; and V. Rozhoň, B. Haeupler, A. Martinsson, C. Grunau, G. Zuzic. Parallel Breadth-First Search and Exact Shortest Paths and Stronger Notions for Approximate Distances. STOC 2023.
+3. N. Cao, J. T. Fineman, K. Russell. Parallel Exact Shortest Paths in Almost Linear Work and Square Root Depth. SODA 2023; and V. Rozhoň, B. Haeupler, A. Martinsson, C. Grunau, G. Zuzic. Parallel Breadth-First Search and Exact Shortest Paths and Stronger Notions for Approximate Distances. STOC 2023.
 4. D. Eppstein. Dynamic Generators of Topologically Embedded Graphs. SODA 2003.
+5. M. Ghaffari, B. Haeupler. Distributed Algorithms for Planar Networks II: Low-Congestion Shortcuts, MST, and Min-Cut. SODA 2016.

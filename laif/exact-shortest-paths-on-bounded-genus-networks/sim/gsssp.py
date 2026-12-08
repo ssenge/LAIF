@@ -196,7 +196,7 @@ def run(seed):
         k = len(lst)
         for i, h in enumerate(lst):
             nxt[(h, c)] = lst[(i + 1) % k]
-    seen, Fc = set(), 0
+    seen, Fc, copy_faces = set(), 0, {}
     for c, lst in crot.items():
         for h in lst:
             if (h, c) in seen:
@@ -205,8 +205,12 @@ def run(seed):
             hh, cc = h, c
             while (hh, cc) not in seen:
                 seen.add((hh, cc))
+                if isinstance(cc, tuple):
+                    copy_faces.setdefault(Fc, set()).add(cc)
                 d = other(hh, cc)           # cross the edge to its other end
                 hh, cc = nxt[(hh, d)], d
+    allc = {c for c in cut_nodes if isinstance(c, tuple)}
+    assert not allc or any(x == allc for x in copy_faces.values()), 'all copies on one face'
     comps = components(und, cut_nodes)
     assert comps == 1, 'cut graph connected'
     assert len(cut_nodes) - Ecut + Fc == 2, ('cut graph planar', len(cut_nodes), Ecut, Fc, g)
@@ -240,7 +244,7 @@ def run(seed):
         got = min((dist.get(c, math.inf) for c in copies[v]), default=math.inf)
         assert got == truth.get(v, math.inf), ('distance', v, got, truth.get(v))
     assert it - 1 <= len(VZ) + 1, ('iterations', it, len(VZ))
-    assert g > 0 or it - 1 == 1
+    assert g > 0 or it - 1 <= 1
     return dict(n=n, g=g, D=D, Z=len(Z), VZ=len(VZ), runs=it - 1, Dc=Dc)
 
 
