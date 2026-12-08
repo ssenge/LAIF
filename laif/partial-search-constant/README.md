@@ -94,6 +94,12 @@ So the error term is O(K/√N), which tends to 0, and the first form of Theorem 
 
 **Numerical observation.** The optimum of the symmetric semidefinite program of exact partial search (`sim/scan.py`) gives savings constants 0.3255 (K = 2), 0.3399 (K = 4), 0.3421 (K = 8), 0.3427 (K = 32) at N up to 4·10⁶, against c_\* = 0.3253, 0.3398, 0.3418, 0.3424, so exact algorithms appear to reach the constant c_\*.
 
+**Corollary 6 (several target items).** Let N = Kb, and let the marked set consist of tτ items that lie in t blocks, τ in each, where t < K, t divides K and τ divides b. The task is to name one block that holds a marked item. Put K′ = K/t and N′ = N/(tτ). Every exact algorithm makes
+T ≥ √K′ τ_\*(K′) / arcsin(√(Kτ/N)) ≥ (π/4)√N′ − c_\*(K′)√(b/τ) − (π/4)K′/√N′
+queries, and with error at most δ on every input, √δ < min(m, u_0) for K′, T ≥ √K′ (τ_\*(K′) − ε_{K′}(δ)) / arcsin(√(Kτ/N)). One global or local step on the symmetric state of such an input acts exactly as on the one-target instance with N′ items in K′ blocks, with every amplitude scaled by 1/√(tτ). So the algorithm of [1, 2] with these parameters saves c_\*(K′)√(b/τ) + o(√(b/τ)) queries against (π/4)√N′ with error o(1), and c_\*(K/t) is the optimal savings constant for several target items as well. The setting with t target blocks of τ items each is the one of [4]; [5] studies blocks with different numbers of targets.
+
+*Proof.* Map item o of block j of the one-target instance (block size b/τ) to the items oτ + q, q < τ, of the blocks jt + r, r < t. A marked item x then becomes a marked set of the stated form, and every block that holds a marked item has index jt + r with j the block of x. The oracle of the image input is the oracle of x composed with this map, so one query of the one-target instance, with the map computed reversibly on the index register before and after, simulates one query of the large instance. Running an algorithm for several target items on the images and dividing the named block index by t therefore solves the one-target instance with the same queries and the same error on every input, and Theorem 5 applies to N′ = K′(b/τ) with arcsin(√(K′/N′)) = arcsin(√(Kτ/N)). ∎
+
 ## Lean
 
 The folder `lean/` (Lean 4 with Mathlib, only the standard axioms, see `lean/PartialSearch/axioms.txt`) checks the finite parts of the proofs. Lean v4.36.0-rc1, Mathlib as pinned in `lean/lake-manifest.json`.
@@ -112,7 +118,7 @@ The folder `lean/` (Lean 4 with Mathlib, only the standard axioms, see `lean/Par
 - `PartialSearch/ValueFunction.lean`: fact (i), the partial derivatives of f and the identities for f_u ± f_y, the closed-form leg costs, and the u-steps of facts (ii) and (iii) for w_1 < m (`Fcost_step`, `Ecost_step`).
 - `PartialSearch/GrkIdentity.lean`: the sign and root of the polynomial that decides the sign of J', and the identity cos(arcsin σ + arcsin kσ) = (K − 2)/(2(K − 1)) at tan θ = √(3K − 4)/(K − 2) (`grk_identity`, `grk_identity_two`).
 
-Every main theorem has a non-vacuity lemma in its module; for Theorem 5, an exact algorithm with K = 4 and Grover search with K = 2, which attains the bound, meet every hypothesis (`theorem5_instance`, `theorem5_two_instance`, `error_instance_zero`). Not formalized: the explicit error term ε_K(δ) of Theorem 4 (the bound W ≤ B and Lemma E); the elementary inequalities that turn T·β/√K ≥ τ_\* into the forms with √N and √b in Theorems 2, 3 and 5. Lemma D is stated with abstract Kraus operators.
+Every main theorem has a non-vacuity lemma in its module; for Theorem 5, an exact algorithm with K = 4 and Grover search with K = 2, which attains the bound, meet every hypothesis (`theorem5_instance`, `theorem5_two_instance`, `error_instance_zero`). Not formalized: the explicit error term ε_K(δ) of Theorem 4 (the bound W ≤ B and Lemma E); the elementary inequalities that turn T·β/√K ≥ τ_\* into the forms with √N and √b in Theorems 2, 3 and 5. Lemma D is stated with abstract Kraus operators. The replication reduction of Corollary 6 is a written proof.
 
 ## Scope
 
@@ -120,6 +126,7 @@ Every main theorem has a non-vacuity lemma in its module; for Theorem 5, an exac
 - Theorems 2 and 3 are for exact algorithms. Theorem 4 covers error δ, with a term ε_K(δ)√N that vanishes only as δ → 0; for a fixed error such as 1/3 it gives no useful bound, and the weaker Theorem 1 (b) applies. Fractional-phase queries and query counts that depend on the input are not covered.
 - A matching exact algorithm with saving c_\*√b − o(√b) is supported numerically; the algorithm of [1, 2] reaches this saving with error o(1).
 - The error term of Theorem 5 is O(K/√N); Theorems 2 to 4 have the weaker error term b^{1/4}.
+- Corollary 6 needs t to divide K and τ to divide b; blocks with different numbers of targets are not covered.
 
 ## Files
 
@@ -132,12 +139,15 @@ Every main theorem has a non-vacuity lemma in its module; for Theorem 5, an exac
 - `sim/lpcal.py K n [grade]`: the independent linear-programming certificate (`lpcal.py 4 400 800` takes about 20 minutes and 2 GB; `lpcal.py 2 100 200` a few seconds).
 - `lean/`: the Lean library `PartialSearch` (build with `lake exe cache get`, then `lake build`).
 - `sim/psym.py`, `sim/scan.py`: the symmetry-reduced semidefinite program of exact partial search and its savings constant.
+- `sim/multitarget.py selftest`: for Corollary 6, the exact agreement of every word of up to 7 global and local steps with the one-target instance, the replication map, and the optimal success of the unreduced semidefinite program against the one-target problem on small instances.
 
 ## References
 
 1. L. K. Grover, J. Radhakrishnan. Is partial quantum search of a database any easier? arXiv:quant-ph/0407122 (2004).
 2. Y.-B. Jiang, X.-H. Wang, K. Zhang, V. Korepin. Asymptotic bounds on quantum partial search algorithm and its applications to parallel search. arXiv:2603.01462 (2026).
 3. K. Zhang, K.-Y. Chen, X.-H. Wang, V. Korepin. Asymptotic optimality of Grover-Radhakrishnan-Korepin algorithm. arXiv:2604.15886 (2026).
+4. B.-S. Choi, V. Korepin. Quantum partial search of a database with several target items. arXiv:quant-ph/0608106 (2006).
+5. K. Zhang, V. Korepin. Quantum partial search for uneven distribution of multiple target items. arXiv:1709.08230 (2017).
 
 ## Use of AI
 
