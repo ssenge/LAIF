@@ -391,6 +391,19 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   `split_share` (the per-split algebra of Theorem 12), `weighted_deadline` (the weighted deadline count of Lemma 13,
   by the rearrangement inequality) with `weighted_deadline_nonvacuous`,
   `tree_below_flat`, `deficit_step` and `tree_nonvacuous`.
+- `lean/StaleRouting/Split.lean`: `holding_keeps_min` (the holding step of Lemmas 11 and 13 in queue time: if the new
+  cheapest edge k and every other edge without inflow drain as max(0, w(s) − (θ − s)) on [s, s + Δ] and the edge
+  with the inflow stays above its own drain curve, then no edge has a smaller queue time than k on [s, s + Δ]),
+  `expiry_step_bounds` (the new expiry of the edge leaving the inflow lies in [max(s, E_k), max(s, E_k) + (F/ν_c)Δ],
+  which with `expiry_new_le` and `expiry_old_le` gives the step of the weighted invariant), and `queue_le_of_expiry`,
+  `queue_C_le` and `split_total_le` (the steps of Q_v ≤ kFΔ), with `holding_keeps_min_nonvacuous` and
+  `split_total_le_nonvacuous`.
+- `lean/StaleRouting/SPNet.lean`: series-parallel networks as an inductive type. `SP.cap_eq` is the capacity
+  induction of Theorem 12 (in a balanced network the capacities out of the source and into the sink are equal;
+  `SP.cap_eq_needs_balance` shows the hypothesis is needed), `SP.inflow_le` bounds the inflow of an inner node by the
+  capacity leaving it, and `SP.deficit_le` is the deficit induction: with the per-split deficit step of Lemma 13 as
+  hypothesis, the outflow deficit is at most the inflow deficit plus the sum of the edge terms ν_eτ_e and the split
+  constants (`SP.deficit_le_nonvacuous` attains it).
 - `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of the
   lower bound of Theorem 5; `expiry_new_le`, `expiry_old_le` and `value_le` are the steps of Lemma 7, and
   `growth_bound` the count of the upper bound. `deadline_sum_nonvacuous` and `growth_bound_nonvacuous` show that
@@ -410,7 +423,7 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
   argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument,
   the expiry induction and the growth-time argument of Theorem 5 (an empty link other than C had no inflow for Δ,
-  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, Lemmas 11 and 13, the capacity and deficit inductions of Theorems 10 and 12, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, in Lemmas 11 and 13 the drain curves (from the rates), the induction over the switches and the conservation identity of the deficit step (Lean checks the holding, expiry and queue-bound steps), the capacity and deficit inductions of Theorem 10 (Lean checks those of Theorem 12, with the per-split deficit step as a hypothesis), and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
 - The instances are parallel links with equal capacities (two links with inflow ν < u ≤ 2ν, or m links, in
   Corollary 6 behind a common approach link), and, with unequal capacities allowed at splits, complete b-ary hierarchies and series-parallel networks at full
@@ -427,7 +440,7 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - `README.md`: this page with the proofs.
 - `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`, `sim/partial.py`, `sim/tree.py`, `sim/sp.py`: the exact simulations and the limit-cycle check (Python 3,
   standard library only).
-- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Partial.lean`, `lean/StaleRouting/Tree.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Partial.lean`, `lean/StaleRouting/Tree.lean`, `lean/StaleRouting/Split.lean`, `lean/StaleRouting/SPNet.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 

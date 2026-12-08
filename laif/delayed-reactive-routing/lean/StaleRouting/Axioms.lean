@@ -2,6 +2,8 @@ import StaleRouting.Relay
 import StaleRouting.Links
 import StaleRouting.Partial
 import StaleRouting.Tree
+import StaleRouting.Split
+import StaleRouting.SPNet
 #print axioms StaleRouting.cycle_length_le
 #print axioms StaleRouting.cycle_average
 #print axioms StaleRouting.ratio_bound
@@ -34,3 +36,16 @@ import StaleRouting.Tree
 #print axioms StaleRouting.split_share
 #print axioms StaleRouting.weighted_deadline
 #print axioms StaleRouting.weighted_deadline_nonvacuous
+#print axioms StaleRouting.holding_keeps_min
+#print axioms StaleRouting.holding_keeps_min_nonvacuous
+#print axioms StaleRouting.expiry_step_bounds
+#print axioms StaleRouting.queue_le_of_expiry
+#print axioms StaleRouting.queue_C_le
+#print axioms StaleRouting.split_total_le
+#print axioms StaleRouting.split_total_le_nonvacuous
+#print axioms StaleRouting.SP.cap_eq
+#print axioms StaleRouting.SP.cap_eq_needs_balance
+#print axioms StaleRouting.SP.outCap_eq_sum
+#print axioms StaleRouting.SP.inflow_le
+#print axioms StaleRouting.SP.deficit_le
+#print axioms StaleRouting.SP.deficit_le_nonvacuous
