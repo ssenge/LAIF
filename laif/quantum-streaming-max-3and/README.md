@@ -2,9 +2,9 @@
 
 2026-12-08
 
-An instance of Max-3AND has n Boolean variables and m clauses. Each clause is the AND of three literals on three distinct variables. OPT is the largest number of clauses that one assignment satisfies. In the one-pass streaming model the clauses arrive one at a time in an arbitrary order, and an algorithm that outputs a value V with ρ·OPT ≤ V ≤ OPT is a ρ-approximation. Space is counted in bits, and for a quantum algorithm in qubits and bits.
+An instance of Max-3AND has n Boolean variables and m clauses. Each clause is the AND of three literals on three distinct variables. OPT is the largest number of clauses that one assignment satisfies. In the one-pass streaming model the clauses arrive one at a time in an arbitrary order, and an algorithm that outputs a value V with ρ·OPT ≤ V ≤ OPT is a ρ-approximation. Space is counted in bits, and for a quantum algorithm in qubits and bits. As in [1, 2], the algorithm knows n and m before the stream starts and reads public random bits that are not counted as space.
 
-The sketching approximability of Max-3AND is 2/9 [3]: a (2/9 − ε)-approximation needs O(log n) space, while every linear sketch with ratio 2/9 + ε needs Ω(√n) space. For general streaming algorithms, the padded one-wise pair (D_Y, D_N) = ((0.45, 0, 0, 0.55), (0, 0.45, 0.45, 0.1)) of [3, Observation 2.13], with the streaming lower bound of [4, Theorem 2.11], shows that ratio 0.23619 + ε needs Ω(√n) space (the value is computed below).
+The sketching approximability of Max-3AND is 2/9 [3]: a (2/9 − ε)-approximation needs O(log n) space, while every linear sketch with ratio 2/9 + ε needs Ω(√n) space. For general streaming algorithms, the padded one-wise pair (D_Y, D_N) = ((0.45, 0, 0, 0.55), (0, 0.45, 0.45, 0.1)) of [3, Observation 2.13], with the streaming lower bound of [4, Theorem 2.11], shows that ratio 0.23619 + ε needs Ω(√n) space (the value is computed below). That bound is proved by distinguishing two input distributions, so it also holds for classical algorithms with free public random bits.
 
 ## Result
 
@@ -16,7 +16,7 @@ The sketching approximability of Max-3AND is 2/9 [3]: a (2/9 − ε)-approximati
 
 Since 0.2416 > 0.23619, every classical streaming algorithm with the same guarantee needs Ω(√n) space, so Theorem 1 is an exponential quantum space advantage for Max-3AND.
 
-**Classical value.** For a padded one-wise pair the bound of [4, Theorem 2.11] is the ratio β(D_N)/γ(D_Y), where D is a distribution on the number w ∈ {0, 1, 2, 3} of planted-true literals of a clause, γ(D_Y) = D_Y(3) = 0.55, and β(D_N) = max over p of Σ_w D_N(w) p^w (1 − p)^{3−w} = max over p of 0.45 p(1 − p) + 0.1 p³. The maximum is at p = (3 − √3)/2, with value 0.45(√3 − 3/2) + 0.1 p³ = 0.129904, so the ratio is 0.236189.
+**Classical value.** For a padded one-wise pair the bound of [4, Theorem 2.11] is the ratio β(D_N)/γ(D_Y), where D is a distribution on the number w ∈ {0, 1, 2, 3} of planted-true literals of a clause. The pair is padded with τ = 0.1 and D_0 = (0, 0, 0, 1): D_Y = τD_0 + (1 − τ)(1/2, 0, 0, 1/2) and D_N = τD_0 + (1 − τ)(0, 1/2, 1/2, 0), and both remainders give every literal bias 0. Then γ(D_Y) = D_Y(3) = 0.55, and β(D_N) = max over p of Σ_w D_N(w) p^w (1 − p)^{3−w} = max over p of 0.45 p(1 − p) + 0.1 p³. The maximum is at p = (3 − √3)/2, with value 0.45(√3 − 3/2) + 0.1 p³ = 0.129904, so the ratio is 0.236189.
 
 ## Method
 
@@ -37,17 +37,17 @@ where o(c) = 1 exactly when every literal is true under the values τ (s_j = + a
 
 The script solves the linear program and checks every constraint in exact rational arithmetic.
 
-*Proof of Theorem 1.* Constraint 1 gives L ≤ E[number of satisfied clauses] ≤ OPT, since the three variables of a clause are distinct and rounded independently. For an optimal assignment x*, group the clauses by their record with τ_j = x*_{v_j}; then OPT = Σ_c n_c o(c), and the bucket bounds a_i ≤ b_v ≤ b_i give Σ_c n_c g^lo_{i,τ}(c) ≤ 0 and Σ_c n_c g^up_{i,τ}(c) ≤ 0 as in [1, Claim 1], so constraint 2 gives L ≥ ρ_L·OPT. These are the two properties of [1, Lemma 1], with the AND predicate in place of OR. The proofs of [1, Lemma 2, Lemma 3, Theorem 4] use only these two properties, the bucket bounds and the linearity of the score, and give, for every ε > 0, a pseudo-snapshot score L′ with ρ_L·OPT − γ_1 εm ≤ L′ − γ_0 εm ≤ OPT with probability 1 − O(ε). The quantum algorithm of [1, Lemma 4], built on the sketches of [2], estimates L′ within εm with O_ε(log⁵(n + m)) qubits and classical bits. A uniformly random assignment satisfies each clause with probability 1/8, so OPT ≥ m/8 and the additive errors are at most 8(γ_1 + 2)ε·OPT. Output V = L̂′ − (γ_0 + 1)εm; then V ≤ OPT and V ≥ (ρ_L − 8(γ_1 + 2)ε)·OPT, where ρ_L ≥ 0.24165 is the value certified in Lemma A. Since ρ_L > 0.2416, a constant ε with 8(γ_1 + 2)ε ≤ ρ_L − 0.2416 gives ratio 0.2416, and the median of a constant number of repetitions raises the success probability to 2/3. ∎
+*Proof of Theorem 1.* Constraint 1 gives L ≤ E[number of satisfied clauses] ≤ OPT, since the three variables of a clause are distinct and rounded independently. For an optimal assignment x*, group the clauses by their record with τ_j = x*_{v_j}; then OPT = Σ_c n_c o(c), and the bucket bounds a_i ≤ b_v ≤ b_i give Σ_c n_c g^lo_{i,τ}(c) ≤ 0 and Σ_c n_c g^up_{i,τ}(c) ≤ 0 as in [1, Claim 1], so constraint 2 gives L ≥ ρ_L·OPT. These are the two properties of [1, Lemma 1], with the AND predicate in place of OR. The proofs of [1, Lemma 2, Lemma 3, Theorem 4] use only these two properties, the bucket bounds and the linearity of the score, and give, for every ε > 0, a pseudo-snapshot score L′ with ρ_L·OPT − γ_1 εm ≤ L′ − γ_0 εm ≤ OPT with probability 1 − O(ε). The quantum algorithm of [1, Lemma 4], built on the sketches of [2], estimates L′ within εm with O_ε(log⁵(n + m)) qubits and classical bits. A uniformly random assignment satisfies each clause with probability 1/8, so OPT ≥ m/8 and the additive errors are at most 8(γ_1 + 2)ε·OPT. Output V = L̂′ − (γ_0 + 1)εm; then V ≤ OPT and V ≥ (ρ_L − 8(γ_1 + 2)ε)·OPT, where ρ_L ≥ 0.24165 is the value certified in Lemma A. Since ρ_L > 0.2416, a constant ε with 8(γ_1 + 2)ε ≤ ρ_L − 0.2416 gives ratio 0.2416, and for ε small enough the success probability 15/16 − O(ε) is at least 2/3. ∎
 
 ## Scope
 
 - Theorem 1 is a Claim. Lemma A is checked exactly by a script; the rest uses [1, Lemmas 2 to 4 and Theorem 4] with the predicate changed, as described above.
 - The classical bounds are those of [3, 4] as stated there; 0.23619 is the value of one padded one-wise pair and an upper end of classical streaming approximability, not its exact value.
-- The space bound O(log⁵ n) is the one of [1, Lemma 4] for constant ε and m ≤ poly(n).
+- The space bound O(log⁵ n) is the one of [1, Lemma 4] for constant ε and m ≤ poly(n), with n and m known in advance and free public random bits.
 
 ## Checks
 
-- [sim/lp3and.py](sim/lp3and.py) builds the linear program of Lemma A for any bucket profile, with or without the two-endpoint terms. With one-endpoint terms only, which is the information of a classical sketch, its value stays below 2/9 on every profile tried, as [3] requires.
+- [sim/lp3and.py](sim/lp3and.py) builds the linear program of Lemma A for any bucket profile, with or without the two-endpoint terms. As a consistency check with [3], its value with one-endpoint terms only stays below 2/9 on every profile tried.
 - [sim/opt2.py](sim/opt2.py) optimizes sign-symmetric rounding profiles by coordinate ascent on buckets with edges sign(x)|x|^{2.2}, x uniform on [−1, 1].
 - [sim/verify3and.py](sim/verify3and.py) rounds the profile to rationals, solves the linear program with a margin, rounds the solution to rationals and checks constraints 1 and 2 exactly; it asserts that the certified ratio exceeds 2/9 and that the one-endpoint value on the same profile stays below 2/9.
 
@@ -58,7 +58,7 @@ The result, the scripts and this page were produced with Claude Opus 5.5.
 ## References
 
 1. H. Wang, G. Yang. Exponential quantum space advantage for approximating Max-kSAT in the streaming setting. arXiv:2606.05366.
-2. J. Kallaugher, O. Parekh, N. Voronova. Exponential quantum space advantage for approximating maximum directed cut in the streaming model. STOC 2024, 1805-1815.
+2. J. Kallaugher, O. Parekh, N. Voronova. Exponential quantum space advantage for approximating maximum directed cut in the streaming model. STOC 2024. arXiv:2311.14123.
 3. J. Boyland, M. Hwang, T. Prasad, N. Singer, S. Velusamy. On sketching approximations for symmetric Boolean CSPs. arXiv:2112.06319.
 4. C.-N. Chou, A. Golovnev, M. Sudan, S. Velusamy. Approximability of all Boolean CSPs with linear sketches. arXiv:2102.12351.
 5. R. R. Saxena, N. G. Singer, M. Sudan, S. Velusamy. Improved streaming algorithms for maximum directed cut via smoothed snapshots. FOCS 2023, 855-870.
