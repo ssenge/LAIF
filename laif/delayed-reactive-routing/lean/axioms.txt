@@ -28,3 +28,5 @@
 'StaleRouting.deficit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.tree_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'StaleRouting.split_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.weighted_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaleRouting.weighted_deadline_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -9,7 +9,7 @@ Posted 2026-12-08.
 | Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6, 7]; to our knowledge no exact gap to the system optimum | As T → ∞ and then δ → 0, the mean travel time exceeds the optimum by u(u − ν)Δ / (2ν²), which is Δ at full load u = 2ν, so the ratio tends to 1 + u(u − ν)Δ / (2ν²τ); for large T the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ up to O(δ) terms. With current travel times the same rule is optimal up to an arbitrarily small term | Claim; exact simulation; the cycle arithmetic in Lean |
 | The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum lies between (m − 1)Δ/2 in the limit and mΔ, so the ratio lies between 1 + (m − 1)Δ/(2τ) and 1 + mΔ/τ: the loss grows linearly in m. If routes are fixed at departure with exact current travel times, behind a common approach of free-flow time τ₀, the ratio is at least 1 + (m − 1)τ₀/(2(τ₀ + τ)), which tends to (m + 1)/2; choosing at the branch point is optimal | Claim; exact simulation; the counting steps in Lean |
 | Complete b-ary hierarchy of depth h, m = b^h routes, full load; every node has a local table over its own edges, Δ old | m parallel links of capacity ν with one delayed table at s lose at least (m − 1)Δ/2 (Theorem 5) | The loss lies between h(b − 1)Δ/2 and hbΔ (Theorem 10): Θ(log m)·Δ for b = 2 | Claim; exact simulation; the level sums in Lean |
-| Balanced series-parallel networks at full load, local tables at every split, Δ old | As above | The loss lies between Σ_v φ_v(k_v − 1)Δ/2 and Σ_v φ_v k_vΔ over the splits v, with k_v outgoing edges and share φ_v of the flow (Theorem 12) | Claim; exact simulation; the per-split algebra in Lean |
+| Series-parallel networks in which the capacities leaving each node sum to the capacity into it, any split of capacity at a split, full load, local tables at every split, Δ old | As above | The loss lies between Σ_v L_vΔ/c and Σ_v φ_v k_vΔ over the splits v, with k_v outgoing edges, share φ_v of the flow and L_v = Σ_i i·ν_(i) over the capacities at v in non-increasing order without the smallest; for equal capacities L_v/c = φ_v(k_v − 1)/2 (Theorem 12) | Claim; exact simulation; the per-split algebra and the weighted deadline count in Lean |
 
 In words: when route choice reacts to travel times that are Δ old, the inflow swings from one link to the other,
 and queues of order (u − ν)Δ build and drain in every swing. Each particle loses u(u − ν)Δ / (2ν²) on average, Δ at full
@@ -18,8 +18,8 @@ Below full load, for ν < u ≤ (m − 1)ν, the loss is exactly (u − ν)Δ/(2
 the empty network, for horizons that are multiples of Δ). A hierarchy of local tables limits the loss to the depth of
 the hierarchy: with m = b^h routes in a b-ary hierarchy of depth h it lies between h(b − 1)Δ/2 and hbΔ, against at
 least (m − 1)Δ/2 when one delayed table at s chooses among m parallel links. The same per-split accounting holds in
-every balanced series-parallel network: each split with k outgoing edges costs the share of the flow through it
-between (k − 1)Δ/2 and kΔ.
+every series-parallel network of Theorem 12: a split with k outgoing edges of equal capacity costs the share of the flow through it
+between (k − 1)Δ/2 and kΔ, and unequal capacities change only the lower constant.
 With m parallel routes at full load the loss lies between (m − 1)Δ/2 and mΔ, so it grows linearly with the number of
 routes; for m ≥ 4 it exceeds the two-link loss Δ.
 The same holds for routes fixed at departure with exact current travel times: by the time a driver reaches the
@@ -105,19 +105,22 @@ leaving v, and
 For b = 2 the loss is Θ(log m)·Δ, while m parallel links of capacity ν with one delayed table at s (Theorem 5)
 lose at least (m − 1)Δ/2; for h ≥ 5 the bound 2hΔ of the binary hierarchy is below (2^h − 1)Δ/2 (`tree_below_flat`).
 
-**Balanced series-parallel networks (Theorem 12).** A balanced network of capacity c from s to t is a single edge
-of capacity c; a series composition of two balanced networks of capacity c; or a parallel composition of k ≥ 2
-branches, each an edge of capacity c/k from s, followed by a balanced network of capacity c/k or ending at t. Free-flow times τ_e ≥ 0 are arbitrary, with the same total τ on every path from s to t, and every edge has a point
+**Series-parallel networks (Theorem 12).** A series-parallel network of capacity c from s to t is a single edge of
+capacity c; a series composition of two such networks of capacity c; or a parallel composition of k ≥ 2 branches
+with capacities c_1 + ... + c_k = c, each an edge of capacity c_i from s, followed by such a network of capacity c_i
+or ending at t. It is balanced if all branches of every parallel composition have equal capacities. Free-flow times τ_e ≥ 0 are arbitrary, with the same total τ on every path from s to t, and every edge has a point
 queue at its entrance as in Theorem 10. A split is a node with at least two outgoing
-edges; by construction they have equal capacities, whose sum c_v is the capacity into v. Every split has a local
-table as in Theorem 10, every other node forwards along its single outgoing edge, and a node where branches meet
+edges; by construction their capacities sum to the capacity c_v into v. Every split has a local table as in
+Theorem 10, which compares the queue times q_e/ν_e of its edges (for equal capacities this is the rule of Theorem 5), every other node forwards along its single outgoing edge, and a node where branches meet
 adds their outflows. The inflow at s is c from time 0 into the empty network.
 
-**Theorem 12 (series-parallel, full load).** In this model OPT_T = τ, only the edges leaving splits ever hold a
-queue, every split v with k_v outgoing edges satisfies liminf Q_v ≥ (k_v − 1)c_vΔ/2 and Q_v ≤ k_v c_vΔ, and with
-φ_v = c_v/c
+**Theorem 12 (series-parallel, full load).** In this model OPT_T = τ and only the edges leaving splits ever hold a
+queue. Let the split v have k_v outgoing edges with capacities ν_1 ≥ ν_2 ≥ ... ≥ ν_{k_v}, and
+L_v = Σ_{i=1}^{k_v − 1} i ν_i. Then liminf Q_v ≥ L_vΔ, Q_v ≤ k_v c_vΔ, and with φ_v = c_v/c
 
-  Σ_v φ_v(k_v − 1)Δ/2 ≤ liminf_{T→∞} (m_T − τ) ≤ limsup_{T→∞} (m_T − τ) ≤ Σ_v φ_v k_vΔ.
+  Σ_v L_vΔ/c ≤ liminf_{T→∞} (m_T − τ) ≤ limsup_{T→∞} (m_T − τ) ≤ Σ_v φ_v k_vΔ.
+
+In a balanced network L_v = (k_v − 1)c_v/2, so the lower bound is Σ_v φ_v(k_v − 1)Δ/2.
 
 Theorem 10 is the case of a complete b-ary tree, where every level contributes Σ φ_v = 1.
 
@@ -304,6 +307,23 @@ carry over, with inequalities where the inflow is below bν'.
 - Deficit. Summed over the edges leaving v, the outflow deficit is the inflow deficit plus Q_v(t) − Q_v(0), which is
   at most the inflow deficit plus b²ν'Δ (`deficit_step`).
 
+*Lemma 13 (unequal capacities). Let v have k edges with capacities ν_1 ≥ ... ≥ ν_k and sum F, an inflow
+f(t) ∈ [0, F] whose deficit (the integral of F − f) is finite, and a table that compares the queue times
+w_e = q_e/ν_e with the rule of Theorem 5. Then liminf Q_v ≥ Δ Σ_{i=1}^{k−1} iν_i, Q_v ≤ kFΔ always, and the outflow
+deficits are finite.* In queue times, an edge without inflow and with a queue falls at rate exactly 1 whatever its
+capacity, and the edge with the inflow changes at rate f/ν_c − 1 ≥ −1, so the holdings argument of Lemma 11 is
+unchanged and every holding lasts at least Δ. When A_v switches from c to k at s, w_c(s) = w_k(s), and c holds
+w_c(s + Δ) ≤ w_c(s) + (F/ν_c − 1)Δ, so its new expiry lies between max(s, E_k), since a queue time falls at most at rate 1, and
+max(s, E_k) + (F/ν_c)Δ; in particular E_min never decreases, and the induction of Lemma 7
+then gives E_j ≤ max(t, E_min) + (F/ν_j)Δ for every edge j without inflow. When Q_v grows, some edge j other than C_v
+is empty, so E_min ≤ t, max(t, E_min) = t, and every edge without inflow holds at most ν_j(F/ν_j)Δ = FΔ; moreover w_j(t − Δ) ≤ Δ, the
+edge C = C_v(t) was cheapest at t − Δ, so w_C(t − Δ) ≤ Δ and q_C(t) ≤ ν_CΔ + (F − ν_C)Δ = FΔ. Hence Q_v ≤ kFΔ. For
+the lower bound, every edge receives inflow arbitrarily late (otherwise Q_v is unbounded), so take a late switch
+time s of C_v to the edge of smallest capacity. As in Theorem 5, every other edge j contributes at least
+ν_j(b_j − s), and the i-th smallest of the times b_j is at least s + iΔ. By the rearrangement inequality the sum is
+smallest when the largest capacity has the earliest time, which gives Δ Σ_{i=1}^{k−1} iν_i (`weighted_deadline`), up
+to the inflow deficit after s. The deficit step is that of Lemma 11 with b²ν'Δ replaced by kFΔ.
+
 The root has no inflow deficit, and the inflow of a child is the outflow of its edge, shifted by τ_e, which adds a
 deficit of ν_e τ_e. So by induction over the depth every node has finite inflow deficit and Lemma 11 applies to all
 of them. Level l has b^l nodes with ν' = ν_l, so the total queue of level l has liminf at least
@@ -313,14 +333,15 @@ a constant K, and dividing by mνT, summed over the h levels (`tree_lower`, `tre
 
 **Theorem 12.** OPT_T = τ: sending exactly the capacity along every edge creates no queue. By induction in
 topological order, the inflow of every node is at most the capacity of what follows it: an edge sends out at most
-its capacity, the edges into the end of any balanced network of capacity c have capacities summing to c (by induction over the
-composition), and the component leaving a node has the capacity of the edges into it, and the edge leading
-into a branch has the capacity c/k of the branch. So an edge that does not leave a split receives at most its
+its capacity, the edges into the end of any series-parallel network of capacity c have capacities summing to c (by
+induction over the composition), and the component leaving a node has the capacity of the edges into it; in
+particular the edge leading into a branch has the capacity c_i of the branch. So an edge that does not leave a split receives at most its
 capacity and never holds a queue, and every split v receives at most c_v. The inflow deficit of every node is
 finite by the same induction: it is a sum of outflow deficits of the edges into it, plus ν_eτ_e for their free-flow
-times; an edge that does not leave a split has the outflow deficit of its inflow, and Lemma 11 bounds the outflow
-deficits of the edges leaving a split. So Lemma 11 applies at every split, with b = k_v and ν' = c_v/k_v, which
-gives liminf Q_v ≥ k_v(k_v − 1)(c_v/k_v)Δ/2 = (k_v − 1)c_vΔ/2 and Q_v ≤ k_v²(c_v/k_v)Δ = k_v c_vΔ (`split_share`).
+times; an edge that does not leave a split has the outflow deficit of its inflow, and Lemma 13 bounds the outflow
+deficits of the edges leaving a split. So Lemma 13 applies at every split, with F = c_v, which gives
+liminf Q_v ≥ L_vΔ and Q_v ≤ k_v c_vΔ. With equal capacities c_v/k_v, L_v = k_v(k_v − 1)(c_v/k_v)/2 = (k_v − 1)c_v/2
+(`split_share`).
 Summing over the splits and dividing by the inflow c, with the waiting-time accounting of Theorem 10, gives the
 bounds.
 
@@ -361,12 +382,14 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   per (b, h)), and asserts that the late average waiting time
   lies in [h(b − 1)Δ/2 − Δ/20, hbΔ], and, at every event and every node, Lemma 7 and Q_v ≤ b²ν_lΔ. For b = 2 and internal
   free-flow times 0 the observed loss is Δ per level, as for two links in Theorem 1.
-- `sim/sp.py` runs Theorem 12 exactly on 25 random balanced series-parallel networks (depth up to 3, splits with 2
-  or 3 edges, free-flow times 0) and asserts that edges not leaving a split never hold a queue, that Q_v ≤ k_v c_vΔ at
+- `sim/sp.py` runs Theorem 12 exactly on 50 random series-parallel networks (depth up to 3, splits with 2 or 3
+  edges, free-flow times 0), 25 balanced and 25 with capacity weights 1 to 4 at each split, and asserts that edges
+  not leaving a split never hold a queue, that every holding of every table lasts at least Δ, that Q_v ≤ k_v c_vΔ at
   every event, and that the late average waiting time lies within the bounds of Theorem 12 (lower bound with slack
   Δ/20).
 - `lean/StaleRouting/Tree.lean`: `level_lower`, `level_upper`, `tree_lower`, `tree_upper` (the level sums),
-  `split_share` (the per-split algebra of Theorem 12),
+  `split_share` (the per-split algebra of Theorem 12), `weighted_deadline` (the weighted deadline count of Lemma 13,
+  by the rearrangement inequality) with `weighted_deadline_nonvacuous`,
   `tree_below_flat`, `deficit_step` and `tree_nonvacuous`.
 - `lean/StaleRouting/Links.lean`: `start_le`, `link_contrib` and `deadline_sum` are the counting step of the
   lower bound of Theorem 5; `expiry_new_le`, `expiry_old_le` and `value_le` are the steps of Lemma 7, and
@@ -387,12 +410,12 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
   argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument,
   the expiry induction and the growth-time argument of Theorem 5 (an empty link other than C had no inflow for Δ,
-  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, Lemma 11, the capacity and deficit inductions of Theorems 10 and 12, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, Lemmas 11 and 13, the capacity and deficit inductions of Theorems 10 and 12, and the waiting-time accounting. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
-- The instances are parallel links with equal capacities: two links with inflow ν < u ≤ 2ν, or m links, in
-  Corollary 6 behind a common approach link, complete b-ary hierarchies and balanced series-parallel networks at full
-  load whose tables compare only the queues of their own edges. Series-parallel networks with unbalanced capacities,
-  and tables that add the current travel time beyond the next node (distance vectors), are not covered. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
+- The instances are parallel links with equal capacities (two links with inflow ν < u ≤ 2ν, or m links, in
+  Corollary 6 behind a common approach link), and, with unequal capacities allowed at splits, complete b-ary hierarchies and series-parallel networks at full
+  load whose tables compare only the queue times of their own edges. Tables that add the current travel time beyond
+  the next node (distance vectors) are not covered. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
   are not tight: the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
 - Theorem 2 holds for every T and δ; Theorem 4 is a limit. The lower constant of Theorem 2 is not tight, and
   Theorem 4 gives the exact value.

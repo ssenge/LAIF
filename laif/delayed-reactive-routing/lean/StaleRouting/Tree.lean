@@ -14,6 +14,10 @@ edges have capacity `b ^ (h - l - 1) ν`. Per node, the total queue lies between
   `(2 ^ h - 1) / 2` of the flat split (Theorem 5 with `m = 2 ^ h`).
 * `split_share`: for a split with `k` outgoing edges of capacity `c / k` each (Theorem 12), the per-node bounds
   `k (k - 1) (c / k) / 2` and `k ^ 2 (c / k)` equal `(k - 1) c / 2` and `k c`.
+* `weighted_deadline`: the weighted deadline count of Theorem 12 for a split with unequal capacities: if the other
+  edges, sorted by non-increasing capacity `ν 0 ≥ ν 1 ≥ ...`, are first fed at times `d i` that dominate distinct
+  ranks `(σ i + 1) Δ`, then `∑ ν i d i ≥ Δ ∑ (i + 1) ν i` (rearrangement inequality); `weighted_deadline_nonvacuous`
+  gives an instance with equality.
 * `deficit_step`: the arithmetic step of the deficit bound (the conservation identity itself is not formalized).
 -/
 
@@ -59,6 +63,43 @@ theorem deficit_step (inDef Qt Q0 Qmax : ℝ) (hQ : Qt ≤ Qmax) (h0 : 0 ≤ Q0)
 theorem split_share (k c : ℝ) (hk : 0 < k) :
     k * (k - 1) * (c / k) / 2 = (k - 1) * c / 2 ∧ k ^ 2 * (c / k) = k * c := by
   constructor <;> field_simp <;> ring
+
+theorem weighted_deadline (k : ℕ) (ν d : ℕ → ℝ) (Δ : ℝ) (hΔ : 0 ≤ Δ) (hν : Antitone ν)
+    (hν0 : ∀ i, 0 ≤ ν i) (σ : Equiv.Perm ℕ) (hσ : {x | σ x ≠ x} ⊆ (Finset.range k : Set ℕ))
+    (hd : ∀ i ∈ Finset.range k, ((σ i : ℝ) + 1) * Δ ≤ d i) :
+    Δ * ∑ i ∈ Finset.range k, ((i : ℝ) + 1) * ν i ≤ ∑ i ∈ Finset.range k, ν i * d i := by
+  have hanti : AntivaryOn (fun i : ℕ => (i : ℝ) + 1) ν (Finset.range k : Set ℕ) := by
+    intro i _ j _ hij
+    have hji : j < i := by
+      by_contra h
+      exact absurd (hν (not_lt.mp h)) (not_le.mpr hij)
+    have : (j : ℝ) < i := by exact_mod_cast hji
+    show (j : ℝ) + 1 ≤ (i : ℝ) + 1
+    linarith
+  have hr := hanti.sum_mul_le_sum_comp_perm_mul hσ
+  calc Δ * ∑ i ∈ Finset.range k, ((i : ℝ) + 1) * ν i
+      ≤ Δ * ∑ i ∈ Finset.range k, ((σ i : ℝ) + 1) * ν i := mul_le_mul_of_nonneg_left hr hΔ
+    _ = ∑ i ∈ Finset.range k, ν i * (((σ i : ℝ) + 1) * Δ) := by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+    _ ≤ ∑ i ∈ Finset.range k, ν i * d i :=
+        Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hd i hi) (hν0 i)
+
+/-- The hypotheses of `weighted_deadline` hold for capacities `2, 1` (then `1, 1, ...`), the identity ranking and
+`d i = (i + 1) Δ` with `Δ = 1`, where both sides equal `4`. -/
+theorem weighted_deadline_nonvacuous :
+    ∃ (ν d : ℕ → ℝ), Antitone ν ∧ (∀ i, 0 ≤ ν i) ∧
+      (∀ i ∈ Finset.range 2, (((Equiv.refl ℕ) i : ℝ) + 1) * 1 ≤ d i) ∧
+      1 * ∑ i ∈ Finset.range 2, ((i : ℝ) + 1) * ν i = 4 ∧ ∑ i ∈ Finset.range 2, ν i * d i = 4 := by
+  refine ⟨fun i => if i = 0 then 2 else 1, fun i => (i : ℝ) + 1, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hij
+    by_cases hj : j = 0
+    · subst hj; have : i = 0 := by omega
+      subst this; simp
+    · by_cases hi : i = 0 <;> simp [hi, hj]
+  · intro i; by_cases hi : i = 0 <;> simp [hi]
+  · intro i _; simp
+  · simp [Finset.sum_range_succ]; norm_num
+  · simp [Finset.sum_range_succ]; norm_num
 
 /-- The bounds are not vacuous: for `b = 2`, `h = 3` the lower total is `12` and the upper total is `48`. -/
 theorem tree_nonvacuous :

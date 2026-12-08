@@ -32,3 +32,5 @@ import StaleRouting.Tree
 #print axioms StaleRouting.deficit_step
 #print axioms StaleRouting.tree_nonvacuous
 #print axioms StaleRouting.split_share
+#print axioms StaleRouting.weighted_deadline
+#print axioms StaleRouting.weighted_deadline_nonvacuous
