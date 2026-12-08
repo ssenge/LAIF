@@ -18,11 +18,14 @@ number of coexisting species, and in the limit of a rich species pool a continuu
 carries a parameter $\theta$, with variation vanishing as $\theta \to \infty$. Two conjectures are stated there,
 with simulations in support. First, the infinite diversity of the strict hierarchy is structurally unstable under
 any $\theta < \infty$. Second, small variation still supports large numbers of coexisting species. Theorems 1 to 3
-prove both. For two species, [1] states that with growth variation the limit to similarity between a resident and
-a successful invader never vanishes, since an evolutionarily stable strategy emerges. Theorem 4 shows that this limit
-does vanish at that strategy: arbitrarily similar pairs of species coexist there, for every amount of lognormal
-variation. This hints at a possible gap in the two-species statement of [1]; the limit to similarity is positive
-away from the singular strategy.
+prove both. For two species, [1] states that with growth variation no two strategies can coexist unless they are
+dissimilar by a finite amount, since an evolutionarily stable strategy emerges, and that the regions of
+coexistence in its invasion plots never touch the diagonal. Theorem 4 shows that pairs of arbitrarily similar
+species coexist near that strategy, one on each side of it, for every amount of lognormal variation in the model
+above with seed set proportional to crown area; the region of coexistence is a cone with its tip on the diagonal.
+The scripts show the same for gamma variation. The law of the growth factor in [1] is specified in its appendix. For each resident away from the singular strategy the limit to similarity is
+positive, but it tends to zero as the resident approaches it, so no positive bound holds uniformly. Read as such a
+uniform bound, the two-species statement of [1] hints at a possible gap.
 
 ## Results
 
@@ -32,7 +35,7 @@ away from the singular strategy.
 | Theorem 1 | If $\log\omega$ has a density that extends analytically to a strip (lognormal, or gamma of any shape $\theta$) and $K$ is real-analytic with $K \to 0$ at the tall end of the trade-off, then every equilibrium has finitely many species in every compact trait range | Claim; Lean for the analytic core |
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
 | Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
-| Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for the sign of $D$ given the properties of the normal law |
+| Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -103,6 +106,7 @@ and checked on $[-1, 0]$ by a monotone certificate. All three functions tend to 
 and $G > 0$. Replacing $L$ by $\Phi$ makes $G$ vanish identically, so the sign comes from the curvature of
 $-\log(1 - \Phi)$.
 
+The singular strategy is itself uninvadable in all computed cases ($s_{yy} < 0$); the coexisting pairs straddle it.
 Near $x^*$, $s(a, b) = \tfrac12(a - b)(s_{yy}a - s_{xx}b)$ up to third order in the deviations from $x^*$, so
 $s(x^* - \varepsilon, x^* + \varepsilon)$ and $s(x^* + \varepsilon, x^* - \varepsilon)$ both equal
 $\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3) > 0$ [3]. A positive equilibrium of the pair follows from the
@@ -125,7 +129,8 @@ tends to $+\infty$ at the short end, so a singular strategy exists.
 (0.8, 8)$ it finds the singular strategy, which is evolutionarily stable and convergence stable
 ($s_{yy} < 0 < s_{xx} + s_{yy}$), and solves the two-species equilibrium of $x^* \pm \varepsilon$ for
 $\varepsilon/\tau = 0.1, 0.05, 0.02, 0.01$: both densities positive and the equilibrium stable, with spectral radius
-below one.
+below one. With the third argument `gamma` it does the same for $\omega$ gamma distributed with shape $1/\sigma^2$
+and mean one, at $(\sigma, F) = (0.2, 20), (0.4, 4), (0.8, 8)$.
 
 `sim/check_similarity.py` (asserts): the closed form of $s_{xx} + s_{yy}$ against finite differences of the full model
 (relative difference below $2 \cdot 10^{-3}$), $G > 0$ on a grid in $[-8, 100]$ at 60 digits, and the convexity

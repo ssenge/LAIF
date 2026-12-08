@@ -3,10 +3,19 @@ import numpy as np, sys
 from scipy.special import erfc
 from scipy.optimize import brentq, fsolve
 gam, dl, T, F = 2.0, 1.0, 1.0, float(sys.argv[2]) if len(sys.argv) > 2 else 4.0
-sig = float(sys.argv[1]); tau = dl*sig; cq = np.exp(gam**2*sig**2/2); mu = gam*dl*sig**2
+sig = float(sys.argv[1]); law = sys.argv[3] if len(sys.argv) > 3 else "lognormal"
+if law == "gamma":       # omega ~ Gamma(shape theta, mean 1), theta = 1/sig^2 (so Var log omega ~ sig^2)
+    from scipy.special import gammaincc, gammaln
+    th = 1/sig**2; tau = dl*sig; cq = np.exp(gammaln(th + gam) - gammaln(th) - gam*np.log(th))
+else:
+    tau = dl*sig; cq = np.exp(gam**2*sig**2/2); mu = gam*dl*sig**2
 hi = np.log(F*cq*T**gam); s = np.linspace(hi - 4 - 10*tau - 1, hi + 10*tau + 1, 600001); hs = s[1] - s[0]
-G = lambda x: cq*0.5*erfc((x - mu)/(tau*np.sqrt(2)))
-q = lambda x: cq*np.exp(-(x - mu)**2/(2*tau**2))/np.sqrt(2*np.pi*tau**2)
+if law == "gamma":
+    G = lambda x: cq*gammaincc(th + gam, th*np.exp(np.minimum(x/dl, 50)))
+    q = lambda x: np.exp(th*np.log(th) - gammaln(th) + (th + gam)*x/dl - th*np.exp(np.minimum(x/dl, 50)))/dl
+else:
+    G = lambda x: cq*0.5*erfc((x - mu)/(tau*np.sqrt(2)))
+    q = lambda x: cq*np.exp(-(x - mu)**2/(2*tau**2))/np.sqrt(2*np.pi*tau**2)
 def lam(y, u, m):                       # per-capita growth of trait y in community (u_j, m_j = N_j k_j)
     B = sum(mj*G(s - uj) for uj, mj in zip(u, m)); E = np.minimum(1/np.maximum(B, 1e-300), T**gam)
     return np.array([F*np.exp(-yy)*np.sum(q(s - yy)*E)*hs for yy in np.atleast_1d(y)])
@@ -20,7 +29,7 @@ d = 0.03*tau
 S = lambda y, x: np.log(lam(y, [x], [res_m(x)])[0])
 syy = (S(xstar + d, xstar) - 2*S(xstar, xstar) + S(xstar - d, xstar))/d**2
 sxx = (S(xstar, xstar + d) - 2*S(xstar, xstar) + S(xstar, xstar - d))/d**2
-print(f"sig={sig} F={F}: singular u*={xstar:.6f}, m*={mstar:.4f}, M'={mstar*cq*T**gam:.6f}, s_yy={syy:+.4f}, s_xx={sxx:+.4f}, sum={syy+sxx:+.6f}")
+print(f"{law} sig={sig} F={F}: singular u*={xstar:.6f}, m*={mstar:.4f}, M'={mstar*cq*T**gam:.6f}, s_yy={syy:+.4f}, s_xx={sxx:+.4f}, sum={syy+sxx:+.6f}")
 assert syy + sxx > 0
 for eps in tau*np.array([0.1, 0.05, 0.02, 0.01]):
     u = [xstar - eps, xstar + eps]
