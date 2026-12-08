@@ -9,3 +9,6 @@ import FourCycle.Counting
 #print axioms FourCycle.walk_sum
 #print axioms FourCycle.second_moment
 #print axioms FourCycle.pair_prob
+#print axioms FourCycle.inv_sqrt_step
+#print axioms FourCycle.reuse_sum
+#print axioms FourCycle.reuse_content

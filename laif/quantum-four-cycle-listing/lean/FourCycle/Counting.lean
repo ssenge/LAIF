@@ -12,6 +12,7 @@ The 2-paths of a graph are grouped by their endpoint pair; a class with `c` memb
 * `classes_le`: the number of classes with `c ≥ 2` is at most `Σ c.choose 2 = 2 t`.
 * `walk_sum`: `Σ_{l = 1}^{L} l^{-1/3} ≤ (3/2) L^{2/3}`, the sum of the costs of the successive walks.
 * `second_moment`, `pair_prob`: the arithmetic of the success probability of one walk.
+* `reuse_sum`: `Σ_{l = 1}^{L} l^{-1/2} ≤ 2 L^{1/2}`, the sum of the costs of the chained walks.
 -/
 
 namespace FourCycle
@@ -84,5 +85,28 @@ theorem pair_prob {r P : ℝ} (hr : 2 ≤ r) (hP : r ≤ P) :
   rw [div_le_div_iff₀ (by nlinarith) (by nlinarith)]
   have h0 : 0 ≤ P * (3 * r - 4) + r := by nlinarith
   nlinarith [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ r) (by linarith : (0:ℝ) ≤ P)) h0]
+
+theorem inv_sqrt_step {a : ℝ} (ha : 1 ≤ a) : 1 / √a ≤ 2 * (√a - √(a - 1)) := by
+  have hu : 0 < √a := Real.sqrt_pos.2 (by linarith)
+  have hv : 0 ≤ √(a - 1) := Real.sqrt_nonneg _
+  have hu2 : √a ^ 2 = a := Real.sq_sqrt (by linarith)
+  have hv2 : √(a - 1) ^ 2 = a - 1 := Real.sq_sqrt (by linarith)
+  have hvu : √(a - 1) ≤ √a := Real.sqrt_le_sqrt (by linarith)
+  rw [div_le_iff₀ hu]
+  nlinarith [mul_nonneg (sub_nonneg.2 hvu) hv]
+
+theorem reuse_sum : ∀ L : ℕ, ∑ l ∈ range L, 1 / √((l : ℝ) + 1) ≤ 2 * √(L : ℝ)
+  | 0 => by simp
+  | L + 1 => by
+    rw [sum_range_succ]
+    have ih := reuse_sum L
+    have h := inv_sqrt_step (a := (L : ℝ) + 1) (by have := Nat.cast_nonneg (α := ℝ) L; linarith)
+    rw [show (L : ℝ) + 1 - 1 = L by ring] at h
+    push_cast
+    linarith
+
+/-- The bound is attained for one walk: `1/√1 ≤ 2√1`, and fails for the constant `1/2` in place of `2`. -/
+theorem reuse_content : ¬ (∑ l ∈ range 1, 1 / √((l : ℝ) + 1) ≤ 1 / 2 * √((1 : ℕ) : ℝ)) := by
+  simp; norm_num
 
 end FourCycle
