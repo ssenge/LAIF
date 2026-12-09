@@ -13,7 +13,7 @@
 
 For every constant r ≥ 3 this exceeds √n, so O(√n) copies do not suffice for one-sided testing at bond dimension 3 or more. For r = 2 the bound is Ω(√n), which matches the √n copy complexity shown in [1] for products of bipartite states of Schmidt rank at most 2.
 
-**Status.** Claim. The scalar steps, including the bound on strictly decreasing sequences, are checked in Lean (`lean/`); `sim/` checks the rejection bound by exact enumeration and Monte Carlo.
+**Status.** Claim. The edge rejection lemma (on words) and all scalar steps are checked in Lean (`lean/`); the reduction to rank tests and the distance of the hard instance are taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo.
 
 ## Setting
 
@@ -45,16 +45,17 @@ The lower bound in [1] bounds, by a Chernoff estimate and a union bound over the
 
 ## Lean
 
-`lean/TTNSTest/Basic.lean` (Lean 4 with Mathlib; build with `lake build TTNSTest`):
+`lean/TTNSTest/Basic.lean` and `lean/TTNSTest/Words.lean` (Lean 4 with Mathlib; build with `lake build TTNSTest`):
 
 - `T_le`: for letter weights q ≥ 0, the total weight of strictly decreasing sequences of length r with letters below a is at most (Σ_{b<a} q_b)^r/r!. With q the tail weights this is the bound δ^r/r! for a fixed set of positions. Non-vacuity: `T_example` evaluates a case with three decreasing pairs against the bound 9/2.
+- `word_bound`: for letter weights p ≥ 0 summing to 1 over the alphabet {0, ..., m − 1}, the total weight of words of length N with a strictly decreasing subsequence of length r + 1 is at most C(N, r) times the weight of strictly decreasing sequences of r letters other than 0. It rests on `marg` (letters outside a set of positions sum out), `sum_seq` (the weight of strictly decreasing sequences, computed exactly) and `card_strictMono_le` (at most C(N, r) increasing position maps). Non-vacuity: `rej_example` exhibits a word with a decreasing subsequence of length 2.
 - `edge_le`: C(N, r)δ^r/r! ≤ (Nδ)^r/(r!)².
 - `pow_div_exp_le_factorial`: (r/e)^r ≤ r!.
 - `lower_bound`: for m ≥ 1, r ≥ 2, ε > 0 and N ≤ m^(1−1/r) r²/(8e²ε²), (1 − C(N, r)(4ε²/m)^r/r!)^m ≥ 3/4. Non-vacuity: `lower_bound_sat` shows the hypotheses hold with N = 100, and `lower_bound_content` shows that the conclusion fails for larger N.
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: the reduction to the rank test on each edge and the distance of φ_G (taken from [1]), the union bound over position sets and the independence of the letters.
+Not formalized: the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
 
 ## Simulations
 
