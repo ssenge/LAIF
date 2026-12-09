@@ -1,0 +1,21 @@
+import MitigationExponent
+#print axioms MitigationExponent.coeff_identity
+#print axioms MitigationExponent.coeff_pauli
+#print axioms MitigationExponent.cI_pos
+#print axioms MitigationExponent.cX_nonpos
+#print axioms MitigationExponent.cX_neg
+#print axioms MitigationExponent.abs_coeff_sum
+#print axioms MitigationExponent.perr_eq
+#print axioms MitigationExponent.coeff_action
+#print axioms MitigationExponent.abs_coeff_four
+#print axioms MitigationExponent.string_action
+#print axioms MitigationExponent.string_abs_sum
+#print axioms MitigationExponent.hs_factor_le
+#print axioms MitigationExponent.ghz_factor
+#print axioms MitigationExponent.class_bound
+#print axioms MitigationExponent.syndrome_bound
+#print axioms MitigationExponent.card_heavy_le
+#print axioms MitigationExponent.union_bound
+#print axioms MitigationExponent.collision_le
+#print axioms MitigationExponent.avg_member_le
+#print axioms MitigationExponent.hyp_satisfiable
