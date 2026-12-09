@@ -10,3 +10,5 @@
 'MedianEncoding.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MedianEncoding.blame_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MedianEncoding.star_distance_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianEncoding.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianEncoding.star_degree_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

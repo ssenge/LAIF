@@ -19,13 +19,18 @@ clauses with at most two literals. On the level of instances this gives:
   violated;
 * `MedianEncoding.distance_bound`: if every variable lies in at most `d` constraints, the decoded
   assignment violates at most `d` times as many constraints as the block assignment violates
-  clauses of the encoded formula, so `τ(I) ≤ d · τ(F_I)`;
+  clauses of the encoded formula, a clause and its mirror image counted once, so
+  `τ(I) ≤ d · τ(F_I)`;
+* `MedianEncoding.degree_bound`: with constraints of arity at most `K`, every Boolean coordinate
+  lies in at most `4b(1 + dK)` clauses of the encoded formula;
 * `MedianEncoding.orderEnc_isMedianEmbedding`, `MedianEncoding.star_isMedianEmbedding`: the order
   encoding of a total order and the encoding of the star with three leaves are median embeddings;
 * `MedianEncoding.star_nonvacuous`: for the star, an unsatisfiable instance whose encoding is
   unsatisfiable as well, so `sat_iff` is not decided by a degenerate case;
 * `MedianEncoding.star_distance_nonvacuous`: for the same instance, the hypotheses of
-  `distance_bound` hold with `d = 2` and every block assignment violates a clause.
+  `distance_bound` hold with `d = 2` and every block assignment violates a clause;
+* `MedianEncoding.star_degree_nonvacuous`: for the same instance a coordinate lies in a clause,
+  and in at most `36`.
 -/
 
 namespace MedianEncoding
@@ -273,59 +278,146 @@ def InF {ι V D : Type*} {b : ℕ} (e : D → Fin b → Bool) (C : ι → Constr
     (cl : Clause V b) : Prop :=
   (∃ v, DomClause e v cl) ∨ ∃ a, GenClause e (C a) cl
 
+/-- The clause as an unordered object: the set of its at most two forbidden literal values. A
+clause and its mirror image give the same set. -/
+def unord {V : Type*} {b : ℕ} [DecidableEq V] (cl : Clause V b) : Finset ((V × Fin b) × Bool) :=
+  {(cl.1, cl.2.2.1), (cl.2.1, cl.2.2.2)}
+
 /-- A constraint violated by the decoded assignment can be blamed on a violated clause of `F_I`
-whose first coordinate lies in a block of its scope. -/
+both of whose coordinates lie in blocks of its scope. -/
 theorem blame_clause {ι V D : Type*} {b : ℕ} [NeZero b] {m : D → D → D → D}
     {e : D → Fin b → Bool} (he : IsMedianEmbedding m e) (d0 : D) (T : V → Fin b → Bool)
     (C : ι → Constraint V D) (hC : ∀ a, Closed m (C a).rel) (a : ι)
     (ha : ¬ SatC (decode e d0 T) (C a)) :
-    ∃ cl, InF e C cl ∧ ClViol T cl ∧ cl.1.1 ∈ Set.range (C a).scope := by
+    ∃ cl, InF e C cl ∧ ClViol T cl ∧ cl.1.1 ∈ Set.range (C a).scope ∧
+      cl.2.1.1 ∈ Set.range (C a).scope := by
   rcases violated_blame he d0 T (C a) (hC a) ha with ⟨i, hi⟩ | h
   · simp only [DomOK, TwoLocal, not_forall, not_exists, not_and] at hi
     obtain ⟨s, s', hss⟩ := hi
     refine ⟨(((C a).scope i, s), ((C a).scope i, s'), (T ((C a).scope i) s, T ((C a).scope i) s')),
-      Or.inl ⟨(C a).scope i, rfl, rfl, fun y hy => ?_⟩, rfl, ⟨i, rfl⟩⟩
+      Or.inl ⟨(C a).scope i, rfl, rfl, fun y hy => ?_⟩, rfl, ⟨i, rfl⟩, ⟨i, rfl⟩⟩
     simp only [Prod.mk.injEq] at hy
     exact hss (e y) ⟨y, rfl⟩ hy.1 hy.2
   · simp only [SatF, TwoLocal, not_forall, not_exists, not_and] at h
     obtain ⟨p, q, hpq⟩ := h
     refine ⟨(((C a).scope p.1, p.2), ((C a).scope q.1, q.2),
       (T ((C a).scope p.1) p.2, T ((C a).scope q.1) q.2)),
-      Or.inr ⟨a, p, q, rfl, rfl, fun u hu hy => ?_⟩, rfl, ⟨p.1, rfl⟩⟩
+      Or.inr ⟨a, p, q, rfl, rfl, fun u hu hy => ?_⟩, rfl, ⟨p.1, rfl⟩, ⟨q.1, rfl⟩⟩
     simp only [Prod.mk.injEq] at hy
     exact hpq u hu hy.1 hy.2
 
 open Classical in
 /-- Step 5 of Corollary 7: if every variable lies in the scope of at most `d` constraints, then
 the assignment decoded from any block assignment `T` violates at most `d` times as many
-constraints as `T` violates clauses of `F_I`. So `τ(I) ≤ d · τ(F_I)`. -/
+constraints as `T` violates clauses of `F_I`, a clause and its mirror image counted once. So
+`τ(I) ≤ d · τ(F_I)`. -/
 theorem distance_bound {ι V D : Type*} [Fintype ι] [Fintype V] [DecidableEq V] {b : ℕ} [NeZero b]
     {m : D → D → D → D} {e : D → Fin b → Bool} (he : IsMedianEmbedding m e) (d0 : D)
     (C : ι → Constraint V D) (hC : ∀ a, Closed m (C a).rel) (d : ℕ)
     (hdeg : ∀ v, (Finset.univ.filter fun a => v ∈ Set.range (C a).scope).card ≤ d)
     (T : V → Fin b → Bool) :
     (Finset.univ.filter fun a => ¬ SatC (decode e d0 T) (C a)).card ≤
-      d * (Finset.univ.filter fun cl : Clause V b => InF e C cl ∧ ClViol T cl).card := by
+      d * ((Finset.univ.filter fun cl : Clause V b => InF e C cl ∧ ClViol T cl).image unord).card := by
   have hex : ∀ a ∈ Finset.univ.filter (fun a => ¬ SatC (decode e d0 T) (C a)),
-      ∃ cl, InF e C cl ∧ ClViol T cl ∧ cl.1.1 ∈ Set.range (C a).scope :=
+      ∃ cl, InF e C cl ∧ ClViol T cl ∧ cl.1.1 ∈ Set.range (C a).scope ∧
+        cl.2.1.1 ∈ Set.range (C a).scope :=
     fun a ha => blame_clause he d0 T C hC a (Finset.mem_filter.mp ha).2
   let f : ι → Clause V b := fun a =>
-    if h : ∃ cl, InF e C cl ∧ ClViol T cl ∧ cl.1.1 ∈ Set.range (C a).scope then h.choose
+    if h : ∃ cl, InF e C cl ∧ ClViol T cl ∧ cl.1.1 ∈ Set.range (C a).scope ∧
+        cl.2.1.1 ∈ Set.range (C a).scope then h.choose
     else (((C a).scope 0, 0), ((C a).scope 0, 0), (false, false))
   have hf : ∀ a ∈ Finset.univ.filter (fun a => ¬ SatC (decode e d0 T) (C a)),
-      InF e C (f a) ∧ ClViol T (f a) ∧ (f a).1.1 ∈ Set.range (C a).scope := by
+      InF e C (f a) ∧ ClViol T (f a) ∧ (f a).1.1 ∈ Set.range (C a).scope ∧
+        (f a).2.1.1 ∈ Set.range (C a).scope := by
     intro a ha
     have h := hex a ha
     simp only [f, dif_pos h]
     exact h.choose_spec
-  refine Finset.card_le_mul_card_image_of_maps_to (f := f) (fun a ha => ?_) d (fun cl _ => ?_)
-  · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hf a ha).1, (hf a ha).2.1⟩
-  · calc _ ≤ (Finset.univ.filter fun a => cl.1.1 ∈ Set.range (C a).scope).card := by
+  refine Finset.card_le_mul_card_image_of_maps_to (f := fun a => unord (f a))
+    (fun a ha => ?_) d (fun Q hQ => ?_)
+  · exact Finset.mem_image.mpr
+      ⟨f a, Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hf a ha).1, (hf a ha).2.1⟩, rfl⟩
+  · obtain ⟨cl0, -, rfl⟩ := Finset.mem_image.mp hQ
+    calc _ ≤ (Finset.univ.filter fun a => cl0.1.1 ∈ Set.range (C a).scope).card := by
           apply Finset.card_le_card
           intro a ha
-          obtain ⟨ha1, rfl⟩ := Finset.mem_filter.mp ha
-          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (hf a ha1).2.2⟩
+          obtain ⟨ha1, hq⟩ := Finset.mem_filter.mp ha
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+          have hmem : (cl0.1, cl0.2.2.1) ∈ unord (f a) := by
+            rw [hq]; simp [unord]
+          simp only [unord, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hmem
+          rcases hmem with ⟨h1, -⟩ | ⟨h1, -⟩
+          · rw [h1]; exact (hf a ha1).2.2.1
+          · rw [h1]; exact (hf a ha1).2.2.2
       _ ≤ d := hdeg _
+
+open Classical in
+/-- The degree bound of step 3: if every variable lies in the scope of at most `d` constraints
+and every constraint has arity at most `K`, then every coordinate `x` of a block lies in at most
+`Δ′ = 4b(1 + dK)` clauses of `F_I`, a clause and its mirror image counted once. -/
+theorem degree_bound {ι V D : Type*} [Fintype ι] [Fintype V] [DecidableEq V] {b : ℕ}
+    (e : D → Fin b → Bool) (C : ι → Constraint V D) (d K : ℕ)
+    (hdeg : ∀ v, (Finset.univ.filter fun a => v ∈ Set.range (C a).scope).card ≤ d)
+    (hK : ∀ a, (C a).k + 1 ≤ K) (x : V × Fin b) :
+    ((((Finset.univ.filter fun cl : Clause V b => InF e C cl).image unord).filter
+        fun Q => ∃ β, (x, β) ∈ Q).card) ≤ 4 * b * (1 + d * K) := by
+  let Af := Finset.univ.filter fun a => x.1 ∈ Set.range (C a).scope
+  let Ys : Finset (V × Fin b) := (Finset.univ.filter fun y : V × Fin b => y.1 = x.1) ∪
+    Af.biUnion fun a =>
+      (Finset.univ : Finset (Fin ((C a).k + 1) × Fin b)).image fun p => ((C a).scope p.1, p.2)
+  have hYs : Ys.card ≤ b + d * (K * b) := by
+    refine (Finset.card_union_le _ _).trans (add_le_add ?_ ?_)
+    · calc (Finset.univ.filter fun y : V × Fin b => y.1 = x.1).card
+            ≤ (Finset.univ.image fun s : Fin b => (x.1, s)).card := by
+              apply Finset.card_le_card
+              intro y hy
+              refine Finset.mem_image.mpr ⟨y.2, Finset.mem_univ _, ?_⟩
+              rw [(Finset.mem_filter.mp hy).2.symm]
+        _ ≤ b := Finset.card_image_le.trans (by simp)
+    · refine Finset.card_biUnion_le.trans ?_
+      calc ∑ a ∈ Af, ((Finset.univ : Finset (Fin ((C a).k + 1) × Fin b)).image
+              fun p => ((C a).scope p.1, p.2)).card
+            ≤ ∑ _a ∈ Af, K * b := Finset.sum_le_sum fun a _ =>
+              Finset.card_image_le.trans (by simpa using Nat.mul_le_mul_right b (hK a))
+        _ = Af.card * (K * b) := by rw [Finset.sum_const, smul_eq_mul]
+        _ ≤ d * (K * b) := Nat.mul_le_mul_right _ (hdeg x.1)
+  have hsub : (((Finset.univ.filter fun cl : Clause V b => InF e C cl).image unord).filter
+      fun Q => ∃ β, (x, β) ∈ Q) ⊆
+      (Ys ×ˢ (Finset.univ : Finset (Bool × Bool))).image fun w => unord (x, w.1, w.2) := by
+    intro Q hQ
+    obtain ⟨hQ1, β, hβ⟩ := Finset.mem_filter.mp hQ
+    obtain ⟨cl, hcl, rfl⟩ := Finset.mem_image.mp hQ1
+    have hF := (Finset.mem_filter.mp hcl).2
+    have hy : ∀ y, (y = cl.2.1 ∧ x = cl.1 ∨ y = cl.1 ∧ x = cl.2.1) → y ∈ Ys := by
+      intro y hyx
+      rcases hF with ⟨v, h1, h2, -⟩ | ⟨a, p, q, h1, h2, -⟩
+      · apply Finset.mem_union_left
+        refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+        rcases hyx with ⟨hy1, hx1⟩ | ⟨hy1, hx1⟩ <;> rw [hy1, hx1, h1, h2]
+      · apply Finset.mem_union_right
+        have ha : a ∈ Af := by
+          refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+          rcases hyx with ⟨-, hx1⟩ | ⟨-, hx1⟩
+          · exact ⟨p.1, by rw [hx1, h1]⟩
+          · exact ⟨q.1, by rw [hx1, h2]⟩
+        refine Finset.mem_biUnion.mpr ⟨a, ha, Finset.mem_image.mpr ?_⟩
+        rcases hyx with ⟨hy1, -⟩ | ⟨hy1, -⟩
+        · exact ⟨q, Finset.mem_univ _, by rw [hy1, h2]⟩
+        · exact ⟨p, Finset.mem_univ _, by rw [hy1, h1]⟩
+    simp only [unord, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq] at hβ
+    rcases hβ with ⟨hx, -⟩ | ⟨hx, -⟩
+    · refine Finset.mem_image.mpr ⟨(cl.2.1, cl.2.2),
+        Finset.mem_product.mpr ⟨hy _ (Or.inl ⟨rfl, hx⟩), Finset.mem_univ _⟩, ?_⟩
+      simp only [unord, hx]
+    · refine Finset.mem_image.mpr ⟨(cl.1, (cl.2.2.2, cl.2.2.1)),
+        Finset.mem_product.mpr ⟨hy _ (Or.inr ⟨rfl, hx⟩), Finset.mem_univ _⟩, ?_⟩
+      simp only [unord, hx]
+      exact Finset.pair_comm _ _
+  calc _ ≤ _ := Finset.card_le_card hsub
+    _ ≤ (Ys ×ˢ (Finset.univ : Finset (Bool × Bool))).card := Finset.card_image_le
+    _ = Ys.card * 4 := by simp [Finset.card_product]
+    _ ≤ (b + d * (K * b)) * 4 := Nat.mul_le_mul_right _ hYs
+    _ = 4 * b * (1 + d * K) := by ring
 
 /-- The two constraints of `star_nonvacuous`, indexed by `Fin 2`. -/
 def starI : Fin 2 → Constraint Unit (Fin 4)
@@ -349,7 +441,8 @@ open Classical in
 there every block assignment violates at least one clause of `F_I`, since every assignment of
 the instance violates a constraint. -/
 theorem star_distance_nonvacuous (T : Unit → Fin 3 → Bool) :
-    1 ≤ (Finset.univ.filter fun cl : Clause Unit 3 => InF starEnc starI cl ∧ ClViol T cl).card := by
+    1 ≤ ((Finset.univ.filter fun cl : Clause Unit 3 => InF starEnc starI cl ∧ ClViol T cl).image
+      unord).card := by
   have hb := distance_bound star_isMedianEmbedding 0 starI starI_closed 2
     (fun v => (Finset.card_filter_le _ _).trans (by simp)) T
   have hpos : 0 < (Finset.univ.filter fun a => ¬ SatC (decode starEnc 0 T) (starI a)).card := by
@@ -361,5 +454,20 @@ theorem star_distance_nonvacuous (T : Unit → Fin 3 → Bool) :
       exact absurd h2 (by decide)
     · exact ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun h => h0 h⟩⟩
   omega
+
+open Classical in
+/-- Non-vacuity of `degree_bound`: for the star instance, with `d = 2` and `K = 1`, the coordinate
+`((), 0)` lies in a clause of `F_I` (the domain clause that forbids the first two bits both being
+true), and in at most `36` of them. -/
+theorem star_degree_nonvacuous :
+    1 ≤ (((Finset.univ.filter fun cl : Clause Unit 3 => InF starEnc starI cl).image unord).filter
+        fun Q => ∃ β, (((), (0 : Fin 3)), β) ∈ Q).card ∧
+      (((Finset.univ.filter fun cl : Clause Unit 3 => InF starEnc starI cl).image unord).filter
+        fun Q => ∃ β, (((), (0 : Fin 3)), β) ∈ Q).card ≤ 36 := by
+  refine ⟨Finset.card_pos.mpr ⟨unord (((), 0), ((), 1), (true, true)), ?_⟩,
+    degree_bound starEnc starI 2 1 (fun v => (Finset.card_filter_le _ _).trans (by simp))
+      (fun a => by fin_cases a <;> rfl) _⟩
+  refine Finset.mem_filter.mpr ⟨Finset.mem_image.mpr ⟨_, Finset.mem_filter.mpr
+    ⟨Finset.mem_univ _, Or.inl ⟨(), rfl, rfl, by decide⟩⟩, rfl⟩, true, by simp [unord]⟩
 
 end MedianEncoding

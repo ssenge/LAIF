@@ -12,3 +12,5 @@ import MedianEncoding
 #print axioms MedianEncoding.distance_bound
 #print axioms MedianEncoding.blame_clause
 #print axioms MedianEncoding.star_distance_nonvacuous
+#print axioms MedianEncoding.degree_bound
+#print axioms MedianEncoding.star_degree_nonvacuous
