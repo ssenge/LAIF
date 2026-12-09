@@ -165,7 +165,7 @@ Results are in `sim/diameter/REPORT.md`. `diam.py` builds real region bags and c
 
 ## 8. Open
 
-- Õ(D) or a lower bound. Some faces have Ω(k²) patterns [4], so by counting patterns alone this token scheme cannot go below D² words in a bag; dominated tokens could still be dropped.
+- For n ≥ D², Õ(D²) is tight up to polylogarithmic factors: the exact diameter needs Ω(D²/log n) rounds there, see [`exact-diameter-lower-bound-planar-networks`](../../exact-diameter-lower-bound-planar-networks/). For n below D² the bound is Ω(n/log n).
 - Weighted graphs. Patterns are unbounded there.
 
 ## References
