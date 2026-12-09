@@ -6,7 +6,7 @@ Written 10 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | one-round best-arm identification with success probability 1/2 + Ω(1) | Ω(min{n^{4/3}, n/Δ + n log n/√Δ}) [1, Theorem 1]; O(n log n/Δ) [1, Lemma 6.1] | Ω(min{n^{2−η}, n log n/Δ}) for every fixed η > 0, hence Θ(n log n/Δ) for Δ ≥ n^{−1+η} | Claim; constants and degree scaling checked by script |
+| Thm 1 | one-round best-arm identification with success probability 1/2 + Ω(1) | Ω(min{n^{4/3}, n/Δ + n log n/√Δ}) [1, Theorem 1]; O(n log n/Δ) [1, Lemma 6.1] | Ω(min{n^{2−η}, n log n/Δ}) for every fixed η > 0, hence Θ(n log n/Δ) for Δ ≥ n^{−1+η} | Claim; constants and degree scaling checked by script; scalar and degree steps in Lean |
 
 The hard distribution of [1, Section B.2] is used unchanged: the best arm i* is uniform in [n] with p_{i*} = 1/2 + Δ, and every other arm has a mean drawn independently and uniformly from L = [1/4, 1/2], for 2 ln n/n ≤ Δ ≤ 1/4. On it Δ ≤ Δ_[2] ≤ 2Δ with probability at least 1 − 1/n² [1, Lemma B.5], so the bound holds with Δ_[2] in place of Δ. The bound answers the question of [1, Section 7] whether the square root of Δ in the one-round bound is needed: it is not.
 
@@ -51,6 +51,20 @@ The bound is tight: amplitude estimation of every arm with error Δ/3 and failur
 `sim/lp_degree.py` solves, for degrees D ∈ {20, 40, 60} and h ∈ {0.02, 0.04, 0.08}, the linear program for the smallest maximum M on A of a trigonometric polynomial of degree D with 0 ≤ T ≤ 1 on a grid of the circle and T(π/4 + h) ≥ 0.9. It asserts the inequality of Lemma 3 with c₀ = 0.074, and prints log(1/M)/(Dh), which stays between 0.68 and 1.32.
 
 `sim/not_poly_in_p.py` checks the example of Section 1.
+
+## Lean
+
+`lean/BestArmOne` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the scalar steps and the degree step. `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+
+- `output_prob_mem`: for a circuit given as a product of matrix-valued functions of the angle, in which the query steps have entries in `TP 1` and the other steps have constant entries, the probability of any set of outcomes lies in `TP (2q)`, where q is the number of query steps and `TP d` is the span of θ ↦ exp(ikθ), |k| ≤ d (Section 1). It rests on `TP_mul` (degrees add), `conj_mem`, `normSq_mem` and `circuit_entries`. `rotation_entries` shows that R_y(2θ) is a query step, through `cos_mem` and `sin_mem`.
+- `integral_mem`: averaging over the other arms, with integrable coefficients, keeps the degree.
+- `good_arms`: the counting of Lemma 1 with success probability 0.98 and at least 0.7n good arms.
+- `sin_two_mul_ge` and `avg_to_integral`: sin 2θ ≥ √3/2 on A and the resulting bound 3/n on the integral over A; `pointwise_bound` and `twelve_div_arc`: the case analysis of Lemma 2 and 12/(λn) ≤ 46/n.
+- `offset_bounds`: Δ ≤ arcsin(2Δ)/2 ≤ 1.05 Δ for 0 ≤ Δ ≤ 1/4, through `le_arcsin_self` and `arcsin_le_pi_div_three_mul`.
+- `degree_of_key` and `log_inv_bound`: the arithmetic of the proof of Theorem 1.
+- Non-vacuity: `one_query_example` shows that the probability 1/2 + sin θ cos θ of Section 1 lies in `TP 2` but not in `TP 0`, using `TP_zero_const` (degree 0 means constant); `good_arms_content`, `pointwise_bound_content` and `offset_content` show that the hypotheses of the scalar lemmas can hold and that the offset bound is attained at Δ = 1/4 with value π/12.
+
+Not formalized: the inequality of Bernstein for trigonometric polynomials, which is classical and enters Lemma 2 as a stated step, and Lemma 3, whose proof uses the two-constant theorem and the sub-mean value property of subharmonic functions.
 
 ## Use of AI
 
