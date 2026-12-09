@@ -1,0 +1,2 @@
+'PlanRegret.regret_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanRegret.regret_bounds_content' depends on axioms: [propext, Classical.choice, Quot.sound]
