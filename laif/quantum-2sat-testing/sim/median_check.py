@@ -7,8 +7,8 @@ For a total order 0 < 1 < ... < q-1 on D, the order encoding is e(x) = ([x >= 1]
     coordinates is exactly e(R).
 (c) The examples of the text are closed under the median: the two-fan relations
     {(a, b) in A x B : a = a0 or b = b0}, and x_u - x_v <= c.
-(d) Distance: on random instances, decoding any assignment of the encoded formula gives an assignment of the
-    instance with at most d times as many violated constraints as violated clauses.
+(d) Distance: on 60 random instances with 5 variables, q = 3, arity 2 and 3 and repeated variables, the exact
+    distances satisfy tau(I) <= d * tau(F_I), and I is satisfiable if and only if F_I is.
 """
 import itertools
 import random
@@ -73,44 +73,38 @@ def check_c():
             assert not R or closure(R, 2) == R
 
 
-def check_d(trials=200):
+def check_d(trials=60):
+    """Exact distances: tau(I) <= d * tau(F_I) on small random instances with arity 2 and 3 and repeated variables."""
     worst = 0.0
     for _ in range(trials):
-        q, n, d = 3, 8, 3
-        rels = []
-        for _ in range(3):
-            T = [tuple(rng.randrange(q) for _ in range(2)) for _ in range(2)]
-            rels.append(closure(T, 2))
-        cons = []
-        deg = [0] * n
-        for _ in range(n):
-            u, v = rng.sample(range(n), 2)
-            if deg[u] < d and deg[v] < d:
-                cons.append((rng.choice(rels), (u, v)))
-                deg[u] += 1
-                deg[v] += 1
-        # encoded clauses: chain clauses per variable, and the implied 2-clauses of each constraint
-        clause_set = {}
+        q, n, d = 3, 5, 3
+        cons, deg = [], [0] * n
+        for _ in range(3 * n):
+            k = rng.choice([2, 2, 3])
+            scope = tuple(rng.choice(range(n)) for _ in range(k))
+            if all(deg[v] < d for v in set(scope)):
+                T = [tuple(rng.randrange(q) for _ in range(k)) for _ in range(rng.randint(1, 3))]
+                cons.append((closure(T, k), scope))
+                for v in set(scope):
+                    deg[v] += 1
+        clauses = set()
         for v in range(n):
             for a in range(q - 2):
-                clause_set.setdefault((('t', v, a + 1), ('t', v, a), frozenset({(0, 0), (0, 1), (1, 1)})), set())
-        for idx, (R, (u, v)) in enumerate(cons):
-            ER = {enc(r[0], q) + enc(r[1], q) for r in R}
-            names = [('t', u, a) for a in range(q - 1)] + [('t', v, a) for a in range(q - 1)]
-            for i, j, allowed in clauses_of(ER, 2 * (q - 1)):
+                clauses.add(((v, a + 1), (v, a), frozenset({(0, 0), (0, 1), (1, 1)})))
+        for R, scope in cons:
+            ER = {sum((enc(x, q) for x in r), ()) for r in R}
+            names = [(v, a) for v in scope for a in range(q - 1)]
+            for i, j, allowed in clauses_of(ER, len(names)):
                 if len(allowed) < 4:
-                    clause_set.setdefault((names[i], names[j], frozenset(allowed)), set()).add(idx)
-        for _ in range(20):
-            t = {('t', v, a): rng.randrange(2) for v in range(n) for a in range(q - 1)}
-            viol = [c for c in clause_set if (t[c[0]], t[c[1]]) not in c[2]]
-            x = []
-            for v in range(n):
-                blk = [t[('t', v, a)] for a in range(q - 1)]
-                x.append(sum(blk) if all(blk[a] >= blk[a + 1] for a in range(q - 2)) else 0)
-            bad = sum(1 for R, (u, v) in cons if (x[u], x[v]) not in R)
-            assert bad <= d * len(viol)
-            if viol:
-                worst = max(worst, bad / len(viol))
+                    clauses.add((names[i], names[j], frozenset(allowed)))
+        tau_I = min(sum(1 for R, sc in cons if tuple(x[v] for v in sc) not in R)
+                    for x in itertools.product(range(q), repeat=n))
+        keys = [(v, a) for v in range(n) for a in range(q - 1)]
+        tau_F = min(sum(1 for c in clauses if (t[c[0]], t[c[1]]) not in c[2])
+                    for t in (dict(zip(keys, bits)) for bits in itertools.product((0, 1), repeat=len(keys))))
+        assert tau_I <= d * tau_F and (tau_I == 0) == (tau_F == 0), (tau_I, tau_F)
+        if tau_F:
+            worst = max(worst, tau_I / tau_F)
     return worst
 
 
@@ -122,7 +116,7 @@ def main():
     print(f"(b) {check_b()} random median-closed relations: the implied 2-clauses define exactly e(R)")
     check_c()
     print("(c) two-fan relations and x - y <= c are median-closed for q <= 5")
-    print(f"(d) violated constraints <= d * violated clauses on random instances (largest ratio {check_d():.2f})")
+    print(f"(d) exact distances: tau(I) <= d * tau(F_I) and equal satisfiability (largest ratio {check_d():.2f})")
 
 
 if __name__ == "__main__":
