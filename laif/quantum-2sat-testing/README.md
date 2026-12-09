@@ -176,11 +176,18 @@ The order encoding is standard, and that Boolean relations closed under majority
   - Exact enumeration over the hidden permutations gives uniform labels on a path (p = 2, 3) and a star (p = 2), and on two parallel edges, which close no cycle of nodes and variable copies, and a non-uniform law on a 4-cycle that closes a cycle of nodes and variable copies.
   - On 300 random nodes with p ≤ 3, the probability over twists that all p constraints hold is at most the probability that one constraint holds at independent uniform coordinates, by exact enumeration.
 
-**Not formalized:** Lemma T′, Theorems 1, 2, 4 and 6 and Corollaries 3, 5 and 7 are Claims. The following are used as stated there:
+**Lean.** [lean/MedianEncoding.lean](lean/MedianEncoding.lean) (Lean 4.36.0-rc1, Mathlib d875a8d; [lean/axioms.txt](lean/axioms.txt) shows only propext, Classical.choice and Quot.sound) proves the encoding steps of Corollary 7, in its median-algebra form, for every median embedding e:
+- a relation closed under a majority operation contains every tuple whose projections to at most two coordinates lie in its projections (`twoLocal_mem`, the majority case of [16]);
+- e maps relations closed under the median, and D itself, to relations closed under majority (`encode_closed`, `range_closed`);
+- an instance is satisfiable if and only if F_I is (`sat_iff`);
+- a constraint violated by the decoded assignment has a violated domain clause in its scope or a violated generated clause (`violated_blame`, the local part of step 5).
+
+The order encoding and the encoding of the star with three leaves are median embeddings (`orderEnc_isMedianEmbedding`, `star_isMedianEmbedding`). `star_nonvacuous` shows that the statements have content: it gives two constraints, each closed under the median of the star and satisfiable on its own, whose instance and encoded instance are both unsatisfiable. The counting of step 5, the degree bound and the testers are not in Lean.
+
+**Not formalized:** Lemma T′, Theorems 1, 2, 4 and 6 and Corollaries 3, 5 and 7 (apart from the Lean part above) are Claims. The following are used as stated there:
 - Theorems 3.2, 4.1 and 5.1, Lemmas 6.1, 6.2 and 6.3, Section 6.4 and the parameter choices (38) to (44) of [1];
 - Theorems 3.1 and 3.2 of [2] and the lemmas behind them;
 - the search theorem of [5] and Lemma 2 of [7];
-- the theorem of [16] on relations closed under a majority operation;
 - the results of [8] listed under Scope, the reductions of [12, Appendix E], the bipartiteness tester of [4] and the polynomial method of [14].
 
 ## References

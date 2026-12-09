@@ -1,0 +1,11 @@
+import MedianEncoding
+
+#print axioms MedianEncoding.agree_on
+#print axioms MedianEncoding.twoLocal_mem
+#print axioms MedianEncoding.encode_closed
+#print axioms MedianEncoding.range_closed
+#print axioms MedianEncoding.violated_blame
+#print axioms MedianEncoding.sat_iff
+#print axioms MedianEncoding.orderEnc_isMedianEmbedding
+#print axioms MedianEncoding.star_isMedianEmbedding
+#print axioms MedianEncoding.star_nonvacuous
