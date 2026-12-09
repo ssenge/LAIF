@@ -18,3 +18,8 @@
 'MitigationExponent.collision_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MitigationExponent.avg_member_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MitigationExponent.hyp_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitigationExponent.ad_decomp_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitigationExponent.ad_decomp_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitigationExponent.ad_excited_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitigationExponent.ad_bounds_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MitigationExponent.ad_norm_gt' depends on axioms: [propext, Classical.choice, Quot.sound]

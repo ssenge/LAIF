@@ -174,6 +174,47 @@ theorem avg_member_le {x : ℝ} (hx : 2 ≤ x) :
     field_simp; ring
   rw [this]; exact div_nonneg (by linarith) hd.le
 
+
+/-! ### Amplitude damping (Proposition 6)
+
+The inverse of amplitude damping acts on Bloch coordinates by z ↦ (z − g)/(1 − g) and x ↦ x/√(1 − g). It equals
+(1/(1 − g)) times phase damping (z ↦ z, x ↦ √(1 − g) x) minus g/(1 − g) times the reset to |0⟩ (Bloch z = 1, x = 0). -/
+
+theorem ad_decomp_z {g : ℝ} (hg : g < 1) (z : ℝ) : 1 / (1 - g) * z - g / (1 - g) * 1 = (z - g) / (1 - g) := by
+  have : (1 - g) ≠ 0 := by linarith
+  field_simp
+
+theorem ad_decomp_x {g : ℝ} (h0 : 0 ≤ g) (hg : g < 1) (x : ℝ) :
+    1 / (1 - g) * (Real.sqrt (1 - g) * x) - g / (1 - g) * 0 = x / Real.sqrt (1 - g) := by
+  have hp : 0 < 1 - g := by linarith
+  have hs : 0 < Real.sqrt (1 - g) := Real.sqrt_pos.2 hp
+  have hsq : Real.sqrt (1 - g) * Real.sqrt (1 - g) = 1 - g := Real.mul_self_sqrt hp.le
+  calc 1 / (1 - g) * (Real.sqrt (1 - g) * x) - g / (1 - g) * 0 = Real.sqrt (1 - g) * x / (1 - g) := by ring
+    _ = Real.sqrt (1 - g) * x / (Real.sqrt (1 - g) * Real.sqrt (1 - g)) := by rw [hsq]
+    _ = x / Real.sqrt (1 - g) := mul_div_mul_left _ _ hs.ne'
+
+/-- The coefficient sum of the decomposition, and the trace norm of the inverse applied to |1⟩⟨1|,
+whose eigenvalues are 1/(1 − g) and −g/(1 − g). -/
+theorem ad_excited_norm {g : ℝ} (h0 : 0 ≤ g) (hg : g < 1) :
+    |1 / (1 - g)| + |-(g / (1 - g))| = (1 + g) / (1 - g) := by
+  have hp : 0 < 1 - g := by linarith
+  rw [abs_of_pos (by positivity), abs_neg, abs_of_nonneg (div_nonneg h0 hp.le)]
+  field_simp
+
+/-- The lower and upper bounds of Proposition 6 differ by the constant factor 1 + g. -/
+theorem ad_bounds_ratio {g : ℝ} (h0 : 0 ≤ g) (hg : g < 1) (n : ℕ) :
+    ((1 + g) / (1 - g)) ^ n / (1 + g) = ((1 + g) / (1 - g)) ^ n * (1 / (1 + g)) ∧
+    ((1 + g) / (1 - g)) ^ (n + 1) / (1 + g) = ((1 + g) / (1 - g)) ^ n / (1 - g) := by
+  have hp : (1 - g) ≠ 0 := by linarith
+  have hq : (1 + g) ≠ 0 := by linarith
+  refine ⟨by ring, ?_⟩
+  rw [pow_succ]; field_simp
+
+/-- Content: for g > 0 the trace norm (1 + g)/(1 − g) exceeds the Pauli scale 1/(1 − g). -/
+theorem ad_norm_gt {g : ℝ} (h0 : 0 < g) (hg : g < 1) : 1 / (1 - g) < (1 + g) / (1 - g) := by
+  have hp : 0 < 1 - g := by linarith
+  exact div_lt_div_of_pos_right (by linarith) hp
+
 /-- The hypotheses of the coefficient theorems are satisfiable. -/
 theorem hyp_satisfiable : (0 : ℝ) ≤ 1 / 10 ∧ (1 / 10 : ℝ) < 1 ∧ cX (1 - 1 / 10) < 0 :=
   ⟨by norm_num, by norm_num, cX_neg (by norm_num) (by norm_num)⟩

@@ -19,3 +19,8 @@ import MitigationExponent
 #print axioms MitigationExponent.collision_le
 #print axioms MitigationExponent.avg_member_le
 #print axioms MitigationExponent.hyp_satisfiable
+#print axioms MitigationExponent.ad_decomp_z
+#print axioms MitigationExponent.ad_decomp_x
+#print axioms MitigationExponent.ad_excited_norm
+#print axioms MitigationExponent.ad_bounds_ratio
+#print axioms MitigationExponent.ad_norm_gt
