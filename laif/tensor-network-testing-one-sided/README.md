@@ -1,0 +1,73 @@
+# Lower bounds for testing tree tensor network states with one-sided error
+
+9 December 2026
+
+**Problem.** Copies of an unknown pure state |ψ⟩ on the vertices of a tree G with n vertices are given. A tester must accept with probability 1 if |ψ⟩ is a tree tensor network state (TTNS) of bond dimension at most r on G, and reject with probability at least 1/3 if |ψ⟩ is ε-far from every such state in trace distance (one-sided error). Matrix product states (MPS) are the case where G is a path. The copy complexity is O(nr²/ε²) [1, 2]. For r ≥ 2 + log n, it was shown in [1] that Ω(nr²/(ε² log n)) copies are necessary with one-sided error, and for r ≥ C log n a lower bound of Ω(nr²/(ε² log²(nr))) holds even with two-sided error [5]. For constant r the best previous one-sided lower bound is Ω(√(nr) + r²) [3, as stated in 1], and [1] asks whether O(√n) copies could suffice.
+
+**Results.** Write m = n − 1 for the number of edges.
+
+| | Previous best bound | This folder |
+|---|---|---|
+| One-sided testing of TTNS(G, r), every r ≥ 2 | Ω(nr²/(ε² log n)) for r ≥ max(50, 1 + log(4m)) [1]; Ω(√(nr) + r²) for every r [3] | Ω(n^(1−1/r) r²/ε²) for every r ≥ 2 (Theorem 1) |
+| r ≥ log₂ n | Ω(nr²/(ε² log n)) [1]; Ω(nr²/(ε² log²(nr))) for r ≥ C log n, also two-sided [5]; O(nr²/ε²) [1] | Θ(nr²/ε²) (Corollary 2) |
+
+For every constant r ≥ 3 this exceeds √n, so O(√n) copies do not suffice for one-sided testing at bond dimension 3 or more. For r = 2 the bound is Ω(√n), which matches the √n copy complexity shown in [1] for products of bipartite states of Schmidt rank at most 2.
+
+**Status.** Claim. The scalar steps, including the bound on strictly decreasing sequences, are checked in Lean (`lean/`); `sim/` checks the rejection bound by exact enumeration and Monte Carlo.
+
+## Setting
+
+The hard instance is the one of [1, Section 4]. Every vertex v carries (C^d)^⊗deg(v) with d ≥ 2r − 1, one factor per incident edge. On every edge e the state is
+
+|φ⟩ = √(1 − δ) |1⟩|1⟩ + √(δ/(d − 1)) Σ_{j=2..d} |j⟩|j⟩,  δ = 4ε²/m,
+
+and φ_G is the tensor product of these edge states. For ε ∈ (0, 1/√6] the state φ_G is ε-far from TTNS(G, r) [1, Lemma 4.1 and Eq. (17)]. Every one-sided test with N copies accepts φ_G with probability at least Pr[LDS(x) ≤ r]^m [1, Lemma 4.2 and Eq. (19)], where x is a word of N independent letters drawn from p = (1 − δ, δ/(d − 1), ..., δ/(d − 1)) and LDS is the length of the longest strictly decreasing subsequence (weak Schur sampling and the rank test of [4]).
+
+## Proof
+
+**Lemma (edge rejection).** Pr[LDS(x) ≥ r + 1] ≤ C(N, r) δ^r / r! ≤ (Nδ)^r/(r!)².
+
+*Proof.* A strictly decreasing subsequence has distinct letters, so it contains the dominant letter 1 at most once. If LDS(x) ≥ r + 1, some r positions carry letters from {2, ..., d} in strictly decreasing order. For a fixed set of r positions this has probability C(d − 1, r)(δ/(d − 1))^r ≤ δ^r/r!: the letters at the r positions are independent, each tail letter has probability δ/(d − 1), and an r-set of distinct tail letters can be placed in decreasing order in one way. A union bound over the C(N, r) position sets and C(N, r) ≤ N^r/r! finish the proof.
+
+**Theorem 1.** Let r ≥ 2, ε ∈ (0, 1/√6] and N ≤ m^(1−1/r) r²/(8e²ε²). Then every one-sided test with N copies accepts φ_G with probability at least 3/4. Hence one-sided testing of TTNS(G, r) needs more than m^(1−1/r) r²/(8e²ε²) copies.
+
+*Proof.* Put μ = Nδ = 4ε²N/m. The condition on N gives μ ≤ (r/e)² m^(−1/r)/2, so μ^r ≤ (r/e)^(2r)/(2^r m) ≤ (r!)²/(4m), using r! ≥ (r/e)^r and 2^r ≥ 4. By the lemma each edge rejects with probability q ≤ μ^r/(r!)² ≤ 1/(4m). So the acceptance probability is at least (1 − q)^m ≥ 1 − mq ≥ 3/4. A test that accepts φ_G with probability at least 3/4 rejects it with probability at most 1/4, which is below the required 1/3.
+
+**Corollary 2.** For r ≥ log₂ m one has m^(−1/r) ≥ 1/2, so Theorem 1 gives a lower bound of m r²/(16e²ε²) = Ω(nr²/ε²) copies. Together with the O(nr²/ε²) upper bound of [1], the one-sided copy complexity of testing TTNS(G, r) is Θ(nr²/ε²) for r ≥ log₂ n.
+
+The lower bound in [1] bounds, by a Chernoff estimate and a union bound over the edges, the number of tail letters at the worst edge, which is of order log m; this is why it needs r ≥ 1 + log(4m). The lemma above bounds the expected number C(N, r)δ^r of tail r-sets directly, which removes both the condition and the log n factor.
+
+## Scope
+
+- The hard instance needs local dimension at least (2r − 1)^deg(v) at vertex v, as in [1] and the earlier MPS lower bounds [1, 2, 3]. For MPS this is (2r − 1)² at inner sites; the end sites can be padded to the same dimension. MPS with fixed small physical dimension, for example qubits, are not covered.
+- For constant r the bound is n^(1−1/r); whether one-sided testing at constant r needs a number of copies linear in n stays open. At r = 2 the product instance cannot give more than √n [1].
+- Only one-sided error is treated. With two-sided error the lower bound of [5] applies for r ≥ C log n, and for constant r the best two-sided bound stays Ω((√(nr) + r)/ε²) [3].
+
+## Lean
+
+`lean/TTNSTest/Basic.lean` (Lean 4 with Mathlib; build with `lake build TTNSTest`):
+
+- `T_le`: for letter weights q ≥ 0, the total weight of strictly decreasing sequences of length r with letters below a is at most (Σ_{b<a} q_b)^r/r!. With q the tail weights this is the bound δ^r/r! for a fixed set of positions. Non-vacuity: `T_example` evaluates a case with three decreasing pairs against the bound 9/2.
+- `edge_le`: C(N, r)δ^r/r! ≤ (Nδ)^r/(r!)².
+- `pow_div_exp_le_factorial`: (r/e)^r ≤ r!.
+- `lower_bound`: for m ≥ 1, r ≥ 2, ε > 0 and N ≤ m^(1−1/r) r²/(8e²ε²), (1 − C(N, r)(4ε²/m)^r/r!)^m ≥ 3/4. Non-vacuity: `lower_bound_sat` shows the hypotheses hold with N = 100, and `lower_bound_content` shows that the conclusion fails for larger N.
+
+`lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: the reduction to the rank test on each edge and the distance of φ_G (taken from [1]), the union bound over position sets and the independence of the letters.
+
+## Simulations
+
+`sim/edge_bound.py` (Python 3, no arguments) checks Pr[LDS ≥ r] ≤ C(L, r)/r! for uniform words by exact enumeration (alphabet up to 5, length up to 7), the edge rejection bound by exact enumeration over the number of tail letters (largest ratio to the bound 0.64), and a Monte Carlo estimate with the dominant letter kept, for d up to 9 and r up to 4.
+
+## References
+
+1. B. Lovitz, A. Lowe. Nearly tight bounds for testing tree tensor network states. IEEE Transactions on Information Theory 72(5):3074-3097, 2026. arXiv:2410.21417.
+2. M. Soleimanifar, J. Wright. Testing matrix product states. SODA 2022, pages 1679-1701. arXiv:2201.01824.
+3. K. Chen, Q. Wang, Z. Zhang. Local test for unitarily invariant properties of bipartite quantum states. IEEE Transactions on Information Theory, 2026. arXiv:2404.04599.
+4. R. O'Donnell, J. Wright. Quantum spectrum testing. Commun. Math. Phys. 387 (2021). arXiv:1501.05028.
+5. Q. Wang. A unified complexity framework for quantum property testing. arXiv:2608.02600.
+
+## Use of AI
+
+The results, proofs and scripts in this folder were produced with Claude Opus 5.5 (Anthropic) and checked with machine and AI checks.

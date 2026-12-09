@@ -1,0 +1,8 @@
+'TTNSTest.tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.T_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.T_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.edge_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.pow_div_exp_le_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.lower_bound_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TTNSTest.lower_bound_content' depends on axioms: [propext, Classical.choice, Quot.sound]
