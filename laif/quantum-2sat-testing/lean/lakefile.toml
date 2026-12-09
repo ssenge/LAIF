@@ -1,5 +1,5 @@
 name = "MedianEncoding"
-defaultTargets = ["MedianEncoding"]
+defaultTargets = ["MedianEncoding", "TwoSatTester"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 
 [[lean_lib]]
 name = "MedianEncoding"
+
+[[lean_lib]]
+name = "TwoSatTester"
