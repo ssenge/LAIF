@@ -1,0 +1,10 @@
+name = "MPSTomo"
+defaultTargets = ["MPSTomo"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "MPSTomo"

@@ -1,0 +1,7 @@
+'MPSTomo.block_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MPSTomo.block_loss_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MPSTomo.prod_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MPSTomo.union_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MPSTomo.union_commuting_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MPSTomo.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MPSTomo.telescope_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
