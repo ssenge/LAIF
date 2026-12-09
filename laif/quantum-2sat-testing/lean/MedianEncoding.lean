@@ -7,7 +7,7 @@ A ternary operation `m` on a domain `D` with an injective map `e : D → (Fin b 
 `e (m x y z)` is the coordinatewise majority of `e x`, `e y` and `e z` (a median embedding) turns
 every relation closed under `m` into a Boolean relation closed under majority. Such a relation is
 the set of tuples all of whose projections to at most two coordinates lie in the projections of the
-relation (the majority case of the theorem of Baker and Pixley, proved here), so it is defined by
+relation (the majority case of a classical theorem on relations with a near-unanimity polymorphism, proved here), so it is defined by
 clauses with at most two literals. On the level of instances this gives:
 
 * `MedianEncoding.encode_closed`: the encoded relation is closed under majority;
@@ -84,7 +84,7 @@ theorem agree_on {α ι : Type*} [DecidableEq ι] {m : α → α → α → α} 
       exact ⟨r, hr, fun x hx => by rcases hij x hx with rfl | rfl <;> assumption⟩
 
 /-- A relation closed under a majority operation contains every tuple that is two-local in it
-(the majority case of the theorem of Baker and Pixley). -/
+(the majority case of a classical theorem on relations with a near-unanimity polymorphism). -/
 theorem twoLocal_mem {α ι : Type*} [Fintype ι] [Nonempty ι] {m : α → α → α → α}
     (hm : IsMajority m) {R : Set (ι → α)} (hR : Closed m R) {t : ι → α} (ht : TwoLocal R t) :
     t ∈ R := by
