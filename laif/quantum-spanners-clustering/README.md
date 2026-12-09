@@ -8,7 +8,7 @@ Written 8 Dec 2026.
 |---|---|---|---|---|
 | Thm 1 | (2k − 1)-spanner with O(k n^{1+1/k}) edges in expectation | Õ(k n^{1/k} √(mn)) time [1, Theorem 13]; O(km) classically [2] | Õ(k n^{1/(2k)} √(mn)) expected time | Claim; checked by script; counting steps in Lean |
 | Cor 2 | 3-spanner (k = 2) | Õ(n √m) time [1] | Õ(n^{3/4} √m) expected time | Claim |
-| Thm 3 | Lower bound for any (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | to our knowledge only output-size arguments; Ω(n^{5/4}) for stretch 7 and 8 in the general graph model [3] | Ω(min{m, √(m n^{1+1/k})}) queries | Claim; checked by script |
+| Thm 3 | Lower bound for any (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | to our knowledge only output-size arguments; Ω(n^{5/4}) for stretch 7 and 8 in the general graph model [3] | Ω(min{m, √(m n^{1+1/k})}) queries | Claim; checked by script; steps in Lean |
 | Cor 4 | (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | Õ(k n^{1/k} √(mn)) [1]; O(km) [2] | Θ̃(min{m, √(m n^{1+1/k})}) queries and time; 3-spanners Θ̃(min{m, n^{3/4} √m}) | Claim |
 
 Theorem 1 gains a factor n^{1/(2k)} over [1] for every constant k, and it is polynomially below the classical O(km) whenever m ≥ n^{1+1/k+ε}. For k of order log n, the setting of the sparsification algorithm of [1], both bounds are Õ(√(mn)). For k = 2, 3 and 5, Theorem 3 shows that Theorem 1 is optimal up to polylogarithmic factors whenever n^{1+1/k} ≤ m ≤ n²/C, and that the better of Theorem 1 and reading all lists is optimal whenever n ≤ m ≤ n²/C (Corollary 4). Its hard graphs hide each edge of a graph of large girth in one of s positions and use the two weights 1 and 2k; for unweighted graphs, Ω(n^{5/4}) queries are needed for stretch 7 and 8 in the general graph model [3].
@@ -86,10 +86,15 @@ Let t = ⌈K/2⌉, let X be the inputs with exactly t entries different from ⊥
 - `sum_sqrt_le`: (Σ_v √(d(v)))² ≤ n Σ_v d(v), the Cauchy-Schwarz step.
 - `doubling_sum`: if x_{j+1}² = 2 x_j² and all x_j ≥ 0, then Σ_{j ≤ J} x_j ≤ 4 x_J, the geometric sum of the doubling in Lemma 2.
 - Non-vacuity: `geom_content` shows that `geom_le_inv` holds with equality for p = 1.
+- `light_of_sum_le`: a list of weights in {1, 2k} with sum at most 2k − 1 has only weights 1, the first step of the forced edges in Theorem 3.
+- `forced_edge`: if P has girth above 2k and uv is an edge of P, there is no other path from v to u in P of length at most 2k − 1, the second step.
+- `adv_prod`: K² ≤ 4t(K − t + 1) for t = ⌈K/2⌉, so the adversary bound in Theorem 3 is at least K√s/2.
+- `slots_ge`: m ≤ 4K⌊m/(2K)⌋ for m ≥ 2K ≥ 2, the bound s ≥ m/(4K).
+- Non-vacuity: `forced_edge_hyp` shows that the hypotheses of `forced_edge` hold for the edge of the complete graph on two vertices and k = 1.
 
-`lean/axioms.txt` lists the axioms of all four theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/axioms.txt` lists the axioms of all nine theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Not formalized:** Lemmas 1 and 2, Theorem 1 and Corollary 2 apart from the steps above, Theorem 3 and Corollary 4; the clustering algorithm and its analysis [2], minimum finding [5] and the search for smallest values of different type [4] are cited, as are the adversary bound [6] and the generalized polygons [7].
+**Not formalized:** Lemmas 1 and 2, Theorems 1 and 3 and Corollaries 2 and 4 apart from the steps above; the clustering algorithm and its analysis [2], minimum finding [5] and the search for smallest values of different type [4] are cited, as are the adversary bound [6] and the generalized polygons [7].
 
 ## Use of AI
 

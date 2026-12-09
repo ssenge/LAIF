@@ -2,3 +2,8 @@
 'QSpanner.geom_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QSpanner.sum_sqrt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QSpanner.doubling_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.light_of_sum_le' depends on axioms: [propext, Quot.sound]
+'QSpanner.forced_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.forced_edge_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.adv_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSpanner.slots_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
