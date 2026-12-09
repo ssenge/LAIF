@@ -1,7 +1,7 @@
 """Check of the hard instances for weighted (2k-1)-spanners, k = 2 (stretch 3).
 
 P: incidence graph of the projective plane PG(2, q) (girth 6), on the vertex set A. For every edge e = {u, v} of P and
-every slot j < s there are fillers w = w[e,j], w' = w'[e,j] in a separate set F, chosen greedily. Input y: for each e
+every slot j < s there are fillers w = w[e,j] in F1 and w' = w'[e,j] in F2, chosen greedily. Input y: for each e
 at most one j with y[e][j] = 1 (promise). Graph G(y): if y[e][j] = 0 the heavy edges u-w and v-w' (weight 2k), if
 y[e][j] = 1 the light edge u-v (weight 1) and the heavy edge w-w'. Every vertex has a fixed list of slots, and the
 content of a slot depends on a single bit of y. Asserts, for random y: G(y) is simple, all degrees are independent
@@ -21,19 +21,19 @@ def pg2(q):  # q prime
 
 def build(q, s, rng):
     nA, P = pg2(q)
-    nF = 2 * nA
+    nF = nA  # size of each of F1, F2
     usedA = [set() for _ in range(nA)]; ff = set(); slots = {}
     for e, (u, v) in enumerate(P):
         for j in range(s):
             for _ in range(10000):
-                w, w2 = rng.randrange(nF), rng.randrange(nF)
-                if w != w2 and w not in usedA[u] and w2 not in usedA[v] and frozenset((w, w2)) not in ff:
+                w, w2 = rng.randrange(nF), nF + rng.randrange(nF)
+                if w not in usedA[u] and w2 not in usedA[v] and frozenset((w, w2)) not in ff:
                     break
             else:
                 raise SystemExit("greedy failed")
             usedA[u].add(w); usedA[v].add(w2); ff.add(frozenset((w, w2)))
             slots[e, j] = (nA + w, nA + w2)
-    return nA, nF, P, slots
+    return nA, 2 * nF, P, slots
 
 
 def graph(nA, nF, P, slots, y, k):

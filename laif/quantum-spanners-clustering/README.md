@@ -8,10 +8,10 @@ Written 8 Dec 2026.
 |---|---|---|---|---|
 | Thm 1 | (2k − 1)-spanner with O(k n^{1+1/k}) edges in expectation | Õ(k n^{1/k} √(mn)) time [1, Theorem 13]; O(km) classically [2] | Õ(k n^{1/(2k)} √(mn)) expected time | Claim; checked by script; counting steps in Lean |
 | Cor 2 | 3-spanner (k = 2) | Õ(n √m) time [1] | Õ(n^{3/4} √m) expected time | Claim |
-| Thm 3 | Lower bound for any (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | Ω(min{m, n^{1+1/k}}) queries by output size | Ω(min{m, √(m n^{1+1/k})}) queries | Claim; checked by script |
+| Thm 3 | Lower bound for any (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | to our knowledge only output-size arguments; Ω(n^{5/4}) for stretch 7 and 8 in the general graph model [3] | Ω(min{m, √(m n^{1+1/k})}) queries | Claim; checked by script |
 | Cor 4 | (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | Õ(k n^{1/k} √(mn)) [1]; O(km) [2] | Θ̃(min{m, √(m n^{1+1/k})}) queries and time; 3-spanners Θ̃(min{m, n^{3/4} √m}) | Claim |
 
-Theorem 1 gains a factor n^{1/(2k)} over [1] for every constant k, and it is polynomially below the classical O(km) whenever m ≥ n^{1+1/k+ε}. For k of order log n, the setting of the sparsification algorithm of [1], both bounds are Õ(√(mn)). Theorem 3 shows that Theorem 1 is optimal up to polylogarithmic factors for k = 2, 3 and 5 whenever n ≤ m ≤ n²/C (Corollary 4). Its hard graphs hide each edge of a graph of large girth in one of s positions and use the two weights 1 and 2k; for unweighted graphs, Ω(n^{5/4}) queries are needed for stretch 7 and 8 in the general graph model [3].
+Theorem 1 gains a factor n^{1/(2k)} over [1] for every constant k, and it is polynomially below the classical O(km) whenever m ≥ n^{1+1/k+ε}. For k of order log n, the setting of the sparsification algorithm of [1], both bounds are Õ(√(mn)). For k = 2, 3 and 5, Theorem 3 shows that Theorem 1 is optimal up to polylogarithmic factors whenever n^{1+1/k} ≤ m ≤ n²/C, and that the better of Theorem 1 and reading all lists is optimal whenever n ≤ m ≤ n²/C (Corollary 4). Its hard graphs hide each edge of a graph of large girth in one of s positions and use the two weights 1 and 2k; for unweighted graphs, Ω(n^{5/4}) queries are needed for stretch 7 and 8 in the general graph model [3].
 
 ## 1. The clustering algorithm
 
@@ -52,7 +52,7 @@ Cutting a run off at four times its expected time and restarting it O(log n) tim
 
 ## 5. A lower bound
 
-For k ∈ {2, 3, 5} and a prime q, the incidence graph of a generalized (k + 1)-gon of order q (the projective plane, the generalized quadrangle W(q) and the split Cayley hexagon) is bipartite and (q + 1)-regular, has girth 2k + 2 and has N_q = 2(q^{k+1} − 1)/(q − 1) vertices [7]. Call its two sides points and lines.
+For k ∈ {2, 3, 5} and a prime q, the incidence graph of a generalized (k + 1)-gon of order q (the projective plane, the generalized quadrangle W(q) and the split Cayley hexagon) is bipartite and (q + 1)-regular, has girth 2k + 2 and has N_q = 2(q^{k+1} − 1)/(q − 1) vertices; for k = 2 this is the classical incidence graph of PG(2, q), and for k = 3 and 5 see [7]. Call its two sides points and lines.
 
 **Theorem 3.** Let k ∈ {2, 3, 5}. There is a constant C such that for all n ≥ C and 2 ≤ m ≤ n²/C, every quantum algorithm that outputs, with probability at least 2/3, a (2k − 1)-spanner of every weighted graph with n vertices and at most m edges makes Ω(min{m, √(m n^{1+1/k})}) queries.
 
@@ -76,7 +76,7 @@ Let t = ⌈K/2⌉, let X be the inputs with exactly t entries different from ⊥
 
 `sim/check.py` runs a simplified version of the clustering, without the deletions of earlier phases, on random graphs G(n, p) with 300 to 600 vertices and on the polarity graph of PG(2, 19) (381 vertices, no 4-cycles), with unit weights and with random weights, for k = 2 and 3. It asserts that every edge of G has stretch at most 2k − 1 in H, and it adds up the search cost of Lemma 2, Σ √(d(v)) + √(d(v)(a_v + 1)) over all vertices and phases. The ratio of this cost to k n^{1/(2k)} √(mn) lies between 1.0 and 1.6 on all 16 runs, and the ratio of |H| to k n^{1+1/k} lies between 0.25 and 0.6.
 
-`sim/lb_check.py` builds the graphs G(y) of Theorem 3 for k = 2 from the projective planes PG(2, q) with q = 2, 3 and 5 and s up to 4, with greedy fillers, for 30 random inputs. It asserts that G(y) is simple and symmetric, that the slot lists do not depend on y, that flipping one bit changes only the entries of its slot, that every edge of weight 1 has no other path of weight at most 3 between its ends, and that the number of edges of weight 1 is the number of entries of y different from ⊥. It also enumerates the relation of the adversary bound for small K, s and t and asserts the partner counts used in the proof.
+`sim/lb_check.py` builds the graphs G(y) of Theorem 3 for k = 2 from the projective planes PG(2, q) with q = 2, 3 and 5 and s up to 4, with fillers in F_1 and F_2 chosen by random trials under the three distinctness rules of the proof, for 30 random inputs. It asserts that G(y) is simple and symmetric, that the slot lists do not depend on y, that flipping one bit changes only the entries of its slot, that every edge of weight 1 has no other path of weight at most 3 between its ends, and that the number of edges of weight 1 is the number of entries of y different from ⊥. It also enumerates the relation of the adversary bound for small K, s and t and asserts the partner counts used in the proof.
 
 ## Lean
 
