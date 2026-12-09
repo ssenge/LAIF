@@ -6,7 +6,7 @@ Written 8 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Claim; checked by script |
+| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Claim; checked by script; counting steps in Lean |
 | Cor 2 | the same, with the promise that every class has two elements | Õ(N^{2/3} (1+K)^{2/3}), implied by [2] | Θ̃(N^{2/3} K^{1/3}) queries and time for 1 ≤ K ≤ N^{2/5} pairs, with the lower bound implied by [4, Theorem 12] | Claim |
 
 The algorithm of [1] reuses the state of a quantum walk after each collision it outputs, and its analysis uses that f is random. Corollary 2 gives the same bound for every function whose classes have two elements, and Theorem 1 extends it to all functions, by removing each class completely from the domain of the walk and by keeping the marked fraction of every walk bounded away from 1.
@@ -56,9 +56,26 @@ An algorithm for Corollary 2 that is correct with probability 2/3 therefore find
 
 `sim/lemma3_check.py` checks the per-class steps of Lemma 3 exactly with hypergeometric counts, for all sets of up to 120 elements, class sizes c ≥ 2 and 2 ≤ r ≤ N/2 (279,070 cases): E C(K, j) ≤ λ^j/j! for j = 3, 4, μ_c ≥ λ²/8, and P(K ≥ 2) ≥ μ_c/11 for λ ≤ 1 and ≥ 1/352 for λ > 1. For random class structures with up to 3,000 elements it computes the marked fraction exactly and asserts Σ_c μ_c ≤ 1/32 whenever the fraction is at most 2η.
 
+## Lean
+
+`lean/CollList` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting steps.
+
+- `pair_prob`: r²/(4P²) ≤ r(r − 1)/(P(P − 1)) for 2 ≤ r ≤ P, the lower bound on the probability q that a fixed pair lies in a random r-subset.
+- `second_moment`: min{1, x}/2 ≤ x/(1 + x) for x ≥ 0, the last step of Lemma 2.
+- `choose_two_sq`: C(k, 2)² = C(k, 2) + 6 C(k, 3) + 6 C(k, 4) for every k, the identity in Lemma 3.
+- `second_moment_class`: if 0 ≤ λ ≤ 1 and μ ≥ λ²/8, then μ + λ³ + λ⁴/4 ≤ 11 μ, the bound E Y² ≤ 11 μ_c of Lemma 3.
+- `sum_le_of_exp`: if 0 ≤ η ≤ 1/4 and 1 − 2η ≤ exp(−S), then S ≤ 4η, the bound Σ_c p_c ≤ 4η of Lemma 3.
+- `eta_constants`: 4η < 1/352 and 44η ≤ 1/32 for η = 1/1500, and 12/32 ≤ 3/8 ≤ 1/2, the constants of Lemma 3 and Theorem 1.
+- `inv_sqrt_step` and `reuse_sum`: Σ_{l ≤ k} l^{−1/2} ≤ 2√k, the sum over the chained searches in Theorem 1.
+- Non-vacuity: `second_moment_class_content` shows that the hypotheses of `second_moment_class` hold for λ = 1 and μ = 1/8, and that the factor 11 cannot be replaced by 10 there.
+
+`lean/axioms.txt` lists the axioms of all nine theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Not formalized:** Lemmas 2, 3 and 4, Theorem 1 and Corollary 2 apart from the steps above; negative association [5], the walk and its search iterate [1, 3], Grover search [6] and the lower bound [4, Theorem 12] are cited.
+
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used to develop the algorithm and proofs, to write the check scripts, and to draft the text.
+Claude Opus 5.5 (Anthropic) was used to develop the algorithm and proofs, to write the check scripts and the Lean file, and to draft the text.
 
 ## References
 
