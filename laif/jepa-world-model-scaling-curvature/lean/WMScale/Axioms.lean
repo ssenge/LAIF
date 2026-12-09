@@ -1,4 +1,5 @@
 import WMScale.Ceiling
+import WMScale.Horizon
 
 #print axioms WMScale.term_hasDerivAt
 #print axioms WMScale.powerSum_hasDerivAt
@@ -12,3 +13,9 @@ import WMScale.Ceiling
 #print axioms WMScale.ratio_strictMono
 #print axioms WMScale.powerSum_logConvex_content
 #print axioms WMScale.ratio_content
+#print axioms WMScale.horizonSum_closed
+#print axioms WMScale.horizonSum_ge
+#print axioms WMScale.horizonAvg_succ_le
+#print axioms WMScale.horizonAvg_antitone
+#print axioms WMScale.horizonAvg_lt
+#print axioms WMScale.horizonAvg_content

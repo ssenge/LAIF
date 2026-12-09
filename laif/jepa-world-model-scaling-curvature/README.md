@@ -1,4 +1,4 @@
-# Curvature of compute scaling laws for latent world models: sums of power laws against a loss ceiling
+# Curvature of compute scaling laws for latent world models: sums of power laws, a loss ceiling and the horizon
 
 2026-12-09
 
@@ -10,7 +10,9 @@ that the rollout error of a predictor that shrinks a persistent mode bends exact
 linear-Gaussian latent world, where SGD-trained predictors of width 1 to 48 reproduce the ranking of [1] and a
 four-parameter ceiling law with the same number of parameters extrapolates better still. This hints that the
 curvature in [1] may come from a loss ceiling, the error of the untrained predictor, rather than from returns that
-keep accelerating with compute.
+keep accelerating with compute. A mode model of the rollout horizon adds where the bend sits: for longer
+horizons it moves to larger compute when the slowest modes are the weakest, and to smaller compute when they are the
+strongest.
 
 ## Results
 
@@ -34,6 +36,33 @@ compute, y ∝ C^(−a), the squared rollout error has log-log slope −2a·(t w
 γ > 0. For an overshooting predictor ρ(1 + y) the elasticity of (1 + y)ᵗ − 1 is t vᵗ⁻¹ / Σ_{j<t} vʲ with
 v = 1 + y, strictly increasing in y, so the slope flattens instead. For long horizons, t → ∞ with x = t y fixed,
 g tends to 1 − e^(−x), and the squared error to the ceiling shape (1 − e^(−x))².
+
+**Proposition 3 (where the bend sits depends on the horizon).** Let latent mode i have variance vᵢ = i^(−b), b > 1,
+and persistence ρᵢ, and let the compute-optimal predictor capture the modes i ≤ i\* with i\* ∝ C^θ (gradient flow from
+a small initialization learns mode i after time of order 1/vᵢ and a width-K predictor holds at most K modes, so
+θ = 1/(b + 1)). A mode the predictor misses adds vᵢ h_H(ρᵢ) to the squared rollout error averaged over the steps
+1 to H, with
+
+    h_H(ρ) = (1/H) Σ_{s=1}^H ρ^(2s) = ρ²(1 − ρ^(2H)) / (H(1 − ρ²)),
+
+which does not increase with H. With ρ^(2s) ≈ e^(−2(1−ρ)s), h_H ≈ ψ(2(1 − ρ)H), ψ(u) = (1 − e^(−u))/u. If the slow modes
+are the weak ones, 1 − ρᵢ = k i^(−c) with 0 < c < b − 1, the substitution i = (2kH)^(1/c) x gives the scaling form
+
+    E_H(i*) ≈ (2kH)^((1−b)/c) Φ(i* / (2kH)^(1/c)),   Φ(y) = ∫_y^∞ x^(−b) ψ(x^(−c)) dx,
+
+with Φ(y) ~ y^(1+c−b)/(b − 1 − c) for small y and Φ(y) ~ y^(1−b)/(b − 1) for large y. The frontier slope in log-log
+coordinates therefore steepens from θ(1 + c − b) to θ(1 − b), and the bend sits at compute C_H ∝ H^((b+1)/c): later for
+longer horizons. If the slow modes are the strong ones, 1 − ρᵢ = k i^(c') with k i^(c') small, the same substitution
+puts the bend at i ∝ H^(−1/c'): earlier for longer horizons, with the slope steepening from θ(1 − b) to θ(1 − b − c').
+In both cases the bend has the sign γ > 0, and the direction in which it moves with the horizon tells which modes are
+slow.
+
+In the exact model (closed-form geometric sums, 40000 modes, b = 2.5, c = 1, horizons 4 to 256) the frontier slopes
+are −0.13 before the bend (theory −0.143) and −0.43 after it (theory −0.429), the bend moves by about 3.3 decades of
+compute per factor 4 in H (theory 3.5), and after rescaling the largest gap between the curves of neighbouring
+horizons falls from 0.19 to 0.15 to 0.13 in log10 units as H grows. The scaling form is asymptotic: modes that are
+only partly learned make the collapse inexact at finite H. With the slow modes strong (c' = 1) the bend moves to
+smaller compute as H grows, from about 10¹⁰ at H = 1 to about 10⁴ at H = 256.
 
 **Ceiling laws.** These give the four-parameter laws
 
@@ -84,6 +113,8 @@ here, the standard power law underestimates it.
 | Proposition 2: derivative, elasticity formula, monotonicity in y (shrunk and overshooting mode) | Lean (`shrink_hasDerivAt`, `shrink_elasticity`, `over_hasDerivAt`, `over_elasticity`, `ratio_inv`, `ratio_strictMono`) |
 | Long-horizon limit (1 − e^(−x))² | Claim (a standard limit) |
 | Fits to the published laws of [1] | numerical, `sim/ceiling_fit.py`; uses the fitted parameters of [1], not its data points |
+| Proposition 3: closed form of h_H and its decrease in H | Lean (`horizonSum_closed`, `horizonAvg_antitone`, `horizonAvg_lt`) |
+| Proposition 3: scaling form, slopes and bend positions | Claim (continuum and sharp-cutoff approximation), checked numerically in `sim/horizon_collapse.py` |
 | Linear world | numerical, `sim/wm_scaling.py`, `sim/fit_forms.py`; one world, two seeds per run, widths up to 48 |
 
 The linear world tests the mechanism, not the networks of [1]; whether the ceiling laws also extrapolate better on
@@ -100,13 +131,16 @@ slope extrapolated less well than the second-order law.
 - `over_hasDerivAt`, `over_elasticity`: the same for (1 + y)ᵗ − 1 with v = 1 + y > 1.
 - `ratio_inv`, `ratio_strictMono`: Σ_{j<t} wʲ / wᵗ⁻¹ = Σ_{k<t} w⁻ᵏ, and wᵗ⁻¹ / Σ_{j<t} wʲ is strictly increasing in
   w > 0 for t ≥ 2.
-- Non-vacuity: `powerSum_logConvex_content` (for F(s) = 1 + e^(−s) at s = 0 the inequality is strict, 1 < 2) and
+- `lean/WMScale/Horizon.lean`: `horizonSum_closed` ((1 − q) Σ_{s=1}^H qˢ = q(1 − q^H)), `horizonSum_ge`,
+  `horizonAvg_succ_le`, `horizonAvg_antitone` (for 0 ≤ q ≤ 1 the average over steps 1 to H does not increase with H) and
+  `horizonAvg_lt` (strict for 0 < q < 1).
+- Non-vacuity: `horizonAvg_content` (h₁ = 1/2 and h₂ = 3/8 at q = 1/2), `powerSum_logConvex_content` (for F(s) = 1 + e^(−s) at s = 0 the inequality is strict, 1 < 2) and
   `ratio_content` (the ratio is 1/3 at w = 1/2 and 3/7 at w = 3/4, and the elasticity of a shrunk mode at y = 1/2 for
   t = 2 is 2/3).
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: the long-horizon limit, the fits and the simulations.
+Not formalized: the long-horizon limit, the scaling form of Proposition 3, the fits and the simulations.
 
 ## Simulations
 
@@ -115,6 +149,9 @@ Not formalized: the long-horizon limit, the fits and the simulations.
   2.5·10⁻⁴).
 - `sim/wm_scaling.py`: the linear world, SGD training and exact rollout errors; `python wm_scaling.py 100000` writes
   `wm_rows.npy` (about 2 minutes on one core).
+- `sim/horizon_collapse.py`: `python horizon_collapse.py 2.5 1 4,16,64,256` computes the exact frontiers of the mode
+  model for several horizons, the slopes and the rescaled gaps, and asserts that the gaps shrink with H and that the
+  slopes match θ(1 + c − b) and θ(1 − b); `python horizon_collapse.py 2.5 -1 1,4,16,64,256` gives the case of strong slow modes.
 - `sim/fit_forms.py`: `python fit_forms.py h` fits the four laws on the frontier of the error over horizons 1 to h
   and asserts the ranking first-order > second-order > ceiling laws for the held-out error.
 
