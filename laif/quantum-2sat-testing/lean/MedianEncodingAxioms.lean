@@ -9,3 +9,6 @@ import MedianEncoding
 #print axioms MedianEncoding.orderEnc_isMedianEmbedding
 #print axioms MedianEncoding.star_isMedianEmbedding
 #print axioms MedianEncoding.star_nonvacuous
+#print axioms MedianEncoding.distance_bound
+#print axioms MedianEncoding.blame_clause
+#print axioms MedianEncoding.star_distance_nonvacuous

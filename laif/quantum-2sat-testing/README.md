@@ -180,9 +180,10 @@ The order encoding is standard, and that Boolean relations closed under majority
 - a relation closed under a majority operation contains every tuple whose projections to at most two coordinates lie in its projections (`twoLocal_mem`, the majority case of [16]);
 - e maps relations closed under the median, and D itself, to relations closed under majority (`encode_closed`, `range_closed`);
 - an instance is satisfiable if and only if F_I is (`sat_iff`);
-- a constraint violated by the decoded assignment has a violated domain clause in its scope or a violated generated clause (`violated_blame`, the local part of step 5).
+- a constraint violated by the decoded assignment has a violated domain clause in its scope or a violated generated clause (`violated_blame`);
+- step 5: if every variable lies in at most d constraints, the decoded assignment violates at most d times as many constraints as the block assignment violates clauses of F_I, each clause counted once, so τ(I) ≤ d · τ(F_I) (`distance_bound`).
 
-The order encoding and the encoding of the star with three leaves are median embeddings (`orderEnc_isMedianEmbedding`, `star_isMedianEmbedding`). `star_nonvacuous` shows that the statements have content: it gives two constraints, each closed under the median of the star and satisfiable on its own, whose instance and encoded instance are both unsatisfiable. The counting of step 5, the degree bound and the testers are not in Lean.
+The order encoding and the encoding of the star with three leaves are median embeddings (`orderEnc_isMedianEmbedding`, `star_isMedianEmbedding`). `star_nonvacuous` shows that the statements have content: it gives two constraints, each closed under the median of the star and satisfiable on its own, whose instance and encoded instance are both unsatisfiable, and `star_distance_nonvacuous` shows that for this instance the hypotheses of `distance_bound` hold and every block assignment violates a clause. The degree bound Δ′ and the testers are not in Lean.
 
 **Not formalized:** Lemma T′, Theorems 1, 2, 4 and 6 and Corollaries 3, 5 and 7 (apart from the Lean part above) are Claims. The following are used as stated there:
 - Theorems 3.2, 4.1 and 5.1, Lemmas 6.1, 6.2 and 6.3, Section 6.4 and the parameter choices (38) to (44) of [1];

@@ -7,3 +7,6 @@
 'MedianEncoding.orderEnc_isMedianEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MedianEncoding.star_isMedianEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MedianEncoding.star_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianEncoding.distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianEncoding.blame_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MedianEncoding.star_distance_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
