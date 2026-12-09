@@ -103,8 +103,7 @@ k = 2m + 1 and apply Theorem 2.
 
 ## References
 
-1. M. Chiesa, A. Gurtov, A. Mądry, S. Mitrović, et al. Exploring the limits of static resilient routing.
-   arXiv:1409.0034.
+1. M. Chiesa, A. Gurtov, A. Mądry, S. Mitrović, I. Nikolaevskiy, A. Panda, M. Schapira, S. Shenker. Exploring the limits of static failover routing. arXiv:1409.0034.
 
 ## Use of AI
 

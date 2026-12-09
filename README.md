@@ -909,7 +909,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 528. Y. Chen, A. Mukherjee, M. Yang. Quantum query lower bounds for triangle-listing and spanners. arXiv:2609.37091.
 529. A. Zholus et al. RoboJEPA: Scaling robotic latent world models. arXiv:2610.10515, 2026.
 530. E. Caballero, K. Gupta, I. Rish, D. Krueger. Broken neural scaling laws. arXiv:2210.14891, 2022.
-531. M. Chiesa, A. Gurtov, A. Mądry, S. Mitrović, et al. Exploring the limits of static resilient routing. arXiv:1409.0034.
+531. M. Chiesa, A. Gurtov, A. Mądry, S. Mitrović, I. Nikolaevskiy, A. Panda, M. Schapira, S. Shenker. Exploring the limits of static failover routing. arXiv:1409.0034.
 532. L. Foschini, J. Hershberger, S. Suri. On the complexity of time-dependent shortest paths. Algorithmica 68(4), 2014.
 533. G. Borradaile, M. Shirley. Time-dependent shortest paths in bounded treewidth graphs. arXiv:1706.01508.
 534. K. Gajjar, J. Radhakrishnan. Parametric shortest paths in planar graphs. FOCS 2019; ECCC TR18-211.
