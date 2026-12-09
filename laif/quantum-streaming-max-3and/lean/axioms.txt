@@ -5,3 +5,10 @@
 'Max3AND.records_fail_above' depends on axioms: [propext]
 'Max3AND.certificate_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Max3AND.rho_gt_classical' does not depend on any axioms
+'Max4AND.edges_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4AND.lam_ok' does not depend on any axioms
+'Max4AND.quads_ok' depends on axioms: [propext]
+'Max4AND.records_ok' depends on axioms: [propext]
+'Max4AND.certificate_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Max4AND.rho_gt_classical' does not depend on any axioms
+'Max4AND.records_fail_above' depends on axioms: [propext]

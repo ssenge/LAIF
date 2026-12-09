@@ -57,7 +57,7 @@ In Max-4AND every clause is the AND of four literals on four distinct variables.
 - Theorem 1 is a Claim. Lemma A is checked in Lean (below) and by a script in exact arithmetic; the rest uses [1, Lemmas 2 to 4 and Theorem 4] with the predicate changed, as described above.
 - The classical bounds are those of [3, 4] as stated there; 0.23619 is the value of one padded one-wise pair and an upper end of classical streaming approximability, not its exact value.
 - The space bound O(log⁵ n) is the one of [1, Lemma 4] for constant ε and m ≤ poly(n), with n and m known in advance and free public random bits.
-- Theorem 2 is a Claim in the same way. Lemma B is checked by a script in exact arithmetic and is not in Lean. 0.11907 is the value of one padded one-wise pair, rounded up.
+- Theorem 2 is a Claim in the same way. Lemma B is checked in Lean (below) and by a script in exact arithmetic. 0.11907 is the value of one padded one-wise pair, rounded up.
 
 ## Checks
 
@@ -75,7 +75,13 @@ In Max-4AND every clause is the AND of four literals on four distinct variables.
 - `rho_gt_classical`: 0.24165 > 0.23619;
 - `records_fail_above`: the record check fails for a ratio above the value of one satisfied record, so the check has content.
 
-[lean/axioms.txt](lean/axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. Not formalized: the reduction from Lemma A to Theorem 1 ([1, Lemmas 2 to 4 and Theorem 4]) and the classical bounds of [3, 4].
+[lean/Max4AND/Data.lean](lean/Max4AND/Data.lean) holds the certificate of Lemma B in the same units, written by [sim/export4_lean.py](sim/export4_lean.py), which first checks the inequalities in Python integers; in constraint 1 the product of four probabilities is in units of 10^-12, so the check is 1000 · H ≤ q_1 q_2 q_3 q_4. [lean/Max4AND/Check.lean](lean/Max4AND/Check.lean) proves by kernel evaluation:
+
+- `certificate_ok`: the edges increase from −1 to 1, the rounding probabilities lie in [0, 1], all multipliers are nonnegative, constraint 1 holds for all multisets of four labels, and constraint 2 holds for all multisets of four record elements with ratio ρ_L = 0.12053 (`edges_ok`, `lam_ok`, `quads_ok`, `records_ok`);
+- `rho_gt_classical`: 0.12053 > 0.11907;
+- `records_fail_above`: the record check fails for a ratio above the value of one satisfied record.
+
+[lean/axioms.txt](lean/axioms.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. Not formalized: the reductions from Lemmas A and B to Theorems 1 and 2 ([1, Lemmas 2 to 4 and Theorem 4]) and the classical bounds of [3, 4].
 
 ## Use of AI
 
