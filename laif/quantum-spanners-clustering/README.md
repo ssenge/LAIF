@@ -8,8 +8,10 @@ Written 8 Dec 2026.
 |---|---|---|---|---|
 | Thm 1 | (2k − 1)-spanner with O(k n^{1+1/k}) edges in expectation | Õ(k n^{1/k} √(mn)) time [1, Theorem 13]; O(km) classically [2] | Õ(k n^{1/(2k)} √(mn)) expected time | Claim; checked by script; counting steps in Lean |
 | Cor 2 | 3-spanner (k = 2) | Õ(n √m) time [1] | Õ(n^{3/4} √m) expected time | Claim |
+| Thm 3 | Lower bound for any (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | Ω(min{m, n^{1+1/k}}) queries by output size | Ω(min{m, √(m n^{1+1/k})}) queries | Claim; checked by script |
+| Cor 4 | (2k − 1)-spanner, k ∈ {2, 3, 5}, n ≤ m ≤ n²/C | Õ(k n^{1/k} √(mn)) [1]; O(km) [2] | Θ̃(min{m, √(m n^{1+1/k})}) queries and time; 3-spanners Θ̃(min{m, n^{3/4} √m}) | Claim |
 
-Theorem 1 gains a factor n^{1/(2k)} over [1] for every constant k, and it is polynomially below the classical O(km) whenever m ≥ n^{1+1/k+ε}. For k of order log n, the setting of the sparsification algorithm of [1], both bounds are Õ(√(mn)). Every (2k − 1)-spanner of a graph of girth above 2k has all its edges, so outputting one needs time of the order of the extremal number of such graphs; for stretch 7 and 8, Ω(n^{5/4}) queries are needed in the general graph model [3].
+Theorem 1 gains a factor n^{1/(2k)} over [1] for every constant k, and it is polynomially below the classical O(km) whenever m ≥ n^{1+1/k+ε}. For k of order log n, the setting of the sparsification algorithm of [1], both bounds are Õ(√(mn)). Theorem 3 shows that Theorem 1 is optimal up to polylogarithmic factors for k = 2, 3 and 5 whenever n ≤ m ≤ n²/C (Corollary 4). Its hard graphs hide each edge of a graph of large girth in one of s positions and use the two weights 1 and 2k; for unweighted graphs, Ω(n^{5/4}) queries are needed for stretch 7 and 8 in the general graph model [3].
 
 ## 1. The clustering algorithm
 
@@ -48,11 +50,33 @@ For every vertex v and phase j the algorithm stores in QRAM the cluster cl_j(v) 
 
 Cutting a run off at four times its expected time and restarting it O(log n) times turns the expected bounds into bounds that hold with high probability.
 
+## 5. A lower bound
+
+For k ∈ {2, 3, 5} and a prime q, the incidence graph of a generalized (k + 1)-gon of order q (the projective plane, the generalized quadrangle W(q) and the split Cayley hexagon) is bipartite and (q + 1)-regular, has girth 2k + 2 and has N_q = 2(q^{k+1} − 1)/(q − 1) vertices [7]. Call its two sides points and lines.
+
+**Theorem 3.** Let k ∈ {2, 3, 5}. There is a constant C such that for all n ≥ C and 2 ≤ m ≤ n²/C, every quantum algorithm that outputs, with probability at least 2/3, a (2k − 1)-spanner of every weighted graph with n vertices and at most m edges makes Ω(min{m, √(m n^{1+1/k})}) queries.
+
+*Proof.* Let q be the largest prime with 4q^k ≤ n/2. By Bertrand's postulate q^k ≥ n/2^{k+3}, so the incidence graph has N_q ≤ n/2 vertices and K_q = (q + 1)N_q/2 ≥ q^{k+1} edges, at least c_k n^{1+1/k} for a constant c_k > 0. If m ≥ 2K_q, let P be the incidence graph, K = K_q and s = ⌊m/(2K)⌋ ≥ m/(4K); otherwise let P be a subgraph of it with K = ⌊m/2⌋ edges and s = 1. In both cases 2Ks ≤ m and K√s = Ω(min{m, √(m n^{1+1/k})}).
+
+Add two sets F_1 and F_2 of r = ⌊n/4⌋ filler vertices. Write each edge of P as e = {u, v} with u a point and v a line, and give every slot (e, j), j < s, fillers w ∈ F_1 and w' ∈ F_2 such that no point gets the same w twice, no line gets the same w' twice and no pair (w, w') is used twice. Such fillers can be chosen greedily: a vertex of P has D = (q + 1)s slots, so a slot excludes at most 2Dr + Ks of the r² pairs, and 2Dr + Ks < r² once C is large, since D ≤ max{q + 1, 2^{k+2} m/n} and Ks ≤ m/2. Isolated vertices fill the vertex set up to n.
+
+An input is y = (y_e) with y_e ∈ {⊥, 0, …, s − 1}. The graph G(y) has, for each slot (e, j) with fillers w and w', the edges {u, v} of weight 1 and {w, w'} of weight 2k if y_e = j, and the edges {u, w} and {v, w'} of weight 2k otherwise. Each vertex lists its slots in a fixed order, so all degrees are fixed, and the list entry of slot (e, j) at u is v or w, at v it is u or w', at w it is w' or u, and at w' it is w or v. The choice of fillers and the fact that at most one slot of e is switched on make G(y) simple. Each entry depends on the single bit x_{e,j} = [y_e = j], so one query to G(y) costs two queries to x.
+
+Let y_e ≠ ⊥. A second path from u to v of weight at most 2k − 1 has no edge of weight 2k, so all its edges are edges of P, and together with e it closes a cycle of length at most 2k in P, which has girth 2k + 2. So every (2k − 1)-spanner of G(y) contains e. Its edges of weight 1 are then exactly the edges e with y_e ≠ ⊥, and their number is the number of entries of y different from ⊥.
+
+Let t = ⌈K/2⌉, let X be the inputs with exactly t entries different from ⊥ and Y those with t − 1, and relate x ∈ X to y ∈ Y when y arises from x by setting one entry to ⊥. Each x has t partners and each y has (K − t + 1)s, and for every bit x_{e,j} at most one partner of a given input differs from it in that bit. The adversary bound of [6] gives Ω(√(t(K − t + 1)s)) = Ω(K√s) queries to x to tell X from Y, and a spanner of G(y) tells them apart. ∎
+
+**Corollary 4.** Let k ∈ {2, 3, 5} and n ≤ m ≤ n²/C. Computing a (2k − 1)-spanner in the model of the Setting takes Θ̃(min{m, √(m n^{1+1/k})}) queries, and Theorem 1 and reading all lists attain this in time. For 3-spanners this is Θ̃(min{m, n^{3/4} √m}).
+
+*Proof.* Theorem 1 gives Õ(k n^{1/(2k)} √(mn)) = Õ(√(m n^{1+1/k})) for constant k, and reading all lists in O(n + m) = O(m) queries followed by [2] gives O(m). The lower bound is Theorem 3. ∎
+
 ## Scripts
 
 `sim/lemmas.py` runs the algorithm of Section 1 exactly, with an explicit set of alive edges, on 300 random graphs with 5 to 40 vertices for k = 2, 3 and 4, with unit, tied and random weights. At the start of every phase it asserts that the test of Lemma 1 agrees with the alive set, and for every vertex that the doubling rule of Lemma 2 returns exactly the clusters lighter than w_0 and stops at d ≤ 2(a_v + 1); it then asserts stretch at most 2k − 1 for all 900 runs.
 
 `sim/check.py` runs a simplified version of the clustering, without the deletions of earlier phases, on random graphs G(n, p) with 300 to 600 vertices and on the polarity graph of PG(2, 19) (381 vertices, no 4-cycles), with unit weights and with random weights, for k = 2 and 3. It asserts that every edge of G has stretch at most 2k − 1 in H, and it adds up the search cost of Lemma 2, Σ √(d(v)) + √(d(v)(a_v + 1)) over all vertices and phases. The ratio of this cost to k n^{1/(2k)} √(mn) lies between 1.0 and 1.6 on all 16 runs, and the ratio of |H| to k n^{1+1/k} lies between 0.25 and 0.6.
+
+`sim/lb_check.py` builds the graphs G(y) of Theorem 3 for k = 2 from the projective planes PG(2, q) with q = 2, 3 and 5 and s up to 4, with greedy fillers, for 30 random inputs. It asserts that G(y) is simple and symmetric, that the slot lists do not depend on y, that flipping one bit changes only the entries of its slot, that every edge of weight 1 has no other path of weight at most 3 between its ends, and that the number of edges of weight 1 is the number of entries of y different from ⊥. It also enumerates the relation of the adversary bound for small K, s and t and asserts the partner counts used in the proof.
 
 ## Lean
 
@@ -65,11 +89,11 @@ Cutting a run off at four times its expected time and restarting it O(log n) tim
 
 `lean/axioms.txt` lists the axioms of all four theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Not formalized:** Lemmas 1 and 2, Theorem 1 and Corollary 2 apart from the steps above; the clustering algorithm and its analysis [2], minimum finding [5] and the search for smallest values of different type [4] are cited.
+**Not formalized:** Lemmas 1 and 2, Theorem 1 and Corollary 2 apart from the steps above, Theorem 3 and Corollary 4; the clustering algorithm and its analysis [2], minimum finding [5] and the search for smallest values of different type [4] are cited, as are the adversary bound [6] and the generalized polygons [7].
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used to develop the algorithm and proofs, to write the check script and the Lean file, and to draft the text.
+Claude Opus 5.5 (Anthropic) was used to develop the algorithm, the lower bound and the proofs, to write the check scripts and the Lean file, and to draft the text.
 
 ## References
 
@@ -82,3 +106,7 @@ Claude Opus 5.5 (Anthropic) was used to develop the algorithm and proofs, to wri
 [4] C. Dürr, M. Heiligman, P. Høyer, M. Mhalla. Quantum query complexity of some graph problems. SIAM J. Comput. 35(6), 2006. arXiv:quant-ph/0401091.
 
 [5] C. Dürr, P. Høyer. A quantum algorithm for finding the minimum. arXiv:quant-ph/9607014.
+
+[6] A. Ambainis. Quantum lower bounds by quantum arguments. Journal of Computer and System Sciences 64(4), 2002. arXiv:quant-ph/0002066.
+
+[7] C. T. Benson. Minimal regular graphs of girths eight and twelve. Canadian Journal of Mathematics 18, 1966.
