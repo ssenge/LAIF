@@ -18,6 +18,7 @@ The tester of [1] rejects when two random walks in the implication graph from a 
 | Lower bound for 2SAT testing, one-sided or two-sided error | classical Ω(√n) [3]; quantum: none known to us | Ω(n^{1/3}/log n) quantum queries for Δ ≥ 6 and constant ε ≤ 0.0065/Δ (Theorem 2, implied by [2] and [1]) |
 | Satisfiability testing of every CSP template of unbounded width, bounded degree, one-sided or two-sided error | classical Ω(n) [8]; quantum: Ω(n) for 3LIN over Z₂ and for 3-colourability [11] | Ω(n) quantum queries for every such template (Theorem 4, implied by [8] with the polynomial method) |
 | One-sided satisfiability testing of k-EQU with literals, k ≥ 2, maximum degree d | classical O(√n polylog n) one-sided [12], Ω(√n) [3] | quantum O_{k,d,ε}(n^{1/3} polylog n) one-sided and Ω(n^{1/3}/log n) for d ≥ 3, ε ≤ 0.026/(d(3k − 5)) (Corollary 5, implied by [12], [4] and [2]) |
+| One-sided satisfiability testing of every CSP template with the median of a total order on the domain as a polymorphism, bounded degree | 2SAT: classical Õ(n^{1/2+ν}) [1]; other such templates: none known to us | quantum O(n^{1/3+ν}) and classical Õ(n^{1/2+ν}) (implied by [1]) for every fixed ν > 0, one-sided (Corollary 7) |
 | Satisfiability testing of every CSP template that the basic linear programming relaxation does not solve, bounded degree, one-sided or two-sided error | classical Ω(√n) [3]; quantum: Ω(n^{1/3}/log n) for bipartiteness [2] | Ω(n^{1/3}/log n) quantum queries for every such template (Theorem 6) |
 
 For every fixed ν > 0, the one-sided quantum query complexity of 2SAT testing with constant ε and Δ lies between Ω(n^{1/3}/log n) and O(n^{1/3+ν}), against Ω(√n) and O(n^{1/2+ν}) classically (Corollary 3).
@@ -93,6 +94,7 @@ For classical testers, the satisfiability testing problems of all such templates
 | Solved by the basic linear programming relaxation | Θ(1) [3, 15] | Θ(1) |
 | 2SAT | Ω(√n) [3], O(n^{1/2+ν}) one-sided [1] | Ω(n^{1/3}/log n), O(n^{1/3+ν}) one-sided (Corollary 3) |
 | k-EQU with literals, every k ≥ 2 (this includes bipartiteness) | O(√n polylog n) one-sided [12], Ω(√n) [3] | Ω(n^{1/3}/log n), Õ(n^{1/3}) one-sided (Corollary 5) |
+| Median of a total order on D as a polymorphism (for example a = a₀ or b = b₀, x − y ≤ c), not solved by the basic linear programming relaxation | Ω(√n) [3], Õ(n^{1/2+ν}) one-sided (implied by [1], Corollary 7) | Ω(n^{1/3}/log n), O(n^{1/3+ν}) one-sided (Corollary 7) |
 | Not solved by the basic linear programming relaxation, bounded width (for example 2-variable linear equations over a finite Abelian group) | Ω(√n) [3] | Ω(n^{1/3}/log n) (Theorem 6) |
 | Unbounded width (for example 3SAT, 3LIN over any nontrivial finite Abelian group (over Z₂ in [11]), k-colourability of ℓ-uniform hypergraphs for k, ℓ ≥ 2 with (k, ℓ) ≠ (2, 2)) | Θ(n) [8] | Θ(n) (Theorem 4) |
 
@@ -129,6 +131,22 @@ Here the relaxation solves (D, Γ) if every instance with a feasible solution of
 
 The proof does not use bounded width: for templates of unbounded width it gives a weaker bound than Theorem 4.
 
+## Corollary 7 (templates with a median polymorphism)
+
+Fix a total order 0 < 1 < ... < q − 1 on D, q = |D|. The median med(x, y, z) is the middle one of x, y and z. A template has the median as a polymorphism if every relation R ∈ Γ of arity k is closed under it coordinatewise: for tuples r, r′, r″ ∈ R, the tuple (med(r_i, r′_i, r″_i))_{i ≤ k} lies in R. Examples are the 2-clauses (q = 2), the relations {(a, b) ∈ A × B : a = a₀ or b = b₀} for subsets A, B ⊆ D and values a₀, b₀, the difference constraints x_u − x_v ≤ c, all unary relations, and the relations {(a, b) : a ≤ a₀ or b ≥ b₀}.
+
+**Corollary 7.** Let (D, Γ) be a template with the median of a total order on D as a polymorphism. For every d ≥ 1, ε ∈ (0, 1] and ν ∈ (0, 1/2), satisfiability of instances of CSP(Γ) with n variables and d slots per variable can be tested with one-sided error with O_{ε,d,Γ,ν}(n^{1/3+7ν/12} · log² n) quantum queries, and classically with Õ_{ε,d,Γ,ν}(n^{1/2+ν}) queries (implied by [1]). On rejection an unsatisfiable set of constraints is output.
+
+*Proof.*
+1. *Order encoding.* Let e(x) = ([x ≥ 1], ..., [x ≥ q − 1]) ∈ {0, 1}^{q−1}. Its image is the set of non-increasing vectors, the solutions of the 2-clauses t_{a+1} → t_a. For x, y, z ∈ D and every a, med(x, y, z) ≥ a if and only if at least two of x, y, z are at least a, so e(med(x, y, z)) is the coordinatewise majority of e(x), e(y) and e(z).
+2. *2CNF definition.* For R ∈ Γ of arity k, the set e(R) = {(e(r_1), ..., e(r_k)) : r ∈ R} ⊆ {0, 1}^{k(q−1)} is closed under the coordinatewise majority by step 1 and the median closure of R. A relation closed under a majority operation is the set of tuples whose projections to every pair of coordinates lie in the projections of the relation [16], and every Boolean relation on at most two coordinates is a conjunction of clauses with at most two literals. So e(R) is the solution set of a 2CNF formula C_R on its k(q − 1) coordinates. The projections to two coordinates of one block exclude (t_a, t_{a+1}) = (0, 1), so C_R also forces non-increasing blocks.
+3. *The formula.* Given an instance I, let F_I have the variables t_{v,a} for v ∈ [n] and 1 ≤ a ≤ q − 1, the chain clauses t_{v,a+1} → t_{v,a}, and for every constraint R(v_1, ..., v_k) the clauses of C_R with coordinate (i, a) renamed to t_{v_i,a}; a clause that arises several times is kept once, and clauses that become unit clauses or tautologies after renaming are kept as such. Let k_Γ be the largest arity in Γ. Every variable t_{v,a} lies in at most Δ′ = 2 + 4d k_Γ q clauses. The clauses at t_{v,a} are computed, in a fixed order, from the d slots of v, so every query to F_I costs at most d queries to I, and both variables of a clause list it in the same way.
+4. *Satisfiability and certificates.* If x satisfies I, then t_{v,a} = [x_v ≥ a] satisfies F_I. Conversely, if t satisfies the chain clauses of the variables of some constraints and all clauses that these constraints generate, then the blocks of t decode to values x_v with e(x_v) = t_v, and x satisfies these constraints by step 2. Map every clause of an unsatisfiable set of clauses of F_I to one constraint that generates it, and drop chain clauses. The resulting set of constraints is unsatisfiable, by the same argument.
+5. *Distance.* Let t be an assignment of F_I that violates τ clauses. Decode x_v = Σ_a t_{v,a} if the block of v is non-increasing, and x_v = 0 otherwise. A constraint violated by x has a variable whose chain clause is violated, or one of its generated clauses is violated. A violated chain clause at v is blamed by at most d constraints, and a violated clause on blocks u and v by at most d constraints, those containing u and v. So τ(I) ≤ d · τ(F_I), and if I is ε-far, then F_I, with n′ = (q − 1)n variables and degree Δ′, is ε′-far with ε′ = ε/(Δ′(q − 1)).
+6. *Testers.* Run the tester of Theorem 1 on F_I with ε′, Δ′ and ν, and the tester of [1, Theorem 1.1] for the classical bound, each query simulated by at most d queries to I, and map a rejection back by step 4. ∎
+
+The median is a majority operation, so every such template has bounded width, and Corollary 7, with [1], answers Question 12 of [8] for these templates. Those of them that the basic linear programming relaxation does not solve, such as 2SAT, also need Ω(n^{1/3}/log n) quantum queries (Theorem 6), so for them the one-sided quantum query complexity lies between Ω(n^{1/3}/log n) and O(n^{1/3+ν}) for every fixed ν > 0.
+
 ## Scope
 
 - All bounds count queries. No bound on the number of gates is stated. In Theorem 1 the coins are quantum data read by the item oracle; the classical-loop variant reads them as classical data.
@@ -148,16 +166,18 @@ The proof does not use bounded width: for templates of unbounded width it gives 
 - [sim/reduction_check.py](sim/reduction_check.py) checks both reductions of Theorem 2 by brute force: on 300 random graphs with up to 12 vertices and gaps in the ports, τ(F_G) equals the distance from bipartiteness and F_G has degree 2d; on 200 signed graphs that are unions of 3 random partial matchings, with parallel edges, τ equals the frustration index, the degree is at most 6, no clause repeats, each clause is seen from both of its variables, and each slot costs one query.
 - [sim/csp_map_check.py](sim/csp_map_check.py) checks the two combinatorial steps behind Theorem 4 and Corollary 5. On a union of 3 random 3-partite perfect matchings with n = 40, 2400 sampled families of 1 to 12 hyperedges with the ordering of step 2 have incidence matrices of full rank over Z₃, and on a small family every right-hand side vector has the same number of preimages; a family that covers every vertex twice has no such ordering and is dependent over Z₂. On 150 random small instances, padding signed edges into k-EQU constraints keeps the removal distance, and the reduction of [12, Appendix E] keeps satisfiability both ways and the distance within its stated factors, by brute force.
 - [sim/collision_cost.py](sim/collision_cost.py) estimates the collision probability of [1, Lemma 6.3] at M = ⌈√N/a + 1/a²⌉ for 20 pairs of distributions on up to 20000 points, among them 8 pairs with affinity a = 0.05 and 0.02 where the term 1/a² matters. All frequencies are at least 0.73, against the bound 1/4. It also checks the walk cap, the exponents 1/3 + 7ν/12 and 1/3 + 5ν/6 in exact arithmetic, the precision bound 0.01375 − 0.001 ≥ 1/80 of step 3, and by sampling the truncation coupling of step 3.
+- [sim/median_check.py](sim/median_check.py) checks Corollary 7: the order encoding maps the median to the coordinatewise majority for q ≤ 6; for 300 random median-closed relations of arity 2 and 3 with q ≤ 5, the clauses on at most two coordinates implied by e(R) define exactly e(R); the two-fan relations and x − y ≤ c are median-closed for q ≤ 5; and on random instances decoding an assignment of F_I gives at most d times as many violated constraints as violated clauses.
 - [sim/twist_check.py](sim/twist_check.py) checks the hard instances of Theorem 6 on four gap instances: K2 on a triangle, the four 2-clauses on two variables, x − y = c over Z₃ on a triangle, and x + y + z = 0 and = 1 over Z₂.
   - For each, the relaxation solution is feasible in exact arithmetic, the instance is unsatisfiable, and the matrices W_j exist.
   - On random base graphs with 40 vertices and T = 2, the planted assignment satisfies all 2400 to 3600 constraints.
   - Exact enumeration over the hidden permutations gives uniform labels on a path (p = 2, 3) and a star (p = 2), and on two parallel edges, which close no cycle of nodes and variable copies, and a non-uniform law on a 4-cycle that closes a cycle of nodes and variable copies.
   - On 300 random nodes with p ≤ 3, the probability over twists that all p constraints hold is at most the probability that one constraint holds at independent uniform coordinates, by exact enumeration.
 
-**Not formalized:** Lemma T′, Theorems 1, 2, 4 and 6 and Corollaries 3 and 5 are Claims. The following are used as stated there:
+**Not formalized:** Lemma T′, Theorems 1, 2, 4 and 6 and Corollaries 3, 5 and 7 are Claims. The following are used as stated there:
 - Theorems 3.2, 4.1 and 5.1, Lemmas 6.1, 6.2 and 6.3, Section 6.4 and the parameter choices (38) to (44) of [1];
 - Theorems 3.1 and 3.2 of [2] and the lemmas behind them;
 - the search theorem of [5] and Lemma 2 of [7];
+- the theorem of [16] on relations closed under a majority operation;
 - the results of [8] listed under Scope, the reductions of [12, Appendix E], the bipartiteness tester of [4] and the polynomial method of [14].
 
 ## References
@@ -177,3 +197,4 @@ The proof does not use bounded width: for templates of unbounded width it gives 
 13. A. Bogdanov, K. Obata, L. Trevisan. A lower bound for testing 3-colorability in bounded-degree graphs. FOCS 2002, pages 93-102.
 14. R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf. Quantum lower bounds by polynomials. Journal of the ACM 48(4):778-797, 2001.
 15. Z. Brady. Notes on CSPs and polymorphisms. arXiv:2210.07383.
+16. K. A. Baker, A. F. Pixley. Polynomial interpolation and the Chinese remainder theorem for algebraic systems. Mathematische Zeitschrift 143:165-174, 1975.
