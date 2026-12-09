@@ -1,6 +1,6 @@
 # A quadratic lower bound for the exact diameter of unweighted planar networks
 
-Posted 9 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/).
+Posted 9 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/); the coordinate counting of Lemma 3 in Lean, see [Lean](#lean).
 
 ## Result
 
@@ -63,6 +63,17 @@ Alice and Bob decide whether S ∩ T = ∅ with public randomness. Identifiers, 
 [`sim/lattice.py`](sim/lattice.py) builds H(S, T) for s = 3, 6, 9, 12 and L ∈ {1, s, 2s + 1}. It checks Lemma 1, Lemma 2 for every pair across, planarity, the cut of three edges, that n does not depend on S and T, and Lemma 3 against breadth-first search on random S and T, half of them with a forced common element. Run it with `python sim/lattice.py`. It needs networkx.
 
 The checks cover these sizes only. The disjointness bound [1, 2] is used as stated there.
+
+## Lean
+
+[`lean/DiamLB.lean`](lean/DiamLB.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)). It covers the coordinate counting in the first paragraph of the proof of Lemma 3, for coordinate vectors y, z : Fin 3 → ℕ.
+
+- `exists_large_sum`. If y and z both sum to s, some k has 3(y_k + z_k) ≥ 2s. With Lemma 2 this gives d(p, q) ≤ L + 4s/3 for every pair across.
+- `all_eq_of_all_le`. If y and z both sum to s and no k has 3(y_k + z_k) > 2s, then 3(y_k + z_k) = 2s for every k. With Lemma 2 this gives the equality case y(p) + y(q) = (h, h, h) of Lemma 3.
+- `partner_unique`. If y_k + z_k = h and y′_k + z_k = h for every k, then y = y′, so a vertex across is the partner of at most one element.
+- `diamLB_nonvacuous` gives s = 3 and y = z = (1, 1, 1), where the hypotheses of `all_eq_of_all_le` hold, and y = (3, 0, 0), z = (0, 3, 0), where its conclusion fails, and y = y′ = z = (1, 1, 1) with h = 2, where the hypotheses of `partner_unique` hold.
+
+Not formalized: Lemmas 1 and 2 (the graph distances), the pendant and same-side distances in Lemma 3, planarity, the size count and padding, the simulation argument, the corollaries, and the disjointness bound, which is used as stated in [1, 2].
 
 ## Use of AI
 
