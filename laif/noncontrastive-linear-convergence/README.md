@@ -31,6 +31,9 @@ This folder proves global convergence for m = 1 and describes the structure of t
   asymptotic stability of Proposition 4.10 of [1]. Its conclusion holds in the form of a normally attracting set of
   equilibria: when the other eigenvalues have negative real part, every solution that starts near such an
   equilibrium stays near it and converges to an equilibrium close to it.
+- **Proposition 5 (any m, isotropic data).** For Σ = ρI and Σ_yx = τI with τ > 0, the trace of the polar factor of B on
+  the column space of A, Φ = tr(B (AAᵀ)^{+1/2}), is nondecreasing on {D = 0}: its derivative is an explicit sum of
+  squares, which vanishes only where that polar factor is orthogonal and symmetric. For m = 1, Φ = u.
 
 ## Results
 
@@ -93,11 +96,27 @@ converge to each other, so asymptotic stability holds for the set of equilibria 
 normally attracting form above follows from [4] when the kernel of the Jacobian equals the tangent space of the
 equilibrium set and the other eigenvalues have negative real part. For m = 1 this is the situation of Theorem 2.
 
+### Proposition 5
+
+On {D = 0} write B = OY on the column space of A, with Y = (AAᵀ)^{1/2} and O an isometry, and let Ō be the compression
+of O to the column space of A, written in an eigenbasis of Y with eigenvalues y₁, ..., y_m > 0. Along the SG flow with
+Σ = ρI and Σ_yx = τI,
+
+    Φ' = τ [ Σ_ij (y_i² + y_j²)(Ō_ij − Ō_ji)² / (4(y_i + y_j)) + ½ Σ_i y_i (1 − ‖row_i Ō‖²) + ½ Σ_j y_j (1 − ‖col_j Ō‖²) ].
+
+Proof sketch. Differentiating Φ = tr(B Y^{−1}) with Y' from the Sylvester equation YY' + Y'Y = (AAᵀ)' gives terms from
+Σ, from Σ_yx and from λ. The λ terms cancel, and the Σ terms vanish because AΣAᵀ = ρY² commutes with Y. The Σ_yx
+terms are τ tr Y − (τ/2) Σ_ij [y_i y_j (Ō_ij² + Ō_ji²) + (y_i² + y_j²) Ō_ij Ō_ji]/(y_i + y_j). Since the rows and columns
+of Ō have norm at most 1, tr Y = ½ Σ_ij (y_i + y_j) Ō_ij² plus the two defect sums, and
+(y_i + y_j)²/4 − y_i y_j/2 = (y_i² + y_j²)/4 completes the square. For m = 1 the formula is u' = τr(1 − u²) of Theorem 2.
+With a general Σ the Σ terms equal ½ Σ_ij (AΣAᵀ)_ij (Ō_ji − Ō_ij)(y_j − y_i)/(y_i + y_j), which can be negative.
+
 ## Scope
 
 Theorem 1 and Proposition 4 hold for every m. Theorem 2 and Proposition 3 concern a scalar input (m = 1), any n ≥ 2,
 the continuous-time flow with constant κ, ρ > 0, τ ≠ 0 and λ > 0; Δ = 0, where S₁ and S₂ merge, is excluded. For m ≥ 2 the
-convergence of the flows is not covered here; in random trials with m = 2 (n = 3, random Σ, Σ_yx and λ) all
+convergence of the flows is not covered here; Proposition 5 gives a monotone quantity for isotropic data on the
+invariant set, defined while A has full rank; in random trials with m = 2 (n = 3, random Σ, Σ_yx and λ) all
 trajectories converged as well (numerical only). The stable-manifold statement uses the classical theory of normally
 hyperbolic manifolds of equilibria [4], the center-stable manifold theorem [5] and the Lyapunov criterion for chain
 transitive sets [3].
@@ -113,6 +132,8 @@ transitive sets [3].
   to the predicted value.
 - `ema_m1.py`: the D law for the EMA flow; u nondecreasing along a solution on {D = 0} with p ≥ 0; 150 random runs
   (κ ~ U[0.05, 1]), all converged by t = 3000, 91 to the origin and 59 to S₂ with C = A.
+- `lyapunov_iso.py`: Proposition 5 against finite differences of the flow in 300 random states (m = 1 to 4,
+  n = m to m + 2), relative error below 10⁻⁷; the case m = 1; a state with Φ' < 0 for a general Σ.
 
 ## References
 
