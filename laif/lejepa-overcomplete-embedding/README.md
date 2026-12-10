@@ -46,6 +46,62 @@ These results give a possible reason for the observation of [1, Appendix H.13] t
 
 **Theorem 4.** For X with a density p, the differential entropy is h(X) = (M/2) log(2π) + E‖X‖²/2 − K, which is (M/2) log(2πe) − K when E‖X‖² = M. Then I(X; Y) = h(X) − h(X | Y) and h(X | Y) = h(X − Y | Y) ≤ h(X − Y) ≤ (M/2) log(2πe L/M), since among the random vectors W in ℝ^M with E‖W‖² ≤ L the entropy is largest for N(0, (L/M) I_M) [4, Theorem 8.6.5]. So I ≥ I(X; Y) ≥ (M/2) log(M/L) − K. For the normal world, insert L ≤ cN(1 − ρ) and I = (N/2) log 1/(1 − ρ²), and use 1 − ρ² ≥ 1 − ρ.
 
+## Linear identifiability in the over-complete case
+
+The question of [2] is whether SIGReg isotropy still yields usable approximate identifiability when M > N. For a
+misspecified output dimension, [1, Section 6.5] observes that the surplus coordinates carry nonlinear functions of z,
+and states as open which subspace is kept. The results below separate two effects: what whitening alone allows, and
+what exact normality adds. They also cover worlds with nuisance coordinates, which observations of real scenes always
+have. The variational principle behind Theorem 5, that whitened encoders minimizing the alignment loss pick the
+slowest eigenfunctions of the transition operator, is that of slow feature analysis [7, 8, 9]; what is added here is
+the explicit answer in these worlds.
+
+**Setting with nuisance.** x ∼ N(0, I_d) and x′ = Rx + (I − R²)^{1/2} η with R = diag(ρ₁, ..., ρ_d), 0 ≤ ρᵢ < 1; the
+latent z consists of N of the coordinates, and the others are nuisance. For d = N this is the normal world above. Let
+T f(x) = E[f(x′) | x]. It is self-adjoint on L²(N(0, I_d)), with the products of Hermite polynomials as eigenfunctions
+and eigenvalues ρ^k = ρ₁^{k₁} ⋯ ρ_d^{k_d} [5, Chapter 11].
+
+**Theorem 5 (whitened encoders).** Every measurable h with E h = 0 and E hhᵀ = I_M, in particular every h with
+h(x) ∼ N(0, I_M), satisfies
+
+    L(h) ≥ 2 (M − λ₁ − ⋯ − λ_M),
+
+where λ₁ ≥ λ₂ ≥ ⋯ are the eigenvalues ρ^k with k ≠ 0, counted with multiplicity. Equality holds exactly when the
+coordinates of h span an eigenspace for λ₁, ..., λ_M. If the M-th largest ρᵢ exceeds both the (M + 1)-th and ρ₁², the
+optimal encoders are h = Q(x_{i₁}, ..., x_{i_M}) for the M most persistent coordinates and an orthogonal Q. They are
+linear, their output is N(0, I_M), and so they are also optimal under exact SIGReg. The latent z is then linearly
+identifiable from every optimal encoder if and only if its N coordinates are among the M most persistent ones. A
+nuisance coordinate with ρ > ρ_z^{1/2} contributes its quadratic Hermite feature before the latent does.
+
+**Corollary 6 (no nuisance).** For d = N < M, the M largest eigenvalues include products ρᵢρⱼ of degree 2, and the
+whitened optimum fills the M − N surplus coordinates with quadratic Hermite features of z. For equal ρ its loss is at
+most 2N(1 − ρ) + 2(M − N)(1 − ρ²), of order 1 − ρ, and z is read out exactly by a linear map. These encoders are not
+normal, so exact SIGReg excludes them.
+
+**Theorem 7 (linear readout under exact SIGReg).** Let d = N < M and h(z) ∼ N(0, I_M). No linear map A has
+A h(z) = z almost surely. More precisely, if E‖A h(z) − z‖² ≤ δ, then
+
+    L(h) ≥ (M − N) (1 + ρ²δ / (N(1 − ρ²)))^{−N/(M−N)}.
+
+So an exactly normal embedding with a readout error small against 1 − ρ² has an alignment loss of order M − N, the loss
+of independent features. An alignment loss ε forces δ ≥ N(1 − ρ²)[((M − N)/ε)^{(M−N)/N} − 1]/ρ². Together with
+Theorem 1 this gives three regimes: for δ up to order 1 − ρ² the loss is of order 1, between 1 − ρ² and (1 − ρ²)^{N/M}
+it is at least of order ((1 − ρ²)/δ)^{N/(M−N)}, and above (1 − ρ²)^{N/M} the bound of Theorem 1, of order
+(1 − ρ²)^{N/M}, takes over. Linear identifiability under exact SIGReg is therefore approximate only, with a readout
+error that has to be at least of order (1 − ρ²)^{N/M} for the alignment to reach the level of Theorem 1.
+
+**Proofs.** Theorem 5: L(h) = 2M − 2 Σᵢ ⟨hᵢ, T hᵢ⟩, and the coordinates hᵢ are orthonormal and orthogonal to the
+constants, so the sum is at most λ₁ + ⋯ + λ_M (the variational characterization of the sum of the largest eigenvalues
+of a self-adjoint operator), with the stated equality case. The eigenvalues of degree 1 are the ρᵢ, and the largest
+one of higher degree is ρ₁²; under the stated gaps the top M eigenvalues are ρ_{i₁}, ..., ρ_{i_M}. Theorem 7: choose an
+orthonormal frame in which h = (h₁, v) with h₁ in the row space of A (dimension r ≤ N). Since h(z) is standard normal,
+v ∼ N(0, I_{M−r}) is independent of u = A h(z), while v is a function of z. Hence, with z′ the second view,
+I(v; v′) ≤ I(v; z′) ≤ I(v; z′, u) = I(v; z′ | u) ≤ I(z; z′ | u) = h(z′ | u) − h(z′ | z). The first term is at most
+(N/2) log(2πe(ρ²δ + N(1 − ρ²))/N), since E‖z′ − ρu‖² ≤ ρ²δ + N(1 − ρ²), and the second is (N/2) log(2πe(1 − ρ²)).
+The rate distortion step of Theorem 1, applied to the pair (v, v′), gives L(h) ≥ L(v) ≥ (M − r) e^{−2I(v; v′)/(M−r)}, and
+k a^{−N/k} increases with k for a ≥ 1. If A h(z) = z almost surely, then v is a function of u = z and independent of
+it, hence constant, which contradicts its unit variance.
+
 ## Scope and status
 
 | Result | Scope | Status | Posted |
@@ -54,9 +110,12 @@ These results give a possible reason for the observation of [1, Appendix H.13] t
 | Corollary 2 | As Theorem 1, M > N | Claim | 2026-11-21 |
 | Proposition 3 | Locally slope-bounded encoders, M > N | Lean (`not_map_eq`) | 2026-11-21 |
 | Theorem 4 | Output law with a density and E‖X‖² = M | Lean for the inequality (`kl_lower`, `kl_lower_gauss`), assuming the data processing inequality and the entropy bound of [4] | 2026-11-21 |
+| Theorem 5 | Encoders with E h = 0 and E hhᵀ = I_M (exact SIGReg included); normal worlds with nuisance coordinates | Claim; checked numerically | 2026-12-10 |
+| Corollary 6 | No nuisance, M > N | Claim; checked numerically | 2026-12-10 |
+| Theorem 7 | Exact SIGReg, no nuisance, M > N | Claim; the order in δ reached numerically for N = 1, M = 2 | 2026-12-10 |
 | Example | N = 1, M = 2 and M = 2N, 1 − ρ from 10⁻¹⁰ to 10⁻² | Numerical | 2026-11-21 |
 
-Not covered: SIGReg with a finite set of directions, the penalized objective of LeJEPA with a finite weight, encoders with a predictor, and a proof that the ratio of the example stays bounded as ρ → 1. For ratios M/N other than 2, Theorem 1 is not matched by a construction.
+Not covered: SIGReg with a finite set of directions, the penalized objective of LeJEPA with a finite weight (Theorems 5 to 7 concern the constrained problems), encoders with a predictor, and a proof that the ratio of the example stays bounded as ρ → 1. For ratios M/N other than 2, Theorem 1 is not matched by a construction.
 
 ## Lean
 
@@ -76,6 +135,8 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 - `round_rate.py`: the encoder of the example, as a fixed map with 4¹⁶ points per cell. Checks that h(z) is close to N(0, I_2) (tests on the maximum distance between distribution functions, 2 · 10⁶ samples, correlation below 0.01), that the loss is above the bound of Theorem 1 at 9 values of 1 − ρ from 10⁻¹⁰ to 10⁻², and that its ratio to the bound stays below 5.5 and varies by less than 6 % over 1 − ρ from 10⁻¹⁰ to 10⁻⁵.
 - `strip_rate.py`: a variant with squares of equal side in each strip, each filled by a space-filling curve (cells that are not round after the polar map), as a fixed map with 4¹⁶ cells per square. Checks that h(z) is close to N(0, I_2) (tests on the maximum distance between distribution functions, 10⁶ samples, correlation below 0.01), that the loss is above the bound of Theorem 1 at 13 values of 1 − ρ from 10⁻⁸ to 10⁻¹, and that the fitted exponent over 1 − ρ from 10⁻⁸ to 10⁻⁵ lies within 0.08 of 1/2; its ratio to the bound grows from 8.8 to 9.4 in this range.
 - `hilbert_rate.py`: the same check for the map z ↦ Φ⁻¹(H(Φ(z))) with a plain space-filling curve H of the unit square and the normal distribution function Φ. The loss is above the bound at all 9 values of 1 − ρ from 10⁻⁵ to 10⁻¹, with a fitted exponent of about 0.35 in this range.
+- `phase_check.py`: Theorem 5 (the Ky Fan bound attained by the linear encoder of the most persistent coordinates in a world with nuisance, 20 random whitened polynomial encoders above it, and a nuisance with ρ = 0.95 whose quadratic feature displaces a latent coordinate), Corollary 6 (the Hermite encoder attains its bound) and Theorem 7 (digit-interleaving encoders with an exactly normal law lie above the bound).
+- `snake_hilbert.py`: for N = 1, M = 2 and 1 − ρ = 10⁻⁸, an encoder with a normal law up to the curve resolution, built from columns of squares in snake order, each filled by a Hilbert curve: δ from 6.9 × 10⁻⁴ to 3.8 × 10⁻⁵, and L(v)δ/(1 − ρ²) between 904 and 1758, so the order of Theorem 7 in δ is reached up to a large, slowly growing factor.
 
 ## References
 
@@ -85,6 +146,9 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 4. T. M. Cover, J. A. Thomas. Elements of Information Theory, 2nd edition. Wiley, 2006.
 5. R. O'Donnell. Analysis of Boolean Functions. Cambridge University Press, 2014.
 6. L. C. Evans, R. F. Gariepy. Measure Theory and Fine Properties of Functions. CRC Press, 1992.
+7. L. Wiskott, T. J. Sejnowski. Slow feature analysis: unsupervised learning of invariances. Neural Computation 14(4), 2002.
+8. V. Sobal, S. V. Jyothir, S. Jalagam, N. Carion, K. Cho, Y. LeCun. Joint embedding predictive architectures focus on slow features. arXiv:2211.10831, 2022.
+9. H. Sprekeler, T. Zito, L. Wiskott. An extension of slow feature analysis for nonlinear blind source separation. Journal of Machine Learning Research 15, 2014.
 
 ## Use of AI
 
