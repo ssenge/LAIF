@@ -15,7 +15,7 @@ The model is CONGEST: synchronous rounds, messages of B bits on every edge, unbo
 | Exact diameter, unweighted planar networks, CONGEST | Ω(D) | Ω(min(n, D²)/B) |
 | (1 + ε)-approximate diameter, same class | Ω(D) | Ω(min(n, 1/ε²)/B) |
 
-For B = O(log n) and n ≥ D², the theorem gives Ω(D²/log n). All eccentricities of unweighted planar networks are computed in Õ(D²) rounds in [`DIAMETER.md`](../exact-shortest-paths-and-flows-on-planar-graphs/notes/DIAMETER.md), so the exact diameter takes Θ̃(D²) rounds on these networks, and no algorithm runs in Õ(D) rounds on all of them. With edge lengths, a bound of Ω(n/log n) at hop diameter 4 is shown in [3]; to our knowledge no bound beyond Ω(D) was known without lengths.
+For B = O(log n) and n ≥ D², the theorem gives Ω(D²/log n). All eccentricities of unweighted planar networks are computed deterministically in Õ(D²) rounds in [`DIAMETER.md`](../exact-shortest-paths-and-flows-on-planar-graphs/notes/DIAMETER.md), so the exact diameter takes Θ̃(D²) rounds on these networks, and no algorithm runs in Õ(D) rounds on all of them. With edge lengths, a bound of Ω(n/log n) at hop diameter 4 is shown in [3]; to our knowledge no bound beyond Ω(D) was known without lengths.
 
 ## Construction
 

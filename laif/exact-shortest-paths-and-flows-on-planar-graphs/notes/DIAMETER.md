@@ -9,7 +9,7 @@ factors polylogarithmic in n. Words have O(log n) bits.
 ## 1. Result
 
 **Eccentricity Theorem.** In Õ(D²) rounds every vertex learns its eccentricity. So the diameter, the radius and the centre are computed in Õ(D²)
-rounds. Given the embedding, the algorithm is deterministic.
+rounds. The algorithm is deterministic, including the planar embedding, which [7] computes deterministically in O(D·min(log n, D)) rounds.
 
 **Context.** The bounds for the exact diameter are Õ(D⁵) [1], randomized, Õ(D⁴) [4], and Õ(D³) by the pattern bound [2]; the last two are stated in [2], which does not discuss determinism, so determinism is an additional claim here. General algorithms with O(n) rounds exist, so Õ(D²) is new only for D well below √n.
 Three things give the improvement.
@@ -176,3 +176,4 @@ Results are in `sim/diameter/REPORT.md`. `diam.py` builds real region bags and c
 4. S. Mozes, N. Wallheimer, O. Weimann. Improved Compression of the Okamura-Seymour Metric. ISAAC 2022.
 5. C. Lenzen, D. Peleg. Efficient distributed source detection with limited bandwidth. PODC 2013.
 6. V. Fredslund-Hansen, S. Mozes, C. Wulff-Nilsen. Truly subquadratic exact distance oracles with constant query time for planar graphs. ISAAC 2021.
+7. M. Ghaffari, B. Haeupler. Distributed Algorithms for Planar Networks I: Planar Embedding. PODC 2016.
