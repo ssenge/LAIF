@@ -1,0 +1,56 @@
+# Polylogarithmic approximation of the minimum weight cycle in directed networks
+
+Posted 10 Dec 2026. Status: Claim, with the proof below.
+
+## Result
+
+The model is CONGEST: synchronous rounds, messages of O(log n) bits on every edge in both directions, unbounded local computation. The input is a directed graph G with n vertices and positive integer edge weights bounded by a polynomial in n (unweighted graphs have all weights 1). The communication network is the underlying undirected graph, with hop diameter D. OPT is the minimum weight of a directed cycle (OPT = ∞ if G is acyclic).
+
+**Theorem.** There is a randomized algorithm that, with high probability, lets every vertex learn a value ĝ with OPT ≤ ĝ ≤ O(log² n) · OPT, in Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds. The bound ĝ ≥ OPT holds whenever the shortest path computations are correct, which is the case with high probability.
+
+For D ≤ n^{1/4} the round bound is n^{1/2+o(1)}. In directed networks, a lower bound of Ω̃(√n) rounds holds for every approximation ratio [2, 4]. The previous best bound is a 2-approximation for unweighted and a (2 + ε)-approximation for weighted graphs, both in Õ(n^{2/3} + D) rounds [3], and a (k + 1 − ε)-approximation needs Ω̃(n^{(k+1)/(2k+1)}) rounds for every integer k ≥ 1, assuming the girth conjecture of Erdős [4]. To our knowledge no directed bound below n^{2/3} rounds was known for any approximation ratio.
+
+## Tool: directed low-diameter decompositions
+
+The algorithm runs the directed low-diameter decomposition LowDiameterDecomposition(G, d) of [1] (Lemma 4 and Algorithm 1 there). It returns a set E_rem of edges such that
+
+1. every strongly connected component of G \ E_rem has weak diameter at most d in G, and
+2. every edge e lies in E_rem with probability O(w(e) log² n / d + n^(−18)).
+
+In CONGEST it takes Õ(1) calls to single source shortest paths with a virtual source [1, Corollary 27], each in Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds [1, Theorem 26], so Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds in total [1, Corollary 28].
+
+The algorithm uses one fact from the proof of property 1 in [1]. Every recursive instance works on an induced subgraph H of G. It either returns after Case 1 with recursive calls (lines 13 to 16), or removes all edges of H (line 19), or returns after Case 2 (lines 20 to 22), its third case, which recurses on A_in and A_out \ A_in. In the third case it has picked a vertex u and computed, by one shortest path call in each direction, the balls Ball_in(u, d/2) and Ball_out(u, d/2) in H, and the vertices that are not passed to a recursive call all lie in both balls (the test of line 18). So every vertex x of such an instance knows dist_H(u, x) and dist_H(x, u).
+
+In the CONGEST implementation of [1], each instance samples exactly ⌈c log n⌉ vertices, and the whole algorithm outputs E_rem = E when this fails. We let instances with at most ⌈c log n⌉ vertices take all their vertices as the sample instead, which keeps properties 1 and 2.
+
+## Algorithm
+
+For each guess g = 2^i, i = 0, 1, …, O(log n), and each of O(log n) independent repetitions:
+
+1. Run LowDiameterDecomposition(G, d) with d = c · g · log² n, for a large constant c.
+2. In every instance that ends in its third case, with centre u, every vertex x ≠ u in Ball_in(u, d/2) ∩ Ball_out(u, d/2) proposes dist_H(u, x) + dist_H(x, u).
+
+Finally the network computes the minimum ĝ of all proposals (∞ if there are none) by aggregation over a BFS tree in O(D) rounds, and every vertex learns it.
+
+## Proof of the theorem
+
+**ĝ ≥ OPT.** Assume the shortest path computations are correct. A proposal is the weight of a closed walk from u to x and back in H ⊆ G. Since x ≠ u the walk has at least one edge, and a closed directed walk with non-negative weights contains a directed cycle of at most its weight.
+
+**ĝ ≤ O(log² n) · OPT.** Let C be a cycle of weight OPT and take the guess g with OPT ≤ g < 2 OPT. By property 2 and a union bound over the at most n edges of C, the probability that some edge of C lies in E_rem is O(OPT log² n / d) + n^(−17), which is at most 1/2 for c large. If no edge of C is removed, C lies in one strongly connected component K of G \ E_rem with at least two vertices. Recursive calls keep K inside one instance, and an instance that removes all its edges leaves only single vertices, so K ends in an instance in the third case, with centre u, and K lies in both balls of u. A vertex x ≠ u of K proposes at most d/2 + d/2 = d = O(log² n) · OPT. With O(log n) repetitions this happens for at least one repetition with high probability.
+
+**Rounds.** There are O(log² n) runs of the decomposition. In each, the balls of step 2 are the ones the decomposition computes itself, and the case of an instance is one aggregate per instance. This gives Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds in total.
+
+## Not formalized
+
+Nothing in this folder is formalized in Lean; the whole proof is on paper. The decomposition of [1] and its round bound are used as stated there, together with the fact from its proof and the change for small instances described above.
+
+## Use of AI
+
+The algorithm and the proof were produced with Claude Opus 5.5.
+
+## References
+
+1. V. Ashvinkumar, A. Bernstein, N. Cao, C. Grunau, B. Haeupler, Y. Jiang, D. Nanongkai, H. H. Su. Parallel, distributed, and quantum exact single-source shortest paths with negative edge weights. ESA 2024. [arXiv:2303.00811](https://arxiv.org/abs/2303.00811).
+2. V. Manoharan, V. Ramachandran. Computing minimum weight cycle in the CONGEST model. PODC 2024.
+3. S. Chechik, G. Lifshitz, D. Mukhtar. Girth approximations in the CONGEST model. [arXiv:2603.27601](https://arxiv.org/abs/2603.27601).
+4. Y.-J. Chang, Y. Chen, D. Dey, Y. Jiang, G. Mishra, H. T. Nguyen, M. Yang. The complexity of distributed minimum weight cycle approximation. [arXiv:2603.25368](https://arxiv.org/abs/2603.25368).
