@@ -1,0 +1,127 @@
+# Convergence of the linear stop-gradient flow of non-contrastive learning
+
+2026-12-10
+
+Non-contrastive methods such as BYOL and SimSiam train an encoder and a predictor so that the prediction from one view
+matches the embedding of the other view, with a stop-gradient or an exponential moving average (EMA) on the target
+branch. In [1] these procedures are studied as dynamical systems in the linear case: encoder x ↦ Ax, target
+y ↦ Cy, predictor z ↦ Bz, with x, y ∈ R^m, A, C ∈ R^{n×m}, n > m, B ∈ R^{n×n}, weight decay λ > 0, and the flow
+
+    A' = −(Bᵀ R + λA),   B' = −(R Aᵀ + λB),   C' = κ(A − C),   R = B A Σ − C Σ_yx,
+
+with Σ = E[xxᵀ], Σ_yx = E[yxᵀ] and κ = 1 − α > 0. The stop-gradient flow (SG) is the case C = A. In [1] the equilibria are
+characterized as finitely many algebraic varieties, they are shown to be asymptotically stable in general
+(Proposition 4.10 of [1]), and for a scalar input (m = 1) they are two spheres S₁, S₂ of radii
+
+    r_{1,2} = (|τ| ∓ √Δ)/(2ρ),   Δ = τ² − 4ρλ,   ρ = Σ, τ = Σ_yx,
+
+with S₂ attracting and S₁ of saddle type. The convergence of the SG and EMA flows is left open in [1] (Section 4.3),
+where every one of 10,000 random trials with m = 1 converged. A per-mode analysis under aligned eigenbases is in [2].
+
+This folder proves global convergence for m = 1 and describes the structure of the equilibrium sets for every m.
+
+- **Theorem 1 (any m, SG and EMA).** The matrix D = BᵀB − AAᵀ satisfies D(t) = e^{−2λt} D(0) exactly. On the invariant
+  set {D = 0}, the column space of A is constant in time.
+- **Theorem 2 (SG, m = 1).** For every initial condition the SG flow converges to a single equilibrium: the origin, a
+  point of S₂ or a point of S₁. The starts that converge to S₁ form a set of measure zero, the basins of the origin and
+  of S₂ are open, and the basin of S₂ is nonempty exactly when Δ > 0.
+- **Proposition 3 (EMA, m = 1).** The same holds for the EMA flow, with C → A in the limit (proof sketch).
+- **Proposition 4 (any m).** No nonzero equilibrium of either flow is isolated: each lies on an orbit of equilibria of
+  dimension at least m(2n − m − 1)/2, and every direction along the orbit is a zero eigenvector of the Jacobian. This hints at a possible gap in the
+  asymptotic stability of Proposition 4.10 of [1]. Its conclusion holds in the form of a normally attracting set of
+  equilibria: when the other eigenvalues have negative real part, every solution that starts near such an
+  equilibrium stays near it and converges to an equilibrium close to it.
+
+## Results
+
+### Theorem 1
+
+For both flows, B'ᵀB + BᵀB' − A'Aᵀ − AA'ᵀ = −2λ(BᵀB − AAᵀ), since the terms with R cancel (C enters only through R).
+Hence D(t) = e^{−2λt} D(0), and {D = 0} is invariant. On it, the range of Bᵀ equals the range of BᵀB = AAᵀ, which is the
+column space of A, so A' = −BᵀR − λA has its columns in that space and the space does not move.
+
+### Theorem 2
+
+Let m = 1, ρ > 0, τ ≠ 0, Δ ≠ 0, and write a = A ∈ Rⁿ. Replacing B by −B changes the sign of τ, so let τ > 0.
+
+On {D = 0}, BᵀB = aaᵀ forces B = w âᵀ with |w| = r = |a| and â = a/r constant (Theorem 1). With u = (w · â)/r ∈ [−1, 1]
+the flow reduces to the planar system
+
+    r' = r(τ u r − ρ r² − λ),   u' = τ r (1 − u²),
+
+so u is nondecreasing along every solution: a Lyapunov function. Its equilibria with r > 0 are u = 1 and
+ρr² − τr + λ = 0, that is, the spheres S₁ and S₂.
+
+Proof. Solutions are bounded: |Ba|² = |a|⁴ + aᵀDa gives a' · a ≤ −ρ|a|⁴ + τ|a|³ + c(1 + |a|²), and
+‖B‖² = |a|² + tr D. Let K be the omega-limit set of a solution. It is compact, invariant and internally chain
+transitive, and it lies in {D = 0}. The origin attracts every nearby solution (the linearization there is −λ), so if K
+contains the origin the solution converges to it. Otherwise r is bounded below on K, the map (a, B) ↦ (r, u) is
+continuous on K and carries the flow to the planar system, and the image of K is internally chain transitive. The
+function −u decreases strictly off the set {|u| = 1}, on which it takes only the two values ±1, so the image lies in
+{|u| = 1} with u constant [3, Proposition 6.4]. On u = −1, r decreases strictly, which leaves no such set; on u = 1 the
+flow is the scalar equation r' = r(τr − ρr² − λ), whose internally chain transitive sets are its zeros r₁, r₂. So
+(r, u) → (rᵢ, 1) for i = 1 or 2. The direction â also converges: writing B = w âᵀ + B_⊥ with B_⊥ = B(I − ââᵀ), one has
+B_⊥ᵀB_⊥ = (I − ââᵀ) D (I − ââᵀ), so the component of a' orthogonal to a is at most ρ‖D‖ r + τ‖D‖^{1/2} r, and
+|â'| ≤ c e^{−λt} is integrable. Then w → rᵢ â_∞ and B → rᵢ â_∞ â_∞ᵀ, a single point of Sᵢ. Every point of S₁ has
+an eigenvalue (√Δ/(2ρ))(|τ| − √Δ) > 0 of the Jacobian (the computation of [1]), so a solution that converges to S₁
+eventually lies in the local center-stable manifold, of codimension one, of a point of S₁ [5]. Covering S₁ by
+countably many such neighbourhoods and pulling back by the flow at integer times shows that these starts form a
+countable union of C¹ submanifolds of codimension one. When Δ < 0 the origin is the only equilibrium and every solution
+converges to it.
+
+### Proposition 3
+
+For the EMA flow with m = 1, on {D = 0} write p = c · â. The part of c orthogonal to â decays like e^{−κt}, and in the
+limit the flow becomes
+
+    r' = r(τ u p − ρ r² − λ),   p' = κ(r − p),   u' = τ p (1 − u²).
+
+The half-space {p ≥ 0} is forward invariant, and on a compact invariant set with r bounded below p is positive, so u is
+again a strict Lyapunov function off {|u| = 1}. On u = 1 the planar system in (r, p) has the Dulac function 1/r, with
+divergence −2ρr − κ/r < 0, so it has no closed orbits or cycles of equilibria and its chain transitive sets are its
+equilibria (r, p) = (rᵢ, rᵢ). On {D = 0} the set {a = 0} forces B = 0, where c → 0, so a limit set that meets it
+contains the origin. The steps are those of Theorem 2; this part is a proof sketch.
+
+### Proposition 4
+
+The flows are equivariant under the orthogonal group: (A, B, C) ↦ (QA, QBQᵀ, QC) maps solutions to solutions. If A has
+rank m, the orbit of an equilibrium has dimension at least dim O(n) − dim O(n − m) = m(2n − m − 1)/2, which equals the
+dimension of the varieties {U√S : UᵀU = I} of [1]. The tangent vectors (KA, KB − BK, KC), with K skew-symmetric, lie in
+the kernel of the Jacobian. They give a skew-symmetric M = DAᵀ − BᵀE, the case with eigenvalue 0 in the proof of
+Proposition 4.10 of [1] (with P = AAᵀ = BᵀB, M = KP + PK − BᵀKB). Nearby equilibria on the orbit do not
+converge to each other, so asymptotic stability holds for the set of equilibria and not for a single point. The
+normally attracting form above follows from [4] when the kernel of the Jacobian equals the tangent space of the
+equilibrium set and the other eigenvalues have negative real part. For m = 1 this is the situation of Theorem 2.
+
+## Scope
+
+Theorem 1 and Proposition 4 hold for every m. Theorem 2 and Proposition 3 concern a scalar input (m = 1), any n ≥ 2,
+the continuous-time flow with constant κ, ρ > 0, τ ≠ 0 and λ > 0; Δ = 0, where S₁ and S₂ merge, is excluded. For m ≥ 2 the
+convergence of the flows is not covered here; in random trials with m = 2 (n = 3, random Σ, Σ_yx and λ) all
+trajectories converged as well (numerical only). The stable-manifold statement uses the classical theory of normally
+hyperbolic manifolds of equilibria [4], the center-stable manifold theorem [5] and the Lyapunov criterion for chain
+transitive sets [3].
+
+## Simulations
+
+`sim/` (NumPy, SciPy; each script asserts its claims):
+
+- `sg_m1.py`: D(t) = e^{−2λt}D(0) to 10⁻⁶; constant direction of a and the reduced system on {D = 0}; 400 random runs in
+  the setting of Section 4.3 of [1] (ρ ~ U[0, 3], τ ~ U[−1, 1], λ ~ U[0.01, 0.1], n = 2, normal starts), all
+  converged by t = 2000, 264 to the origin and 136 to S₂ (80 % of the runs with Δ ≥ 0; 82.0 % in [1]); the Jacobian
+  at points of S₂ and S₁ for n = 3: two zero eigenvalues, the rest negative on S₂, one positive eigenvalue on S₁ equal
+  to the predicted value.
+- `ema_m1.py`: the D law for the EMA flow; u nondecreasing along a solution on {D = 0} with p ≥ 0; 150 random runs
+  (κ ~ U[0.05, 1]), all converged by t = 3000, 91 to the origin and 59 to S₂ with C = A.
+
+## References
+
+1. J. Ponce, B. Terver, M. Hebert, M. Arbel. Dual perspectives on non-contrastive self-supervised learning. ICLR 2026,
+   arXiv:2507.01028.
+2. Y. Tian, X. Chen, S. Ganguli. Understanding self-supervised learning dynamics without contrastive pairs. ICML 2021,
+   arXiv:2102.06810.
+3. M. Benaïm. Dynamics of stochastic approximation algorithms. Séminaire de Probabilités XXXIII, Lecture Notes in
+   Mathematics 1709, Springer, 1999.
+4. B. Aulbach. Continuous and discrete dynamics near manifolds of equilibria. Lecture Notes in Mathematics 1058,
+   Springer, 1984.
+5. M. Shub. Global stability of dynamical systems. Springer, 1987.
