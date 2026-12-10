@@ -4,7 +4,7 @@
 
 A planner that ranks action sequences with a learned world model optimizes the model's cost Ĵ in place of the true
 cost J. Which prediction error of the model governs its regret? In [1] the regret is bounded by twice the largest gap
-|Ĵ − J| over all candidate plans, and one-step validation error is reported to be uncorrelated with control success; in [3]
+|Ĵ − J| over all candidate plans, and one-step validation error is reported to be uncorrelated with control success (also in [6]); in [3]
 the 9-step imagination error tracks planning success; in [4] the planning regret is bounded by the JEPA pretraining
 risk. This folder complements the bound of [1] in the smooth regime:
 when both costs are strongly convex and smooth in the plan, the regret is quadratic in the model error, and it depends
@@ -33,8 +33,10 @@ Proof. Since ∇J(u⋆) = 0 and ∇Ĵ(û) = 0, d = ∇Ĵ(u⋆) − ∇Ĵ(û). St
 on J at v = û finish the proof.
 
 The bound of [1] is first order in the cost gap and takes a supremum over all candidates; here the regret is second
-order, and only the gradient of the gap at one plan enters. For linear quadratic control, a regret quadratic in
-the parameter error is known for the certainty-equivalent controller [2]. Both bounds are attained by J(v) = v²/2, Ĵ(v) = (v − c)²/2.
+order, and only the gradient of the gap at one plan enters. A bound of the first-order form, with a maximum of the
+rollout error over all candidates, also appears in [5]. For linear quadratic control, a regret quadratic in the
+parameter error is known for the certainty-equivalent controller [2]. The two bounds of Theorem 1 are attained by
+J(v) = v²/2, Ĵ(v) = (v − c)²/2.
 
 **Corollary 2 (linear latent model, quadratic cost).** Let the latent state follow z_{t+1} = A z_t + B u_t, so that the
 stacked trajectory over P steps is Φ z₀ + G u, and let the model (Â, B) give Φ̂, Ĝ. For the plan cost
@@ -150,3 +152,6 @@ The scripts for the linear worlds run in a few seconds on one core.
    arXiv:1902.07826.
 3. A. Zholus et al. RoboJEPA: Scaling robotic latent world models. arXiv:2610.10515, 2026.
 4. J. Cui et al. A generalization theory for JEPA-based world models. arXiv:2606.27014, 2026.
+5. Y. Wu et al. Two actions from one state: fork futures teach JEPA world models to compare. arXiv:2611.28350, 2026.
+6. J. Cheung, Z. He. One-step prediction fidelity is a poor proxy for planning performance in JEPA world models.
+   arXiv:2610.19375, 2026.

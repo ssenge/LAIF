@@ -10,7 +10,10 @@ projections ⟨θ, z⟩ along random unit directions θ with a weighted characte
 The Cramér–Wold theorem says that P = G when every projection is normal. Rates for the embedding law built on it need a
 quantitative version of this step; in [3] it is used to give a polynomial rate in the number of slices M and the batch
 size N for the entropy gap |h(P) − h(G)|, and the authors flag this step as the one that is only classical in its
-qualitative form (Remark 3 of [3]). This folder works out what the step can give.
+qualitative form (Remark 3 of [3]). Quantitative Cramér–Wold bounds for transport and Zolotarev distances, in terms of
+the same distances between projections, are given in [4, 5]; here the statistic is a weighted characteristic-function
+distance averaged over directions, and the rates are for the L² distance between densities. The size of the statistic
+for anisotropic Gaussian laws at finite batch size is computed in [6]. This folder works out what the step can give.
 
 - Averaged over uniformly random directions, the statistic is exactly a kernel discrepancy between P and G [2], so for
   freshly drawn directions no Cramér–Wold argument is needed for the mean, and the dependence between the directions
@@ -116,3 +119,8 @@ Propositions 1 and 4.
    self-supervised learning. arXiv:2512.19605, 2025.
 3. F. Arnez, A. Gomez-Villa. The SIGReg objective as variational free energy: a theoretical active-inference account
    of JEPA world models. arXiv:2607.13612, 2026.
+4. S. G. Bobkov, F. Götze. Quantified Cramér-Wold continuity theorem for the Kantorovich transport distance.
+   arXiv:2412.10276, 2024.
+5. S. G. Bobkov, F. Götze. A quantitative Cramér-Wold theorem for Zolotarev distances. Electronic Journal of
+   Probability, 2026, arXiv:2506.17745.
+6. R. Das, P. Chaudhari. LeJEPA features are not isotropic, and should not be. arXiv:2611.31216, 2026.
