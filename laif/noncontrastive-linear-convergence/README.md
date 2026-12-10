@@ -16,9 +16,12 @@ characterized as finitely many algebraic varieties, they are shown to be asympto
     r_{1,2} = (|τ| ∓ √Δ)/(2ρ),   Δ = τ² − 4ρλ,   ρ = Σ, τ = Σ_yx,
 
 with S₂ attracting and S₁ of saddle type. The convergence of the SG and EMA flows is left open in [1] (Section 4.3),
-where every one of 10,000 random trials with m = 1 converged. A per-mode analysis under aligned eigenbases is in [2].
+where every one of 10,000 random trials with m = 1 converged. A per-mode analysis for isotropic data is in [2], under the
+assumption of a symmetric predictor; there the fixed points are symmetric, the asymmetric part is observed to vanish in
+simulations, and the non-symmetric case is left open.
 
-This folder proves global convergence for m = 1 and describes the structure of the equilibrium sets for every m.
+This folder proves global convergence for m = 1 and for isotropic data in every dimension, shows that the predictor
+becomes symmetric, and describes the structure of the equilibrium sets.
 
 - **Theorem 1 (any m, SG and EMA).** The matrix D = BᵀB − AAᵀ satisfies D(t) = e^{−2λt} D(0) exactly. On the invariant
   set {D = 0}, the column space of A is constant in time.
@@ -34,6 +37,11 @@ This folder proves global convergence for m = 1 and describes the structure of t
 - **Proposition 5 (any m, isotropic data).** For Σ = ρI and Σ_yx = τI with τ > 0, the trace of the polar factor of B on
   the column space of A, Φ = tr(B (AAᵀ)^{+1/2}), is nondecreasing on {D = 0}: its derivative is an explicit sum of
   squares, which vanishes only where that polar factor is orthogonal and symmetric. For m = 1, Φ = u.
+- **Theorem 6 (symmetry of the predictor, any m).** For Σ = ρI and any symmetric Σ_yx, the SG flow satisfies
+  ‖B − Bᵀ‖ ≤ (‖B₀ − B₀ᵀ‖ + ct) e^{−λt} from every initial condition, with c determined by the start.
+- **Theorem 7 (isotropic data, any m).** For Σ = ρI, Σ_yx = τI with τ > 0 and Δ ≠ 0, the SG flow converges from every
+  initial condition to an equilibrium with B symmetric positive semidefinite, eigenvalues in {0, r₁, r₂}, and AAᵀ = B².
+  Limits with an eigenvalue r₁ arise only from a set of starts of measure zero. (For τ < 0 replace B by −B.)
 
 ## Results
 
@@ -111,12 +119,38 @@ of Ō have norm at most 1, tr Y = ½ Σ_ij (y_i + y_j) Ō_ij² plus the two defe
 (y_i + y_j)²/4 − y_i y_j/2 = (y_i² + y_j²)/4 completes the square. For m = 1 the formula is u' = τr(1 − u²) of Theorem 2.
 With a general Σ the Σ terms equal ½ Σ_ij (AΣAᵀ)_ij (Ō_ji − Ō_ij)(y_j − y_i)/(y_i + y_j), which can be negative.
 
+### Theorem 6
+
+The Σ_yx term of B' is AΣ_yxAᵀ, which is symmetric, so K = B − Bᵀ satisfies K' = −λK − ρ(BP − PBᵀ) with P = AAᵀ. Then
+
+    (‖K‖²/2)' = −λ‖K‖² − ρ⟨K, BP − PBᵀ⟩,   ⟨K, BP − PBᵀ⟩ = −2 tr(PKB).
+
+On {D = 0}, P = BᵀB and −tr(BᵀB K B) = ‖BᵀB‖² − ⟨BᵀB, B²⟩ ≥ 0, since ‖B²‖ ≤ ‖BᵀB‖ (Frobenius norms; ‖B²‖² = ⟨BBᵀ, BᵀB⟩).
+Off it, P = BᵀB − D adds at most 2ρ‖D‖‖K‖‖B‖, and D decays like e^{−2λt} (Theorem 1). With bounded trajectories,
+(‖K‖²/2)' ≤ −λ‖K‖² + c e^{−2λt}‖K‖, which gives the bound.
+
+### Theorem 7
+
+With S = (B + Bᵀ)/2, Theorem 6 and Theorem 1 give S' = −f'(S) + g(t), with f(b) = λb²/2 − τb³/3 + ρb⁴/4 applied to the
+spectrum and ‖g(t)‖ ≤ C(1 + t)e^{−λt}. On the limit set, where D = 0 and B = Bᵀ, the flow is B' = −∇F(B) with
+F(B) = tr f(B), a gradient flow whose equilibria are the symmetric matrices with eigenvalues among the zeros 0, r₁, r₂ of
+f'. F takes finitely many values on them, so the omega-limit set, which is internally chain transitive, consists of
+equilibria with one spectrum [3, Proposition 6.4]. The matrix f'(S) commutes with S, so the spectral projector of each
+group of eigenvalues with a common limit moves only through g, at speed at most C‖g‖ divided by the spectral gap:
+the projectors converge, and so does S. Since A' = (−ρBᵀB + τBᵀ − λ)A and the bracket tends to 0 on the range of the
+limit of B and to −λ on its kernel, exponentially fast, A converges as well. At an equilibrium with an eigenvector v
+for r₁, the family A = A₀ + x vqᵀ, B = B₀ + y vvᵀ (A₀, B₀ orthogonal to v) is invariant and follows the m = 1 system
+x' = −(ρy − τ)xy − λx, y' = −(ρy − τ)x² − λy, whose Jacobian at (r₁, r₁) has negative determinant
+−2r₁²(2ρr₁ − τ)(ρr₁ − τ). So the full Jacobian has a positive eigenvalue there, and the center-stable manifold argument
+of Theorem 2 applies. The Hessian of f at the zeros is f''(0) = λ and f''(r) = τr − 2λ, positive at r₂ and negative at r₁.
+
 ## Scope
 
-Theorem 1 and Proposition 4 hold for every m. Theorem 2 and Proposition 3 concern a scalar input (m = 1), any n ≥ 2,
+Theorem 1 and Proposition 4 hold for every m; Theorems 6 and 7 hold for every m and n under the stated isotropy, for
+the SG flow with equal learning rates for encoder and predictor (as in [1]; [2] allows a different rate for the
+predictor). Theorem 2 and Proposition 3 concern a scalar input (m = 1), any n ≥ 2,
 the continuous-time flow with constant κ, ρ > 0, τ ≠ 0 and λ > 0; Δ = 0, where S₁ and S₂ merge, is excluded. For m ≥ 2 the
-convergence of the flows is not covered here; Proposition 5 gives a monotone quantity for isotropic data on the
-invariant set, defined while A has full rank; in random trials with m = 2 (n = 3, random Σ, Σ_yx and λ) all
+convergence for a non-isotropic Σ, and of the EMA flow, is not covered here; in random trials with m = 2 (n = 3, random Σ, Σ_yx and λ) all
 trajectories converged as well (numerical only). The stable-manifold statement uses the classical theory of normally
 hyperbolic manifolds of equilibria [4], the center-stable manifold theorem [5] and the Lyapunov criterion for chain
 transitive sets [3].
@@ -132,6 +166,10 @@ transitive sets [3].
   to the predicted value.
 - `ema_m1.py`: the D law for the EMA flow; u nondecreasing along a solution on {D = 0} with p ≥ 0; 150 random runs
   (κ ~ U[0.05, 1]), all converged by t = 3000, 91 to the origin and 59 to S₂ with C = A.
+- `iso_general.py`: Theorem 6 (the identity and its sign on {D = 0} in 500 states; ‖K(t)‖e^{λt}/√(1 + t) bounded
+  along full trajectories with indefinite symmetric Σ_yx) and Theorem 7 (40 random isotropic runs with n = 2 to 5,
+  m = 1 to n and τ of both signs: all converge, sign(τ)B symmetric positive semidefinite with eigenvalues in
+  {0, r₁, r₂}, never r₁; the positive Jacobian eigenvalue at an equilibrium with an r₁ eigenvalue).
 - `lyapunov_iso.py`: Proposition 5 against finite differences of the flow in 300 random states (m = 1 to 4,
   n = m to m + 2), relative error below 10⁻⁷; the case m = 1; a state with Φ' < 0 for a general Σ.
 
