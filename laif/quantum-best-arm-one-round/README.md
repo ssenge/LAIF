@@ -14,7 +14,7 @@ The hard distribution of [1, Section B.2] is used unchanged: the best arm i* is 
 
 ## 1. Output probabilities are trigonometric polynomials
 
-The entries of O_i, of its inverse and of their controlled versions are 0, 1, ±cos θ_i and ±sin θ_i. After q_i queries to arm i, every amplitude of the final state is therefore a trigonometric polynomial of degree at most q_i in θ_i, and every output probability is a real trigonometric polynomial of degree at most 2q_i in θ_i. In terms of p_i it is a polynomial in √p_i and √(1 − p_i), not always in p_i: one query followed by a Hadamard gate outputs 0 with probability 1/2 + √(p(1 − p)). This hints at a possible gap in [1, Proposition B.7], which states a polynomial of degree 2q_i in p_i; the proof below works with θ throughout.
+The entries of O_i, of its inverse and of their controlled versions are 0, 1, ±cos θ_i and ±sin θ_i. After q_i queries to arm i, every amplitude of the final state is therefore a trigonometric polynomial of degree at most q_i in θ_i, and every output probability is a real trigonometric polynomial of degree at most 2q_i in θ_i. The same description of acceptance probabilities is used in [3] for a lower bound of Ω(log(1/δ)) on testing a single arm with error δ. In terms of p_i it is a polynomial in √p_i and √(1 − p_i), not always in p_i: one query followed by a Hadamard gate outputs 0 with probability 1/2 + √(p(1 − p)). This hints at a possible gap in [1, Proposition B.7], which states a polynomial of degree 2q_i in p_i; the proof below works with θ throughout.
 
 For an arm i, let T_i(θ) be the probability that the algorithm outputs i when θ_i = θ, averaged over the means of the other arms drawn from U(L). Then T_i is a real trigonometric polynomial of degree D_i ≤ 2q_i with 0 ≤ T_i(θ) ≤ 1 for every real θ, since the circuit is a valid circuit for every rotation angle.
 
@@ -109,3 +109,5 @@ The results, proofs and scripts were produced with Claude Opus 5.5.
 [1] H. Li, C. Wang, X. Wang. Quantum best arm identification with limited round of adaptivity: lower bounds and algorithms. NeurIPS 2026, arXiv:2612.05168.
 
 [2] A. Agarwal, S. Agarwal, S. Assadi, S. Khanna. Learning with limited rounds of adaptivity: coin tossing, multi-armed bandits, and ranking from pairwise comparisons. COLT 2017.
+
+[3] M. Liu, Z. Li, J. C. S. Lui. Quantum multi-armed bandits and linear bandits: lower bounds and algorithms. arXiv:2608.14319, 2026.
