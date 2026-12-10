@@ -6,9 +6,9 @@ Written 10 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | minimax regret with r rounds | Θ(K log(1 + T/K)) with full adaptivity [1] | Ω(K^{1−1/r} T^{1/r}/r²) for K ≥ 16r and T ≥ 2^r K | Claim; constants checked by script; counting and arithmetic steps in Lean |
+| Thm 1 | minimax regret with r rounds | Θ(K log(1 + T/K)) with full adaptivity [1] | Ω(K^{1−1/r} T^{1/r}/r^{3/2}) for K ≥ 64 and T ≥ 2^r K | Claim; constants checked by script; counting and arithmetic steps in Lean |
 | Thm 2 | the same | | O(r K^{1−1/r} T^{1/r} log(TK)), so the r-round minimax regret is K^{1−1/r} T^{1/r} up to factors polynomial in r and log(TK) | Claim; simulated |
-| Thm 3 | minimax regret of d-dimensional quantum linear bandits with r rounds | Ω(d log(1 + T/d)) with full adaptivity [1] | Ω(d^{1−1/r} T^{1/r}/r²) for d ≥ 16r and T ≥ 2^r d, on the d unit vectors | Claim; follows from Thm 1 |
+| Thm 3 | minimax regret of d-dimensional quantum linear bandits with r rounds | Ω(d log(1 + T/d)) with full adaptivity [1] | Ω(d^{1−1/r} T^{1/r}/r^{3/2}) for d ≥ 64 and T ≥ 2^r d, on the d unit vectors | Claim; follows from Thm 1 |
 | Thm 4 | the same, K actions | O(d log T log(dT) min{√log(KT), √d}) with full adaptivity [4] | O(r A^{1−1/r} T^{1/r}) with A = d log(dT) min{√log(KT), √d}, for T ≥ 2^r A | Claim; simulated |
 
 With full adaptivity the minimax regret is Θ(K log(1 + T/K)) [1], logarithmic in T. With r rounds it grows as T^{1/r}, so a constant number of rounds costs a polynomial factor in T, and about log(T/K) rounds bring the regret back to K · polylog(T). The classical analogue, minimax regret Θ̃(√K T^{1/(2−2^{1−r})}) with r batches, is in [3]; the quantum exponent 1/r comes from the quadratically smaller number of calls needed to detect a gap. Limited adaptivity for quantum bandits is studied for best-arm identification in [2].
@@ -17,21 +17,23 @@ For linear bandits with K actions in dimension d, Theorems 3 and 4 give the same
 
 ## 1. Lower bound
 
-**Theorem 1.** Let r ≥ 1, K ≥ 16r and T ≥ 2^r K. For every r-round algorithm there is an instance on which its expected regret is at least K^{1−1/r} T^{1/r}/(302 r²).
+**Theorem 1.** Let r ≥ 1, K ≥ 64 and T ≥ 2^r K. For every r-round algorithm there is an instance on which its expected regret is at least K^{1−1/r} T^{1/r}/(365 r^{3/2}).
 
-*Proof.* Put s_j = K (T/K)^{j/r} for j = 0, …, r, so s_0 = K and s_r = T. Let I_0 be the instance with every mean equal to 1/2, let t_j be the number of calls made in rounds 1 to j (t_0 = 0), and let j* be the first j with t_j ≥ s_j. It exists since t_r = T. Fix j with P_{I_0}(j* = j) ≥ 1/r. The event {j* = j} and the allocation of round j depend only on the outcomes of rounds 1 to j − 1, and on this event t_{j−1} < s_{j−1}.
+*Proof.* Put s_j = K (T/K)^{j/r} for j = 0, …, r, so s_0 = K, s_r = T and s_j = x s_{j−1} with x = (T/K)^{1/r} ≥ 2. Let I_0 be the instance with every mean equal to 1/2, let t_j be the number of calls made in rounds 1 to j (t_0 = 0), and let j* be the first j with t_j ≥ s_j. It exists since t_r = T. Fix j with P_{I_0}(j* = j) ≥ 1/r, and write E = {j* = j} and P = P_{I_0}(E). The event E and the allocation of round j depend only on the outcomes of rounds 1 to j − 1, and on E we have t_{j−1} < s_{j−1}.
 
-*Truncation.* Run the algorithm only while its total number of calls stays at most s_{j−1}, and stop before the first round that would pass it; this is decided at the start of each round. Record the allocation of the next round in the truncated transcript. Then {j* = j} and the allocation of round j are functions of the truncated transcript, and the truncated run makes at most s_{j−1} calls.
+*Choice of the arm.* Run the algorithm only while its total number of calls stays at most s_{j−1}, and stop before the first round that would pass it. Let q_b be the number of calls of this run to arm b, so Σ_b E_{I_0}[q_b 1_E] ≤ s_{j−1} P. By Markov's inequality at most K/2 arms have E_{I_0}[q_b 1_E] > 2 s_{j−1} P/K. At most one arm receives more than half of the calls of round j, so at most K/4 arms have P_{I_0}(E and b receives more than half of round j) > 4P/K. Fix an arm a outside both sets, put ε = 0.37 and Q = 2 s_{j−1}/(Kε); then P_{I_0}(E and q_a > Q) ≤ εP.
 
-*Choice of the arm.* Let q_a be the number of calls of the truncated run to arm a, so Σ_a q_a ≤ s_{j−1}. By Markov's inequality fewer than K/4 arms have E_{I_0}[q_a] > 4s_{j−1}/K. At most one arm receives more than half of the calls of round j, so fewer than K/4 arms have P_{I_0}(j* = j and a receives more than half of round j) > 4/K. Fix an arm a outside both sets.
+*Truncation.* Stop the run also before the first round that would bring the calls to a above Q. Both stopping rules are decided at the start of a round, so every path of the truncated run makes at most Q calls to a, and its transcript determines the event E′ that E holds, the run was not stopped by the second rule before round j, and a receives at most half of the calls of round j. On E, rounds 1 to j − 1 are not stopped by the first rule, and a stop by the second rule before round j means q_a > Q. Hence P_{I_0}(E′) ≥ P(1 − ε − 4/K) ≥ p_0 := (0.63 − 4/K)/r.
 
-*Indistinguishability.* Let I_a be I_0 with μ_a = 1/2 + Δ_j, where Δ_j = cK/s_{j−1} and c = 1/(40r), so Δ_j ≤ 1/40. The angle of arm a changes by δθ = (1/2) arcsin(2Δ_j) ≤ 1.1 Δ_j. For a round whose allocation is fixed, the hybrid argument bounds the change of the final state by 2q δθ in Euclidean norm, where q is the number of calls to a in that round, and the total variation distance of the outcomes by the same quantity. Over the rounds, the total variation distance of the truncated transcripts satisfies TV(P_XY, Q_XY) ≤ TV(P_X, Q_X) + E_{P_X}[TV(P_{Y|X}, Q_{Y|X})], so it is at most 2δθ E_{I_0}[q_a] ≤ 8.8c.
+*Indistinguishability.* Let I_a be I_0 with μ_a = 1/2 + Δ, where Δ = cK/s_{j−1} and c = ε√p_0/6.3, so Δ ≤ 1/4. The angle of arm a changes by δθ = (1/2) arcsin(2Δ) ≤ 1.05 Δ. Each round starts from a fixed state given the earlier outcomes, its circuit applies the oracle of a (or its inverse, or a controlled version) q times, and each such call changes the final pure state by an angle of at most δθ, so the two final states have overlap at least cos(q δθ). The Bhattacharyya coefficient of the measurement outcomes is at least this overlap. Over the rounds, the coefficient of the whole transcripts is at least the product of these cosines along every path, and cos(u) cos(v) ≥ cos(u + v) for u, v ≥ 0 with u + v ≤ π/2; since every path calls a at most Q times, the coefficient is at least cos(Q δθ). Coarse graining to the event E′, with P_{I_0}(E′) = sin²α and P_{I_a}(E′) = sin²β, gives cos(α − β) ≥ cos(Q δθ), so |α − β| ≤ Q δθ and √P_{I_a}(E′) ≥ √P_{I_0}(E′) − Q δθ. Here Q δθ ≤ 2.1c/ε = √p_0/3, so P_{I_a}(E′) ≥ (4/9) p_0.
 
-*Regret.* Hence with probability at least 1/r − 4/K − 8.8c ≥ 0.53/r under I_a, the event j* = j holds and at least (s_j − s_{j−1})/2 calls of round j go to arms other than a, each costing Δ_j. The expected regret on I_a is at least
+*Regret.* On E′ under I_a, round j makes t_j − t_{j−1} ≥ s_j − s_{j−1} calls, at least half of them to arms other than a, each costing Δ. The expected regret on I_a is at least
 
-Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ (cK/2)((T/K)^{1/r} − 1) · 0.53/r ≥ K^{1−1/r} T^{1/r}/(302 r²),
+Δ (s_j − s_{j−1})/2 · (4/9) p_0 = (cK/2)(x − 1)(4/9) p_0 ≥ K^{1−1/r} T^{1/r}/(365 r^{3/2}),
 
-using (T/K)^{1/r} ≥ 2. ∎
+using x − 1 ≥ x/2, √p_0 ≥ 0.75/√r for K ≥ 64, and K x = K^{1−1/r} T^{1/r}. ∎
+
+With the total variation distance in place of the Bhattacharyya coefficient, thresholds 4S/K and 4/K in the choice of the arm, no second truncation and c = 1/(40r), the same argument gives the bound K^{1−1/r} T^{1/r}/(302 r²) for K ≥ 16r; the Lean steps below are those of this version.
 
 ## 2. Upper bound
 
@@ -45,9 +47,9 @@ using (T/K)^{1/r} ≥ 2. ∎
 
 **Setting.** As in [4], an action is a vector x in a known finite set A ⊂ ℝ^d of size K, with mean reward x^⊤θ ∈ [0, 1] for an unknown θ ∈ ℝ^d, and its reward oracle O_x prepares a superposition over outcomes whose reward has mean x^⊤θ. A call to x costs regret max_{y∈A} y^⊤θ − x^⊤θ. Rounds are defined as above, with actions in place of arms.
 
-**Theorem 3.** Let r ≥ 1, d ≥ 16r and T ≥ 2^r d, and let A be the set of the d unit vectors. For every r-round algorithm there is a θ on which its expected regret is at least d^{1−1/r} T^{1/r}/(302 r²).
+**Theorem 3.** Let r ≥ 1, d ≥ 64 and T ≥ 2^r d, and let A be the set of the d unit vectors. For every r-round algorithm there is a θ on which its expected regret is at least d^{1−1/r} T^{1/r}/(365 r^{3/2}).
 
-*Proof.* The mean of the unit vector e_a is θ_a, so the instances with θ_a = sin²(angle of arm a) and the Bernoulli reward oracles that apply R_y to a reward qubit and copy it to an outcome register are exactly the K-armed instances of Theorem 1 with K = d. The oracle of e_a changes by at most the change of its rotation angle in operator norm, so the proof of Theorem 1 applies unchanged. ∎
+*Proof.* The mean of the unit vector e_a is θ_a, so the instances with θ_a = sin²(angle of arm a) and the Bernoulli reward oracles that apply R_y to a reward qubit and copy it to an outcome register are exactly the K-armed instances of Theorem 1 with K = d. A change of the rotation angle by δθ changes such an oracle by an angle of at most δθ, so the proof of Theorem 1 applies unchanged. ∎
 
 **Theorem 4.** For every finite A ⊂ ℝ^d of size K ≥ 2 there is an r-round algorithm with expected regret at most 4r A^{1−1/r} T^{1/r} + r for T ≥ 2^r A, where A = C d log(dT) min{√log(KT), √d} for an absolute constant C.
 
@@ -57,13 +59,14 @@ using (T/K)^{1/r} ≥ 2. ∎
 
 ## Scripts
 
-- `sim/lb_constants.py` checks the constants of Theorem 1 for r ≤ 30 and a grid of K and T: the success factor 1/r − 4/K − 8.8c ≥ 0.53/r, the bound Δ_j ≤ 1/40, the angle shift δθ ≤ 1.1Δ_j, and the final regret bound for every j.
+- `sim/lb_constants.py` checks the constants of the total variation version for r ≤ 30: the success factor 1/r − 4/K − 8.8c ≥ 0.53/r, Δ ≤ 1/40, δθ ≤ 1.1Δ, and the bound K x/(302 r²).
+- `sim/lb_fidelity.py` checks the constants of Theorem 1 for r ≤ 200 and a grid of K ≥ 64 and x ≥ 2: the bounds Δ ≤ 1/4 and δθ ≤ 1.05Δ, Q δθ = √p_0/3 ≤ arcsin √p_0, the event bound (4/9) p_0, and the final regret bound.
 - `sim/linear.py` runs the algorithm of Theorem 4 with an idealized design estimate (all surviving means within ε with probability 1 − 1/T, arbitrary otherwise, at a cost of A/ε calls spread over d survivors) on 300 random, near-tie and small-gap instances with d < 20, K < 200, r ≤ 6 and T up to 10⁶ · 2^r A, and asserts regret at most 5r A^{1−1/r} T^{1/r} + r.
 - `sim/upper.py` runs the algorithm of Theorem 2 with an idealized mean estimator (error at most ε with probability 1 − δ, arbitrary otherwise) on 300 random and hard instances with K ≤ 50, T ≤ 10⁹ and r ≤ 6, and asserts regret at most 10 K^{1−1/r} T^{1/r} log(TK).
 
 ## Lean
 
-`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of Theorem 1. It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
+`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of the total variation version of Theorem 1 (bound K^{1−1/r} T^{1/r}/(302 r²) for K ≥ 16r). It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
 
 - `card_mul_le`, `card_bad_le` and `exists_good_arm`: the choice of the planted arm. If the counts sum to at most S and the probabilities to at most 1, some arm has count at most 4S/K and probability at most 4/K.
 - `angle_shift`: sin²(π/4 + δ) = 1/2 + Δ for δ = (1/2) arcsin(2Δ), and δ ≤ 1.1Δ for 0 ≤ Δ ≤ 1/40.
@@ -71,7 +74,7 @@ using (T/K)^{1/r} ≥ 2. ∎
 - `regret_arith` and `grid_identity`: the final inequality Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
 - Non-vacuity: `exists_good_arm_content` gives counts for which one arm violates the count condition, so the choice of the arm is not automatic, and `regret_content` shows that the bound is positive for r = 1, K = 16, T = 32.
 
-Not formalized: the hybrid bound on the total variation distance and its chain rule over the rounds in Theorem 1, and Theorems 2 to 4.
+Not formalized: the overlap bound per round and its composition over the rounds in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the choice of the arm with thresholds 2S/K and 4P/K, the final arithmetic of the bound with r^{3/2}, and Theorems 2 to 4.
 
 ## Use of AI
 
