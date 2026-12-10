@@ -8,8 +8,12 @@ Written 10 Dec 2026.
 |---|---|---|---|---|
 | Thm 1 | minimax regret with r rounds | Θ(K log(1 + T/K)) with full adaptivity [1] | Ω(K^{1−1/r} T^{1/r}/r²) for K ≥ 16r and T ≥ 2^r K | Claim; constants checked by script; counting and arithmetic steps in Lean |
 | Thm 2 | the same | | O(r K^{1−1/r} T^{1/r} log(TK)), so the r-round minimax regret is K^{1−1/r} T^{1/r} up to factors polynomial in r and log(TK) | Claim; simulated |
+| Thm 3 | minimax regret of d-dimensional quantum linear bandits with r rounds | Ω(d log(1 + T/d)) with full adaptivity [1] | Ω(d^{1−1/r} T^{1/r}/r²) for d ≥ 16r and T ≥ 2^r d, on the d unit vectors | Claim; follows from Thm 1 |
+| Thm 4 | the same, K actions | O(d log T log(dT) min{√log(KT), √d}) with full adaptivity [4] | O(r A^{1−1/r} T^{1/r}) with A = d log(dT) min{√log(KT), √d}, for T ≥ 2^r A | Claim; simulated |
 
 With full adaptivity the minimax regret is Θ(K log(1 + T/K)) [1], logarithmic in T. With r rounds it grows as T^{1/r}, so a constant number of rounds costs a polynomial factor in T, and about log(T/K) rounds bring the regret back to K · polylog(T). The classical analogue, minimax regret Θ̃(√K T^{1/(2−2^{1−r})}) with r batches, is in [3]; the quantum exponent 1/r comes from the quadratically smaller number of calls needed to detect a gap. Limited adaptivity for quantum bandits is studied for best-arm identification in [2].
+
+For linear bandits with K actions in dimension d, Theorems 3 and 4 give the same picture with K replaced by d: the r-round minimax regret is d^{1−1/r} T^{1/r} up to factors polynomial in r and log(dKT), for K polynomial in d. For larger K the bounds differ by at most a factor (log K)^{(1−1/r)/2}, and by at most d^{(1−1/r)/2} for every K.
 
 ## 1. Lower bound
 
@@ -37,9 +41,24 @@ using (T/K)^{1/r} ≥ 2. ∎
 
 *Analysis.* With probability at least 1 − r/T all estimates are within their precision; otherwise the regret is at most T, which adds at most r. On this event the best arm survives every round, and every arm that survives round j has gap at most 4ε_j. Round 1 costs at most s_1 = K(T/K)^{1/r}. Round j with 2 ≤ j ≤ r − 1 costs at most s_j · 4ε_{j−1} = 4KL(T/K)^{1/r}, and round r costs at most T · 4ε_{r−1} = 4KL(T/K)^{1/r}. Summing over the rounds gives O(r K^{1−1/r} T^{1/r} log(TK)). ∎
 
+## 3. Linear bandits
+
+**Setting.** As in [4], an action is a vector x in a known finite set A ⊂ ℝ^d of size K, with mean reward x^⊤θ ∈ [0, 1] for an unknown θ ∈ ℝ^d, and its reward oracle O_x prepares a superposition over outcomes whose reward has mean x^⊤θ. A call to x costs regret max_{y∈A} y^⊤θ − x^⊤θ. Rounds are defined as above, with actions in place of arms.
+
+**Theorem 3.** Let r ≥ 1, d ≥ 16r and T ≥ 2^r d, and let A be the set of the d unit vectors. For every r-round algorithm there is a θ on which its expected regret is at least d^{1−1/r} T^{1/r}/(302 r²).
+
+*Proof.* The mean of the unit vector e_a is θ_a, so the instances with θ_a = sin²(angle of arm a) and the Bernoulli reward oracles that apply R_y to a reward qubit and copy it to an outcome register are exactly the K-armed instances of Theorem 1 with K = d. The oracle of e_a changes by at most the change of its rotation angle in operator norm, so the proof of Theorem 1 applies unchanged. ∎
+
+**Theorem 4.** For every finite A ⊂ ℝ^d of size K ≥ 2 there is an r-round algorithm with expected regret at most 4r A^{1−1/r} T^{1/r} + r for T ≥ 2^r A, where A = C d log(dT) min{√log(KT), √d} for an absolute constant C.
+
+*Algorithm.* For a set X of surviving actions and a precision ε, the design estimate of [4] (Lemma 4.3 and the choice between the two estimators made there by the smaller budget) computes a small-support approximate G-optimal design of X, calls only actions of its support, and returns estimates of every mean in X within ε, with failure probability at most δ = 1/T. Its number of calls is fixed in advance and is at most A/ε for a suitable C; its runs are independent phase estimation or amplitude estimation circuits, measured at the end. Put s_j = A(T/A)^{j/r} and ε_j = A/s_j. In round j ≤ r − 1, run the design estimate on the surviving set with precision ε_j, which takes at most s_j calls, and keep the actions whose estimate is at least the largest estimate minus 2ε_j. In round r, spend the remaining calls on surviving actions. Rounds 1 to r − 1 use at most Σ_{j<r} s_j ≤ 2s_{r−1} ≤ T calls, since (T/A)^{1/r} ≥ 2.
+
+*Analysis.* With probability at least 1 − r/T all estimates are within their precision; otherwise the regret is at most T, which adds at most r. On this event a best action survives every round, every action that survives round j has gap at most 4ε_j, and every call of round j ≥ 2 goes to an action that survived round j − 1, since the design support lies in the surviving set. Round 1 costs at most s_1 = A(T/A)^{1/r}, round j with 2 ≤ j ≤ r − 1 costs at most s_j · 4ε_{j−1} = 4A(T/A)^{1/r}, and round r costs at most T · 4ε_{r−1} = 4A(T/A)^{1/r}. Since A(T/A)^{1/r} = A^{1−1/r} T^{1/r}, the regret is at most 4r A^{1−1/r} T^{1/r} + r. ∎
+
 ## Scripts
 
 - `sim/lb_constants.py` checks the constants of Theorem 1 for r ≤ 30 and a grid of K and T: the success factor 1/r − 4/K − 8.8c ≥ 0.53/r, the bound Δ_j ≤ 1/40, the angle shift δθ ≤ 1.1Δ_j, and the final regret bound for every j.
+- `sim/linear.py` runs the algorithm of Theorem 4 with an idealized design estimate (all surviving means within ε with probability 1 − 1/T, arbitrary otherwise, at a cost of A/ε calls spread over d survivors) on 300 random, near-tie and small-gap instances with d < 20, K < 200, r ≤ 6 and T up to 10⁶ · 2^r A, and asserts regret at most 5r A^{1−1/r} T^{1/r} + r.
 - `sim/upper.py` runs the algorithm of Theorem 2 with an idealized mean estimator (error at most ε with probability 1 − δ, arbitrary otherwise) on 300 random and hard instances with K ≤ 50, T ≤ 10⁹ and r ≤ 6, and asserts regret at most 10 K^{1−1/r} T^{1/r} log(TK).
 
 ## Lean
@@ -52,7 +71,7 @@ using (T/K)^{1/r} ≥ 2. ∎
 - `regret_arith` and `grid_identity`: the final inequality Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
 - Non-vacuity: `exists_good_arm_content` gives counts for which one arm violates the count condition, so the choice of the arm is not automatic, and `regret_content` shows that the bound is positive for r = 1, K = 16, T = 32.
 
-Not formalized: the hybrid bound on the total variation distance and its chain rule over the rounds in Theorem 1, and Theorem 2.
+Not formalized: the hybrid bound on the total variation distance and its chain rule over the rounds in Theorem 1, and Theorems 2 to 4.
 
 ## Use of AI
 
@@ -65,3 +84,5 @@ The results, proofs and scripts were produced with Claude Opus 5.5.
 [2] H. Li, C. Wang, X. Wang. Quantum best arm identification with limited round of adaptivity: lower bounds and algorithms. NeurIPS 2026, arXiv:2612.05168.
 
 [3] Z. Gao, Y. Han, Z. Ren, Z. Zhou. Batched multi-armed bandits problem. NeurIPS 2019.
+
+[4] M. Liu, Z. Li, J. C. S. Lui. Regret bounds for quantum linear bandits. arXiv:2611.15237, 2026.
