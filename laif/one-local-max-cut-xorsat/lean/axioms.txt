@@ -1,0 +1,6 @@
+'OneLocal.radius_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.radius_one_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.radius_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.radius_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.radius_one_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.radius_two_hyp_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]

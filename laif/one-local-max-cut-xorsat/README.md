@@ -68,7 +68,7 @@ The proof of Theorem 4 in [4] uses, in Claims 6 and 8, that the outputs of two n
 
 ## Status
 
-Claim: Theorems 1 to 4 have written proofs. Numerical checks in `sim/`:
+Claim: Theorems 1 to 4 have written proofs, with the Lean part below. Numerical checks in `sim/`:
 - `thm2_check.py` and `thm3_check.py` check every identity and inequality of the proofs of Theorems 1 and 2 exactly, on random rules with small coin spaces.
 - `relax.py` checks the concavity of J on a grid.
 - `qaoa1_brute.py` compares the depth-1 formula with a statevector computation on hypertrees.
@@ -76,9 +76,11 @@ Claim: Theorems 1 to 4 have written proofs. Numerical checks in `sim/`:
 - `check_gauss.py`, `spec_r.py` and `spec_lim.py` compare the closed form of Theorem 4 with a linear program over the spectrum.
 - `claim8.py` gives the Monte Carlo estimate of the remark.
 
+Lean (`lean/OneLocal/Spectral.lean`, standard axioms only, `lean/axioms.txt`): the Gauss quadrature step of Theorem 4 for r = 1 and r = 2. If p is nonnegative on [−2√(D−1), 2√(D−1)] and D ≥ 2, then C ≤ 1/2 for r = 1 (`radius_one`) and C ≤ √(2D − 1)/(2√D) for r = 2 (`radius_two`), and √(2D − 1)/(2√D) < 1/√2 (`radius_two_lt`). Non-vacuity: `radius_one_attained` shows that the polynomial (x − √D)²/(2D) is nonnegative and gives equality, `radius_one_content` that the conclusion fails for ρ₁ = −1, and `radius_two_hyp_satisfiable` that the hypothesis of `radius_two` can hold.
+
 Assuming: the Wasserstein CLT bound of [6] and the spectral limit of [7].
 
-Not formalized: all four theorems.
+Not formalized: Theorems 1 to 3, Theorem 4 for r ≥ 3, and the step of Theorem 4 from the covariance matrix to the polynomial inequality.
 
 ## Use of AI
 
