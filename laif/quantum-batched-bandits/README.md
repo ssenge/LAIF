@@ -6,7 +6,7 @@ Written 10 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | minimax regret with r rounds | Θ(K log(1 + T/K)) with full adaptivity [1] | Ω(K^{1−1/r} T^{1/r}/r²) for K ≥ 16r and T ≥ 2^r K | Claim; constants checked by script |
+| Thm 1 | minimax regret with r rounds | Θ(K log(1 + T/K)) with full adaptivity [1] | Ω(K^{1−1/r} T^{1/r}/r²) for K ≥ 16r and T ≥ 2^r K | Claim; constants checked by script; counting and arithmetic steps in Lean |
 | Thm 2 | the same | | O(r K^{1−1/r} T^{1/r} log(TK)), so the r-round minimax regret is K^{1−1/r} T^{1/r} up to factors polynomial in r and log(TK) | Claim; simulated |
 
 With full adaptivity the minimax regret is Θ(K log(1 + T/K)) [1], logarithmic in T. With r rounds it grows as T^{1/r}, so a constant number of rounds costs a polynomial factor in T, and about log(T/K) rounds bring the regret back to K · polylog(T). The classical analogue, minimax regret Θ̃(√K T^{1/(2−2^{1−r})}) with r batches, is in [3]; the quantum exponent 1/r comes from the quadratically smaller number of calls needed to detect a gap. Limited adaptivity for quantum bandits is studied for best-arm identification in [2].
@@ -42,7 +42,17 @@ using (T/K)^{1/r} ≥ 2. ∎
 - `sim/lb_constants.py` checks the constants of Theorem 1 for r ≤ 30 and a grid of K and T: the success factor 1/r − 4/K − 8.8c ≥ 0.53/r, the bound Δ_j ≤ 1/40, the angle shift δθ ≤ 1.1Δ_j, and the final regret bound for every j.
 - `sim/upper.py` runs the algorithm of Theorem 2 with an idealized mean estimator (error at most ε with probability 1 − δ, arbitrary otherwise) on 300 random and hard instances with K ≤ 50, T ≤ 10⁹ and r ≤ 6, and asserts regret at most 10 K^{1−1/r} T^{1/r} log(TK).
 
-Not formalized: Theorems 1 and 2.
+## Lean
+
+`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of Theorem 1. It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
+
+- `card_mul_le`, `card_bad_le` and `exists_good_arm`: the choice of the planted arm. If the counts sum to at most S and the probabilities to at most 1, some arm has count at most 4S/K and probability at most 4/K.
+- `angle_shift`: sin²(π/4 + δ) = 1/2 + Δ for δ = (1/2) arcsin(2Δ), and δ ≤ 1.1Δ for 0 ≤ Δ ≤ 1/40.
+- `factor_bound`: 1/r − 4/K − 8.8c ≥ 0.53/r for K ≥ 16r and c = 1/(40r).
+- `regret_arith` and `grid_identity`: the final inequality Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
+- Non-vacuity: `exists_good_arm_content` gives counts for which one arm violates the count condition, so the choice of the arm is not automatic, and `regret_content` shows that the bound is positive for r = 1, K = 16, T = 32.
+
+Not formalized: the hybrid bound on the total variation distance and its chain rule over the rounds in Theorem 1, and Theorem 2.
 
 ## Use of AI
 
