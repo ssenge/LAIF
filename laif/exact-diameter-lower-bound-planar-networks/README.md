@@ -1,6 +1,6 @@
 # A quadratic lower bound for the exact diameter of unweighted planar networks
 
-Posted 9 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/); the coordinate counting of Lemma 3 in Lean, see [Lean](#lean).
+Posted 9 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/); Lemma 1 and the coordinate counting of Lemma 3 in Lean, see [Lean](#lean).
 
 ## Result
 
@@ -66,14 +66,16 @@ The checks cover these sizes only. The disjointness bound [1, 2] is used as stat
 
 ## Lean
 
-[`lean/DiamLB.lean`](lean/DiamLB.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)). It covers the coordinate counting in the first paragraph of the proof of Lemma 3, for coordinate vectors y, z : Fin 3 → ℕ.
+[`lean/DiamLB.lean`](lean/DiamLB.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)). It covers the coordinate counting in the first paragraph of the proof of Lemma 3, for coordinate vectors y, z : Fin 3 → ℕ. [`lean/DiamLBLattice.lean`](lean/DiamLBLattice.lean) proves Lemma 1.
 
 - `exists_large_sum`. If y and z both sum to s, some k has 3(y_k + z_k) ≥ 2s. With Lemma 2 this gives d(p, q) ≤ L + 4s/3 for every pair across.
 - `all_eq_of_all_le`. If y and z both sum to s and no k has 3(y_k + z_k) > 2s, then 3(y_k + z_k) = 2s for every k. With Lemma 2 this gives the equality case y(p) + y(q) = (h, h, h) of Lemma 3.
 - `partner_unique`. If y_k + z_k = h and y′_k + z_k = h for every k, then y = y′, so a vertex across is the partner of at most one element.
+- `tri_dist_corner` (Lemma 1). On the vertices y : Fin 3 → ℕ with sum s, where one step moves one unit from one coordinate to another, the graph distance from p to the corner c_k (y_k = s) is s − y_k(p).
+- `tri_dist_corner_nonvacuous` gives, for s = 3, distance 3 between two corners and distance 2 from (1, 1, 1) to a corner.
 - `diamLB_nonvacuous` gives s = 3 and y = z = (1, 1, 1), where the hypotheses of `all_eq_of_all_le` hold, and y = (3, 0, 0), z = (0, 3, 0), where its conclusion fails, and y = y′ = z = (1, 1, 1) with h = 2, where the hypotheses of `partner_unique` hold.
 
-Not formalized: Lemmas 1 and 2 (the graph distances), the pendant and same-side distances in Lemma 3, planarity, the size count and padding, the simulation argument, the corollaries, and the disjointness bound, which is used as stated in [1, 2].
+Not formalized: Lemma 2 (the distances across), the pendant and same-side distances in Lemma 3, planarity, the size count and padding, the simulation argument, the corollaries, and the disjointness bound, which is used as stated in [1, 2].
 
 ## Use of AI
 
