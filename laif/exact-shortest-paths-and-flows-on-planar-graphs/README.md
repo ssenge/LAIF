@@ -1618,6 +1618,12 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
   of each node holds them. `smoothingBox` proves `SmoothingBox` with $C = 30K + 104$ and $c = 1$.
   `exactSssp_of_cited`, `negFlow_polylog_of_cited`, `negFlow_subpoly_of_cited` and `negFlow_of_cited` are the end
   results of `LabelFinal.lean` and `NegFinal.lean` without `AggBox` and `SmoothingBox`.
+- `lean/SsspFlow/GirthLabels.lean`: the minimum weight directed cycle from the labels, used in
+  [`directed-minimum-weight-cycle-approximation`](../directed-minimum-weight-cycle-approximation/). `girth` is the minimum over
+  arcs $(u, v)$ of $\ell(u, v) + d(v, u)$, and `girthEst` replaces $d(v, u)$ by the value decoded from the labels of $v$
+  and $u$ (`dsrc_ptSrc`: a point source gives the distance from that vertex). `girthEst_bounds`: with correct labels of
+  accuracy $1/e$, the estimate lies between `girth` and $(1 + 1/e)$ times `girth`. `girthLabels_nonvacuous`: on the
+  triangle with unit lengths, correct labels exist and `girth` lies in $[1, 2]$.
 
 Not formalized: the proofs of the cited propositions other than `AggBox` and `SmoothingBox`, among them `LDDBox`, the minimum cut of
 Theorem C, Theorem C′, the construction of the tiles and the rest of Lemma 14′, and Lemmas R5 and R7. Of Theorem D,

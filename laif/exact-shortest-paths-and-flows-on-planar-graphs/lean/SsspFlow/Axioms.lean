@@ -1343,3 +1343,8 @@ Expected output for each: `propext`, `Classical.choice`, `Quot.sound` (or a subs
 #print axioms SsspFlow.Congest.step3_size
 #print axioms SsspFlow.Congest.exactFlow_step3_of_boxes
 #print axioms SsspFlow.Congest.triPath_step3_size
+#print axioms SsspFlow.Congest.dsrc_ptSrc
+#print axioms SsspFlow.Congest.girthEst_bounds
+#print axioms SsspFlow.Congest.one_le_girth
+#print axioms SsspFlow.Congest.girth_le_arc
+#print axioms SsspFlow.Congest.girthLabels_nonvacuous

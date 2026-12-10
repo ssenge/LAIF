@@ -1,14 +1,16 @@
 # Polylogarithmic approximation of the minimum weight cycle in directed networks
 
-Posted 10 Dec 2026. Status: Claim, with the proof below; the cycle extraction behind ĝ ≥ OPT in Lean, see [Lean](#lean).
+Posted 10 Dec 2026. Status: Claim, with the proofs below; the cycle extraction behind ĝ ≥ OPT and the bound of the planar estimate in Lean, see [Lean](#lean).
 
 ## Result
 
 The model is CONGEST: synchronous rounds, messages of O(log n) bits on every edge in both directions, unbounded local computation. The input is a directed graph G with n vertices and positive integer edge weights bounded by a polynomial in n (unweighted graphs have all weights 1). The communication network is the underlying undirected graph, with hop diameter D. OPT is the minimum weight of a directed cycle (OPT = ∞ if G is acyclic).
 
-**Theorem.** There is a randomized algorithm that, with high probability, lets every vertex learn a value ĝ with OPT ≤ ĝ ≤ O(log² n) · OPT, in Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds. The bound ĝ ≥ OPT holds whenever the shortest path computations are correct, which is the case with high probability.
+**Theorem 1.** There is a randomized algorithm that, with high probability, lets every vertex learn a value ĝ with OPT ≤ ĝ ≤ O(log² n) · OPT, in Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds. The bound ĝ ≥ OPT holds whenever the shortest path computations are correct, which is the case with high probability.
 
 For D ≤ n^{1/4} the round bound is n^{1/2+o(1)}. In directed networks, a lower bound of Ω̃(√n) rounds holds for every approximation ratio [2, 4]. The previous best bound is a 2-approximation for unweighted and a (2 + ε)-approximation for weighted graphs, both in Õ(n^{2/3} + D) rounds [3], and a (k + 1 − ε)-approximation needs Ω̃(n^{(k+1)/(2k+1)}) rounds for every integer k ≥ 1, assuming the girth conjecture of Erdős [4]. To our knowledge no directed bound below n^{2/3} rounds was known for any approximation ratio.
+
+**Theorem 2 (planar networks).** On directed planar networks, with the rotation lists of the embedding as input and arc lengths that are positive integers bounded by a polynomial in n, every vertex can learn a value ĝ with OPT ≤ ĝ ≤ (1 + ε) · OPT in Õ(D/ε) rounds, for every ε ≤ 1 bounded below by an inverse polynomial in n. The algorithm is deterministic, relative to the three cited results under which the distance labels of [5] are proved (realization, distance labels, face identifiers). Messages have polylogarithmically many bits. The previous best bound computes the exact value in Õ(D²) rounds with high probability [6, Lemma 4].
 
 ## Tool: directed low-diameter decompositions
 
@@ -32,7 +34,7 @@ For each guess g = 2^i, i = 0, 1, …, O(log n), and each of O(log n) independen
 
 Finally the network computes the minimum ĝ of all proposals (∞ if there are none) by aggregation over a BFS tree in O(D) rounds, and every vertex learns it.
 
-## Proof of the theorem
+## Proof of Theorem 1
 
 **ĝ ≥ OPT.** Assume the shortest path computations are correct. A proposal is the weight of a closed walk from u to x and back in H ⊆ G. Since x ≠ u the walk has at least one edge, and a closed directed walk with non-negative weights contains a directed cycle of at most its weight.
 
@@ -40,7 +42,20 @@ Finally the network computes the minimum ĝ of all proposals (∞ if there are n
 
 **Rounds.** There are O(log² n) runs of the decomposition. In each, the balls of step 2 are the ones the decomposition computes itself, and the case of an instance is one aggregate per instance. This gives Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds in total.
 
+## Proof of Theorem 2
+
+The labels of [5] are computed in Õ(D/ε) rounds for accuracy 1/e with e = ⌈1/ε⌉. Every vertex z gets a chain of O(log n) bags, and for each bag up to Õ(D) hubs h, with values to(z, h) and from(h, z). These values are never below the distances d(z, h) and d(h, z), and at most 1 + 1/e times certain distances inside the bag. For a source v and a target z, the minimum of to(v, h) + from(h, z) over the bags on both chains and their hubs lies between d(v, z) and (1 + 1/e) · d(v, z) [5, Lemma V along chains].
+
+The model of [5] gives every edge a length in each direction. An arc that exists in one direction only gets the length M = 2nW + 1 in the other, where W is the largest arc length. Every closed walk that uses such an arc weighs more than 2nW, while a directed cycle weighs at most nW.
+
+1. Every vertex v sends its label to each neighbour u. A label has Õ(D) words of polylogarithmic size, so this takes Õ(D) rounds, on all edges at once.
+2. Every vertex u computes, for each arc (u, v), the value ℓ(u, v) + q(v, u), where q(v, u) is the minimum above with source v and target u.
+3. The network computes the minimum ĝ of these values over all arcs in O(D) rounds. If ĝ ≥ M, there is no directed cycle, and every vertex sets ĝ = ∞.
+
+The minimum over arcs (u, v) of ℓ(u, v) + d(v, u) is the weight of a lightest closed walk with at least one arc, which is OPT, or more than 2nW if there is no directed cycle. Replacing d(v, u) by q(v, u) gives a value between this minimum and (1 + ε) times it. Since ε ≤ 1, ĝ ≤ 2nW < M whenever a directed cycle exists, and ĝ ≥ M otherwise, so the output is correct in both cases.
+
 ## Lean
+
 
 [`lean/DirMWC.lean`](lean/DirMWC.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)). A walk is a list of vertices in which consecutive vertices are joined by an arc (`List.IsChain Adj`), and its weight `wt w` is the sum of the natural number weights w(a, b) of its arcs. A closed walk is such a list with at least two entries whose first and last entries agree; a cycle is a closed walk whose entries, apart from the last one, are distinct.
 
@@ -48,8 +63,9 @@ Finally the network computes the minimum ĝ of all proposals (∞ if there are n
 - `proposal_ge_cycle`. For walks u :: p ++ [x] and x :: q ++ [u] (each has at least one arc by its form), there is a cycle of weight at most the sum of their weights. Once dist_H(u, x) and dist_H(x, u) are realized by such walks, this gives ĝ ≥ OPT for one proposal.
 - `wt_le_cons`, `wt_le_append_left`, `wt_le_append_right`, `wt_le_of_infix` and `wt_join` compare weights of pieces and joins of walks.
 - `dirmwc_nonvacuous` gives the closed walk 0, 1, 0, 2, 0 in the complete digraph on ℕ, which is not a cycle, and the cycle 0, 1, 0, of weight 2 under unit weights, which is a piece of it.
+- Theorem 2: `girthEst_bounds` in [`lean/SsspFlow/GirthLabels.lean`](../exact-shortest-paths-and-flows-on-planar-graphs/lean/SsspFlow/GirthLabels.lean) of the planar shortest paths folder proves that, with correct labels of accuracy 1/e, the estimate lies between the minimum over arcs of ℓ(u, v) + d(v, u) and 1 + 1/e times it. The labels themselves are proved there in Lean, assuming three cited results. `girthLabels_nonvacuous` gives the triangle with unit lengths, where correct labels exist and the minimum lies in [1, 2].
 
-Not formalized: the decomposition of [1] and its round bound, which are used as stated there together with the fact from its proof and the change for small instances described above; that each distance in a proposal is the weight of a walk in G, and the minimum ĝ over all proposals; the probability bound, the bound ĝ ≤ O(log² n) · OPT and the round count of the algorithm.
+Not formalized: the decomposition of [1] and its round bound, which are used as stated there together with the fact from its proof and the change for small instances described above; that each distance in a proposal is the weight of a walk in G, and the minimum ĝ over all proposals; the probability bound, the bound ĝ ≤ O(log² n) · OPT and the round count of the algorithm. For Theorem 2: the exchange of the labels and its round count, the lengths for one-way arcs, the minimum over all arcs by aggregation, and that the minimum over arcs equals OPT.
 
 ## Use of AI
 
@@ -61,3 +77,5 @@ The algorithm and the proof were produced with Claude Opus 5.5.
 2. V. Manoharan, V. Ramachandran. Computing minimum weight cycle in the CONGEST model. PODC 2024.
 3. S. Chechik, G. Lifshitz, D. Mukhtar. Girth approximations in the CONGEST model. [arXiv:2603.27601](https://arxiv.org/abs/2603.27601).
 4. Y.-J. Chang, Y. Chen, D. Dey, Y. Jiang, G. Mishra, H. T. Nguyen, M. Yang. The complexity of distributed minimum weight cycle approximation. [arXiv:2603.25368](https://arxiv.org/abs/2603.25368).
+5. [Exact shortest paths and flows on planar graphs](../exact-shortest-paths-and-flows-on-planar-graphs/), the Label Hypothesis and its proof in Lean.
+6. M. Parter. Distributed planar reachability in nearly optimal time. DISC 2020.
