@@ -88,7 +88,7 @@ The proof gets around the obstacle of [1, Remark 1], namely that the degree boun
 
 ## Lean
 
-`lean/BestArmOne` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the scalar steps and the degree step. `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/BestArmOne` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the scalar steps, the degree step and the truncation steps of Theorem 2. `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 - `output_prob_mem`: for a circuit given as a product of matrix-valued functions of the angle, in which the query steps have entries in `TP 1` and the other steps have constant entries, the probability of any set of outcomes lies in `TP (2q)`, where q is the number of query steps and `TP d` is the span of θ ↦ exp(ikθ), |k| ≤ d (Section 1). It rests on `TP_mul` (degrees add), `conj_mem`, `normSq_mem` and `circuit_entries`. `rotation_entries` shows that R_y(2θ) is a query step, through `cos_mem` and `sin_mem`.
 - `integral_mem`: averaging over the other arms, with integrable coefficients, keeps the degree.
@@ -96,9 +96,13 @@ The proof gets around the obstacle of [1, Remark 1], namely that the degree boun
 - `sin_two_mul_ge` and `avg_to_integral`: sin 2θ ≥ √3/2 on A and the resulting bound 3/n on the integral over A; `pointwise_bound` and `twelve_div_arc`: the case analysis of Lemma 2 and 12/(λn) ≤ 46/n.
 - `offset_bounds`: Δ ≤ arcsin(2Δ)/2 ≤ 1.05 Δ for 0 ≤ Δ ≤ 1/4, through `le_arcsin_self` and `arcsin_le_pi_div_three_mul`.
 - `degree_of_key` and `log_inv_bound`: the arithmetic of the proof of Theorem 1.
-- Non-vacuity: `one_query_example` shows that the probability 1/2 + sin θ cos θ of Section 1 lies in `TP 2` but not in `TP 0`, using `TP_zero_const` (degree 0 means constant); `good_arms_content`, `pointwise_bound_content` and `offset_content` show that the hypotheses of the scalar lemmas can hold and that the offset bound is attained at Δ = 1/4 with value π/12.
+- `prod_mem` and `sum_light_mem` (Theorem 2): the probability of a transcript, a product of round probabilities, has degree at most the sum of their degrees, and the sum over the transcripts with at most K queries to the arm has degree at most 2K.
+- `light_or_first_heavy` and `indicator_split` (Theorem 2): along every transcript, if the first round is light, then either the transcript is light at the end or there is a first heavy round j ≥ 2, which gives T_i(θ*) ≤ S(θ*) + Σ_j G_j(θ*) + [L_1 fails] after summing with the transcript probabilities.
+- `markov_heavy` (Theorem 2): the weight of the transcripts with more than K queries is at most the expected number of queries over K.
+- `pointwise_bound_scaled` (Lemma 4): the case analysis for the scaled family, M ≤ max{√(4.62 DΔa), 4.62a}.
+- Non-vacuity: `indicator_split_content` gives two rounds, light then heavy, in which only the middle term of `indicator_split` is nonzero, and `one_query_example` shows that the probability 1/2 + sin θ cos θ of Section 1 lies in `TP 2` but not in `TP 0`, using `TP_zero_const` (degree 0 means constant); `good_arms_content`, `pointwise_bound_content` and `offset_content` show that the hypotheses of the scalar lemmas can hold and that the offset bound is attained at Δ = 1/4 with value π/12.
 
-Not formalized: the inequality of Bernstein for trigonometric polynomials, which is classical and enters Lemma 2 as a stated step, and Lemma 3, whose proof uses the two-constant theorem and the sub-mean value property of subharmonic functions.
+Not formalized: the inequality of Bernstein for trigonometric polynomials, which is classical and enters Lemmas 2 and 4 as a stated step; Lemmas 3 and 4, whose proofs use the two-constant theorem and the sub-mean value property of subharmonic functions; the recursion over the rounds in Theorem 2, which is checked by `sim/recursion.py`; and Theorem 3.
 
 ## Use of AI
 

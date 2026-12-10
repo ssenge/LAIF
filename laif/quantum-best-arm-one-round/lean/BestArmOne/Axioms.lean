@@ -1,5 +1,6 @@
 import BestArmOne.Scalar
 import BestArmOne.Trig
+import BestArmOne.Rounds
 #print axioms BestArmOne.le_arcsin_self
 #print axioms BestArmOne.arcsin_le_pi_div_three_mul
 #print axioms BestArmOne.offset_bounds
@@ -24,3 +25,10 @@ import BestArmOne.Trig
 #print axioms BestArmOne.rotation_entries
 #print axioms BestArmOne.TP_zero_const
 #print axioms BestArmOne.one_query_example
+#print axioms BestArmOne.prod_mem
+#print axioms BestArmOne.sum_light_mem
+#print axioms BestArmOne.light_or_first_heavy
+#print axioms BestArmOne.indicator_split
+#print axioms BestArmOne.markov_heavy
+#print axioms BestArmOne.pointwise_bound_scaled
+#print axioms BestArmOne.indicator_split_content
