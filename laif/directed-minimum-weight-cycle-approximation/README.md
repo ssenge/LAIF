@@ -1,6 +1,6 @@
 # Polylogarithmic approximation of the minimum weight cycle in directed networks
 
-Posted 10 Dec 2026. Status: Claim, with the proof below.
+Posted 10 Dec 2026. Status: Claim, with the proof below; the cycle extraction behind ĝ ≥ OPT in Lean, see [Lean](#lean).
 
 ## Result
 
@@ -40,9 +40,16 @@ Finally the network computes the minimum ĝ of all proposals (∞ if there are n
 
 **Rounds.** There are O(log² n) runs of the decomposition. In each, the balls of step 2 are the ones the decomposition computes itself, and the case of an instance is one aggregate per instance. This gives Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds in total.
 
-## Not formalized
+## Lean
 
-Nothing in this folder is formalized in Lean; the whole proof is on paper. The decomposition of [1] and its round bound are used as stated there, together with the fact from its proof and the change for small instances described above.
+[`lean/DirMWC.lean`](lean/DirMWC.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)). A walk is a list of vertices in which consecutive vertices are joined by an arc (`List.IsChain Adj`), and its weight `wt w` is the sum of the natural number weights w(a, b) of its arcs. A closed walk is such a list with at least two entries whose first and last entries agree; a cycle is a closed walk whose entries, apart from the last one, are distinct.
+
+- `exists_cycle_wt_le`. Every closed walk contains, as a contiguous piece, a cycle of at most its weight.
+- `proposal_ge_cycle`. For walks u :: p ++ [x] and x :: q ++ [u] (each has at least one arc by its form), there is a cycle of weight at most the sum of their weights. Once dist_H(u, x) and dist_H(x, u) are realized by such walks, this gives ĝ ≥ OPT for one proposal.
+- `wt_le_cons`, `wt_le_append_left`, `wt_le_append_right`, `wt_le_of_infix` and `wt_join` compare weights of pieces and joins of walks.
+- `dirmwc_nonvacuous` gives the closed walk 0, 1, 0, 2, 0 in the complete digraph on ℕ, which is not a cycle, and the cycle 0, 1, 0, of weight 2 under unit weights, which is a piece of it.
+
+Not formalized: the decomposition of [1] and its round bound, which are used as stated there together with the fact from its proof and the change for small instances described above; that each distance in a proposal is the weight of a walk in G, and the minimum ĝ over all proposals; the probability bound, the bound ĝ ≤ O(log² n) · OPT and the round count of the algorithm.
 
 ## Use of AI
 
