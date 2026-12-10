@@ -1,14 +1,16 @@
-# One-round quantum best-arm identification
+# Quantum best-arm identification with few rounds of adaptivity
 
 Written 10 Dec 2026.
 
-**Setting.** There are n arms, and arm i has mean p_i ∈ [0, 1]. As in [1], arm i is given by the oracle O_i = R_y(2θ_i), with O_i|0⟩ = √(1 − p_i)|0⟩ + √p_i|1⟩ and p_i = sin²θ_i, and an algorithm may apply O_i, its inverse and controlled versions. Δ is the gap between the best and the second best mean. A *one-round* algorithm fixes the numbers of queries q_1, …, q_n to the arms in advance, runs one quantum circuit with q_i queries to O_i, measures, and outputs an arm [1, Definition 1]. Q = Σ_i q_i is its number of queries.
+**Setting.** There are n arms, and arm i has mean p_i ∈ [0, 1]. As in [1], arm i is given by the oracle O_i = R_y(2θ_i), with O_i|0⟩ = √(1 − p_i)|0⟩ + √p_i|1⟩ and p_i = sin²θ_i, and an algorithm may apply O_i, its inverse and controlled versions. Δ is the gap between the best and the second best mean. An *r-round* algorithm works in r rounds [1, Definition 1]: in round j it computes the numbers of queries to the arms from the outcomes of the earlier rounds, runs one quantum circuit with that many queries to each O_i, and measures; after round r it outputs an arm. A one-round algorithm thus fixes the numbers of queries q_1, …, q_n in advance. Q is the expected total number of queries, in the worst case over the inputs, and Δ is known to the algorithm, as in [1, Theorem 2].
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
 | Thm 1 | one-round best-arm identification with success probability 1/2 + Ω(1) | Ω(min{n^{4/3}, n/Δ + n log n/√Δ}) [1, Theorem 1]; O(n log n/Δ) [1, Lemma 6.1] | Ω(min{n^{2−η}, n log n/Δ}) for every fixed η > 0, hence Θ(n log n/Δ) for Δ ≥ n^{−1+η} | Claim; constants and degree scaling checked by script; scalar and degree steps in Lean |
+| Thm 2 | r-round best-arm identification, r fixed | no lower bound for r ≥ 2; O(n/Δ) with ⌈log* n⌉ + 1 rounds [1, Theorem 2] | Ω_r(n · log^{(r)} n/Δ) for n ≥ n₀(r), where log^{(r)} is the r-fold iterated logarithm; for r = 1 this is Ω(n log n/Δ) for every Δ ≤ 1/4 | Claim; constants checked by script |
+| Thm 3 | the same | | O_r(n · log^{(r)} n/Δ), so Theorems 2 and 3 give Θ_r(n · log^{(r)} n/Δ) | Claim |
 
-The hard distribution of [1, Section B.2] is used unchanged: the best arm i* is uniform in [n] with p_{i*} = 1/2 + Δ, and every other arm has a mean drawn independently and uniformly from L = [1/4, 1/2], for 2 ln n/n ≤ Δ ≤ 1/4. On it Δ ≤ Δ_[2] ≤ 2Δ with probability at least 1 − 1/n² [1, Lemma B.5], so the bound holds with Δ_[2] in place of Δ. The bound answers the question of [1, Section 7] whether the square root of Δ in the one-round bound is needed: it is not.
+The hard distribution of [1, Section B.2] is used unchanged: the best arm i* is uniform in [n] with p_{i*} = 1/2 + Δ, and every other arm has a mean drawn independently and uniformly from L = [1/4, 1/2], for 2 ln n/n ≤ Δ ≤ 1/4. On it Δ ≤ Δ_[2] ≤ 2Δ with probability at least 1 − 1/n² [1, Lemma B.5], so the bound holds with Δ_[2] in place of Δ. The bound answers the question of [1, Section 7] whether the square root of Δ in the one-round bound is needed: it is not. Theorems 2 and 3 give the whole trade-off between rounds and queries, the multi-round lower bound that [1, Section 7 and Remark 1] leaves open, in the same form as the classical trade-off of [2] with Δ in place of Δ².
 
 ## 1. Output probabilities are trigonometric polynomials
 
@@ -44,6 +46,34 @@ where a(h) is the average over that circle of ω(z) for |z| < 1 and of ω(1/z̄)
 
 The bound is tight: amplitude estimation of every arm with error Δ/3 and failure probability 1/(100n) is a one-round algorithm with O(n log n/Δ) queries [1, Lemma 6.1], since the error bound separates 1/2 + Δ from L. For Δ ≥ n^{−1+η} the minimum in Theorem 1 is n log n/Δ, so one round needs Θ(n log n/Δ) queries, a factor Θ(log n) more than O(n/Δ) with ⌈log* n⌉ + 1 rounds [1, Theorem 2].
 
+## 3. Several rounds
+
+The multi-round bound uses a scaled family B_Δ: i* is uniform in [n] with p_{i*} = 1/2 + Δ, and every other mean is drawn independently and uniformly from [1/2 − Δ, 1/2], for 0 < Δ ≤ 1/4. Then Δ ≤ Δ_[2] ≤ 2Δ always. The background angles form A_Δ = [π/4 − h, π/4], an interval of length exactly h, since sin²(π/4 − h) = 1/2 − Δ.
+
+**Lemma 4.** Let T be a real trigonometric polynomial of degree D with 0 ≤ T ≤ 1 and E_{p∼U[1/2−Δ, 1/2]} T(θ(p)) ≤ a. Then M = max_{A_Δ} T ≤ max{√(4.62 DΔa), 4.62a}, and log T(π/4 + h) ≤ 4.2 DΔ − c₁ log(1/M) with an absolute constant c₁ ≥ 0.072.
+
+*Proof.* As in Lemma 2, ∫_{A_Δ} T dθ ≤ (2/√3) Δa since sin 2θ ≥ √3/2, and ∫_{A_Δ} T dθ ≥ (M/2) min{M/(2D), h/2} with h ≥ Δ. The second bound is the proof of Lemma 3 for the arc A_Δ, with log(1 + 2h) ≤ 2h ≤ 2.1Δ; the average of the harmonic measure over the circle of radius 2h is invariant under scaling as h → 0, and `sim/hmeasure_scaled.py` shows that its explicit lower bound is at least 0.072 for all h ∈ (0, π/12]. ∎
+
+For one round, Lemma 4 with D = 2q_i and a = 10/n gives q_i = Ω(log n/Δ) for every good arm and every Δ ≤ 1/4, so Θ(n log n/Δ) holds without a lower limit on Δ.
+
+**Theorem 2.** For every fixed r ≥ 1 there is n₀(r) such that for n ≥ n₀(r) and 0 < Δ ≤ 1/4, every r-round quantum algorithm that outputs the best arm with probability at least 0.99 makes Ω(n · log^{(r)} n/Δ) queries, with a constant depending on r.
+
+*Proof.* Capping the cost. Stop the algorithm before any round in which its total number of queries would pass 100Q, with an arbitrary output. By Markov's inequality this costs success probability at most 0.01 on every valid input, and the capped algorithm makes at most 100Q queries on every angle vector, including vectors in which no arm is better than the others.
+
+Reduction. Let μ be the mixture of B_Δ and the all-background distribution, with all means drawn from U[1/2 − Δ, 1/2], each with weight 1/2. A random choice of the algorithm's randomness fails on B_Δ with probability at most 0.02 on average, so with probability at least 1/2 it fails with probability at most 0.04. Fix such a choice; the algorithm is then deterministic, its success probability on B_Δ is at least 0.96, and its expected cost Q_bg on the all-background distribution is at most 100Q. As in Lemma 1, at least 0.4n arms i are *good*: T_i(θ*) ≥ 0.9, E_bg T_i ≤ 10/n, and E_bg q_i ≤ 10 Q_bg/n, where T_i(θ) is the probability of output i when θ_i = θ and the other arms are background, and q_i is the total number of queries to arm i.
+
+Truncation. Fix a good arm i and thresholds K_1, …, K_r, and let L_j be the event that the queries to arm i in rounds 1 to j number at most K_j. The probability of a full transcript of outcomes is the product of the outcome probabilities of the rounds, and the circuit of each round is fixed by the earlier outcomes, so by Section 1 it is a trigonometric polynomial in θ_i of degree at most twice the number of queries to arm i along that transcript. Hence S(θ) = Pr[output i and L_r] has degree at most 2K_r, and E_bg S ≤ 10/n. For j ≥ 2 the numbers of queries in rounds 1 to j are fixed by the outcomes of rounds 1 to j − 1, so the event that L_{j−1} holds and L_j fails depends only on those outcomes; its probability G_j(θ) has degree at most 2K_{j−1}, and by Markov's inequality E_bg G_j ≤ E_bg q_i/K_j. Whether L_1 holds is fixed in advance. On L_1, either L_r holds or there is a first j ≥ 2 at which L_j fails, so
+
+T_i(θ*) ≤ S(θ*) + Σ_{j=2}^{r} G_j(θ*) + [L_1 fails].
+
+Recursion. Write x_j = K_jΔ, e = Δ E_bg q_i and β = 0.9/(r + 1). By Lemma 4 there is an absolute c > 0 such that x_r = c log n gives S(θ*) ≤ β, and x_{j−1} = c log(x_j/e) gives G_j(θ*) ≤ β whenever x_j/e ≥ u₀(r). Then L_1 fails, so the first round already makes more than K_1 queries to arm i, and e > x_1. If e ≤ ε log^{(r)} n with ε < c, the recursion gives x_j = (c − o(1)) log^{(r−j+1)} n, all ratios x_j/e tend to infinity, and x_1 > e, a contradiction. So e ≥ ε log^{(r)} n for n ≥ n₀(r), and summing over the good arms, 100Q ≥ Q_bg ≥ 0.4n · ε log^{(r)} n/Δ. ∎
+
+The proof gets around the obstacle of [1, Remark 1], namely that the degree bounds only the worst-case number of queries to an arm: the probability of the event that an arm receives many queries in a later round is itself a polynomial whose degree is set by the earlier rounds. The constants are small and n₀(r) is very large, so Theorem 2 is an asymptotic statement for fixed r.
+
+**Theorem 3.** For fixed r ≥ 1 there is an r-round algorithm with O(n · log^{(r)} n/Δ) queries that outputs the best arm with probability at least 0.9.
+
+*Proof.* Let s_1 = n, δ_j = 1/log^{(r−j)} n for j < r, and s_{j+1} = ⌈10r s_j δ_j⌉. In round j < r, estimate every surviving arm by amplitude estimation with error Δ/4 and failure probability δ_j [1, Lemma 6.1], at cost O(s_j log(1/δ_j)/Δ) in one round, and keep the s_{j+1} arms with the largest estimates. If the best arm's estimate is correct, a suboptimal arm beats it only if its own error exceeds 3Δ/4, which has probability at most δ_j, so by Markov's inequality the best arm survives with probability at least 1 − δ_j − 1/(10r). In round r, estimate the s_r survivors with failure probability 1/(10 r s_r) and output the largest estimate. Round 1 costs O(n log^{(r)} n/Δ), round j with 2 ≤ j < r costs O(s_j log^{(r−j+1)} n/Δ) = O(r^{j} n/Δ) since s_j = O(r^{j} n/log^{(r−j+1)} n), and round r costs O(s_r log(r s_r)/Δ) = O(r^{r} n/Δ). The failure probabilities add up to at most 0.1 + o(1). ∎
+
 ## Scripts
 
 `sim/hmeasure.py` computes the average a(h) of Lemma 3, exactly by numerical integration of the Poisson kernel and through the explicit lower bound, for h from 10⁻⁴ to π/12, and asserts that the lower bound is at most the exact value and at least 0.074.
@@ -51,6 +81,10 @@ The bound is tight: amplitude estimation of every arm with error Δ/3 and failur
 `sim/lp_degree.py` solves, for degrees D ∈ {20, 40, 60} and h ∈ {0.02, 0.04, 0.08}, the linear program for the smallest maximum M on A of a trigonometric polynomial of degree D with 0 ≤ T ≤ 1 on a grid of the circle and T(π/4 + h) ≥ 0.9. It asserts the inequality of Lemma 3 with c₀ = 0.074, and prints log(1/M)/(Dh), which stays between 0.68 and 1.32.
 
 `sim/not_poly_in_p.py` checks the example of Section 1.
+
+`sim/hmeasure_scaled.py` evaluates the average of Lemma 4 for h from 10⁻⁵ to π/12 and asserts the lower bound 0.072.
+
+`sim/recursion.py` solves the recursion in the proof of Theorem 2 with the explicit constants of Lemma 4 for r = 1, 2, and asserts that the resulting lower bound on e approaches a positive multiple of log^{(r)} n (about 0.004 log^{(r)} n).
 
 ## Lean
 
@@ -73,3 +107,5 @@ The results, proofs and scripts were produced with Claude Opus 5.5.
 ## References
 
 [1] H. Li, C. Wang, X. Wang. Quantum best arm identification with limited round of adaptivity: lower bounds and algorithms. NeurIPS 2026, arXiv:2612.05168.
+
+[2] A. Agarwal, S. Agarwal, S. Assadi, S. Khanna. Learning with limited rounds of adaptivity: coin tossing, multi-armed bandits, and ranking from pairwise comparisons. COLT 2017.
