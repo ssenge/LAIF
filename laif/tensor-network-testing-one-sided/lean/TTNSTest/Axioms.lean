@@ -1,4 +1,5 @@
 import TTNSTest.Words
+import TTNSTest.WellCond
 
 #print axioms TTNSTest.tangent_le
 #print axioms TTNSTest.T_le
@@ -14,3 +15,9 @@ import TTNSTest.Words
 #print axioms TTNSTest.card_strictMono_le
 #print axioms TTNSTest.word_bound
 #print axioms TTNSTest.rej_example
+#print axioms TTNSTest.telescope
+#print axioms TTNSTest.telescope_sat
+#print axioms TTNSTest.chain_of_blocks
+#print axioms TTNSTest.not_hasDecChain_const
+#print axioms TTNSTest.type_bound
+#print axioms TTNSTest.type_bound_content
