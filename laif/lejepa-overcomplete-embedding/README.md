@@ -102,6 +102,50 @@ The rate distortion step of Theorem 1, applied to the pair (v, v′), gives L(h)
 k a^{−N/k} increases with k for a ≥ 1. If A h(z) = z almost surely, then v is a function of u = z and independent of
 it, hence constant, which contradicts its unit variance.
 
+## Finite SIGReg weight
+
+LeJEPA does not impose exact normality: it adds the SIGReg statistic to the alignment loss with a finite weight. For the
+Epps-Pulley weight e^{−t²/2} of [3], the statistic of a direction θ is ∫₀^∞ |φ_θ(t) − e^{−t²/2}|² e^{−t²/2} dt, where
+φ_θ is the characteristic function of θ · h(x). This equals (√(2π)/2) MMD²(θ · h(x), N(0, 1)) for the kernel
+k(a, b) = e^{−(a−b)²/2}. Write D(h) for the average of this MMD² over uniformly random unit directions, and
+J_μ(h) = L(h) + μ D(h). For a law concentrated at 0, D = 1 − √2 + 1/√3 ≈ 0.1631. For a linear encoder h(z) = Az of the
+normal world, D(h) = E_θ g(|Aᵀθ|²) with g(v) = (1 + 2v)^{−1/2} − 2(2 + v)^{−1/2} + 3^{−1/2}.
+
+**Theorem 8 (total collapse).** Let ρ_max be the maximal correlation of the two views (ρ in the normal world). For every
+encoder with finite second moments,
+
+    J_μ(h) ≥ J_μ(0) + (2(1 − ρ_max) − μ/M) tr Cov(h(x)).
+
+So for μ < 2M(1 − ρ_max) the constant encoder h = 0 is the unique global minimizer of J_μ.
+
+**Proposition 9 (leaving collapse).** In the normal world, along h = s U z with U an isometry from ℝ^N to ℝ^M,
+J_μ = J_μ(0) + (2N(1 − ρ) − μ (N/M)(1 − √2/4)) s² + O(s⁴). So h = 0 is not a local minimizer once
+μ > 2M(1 − ρ)/(1 − √2/4) ≈ 3.09 M(1 − ρ).
+
+**Theorem 10 (nonlinear surplus features).** In the normal world with M > N, every linear encoder has
+J_μ(Az) ≥ μ D*_lin(N, M) with D*_lin = min_A E_θ g(|Aᵀθ|²) > 0 (0.0393 for N = 1, M = 2). On the other hand there are
+slope-bounded encoders h(z) = (z, g(z)), from which z is read off exactly, with D(h) as small as desired: as 1 − ρ → 0 the
+infimum of J_μ over them tends to 0 for every μ > 0. So for 1 − ρ small against μ no linear encoder is near optimal:
+the surplus coordinates carry nonlinear, oscillating functions of z, while z can stay exactly linearly readable.
+
+Together with Theorem 7, which excludes an exact linear readout under exact SIGReg (μ = ∞), this gives four regimes for
+M > N: total collapse for μ < 2M(1 − ρ); a linear, identifiable encoder with the surplus coordinates collapsed for
+intermediate μ; identifiable encoders with nonlinear surplus coordinates for 1 − ρ small against μ; and, at μ = ∞, the
+loss of an exact linear readout. The two middle regimes match the observation of [1, Appendix H.13] that the surplus
+dimensions are either collapsed or filled with nonlinear functions of z. That D stays small for strongly oscillating
+surplus coordinates is in line with the observation of [10] that SIGReg enforces normality only weakly.
+
+**Proofs.** Theorem 8: the kernel part gives E k(θ · X, θ · X′) ≥ 1 − E(θ · (X − X′))²/2 for independent copies X, X′,
+and the cross term 2E e^{−(θ · X)²/4}/√2 is largest for X = 0, so D(h) ≥ D(0) − E_θ θᵀ Cov(h) θ = D(0) − tr Cov(h)/M.
+Each coordinate satisfies E[hᵢ(x) hᵢ(x′)] − (E hᵢ)² ≤ ρ_max Var hᵢ, so L(h) ≥ 2(1 − ρ_max) tr Cov(h). Proposition 9: for
+h = s U z, θ · h is N(0, s²|Uᵀθ|²), the closed form g gives D = D(0) − (1 − √2/4) s² E_θ|Uᵀθ|² + O(s⁴), and
+E_θ|Uᵀθ|² = N/M. Theorem 10: g ≥ 0 vanishes only at v = 1, while |Aᵀθ|² = 0 on the directions orthogonal to the range of
+A, and D(Az) grows when singular values of A grow; so the minimum over A is positive. For the second part take
+g_{K,R}(z) = Φ_R^{−1}(T(K Φ(z))), with Φ the normal distribution function, Φ_R^{−1} the quantile function of N(0, 1)
+truncated to [−R, R], and T the triangle wave of period 1 with values in [0, 1]. As K → ∞, (z, g_{K,R}(z)) converges in
+law to z together with an independent truncated normal coordinate, and D is continuous for convergence in law; as
+R → ∞ that limit tends to N(0, I_2). Each g_{K,R} is slope-bounded, so L ≤ c_{K,R}(1 − ρ).
+
 ## Scope and status
 
 | Result | Scope | Status | Posted |
@@ -113,9 +157,12 @@ it, hence constant, which contradicts its unit variance.
 | Theorem 5 | Encoders with E h = 0 and E hhᵀ = I_M (exact SIGReg included); normal worlds with nuisance coordinates | Claim; checked numerically | 2026-12-10 |
 | Corollary 6 | No nuisance, M > N | Claim; checked numerically | 2026-12-10 |
 | Theorem 7 | Exact SIGReg, no nuisance, M > N | Claim; the order in δ reached numerically for N = 1, M = 2 | 2026-12-10 |
+| Theorem 8 | Any world with maximal correlation ρ_max < 1, finite second moments; D the SIGReg statistic for the weight e^{−t²/2} | Claim; checked numerically | 2026-12-11 |
+| Proposition 9 | Normal world, encoders s U z | Claim; checked numerically | 2026-12-11 |
+| Theorem 10 | Normal world, M > N | Claim; the crossover between the regimes numerical for N = 1, M = 2 | 2026-12-11 |
 | Example | N = 1, M = 2 and M = 2N, 1 − ρ from 10⁻¹⁰ to 10⁻² | Numerical | 2026-11-21 |
 
-Not covered: SIGReg with a finite set of directions, the penalized objective of LeJEPA with a finite weight (Theorems 5 to 7 concern the constrained problems), encoders with a predictor, and a proof that the ratio of the example stays bounded as ρ → 1. For ratios M/N other than 2, Theorem 1 is not matched by a construction.
+Not covered: SIGReg with a finite set of directions, the location of the boundary between the identifiable regimes of Theorem 10 beyond numerics, encoders with a predictor, and a proof that the ratio of the example stays bounded as ρ → 1. For ratios M/N other than 2, Theorem 1 is not matched by a construction.
 
 ## Lean
 
@@ -137,6 +184,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 - `hilbert_rate.py`: the same check for the map z ↦ Φ⁻¹(H(Φ(z))) with a plain space-filling curve H of the unit square and the normal distribution function Φ. The loss is above the bound at all 9 values of 1 − ρ from 10⁻⁵ to 10⁻¹, with a fitted exponent of about 0.35 in this range.
 - `phase_check.py`: Theorem 5 (the Ky Fan bound attained by the linear encoder of the most persistent coordinates in a world with nuisance, 20 random whitened polynomial encoders above it, and a nuisance with ρ = 0.95 whose quadratic feature displaces a latent coordinate), Corollary 6 (the Hermite encoder attains its bound) and Theorem 7 (digit-interleaving encoders with an exactly normal law lie above the bound).
 - `snake_hilbert.py`: for N = 1, M = 2 and 1 − ρ = 10⁻⁸, an encoder with a normal law up to the curve resolution, built from columns of squares in snake order, each filled by a Hilbert curve: δ from 6.9 × 10⁻⁴ to 3.8 × 10⁻⁵, and L(v)δ/(1 − ρ²) between 904 and 1758, so the order of Theorem 7 in δ is reached up to a large, slowly growing factor.
+- `finite_weight.py`, `phase_finite.py`, `osc_rate.py`: the finite-weight objective for N = 1, M = 2 with the exact sliced statistic. They check the closed form of D for linear encoders, the inequality D(h) ≥ D(0) − tr Cov(h)/M on 30 random laws and J_μ(h) ≥ J_μ(0) for μ = 2M(1 − ρ) on 30 random encoders, the threshold of Proposition 9, and D*_lin = 0.0393 against an oscillating encoder with D below 10⁻⁴. The oscillating encoders overtake the best linear encoder at 1 − ρ ≈ 4 × 10⁻⁴ for μ = 0.1 and 1 − ρ ≈ 5 × 10⁻³ for μ = 1, and their best loss in the family scales like (1 − ρ)^{1/2}.
 
 ## References
 
@@ -149,6 +197,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 7. L. Wiskott, T. J. Sejnowski. Slow feature analysis: unsupervised learning of invariances. Neural Computation 14(4), 2002.
 8. V. Sobal, S. V. Jyothir, S. Jalagam, N. Carion, K. Cho, Y. LeCun. Joint embedding predictive architectures focus on slow features. arXiv:2211.10831, 2022.
 9. H. Sprekeler, T. Zito, L. Wiskott. An extension of slow feature analysis for nonlinear blind source separation. Journal of Machine Learning Research 15, 2014.
+10. R. Das, P. Chaudhari. LeJEPA features are not isotropic, and should not be. arXiv:2611.31216, 2026.
 
 ## Use of AI
 
