@@ -28,7 +28,7 @@ becomes symmetric, and describes the structure of the equilibrium sets.
 - **Theorem 2 (SG, m = 1).** For every initial condition the SG flow converges to a single equilibrium: the origin, a
   point of S₂ or a point of S₁. The starts that converge to S₁ form a set of measure zero, the basins of the origin and
   of S₂ are open, and the basin of S₂ is nonempty exactly when Δ > 0.
-- **Proposition 3 (EMA, m = 1).** The same holds for the EMA flow, with C → A in the limit (proof sketch).
+- **Proposition 3 (EMA, m = 1).** The same holds for the EMA flow, with C → A in the limit.
 - **Proposition 4 (any m).** No nonzero equilibrium of either flow is isolated: each lies on an orbit of equilibria of
   dimension at least m(2n − m − 1)/2, and every direction along the orbit is a zero eigenvector of the Jacobian. This hints at a possible gap in the
   asymptotic stability of Proposition 4.10 of [1]. Its conclusion holds in the form of a normally attracting set of
@@ -82,16 +82,47 @@ converges to it.
 
 ### Proposition 3
 
-For the EMA flow with m = 1, on {D = 0} write p = c · â. The part of c orthogonal to â decays like e^{−κt}, and in the
-limit the flow becomes
+For the EMA flow with m = 1 the target c follows c' = κ(a − c), κ > 0, and R = ρBa − τc. Replacing (B, τ) by
+(−B, −τ) maps solutions to solutions, so let τ > 0.
 
-    r' = r(τ u p − ρ r² − λ),   p' = κ(r − p),   u' = τ p (1 − u²).
+Proof. Solutions are bounded. With x = |a|, y = |c| and ‖D‖ ≤ d₀, the identities |Ba|² = x⁴ + aᵀDa and
+a' · a = −ρ|Ba|² + τ (Ba) · c − λx² give xx' ≤ −ρx⁴ + ρd₀x² + τx²(x² + d₀)^{1/2} y, and yy' ≤ κy(x − y). For R with
+−ρR⁴ + ρd₀R² + τR³(R² + d₀)^{1/2} < 0, the quantity max(x, y) cannot grow while it is at least R, and
+‖B‖² = x² + tr D.
 
-The half-space {p ≥ 0} is forward invariant, and on a compact invariant set with r bounded below p is positive, so u is
-again a strict Lyapunov function off {|u| = 1}. On u = 1 the planar system in (r, p) has the Dulac function 1/r, with
-divergence −2ρr − κ/r < 0, so it has no closed orbits or cycles of equilibria and its chain transitive sets are its
-equilibria (r, p) = (rᵢ, rᵢ). On {D = 0} the set {a = 0} forces B = 0, where c → 0, so a limit set that meets it
-contains the origin. The steps are those of Theorem 2; this part is a proof sketch.
+Let K be the omega-limit set. It is compact, invariant, internally chain transitive and contained in {D = 0}. On
+{D = 0} the set {a = 0} forces B = 0 and is invariant with c' = −κc, so if K meets it, K contains the origin. The
+linearization at the origin has the eigenvalues −λ and −κ, so the solution then converges to the origin.
+
+Otherwise r = |a| is bounded below on K. On {D = 0} with a ≠ 0 one has B = w âᵀ, so a' = −â wᵀR − λa is parallel
+to a and â is constant along every orbit in K. The component c_⊥ of c orthogonal to â then satisfies c_⊥' = −κc_⊥.
+Since K is invariant and bounded, c_⊥ grows without bound along the backward orbit of any point with c_⊥ ≠ 0, which
+is impossible, so c_⊥ = 0 on K. With p = c · â and u = (w · a)/r², the flow on K becomes
+
+    r' = r(τ u p − ρ r² − λ),   p' = κ(r − p),   u' = τ p (1 − u²),
+
+and the image K′ of K under (r, p, u) is compact, invariant and internally chain transitive for this system. On K′
+one has p > 0, since backwards in time p' = κ(r − p) drives any p ≤ 0 to −∞. So u increases strictly off {|u| = 1}
+and, as in Theorem 2, K′ lies in {u = 1} or in {u = −1} [3, Proposition 6.4]. On u = −1, r decreases strictly, which
+no compact invariant set allows. On u = 1 the planar system
+
+    r' = r(τ p − ρ r² − λ),   p' = κ(r − p)
+
+is cooperative (∂r'/∂p = τr > 0, ∂p'/∂r = κ > 0), so along each orbit both coordinates are eventually monotone, in
+forward and in backward time [6]. Every orbit in K′ therefore tends to equilibria at both ends. The equilibria are
+(rᵢ, rᵢ) with ρrᵢ² − τrᵢ + λ = 0, and the Jacobian there has determinant κrᵢ(2ρrᵢ − τ): negative at r₁ (a saddle),
+positive at r₂ with trace −2ρr₂² − κ < 0 (an attractor). If some orbit in K′ tends to (r₂, r₂), then K′ meets
+the basin of this attractor, and an internally chain transitive set that does so lies in the attractor [3]. Otherwise
+every orbit in K′ starts and ends at (r₁, r₁). A nonconstant orbit leaves the saddle along its unstable eigenvector,
+which is positive since the Jacobian is cooperative, so its velocity lies in {r' ≥ 0, p' ≥ 0} or in
+{r' ≤ 0, p' ≤ 0}. Both sets are forward invariant for a cooperative system, so the coordinates stay monotone and
+the orbit cannot return to (r₁, r₁). So K′ = {(r₁, r₁)}. When Δ < 0 there is no
+equilibrium with r > 0, and K meets {a = 0}.
+
+The direction â converges as in Theorem 2: the component of a' orthogonal to a is −B_⊥ᵀR with
+‖B_⊥‖² ≤ ‖D‖, so |â'| ≤ c e^{−λt}. Hence (a, B, c) → (rᵢ â_∞, rᵢ â_∞ â_∞ᵀ, rᵢ â_∞). The saddle direction at r₁
+gives a positive eigenvalue of the full Jacobian at every point of S₁, and the center-stable manifold argument of
+Theorem 2 shows that the starts converging to S₁ form a countable union of C¹ submanifolds of codimension one.
 
 ### Proposition 4
 
@@ -176,6 +207,7 @@ Not formalized: the convergence and null-set statements of Theorems 2 and 7, The
   at points of S₂ and S₁ for n = 3: two zero eigenvalues, the rest negative on S₂, one positive eigenvalue on S₁ equal
   to the predicted value.
 - `ema_m1.py`: the D law for the EMA flow; u nondecreasing along a solution on {D = 0} with p ≥ 0; 150 random runs
+- `ema_planar.py`: Proposition 3. The Jacobian of the planar system on u = 1 has determinant κr(2ρr − τ), negative at r₁ and positive with negative trace at r₂ (200 random parameter sets); on 30 random runs of the full EMA flow (n = 2 to 4, both signs of τ) max(|a|, |c|) stays below the box bound and the flow comes to rest.
   (κ ~ U[0.05, 1]), all converged by t = 3000, 91 to the origin and 59 to S₂ with C = A.
 - `iso_general.py`: Theorem 6 (the identity and its sign on {D = 0} in 500 states; ‖K(t)‖e^{λt}/√(1 + t) bounded
   along full trajectories with indefinite symmetric Σ_yx) and Theorem 7 (40 random isotropic runs with n = 2 to 5,
@@ -195,3 +227,5 @@ Not formalized: the convergence and null-set statements of Theorems 2 and 7, The
 4. B. Aulbach. Continuous and discrete dynamics near manifolds of equilibria. Lecture Notes in Mathematics 1058,
    Springer, 1984.
 5. M. Shub. Global stability of dynamical systems. Springer, 1987.
+6. H. L. Smith. Monotone dynamical systems: an introduction to the theory of competitive and cooperative systems.
+   Mathematical Surveys and Monographs 41, American Mathematical Society, 1995.
