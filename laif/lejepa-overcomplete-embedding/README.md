@@ -105,7 +105,7 @@ it, hence constant, which contradicts its unit variance.
 ## Finite SIGReg weight
 
 LeJEPA does not impose exact normality: it adds the SIGReg statistic to the alignment loss with a finite weight. For the
-Epps-Pulley weight e^{−t²/2} of [3], the statistic of a direction θ is ∫₀^∞ |φ_θ(t) − e^{−t²/2}|² e^{−t²/2} dt, where
+Gaussian weight e^{−t²/2} of [3], the statistic of a direction θ is ∫₀^∞ |φ_θ(t) − e^{−t²/2}|² e^{−t²/2} dt, where
 φ_θ is the characteristic function of θ · h(x). This equals (√(2π)/2) MMD²(θ · h(x), N(0, 1)) for the kernel
 k(a, b) = e^{−(a−b)²/2}. Write D(h) for the average of this MMD² over uniformly random unit directions, and
 J_μ(h) = L(h) + μ D(h). For a law concentrated at 0, D = 1 − √2 + 1/√3 ≈ 0.1631. For a linear encoder h(z) = Az of the
@@ -157,7 +157,7 @@ R → ∞ that limit tends to N(0, I_2). Each g_{K,R} is slope-bounded, so L ≤
 | Theorem 5 | Encoders with E h = 0 and E hhᵀ = I_M (exact SIGReg included); normal worlds with nuisance coordinates | Claim; checked numerically | 2026-12-10 |
 | Corollary 6 | No nuisance, M > N | Claim; checked numerically | 2026-12-10 |
 | Theorem 7 | Exact SIGReg, no nuisance, M > N | Claim; the order in δ reached numerically for N = 1, M = 2 | 2026-12-10 |
-| Theorem 8 | Any world with maximal correlation ρ_max < 1, finite second moments; D the SIGReg statistic for the weight e^{−t²/2} | Claim; checked numerically | 2026-12-11 |
+| Theorem 8 | Any world with maximal correlation ρ_max < 1, finite second moments; D the SIGReg statistic for the weight e^{−t²/2} | Lean for the inequality with any finite direction set of second moment I/M, the correlation bound per coordinate as hypothesis; the uniform average over the sphere and uniqueness: Claim; checked numerically | 2026-12-11 |
 | Proposition 9 | Normal world, encoders s U z | Claim; checked numerically | 2026-12-11 |
 | Theorem 10 | Normal world, M > N | Claim; the crossover between the regimes numerical for N = 1, M = 2 | 2026-12-11 |
 | Example | N = 1, M = 2 and M = 2N, 1 − ρ from 10⁻¹⁰ to 10⁻² | Numerical | 2026-11-21 |
@@ -170,10 +170,11 @@ The folder [`lean/`](lean/) holds the library `OverIdent` (Lean 4.36.0-rc1, Math
 
 - `OverIdent/Bound.lean`: the inequalities of Theorems 1 and 4 for real numbers I, I(X; Y), L and K. From I(X; Y) ≤ I and the rate distortion bound, L ≥ M e^{−2I/M} (`align_lower`); in the normal world L ≥ M(1 − ρ²)^{N/M} (`align_lower_gauss`, with `exp_gauss` for the identity e^{−2I/M} = (1 − ρ²)^{N/M}). From per-coordinate correlations at most ρ, L ≥ 2M(1 − ρ) (`align_lower_hermite`). From I(X; Y) ≤ I and the entropy bound, K ≥ (M/2) log(M/L) − I (`kl_lower`), and the normal-world form of Theorem 4 with the constant C = (M/2) log(cN/M) (`kl_lower_gauss`).
 - `OverIdent/Lipschitz.lean`: for N < M the range of a locally slope-bounded map ℝ^N → ℝ^M has volume 0 (`volume_range_eq_zero`), so the image of a probability measure under such a map is not absolutely continuous, and in particular not N(0, I_M) (`not_map_eq`, Proposition 3).
+- `OverIdent/FiniteW.lean`: Theorem 8 on a general probability space. With the kernel form of the statistic, D(Y) ≥ D₀ − Var Y for one direction (`stat_ge`, D₀ = 1 − √2 + 1/√3 the value at 0, `stat_zero`), the sliced form D(X) ≥ D₀ − tr Cov(X)/M for weighted directions θₖ with Σ wₖ θₖ θₖᵀ = I/M (`sliced_ge`), L ≥ 2(1 − ρ) tr Cov(X) when each coordinate has equal second moments in the two views and correlation at most ρ (`align_ge`), and together L + c D(X) ≥ c D₀ + (2(1 − ρ) − c/M) tr Cov(X) (`collapse_bound`), with D = D₀ for the zero embedding (`sliced_zero`). `collapse_bound_nonvacuous` shows that all hypotheses hold for a fair sign X = ±1 with X′ = −X and ρ = 0, where tr Cov(X) = 1.
 
-Assuming: the data processing inequality (`DataProcessing`, [4, Theorem 2.8.1]), the rate distortion function of N(0, I_M) under squared error (`GaussianRD`, [4, Theorem 10.3.3]) and the maximum entropy bound (`ShannonLower`, [4, Theorem 8.6.5]), each a `Prop` that the theorems take as a hypothesis, and for `align_lower_hermite` the per-coordinate correlation bound E[f(z) f(z′)] ≤ ρ Var f of [5, Chapter 11].
+Assuming: the data processing inequality (`DataProcessing`, [4, Theorem 2.8.1]), the rate distortion function of N(0, I_M) under squared error (`GaussianRD`, [4, Theorem 10.3.3]) and the maximum entropy bound (`ShannonLower`, [4, Theorem 8.6.5]), each a `Prop` that the theorems take as a hypothesis, and for `align_lower_hermite` and `align_ge` the per-coordinate correlation bound E[f(z) f(z′)] ≤ ρ Var f of [5, Chapter 11].
 
-Not formalized: the information-theoretic quantities themselves (mutual information, differential entropy and the normal-world value of I), Corollary 2 and the example.
+Not formalized: the information-theoretic quantities themselves (mutual information, differential entropy and the normal-world value of I), Corollary 2, Theorems 5 to 7, the uniform sphere average and uniqueness in Theorem 8, Proposition 9, Theorem 10 and the example.
 
 ## Simulations
 
