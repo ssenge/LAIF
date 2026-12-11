@@ -124,3 +124,33 @@ def check_falls(seed=3, trials=300):
 
 if __name__ == "__main__":
     check_falls()
+
+def check_small_rises(seed=4, trials=200):
+    """Rises of any size (beta < s allowed, k beta > s): random rules against max_r of the r-subset minimax,
+    and the share rule (s/k each on link 1) with worst-case loss delta beta Delta H, H = max_r h(r)."""
+    from itertools import combinations
+    rnd = random.Random(seed)
+    for _ in range(trials):
+        k = rnd.randint(2, 5); nu1 = rnd.uniform(1, 3); s = rnd.uniform(0.1, 0.9) * nu1
+        beta = s / rnd.uniform(1, k); delta = rnd.uniform(0.05, 1); Delta = rnd.uniform(0.5, 4)
+        n = 100; dt = Delta / n; u0 = (nu1 - s) / k; rho = s / beta
+        h = {r: min(r, rho) - r * rho / k for r in range(1, k + 1)}
+        H = max(h.values())
+        assert abs(H - max(h[max(1, math.floor(rho))], h[min(k, math.ceil(rho))])) < 1e-12
+        assert H <= rho * (1 - rho / k) + 1e-12 or rho < 1
+        Lb = max(Lstar(beta * Delta * h[r], k / r, nu1, delta)[0] for r in h if h[r] > 0)
+        prof1 = [[rnd.uniform(0, u0 + beta) if rnd.random() < 0.7 else u0 + beta for _ in range(n)] for j in range(k)]
+        prof0 = [[rnd.uniform(0, u0) if rnd.random() < 0.5 else u0 for _ in range(n)] for j in range(k)]
+        worst = 0.0
+        for r in range(1, k + 1):
+            for S in combinations(range(k), r):
+                tot = [sum((prof1[j][i] if j in S else prof0[j][i]) for j in range(k)) for i in range(n)]
+                worst = max(worst, loss(tot, nu1, s, r * beta, delta, Delta, dt))
+        assert worst >= Lb - 1e-6, (worst, Lb)
+        share = max(loss([nu1 - s + r * s / k] * n, nu1, s, r * beta, delta, Delta, dt) for r in range(1, k + 1))
+        assert abs(share - delta * beta * Delta * H) < 1e-6, (share, delta * beta * Delta * H)
+        assert Lb <= share + 1e-9
+    print("ok small rises", trials)
+
+if __name__ == "__main__":
+    check_small_rises()

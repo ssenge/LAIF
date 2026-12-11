@@ -8,12 +8,13 @@ Posted 2026-12-11.
 |---|---|---|---|
 | Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Claim; numerical check; the counting and minimax steps in Lean |
 | The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check; the counting and minimax steps in Lean |
+| The same network; the rates rise by any β > 0 with kβ ≥ s, including rises smaller than the free capacity | As above | With a_r = (min(rβ, s) − rs/k)Δ and A = max over r of a_r, every rule loses at least δA − δ√(2ν₁δA) on some set of routers, and the share rule loses exactly δa_r on every set of r routers; A is attained at r = max(1, ⌊s/β⌋) or ⌈s/β⌉ and equals (1 − s/(kβ))sΔ when s/β is an integer | Claim; numerical check |
 
 In words: a router that sees its own demand rise does not know whether the others rose at the same time. If it takes
 the free capacity of the fast link, all routers may do so together and build a queue; if it leaves the capacity
 unused, the optimum, which knows who rose, uses it. A quadratic queue cost against a linear detour cost fixes the
 balance, and to first order every rule loses the detour cost of the share 1 − 1/k of the free capacity over one
-delay Δ. A single router, or a central router that sees all demand, loses nothing.
+delay Δ. A smaller rise β costs less: when s/β is an integer, the share is 1 − s/(kβ). A single router, or a central router that sees all demand, loses nothing.
 
 ## Model
 
@@ -30,6 +31,9 @@ this information to a split, deterministically or with random choices.
 **Instances.** The network is empty at a start time −T₀ ≤ −Δ. Up to time 0 the rates are constant with total
 U₀ = ν₁ − s, 0 < s ≤ ν₁. At time 0 every router of a set S ⊆ {1, ..., k} raises its rate by β ≥ s, and the rates
 stay constant afterwards. The rule may know k, ν₁, s, β, δ, Δ and the time 0; only S is unknown.
+
+**Rises of any size (Theorem 3).** As above, but with any β > 0 such that kβ ≥ s. For |S| = r the optimum sends
+min(ν₁ − s + rβ, ν₁) to link 1 from time 0 on and the rest to link 2.
 
 **Falls (Theorem 2).** Up to time 0 the rates are constant with total U₀ = ν₁ + w, w > 0, and every rate is at
 least max(β, w/k). At time 0 every router of a set S with |S| = r falls by β, where 1 ≤ r ≤ k and rβ ≤ w; the
@@ -63,6 +67,16 @@ C = (1 − r/k)²ν₁ + (r/k)²w. The equal-share rule loses at most δb on eve
 time 0 every router sends w/k of its particles to link 2 and the rest to link 1, a router whose rate falls moves
 min(β, w/k) of its link-2 particles to link 1 until time Δ, and from time Δ on the routers follow the optimum.
 Here Q stands for a queue that a rule may build on link 1 before time 0 to bridge the freed capacity.
+
+**Theorem 3 (rises of any size).** In the model of rises of any size let a_r = (min(rβ, s) − rs/k)Δ for
+1 ≤ r ≤ k and A = max_r a_r. For every rule and every r with a_r > 0 there is a set S of size r, or
+S = {1, ..., k}, with expected loss at least
+
+  L_r = min_{V ≥ 0} max(δ(a_r − rV/k), V²/(2ν₁)) ≥ δa_r − δ(r/k)√(2ν₁δa_r),
+
+and the share rule of Theorem 1 loses exactly δa_r on every set of size r. So the price of Δ-old information is
+δA up to a term of order √Δ. The maximum A is attained at r = max(1, ⌊s/β⌋) or r = ⌈s/β⌉. For β ≥ s it is
+a_1 = (1 − 1/k)sΔ, as in Theorem 1, and when s/β is an integer it is A = (1 − s/(kβ))sΔ.
 
 ## Proof
 
@@ -114,6 +128,18 @@ Theorem 1. If ℓ is the worst expected loss, then V²/(2ν₁) + Q²/(2w) ≤ �
 equal-share rule the link-1 inflow on [0, Δ) is ν₁ − rβ + r·min(β, w/k) ≤ ν₁, so no queue forms, and the optimum
 sends r(β − w/k)Δ more to link 1; from time Δ on the rule is optimal.
 
+**Theorem 3.** Let F_j⁰ and F_j¹ be as in the proof of Theorem 1, so Σ_j F_j⁰ ≤ (ν₁ − s)Δ, and let V be as there;
+since kβ ≥ s the optimum fills link 1 in the instance S = {1, ..., k}, whose loss is at least V²/(2ν₁). For a set
+S of size r let D_S = (ν₁ − s + min(rβ, s))Δ − Σ_{i∈S} F_i¹ − Σ_{i∉S} F_i⁰, the link-1 volume of the optimum on
+[0, Δ) minus that of the rule. If rβ ≥ s, the optimum fills link 1 from time 0 on, D(Δ) ≥ D_S, and the loss is at
+least δD_S as in Theorem 1. If rβ < s, the optimum sends every particle to link 1 without a queue, so every
+particle that the rule sends to link 2 costs at least δ more than under the optimum; on [0, Δ) the rule sends
+exactly D_S to link 2, and the loss is again at least δD_S. Averaged over all sets of size r, D_S is at least
+(ν₁ − s + min(rβ, s))Δ − (1 − r/k)(ν₁ − s)Δ − (r/k)(ν₁Δ + V) = a_r − rV/k, and some set reaches the average.
+Expectations, Jensen's inequality and the minimax follow as in Theorem 1 with 1/k replaced by r/k. For the share
+rule, kβ ≥ s gives min(β, s/k) = s/k and rs/k ≤ min(rβ, s): on [0, Δ) the link-1 inflow is ν₁ − s + rs/k ≤ ν₁, no
+queue forms, the optimum sends a_r more to link 1, and from time Δ on the rule is optimal.
+
 ## Checks
 
 - `sim/price_check.py` (Python 3, standard library only) checks, on random instances with 2 ≤ k ≤ 5:
@@ -126,7 +152,9 @@ sends r(β − w/k)Δ more to link 1; from time Δ on the rule is optimal.
     window: the best member lies between L* and δa;
   - falls: 300 random instances, of which 132 satisfy the hypotheses of Theorem 2, each with a random rule and no queue at time 0: the
     worst of the instance without a fall and all sets of size r has loss at least the value of L_r at Q = 0, and the equal-share rule
-    loses exactly δr'(β − w/k)Δ on sets of every size r' ≤ r.
+    loses exactly δr'(β − w/k)Δ on sets of every size r' ≤ r;
+  - rises of any size: 200 instances with s/k ≤ β ≤ s and random rules, all sets S checked: the worst loss is at
+    least max_r L_r, and the share rule loses exactly δa_r on every set of size r, so its worst loss is δA.
 
 - `lean/OldInfo/Price.lean` (Lean 4 with Mathlib):
   - `deficit_sum` and `deficit_sum_ge`: the sum of the deficits over the instances with one rising router is
@@ -144,12 +172,12 @@ sends r(β − w/k)Δ more to link 1; from time Δ on the rule is optimal.
 ## Scope
 
 - **Not formalized:** the queue dynamics (that D + q never decreases, the queue and waiting-time bounds), the
-  expectation step with Jensen's inequality, the averaging over sets and the minimax of Theorem 2, and the share
-  rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
+  expectation step with Jensen's inequality, the averaging over sets and the minimaxes of Theorems 2 and 3, and the
+  share rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
   Lean checks the counting and minimax steps of Theorem 1.
 - The instances are two links, one fast link with a queue and one slower link without, and one change of the
-  rates: a rise by β ≥ s per router, or a fall by β per router of r routers with rβ ≤ w. Rises below the free
-  capacity, several changes within one delay and networks with more links are not covered.
+  rates: a rise by β per router with kβ ≥ s, or a fall by β per router of r routers with rβ ≤ w. Several changes
+  within one delay and networks with more links are not covered.
 - The upper bound is attained by the share rule; the second-order term lies between −δ√(2ν₁δa)/k and 0 and is not
   determined exactly.
 
