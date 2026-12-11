@@ -8,6 +8,7 @@ Theta [1] encodes the weights of a network, cut into tokens of 256 weights, into
 
 - **CNN zoo:** a CIFAR-10 network with three 3×3 convolutions (32, 64, 128 channels), a hidden layer of 256 units and 10 outputs, 620,362 weights, trained for 8 epochs. Six seeds. Seed 0 has test accuracy 0.748.
 - **BERT-tiny:** the 2-layer, hidden size 128 BERT (4.4M weights), whose tensor names and shapes occur in the checkpoint's store, with a 6-way classification head. The fine-tunes use 8,000 training examples and 2 epochs; test sets are the 872 SST-2 validation examples and 1,500 AG News test examples.
+- **ResNet-18:** the torchvision ResNet-18 with ImageNet weights (11.7M weights), whose tensor names and shapes are in the store.
 - **C10-16:** the 14,666-weight CIFAR-10 network with three convolutions of 16, 32 and 32 channels, global average pooling and a linear layer, used for latent optimization.
 
 For the CNN networks, the layer-name vector (LAPE) of each tensor is the vector stored in the checkpoint for a tensor of the same kind (convolution or linear, weight or bias) and exactly the same shape. For BERT-tiny the exact keys are in the store, except the new classification head, which takes the vector of the 2-class head of the same width. Seeds are fixed in every script. The statements below are numerical measurements: no Lean, and no claim beyond the stated models, sizes and tasks.
@@ -80,6 +81,9 @@ The decoded base has (0.508, 0.256) against (0.487, 0.281) for the original.
 | Adam on weights (0.01) | 4,775 | 10.3 | 47 s |
 | Adam, β₂ = 0.95 (0.01) | 5,000 | 8.9 | 45 s |
 | SGD with momentum 0.9 (0.1) | 4,100 | 9.3 | 38 s |
+| Adam in a block-wise random orthogonal basis, blocks of 16 (0.006) | 2,975 | 8.6 | 25 s |
+| Adam in a block-wise random orthogonal basis, blocks of 256 (0.01) | 2,825 | 9.2 | 26 s |
+| Adam in a block-wise random orthogonal basis, blocks of 1024 (0.01) | 3,650 | 9.9 | 35 s |
 | Theta-200M latent, Adam (0.03) | 2,350 | 39.7 | 91 s |
 | Theta-200M latent, Adam (0.01) | 3,775 | 37.9 | 151 s |
 | global random linear decoder, 16,128 to 14,666, gain 0.07 (0.1) | 4,100 | 18.9 | 75 s |
@@ -87,20 +91,50 @@ The decoded base has (0.508, 0.256) against (0.487, 0.281) for the original.
 
 A latent step costs 3.9 times an Adam step, so the time to reach 62% is 91 s against 46 s for Adam and 38 s for SGD with momentum. In steps, Theta reaches the target 2.0 times sooner than Adam at its best of the tried rates and 1.7 times sooner than SGD with momentum.
 
+In the rotated-basis rows, Adam runs on u with w = w0 + Qu, where Q is block diagonal with random orthogonal blocks that stay inside each weight tensor; the rows use seeds 2000 to 2002 and the best of four learning rates. The same method with blocks of 256 on two further tasks, median steps over three seeds: for the 0.62M CIFAR-10 CNN of the zoo (70% test accuracy) Adam needs 775 steps (learning rate 0.002, the largest of three), SGD with momentum 975 and the rotated basis 725 (11.1, 11.1 and 18.2 ms per step); for a 3072-256-10 MLP on flattened CIFAR-10 (50%) Adam needs 775 (learning rate 0.0003, the smallest of three), SGD with momentum 850 and the rotated basis 900 (1.2, 1.0 and 9.7 ms per step).
+
 The random decoders replace Theta's decoder by a linear map with Gaussian entries. The gain 0.07 is the ratio of the norm of the weight change to the norm of the latent change for random latent changes, measured for Theta's decoder at z0. The token-local map sends each latent token only to the 256 weights of its own token, with the Frobenius norm of that token's Jacobian block taken from Theta.
 
 **Pullback at z0 (C10-16, seed 2000).** The Jacobian J of the weights with respect to the latents is 14,666 × 16,128. Its squared Frobenius norm is 69.0 (estimated from 24 random directions), its largest singular value is 3.68 and its 96th largest is 0.057 (randomized range finder with 96 directions), so the stable rank ‖J‖²_F / σ₁² is 5.1. The per-layer root mean square gains lie between 0.035 and 0.087. The top five singular directions put 91 to 96% of their energy on the weights of the third convolution (63% of all weights), and within the third convolution 88% of the energy of the top direction (73 to 79% for the next three) sits in one output channel. The gain of a latent token (Frobenius norm of its Jacobian block) ranges from 0.13 to 3.2 with median 0.56 over seeds 2000 to 2002, and 72 to 82% of it acts on the weights of the token itself. A gradient step on the latents equals a gradient step on the weights preconditioned by J Jᵀ, to first order.
 
+## 4. Reconstruction and local behaviour of decode∘encode
+
+Theta-200M. Relative reconstruction error ‖D(E(w)) − w‖ / ‖w‖ over the weights and biases (batch-norm statistics and the new classification head excluded). Perturbed copies add Gaussian noise with standard deviation s times the standard deviation of each tensor (three noise seeds each).
+
+| Network | checkpoint | s = 0.001 | s = 0.01 | s = 0.03 | s = 0.1 | re-initialised |
+|---|---|---|---|---|---|---|
+| ResNet-18, ImageNet weights | 0.406 | 0.406 | 0.406 | 0.406 | 0.408 | 0.576 |
+| BERT-tiny, pretrained | 0.328 | 0.328 | 0.328 | 0.328 | 0.328 | 0.345 |
+
+So the reconstruction error of a checkpoint equals that of its perturbed copies up to s = 0.1.
+
+For a base network w and a nearby network w′ = w + δ, the table gives the gain ‖D(E(w′)) − D(E(w))‖ / ‖δ‖ and the cosine between D(E(w′)) − D(E(w)) and δ.
+
+| w′ − w | relative size of δ | gain | cosine |
+|---|---|---|---|
+| ResNet-18, Gaussian | 0.00087 | 10.3 | 0.05 |
+| ResNet-18, Gaussian | 0.0087 | 4.3 | 0.13 |
+| ResNet-18, Gaussian | 0.087 | 1.7 | 0.33 |
+| BERT-tiny, Gaussian | 0.00097 | 3.0 | 0.33 |
+| BERT-tiny, Gaussian | 0.0097 | 2.1 | 0.46 |
+| BERT-tiny, Gaussian | 0.097 | 1.2 | 0.82 |
+| BERT-tiny, one epoch of SST-2 fine-tuning (8,000 examples, learning rate 5e-5) | 0.012 | 1.9 | 0.47 |
+| CNN zoo seed 0, one more epoch (learning rate 1e-4) | 0.031 | 3.4 | 0.25 |
+| CNN zoo seed 0, Gaussian | 0.010 | 9.5 | 0.05 |
+| CNN zoo seed 0, Gaussian | 0.10 | 2.9 | 0.19 |
+
+So the decoded difference of two nearby networks is 1.2 to 10 times as large as their difference, and its cosine with the difference is between 0.05 and 0.82.
+
 ## Limits
 
 - One task and one small architecture per test; seeds as listed; the optimization comparison uses a 62% target and learning-rate grids of 3 to 4 values.
-- 1B and 3B appear in sections 1 and 2 only; section 3 uses Theta-200M.
+- 1B and 3B appear in sections 1 and 2 only; sections 3 and 4 use Theta-200M.
 - Layer-name vectors are taken from the checkpoint's store as described under Scope.
 - The BERT-tiny merge rows are single runs, with about one accuracy point of sampling error.
 
 ## Reproduction
 
-`sim/` holds the scripts, `results/` the JSON files of every table. Set `WS_ROOT` to a work directory containing `dl/theta-200M`, `dl/theta-1B`, `dl/theta-3Bbf` (checkpoints from [1], the last one converted to bfloat16), `dl/bert-tiny` (the 2-layer, hidden size 128 BERT), `data/cifar10-hf`, `data/glue` and `data/ag_news` (the Hugging Face copies of CIFAR-10, SST-2 and AG News). Run `exp1b.py` first (it trains the CNN zoo and uses Theta-200M), then `run_scale.sh 200M`, `run_scale.sh 1B` and `run_scale.sh 3Bbf` (the permutation, merging and interpolation tests of each size), `exp4.py`, and `run_lopt.sh` for section 3. Every script ends with a JSON file, and asserts check that the permutations preserve the function, that sorting gives permutation-invariant weights and that matching reduces the distance between the two networks.
+`sim/` holds the scripts, `results/` the JSON files of every table. Set `WS_ROOT` to a work directory containing `dl/theta-200M`, `dl/theta-1B`, `dl/theta-3Bbf` (checkpoints from [1], the last one converted to bfloat16), `dl/bert-tiny` (the 2-layer, hidden size 128 BERT), `data/cifar10-hf`, `data/glue` and `data/ag_news` (the Hugging Face copies of CIFAR-10, SST-2 and AG News). Run `exp1b.py` first (it trains the CNN zoo and uses Theta-200M), then `run_scale.sh 200M`, `run_scale.sh 1B` and `run_scale.sh 3Bbf` (the permutation, merging and interpolation tests of each size), `exp4.py`, `run_lopt.sh` and `run_rot.sh` for section 3, and `exp6.py` and `exp7.py` for section 4 (they need `dl/resnet18-tv`, the torchvision ResNet-18 weights in safetensors form). Every script ends with a JSON file, and asserts check that the permutations preserve the function, that sorting gives permutation-invariant weights and that matching reduces the distance between the two networks.
 
 ## References
 
