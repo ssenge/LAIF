@@ -12,6 +12,8 @@ Written 10 Dec 2026.
 | Thm 4 | the same, K actions | O(d log T log(dT) min{√log(KT), √d}) with full adaptivity [4] | O(r A^{1−1/r} T^{1/r}) with A = d log(dT) min{√log(KT), √d}, for T ≥ 2^r A | Claim; simulated |
 | Thm 5 | the same, compact action sets in the unit ball | Ω(d^{3/2} log(1 + T/d^{3/2})) with full adaptivity [4] | Ω(min{d^{3/2 − 3/(4r)} T^{1/(2r)}/r^{3/2}, d^{(3/2)(1−1/r)} T^{1/r}/r³}) on the spherical cap of [4], for T ≥ 2^r d^{3/2} | Claim, using the information bounds of [4]; algebra checked by script |
 | Cor 6 | the same | O(d^{3/2} log^{3/2} T log(dT)) with full adaptivity [4] | O(r (d^{3/2} log(dT))^{1−1/r} T^{1/r}) | Claim |
+| Thm 7 | the same, round sizes fixed in advance | | Ω(d^{3(r−1)/(2r−1)} T^{1/(2r−1)}/r) on the spherical cap of [4], for T ≥ (C r)^r d^{3/2} | Claim, using the information bounds of [4]; algebra checked by script |
+| Thm 8 | the same | | O(r (d^{3/2} log(dTr))^{(2r−2)/(2r−1)} T^{1/(2r−1)}) on the spherical cap, for every θ within 20° of e_1 with 3/8 ≤ ‖θ‖ ≤ 5/8, so Thm 7 is tight up to r² and logarithmic factors | Claim; simulated |
 
 With full adaptivity the minimax regret is Θ(K log(1 + T/K)) [1], logarithmic in T. With r rounds it grows as T^{1/r}, so a constant number of rounds costs a polynomial factor in T, and about log(T/K) rounds bring the regret back to K · polylog(T). The classical analogue, minimax regret Θ̃(√K T^{1/(2−2^{1−r})}) with r batches, is in [3]; the quantum exponent 1/r comes from the quadratically smaller number of calls needed to detect a gap. Limited adaptivity for quantum bandits is studied for best-arm identification in [2].
 
@@ -83,12 +85,28 @@ with an absolute κ ≤ 1, using ⌊s_j − s⌋ ≥ (s_j − s)/2 and x = (T/D)
 
 *Proof.* A net N ⊂ A with |N| ≤ (3T)^d and distance at most 1/T from every point of A changes every best value by at most 1/T. Theorem 4 on N, with min{√log(KT), √d} ≤ √d, plus T · (1/T) for the discretization. ∎
 
+### Round sizes fixed in advance
+
+For the spherical cap the exponent of T can be pinned down when the number n_j of calls in round j is fixed before the start (the allocation inside a round stays adaptive), as in the static grids of [3]. Put D = d^{3/2}.
+
+**Theorem 7.** There are absolute constants c, C > 0 such that for every d ≥ 2, r ≥ 1 and T ≥ (rD/c)(2r/c)^{r−1}, every r-round algorithm with round sizes fixed in advance has, on the cap of Theorem 5, expected regret at least (c/(2r)) D^{(2r−2)/(2r−1)} T^{1/(2r−1)} on some θ.
+
+*Proof.* Same instance as for Theorem 5, R the expected regret, R_j that of round j, t_j = n_1 + ... + n_j and m_j = max_{i ≤ j} n_i. The actions of round j are functions of the record Y_{j−1} of rounds 1 to j − 1 (the run of rounds 1 to j − 1 with the allocation of round j as final output). Take a fresh auxiliary observation W_j of [4] with ρ_j = min{1, √(D/t_{j−1})} and S_{j−1} the projected posterior information. By the matrix Cramér-Rao bound [4, (3.7)] and Jensen's inequality, every call of round j has expected gap at least c₁ d³/(E S_{j−1})². By [4, Lemma 3.2, (3.4), (3.5)] and the Cauchy-Schwarz inequality inside each round, E S_{j−1} ≤ C₁(2D + 2√(D t_{j−1}) + Σ_{i<j} √(n_i R_i)), so (E S_{j−1})² ≤ 12C₁²(D² + r m_{j−1}(D + R)). Hence n_j ≤ (R/c′) max{1, r m_{j−1}(D + R)/D²} with c′ = c₁/(24C₁²) ≤ 1, and n_1 ≤ R/c′. If R ≥ D, induction gives m_j ≤ (R/c′)λ^{j−1} with λ = 2rR²/(c′D²) ≥ 1, and T/r ≤ m_r ≤ (R/c′)(2rR²/(c′D²))^{r−1} solves to R ≥ (c′/(2r)) D^{(2r−2)/(2r−1)} T^{1/(2r−1)}. If R < D, then n_j ≤ (R/c′) max{1, 2r m_{j−1}/D} gives m_r < (D/c′)(2r/c′)^{r−1}, which contradicts T/r ≤ m_r in the stated range. The average over the prior is attained by some θ. ∎
+
+**Theorem 8.** For every d ≥ 2, r ≥ 2 and T ≥ D L C^{2r−1} with L = log(4dTr) and an absolute C, there is an r-round algorithm with round sizes fixed in advance whose expected regret on the cap is O(r (DL)^{(2r−2)/(2r−1)} T^{1/(2r−1)}) for every θ with angle(θ, e_1) ≤ 20° and 3/8 ≤ ‖θ‖ ≤ 5/8. This class contains the support of the prior of Theorem 7.
+
+*Proof.* Put q = (T/(DL))^{1/(2r−1)}, η_j = 0.35 q^{−j}, g = θ/‖θ‖ and ĝ_0 = e_1, so ‖ĝ_0 − g‖ ≤ 0.35. In round j ≤ r − 1 let a = min{0.08, η_{j−1}}, ε = η_j/(6√d) and e_2, ..., e_d an orthonormal basis of ĝ_{j−1}^⊥. Estimate the means of ĝ_{j−1} and of cos a ĝ_{j−1} ± sin a e_i to precision aε, each with failure probability at most 1/(4dTr), by amplitude estimation runs padded to a fixed number O(L/(aε)) of calls. The means are linear, so μ(x_{i,+}) − μ(x_{i,−}) = 2 sin a e_i^⊤θ, and θ̂ = μ̂(ĝ) ĝ + Σ_i (μ̂_{i,+} − μ̂_{i,−})/(2 sin a) e_i has ‖θ̂ − θ‖ ≤ 1.01√d ε. Let ĝ_j be θ̂/‖θ̂‖ projected onto the cone of angle 20° around e_1; this projection does not increase the distance to g, so ‖ĝ_j − g‖ ≤ (16/3) · 1.01 √d ε ≤ η_j. Every action is within 20° + 9.2° of e_1, so it lies in the cap, also after a failed estimate. A call to x costs (‖θ‖/2)‖x − g‖² ≤ (5/16)(a + η_{j−1})², so round j costs O(d · L/(aε) · (a + η_{j−1})²) = O(DLq), and the last round, which plays ĝ_{r−1}, costs at most T (5/16)(2η_{r−1})² = O(DLq). The round sizes depend only on d, T and r, and they sum to O(DL q^{2r−3}) ≤ T for q ≥ C. Failures add O(1). ∎
+
+So on the cap, with round sizes fixed in advance, the r-round minimax regret is d^{3(r−1)/(2r−1)} T^{1/(2r−1)} up to factors polynomial in r and logarithmic in dTr. Its exponent of T lies between the exponents 1/(2r) and 1/r of Theorem 5 and Corollary 6.
+
 ## Scripts
 
 - `sim/lb_constants.py` checks the constants of the total variation version for r ≤ 30: the success factor 1/r − 4/K − 8.8c ≥ 0.53/r, Δ ≤ 1/40, δθ ≤ 1.1Δ, and the bound K x/(302 r²).
 - `sim/lb_fidelity.py` checks the constants of Theorem 1 for r ≤ 200 and a grid of K ≥ 64 and x ≥ 2: the bounds Δ ≤ 1/4 and δθ ≤ 1.05Δ, Q δθ = √p_0/3 ≤ arcsin √p_0, the event bound (4/9) p_0, and the final regret bound.
 - `sim/linear.py` runs the algorithm of Theorem 4 with an idealized design estimate (all surviving means within ε with probability 1 − 1/T, arbitrary otherwise, at a cost of A/ε calls spread over d survivors) on 300 random, near-tie and small-gap instances with d < 20, K < 200, r ≤ 6 and T up to 10⁶ · 2^r A, and asserts regret at most 5r A^{1−1/r} T^{1/r} + r.
 - `sim/cap_algebra.py` checks the algebra of Theorem 5 on random parameters, R(D + R) ≥ κD²(x − 1)/r³ ⇒ R ≥ D√(κ(x − 1)/2)/r^{3/2} for x ≥ 1 + 2r³/κ, and the comparison with Theorem 3 (up to constants) at the threshold T = d^{r + 1/2}.
+- `sim/cap_static_algebra.py` checks the last step of Theorem 7 on random parameters: T/r ≤ (R/c)(2rR²/(cD²))^{r−1} with c ≤ 1 and R ≥ D gives R ≥ (c/(2r)) D^{(2r−2)/(2r−1)} T^{1/(2r−1)}.
+- `sim/cap_upper.py` runs the algorithm of Theorem 8 with estimates off by the full precision with random signs, on 400 random instances of the class with d < 25, r ≤ 5 and T up to 10^{16}; in a third of the runs one estimate per round fails and takes an arbitrary value. It asserts that every action lies in the cap, that the round sizes fit into T, and regret at most 40 r (DL)^{(2r−2)/(2r−1)} T^{1/(2r−1)}.
 - `sim/upper.py` runs the algorithm of Theorem 2 with an idealized mean estimator (error at most ε with probability 1 − δ, arbitrary otherwise) on 300 random and hard instances with K ≤ 50, T ≤ 10⁹ and r ≤ 6, and asserts regret at most 10 K^{1−1/r} T^{1/r} log(TK).
 
 ## Lean
@@ -114,7 +132,7 @@ with an absolute κ ≤ 1, using ⌊s_j − s⌋ ≥ (s_j − s)/2 and x = (T/D)
 - `regret_arith` and `grid_identity`: Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
 - Non-vacuity: `exists_good_arm_content` and `regret_content` (the bound is positive for r = 1, K = 16, T = 32).
 
-Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, the elimination analysis of Theorems 2 and 4, the information bounds of Theorem 5, and Corollary 6.
+Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, the elimination analysis of Theorems 2 and 4, the information bounds of Theorems 5 and 7, Corollary 6, and the estimator of Theorem 8.
 
 ## Use of AI
 
