@@ -1,0 +1,11 @@
+'CycleGadget.reach_const' does not depend on any axioms
+'CycleGadget.col_of_reach_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.col_of_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.col_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.not_reach_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.gadget_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.gadget_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.gadget_acyclic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.B4_col' depends on axioms: [propext, Quot.sound]
+'CycleGadget.hyp_B4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleGadget.cycleGadget_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
