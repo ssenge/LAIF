@@ -1,0 +1,23 @@
+{
+ "n_params": 620362,
+ "acc_orig_A": 0.7481,
+ "acc_rt_A": 0.6825,
+ "acc_orig_A_perm1": 0.7481,
+ "acc_rt_A_perm1": 0.673,
+ "acc_orig_A_perm2": 0.7481,
+ "acc_rt_A_perm2": 0.6624,
+ "acc_orig_A_ft": 0.775,
+ "acc_rt_A_ft": 0.7054,
+ "acc_orig_B": 0.758,
+ "acc_rt_B": 0.6854,
+ "latent_reldist_A_A_perm1": 1.373000144958496,
+ "latent_reldist_A_perm1_A_perm2": 1.3580182790756226,
+ "latent_reldist_A_A_ft": 0.1198558509349823,
+ "latent_reldist_A_B": 1.400080919265747,
+ "latent_reldist_A_perm1_B": 1.4019216299057007,
+ "agree_rt_A_with_A": 0.7929999828338623,
+ "agree_rt_A_perm1_with_A": 0.7804999947547913,
+ "agree_rt_A_perm2_with_A": 0.7724999785423279,
+ "agree_rt_A_ft_with_A": 0.7534999847412109,
+ "agree_rt_B_with_A": 0.7024999856948853
+}

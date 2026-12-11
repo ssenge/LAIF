@@ -1,0 +1,199 @@
+{
+ "per_seed": {
+  "seed0": {
+   "raw": {
+    "acc_orig": 0.7481,
+    "acc_rt": 0.6825,
+    "relerr": 0.4256111979484558
+   },
+   "perm1": {
+    "acc_orig": 0.7481,
+    "acc_rt": 0.6697,
+    "relerr": 0.41335007548332214
+   },
+   "perm2": {
+    "acc_orig": 0.7481,
+    "acc_rt": 0.7051,
+    "relerr": 0.40687525272369385
+   },
+   "canon": {
+    "acc_orig": 0.7481,
+    "acc_rt": 0.6851,
+    "relerr": 0.4611860513687134
+   },
+   "latent_reldist_canon_vs_canon_of_perm": 0.0
+  },
+  "seed1": {
+   "raw": {
+    "acc_orig": 0.758,
+    "acc_rt": 0.6854,
+    "relerr": 0.41638314723968506
+   },
+   "perm1": {
+    "acc_orig": 0.758,
+    "acc_rt": 0.7001,
+    "relerr": 0.4260593354701996
+   },
+   "perm2": {
+    "acc_orig": 0.758,
+    "acc_rt": 0.6994,
+    "relerr": 0.411336749792099
+   },
+   "canon": {
+    "acc_orig": 0.758,
+    "acc_rt": 0.6069,
+    "relerr": 0.4961273968219757
+   },
+   "match_ref0": {
+    "acc_orig": 0.758,
+    "acc_rt": 0.6842,
+    "relerr": 0.4361741542816162
+   },
+   "latent_reldist_canon_vs_canon_of_perm": 0.0
+  },
+  "seed2": {
+   "raw": {
+    "acc_orig": 0.7644,
+    "acc_rt": 0.6313,
+    "relerr": 0.4158288538455963
+   },
+   "perm1": {
+    "acc_orig": 0.7644,
+    "acc_rt": 0.7031,
+    "relerr": 0.42825111746788025
+   },
+   "perm2": {
+    "acc_orig": 0.7644,
+    "acc_rt": 0.6979,
+    "relerr": 0.42071691155433655
+   },
+   "canon": {
+    "acc_orig": 0.7644,
+    "acc_rt": 0.6355,
+    "relerr": 0.49279075860977173
+   },
+   "match_ref0": {
+    "acc_orig": 0.7644,
+    "acc_rt": 0.6907,
+    "relerr": 0.43086469173431396
+   },
+   "latent_reldist_canon_vs_canon_of_perm": 0.0
+  },
+  "seed3": {
+   "raw": {
+    "acc_orig": 0.7667,
+    "acc_rt": 0.6713,
+    "relerr": 0.4336538016796112
+   },
+   "perm1": {
+    "acc_orig": 0.7667,
+    "acc_rt": 0.617,
+    "relerr": 0.4512343108654022
+   },
+   "perm2": {
+    "acc_orig": 0.7667,
+    "acc_rt": 0.6408,
+    "relerr": 0.44266432523727417
+   },
+   "canon": {
+    "acc_orig": 0.7667,
+    "acc_rt": 0.6153,
+    "relerr": 0.5137643814086914
+   },
+   "match_ref0": {
+    "acc_orig": 0.7667,
+    "acc_rt": 0.6688,
+    "relerr": 0.44450145959854126
+   },
+   "latent_reldist_canon_vs_canon_of_perm": 0.0
+  },
+  "seed4": {
+   "raw": {
+    "acc_orig": 0.7553,
+    "acc_rt": 0.6617,
+    "relerr": 0.42054349184036255
+   },
+   "perm1": {
+    "acc_orig": 0.7553,
+    "acc_rt": 0.6427,
+    "relerr": 0.43393051624298096
+   },
+   "perm2": {
+    "acc_orig": 0.7553,
+    "acc_rt": 0.6442,
+    "relerr": 0.4348549544811249
+   },
+   "canon": {
+    "acc_orig": 0.7553,
+    "acc_rt": 0.4522,
+    "relerr": 0.5018806457519531
+   },
+   "match_ref0": {
+    "acc_orig": 0.7553,
+    "acc_rt": 0.6533,
+    "relerr": 0.4366333484649658
+   },
+   "latent_reldist_canon_vs_canon_of_perm": 0.0
+  },
+  "seed5": {
+   "raw": {
+    "acc_orig": 0.7611,
+    "acc_rt": 0.6769,
+    "relerr": 0.43249985575675964
+   },
+   "perm1": {
+    "acc_orig": 0.7611,
+    "acc_rt": 0.684,
+    "relerr": 0.4255425035953522
+   },
+   "perm2": {
+    "acc_orig": 0.7611,
+    "acc_rt": 0.6828,
+    "relerr": 0.42175278067588806
+   },
+   "canon": {
+    "acc_orig": 0.7611,
+    "acc_rt": 0.6537,
+    "relerr": 0.488813191652298
+   },
+   "match_ref0": {
+    "acc_orig": 0.7611,
+    "acc_rt": 0.626,
+    "relerr": 0.43080461025238037
+   },
+   "latent_reldist_canon_vs_canon_of_perm": 0.0
+  }
+ },
+ "summary": {
+  "raw": {
+   "acc_drop_mean": 0.09075000000000001,
+   "acc_drop_std": 0.021710654066609783,
+   "relerr_mean": 0.42408672471841175,
+   "n": 6
+  },
+  "perm1": {
+   "acc_drop_mean": 0.08950000000000001,
+   "acc_drop_std": 0.03221909371785618,
+   "relerr_mean": 0.4297279765208562,
+   "n": 6
+  },
+  "perm2": {
+   "acc_drop_mean": 0.08056666666666668,
+   "acc_drop_std": 0.02910954406299685,
+   "relerr_mean": 0.4230334957440694,
+   "n": 6
+  },
+  "canon": {
+   "acc_drop_mean": 0.15081666666666668,
+   "acc_drop_std": 0.07446223688704377,
+   "relerr_mean": 0.4924270709355672,
+   "n": 6
+  },
+  "match_ref0": {
+   "acc_drop_mean": 0.0965,
+   "acc_drop_std": 0.022615481423131373,
+   "relerr_mean": 0.4357956528663635,
+   "n": 5
+  }
+ }
+}
