@@ -133,7 +133,8 @@ M > N: total collapse for μ < 2M(1 − ρ); a linear, identifiable encoder with
 intermediate μ; identifiable encoders with nonlinear surplus coordinates for 1 − ρ small against μ; and, at μ = ∞, the
 loss of an exact linear readout. The two middle regimes match the observation of [1, Appendix H.13] that the surplus
 dimensions are either collapsed or filled with nonlinear functions of z. That D stays small for strongly oscillating
-surplus coordinates is in line with the observation of [10] that SIGReg enforces normality only weakly.
+surplus coordinates is in line with the observation of [10] that SIGReg enforces normality only weakly, and with [11], where SIGReg used alone as a score
+for frozen representations can rank a chance-level representation above a perfect one at identity covariance.
 
 **Proofs.** Theorem 8: the kernel part gives E k(θ · X, θ · X′) ≥ 1 − E(θ · (X − X′))²/2 for independent copies X, X′,
 and the cross term 2E e^{−(θ · X)²/4}/√2 is largest for X = 0, so D(h) ≥ D(0) − E_θ θᵀ Cov(h) θ = D(0) − tr Cov(h)/M.
@@ -199,6 +200,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 8. V. Sobal, S. V. Jyothir, S. Jalagam, N. Carion, K. Cho, Y. LeCun. Joint embedding predictive architectures focus on slow features. arXiv:2211.10831, 2022.
 9. H. Sprekeler, T. Zito, L. Wiskott. An extension of slow feature analysis for nonlinear blind source separation. Journal of Machine Learning Research 15, 2014.
 10. R. Das, P. Chaudhari. LeJEPA features are not isotropic, and should not be. arXiv:2611.31216, 2026.
+11. M. Pandya. Limits of SIGReg for label-free model selection. NeurIPS 2026.
 
 ## Use of AI
 

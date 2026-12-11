@@ -18,7 +18,8 @@ characterized as finitely many algebraic varieties, they are shown to be asympto
 with S₂ attracting and S₁ of saddle type. The convergence of the SG and EMA flows is left open in [1] (Section 4.3),
 where every one of 10,000 random trials with m = 1 converged. A per-mode analysis for isotropic data is in [2], under the
 assumption of a symmetric predictor; there the fixed points are symmetric, the asymmetric part is observed to vanish in
-simulations, and the non-symmetric case is left open.
+simulations, and the non-symmetric case is left open. When the predictor is set from the statistics of its input
+instead of trained, a linear network provably learns a desirable projection [7].
 
 This folder proves global convergence for m = 1 and for isotropic data in every dimension, shows that the predictor
 becomes symmetric, and describes the structure of the equilibrium sets.
@@ -244,3 +245,5 @@ Not formalized: the convergence and null-set statements of Theorems 2 and 7, The
 5. M. Shub. Global stability of dynamical systems. Springer, 1987.
 6. H. L. Smith. Monotone dynamical systems: an introduction to the theory of competitive and cooperative systems.
    Mathematical Surveys and Monographs 41, American Mathematical Society, 1995.
+7. X. Wang, X. Chen, S. S. Du, Y. Tian. Towards demystifying representation learning with non-contrastive
+   self-supervision. arXiv:2110.04947.
