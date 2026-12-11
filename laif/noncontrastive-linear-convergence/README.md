@@ -26,8 +26,8 @@ becomes symmetric, and describes the structure of the equilibrium sets.
 - **Theorem 1 (any m, SG and EMA).** The matrix D = BᵀB − AAᵀ satisfies D(t) = e^{−2λt} D(0) exactly. On the invariant
   set {D = 0}, the column space of A is constant in time.
 - **Theorem 2 (SG, m = 1).** For every initial condition the SG flow converges to a single equilibrium: the origin, a
-  point of S₂ or a point of S₁. The starts that converge to S₁ form a set of measure zero, the basins of the origin and
-  of S₂ are open, and the basin of S₂ is nonempty exactly when Δ > 0.
+  point of S₂ or a point of S₁. The starts that converge to S₁ lie in a set of measure zero, the basins of the origin and
+  of S₂ are open, and S₂ exists exactly when Δ > 0.
 - **Proposition 3 (EMA, m = 1).** The same holds for the EMA flow, with C → A in the limit.
 - **Proposition 4 (any m).** No nonzero equilibrium of either flow is isolated: each lies on an orbit of equilibria of
   dimension at least m(2n − m − 1)/2, and every direction along the orbit is a zero eigenvector of the Jacobian. This hints at a possible gap in the
@@ -76,9 +76,16 @@ B_⊥ᵀB_⊥ = (I − ââᵀ) D (I − ââᵀ), so the component of a' orthog
 |â'| ≤ c e^{−λt} is integrable. Then w → rᵢ â_∞ and B → rᵢ â_∞ â_∞ᵀ, a single point of Sᵢ. Every point of S₁ has
 an eigenvalue (√Δ/(2ρ))(|τ| − √Δ) > 0 of the Jacobian (the computation of [1]), so a solution that converges to S₁
 eventually lies in the local center-stable manifold, of codimension one, of a point of S₁ [5]. Covering S₁ by
-countably many such neighbourhoods and pulling back by the flow at integer times shows that these starts form a
+countably many such neighbourhoods and pulling back by the flow at integer times shows that these starts lie in a
 countable union of C¹ submanifolds of codimension one. When Δ < 0 the origin is the only equilibrium and every solution
 converges to it.
+
+The basins are open. The origin is a sink. At a point (râ, rââᵀ) of Sᵢ the Jacobian splits in coordinates adapted
+to â. The (n − 1)² entries of B orthogonal to â in both indices give the eigenvalue −λ. For each direction orthogonal
+to â, the encoder component and the two predictor components give 0 (the rotation of â), −2λ and −(ρr² + λ). The
+radial part gives −2λ (the decay of D) and r(τ − 2ρr). So the kernel is the tangent space of Sᵢ, of dimension n − 1.
+On S₂, where τ − 2ρr₂ = −√Δ, every other eigenvalue is negative, so S₂ is normally attracting and its basin is open
+[4]. On S₁ the only positive eigenvalue is r₁√Δ.
 
 ### Proposition 3
 
@@ -86,9 +93,10 @@ For the EMA flow with m = 1 the target c follows c' = κ(a − c), κ > 0, and R
 (−B, −τ) maps solutions to solutions, so let τ > 0.
 
 Proof. Solutions are bounded. With x = |a|, y = |c| and ‖D‖ ≤ d₀, the identities |Ba|² = x⁴ + aᵀDa and
-a' · a = −ρ|Ba|² + τ (Ba) · c − λx² give xx' ≤ −ρx⁴ + ρd₀x² + τx²(x² + d₀)^{1/2} y, and yy' ≤ κy(x − y). For R with
-−ρR⁴ + ρd₀R² + τR³(R² + d₀)^{1/2} < 0, the quantity max(x, y) cannot grow while it is at least R, and
-‖B‖² = x² + tr D.
+a' · a = −ρ|Ba|² + τ (Ba) · c − λx² give xx' ≤ −ρx⁴ + ρd₀x² + τx(x² + d₀)^{1/2} y, and yy' ≤ κy(x − y). While
+y ≤ x the first bound is at most x² h(x²) with h(s) = −ρs + ρd₀ + τ(s + d₀)^{1/2}, which is concave with h(0) ≥ 0, so
+h < 0 beyond its positive zero. For R² beyond that zero the quantity max(x, y) cannot grow while it is at least R,
+and ‖B‖² = x² + tr D.
 
 Let K be the omega-limit set. It is compact, invariant, internally chain transitive and contained in {D = 0}. On
 {D = 0} the set {a = 0} forces B = 0 and is invariant with c' = −κc, so if K meets it, K contains the origin. The
@@ -101,7 +109,8 @@ is impossible, so c_⊥ = 0 on K. With p = c · â and u = (w · a)/r², the flo
 
     r' = r(τ u p − ρ r² − λ),   p' = κ(r − p),   u' = τ p (1 − u²),
 
-and the image K′ of K under (r, p, u) is compact, invariant and internally chain transitive for this system. On K′
+and the image K′ of K under (r, p, u) is compact, invariant and internally chain transitive for this system (the
+map is uniformly continuous on K and carries orbits to orbits). On K′
 one has p > 0, since backwards in time p' = κ(r − p) drives any p ≤ 0 to −∞. So u increases strictly off {|u| = 1}
 and, as in Theorem 2, K′ lies in {u = 1} or in {u = −1} [3, Proposition 6.4]. On u = −1, r decreases strictly, which
 no compact invariant set allows. On u = 1 the planar system
@@ -109,20 +118,24 @@ no compact invariant set allows. On u = 1 the planar system
     r' = r(τ p − ρ r² − λ),   p' = κ(r − p)
 
 is cooperative (∂r'/∂p = τr > 0, ∂p'/∂r = κ > 0), so along each orbit both coordinates are eventually monotone, in
-forward and in backward time [6]. Every orbit in K′ therefore tends to equilibria at both ends. The equilibria are
+forward and in backward time, where the system is competitive [6]. Every orbit in K′ therefore tends to equilibria at both ends. The equilibria are
 (rᵢ, rᵢ) with ρrᵢ² − τrᵢ + λ = 0, and the Jacobian there has determinant κrᵢ(2ρrᵢ − τ): negative at r₁ (a saddle),
 positive at r₂ with trace −2ρr₂² − κ < 0 (an attractor). If some orbit in K′ tends to (r₂, r₂), then K′ meets
 the basin of this attractor, and an internally chain transitive set that does so lies in the attractor [3]. Otherwise
-every orbit in K′ starts and ends at (r₁, r₁). A nonconstant orbit leaves the saddle along its unstable eigenvector,
+every orbit in K′ starts and ends at (r₁, r₁), since no orbit other than the attractor itself tends to (r₂, r₂) in
+backward time. A nonconstant orbit leaves the saddle along its unstable eigenvector,
 which is positive since the Jacobian is cooperative, so its velocity lies in {r' ≥ 0, p' ≥ 0} or in
 {r' ≤ 0, p' ≤ 0}. Both sets are forward invariant for a cooperative system, so the coordinates stay monotone and
 the orbit cannot return to (r₁, r₁). So K′ = {(r₁, r₁)}. When Δ < 0 there is no
 equilibrium with r > 0, and K meets {a = 0}.
 
 The direction â converges as in Theorem 2: the component of a' orthogonal to a is −B_⊥ᵀR with
-‖B_⊥‖² ≤ ‖D‖, so |â'| ≤ c e^{−λt}. Hence (a, B, c) → (rᵢ â_∞, rᵢ â_∞ â_∞ᵀ, rᵢ â_∞). The saddle direction at r₁
-gives a positive eigenvalue of the full Jacobian at every point of S₁, and the center-stable manifold argument of
-Theorem 2 shows that the starts converging to S₁ form a countable union of C¹ submanifolds of codimension one.
+‖B_⊥‖² ≤ ‖D‖, so |â'| ≤ c e^{−λt} once r is bounded below. Hence (a, B, c) → (rᵢ â_∞, rᵢ â_∞ â_∞ᵀ, rᵢ â_∞). The Jacobian at a point of Sᵢ splits as
+for the SG flow, with an extra eigenvalue −κ for each direction orthogonal to â (the target component), and with the
+radial eigenvalue r(τ − 2ρr) replaced by the two eigenvalues of the planar Jacobian above. So the kernel is again the
+tangent space of Sᵢ, S₂ is normally attracting with an open basin [4], and S₁ has exactly one positive eigenvalue.
+The center-stable manifold argument of Theorem 2 then shows that the starts converging to S₁ lie in a countable
+union of C¹ submanifolds of codimension one.
 
 ### Proposition 4
 
@@ -133,7 +146,7 @@ the kernel of the Jacobian. They give a skew-symmetric M = DAᵀ − BᵀE, the 
 Proposition 4.10 of [1] (with P = AAᵀ = BᵀB, M = KP + PK − BᵀKB). Nearby equilibria on the orbit do not
 converge to each other, so asymptotic stability holds for the set of equilibria and not for a single point. The
 normally attracting form above follows from [4] when the kernel of the Jacobian equals the tangent space of the
-equilibrium set and the other eigenvalues have negative real part. For m = 1 this is the situation of Theorem 2.
+equilibrium set and the other eigenvalues have negative real part. For m = 1 the spectra computed for Theorem 2 and Proposition 3 have this form.
 
 ### Proposition 5
 
@@ -207,8 +220,9 @@ Not formalized: the convergence and null-set statements of Theorems 2 and 7, The
   at points of S₂ and S₁ for n = 3: two zero eigenvalues, the rest negative on S₂, one positive eigenvalue on S₁ equal
   to the predicted value.
 - `ema_m1.py`: the D law for the EMA flow; u nondecreasing along a solution on {D = 0} with p ≥ 0; 150 random runs
-- `ema_planar.py`: Proposition 3. The Jacobian of the planar system on u = 1 has determinant κr(2ρr − τ), negative at r₁ and positive with negative trace at r₂ (200 random parameter sets); on 30 random runs of the full EMA flow (n = 2 to 4, both signs of τ) max(|a|, |c|) stays below the box bound and the flow comes to rest.
   (κ ~ U[0.05, 1]), all converged by t = 3000, 91 to the origin and 59 to S₂ with C = A.
+- `ema_planar.py`: Proposition 3. The Jacobian of the planar system on u = 1 has determinant κr(2ρr − τ), negative at r₁ and positive with negative trace at r₂ (200 random parameter sets); on 30 random runs of the full EMA flow (n = 2 to 4, both signs of τ) max(|a|, |c|) stays below the box bound and the flow comes to rest; on S₁ and S₂
+  the Jacobian spectra of the SG and EMA flows match the block formulas of Theorem 2 and Proposition 3.
 - `iso_general.py`: Theorem 6 (the identity and its sign on {D = 0} in 500 states; ‖K(t)‖e^{λt}/√(1 + t) bounded
   along full trajectories with indefinite symmetric Σ_yx) and Theorem 7 (40 random isotropic runs with n = 2 to 5,
   m = 1 to n and τ of both signs: all converge, sign(τ)B symmetric positive semidefinite with eigenvalues in
