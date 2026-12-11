@@ -1,4 +1,5 @@
 import DirMWC
+import DirMWCSurvival
 
 #print axioms DirMWC.wt_le_cons
 #print axioms DirMWC.wt_le_append_left
@@ -8,3 +9,13 @@ import DirMWC
 #print axioms DirMWC.wt_join
 #print axioms DirMWC.proposal_ge_cycle
 #print axioms DirMWC.dirmwc_nonvacuous
+#print axioms DirMWCSurvival.head_mem
+#print axioms DirMWCSurvival.all_mem_of_last
+#print axioms DirMWCSurvival.closed_not_cut
+#print axioms DirMWCSurvival.tail_eq
+#print axioms DirMWCSurvival.tail_nonneg
+#print axioms DirMWCSurvival.tail_ratio_ge
+#print axioms DirMWCSurvival.pow_sub_pow_le
+#print axioms DirMWCSurvival.exp_neg_two_mul_le
+#print axioms DirMWCSurvival.survival_lower
+#print axioms DirMWCSurvival.survival_nonvacuous
