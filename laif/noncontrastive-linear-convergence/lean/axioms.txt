@@ -23,3 +23,8 @@
 'NcConv.reduce_of_start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NcConv.full_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NcConv.reduce_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NcConv.colv_fieldA_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NcConv.fieldB_mulVec_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NcConv.ema_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NcConv.ema_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NcConv.ema_reduce_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

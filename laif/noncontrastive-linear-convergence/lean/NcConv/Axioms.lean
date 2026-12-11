@@ -2,6 +2,7 @@ import NcConv.DLaw
 import NcConv.Lyap
 import NcConv.Sym
 import NcConv.Reduce
+import NcConv.Ema
 
 #print axioms NcConv.gap_field
 #print axioms NcConv.hasMatDeriv_gap
@@ -28,3 +29,8 @@ import NcConv.Reduce
 #print axioms NcConv.reduce_of_start
 #print axioms NcConv.full_mono
 #print axioms NcConv.reduce_nonvacuous
+#print axioms NcConv.colv_fieldA_gen
+#print axioms NcConv.fieldB_mulVec_gen
+#print axioms NcConv.ema_par
+#print axioms NcConv.ema_reduce
+#print axioms NcConv.ema_reduce_nonvacuous
