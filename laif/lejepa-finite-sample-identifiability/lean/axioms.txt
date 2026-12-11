@@ -1,0 +1,7 @@
+'FinIdent.hasDerivAt_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinIdent.hasDerivAt_logDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinIdent.lossDeriv_eq_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinIdent.fisher_of_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinIdent.fisher_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinIdent.fisher_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinIdent.score_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
