@@ -155,6 +155,16 @@ trajectories converged as well (numerical only). The stable-manifold statement u
 hyperbolic manifolds of equilibria [4], the center-stable manifold theorem [5] and the Lyapunov criterion for chain
 transitive sets [3].
 
+## Lean
+
+The folder [`lean/`](lean/) holds the library `NcConv` (Lean 4.36.0-rc1, Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`), with derivatives of matrix-valued curves taken entrywise (`HasMatDeriv`, from `SelfPred/Flow.lean`, included unchanged). It uses only the standard axioms; [`lean/axioms.txt`](lean/axioms.txt) lists the output of `#print axioms` for every named theorem.
+
+- `NcConv/DLaw.lean`: Theorem 1. For every residual R the derivative of D = BᵀB − AAᵀ along the field is −2λD (`gap_field`), and along every solution of the flow, for any trajectory of the target C (stop-gradient or moving average), D(t) = e^{−2λt} D(0) (`gap_law`). `gap_law_nonvacuous` gives a solution with D(0) ≠ 0.
+- `NcConv/Lyap.lean`: the Lyapunov function of Theorem 2. On {D = 0} with m = 1, written with B = w âᵀ, the function u = (w · a)/|a|² satisfies u' = τ r (1 − u²) (`lyap_deriv`), lies in [−1, 1] (`abs_u_le`), and is nondecreasing for τ ≥ 0 (`lyap_mono`). `lyap_nonvacuous` gives a solution with τ > 0 and shows that the rate is positive off |u| = 1.
+- `NcConv/Sym.lean`: Theorem 6 on the balanced set. With Σ = ρI and symmetric Σ_yx, K = B − Bᵀ satisfies K' = −λK − ρ(BP − PBᵀ) (`skew_field`); for P = BᵀB the pairing ⟨K, BP − PBᵀ⟩ is nonnegative (`pair_nonneg`, via `pair_eq` and the Cauchy-Schwarz inequality `frob_cs`) and can be positive (`pair_pos_example`); if BᵀB = AAᵀ at time 0 and ρ ≥ 0, then ‖K(t)‖² ≤ e^{−2λt}‖K(0)‖² for t ≥ 0 (`sym_decay`). `sym_decay_nonvacuous` gives a solution with a balanced start and K(0) ≠ 0.
+
+Not formalized: the reduction of the m = 1 flow on {D = 0} to the variables (a, w), the convergence and null-set statements of Theorems 2 and 7, Theorem 6 off the balanced set, Propositions 3, 4 and 5.
+
 ## Simulations
 
 `sim/` (NumPy, SciPy; each script asserts its claims):
