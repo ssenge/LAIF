@@ -7,6 +7,7 @@ Posted 2026-12-11.
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
 | Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Claim; numerical check |
+| The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check |
 
 In words: a router that sees its own demand rise does not know whether the others rose at the same time. If it takes
 the free capacity of the fast link, all routers may do so together and build a queue; if it leaves the capacity
@@ -30,6 +31,10 @@ this information to a split, deterministically or with random choices.
 U₀ = ν₁ − s, 0 < s ≤ ν₁. At time 0 every router of a set S ⊆ {1, ..., k} raises its rate by β ≥ s, and the rates
 stay constant afterwards. The rule may know k, ν₁, s, β, δ, Δ and the time 0; only S is unknown.
 
+**Falls (Theorem 2).** Up to time 0 the rates are constant with total U₀ = ν₁ + w, w > 0, and every rate is at
+least max(β, w/k). At time 0 every router of a set S with |S| = r falls by β, where 1 ≤ r ≤ k and rβ ≤ w; the
+rule may know r but not S. The optimum sends ν₁ to link 1 at all times.
+
 **Measure.** The loss of a rule on an instance is liminf_{T→∞} of the total travel time of the particles entering
 in [−T₀, T], minus the same total for the dynamic system optimum, which knows S. Up to time 0 the optimum sends all
 particles to link 1, and for S ≠ ∅ it sends rate exactly ν₁ to link 1 from time 0 on (the total is at least
@@ -50,6 +55,14 @@ their index. With |S| = r its loss is exactly δ(1 − r/k)sΔ.
 
 So L* ≤ inf over rules of the worst loss ≤ δa, and the ratio of the two bounds tends to 1 as sΔ/(ν₁δ) grows.
 For k = 1, a = 0 and the router loses nothing.
+
+**Theorem 2 (falls).** In the model of falls let b = r(β − w/k)Δ with β ≥ w/k, and
+L_r = min_{V, Q ≥ 0} max(δ(b − (1 − r/k)V − (r/k)Q), V²/(2ν₁) + Q²/(2w)). For every rule there is a set S of size r,
+or the instance without a fall, with expected loss at least L_r, and L_r ≥ δb − δ√(2δbC) with
+C = (1 − r/k)²ν₁ + (r/k)²w. The equal-share rule loses at most δb on every set of size r: up to
+time 0 every router sends w/k of its particles to link 2 and the rest to link 1, a router whose rate falls moves
+min(β, w/k) of its link-2 particles to link 1 until time Δ, and from time Δ on the routers follow the optimum.
+Here Q stands for a queue that a rule may build on link 1 before time 0 to bridge the freed capacity.
 
 ## Proof
 
@@ -84,6 +97,23 @@ link-1 inflow is ν₁ − s + r·min(β, s/k) = ν₁ − s + rs/k ≤ ν₁, s
 (1 − r/k)sΔ more to link 1. From time Δ on every router knows all rates as of time 0, which are the current ones,
 and the rule equals the optimum. The loss is δ(1 − r/k)sΔ ≤ δa.
 
+**Theorem 2.** Here the optimum fills link 1 from the start, so D + q never decreases on [−T₀, ∞) and
+D(0) + q(0) ≥ 0. Let Q = q(0), and let F_j⁰ be router j's link-1 volume on [0, Δ) when its rate does not fall and
+F_j¹ when it does; F_j¹ ≤ (u_j − β)Δ. Before time 0 the queue grows at rate at most U₀ − ν₁ = w, so its area up to
+time 0 is at least Q²/(2w).
+- Without a fall: q(Δ) ≥ V := max(Q + Σ_j F_j⁰ − ν₁Δ, 0), and the loss is at least Q²/(2w) + V²/(2ν₁).
+- With the set S falling, rβ ≤ w keeps the total at least ν₁ and the optimum still fills link 1. With
+  D_S = ν₁Δ − Σ_{i∉S} F_i⁰ − Σ_{i∈S} F_i¹, D(Δ) = D(0) + D_S and q(Δ) ≥ q(0) − D_S, so
+  D(Δ) + q(Δ) ≥ D(0) + max(D_S, Q) ≥ D_S − Q, and the loss is at least δ(D_S − Q).
+Averaged over all sets of size r, each router lies in S with weight r/k, and
+D_S ≥ ν₁Δ − Σ_j F_j⁰ + Σ_{i∈S} F_i⁰ − Σ_{i∈S} (u_i − β)Δ, so the average of D_S − Q is at least
+ν₁Δ − (1 − r/k)Σ_j F_j⁰ − (r/k)(ν₁ + w)Δ + rβΔ − Q ≥ b − (1 − r/k)V − (r/k)Q, using Σ_j F_j⁰ ≤ ν₁Δ + V − Q and
+Σ_j u_j = ν₁ + w. Some set reaches the average; with expectations, Jensen's inequality and the minimax follow as in
+Theorem 1. If ℓ is the worst expected loss, then V²/(2ν₁) + Q²/(2w) ≤ ℓ and, by the Cauchy-Schwarz inequality,
+δb − ℓ ≤ δ((1 − r/k)V + (r/k)Q) ≤ δ√(2ℓC), which gives ℓ ≥ δb − δ√(2δbC) whenever ℓ ≤ δb. For the
+equal-share rule the link-1 inflow on [0, Δ) is ν₁ − rβ + r·min(β, w/k) ≤ ν₁, so no queue forms, and the optimum
+sends r(β − w/k)Δ more to link 1; from time Δ on the rule is optimal.
+
 ## Checks
 
 - `sim/price_check.py` (Python 3, standard library only) checks, on random instances with 2 ≤ k ≤ 5:
@@ -93,14 +123,17 @@ and the rule equals the optimum. The loss is δ(1 − r/k)sΔ ≤ δa.
     queue on the window and completing with the best continuation;
   - the share rule for every |S| = r: no queue, loss δ(1 − r/k)sΔ;
   - 200 instances of the family of rules that take the share s/k and push a further volume at the end of the
-    window: the best member lies between L* and δa.
+    window: the best member lies between L* and δa;
+  - falls: 300 random instances, of which 132 satisfy the hypotheses of Theorem 2, each with a random rule and no queue at time 0: the
+    worst of the instance without a fall and all sets of size r has loss at least the value of L_r at Q = 0, and the equal-share rule
+    loses exactly δr'(β − w/k)Δ on sets of every size r' ≤ r.
 
 ## Scope
 
 - **Not formalized.** The proof is a written proof; the script checks finite families of rules and instances.
-- The instances are two links, one fast link with a queue and one slower link without, and one rise of the rates
-  by β ≥ s per router. Falls of the rates, rises below the free capacity, several changes within one delay and
-  networks with more links are not covered.
+- The instances are two links, one fast link with a queue and one slower link without, and one change of the
+  rates: a rise by β ≥ s per router, or a fall by β per router of r routers with rβ ≤ w. Rises below the free
+  capacity, several changes within one delay and networks with more links are not covered.
 - The upper bound is attained by the share rule; the second-order term lies between −δ√(2ν₁δa)/k and 0 and is not
   determined exactly.
 

@@ -85,3 +85,42 @@ def check_backloaded(seed=2, trials=200):
 
 if __name__ == "__main__":
     check_backloaded()
+
+def check_falls(seed=3, trials=300):
+    """Rate falls: random rules against the averaged r-subset bound, and the equal-share rule."""
+    from itertools import combinations
+    rnd = random.Random(seed); done = 0
+    for _ in range(trials):
+        k = rnd.randint(2, 5); nu1 = rnd.uniform(1, 3); beta = rnd.uniform(0.1, 1); delta = rnd.uniform(0.05, 1)
+        Delta = rnd.uniform(0.5, 4); n = 100; dt = Delta / n
+        w = beta * rnd.uniform(1, k + 1)
+        u = [max(beta, w / k) + rnd.uniform(0, 1) for _ in range(k)]
+        U = sum(u); scale = (nu1 + w) / U; u = [x * scale for x in u]       # total nu1 + w
+        if min(u) < max(beta, w / k): continue
+        r = rnd.randint(1, max(1, min(k, int(w // beta))))
+        if r * beta > w + 1e-12: continue
+        b = r * (beta - w / k) * Delta
+        if b <= 0: continue
+        c = 1 - r / k
+        Vs = [b / c * i / 2000 for i in range(2001)] if c > 0 else [0.0]
+        Lr = min(max(delta * (b - c * v), v * v / (2 * nu1)) for v in Vs)
+        # random rule: profiles without fall in [0, u_j], with fall in [0, u_j - beta]
+        p0 = [[rnd.uniform(0, u[j]) if rnd.random() < 0.6 else u[j] for _ in range(n)] for j in range(k)]
+        p1 = [[min(p0[j][i], u[j] - beta) if rnd.random() < 0.5 else rnd.uniform(0, u[j] - beta) for i in range(n)] for j in range(k)]
+        worst = loss([sum(p0[j][i] for j in range(k)) for i in range(n)], nu1, 0.0, 0.0, delta, Delta, dt)
+        for S in combinations(range(k), r):
+            tot = [sum((p1[j][i] if j in S else p0[j][i]) for j in range(k)) for i in range(n)]
+            # optimum keeps link 1 saturated: rate nu1
+            worst = max(worst, loss(tot, nu1, 0.0, 0.0, delta, Delta, dt))
+        assert worst >= Lr - 1e-3 * (1 + Lr), (worst, Lr)
+        # equal-share rule: before 0 router j sends u_j - w/k to link 1; a falling router moves min(beta, w/k) back
+        for rr in range(1, r + 1):
+            tot = [nu1 - rr * beta + rr * min(beta, w / k)] * n
+            lr = loss(tot, nu1, 0.0, 0.0, delta, Delta, dt)
+            assert abs(lr - delta * rr * max(beta - w / k, 0) * Delta) < 1e-6 and lr <= delta * b + 1e-9
+        done += 1
+    assert done >= trials // 3
+    print("ok falls", done, "of", trials)
+
+if __name__ == "__main__":
+    check_falls()
