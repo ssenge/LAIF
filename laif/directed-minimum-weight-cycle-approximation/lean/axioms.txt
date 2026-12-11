@@ -16,3 +16,7 @@
 'DirMWCSurvival.exp_neg_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirMWCSurvival.survival_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirMWCSurvival.survival_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirMWCShift.winner_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirMWCShift.none_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirMWCShift.cond_ge_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirMWCShift.shift_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

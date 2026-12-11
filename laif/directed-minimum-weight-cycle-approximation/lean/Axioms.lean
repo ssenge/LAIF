@@ -1,5 +1,6 @@
 import DirMWC
 import DirMWCSurvival
+import DirMWCShift
 
 #print axioms DirMWC.wt_le_cons
 #print axioms DirMWC.wt_le_append_left
@@ -19,3 +20,7 @@ import DirMWCSurvival
 #print axioms DirMWCSurvival.exp_neg_two_mul_le
 #print axioms DirMWCSurvival.survival_lower
 #print axioms DirMWCSurvival.survival_nonvacuous
+#print axioms DirMWCShift.winner_unique
+#print axioms DirMWCShift.none_covered
+#print axioms DirMWCShift.cond_ge_sub
+#print axioms DirMWCShift.shift_nonvacuous
