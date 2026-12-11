@@ -1,4 +1,4 @@
-"""Generator of the Lean data for the q = 5..40 certificate; mirrors OneLocal/Certificate.lean exactly:
+"""Generator of the Lean data of the certificate (python cert_lean.py 5 40 for CertData, 41 116 for CertData2); mirrors OneLocal/Certificate.lean exactly:
 expT y n = sum_{k<=n} (-y)^k/k!,  erfT t n = sum_{k<=n} (-1)^k t^(2k+1)/(2^k k! (2k+1)),  S = 2506628/10^6,
 rnd x = ceil(x 2^40)/2^40,  phiU a = rnd(expT(a^2/2, N)/S),  PhiU b = rnd(1/2 + erfT(b, N)/S),
 cell (a,b): (2 PhiU b - 1)^(q-1) * 2 phiU a <= B;  tail: 2 phiU T <= B;
@@ -26,7 +26,9 @@ def IL(q, g, u):
                for k in range(1, q + 1, 2))
 grid = [i * H for i in range(int(T / H) + 1)]
 out = []
-for q in range(5, 41):
+import sys
+Q0, Q1 = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (5, 40)
+for q in range(Q0, Q1 + 1):
     f = lambda x: -np.sqrt(2 / q) * x[0] * np.imag((np.cos(2 * x[1]) + 1j * np.exp(-2 * x[0] ** 2) * np.sin(2 * x[1])) ** q)
     r = min((minimize(f, [g, b], method="Nelder-Mead") for g in (0.5, 0.7) for b in (0.05, 0.1, 0.2)), key=lambda r: r.fun)
     g = F(round(r.x[0] * 1000), 1000); u = F(round(np.tan(r.x[1]) * 10000), 10000)
@@ -47,9 +49,9 @@ for q in range(5, 41):
     assert 2 * bounds(T)[0] <= B
     out.append((q, g, u, B, pts))
     print("q %2d cells %2d B %.6f" % (q, len(pts) - 1, float(B)), flush=True)
-with open("CertData.lean.txt", "w") as fh:  # integers over fixed denominators 1000, 10000, 2^20, 512
-    fh.write("/-- Certificate data for q = 5..40: (q, 1000 g, 10000 u, 2^20 B, 512 * cell endpoints). -/\n")
-    fh.write("def certData : List (ℕ × ℕ × ℕ × ℕ × List ℕ) := [\n")
+with open("CertData_%d_%d.lean.txt" % (Q0, Q1), "w") as fh:  # integers over fixed denominators 1000, 10000, 2^20, 512
+    fh.write("/-- Certificate data for q = %d..%d: (q, 1000 g, 10000 u, 2^20 B, 512 * cell endpoints). -/\n" % (Q0, Q1))
+    fh.write("def %s : List" % ("certData" if Q0 == 5 else "certData2") + " (ℕ × ℕ × ℕ × ℕ × List ℕ) := [\n")
     def nat(x, d): assert (x * d).denominator == 1; return "%d" % (x * d)
     fh.write(",\n".join("  (%d, %s, %s, %s, [%s])" % (q, nat(g, 1000), nat(u, 10000), nat(B, 2 ** 20), ", ".join(nat(p, 512) for p in pts))
                         for q, g, u, B, pts in out))

@@ -55,10 +55,9 @@ since the D interaction parts of f with one neighbour each are orthogonal and ha
 
   ⟨J_e Z_e⟩ = sin 2γ Σ_{k odd} C(q, k) cos^{q−k}(2β) sin^k(2β) (−1)^{(k−1)/2} cos^{Dk}(2γ),  γ = g/√D.
 
-It gives 1/(2√e) for q = 2, and 0.27064 and 0.25169 for q = 3 and 4, the values of [5]. The inequality is certified for every q ≥ 5 in three ranges:
-- 5 ≤ q ≤ 40: an explicit (g, b) and cells covering 0 ≤ t ≤ 3 on which both factors of K_q are monotone, checked in exact rational arithmetic in Lean, with alternating Taylor bounds for e^{−y} and for ∫₀ᵗ e^{−x²/2} and the bound 2φ(3) for t ≥ 3.
-- 41 ≤ q ≤ 1 015 472: 488 blocks [q₁, 1.02 q₁]. In each block a lower bound for QAOA comes from choosing tan 2b = tan(π/(2q))/e^{−2g²}, which makes the imaginary part equal to |z|^q ≥ exp(−1.3215 e^{4g²}/q).
-- q above that range: K_q ≤ (√(2 ln(q−1)) + 1)/(e(q − 1)), which uses 1 − x ≤ e^{−x} and the Mills bound.
+It gives 1/(2√e) for q = 2, and 0.27064 and 0.25169 for q = 3 and 4, the values of [5]. The inequality is proved for every q ≥ 5 in two ranges, both checked in Lean:
+- 5 ≤ q ≤ 116: an explicit (g, b) and cells covering 0 ≤ t ≤ 3 on which both factors of K_q are monotone, checked in exact rational arithmetic, with alternating Taylor bounds for e^{−y} and for ∫₀ᵗ e^{−x²/2} and the bound 2φ(3) for t ≥ 3.
+- q ≥ 117: with Q(t) = 1 − Φ(t), the tail bound Q(T) ≥ φ(T)(1/T − 1/T³) (from e^{−u²/2} ≥ 1 − u²/2 on [T, T + √2]) extends to Q(t) ≥ (1/T − 1/T³) φ(t) on [0, T], since Q − (1/T − 1/T³)φ is decreasing there. With 1 − x ≤ e^{−x} this gives K_q ≤ max(T³/(e(q − 1)(T² − 1)), 2φ(T)) at T = √(2 ln(q − 1)). For QAOA, tan 2b = tan(π/(2q))/e^{−2g²} makes the imaginary part equal to |z|^q ≥ exp(−π² e^{4g²}/(8q)), used at e^{4g²} = q/e².
 
 **Theorem 4.** For an invariant algorithm of radius r, the covariance ρ_k of two outputs depends only on the distance k between the vertices. It vanishes beyond 2r. The covariance matrix is Σ_k ρ_k q_k(A), where A is the adjacency matrix and q_k(A) is the distance-k matrix. It is positive semidefinite on every graph of the class. Graphs of growing girth exist, and their spectra converge to the Kesten-McKay law [7]. So p(x) = Σ_k ρ_k q_k(x) ≥ 0 on [−2√(D−1), 2√(D−1)]. The q_k are orthogonal for that law, with ρ_0 = 1 and ρ_1 = ∫ x p/D. A nonnegative polynomial of degree 2r is integrated exactly by the (r + 1)-point Gauss rule, whose nodes are the zeros of q_{r+1}. This gives ∫ x p ≥ −λ_{r+1}(D). As D → ∞, q_k(2√(D−1) cos θ)/(D−1)^{k/2} tends to the Chebyshev polynomial U_k(cos θ), so λ_{r+1}(D)/(2√D) tends to cos(π/(r + 2)).
 
@@ -72,17 +71,17 @@ Claim: Theorems 1 to 4 have written proofs, with the Lean part below. Numerical 
 - `thm2_check.py` and `thm3_check.py` check every identity and inequality of the proofs of Theorems 1 and 2 exactly, on random rules with small coin spaces.
 - `relax.py` checks the concavity of J on a grid.
 - `qaoa1_brute.py` compares the depth-1 formula with a statevector computation on hypertrees.
-- `cert_q.py` and `cert_q2.py` hold the certificate of Theorem 3, and `cert_lean.py` writes the rational data of `lean/OneLocal/CertData.lean`.
+- `cert_q.py` and `cert_q2.py` check the inequality of Theorem 3 numerically up to q = 10⁶ and beyond, and `cert_lean.py` writes the rational data of `lean/OneLocal/CertData.lean` (5 40) and `lean/OneLocal/CertData2.lean` (41 116).
 - `check_gauss.py`, `spec_r.py` and `spec_lim.py` compare the closed form of Theorem 4 with a linear program over the spectrum.
 - `claim8.py` gives the Monte Carlo estimate of the remark.
 
 Lean (`lean/OneLocal/Spectral.lean`, standard axioms only, `lean/axioms.txt`): the Gauss quadrature step of Theorem 4 for r = 1 and r = 2. If p is nonnegative on [−2√(D−1), 2√(D−1)] and D ≥ 2, then C ≤ 1/2 for r = 1 (`radius_one`) and C ≤ √(2D − 1)/(2√D) for r = 2 (`radius_two`), and √(2D − 1)/(2√D) < 1/√2 (`radius_two_lt`). Non-vacuity: `radius_one_attained` shows that the polynomial (x − √D)²/(2D) is nonnegative and gives equality, `radius_one_content` that the conclusion fails for ρ₁ = −1, and `radius_two_hyp_satisfiable` that the hypothesis of `radius_two` can hold.
 
-Lean (`lean/OneLocal/Certificate.lean`, data in `lean/OneLocal/CertData.lean`): the inequality of Theorem 3 for 5 ≤ q ≤ 40 (`certificate`). For each such q there are g and β with √(q/2) |2Φ(t) − 1|^{q−1} 2φ(t) < √(2/q) g Im (cos 2β + i e^{−2g²} sin 2β)^q for every real t, where φ is the normal density and Φ is defined through ∫₀ᵗ e^{−x²/2}. The finite rational check `data_ok` is evaluated by the kernel. Non-vacuity: `certificate_fails_at_zero` shows that the comparison fails at g = 0.
+Lean (`lean/OneLocal/Certificate.lean`, `CertMid.lean`, `CertLarge.lean`, data in `CertData.lean` and `CertData2.lean`): the inequality of Theorem 3 for every q ≥ 5 (`certificate_all`). For each such q there are g and β with √(q/2) |2Φ(t) − 1|^{q−1} 2φ(t) < √(2/q) g Im (cos 2β + i e^{−2g²} sin 2β)^q for every real t, where φ is the normal density and Φ is defined through ∫₀ᵗ e^{−x²/2}. The range 5 ≤ q ≤ 40 (`certificate`) and 41 ≤ q ≤ 116 (`certificate_mid`) uses finite rational checks evaluated by the kernel (`data_ok`, `data2_ok`), and q ≥ 117 (`certificate_large`) the analytic argument above. Non-vacuity: `certificate_fails_at_zero` shows that the comparison fails at g = 0.
 
 Assuming: the Wasserstein CLT bound of [6] and the spectral limit of [7].
 
-Not formalized: Theorems 1 and 2, the depth-1 formula and the range q ≥ 41 of Theorem 3, Theorem 4 for r ≥ 3, and the step of Theorem 4 from the covariance matrix to the polynomial inequality.
+Not formalized: Theorems 1 and 2, the depth-1 formula of Theorem 3, Theorem 4 for r ≥ 3, and the step of Theorem 4 from the covariance matrix to the polynomial inequality.
 
 ## Use of AI
 
