@@ -33,7 +33,7 @@ For linear bandits with K actions in dimension d, Theorems 3 and 4 give the same
 
 using x − 1 ≥ x/2, √p_0 ≥ 0.75/√r for K ≥ 64, and K x = K^{1−1/r} T^{1/r}. ∎
 
-With the total variation distance in place of the Bhattacharyya coefficient, thresholds 4S/K and 4/K in the choice of the arm, no second truncation and c = 1/(40r), the same argument gives the bound K^{1−1/r} T^{1/r}/(302 r²) for K ≥ 16r; the Lean steps below are those of this version.
+With the total variation distance in place of the Bhattacharyya coefficient, thresholds 4S/K and 4/K in the choice of the arm, no second truncation and c = 1/(40r), the same argument gives the bound K^{1−1/r} T^{1/r}/(302 r²) for K ≥ 16r.
 
 ## 2. Upper bound
 
@@ -66,15 +66,27 @@ With the total variation distance in place of the Bhattacharyya coefficient, thr
 
 ## Lean
 
-`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of the total variation version of Theorem 1 (bound K^{1−1/r} T^{1/r}/(302 r²) for K ≥ 16r). It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
+`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of Theorem 1, of its total variation version, and of Theorem 4. It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
 
-- `card_mul_le`, `card_bad_le` and `exists_good_arm`: the choice of the planted arm. If the counts sum to at most S and the probabilities to at most 1, some arm has count at most 4S/K and probability at most 4/K.
-- `angle_shift`: sin²(π/4 + δ) = 1/2 + Δ for δ = (1/2) arcsin(2Δ), and δ ≤ 1.1Δ for 0 ≤ Δ ≤ 1/40.
+`BatchBandits/Refined.lean`, Theorem 1 and Theorem 4:
+
+- `card_bad_le_two` and `exists_good_arm_two`: the choice of the planted arm. If the counts sum to at most S and the probabilities to at most P, some arm has count at most 2S/K and probability at most 4P/K.
+- `angle_shift_wide`: sin²(π/4 + δ) = 1/2 + Δ for δ = (1/2) arcsin(2Δ), and δ ≤ 1.05Δ for 0 ≤ Δ ≤ 1/4.
+- `cos_add_le_mul`: cos(u + v) ≤ cos u · cos v for u, v ≥ 0 with u + v ≤ π/2, the composition of the overlap angles over the rounds.
+- `binary_affinity` and `sin_drop`: for P(E′) = sin²α and P′(E′) = sin²β the binary Bhattacharyya coefficient is cos(α − β), and |α − β| ≤ γ gives sin β ≥ sin α − γ.
+- `regret_arith_fid`: the final inequality (cK/2)(x − 1)(4/9) p_0 ≥ K x/(365 r^{3/2}) for K ≥ 64, x ≥ 2, p_0 = (0.63 − 4/K)/r and c = 0.37 √p_0/6.3.
+- `budget_fits`, `round_cost` and `regret_total` (Theorem 4): the budgets A x^j of rounds 1 to r − 1 sum to at most A x^r for x ≥ 2, round j ≥ 2 costs A x^j · 4A/(A x^{j−1}) = 4Ax, and A x + (r − 1) 4Ax + r ≤ 4rAx + r.
+- Non-vacuity: `exists_good_arm_two_content` gives counts for which one arm violates the count condition, `regret_arith_fid_content` shows that the bound is positive for r = 1, K = 64, x = 2, `budget_fits_content` shows that the budgets do not fit for x = 1, and `regret_total_content` shows that the bound of Theorem 4 is below T = A x^r for A = 1, x = 16, r = 2.
+
+`BatchBandits/Steps.lean`, the total variation version:
+
+- `card_mul_le`, `card_bad_le` and `exists_good_arm`: some arm has count at most 4S/K and probability at most 4/K.
+- `angle_shift`: as above, with δ ≤ 1.1Δ for 0 ≤ Δ ≤ 1/40.
 - `factor_bound`: 1/r − 4/K − 8.8c ≥ 0.53/r for K ≥ 16r and c = 1/(40r).
-- `regret_arith` and `grid_identity`: the final inequality Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
-- Non-vacuity: `exists_good_arm_content` gives counts for which one arm violates the count condition, so the choice of the arm is not automatic, and `regret_content` shows that the bound is positive for r = 1, K = 16, T = 32.
+- `regret_arith` and `grid_identity`: Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
+- Non-vacuity: `exists_good_arm_content` and `regret_content` (the bound is positive for r = 1, K = 16, T = 32).
 
-Not formalized: the overlap bound per round and its composition over the rounds in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the choice of the arm with thresholds 2S/K and 4P/K, the final arithmetic of the bound with r^{3/2}, and Theorems 2 to 4.
+Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, and the elimination analysis of Theorems 2 and 4.
 
 ## Use of AI
 
