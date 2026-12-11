@@ -1,6 +1,6 @@
 # Bounds for testing tree tensor network states with one-sided error
 
-9 December 2026, upper bound for well-conditioned matrix product states 11 December 2026
+9 December 2026, upper bounds for well-conditioned matrix product states and for classical chain states 11 December 2026
 
 **Problem.** Copies of an unknown pure state |ψ⟩ on the vertices of a tree G with n vertices are given. A tester must accept with probability 1 if |ψ⟩ is a tree tensor network state (TTNS) of bond dimension at most r on G, and reject with probability at least 1/3 if |ψ⟩ is ε-far from every such state in trace distance (one-sided error). Matrix product states (MPS) are the case where G is a path. The copy complexity is O(nr²/ε²) [1, 2]. For r ≥ 2 + log n, it was shown in [1] that Ω(nr²/(ε² log n)) copies are necessary with one-sided error, and for r ≥ C log n a lower bound of Ω(nr²/(ε² log²(nr))) holds even with two-sided error [5]. For constant r the best previous one-sided lower bound is Ω(√(nr) + r²) [3, as stated in 1], and [1] asks whether O(√n) copies could suffice.
 
@@ -11,12 +11,13 @@
 | One-sided testing of TTNS(G, r), every r ≥ 2 | Ω(nr²/(ε² log n)) for r ≥ max(50, 1 + log(4m)) [1]; Ω(√(nr) + r²) for every r [3] | Ω(n^(1−1/r) r²/ε²) for every r ≥ 2 (Theorem 1) |
 | r ≥ log₂ n | Ω(nr²/(ε² log n)) [1]; Ω(nr²/(ε² log²(nr))) for r ≥ C log n, also two-sided [5]; O(nr²/ε²) [1] | Θ(nr²/ε²) (Corollary 2) |
 | One-sided testing of MPS of bond dimension r, inputs whose r-th Schmidt coefficient is at least β at every cut | O(nr²/ε²) [1, 2] | O(1/ε² + r log(r + 1)/β), independent of n (Theorem 3) |
+| One-sided testing of MPS of bond dimension r ≥ 2, classical chain states (Markov laws on the bonds) | O(nr²/ε²) [1, 2] | O(r³ (r + 1)! (e/(e − 1))^r n^(1−1/r)/ε²), matching Theorem 1 in n and ε for every fixed r (Theorem 4) |
 
 For every constant r ≥ 3 this exceeds √n, so O(√n) copies do not suffice for one-sided testing at bond dimension 3 or more. For r = 2 the bound is Ω(√n), which matches the √n copy complexity shown in [1] for products of bipartite states of Schmidt rank at most 2.
 
-Theorem 3 shows that the n-dependence of one-sided testing comes from small Schmidt coefficients: the hard instance above has β of order ε²/n.
+Theorem 3 shows that the n-dependence of one-sided testing comes from small Schmidt coefficients: the hard instance above has β of order ε²/n. Theorem 4 shows that on classical chain states, a class that contains the hard instance on a path, the lower bound of Theorem 1 is attained for every fixed r.
 
-**Status.** Claim. The edge rejection lemma (on words) and all scalar steps are checked in Lean (`lean/`); the reduction to rank tests and the distance of the hard instance are taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo.
+**Status.** Claim. The edge rejection lemma (on words) and all scalar steps are checked in Lean (`lean/`); the reduction to rank tests and the distance of the hard instance are taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; `sim/split_lp.py` checks its splitting step by linear programming on random instances.
 
 ## Setting
 
@@ -58,11 +59,40 @@ Hence N = O(1/ε² + r log(r + 1)/β) copies give rejection probability at least
 
 (iv) Telescoping. Unrolling (ii) gives A_0 ≤ Π s_k + Σ_k (1 − s_k)(Π_(l<k) s_l)(η + ...) + r e^(−Nβ/32) ≤ Π s_k + η + r e^(−Nβ/64) + e^(−N/25) + r e^(−Nβ/32), and Π s_k = (1 − U_(≤K))^N ≤ exp(−N min(ε², β/4)).
 
+## Upper bound for classical chain states
+
+A classical chain state on the path with sites 1, ..., n is
+
+|ψ_p⟩ = Σ_x √p(x) |x_1⟩_1 |x_1 x_2⟩_2 ⋯ |x_(n−2) x_(n−1)⟩_(n−1) |x_(n−1)⟩_n,
+
+where x = (x_1, ..., x_m) is a Markov chain with law p on finite alphabets, x_k sits on edge k, and every site carries the letters of its edges. On a path, the hard instance φ_G of Theorem 1 has this form with independent x_k. The test is the one of Theorem 3.
+
+**Theorem 4.** Let r ≥ 2 and Q_r = (r + 1)! (e/(e − 1))^r, and let ψ_p be ε-far from every matrix product state of bond dimension at most r. If N ≥ 3 + 16 r²(r + 1) Q_r m^(1−1/r)/ε², the test rejects ψ_p with probability at least 2/3.
+
+For every fixed r this matches Theorem 1 in n and ε. On classical chain states the test is therefore optimal up to a factor that depends only on r, and a one-sided lower bound above n^(1−1/r) at constant r needs inputs that are not of this form.
+
+*Proof.* Let x^1, ..., x^N be independent with law p, write w_k = (x^1_k, ..., x^N_k) for the word at edge k, and let f(w) be the probability that a uniformly random rearrangement of w has no strictly decreasing subsequence of length r + 1.
+
+(i) Acceptance. The test accepts ψ_p with probability E[Π_k f(w_k)]. The projector of cut k is Σ_π c_k(π) π, a sum over permutations π of the copies of sites 1, ..., k with a class function c_k. A product of such permutations maps a basis configuration of the N copies to one that is consistent at every edge only if, after relabelling the copies, the permutation of cut k only exchanges copies with the same letter at edge k. A consistent rearrangement keeps every transition x_k → x_(k+1) inside its site, so by the Markov property it has the same probability as the original configuration. Since c_k is a class function, the sum factorizes into Π_k Σ_π c_k(π) over the permutations that fix w_k, and this factor equals f(w_k): weak Schur sampling of a basis state |w⟩ returns the RSK shape of a uniformly random rearrangement of w [4], whose number of rows is the length of its longest strictly decreasing subsequence.
+
+(ii) Distance. For sets S_k of at most r letters, conditioning p on x_k ∈ S_k for all k gives a Markov law whose chain state has bond dimension at most r and squared overlap Pr[x ∈ S] with ψ_p. Hence U := min_S Pr[x_k ∉ S_k for some k] ≥ ε².
+
+(iii) Two facts on f. Adding letters does not increase f, since a uniform rearrangement restricted to a subword is uniform. If w contains g disjoint groups of r + 1 copies with distinct letters, then f(w) ≤ (1 − 1/(r + 1)!)^g, since the relative orders of disjoint groups are independent and uniform. So the acceptance does not increase with the number of copies, and the acceptance with N' copies is at most twice the acceptance with a Poisson(N'/2) number of copies.
+
+(iv) One heavy edge. Let Top_k be r most likely letters of x_k and τ_k = Pr[x_k ∉ Top_k]. Blocks of at most (2r + 1)/τ_k consecutive copies contain a group of r + 1 distinct letters at edge k with probability at least (1 − 1/e)^r, independently: the first copy gives one letter, and each of r further runs of ⌈1/τ_k⌉ copies adds a new letter with probability at least 1 − 1/e, since at most r letters have been seen. By (iii) the acceptance is at most 1/3 once Nτ_k ≥ T_0 := (2r + 1)(Q_r ln 3 + 1). Assume from now on that Nτ_k < T_0 for every k. Then Σ_k τ_k² ≤ U/4, since otherwise some τ_k exceeds √(U/(4m)), while the condition on N gives N ≥ 2T_0 √(m/U).
+
+(v) A good base copy. For a copy x let B(x) be the sum of τ_k over the edges with x_k ∉ Top_k. Its mean is Σ_k τ_k² ≤ U/4, so B(x) ≤ U/2 with probability at least 1/2, and one of the first three copies has this property with probability at least 7/8. Fix the first such copy x and drop the copies before it, which by (iii) does not decrease the acceptance. Let G be the set of edges with x_k ∈ Top_k. Sets S_k ∋ x_k of at most r letters on G, extended by Top_k elsewhere, are admissible in (ii), so U_x := min_S Pr[x_k ∉ S_k for some k ∈ G] ≥ U − B(x) ≥ U/2.
+
+(vi) Splitting. Distribute the probability p(y) of every outcome y among the edges k ∈ G with y_k ≠ x_k. This gives weights ν_k on the letters other than x_k at edge k; let θ_k be the smallest ν_k-weight outside a set of at most r − 1 letters. By linear programming duality the largest possible value of Σ_k θ_k equals the minimum of E_y[max λ_k(y_k ∉ L)], with the maximum over k ∈ G with y_k ≠ x_k, over laws λ_k of sets L of r − 1 letters. The sets L_k of letters ℓ with λ_k(ℓ ∈ L) > 1 − 1/r have at most r − 1 elements, and an outcome that leaves {x_k} ∪ L_k at some k ∈ G contributes at least 1/r. So some split has Σ_k θ_k ≥ U_x/r ≥ U/(2r). Moreover θ_k ≤ τ_k on G (take L = Top_k without x_k).
+
+(vii) Independent edges. Take a Poisson((N − 3)/2) number of further copies and give every copy to at most one edge according to the split; by (iii) this costs a factor 2. The copies given to different edges form independent Poisson processes. At edge k split them into r rounds: each round adds a letter other than x_k and the letters seen so far with probability at least 1 − e^(−z_k), where z_k = (N − 3)θ_k/(2r). With probability F_k ≥ (1 − e^(−z_k))^r the edge then shows r letters other than x_k, which form a group with x_k, so given x the acceptance is at most 2 Π_k (1 − F_k/(r + 1)!). Since z_k < T_0/(2r) and T_0/(2r) + 1 ≤ 2Q_r, concavity gives 1 − e^(−z_k) ≥ z_k/(2Q_r). Hölder's inequality and Σ_k z_k ≥ (N − 3)U/(4r²) give Σ_k F_k ≥ ((N − 3)U/(8r²Q_r))^r/m^(r−1), which is at least 2.27 (r + 1)! under the condition on N, as (2.27 (r + 1)!)^(1/r) ≤ 2(r + 1). The acceptance is at most 1/8 + 2e^(−2.27) < 1/3.
+
 ## Scope
 
 - The hard instance needs local dimension at least (2r − 1)^deg(v) at vertex v, as in [1] and the earlier MPS lower bounds [1, 2, 3]. For MPS this is (2r − 1)² at inner sites; the end sites can be padded to the same dimension. MPS with fixed small physical dimension, for example qubits, are not covered.
-- For constant r the bound is n^(1−1/r); whether one-sided testing at constant r needs a number of copies linear in n stays open. At r = 2 the product instance cannot give more than √n [1].
+- For constant r the bound is n^(1−1/r); whether one-sided testing of general states at constant r needs a number of copies linear in n stays open. For classical chain states Theorem 4 shows that order n^(1−1/r) copies suffice. At r = 2 the product instance cannot give more than √n [1].
 - Theorem 3 covers matrix product states on a path; trees are not treated. Its β-dependence is not shown to be tight.
+- Theorem 4 covers classical chain states on a path. Its constant grows like (r + 1)! times an exponential in r, and states without this letter structure are not covered.
 - Only one-sided error is treated. With two-sided error the lower bound of [5] applies for r ≥ C log n, and for constant r the best two-sided bound stays Ω((√(nr) + r)/ε²) [3].
 
 ## Lean
@@ -83,9 +113,11 @@ Hence N = O(1/ε² + r log(r + 1)/β) copies give rejection probability at least
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
+Not formalized: Theorem 4; for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
 
 ## Simulations
+
+`sim/split_lp.py` (Python 3 with NumPy and SciPy; arguments: number of instances, seed) checks the splitting step (vi) of Theorem 4: on random laws with r = 2 and 3, up to 4 edges and alphabets of size up to r + 2, it solves the linear program and asserts Σ_k θ_k ≥ U_x/r (smallest ratio 1.57 on 300 instances).
 
 `sim/wellcond.py` (Python 3, no arguments) checks the type lemma of Theorem 3 and the bound on B_k by Monte Carlo for r = 2 to 4 and N up to 800.
 
