@@ -4,3 +4,6 @@
 'OneLocal.radius_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneLocal.radius_one_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OneLocal.radius_two_hyp_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.Cert.data_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.Cert.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLocal.Cert.certificate_fails_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
