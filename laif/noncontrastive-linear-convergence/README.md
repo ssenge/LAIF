@@ -161,9 +161,10 @@ The folder [`lean/`](lean/) holds the library `NcConv` (Lean 4.36.0-rc1, Mathlib
 
 - `NcConv/DLaw.lean`: Theorem 1. For every residual R the derivative of D = BᵀB − AAᵀ along the field is −2λD (`gap_field`), and along every solution of the flow, for any trajectory of the target C (stop-gradient or moving average), D(t) = e^{−2λt} D(0) (`gap_law`). `gap_law_nonvacuous` gives a solution with D(0) ≠ 0.
 - `NcConv/Lyap.lean`: the Lyapunov function of Theorem 2. On {D = 0} with m = 1, written with B = w âᵀ, the function u = (w · a)/|a|² satisfies u' = τ r (1 − u²) (`lyap_deriv`), lies in [−1, 1] (`abs_u_le`), and is nondecreasing for τ ≥ 0 (`lyap_mono`). `lyap_nonvacuous` gives a solution with τ > 0 and shows that the rate is positive off |u| = 1.
+- `NcConv/Reduce.lean`: the reduction behind Theorem 2. For m = 1 (Σ = ρ, Σ_yx = τ, stop-gradient target), BᵀB = aaᵀ with a ≠ 0 forces B = |a|⁻²(Ba)aᵀ (`rank_one`), and every solution of the full flow on {D = 0} gives a solution of the reduced flow in a and w = Ba/|a| (`reduce`), with |w| = |a| (`wOf_bal`). By `gap_law` a balanced start suffices (`reduce_of_start`), so u is nondecreasing along every solution of the full flow from a balanced start with a ≠ 0 and τ ≥ 0 (`full_mono`). `reduce_nonvacuous` gives such a solution with τ > 0.
 - `NcConv/Sym.lean`: Theorem 6 on the balanced set. With Σ = ρI and symmetric Σ_yx, K = B − Bᵀ satisfies K' = −λK − ρ(BP − PBᵀ) (`skew_field`); for P = BᵀB the pairing ⟨K, BP − PBᵀ⟩ is nonnegative (`pair_nonneg`, via `pair_eq` and the Cauchy-Schwarz inequality `frob_cs`) and can be positive (`pair_pos_example`); if BᵀB = AAᵀ at time 0 and ρ ≥ 0, then ‖K(t)‖² ≤ e^{−2λt}‖K(0)‖² for t ≥ 0 (`sym_decay`). `sym_decay_nonvacuous` gives a solution with a balanced start and K(0) ≠ 0.
 
-Not formalized: the reduction of the m = 1 flow on {D = 0} to the variables (a, w), the convergence and null-set statements of Theorems 2 and 7, Theorem 6 off the balanced set, Propositions 3, 4 and 5.
+Not formalized: the convergence and null-set statements of Theorems 2 and 7, Theorem 6 off the balanced set, Propositions 3, 4 and 5.
 
 ## Simulations
 
