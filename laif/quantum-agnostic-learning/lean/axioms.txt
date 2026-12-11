@@ -1,0 +1,7 @@
+'AgnosticUnitary.select_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgnosticUnitary.select_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgnosticUnitary.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgnosticUnitary.prefix_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgnosticUnitary.bits_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgnosticUnitary.bits_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AgnosticUnitary.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
