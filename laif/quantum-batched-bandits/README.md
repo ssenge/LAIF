@@ -10,6 +10,8 @@ Written 10 Dec 2026.
 | Thm 2 | the same | | O(r K^{1−1/r} T^{1/r} log(TK)), so the r-round minimax regret is K^{1−1/r} T^{1/r} up to factors polynomial in r and log(TK) | Claim; simulated |
 | Thm 3 | minimax regret of d-dimensional quantum linear bandits with r rounds | Ω(d log(1 + T/d)) with full adaptivity [1] | Ω(d^{1−1/r} T^{1/r}/r^{3/2}) for d ≥ 64 and T ≥ 2^r d, on the d unit vectors | Claim; follows from Thm 1 |
 | Thm 4 | the same, K actions | O(d log T log(dT) min{√log(KT), √d}) with full adaptivity [4] | O(r A^{1−1/r} T^{1/r}) with A = d log(dT) min{√log(KT), √d}, for T ≥ 2^r A | Claim; simulated |
+| Thm 5 | the same, compact action sets in the unit ball | Ω(d^{3/2} log(1 + T/d^{3/2})) with full adaptivity [4] | Ω(min{d^{3/2 − 3/(4r)} T^{1/(2r)}/r^{3/2}, d^{(3/2)(1−1/r)} T^{1/r}/r³}) on the spherical cap of [4], for T ≥ 2^r d^{3/2} | Claim, using the information bounds of [4]; algebra checked by script |
+| Cor 6 | the same | O(d^{3/2} log^{3/2} T log(dT)) with full adaptivity [4] | O(r (d^{3/2} log(dT))^{1−1/r} T^{1/r}) | Claim |
 
 With full adaptivity the minimax regret is Θ(K log(1 + T/K)) [1], logarithmic in T. With r rounds it grows as T^{1/r}, so a constant number of rounds costs a polynomial factor in T, and about log(T/K) rounds bring the regret back to K · polylog(T). The classical analogue, minimax regret Θ̃(√K T^{1/(2−2^{1−r})}) with r batches, is in [3]; the quantum exponent 1/r comes from the quadratically smaller number of calls needed to detect a gap. Limited adaptivity for quantum bandits is studied for best-arm identification in [2].
 
@@ -57,11 +59,36 @@ With the total variation distance in place of the Bhattacharyya coefficient, thr
 
 *Analysis.* With probability at least 1 − r/T all estimates are within their precision; otherwise the regret is at most T, which adds at most r. On this event a best action survives every round, every action that survives round j has gap at most 4ε_j, and every call of round j ≥ 2 goes to an action that survived round j − 1, since the design support lies in the surviving set. Round 1 costs at most s_1 = A(T/A)^{1/r}, round j with 2 ≤ j ≤ r − 1 costs at most s_j · 4ε_{j−1} = 4A(T/A)^{1/r}, and round r costs at most T · 4ε_{r−1} = 4A(T/A)^{1/r}. Since A(T/A)^{1/r} = A^{1−1/r} T^{1/r}, the regret is at most 4r A^{1−1/r} T^{1/r} + r. ∎
 
+## 4. General action sets
+
+**Setting.** A is a compact subset of the unit ball of ℝ^d, ‖θ‖ ≤ 1, and the means x^⊤θ lie in [0, 1], as in [4].
+
+**Theorem 5.** There is an absolute constant c > 0 such that for every d ≥ 2, r ≥ 1 and T ≥ 2^r d^{3/2} the following holds, with D = d^{3/2}. Let A be the spherical cap {x : ‖x‖ = 1, x_1 ≥ √3/2}. For every r-round algorithm there is a θ on which its expected regret is at least
+
+c · min{D^{1 − 1/(2r)} T^{1/(2r)}/r^{3/2}, D^{1 − 1/r} T^{1/r}/r³}.
+
+The first term is the smaller one once (T/D)^{1/r} ≥ C r³ for an absolute C, and then the bound is c d^{3/2 − 3/(4r)} T^{1/(2r)}/r^{3/2}.
+
+Up to constants and powers of r, d^{3/2 − 3/(4r)} T^{1/(2r)} is larger than the bound d^{1−1/r} T^{1/r} of Theorem 3 exactly when T ≤ d^{r + 1/2}; for example, at T = d^r it is larger by a factor d^{1/(4r)}. On general action sets both lower bounds hold.
+
+*Proof.* We use the hard instances of [4, Theorem 3.1]: θ = e_1/2 + wZ with w = 1/(8√d) and Z with independent coordinates of density cos²(πz/2) on [−1, 1], Bernoulli reward oracles, and the gap Δ_θ(x) = (‖θ‖/2)‖x − θ/‖θ‖‖². Put D = d^{3/2}, s_j = D x^j with x = (T/D)^{1/r}, let t_j be the number of calls in rounds 1 to j and j* the first j with t_j ≥ s_j, and fix j with P(j* = j) ≥ 1/r, where P includes the prior. Write E = {j* = j} and s = s_{j−1}.
+
+Run the algorithm only while its total number of calls stays at most ⌊s⌋, stopping before a round that would pass it, with the allocation of the next round (and the internal randomness used for it) as its final classical output, and let Y be the refined record of this run from [4, Lemma 3.2]. The lemma is stated for calls to O_x and O_x^†; its proof uses only the operator norm of the derivative of the called gate, which is the same for controlled calls, so it applies to our model. Then E and, on E, the whole allocation of round j are functions of Y, and on E round j makes at least ⌊s_j − s⌋ calls. Add the auxiliary observation W = θ + N of [4] with N ~ N(0, ρ² I/d) and ρ = √(D/s) ≤ 1, and let S be the projected posterior information S_{B(W)}(p_{W,Y}) of [4]. For each of the first ⌊s_j − s⌋ calls of round j, with action x, the matrix Cramér–Rao bound of [4, (3.7)] gives E[Δ_θ(x) | W, Y] ≥ c₁ d³/S² on E, and Hölder's inequality gives E[1_E Δ_θ(x)] ≥ c₁ d³ P(E)³/(E S)². The posterior information bound [4, Lemma 3.2] with [4, (3.4), (3.5)] gives E S ≤ C₁(D/ρ + Σ_{q ≤ s} √(r_q) + sρ), where r_q is the expected gap of call q; by Cauchy–Schwarz the sum is at most √(sR), with R the expected regret. Hence (E S)² ≤ 8C₁² s (D + R), and summing over the calls of round j,
+
+R ≥ (s_j − s) c₁ d³ /(8 C₁² r³ s (D + R)), that is, R (D + R) ≥ κ D² (x − 1)/r³
+
+with an absolute κ ≤ 1, using ⌊s_j − s⌋ ≥ (s_j − s)/2 and x = (T/D)^{1/r} ≥ 2. If R ≥ D this gives 2R² ≥ κD²(x − 1)/r³, and otherwise 2DR ≥ κD²(x − 1)/r³; with x − 1 ≥ x/2 and D x = D^{1−1/r} T^{1/r}, so R ≥ min{(√κ/2) D √x/r^{3/2}, (κ/4) D x/r³}, which is the claim since D √x = D^{1 − 1/(2r)} T^{1/(2r)}. The average over the prior is attained by some θ. ∎
+
+**Corollary 6.** For every such A there is an r-round algorithm with expected regret O(r (d^{3/2} log(dT))^{1−1/r} T^{1/r}) for T ≥ 2^r A, with A as in Theorem 4 for K = (3T)^d.
+
+*Proof.* A net N ⊂ A with |N| ≤ (3T)^d and distance at most 1/T from every point of A changes every best value by at most 1/T. Theorem 4 on N, with min{√log(KT), √d} ≤ √d, plus T · (1/T) for the discretization. ∎
+
 ## Scripts
 
 - `sim/lb_constants.py` checks the constants of the total variation version for r ≤ 30: the success factor 1/r − 4/K − 8.8c ≥ 0.53/r, Δ ≤ 1/40, δθ ≤ 1.1Δ, and the bound K x/(302 r²).
 - `sim/lb_fidelity.py` checks the constants of Theorem 1 for r ≤ 200 and a grid of K ≥ 64 and x ≥ 2: the bounds Δ ≤ 1/4 and δθ ≤ 1.05Δ, Q δθ = √p_0/3 ≤ arcsin √p_0, the event bound (4/9) p_0, and the final regret bound.
 - `sim/linear.py` runs the algorithm of Theorem 4 with an idealized design estimate (all surviving means within ε with probability 1 − 1/T, arbitrary otherwise, at a cost of A/ε calls spread over d survivors) on 300 random, near-tie and small-gap instances with d < 20, K < 200, r ≤ 6 and T up to 10⁶ · 2^r A, and asserts regret at most 5r A^{1−1/r} T^{1/r} + r.
+- `sim/cap_algebra.py` checks the algebra of Theorem 5 on random parameters, R(D + R) ≥ κD²(x − 1)/r³ ⇒ R ≥ D√(κ(x − 1)/2)/r^{3/2} for x ≥ 1 + 2r³/κ, and the comparison with Theorem 3 (up to constants) at the threshold T = d^{r + 1/2}.
 - `sim/upper.py` runs the algorithm of Theorem 2 with an idealized mean estimator (error at most ε with probability 1 − δ, arbitrary otherwise) on 300 random and hard instances with K ≤ 50, T ≤ 10⁹ and r ≤ 6, and asserts regret at most 10 K^{1−1/r} T^{1/r} log(TK).
 
 ## Lean
@@ -86,7 +113,7 @@ With the total variation distance in place of the Bhattacharyya coefficient, thr
 - `regret_arith` and `grid_identity`: Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
 - Non-vacuity: `exists_good_arm_content` and `regret_content` (the bound is positive for r = 1, K = 16, T = 32).
 
-Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, and the elimination analysis of Theorems 2 and 4.
+Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, and the elimination analysis of Theorems 2 and 4, Theorem 5 and Corollary 6.
 
 ## Use of AI
 
