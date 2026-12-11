@@ -188,6 +188,35 @@ theorem cap_exponent {D T r : ℝ} (hD : 0 < D) (hT : 0 < T) :
 `D = 1`, `K = 8` and `R = 1`, `R (D + R) = 2 < 8`. -/
 theorem cap_quadratic_content : ¬ ((8 : ℝ) ≤ 1 * (1 + 1)) := by norm_num
 
+/-- Theorem 5, last step: if `R (D + R) ≥ κ R*² / (2 r³)` with `0 < D ≤ R*`, `0 < κ ≤ 1` and `r ≥ 1`,
+then `R ≥ κ R* / (4 r³)`. -/
+theorem cap_rate {R D Rs κ r : ℝ} (hR : 0 ≤ R) (hD : 0 < D) (hDR : D ≤ Rs) (hκ : 0 < κ)
+    (hκ1 : κ ≤ 1) (hr : 1 ≤ r) (h : κ * Rs ^ 2 / (2 * r ^ 3) ≤ R * (D + R)) :
+    κ * Rs / (4 * r ^ 3) ≤ R := by
+  have hr3 : 1 ≤ r ^ 3 := one_le_pow₀ hr
+  have hr3p : 0 < r ^ 3 := by linarith
+  have hRs : 0 < Rs := by linarith
+  set m := κ * Rs / (4 * r ^ 3) with hm
+  have hm0 : 0 < m := by positivity
+  have hmRs : m ≤ Rs := by
+    rw [hm, div_le_iff₀ (by positivity)]; nlinarith [mul_le_mul_of_nonneg_right hκ1 hRs.le]
+  have hkey : κ * Rs ^ 2 / (2 * r ^ 3) = 2 * m * Rs := by rw [hm]; field_simp; ring
+  by_contra hlt
+  push_neg at hlt
+  have h1 : R * (D + R) < m * (D + m) := by nlinarith
+  have h2 : m * (D + m) ≤ 2 * m * Rs := by nlinarith
+  linarith
+
+/-- Theorem 5, the grid: `(D (T/D)^{1/n})^n = D^n (T/D)` for `D, T > 0` and `n > 0`, so the last grid point
+`R*^{2r−1} / D^{2r−2}` equals `T` for `n = 2r − 1`. -/
+theorem cap_grid_end {D T n : ℝ} (hD : 0 < D) (hT : 0 < T) (hn : 0 < n) :
+    (D * (T / D) ^ (1 / n)) ^ n = D ^ n * (T / D) := by
+  rw [Real.mul_rpow hD.le (by positivity), ← Real.rpow_mul (div_pos hT hD).le,
+    one_div_mul_cancel hn.ne', Real.rpow_one]
+
+/-- Content: `cap_rate` is not automatic: with `D = R* = κ = r = 1` and `R = 0` its hypothesis fails. -/
+theorem cap_rate_content : ¬ ((1 : ℝ) * 1 ^ 2 / (2 * 1 ^ 3) ≤ 0 * (1 + 0)) := by norm_num
+
 /-- Rounds `1, …, r − 1` fit into the horizon `T = A x^r`: their budgets `A x^j` sum to at most
 `A x^r`, for `x ≥ 2`. -/
 theorem budget_fits {A x : ℝ} (hA : 0 ≤ A) (hx : 2 ≤ x) (r : ℕ) :

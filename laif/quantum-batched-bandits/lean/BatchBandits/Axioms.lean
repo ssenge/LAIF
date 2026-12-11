@@ -26,3 +26,6 @@ import BatchBandits.Refined
 #print axioms BatchBanditsRefined.cap_quadratic
 #print axioms BatchBanditsRefined.cap_exponent
 #print axioms BatchBanditsRefined.cap_quadratic_content
+#print axioms BatchBanditsRefined.cap_rate
+#print axioms BatchBanditsRefined.cap_grid_end
+#print axioms BatchBanditsRefined.cap_rate_content
