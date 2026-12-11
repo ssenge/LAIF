@@ -6,7 +6,9 @@ In the normal world of [1], latents z ∼ N(0, I_N) come in pairs (z, z′) with
 independent, ρ ∈ (0, 1). An encoder trained with the LeJEPA alignment loss under whitening recovers z up to an
 orthogonal map Q, and Theorem 3 of [1] makes this stable: an alignment gap δ and a whitening error ε give
 E‖h(z) − Qz‖² ≤ D + (ε + D)² with D = δ/(2ρ(1 − ρ)). The result is stated at the population level, and how the error
-scales with the sample size is not addressed in [1] (Section 7).
+scales with the sample size is not addressed in [1] (Section 7). Finite-sample identifiability of contrastive
+nonlinear ICA is studied in [3] through upper bounds that trade off sample size and function class, and linear slow
+feature analysis arises in [4] as a limit of maximum likelihood in a linear Gaussian state-space model.
 
 This folder answers that question for deformations that preserve the latent law. The observation is x = T(z) with T a
 smooth map that pushes N(0, I_N) to itself. Such a T is invisible to the marginal law of x and to any whitening or
@@ -203,3 +205,6 @@ Theorem 3.
 
 1. D. Klindt, Y. LeCun, R. Balestriero. When does LeJEPA learn a world model? arXiv:2605.26379, 2026.
 2. A. W. van der Vaart. Asymptotic statistics. Cambridge University Press, 1998.
+3. Q. Lyu, X. Fu. On finite-sample identifiability of contrastive learning-based nonlinear independent component
+   analysis. ICML 2022, PMLR 162.
+4. R. Turner, M. Sahani. A maximum-likelihood interpretation for slow feature analysis. Neural Computation, 2007.
