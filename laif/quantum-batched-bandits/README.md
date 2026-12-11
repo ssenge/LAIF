@@ -93,9 +93,9 @@ with an absolute κ ≤ 1, using ⌊s_j − s⌋ ≥ (s_j − s)/2 and x = (T/D)
 
 ## Lean
 
-`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of Theorem 1, of its total variation version, and of Theorem 4. It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
+`lean/BatchBandits` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting and arithmetic steps of Theorem 1, of its total variation version, and of Theorems 4 and 5. It reuses `offset_bounds` from `lean/BestArmOne/Scalar.lean`, a copy of the module of the folder [quantum-best-arm-one-round](../quantum-best-arm-one-round/). `lean/axioms.txt` lists the axioms of every theorem; all are `propext`, `Classical.choice` and `Quot.sound`.
 
-`BatchBandits/Refined.lean`, Theorem 1 and Theorem 4:
+`BatchBandits/Refined.lean`, Theorems 1, 4 and 5:
 
 - `card_bad_le_two` and `exists_good_arm_two`: the choice of the planted arm. If the counts sum to at most S and the probabilities to at most P, some arm has count at most 2S/K and probability at most 4P/K.
 - `angle_shift_wide`: sin²(π/4 + δ) = 1/2 + Δ for δ = (1/2) arcsin(2Δ), and δ ≤ 1.05Δ for 0 ≤ Δ ≤ 1/4.
@@ -103,7 +103,8 @@ with an absolute κ ≤ 1, using ⌊s_j − s⌋ ≥ (s_j − s)/2 and x = (T/D)
 - `binary_affinity` and `sin_drop`: for P(E′) = sin²α and P′(E′) = sin²β the binary Bhattacharyya coefficient is cos(α − β), and |α − β| ≤ γ gives sin β ≥ sin α − γ.
 - `regret_arith_fid`: the final inequality (cK/2)(x − 1)(4/9) p_0 ≥ K x/(365 r^{3/2}) for K ≥ 64, x ≥ 2, p_0 = (0.63 − 4/K)/r and c = 0.37 √p_0/6.3.
 - `budget_fits`, `round_cost` and `regret_total` (Theorem 4): the budgets A x^j of rounds 1 to r − 1 sum to at most A x^r for x ≥ 2, round j ≥ 2 costs A x^j · 4A/(A x^{j−1}) = 4Ax, and A x + (r − 1) 4Ax + r ≤ 4rAx + r.
-- Non-vacuity: `exists_good_arm_two_content` gives counts for which one arm violates the count condition, `regret_arith_fid_content` shows that the bound is positive for r = 1, K = 64, x = 2, `budget_fits_content` shows that the budgets do not fit for x = 1, and `regret_total_content` shows that the bound of Theorem 4 is below T = A x^r for A = 1, x = 16, r = 2.
+- `cap_quadratic` and `cap_exponent` (Theorem 5): R(D + R) ≥ K with D > 0 and R, K ≥ 0 gives R ≥ min{√(K/2), K/(2D)}, and D √((T/D)^{1/r}) = D^{1−1/(2r)} T^{1/(2r)}.
+- Non-vacuity: `exists_good_arm_two_content` gives counts for which one arm violates the count condition, `regret_arith_fid_content` shows that the bound is positive for r = 1, K = 64, x = 2, `budget_fits_content` shows that the budgets do not fit for x = 1, `regret_total_content` shows that the bound of Theorem 4 is below T = A x^r for A = 1, x = 16, r = 2, and `cap_quadratic_content` shows that the hypothesis of `cap_quadratic` can fail.
 
 `BatchBandits/Steps.lean`, the total variation version:
 
@@ -113,7 +114,7 @@ with an absolute κ ≤ 1, using ⌊s_j − s⌋ ≥ (s_j − s)/2 and x = (T/D)
 - `regret_arith` and `grid_identity`: Δ_j (s_j − s_{j−1})/2 · 0.53/r ≥ K x/(302 r²) for x = (T/K)^{1/r} ≥ 2, and K (T/K)^{1/r} = K^{1−1/r} T^{1/r}.
 - Non-vacuity: `exists_good_arm_content` and `regret_content` (the bound is positive for r = 1, K = 16, T = 32).
 
-Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, and the elimination analysis of Theorems 2 and 4, Theorem 5 and Corollary 6.
+Not formalized: the overlap bound per round and the coarse graining of the Bhattacharyya coefficient to one event in Theorem 1 (and the hybrid bound with its chain rule in the total variation version), the estimators of Theorems 2 and 4, the elimination analysis of Theorems 2 and 4, the information bounds of Theorem 5, and Corollary 6.
 
 ## Use of AI
 

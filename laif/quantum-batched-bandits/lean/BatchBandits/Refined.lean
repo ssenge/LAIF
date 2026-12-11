@@ -163,6 +163,31 @@ theorem exists_good_arm_two_content :
 theorem regret_arith_fid_content : (0 : ℝ) < 64 * 2 / (365 * (1 * √1)) := by
   simp
 
+/-- Theorem 5, the quadratic step: if `R (D + R) ≥ K` with `D > 0` and `R, K ≥ 0`, then
+`R ≥ min (√(K/2)) (K/(2D))`. -/
+theorem cap_quadratic {R D K : ℝ} (hR : 0 ≤ R) (hD : 0 < D) (hK : 0 ≤ K)
+    (h : K ≤ R * (D + R)) : min (√(K / 2)) (K / (2 * D)) ≤ R := by
+  rcases le_or_gt D R with hDR | hDR
+  · refine min_le_of_left_le ?_
+    calc √(K / 2) ≤ √(R ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
+      _ = R := Real.sqrt_sq hR
+  · refine min_le_of_right_le ?_
+    rw [div_le_iff₀ (by linarith)]
+    nlinarith
+
+/-- Theorem 5, the exponent: `D · √((T/D)^{1/r}) = D^{1 − 1/(2r)} T^{1/(2r)}` for `D, T > 0`. -/
+theorem cap_exponent {D T r : ℝ} (hD : 0 < D) (hT : 0 < T) :
+    D * √((T / D) ^ (1 / r)) = D ^ (1 - 1 / (2 * r)) * T ^ (1 / (2 * r)) := by
+  rw [Real.sqrt_eq_rpow, ← Real.rpow_mul (div_pos hT hD).le, Real.div_rpow hT.le hD.le,
+    Real.rpow_sub hD, Real.rpow_one]
+  have h1 : 1 / r * (1 / 2) = 1 / (2 * r) := by ring
+  rw [h1]
+  field_simp
+
+/-- Content: the hypothesis of `cap_quadratic` can fail, so the step is not automatic: with
+`D = 1`, `K = 8` and `R = 1`, `R (D + R) = 2 < 8`. -/
+theorem cap_quadratic_content : ¬ ((8 : ℝ) ≤ 1 * (1 + 1)) := by norm_num
+
 /-- Rounds `1, …, r − 1` fit into the horizon `T = A x^r`: their budgets `A x^j` sum to at most
 `A x^r`, for `x ≥ 2`. -/
 theorem budget_fits {A x : ℝ} (hA : 0 ≤ A) (hx : 2 ≤ x) (r : ℕ) :

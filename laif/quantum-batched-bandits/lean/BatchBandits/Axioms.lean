@@ -23,3 +23,6 @@ import BatchBandits.Refined
 #print axioms BatchBanditsRefined.exists_good_arm_two_content
 #print axioms BatchBanditsRefined.regret_arith_fid_content
 #print axioms BatchBanditsRefined.angle_shift_wide
+#print axioms BatchBanditsRefined.cap_quadratic
+#print axioms BatchBanditsRefined.cap_exponent
+#print axioms BatchBanditsRefined.cap_quadratic_content

@@ -21,3 +21,6 @@
 'BatchBanditsRefined.exists_good_arm_two_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BatchBanditsRefined.regret_arith_fid_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BatchBanditsRefined.angle_shift_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchBanditsRefined.cap_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchBanditsRefined.cap_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BatchBanditsRefined.cap_quadratic_content' depends on axioms: [propext, Classical.choice, Quot.sound]
