@@ -20,13 +20,14 @@ sample complexity as a function of ρ.
 - **Theorem 2 (Fisher information).** For such a field of pure Hermite degree k, one pair of views carries Fisher
   information I_v = 2ρ²(1 − ρ^{k−1}) ‖v‖²/(1 − ρ²) about the deformation. It tends to (k − 1)‖v‖² as ρ → 1 and behaves
   like 2ρ²‖v‖² as ρ → 0.
-- **Theorem 3 (efficiency).** In the local asymptotic minimax sense, no estimator recovers the encoder along a field v
-  of pure Hermite degree k with error below ‖v‖²/(n I_v), and the whitened LeJEPA estimator attains this value. The
+- **Theorem 3 (efficiency).** In the local asymptotic minimax sense, no consistent estimator recovers the encoder along
+  a field v of pure Hermite degree k ≥ 2 with error below ‖v‖²/(n I_v), and the whitened LeJEPA estimator over a
+  polynomial-type class attains this value. The
   sample size for error ε² along v is therefore (1 − ρ²)/(2ρ²(1 − ρ^{k−1}) ε²) asymptotically. Its leading constant
   tends to 1/((k − 1) ε²) as the two views become equal (ρ → 1), although the factor 1/(1 − ρ) of the population bound
   grows without limit there.
 
-Status: Theorem 1 and the algebra of Theorem 2: Lean (section Lean). Theorems 2 and 3 otherwise: Claim, checked
+Status: the algebra of Theorems 1 and 2: Lean (section Lean). Theorems 2 and 3 otherwise: Claim, checked
 numerically (section Simulations). The scope is stated in section Scope.
 
 ## Setting
@@ -96,17 +97,24 @@ c I_{vw}. ∎
 
 Let T_θ, θ ∈ R^p, be the flow of Σ_j θ_j v_j with γ-preserving fields v_j whose Fisher information matrix I is
 nonsingular (equivalently, no nonzero combination of the v_j is linear: a linear γ-preserving field such as Jz is a
-rotation and carries no information). The error of an encoder f is measured after the best orthogonal alignment,
-f(T_θ(z)) − Qz, and its component along a field v is ⟨f ∘ T_θ − Qz, v⟩/‖v‖ (inner product in L²(γ)).
+rotation and carries no information; in particular k ≥ 2). The error of an encoder f is measured in the aligned frame,
+Qᵀ f(T_θ(z)) − z with Q the best orthogonal alignment, and its component along a field v is
+⟨Qᵀ f ∘ T_θ − z, v⟩/‖v‖ (inner product in L²(γ)). An encoder is consistent if Qᵀ f − T_θ⁻¹ → 0 in L²(γ) in
+probability.
 
 1. (Lower bound.) The pair model is smooth in θ with Fisher information I (Theorem 2). By the local asymptotic minimax
    theorem [2, Theorem 8.11], every sequence of estimators of θ has local asymptotic minimax risk at least the
    corresponding entry of I⁻¹ at θ = 0, and by the convolution theorem [2, Theorem 8.8] every regular estimator has
-   asymptotic covariance at least I⁻¹. An encoder f gives the estimate θ̂ = −⟨f − Qz, v⟩/‖v‖² (to first order), so
-   for p = 1 the squared component of the encoder error along v is at least ‖v‖²/(n I_v), in the same senses.
-2. (Attainment.) Let v be of pure Hermite degree k, and let the encoder class be the linear span of finitely many
-   fields of pure Hermite degree that contains the linear fields and v (as in the simulations). Then the whitened ERM
-   satisfies √n · (component of the error along v) ⇒ N(0, ‖v‖²/I_v).
+   asymptotic covariance at least I⁻¹. A consistent encoder f gives the estimate θ̂ = −⟨Qᵀf − z, v⟩/‖v‖² (to first
+   order), so for p = 1 the squared component of its error along v is at least ‖v‖²/(n I_v), in the same senses.
+   Consistency is needed: an encoder that is wrong by O(1) can have a component along v that does not move with θ.
+2. (Attainment.) Let v be of pure Hermite degree k ≥ 2, and let the encoder class be the product class in which every
+   output coordinate ranges over the span of the same finitely many scalar functions of pure Hermite degree,
+   containing the linear functions and the components of v (as in the simulations). Then the whitened ERM satisfies
+   √n · (component of the error along v) ⇒ N(0, ‖v‖²/I_v), and it is regular: the component is asymptotically linear
+   in the mean score, so under local alternatives θ = h/√n the limit is shifted by h‖v‖ (Le Cam's third lemma).
+   For a smaller class, such as the span of the linear fields and v itself, the choice of the orthogonal alignment
+   interacts with the component along v, and the estimator is not regular.
 
 The asymptotic sample size for error ε² along a pure degree-k field is therefore
 
@@ -118,8 +126,8 @@ fluctuations of the alignment loss shrink at the same rate (1 − ρ) as its cur
 leading constant.
 
 For a field with parts of several degrees, the ERM is efficient for the larger model in which every degree part is a
-parameter of its own; its asymptotic variance along the sum, c Σ_k ‖v_k‖²/(4(ρ − ρᵏ)) / ‖v‖⁴ with c = 2(1 − ρ²)/ρ, is
-then above 1/I_v by Cauchy-Schwarz unless only one degree is present.
+parameter of its own; its asymptotic variance for the component along the sum, c Σ_k ‖v_k‖²/(4(ρ − ρᵏ)) / ‖v‖² with
+c = 2(1 − ρ²)/ρ, is then above ‖v‖²/I_v by Cauchy-Schwarz unless only one degree is present.
 
 *Proof of 2.* Write the class as h = Cᵀψ with ψ the (orthonormal) features, linear features first. The ERM is a
 generalized eigenproblem Â C = Ŝ C Λ with Ĉᵀ Ŝ C = I, where Â is the empirical quadratic form of ℓ̃ on the centred
@@ -158,9 +166,9 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 - `sim/efficiency_general.py`: checks div v = z · v by finite differences for v₂ and u, the pointwise identity
   g_v = (2(1 − ρ²)/ρ) s_v, and the Fisher information formula by Monte Carlo (10⁶ pairs, within 5 %, for ρ = 0.1,
   0.6 and 0.95).
-- `sim/erm2d_vs_lb.py`: N = 2, at θ = 0, the exact whitened ERM (a generalized eigenproblem) over all Hermite
+- `sim/erm2d_vs_lb.py`: N = 2, at θ = 0, the exact whitened ERM over the product class (a generalized eigenproblem) over all Hermite
   features of degree 1 to 3 (9 features per output), n = 20000, 150 repetitions (Monte Carlo standard error about
-  12 %). The squared error along u divided by ‖u‖²/(n I_u) = 1/(2nρ²): 1.11 (ρ = 0.2), 1.07 (0.5), 1.02 (0.8),
+  12 %). The squared error along u, in the aligned frame, divided by ‖u‖²/(n I_u) = 1/(2nρ²): 1.11 (ρ = 0.2), 1.07 (0.5), 1.02 (0.8),
   1.14 (0.98), 1.01 (0.999). Also I_u/ρ² = 32 within 5 %. The lower bound itself is the cited theorem and is not
   tested numerically.
 - `sim/erm_rate.py`, `sim/asym_const.py`: N = 1 sanity checks of the same estimator over Hermite features of degree 1
@@ -176,11 +184,12 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 - `hasDerivAt_logDensity`: `score` is the derivative at θ = 0 of the Gaussian pair log density at
   (x − θv, x′ − θv′) plus the Jacobian term −θ(x · v + x′ · v′), that is, of the deformed model to first order with
   div v = x · v.
-- `lossDeriv_eq_score` (Theorem 1): `lossDeriv = (2(1 − ρ²)/ρ) · score` for ρ ≠ 0 and ρ² ≠ 1.
+- `lossDeriv_eq_score` (the algebra of Theorem 1): `lossDeriv = (2(1 − ρ²)/ρ) · score` for ρ ≠ 0 and ρ² ≠ 1. The
+  γ-preserving condition enters through the Jacobian term in the definition of `score`.
 - `fisher_of_score`: a pointwise identity g = c s gives ∫ g s = c ∫ s² for every measure; `fisher_closed_form`:
   4(ρ − ρ^{k+1}) n / (2(1 − ρ²)/ρ) = 2ρ²(1 − ρᵏ) n/(1 − ρ²); `fisher_examples`: the values 32ρ² and 6ρ²/(1 + ρ).
 - `score_nonvacuous`: at ρ = 1/2 the score and the loss derivative take the nonzero values −2/3 and −2 at an explicit
-  point, so the identity is not between zeros and its hypotheses can hold.
+  point of ℝ, so the algebraic identity is not between zeros and its hypotheses can hold.
 
 `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
