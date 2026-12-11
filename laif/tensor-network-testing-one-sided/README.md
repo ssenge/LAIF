@@ -17,7 +17,7 @@ For every constant r ≥ 3 this exceeds √n, so O(√n) copies do not suffice f
 
 Theorem 3 shows that the n-dependence of one-sided testing comes from small Schmidt coefficients: the hard instance above has β of order ε²/n. Theorem 4 shows that on classical chain states, a class that contains the hard instance on a path, the lower bound of Theorem 1 is attained for every fixed r.
 
-**Status.** Claim. The edge rejection lemma (on words) and all scalar steps are checked in Lean (`lean/`); the reduction to rank tests and the distance of the hard instance are taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; `sim/split_lp.py` checks its splitting step by linear programming on random instances.
+**Status.** Claim. The edge rejection lemma (on words) and all scalar steps are checked in Lean (`lean/`); the reduction to rank tests and the distance of the hard instance are taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; its splitting step (by the minimax theorem) and its scalar steps are checked in Lean, and `sim/split_lp.py` checks the splitting step by linear programming on random instances.
 
 ## Setting
 
@@ -111,9 +111,22 @@ Here a one-sided test must accept every matrix product state of bond dimension a
 - `chain_of_blocks`: a letter at least r at position p followed by the letters r − 1, ..., 0 at increasing positions gives a strictly decreasing subsequence of length r + 1 (step (iii)). Non-vacuity: `not_hasDecChain_const` shows that a constant word has no such subsequence of length 2.
 - `type_bound`: for r > 0 and c ≥ x ≥ 1, with δ = r ln(x)/x one has δ + r exp(−δc/r) ≤ r(1 + ln x)/x. Non-vacuity: `type_bound_content` shows the right side is below 1 for r = 1 and x = 100.
 
+`lean/TTNSTest/ChainSplit.lean` (step (vi) of Theorem 4):
+
+- `split_exists`: for finite sets of outcomes, edges and letters, a base word x, a nonnegative weight μ on outcomes and r ≥ 1, there are a split p ≥ 0 with Σ_k p(y, k) ≤ μ(y) and p(y, k) = 0 whenever y agrees with x at edge k, and sets S_k ∋ x_k of size at most r, such that for every choice of sets L_k of size at most r − 1, the μ-mass of the outcomes leaving S at some edge is at most r Σ_k Σ_y p(y, k)[y_k ≠ x_k, y_k ∉ L_k]. The proof uses the minimax theorem of Mathlib on the compact convex sets of splits and of mixed strategies over the L_k, followed by threshold rounding at weight 1 − 1/r. The rounding steps are `roundSet_card` (at most r − 1 letters pass the threshold) and `charge_of_not_mem` (a letter below the threshold misses L with weight at least 1/r). Non-vacuity: `split_content` gives a one-edge instance with two outcomes of weight 1/2 and r = 2 in which every admissible S is left with positive mass, so the conclusion forces a positive split.
+
+`lean/TTNSTest/ChainScalars.lean` (scalar steps of Theorem 4):
+
+- `one_sub_exp_ge`: z/(1 + z) ≤ 1 − exp(−z) for z ≥ 0. Content: `one_sub_exp_ge_content`, strict at z = 1.
+- `zbar_le`: for r ≥ 2 and Q ≥ 6, (2r + 1)(Q ln 3 + 1)/(2r) + 1 ≤ 2Q, with `log_three_lt` (ln 3 < 1.2). Content: `zbar_content` shows the bound fails for Q = 1.
+- `factorial_le_pow` and `root_const`: (r + 1)! ≤ (r + 1)^r and 2.27 (r + 1)! ≤ (2(r + 1))^r for r ≥ 2.
+- `rejection_sum`: for r ≥ 2, m ≥ 1 and X ≥ 2(r + 1) m^(1−1/r), one has 2.27 (r + 1)! ≤ X^r/m^(r−1). Non-vacuity: `rejection_sum_sat` checks the hypothesis with m = 1, r = 2, X = 6.
+- `power_mean`: (Σ_i z_i)^r/|s|^(r−1) ≤ Σ_i z_i^r for z ≥ 0 and r ≥ 1 (the Hölder step).
+- `final_const`: 1/8 + 2 exp(−2.27) < 1/3. Content: `final_const_content` shows the same inequality fails with 2 in place of 2.27.
+
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: Theorem 4; for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
+Not formalized: for Theorem 4, the acceptance identity, the distance bound, the block and Poisson estimates and the probability steps around the splitting step; for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
 
 ## Simulations
 
