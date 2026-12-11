@@ -1,0 +1,10 @@
+name = "OldInfo"
+defaultTargets = ["OldInfo"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "OldInfo"

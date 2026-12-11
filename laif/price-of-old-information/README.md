@@ -6,8 +6,8 @@ Posted 2026-12-11.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Claim; numerical check |
-| The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check |
+| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Claim; numerical check; the counting and minimax steps in Lean |
+| The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check; the counting and minimax steps in Lean |
 
 In words: a router that sees its own demand rise does not know whether the others rose at the same time. If it takes
 the free capacity of the fast link, all routers may do so together and build a queue; if it leaves the capacity
@@ -128,9 +128,25 @@ sends r(β − w/k)Δ more to link 1; from time Δ on the rule is optimal.
     worst of the instance without a fall and all sets of size r has loss at least the value of L_r at Q = 0, and the equal-share rule
     loses exactly δr'(β − w/k)Δ on sets of every size r' ≤ r.
 
+- `lean/OldInfo/Price.lean` (Lean 4 with Mathlib):
+  - `deficit_sum` and `deficit_sum_ge`: the sum of the deficits over the instances with one rising router is
+    kν₁Δ − ΣF¹ − (k − 1)ΣF⁰ ≥ (k − 1)sΔ − V;
+  - `exists_large_deficit`: some router has deficit at least (1 − 1/k)sΔ − V/k;
+  - `Vstar_nonneg`, `Vstar_quad`, `crossing`: the closed form V* solves V² + 2(ν₁δ/k)V = 2ν₁δa, and both costs
+    agree there;
+  - `minimax_ge`: for every v ≥ 0 the worse of the two costs is at least L*;
+  - `lstar_ge`: L* ≥ δa − δ√(2ν₁δa)/k;
+  - `share_rule`: the share rule keeps the link-1 inflow within capacity and loses at most δa;
+  - `nonvacuous`: the hypotheses of `exists_large_deficit` hold on an instance with k = 2, and L* > 0 whenever
+    a > 0;
+  - `lean/axioms.txt`: all of them use only propext, Classical.choice and Quot.sound.
+
 ## Scope
 
-- **Not formalized.** The proof is a written proof; the script checks finite families of rules and instances.
+- **Not formalized:** the queue dynamics (that D + q never decreases, the queue and waiting-time bounds), the
+  expectation step with Jensen's inequality, the averaging over sets and the minimax of Theorem 2, and the share
+  rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
+  Lean checks the counting and minimax steps of Theorem 1.
 - The instances are two links, one fast link with a queue and one slower link without, and one change of the
   rates: a rise by β ≥ s per router, or a fall by β per router of r routers with rβ ≤ w. Rises below the free
   capacity, several changes within one delay and networks with more links are not covered.
@@ -141,6 +157,7 @@ sends r(β − w/k)Δ more to link 1; from time Δ on the rule is optimal.
 
 - `README.md`: this page with the proof.
 - `sim/price_check.py`: the numerical checks.
+- `lean/OldInfo/Price.lean`, `lean/OldInfo/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 
