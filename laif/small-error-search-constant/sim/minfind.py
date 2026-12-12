@@ -29,14 +29,21 @@ def grover_cost(n, a):
     assert m <= math.pi / 4 * math.sqrt(n / a) + 0.5 + 1e-12
     return m + 1 if m >= 1 else 1
 
-def cost(n, eps, f):
-    """Worst-case number of value queries of MinFind on n items (deterministic in n, eps, f)."""
+def cost(n, L2, f):
+    """Worst-case value queries of MinFind on n items; L2 = ln(2/eps) at this level (log domain).
+    Find-all crosses out every output, so the run with assumed count a has domain n' - (R - a);
+    runs with a above their domain are skipped; if n' <= R the n' items are compared with y directly."""
     lam = -math.log(1 - f)
-    R = math.ceil(math.log(2 / eps) / lam)
+    R = math.ceil(L2 / lam)
     if n <= R:
         return max(n - 1, 0)
     m = math.ceil(f * n)
-    return cost(m, eps / 2, f) + sum(grover_cost(n - m, a) for a in range(1, R + 1)) + R  # R comparisons
+    rest = n - m
+    if rest <= R:
+        stage = rest
+    else:
+        stage = sum(grover_cost(rest - (R - a), a) for a in range(1, R + 1)) + R  # R comparisons
+    return cost(m, L2 + math.log(2), f) + stage
 
 def c_f(f):
     lam = -math.log(1 - f)
@@ -59,13 +66,18 @@ def minfind_sim(vals, idx, eps, f, rng):
     perm = idx[:]; rng.shuffle(perm)
     Z, rest = perm[:m], perm[m:]
     y, q = minfind_sim(vals, Z, eps / 2, f, rng)
-    marked = [i for i in rest if vals[i] < vals[y]]
-    found = []
+    if len(rest) <= R:
+        return min(rest + [y], key=lambda i: vals[i]), q + len(rest)
+    dom = rest[:]; found = []
     for a in range(R, 0, -1):
-        q += grover_cost(len(rest), a)
-        left = [i for i in marked if i not in found]
+        if a > len(dom): continue
+        q += grover_cost(len(dom), a)
+        left = [i for i in dom if vals[i] < vals[y]]
         if left and (len(left) == a or rng.random() < 0.5):
-            found.append(rng.choice(left))
+            out = rng.choice(left)
+        else:
+            out = rng.choice(dom)          # unchecked output, crossed out anyway
+        dom.remove(out); found.append(out)
     q += R
     best = min(found + [y], key=lambda i: vals[i])
     return best, q
@@ -84,7 +96,7 @@ if __name__ == "__main__":
     for N in [10 ** 6, 10 ** 8, 10 ** 10]:
         for L in [20, 100, 400]:
             eps = math.exp(-L)
-            Q = cost(N, eps, fopt)
+            Q = cost(N, L + math.log(2), fopt)
             print(f"N={N:.0e} L={L}: Q/sqrt(N L) = {Q / math.sqrt(N * L):.4f}")
             assert Q <= 1.25 * c_f(fopt) * math.sqrt(N * L) + 10 * L * math.log2(N)
     # (3) Monte Carlo: failures counted against eps (moderate eps so failures are observable)
@@ -94,5 +106,5 @@ if __name__ == "__main__":
         vals = list(range(N)); rng.shuffle(vals)
         i, q = minfind_sim(vals, list(range(N)), eps, fopt, rng)
         fails += vals[i] != 0; qmax = max(qmax, q)
-    print(f"Monte Carlo N={N} eps={eps}: failure rate {fails / trials:.4f}, max queries {qmax} = worst-case bound {cost(N, eps, fopt)}")
-    assert fails / trials <= eps and qmax <= cost(N, eps, fopt)
+    print(f"Monte Carlo N={N} eps={eps}: failure rate {fails / trials:.4f}, max queries {qmax} = worst-case bound {cost(N, math.log(2 / eps), fopt)}")
+    assert fails / trials <= eps and qmax <= cost(N, math.log(2 / eps), fopt)

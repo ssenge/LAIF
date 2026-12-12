@@ -2,7 +2,7 @@
 
 2026-12-12
 
-Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). With the standard bit oracle the constant lies between 1 and 2. The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2. Theorem 5 adds an explicit worst-case bound for minimum finding with failure ε: at most 4.56·√(N ln(1/ε)) comparison queries up to lower-order terms, and at least (1 − o(1))√(N ln(1/ε)).
+Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). With the standard bit oracle the constant lies between 1 and 2. The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2. Theorem 5 adds an explicit worst-case bound for minimum finding with failure ε: at most 4.56·√(N ln(1/ε))·(1 + o(1)) comparison queries as ε → 0 with ln(1/ε)·(ln N)²/N → 0, and at least (½ − o(1))√(N ln(1/ε)).
 
 ## Setting
 
@@ -21,7 +21,7 @@ Q_ε(N) is the least T for which such an algorithm exists. Write L = ln(1/ε).
 | Q_ε(N), phase oracle, upper bound | about 2.94√(NL) [1, 2] | **(1 + O(1/ln N))√(NL)** for (ln N)² ≤ L ≤ N/(8(ln N)⁴) (Theorem 2) |
 | ε-approximate degree of OR_N | Θ(√(N log(1/ε))) [1]; (1 + o(1))√(2N log(1/ε)), implied by [5, 7], up to an absolute constant and a factor log N inside the exponent | **½ ln K_D ≤ ln(1/ε_D − 1) ≤ ½ ln(N K_D)** for the optimal error ε_D of degree D, so deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) (Theorem 4) |
 | Q_ε(N), standard oracle, upper bound | about 2.94√(NL) [1, 2] | **(2 + O(1/ln N))√(NL)** in the same range (Theorem 2) |
-| Minimum finding with failure ε, worst-case queries | O(√(NL)) in expectation [9]; O(√N·L) in the worst case by repeating [8]; O(√(NL)) in the worst case with unspecified constants, implied by [10, 11] | **at most 4.56·√(NL)(1 + o(1))** on every input and every run, and at least (1 − o(1))√(NL) (Theorem 5) |
+| Minimum finding with failure ε, worst-case queries | O(√(NL)) in expectation [9]; O(√N·L) in the worst case by repeating [8]; O(√(NL)) in the worst case with unspecified constants, implied by [10, 11] | **at most 4.56·√(NL)(1 + o(1))** on every input and every run, as L → ∞ with L(ln N)²/N → 0; at least (½ − o(1))√(NL), and (1 − o(1))√(NL) for algorithms with o(√(NL)) reference indices (Theorem 5) |
 
 Here P_n = ∏_{i=1}^{n} (N + i)/(N + 1 − i). The bound 2.94 is the constant 2.45 of [1], stated there for log base 2, in units of ln.
 
@@ -45,15 +45,15 @@ A T-query algorithm that decides OR with two-sided error ε has acceptance proba
 
 The fixed-point search sequence of [4] also drives the failure to ε for every k ≥ 1, with order √N·ln(1/ε) queries, since it keeps the failure small for every real fraction of marked items. The bound √(N ln(1/ε)) uses that k is an integer: the extremal polynomials vanish on a block of small integers.
 
-**Minimum finding.** There are N distinct values T[1], …, T[N]. As in [8], the algorithm chooses a reference index j for each query and applies O_j|i⟩ = (−1)^{[T[i] < T[j]]}|i⟩, controlled versions allowed. It must output the index of the minimum with probability at least 1 − ε on every input.
+**Minimum finding.** There are N values T[1], …, T[N], ties allowed. As in [8], the algorithm chooses a reference index j classically for each query and applies O_j|i⟩ = (−1)^{[T[i] < T[j]]}|i⟩, controlled versions allowed. It must output an index of minimum value with probability at least 1 − ε on every input.
 
 **Theorem 5.** For f ∈ (0, 1) let c_f = (π/2)·√(1 − f)/(√(ln(1/(1 − f)))·(1 − √f)). For every N and ε ∈ (0, 1) there is an algorithm that finds the minimum with failure probability at most ε and makes at most
 
   c_f·√(NL)·(1 + O(1/L)) + O((L + ln N)·ln N)
 
-queries on every input and in every run. For f = 1/2, c_f = π/(2√(2 ln 2)·(1 − 2^{−1/2})) ≈ 4.555; the least value is 4.554, near f = 0.51. Conversely, if L/ln N → ∞ and L/N → 0, every algorithm in this model makes at least (1 − o(1))√(NL) queries on some input.
+queries on every input and in every run. For f = 1/2, c_f = π/(2√(2 ln 2)·(1 − 2^{−1/2})) ≈ 4.555; the least value is 4.554, near f = 0.51. Conversely, if L/ln N → ∞ and L/N → 0, every algorithm in this model makes at least (½ − o(1))√(NL) queries on some input, and at least (1 − o(1))√(NL) if it uses o(√(NL)) distinct reference indices; the algorithm above uses O((L + ln N) ln N) of them.
 
-The lower bound is Theorem 1 applied to inputs with values in {0, 1}: there O_j is the identity when T[j] = 0, and the phase oracle with β = π on the items of value 0 when T[j] = 1, and an output of value 0 is required whenever such an item exists.
+For the lower bound take inputs with values in {0, 1}, and let x_i = 1 when T[i] = 0. An index of minimum value is then an index with x_i = 1 whenever k ≥ 1, so the algorithm solves search. Simulate it with the phase oracle of search: when a reference j appears for the first time, one controlled query reveals x_j, and if x_j = 1 the simulation stops and outputs j. Otherwise O_j is the phase oracle with β = π on the marked items, one query each. A T-query algorithm with r distinct references becomes a search algorithm with at most T + r queries and failure at most ε, and Theorem 1 gives T + r ≥ (1 − o(1))√(NL), with r ≤ T.
 
 ## Proof of Theorem 1
 
@@ -116,14 +116,14 @@ In both cases ln|b(x)| ≤ −s/2 + Err with Err = C(s·u*^{−1/2}·ln N + (s²
 
 **Algorithm.** Let λ = ln(1/(1 − f)) and R(ε) = ⌈ln(2/ε)/λ⌉. MinFind(S, ε) on a set S of n items:
 
-1. If n ≤ R(ε), compare all items directly (n − 1 queries) and return the minimum.
+1. If n ≤ R(ε), compare all items directly (n − 1 queries) and return an index of minimum value.
 2. Draw a uniformly random subset Z ⊂ S of size m = ⌈fn⌉ and let y = MinFind(Z, ε/2).
-3. On S ∖ Z, mark the items i with T[i] < T[y] (reference j = y) and run find-all with t = R(ε).
-4. Return the smallest of y and the items found, by at most R(ε) comparisons.
+3. On S ∖ Z, mark the items i with T[i] < T[y] (reference j = y) and run find-all with t = R(ε), crossing out every output of every run without checking it; a crossed-out unmarked item does not change the number of marked items still unfound, so the invariant of find-all holds, and the domain of the run with assumed count a has exactly |S ∖ Z| − (R − a) items. Runs whose assumed count exceeds their domain are skipped, which keeps the invariant. If |S ∖ Z| ≤ R(ε), compare its items with y directly instead.
+4. Return an index of minimum value among y and the outputs, by at most R(ε) comparisons.
 
-**Correctness.** Every item below min(Z) lies in S ∖ Z. If y = min(Z) and at most R(ε) items of S lie below it, step 3 finds all of them and step 4 returns the minimum of S. The probability that all of the R smallest items of S avoid Z is ∏_{i<R} (n − m − i)/(n − i) ≤ (1 − f)^R ≤ ε/2. With the failure ε/2 of the recursive call, MinFind fails with probability at most ε, by induction on n.
+**Correctness.** Let v be the minimum value on Z. Every item of value below v lies in S ∖ Z. If y has value v and at most R(ε) items of S have value below v, step 3 outputs all of them and step 4 returns an index of minimum value of S. If at least R items have value below v, the R smallest items of S, ordered by value and then by index, all avoid Z; this has probability ∏_{i<R} (n − m − i)/(n − i) ≤ (1 − f)^R ≤ ε/2. With the failure ε/2 of the recursive call, MinFind fails with probability at most ε, by induction on the recursion depth, which is finite since R(ε) grows as ε halves.
 
-**Queries.** The number of queries depends only on n and ε, not on the input or the random choices. At depth j of the recursion the set has n_j ≤ f^j N + 1/(1 − f) items and the failure parameter is ε/2^j, so R_j ≤ (L + (j + 1) ln 2)/λ + 1. Since Σ_{a≤R} a^{−1/2} ≤ 2√R − 1 and |S ∖ Z| ≤ (1 − f)n, depth j costs at most (π/2)√((1 − f) n_j R_j) + 4R_j. Summing, Σ_j f^{j/2}√(L + (j + 1) ln 2 + λ) = √L/(1 − √f)·(1 + O(1/L)), and the remaining terms add O((L + ln N) ln N) over the O(ln N) levels and the final step 1. This gives the bound of Theorem 5. ∎
+**Queries.** With the crossing out of step 3, the number of queries depends only on n and ε, not on the input or the random choices. At depth j of the recursion the set has n_j ≤ f^j N + 1/(1 − f) items and the failure parameter is ε/2^j, so R_j ≤ (L + (j + 1) ln 2)/λ + 1. Since Σ_{a≤R} a^{−1/2} ≤ 2√R − 1 and |S ∖ Z| ≤ (1 − f)n, depth j costs at most (π/2)√((1 − f) n_j R_j) + 4R_j. Summing, Σ_j f^{j/2}√(L + (j + 1) ln 2 + λ) = √L/(1 − √f)·(1 + O(1/L)), and the remaining terms add O((L + ln N) ln N) over the O(ln N) levels and the final step 1. This gives the bound of Theorem 5. ∎
 
 ## Numerical checks
 
@@ -161,7 +161,7 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 * `sim/equil.py`: the equilibrium measure, mass balance and potential −1/2.
 * `sim/construct2.py`: the explicit polynomial of the proof of Theorem 2, with its assertions.
 * `sim/kernel_offgrid.py`: the weighted kernel polynomial on the continuum.
-* `sim/minfind.py`: Theorem 5. It asserts the tail bound (1 − f)^R against the exact hypergeometric product, evaluates the worst-case query count of the recursion (Q/√(NL) between 4.24 and 5.02 for N = 10⁶ to 10¹⁰ and L = 20 to 400), and runs the classical skeleton with a pessimistic model of exact search (a run with assumed count above the true count succeeds only at random); at N = 2000 and ε = 0.05 the observed failure rate is 0.007 in 4000 runs, and every run uses exactly the worst-case count.
+* `sim/minfind.py`: Theorem 5. It asserts the tail bound (1 − f)^R against the exact hypergeometric product, evaluates the worst-case query count of the recursion (Q/√(NL) between 4.24 and 4.92 for N = 10⁶ to 10¹⁰ and L = 20 to 400), and runs the classical skeleton with a pessimistic model of exact search (a run with assumed count above the true count succeeds only at random); at N = 2000 and ε = 0.05 the observed failure rate is 0.006 in 4000 runs, and every run uses exactly the worst-case count.
 
 ## References
 
