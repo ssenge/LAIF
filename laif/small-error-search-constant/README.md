@@ -2,7 +2,7 @@
 
 2026-12-12
 
-Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). With the standard bit oracle the constant lies between 1 and 2. The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2.
+Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). With the standard bit oracle the constant lies between 1 and 2. The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2. Theorem 5 adds an explicit worst-case bound for minimum finding with failure ε: at most 4.56·√(N ln(1/ε)) comparison queries up to lower-order terms, and at least (1 − o(1))√(N ln(1/ε)).
 
 ## Setting
 
@@ -21,6 +21,7 @@ Q_ε(N) is the least T for which such an algorithm exists. Write L = ln(1/ε).
 | Q_ε(N), phase oracle, upper bound | about 2.94√(NL) [1, 2] | **(1 + O(1/ln N))√(NL)** for (ln N)² ≤ L ≤ N/(8(ln N)⁴) (Theorem 2) |
 | ε-approximate degree of OR_N | Θ(√(N log(1/ε))) [1]; (1 + o(1))√(2N log(1/ε)), implied by [5, 7], up to an absolute constant and a factor log N inside the exponent | **½ ln K_D ≤ ln(1/ε_D − 1) ≤ ½ ln(N K_D)** for the optimal error ε_D of degree D, so deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) (Theorem 4) |
 | Q_ε(N), standard oracle, upper bound | about 2.94√(NL) [1, 2] | **(2 + O(1/ln N))√(NL)** in the same range (Theorem 2) |
+| Minimum finding with failure ε, worst-case queries | O(√(NL)) in expectation [9]; O(√N·L) in the worst case by repeating [8]; O(√(NL)) in the worst case with unspecified constants, implied by [10, 11] | **at most 4.56·√(NL)(1 + o(1))** on every input and every run, and at least (1 − o(1))√(NL) (Theorem 5) |
 
 Here P_n = ∏_{i=1}^{n} (N + i)/(N + 1 − i). The bound 2.94 is the constant 2.45 of [1], stated there for log base 2, in units of ln.
 
@@ -43,6 +44,16 @@ With the bounds on K_D above, deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) when ln(
 A T-query algorithm that decides OR with two-sided error ε has acceptance probability of degree 2T, so Theorem 4 gives only T ≥ (1 − o(1))√(N ln(1/ε)/2). The argument of Theorem 1 applied to the rejection probability, a sum of squares of amplitudes of degree T, gives (1 − ε)/ε ≤ N K_T, so T ≥ (1 − o(1))√(N ln(1/ε)), and search followed by one verification query reaches this with a phase oracle in the range of Theorem 2.
 
 The fixed-point search sequence of [4] also drives the failure to ε for every k ≥ 1, with order √N·ln(1/ε) queries, since it keeps the failure small for every real fraction of marked items. The bound √(N ln(1/ε)) uses that k is an integer: the extremal polynomials vanish on a block of small integers.
+
+**Minimum finding.** There are N distinct values T[1], …, T[N]. As in [8], the algorithm chooses a reference index j for each query and applies O_j|i⟩ = (−1)^{[T[i] < T[j]]}|i⟩, controlled versions allowed. It must output the index of the minimum with probability at least 1 − ε on every input.
+
+**Theorem 5.** For f ∈ (0, 1) let c_f = (π/2)·√(1 − f)/(√(ln(1/(1 − f)))·(1 − √f)). For every N and ε ∈ (0, 1) there is an algorithm that finds the minimum with failure probability at most ε and makes at most
+
+  c_f·√(NL)·(1 + O(1/L)) + O((L + ln N)·ln N)
+
+queries on every input and in every run. For f = 1/2, c_f = π/(2√(2 ln 2)·(1 − 2^{−1/2})) ≈ 4.555; the least value is 4.554, near f = 0.51. Conversely, if L/ln N → ∞ and L/N → 0, every algorithm in this model makes at least (1 − o(1))√(NL) queries on some input.
+
+The lower bound is Theorem 1 applied to inputs with values in {0, 1}: there O_j is the identity when T[j] = 0, and the phase oracle with β = π on the items of value 0 when T[j] = 1, and an output of value 0 is required whenever such an item exists.
 
 ## Proof of Theorem 1
 
@@ -99,6 +110,21 @@ In both cases ln|b(x)| ≤ −s/2 + Err with Err = C(s·u*^{−1/2}·ln N + (s²
 
 **Parameters.** With u* = (ln N)⁴ and s ≤ N/(5(ln N)⁴), Err ≤ C₁(s/ln N + ln N). Take s = (L + 2C₁ ln N)/(1 − 2C₁/ln N) and D = ⌈√(Ns)⌉. Since L ≥ (ln N)², s = L(1 + O(1/ln N)), the failure is at most ε, the realization above applies, and m ≤ D = √(NL)(1 + O(1/ln N)). The range of Theorem 2 is nonempty for N ≥ 6·10⁸, and N ≥ N₀ is needed as well. ∎
 
+## Proof of Theorem 5
+
+**Tools.** Exact search [12] for a assumed marked items among n finds a marked item with certainty when exactly a items are marked. With θ = arcsin√(a/n) it applies the oracle m = ⌈π/(4θ) − 1/2⌉ ≤ (π/4)√(n/a) + 1/2 times, the last time with a phase other than π. Such a phase costs two calls of O_j (one controlled call writes the bit [T[i] < T[j]] into a fresh qubit, a second one erases it), so a run costs at most m + 1 ≤ (π/4)√(n/a) + 3/2 queries. Find-all [11, Lemma 2]: if at most t items are marked, runs of exact search with assumed counts t, t − 1, …, 1, each excluding the items already found, find all of them with certainty, since the assumed count of each run bounds the number of items still unfound (a run whose assumed count equals the true count succeeds). One comparison T[a] < T[b] of two known indices costs one controlled call.
+
+**Algorithm.** Let λ = ln(1/(1 − f)) and R(ε) = ⌈ln(2/ε)/λ⌉. MinFind(S, ε) on a set S of n items:
+
+1. If n ≤ R(ε), compare all items directly (n − 1 queries) and return the minimum.
+2. Draw a uniformly random subset Z ⊂ S of size m = ⌈fn⌉ and let y = MinFind(Z, ε/2).
+3. On S ∖ Z, mark the items i with T[i] < T[y] (reference j = y) and run find-all with t = R(ε).
+4. Return the smallest of y and the items found, by at most R(ε) comparisons.
+
+**Correctness.** Every item below min(Z) lies in S ∖ Z. If y = min(Z) and at most R(ε) items of S lie below it, step 3 finds all of them and step 4 returns the minimum of S. The probability that all of the R smallest items of S avoid Z is ∏_{i<R} (n − m − i)/(n − i) ≤ (1 − f)^R ≤ ε/2. With the failure ε/2 of the recursive call, MinFind fails with probability at most ε, by induction on n.
+
+**Queries.** The number of queries depends only on n and ε, not on the input or the random choices. At depth j of the recursion the set has n_j ≤ f^j N + 1/(1 − f) items and the failure parameter is ε/2^j, so R_j ≤ (L + (j + 1) ln 2)/λ + 1. Since Σ_{a≤R} a^{−1/2} ≤ 2√R − 1 and |S ∖ Z| ≤ (1 − f)n, depth j costs at most (π/2)√((1 − f) n_j R_j) + 4R_j. Summing, Σ_j f^{j/2}√(L + (j + 1) ln 2 + λ) = √L/(1 − √f)·(1 + O(1/L)), and the remaining terms add O((L + ln N) ln N) over the O(ln N) levels and the final step 1. This gives the bound of Theorem 5. ∎
+
 ## Numerical checks
 
 `sim/qsplp.py` solves the phase-oracle problem exactly as a linear program: minimize max_k |√(1 − k/N)·b(k)| over b of degree m with b(0) = 1, with the continuum condition imposed on a grid of spacing 1/8.
@@ -135,6 +161,7 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 * `sim/equil.py`: the equilibrium measure, mass balance and potential −1/2.
 * `sim/construct2.py`: the explicit polynomial of the proof of Theorem 2, with its assertions.
 * `sim/kernel_offgrid.py`: the weighted kernel polynomial on the continuum.
+* `sim/minfind.py`: Theorem 5. It asserts the tail bound (1 − f)^R against the exact hypergeometric product, evaluates the worst-case query count of the recursion (Q/√(NL) between 4.24 and 5.02 for N = 10⁶ to 10¹⁰ and L = 20 to 400), and runs the classical skeleton with a pessimistic model of exact search (a run with assumed count above the true count succeeds only at random); at N = 2000 and ε = 0.05 the observed failure rate is 0.007 in 4000 runs, and every run uses exactly the worst-case count.
 
 ## References
 
@@ -145,6 +172,11 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 [5] R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf. Quantum lower bounds by polynomials. J. ACM 48 (2001).
 [6] R. Koekoek, P. A. Lesky, R. F. Swarttouw. Hypergeometric Orthogonal Polynomials and Their q-Analogues. Springer, 2010.
 [7] E. A. Rakhmanov. Bounds for polynomials with a unit discrete norm. Ann. of Math. 165 (2007), 55-88.
+[8] C. Dürr, P. Høyer. A quantum algorithm for finding the minimum. arXiv:quant-ph/9607014.
+[9] Q. Wang, M. Ying. Quantum algorithm for lexicographically minimal string rotation. Theory Comput. Syst. (2024), arXiv:2012.09376.
+[10] Y. Hamoudi. Quantum sub-Gaussian mean estimator. ESA 2021, LIPIcs 204, 50:1-50:17.
+[11] M. de Graaf, R. de Wolf. On quantum versions of the Yao principle. STACS 2002.
+[12] G. Brassard, P. Høyer, M. Mosca, A. Tapp. Quantum amplitude amplification and estimation. Contemp. Math. 305 (2002), arXiv:quant-ph/0005055.
 
 ## Use of AI
 
