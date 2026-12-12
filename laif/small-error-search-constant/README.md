@@ -1,0 +1,151 @@
+# The leading constant of small-error quantum search
+
+2026-12-12
+
+Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). With the standard bit oracle the constant lies between 1 and 2. The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2.
+
+## Setting
+
+There are N items and an unknown input x ∈ {0,1}^N, with k = |x| marked items. An algorithm makes T queries and outputs an index i; it fails on x if x_i = 0. It must fail with probability at most ε on every input with k ≥ 1. On the input with k = 0 it fails with certainty. Two query models are used.
+
+* Standard oracle: O|i, b⟩ = |i, b ⊕ x_i⟩, with any workspace.
+* Phase oracle: O_β|i⟩ = e^{iβx_i}|i⟩, with the angle β chosen by the algorithm, and controlled versions allowed.
+
+Q_ε(N) is the least T for which such an algorithm exists. Write L = ln(1/ε).
+
+## Results
+
+| Quantity | Previous best bound | This folder |
+|---|---|---|
+| Q_ε(N), lower bound, both models | Ω(√(N log(1/ε))) with an unspecified constant [1]; (1 − o(1))√(NL/2), implied by [5, 7] | **1/ε ≤ N(P_{T+2} − 1) < N e^{(T+2)²/(N−T−1)}** for every N, T ≤ N − 2, ε (Theorem 1), so Q_ε(N) ≥ (1 − o(1))√(NL) |
+| Q_ε(N), phase oracle, upper bound | about 2.94√(NL) [1, 2] | **(1 + O(1/ln N))√(NL)** for (ln N)² ≤ L ≤ N/(8(ln N)⁴) (Theorem 2) |
+| ε-approximate degree of OR_N | Θ(√(N log(1/ε))) [1]; (1 + o(1))√(2N log(1/ε)), implied by [5, 7], up to an absolute constant and a factor log N inside the exponent | **½ ln K_D ≤ ln(1/ε_D − 1) ≤ ½ ln(N K_D)** for the optimal error ε_D of degree D, so deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) (Theorem 4) |
+| Q_ε(N), standard oracle, upper bound | about 2.94√(NL) [1, 2] | **(2 + O(1/ln N))√(NL)** in the same range (Theorem 2) |
+
+Here P_n = ∏_{i=1}^{n} (N + i)/(N + 1 − i). The bound 2.94 is the constant 2.45 of [1], stated there for log base 2, in units of ln.
+
+**Theorem 1.** Let T ≤ N − 2. If a T-query algorithm, in either model, fails with probability at most ε on every input with k ≥ 1, then
+
+  1/ε ≤ N K_{T+1} = N(P_{T+2} − 1) < N exp((T + 2)²/(N − T − 1)),
+
+where K_d = Σ_{j=0}^{d} φ_j(0)² for the orthonormal polynomials φ_j of the uniform measure on {1, …, N}. Equivalently (T + 2)² > (N − T − 1)·ln(1/(Nε)). In particular, if L/ln N → ∞ and L/N → 0, then Q_ε(N) ≥ (1 − o(1))√(NL).
+
+**Theorem 2.** There are N₀ and C such that for N ≥ N₀ and (ln N)² ≤ L ≤ N/(8(ln N)⁴) there is a phase-oracle algorithm with failure at most ε on every input with k ≥ 1 and at most √(NL)(1 + C/ln N) queries. Each phase query costs two standard queries, so the standard oracle needs at most √(NL)(2 + 2C/ln N).
+
+**Corollary 3.** In the range of Theorem 2, the phase-oracle query complexity is (1 + O(1/ln N))√(N ln(1/ε)). With the standard oracle, Q_ε(N)/√(N ln(1/ε)) lies between 1 − o(1) and 2 + o(1).
+
+**Theorem 4.** For 1 ≤ D ≤ N − 1 let ε_D be the least error max_x |p(x) − OR(x)| over real polynomials p of degree D on {0,1}^N. Then ε_D = 1/(1 + e^{G}), where G is the logarithm of max{q(0) : deg q ≤ D, |q(k)| ≤ 1 for k = 1, …, N}, and
+
+  ½ ln K_D ≤ ln(1/ε_D − 1) ≤ ½ ln(N K_D).
+
+With the bounds on K_D above, deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) when ln(1/ε)/ln N → ∞ and ln(1/ε)/N → 0. This leading constant also follows from the estimates of [7], which bound the growth of such q near the end of the grid up to an absolute constant and a factor log N; Theorem 4 adds the exact relation between ε_D and G and explicit bounds for every N and D.
+
+A T-query algorithm that decides OR with two-sided error ε has acceptance probability of degree 2T, so Theorem 4 gives only T ≥ (1 − o(1))√(N ln(1/ε)/2). The argument of Theorem 1 applied to the rejection probability, a sum of squares of amplitudes of degree T, gives (1 − ε)/ε ≤ N K_T, so T ≥ (1 − o(1))√(N ln(1/ε)), and search followed by one verification query reaches this with a phase oracle in the range of Theorem 2.
+
+The fixed-point search sequence of [4] also drives the failure to ε for every k ≥ 1, with order √N·ln(1/ε) queries, since it keeps the failure small for every real fraction of marked items. The bound √(N ln(1/ε)) uses that k is an integer: the extremal polynomials vanish on a block of small integers.
+
+## Proof of Theorem 1
+
+**Polynomial.** The final state is Σ_{i,w} α_{i,w}(x)|i, w⟩, where each α_{i,w} is a multilinear polynomial in x of degree at most T [5]. This holds for the phase oracle as well, since O_β = I + (e^{iβ} − 1)·diag(x). The failure probability is F(x) = Σ_{i,w} |(1 − x_i)α_{i,w}(x)|² = Σ_y |β_y(x)|², with β_y multilinear of degree at most T + 1.
+
+**Symmetrization.** Let E_k be the average over the inputs with |x| = k. Then b_y(k) = E_k β_y is a polynomial in k of degree at most T + 1, and by the Cauchy-Schwarz inequality E_k F ≥ Σ_y |b_y(k)|². At k = 0 the only input is x = 0, and F(0) = 1, so Σ_y |b_y(0)|² = 1. For k ≥ 1, Σ_y |b_y(k)|² ≤ E_k F ≤ ε. With the unit vector u = (b_y(0))_y, the real polynomial r(k) = Re Σ_y ū_y b_y(k) has degree at most T + 1, r(0) = 1 and |r(k)| ≤ √ε for 1 ≤ k ≤ N.
+
+**Christoffel bound.** Every real polynomial q of degree d ≤ N − 1 satisfies q(0)² ≤ K_d Σ_{k=1}^{N} q(k)², by the Cauchy-Schwarz inequality in the basis φ_j. Applied to r with d = T + 1, this gives 1 ≤ K_{T+1}·N·ε.
+
+**Closed form.** The φ_j are discrete Chebyshev (Hahn) polynomials [6, Section 9.5]. Their norms and the Chu-Vandermonde sum at the point one step left of the grid give
+
+  φ_j(0)² = (2j + 1)/N · ∏_{i=1}^{j} (N + i)/(N − i).
+
+With g(n) = (N + n + 1)!(N − n − 1)!, g(n) − g(n − 1) = (2n + 1)(N + n)!(N − n − 1)!, so the sum telescopes to K_d = P_{d+1} − 1. Each factor of P_{d+1} is 1 + (2i − 1)/(N + 1 − i) ≤ exp((2i − 1)/(N − d)), and Σ_{i ≤ d+1} (2i − 1) = (d + 1)², so P_{d+1} ≤ exp((d + 1)²/(N − d)). ∎
+
+The bound is tight up to the logarithmic term: K_d ≥ φ_d(0)² ≥ ((2d + 1)/N)·e^{d(d+1)/N}, and the extremal polynomial K_d(x, 0)/√K_d is bounded by 1 on the grid.
+
+## Proof of Theorem 4
+
+By symmetrization [5] it suffices to approximate the function that is 0 at k = 0 and 1 at k = 1, …, N by a univariate polynomial q of degree D. If q has error ε, then Q = (1 − q)/ε satisfies |Q(k)| ≤ 1 on the grid and Q(0) ≥ 1/ε − 1, so e^G ≥ 1/ε − 1. Conversely, if Q is extremal, then q = 1 − Q/(1 + e^G) has error 1/(1 + e^G), and q(|x|) is a polynomial of degree D on {0,1}^N. The two bounds on G are the Christoffel bound q(0)² ≤ K_D Σ_k q(k)² ≤ N K_D, and the kernel polynomial K_D(x, 0)/√K_D, which takes the value √K_D at 0 and is bounded by 1 on the grid, since |K_D(k, 0)|² ≤ K_D(k, k)·K_D and K_D(k, k) ≤ 1 at the points of the measure. ∎
+
+## Proof of Theorem 2
+
+**Realization.** With a phase oracle, the sequences that alternate phases e^{iφ(2|s⟩⟨s| − I)} about the uniform superposition |s⟩ with phase queries realize, by quantum singular value transformation [3, Theorems 3 and 17], the failure probability (1 − k/N)·b(k)² for every real polynomial b of degree m with b(0) = 1, all zeros real and positive, and (1 − x/N)·b(x)² ≤ 1 for all real x ∈ [0, N]. The construction uses m phase queries. The zero condition gives the complementary polynomial of the right parity.
+
+**Equilibrium.** On the scale u = x/s, s = m²/N, the density ρ(v) = (2/π)·arcsin(min(1, √(1/(4v)))) solves a constrained equilibrium problem of the kind used in [7]: its logarithmic potential U(u) = ∫ ln|1 − u/v| ρ(v) dv is −1/2 for every u ≥ 1/4, and below 0 on (0, 1/4). It equals 1 on [0, 1/4], has the same total mass as the arcsine tail 1/(π√v), and U is computed in closed form from two classical integrals over [0, π/2].
+
+**Construction.** Let s = D²/N, u* = (ln N)⁴, and assume s ≥ 8 and s·u* ≤ N/5. The zeros of T_D(1 − 2x/N) are c_i = (N/2)(1 − cos(π(i − 1/2)/D)), i = 1, …, D, with counting function C(x) = (D/π)·arccos(1 − 2x/N), and T_D(1 − 2x/N) = ∏_i (1 − x/c_i). Put n_C = round(C(s·u*)) and W = C⁻¹(n_C). Let η = ρ − ρ₀ with ρ₀(v) = 1/(π√v), E(u) = ∫₀^u η, F(x) = C(x) + s·E(x/s), and let g = min(1, F′) be the local density on [0, W], G(x) = ∫₀^x g, n = ⌊G(W)⌋. The local zeros are z_q = ⌈G⁻¹(q − 1/2)⌉, q = 1, …, n, and
+
+  b(x) = ∏_{q ≤ n} (1 − x/z_q) · ∏_{i > n_C} (1 − x/c_i).
+
+Then:
+* g ≤ 1 and g = 1 on [0, s/4], so z_q = q for q ≤ A = ⌊s/4⌋. Consecutive half-integer quantiles of G are at least 1 apart, so the z_q are distinct positive integers.
+* b(0) = 1, all zeros are positive, and the degree m = n + D − n_C is at most D, since G(W) ≤ F(W) = n_C + s·E(W/s) and E(W/s) < 0.
+* Since C′(v) = ρ₀(v/s)(1 − v/N)^{−1/2}, the deficit δ = F′ − g is supported in [0, s/2], is at most 1, and has mass at most 0.07·s²/N.
+
+**Potential.** Write f_x(v) = ln|1 − x/v|, so ln|b(x)| = Σ_z f_x(z), summed over the zeros of b. Let M = g·dv on [0, W] plus dC on [W, N]. The arcsine law has constant logarithmic potential on [0, N], so ∫ f_x dC = 0 for x ∈ [0, N]. Hence, with u = x/s,
+
+  ∫ f_x dM = s·(U(u) − R(u)) − ∫ f_x δ,  R(u) = ∫_{W/s}^∞ ln|1 − u/v| η(v) dv.
+
+Since |η(v)| ≤ 0.046·v^{−3/2} for v ≥ 1/4, |R(u)| ≤ C·u*^{−1/2}·ln(2 + u). Also −∫ f_x δ ≤ 0.07(s²/N)·ln N + 2, and U(u) ≤ −1/2 + C·s^{−3/2} for u ≥ A/s.
+
+**Quadrature.** Let I_1 < … < I_r be consecutive intervals of length at least 1, each of mass 1 for a measure μ. Let p_j be a point of I_j extended to the right by at most 1/2. Assume:
+* a cell with left end below 1/2 has sup I_j ≤ p_j ≤ x;
+* near x (within distance 1) the density is at most 1, the cells are shorter than Λ, and ln(sup I_j/p_j) ≤ ln N.
+
+Then Σ_j f_x(p_j) ≤ ∫ f_x dμ + C·ln N for x, Λ ≤ N. The reason is that f_x decreases on (0, x) and increases on (x, ∞), so far from x the cell errors are bounded by oscillations, which sum to at most twice the total variation. The at most four cells near x contribute O(ln N) each, since a mass-1 density bounded by 1 has ∫ ln|v − x| ≥ −ln 2 − 1.
+
+**Values.**
+* **x ∈ [A, N/2].** Apply the quadrature to the cells of G (points z_q) and to the Chebyshev cells beyond W (points c_i, density C′ < 1 on [W, 3N/4]). The leftover mass G(W) − n < 1 costs at most ln W + 2.
+* **x ∈ (N/2, N].** Use ln|b(x)| ≤ Σ_q f_x(z_q) − Σ_{i ≤ n_C} f_x(c_i), which follows from |T_D| ≤ 1. Here f_x is smooth and decreasing on (0, W], and both sums are compared with their integrals in the same way.
+
+In both cases ln|b(x)| ≤ −s/2 + Err with Err = C(s·u*^{−1/2}·ln N + (s²/N)·ln N + ln N). On [0, A] every factor of b is at most 1 in absolute value, because the block of integer zeros 1, …, A gives ∏_{q≤A} |1 − x/q| ≤ 1. Hence (1 − x/N)·b(x)² ≤ 1 on [0, N] once Err ≤ s/2, and the failure at every k ≥ 1 is at most e^{−s+2·Err}.
+
+**Parameters.** With u* = (ln N)⁴ and s ≤ N/(5(ln N)⁴), Err ≤ C₁(s/ln N + ln N). Take s = (L + 2C₁ ln N)/(1 − 2C₁/ln N) and D = ⌈√(Ns)⌉. Since L ≥ (ln N)², s = L(1 + O(1/ln N)), the failure is at most ε, the realization above applies, and m ≤ D = √(NL)(1 + O(1/ln N)). The range of Theorem 2 is nonempty for N ≥ 6·10⁸, and N ≥ N₀ is needed as well. ∎
+
+## Numerical checks
+
+`sim/qsplp.py` solves the phase-oracle problem exactly as a linear program: minimize max_k |√(1 − k/N)·b(k)| over b of degree m with b(0) = 1, with the continuum condition imposed on a grid of spacing 1/8.
+
+For N = 1600:
+
+| m | 40 | 80 | 120 | 160 | 200 |
+|---|---|---|---|---|---|
+| ln(1/ε) of the phase-oracle optimum | 2.72 | 6.95 | 12.54 | 20.10 | 29.49 |
+| divided by m²/N | 2.72 | 1.74 | 1.39 | 1.26 | 1.18 |
+| bound ln(N K_{m+1}) of Theorem 1 | 8.08 | 11.57 | 16.69 | 23.80 | 32.94 |
+
+The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below the bound ln(N K_{m+1}) of Theorem 1. `sim/construct2.py` builds the polynomial of the proof of Theorem 2, with the cutoff u* replaced by a free parameter u_max, since the range of Theorem 2 starts near N = 5·10⁸. It asserts the distinct integer zeros, the block {1, …, A} and (1 − x/N)·b(x)² ≤ 1 on a grid of step 1/8. For N = 102400 and u_max = 16 it reaches ln(1/ε)/s = 1.0065 (s = 100) and 0.9985 (s = 400) with degree at most D, and 0.9614 for s = 100 and u_max = 64, where the leftover mass near W costs more at this size.
+
+## Lean
+
+`lean/SmallErrorSearch/Basic.lean` (Lean 4, Mathlib) proves, with only the standard axioms (`axioms.txt`):
+
+* `K_closed`: K_d = P_{d+1} − 1 for d < N, from the closed form of φ_j(0)².
+* `P_le_exp`: P_{d+1} ≤ exp((d + 1)²/(N − d)).
+* `christoffel_of_cert`: a weight vector that reproduces p(0) for all polynomials of degree at most d, with squared norm at most K_d, gives q(0)² ≤ K_d Σ_k q(k)².
+* `poly_bound`, `search_lower_bound`: a real polynomial of degree d < N with r(0) = 1 and |r(k)| ≤ √ε on {1, …, N} forces 1/ε ≤ N(P_{d+1} − 1) < N exp((d + 1)²/(N − d)), assuming the Christoffel bound `ChristoffelBound N d`.
+* `eval_zero_sq_le`, `or_degree_lower`: the same bound r(0)² ≤ N K_d δ², and (1 − ε)² ≤ N(P_{d+1} − 1)ε² for the approximation of OR (lower bound of Theorem 4).
+* `christoffel_8_2`, `search_lower_bound_content`, `or_degree_lower_content`: the Christoffel bound holds for N = 8, d = 2 with the exact constant K_2 = 109/56, and the conclusions exclude ε = 10⁻² (search) and ε = 1/10 (OR) there.
+
+Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn polynomial norms [6, (9.5.2)] and the Chu-Vandermonde sum, and is checked in exact arithmetic for N ≤ 16 (`sim/check_christoffel.py`). Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, and Theorem 2 (proved above).
+
+## Files
+
+* `sim/check_christoffel.py`: exact check of φ_j(0)² and of the sandwich ½ ln K_d ≤ G ≤ ½ ln(N K_d) against the linear program.
+* `sim/gram_closed.py`, `sim/gramlp.py`: exact orthonormal basis and the discrete extremal problem.
+* `sim/qsplp.py`: the phase-oracle optimum (table above).
+* `sim/ordeg.py`: the optimal approximation error of OR by linear programming, with the bounds of Theorem 4 asserted for N = 20, 60, 120.
+* `sim/equil.py`: the equilibrium measure, mass balance and potential −1/2.
+* `sim/construct2.py`: the explicit polynomial of the proof of Theorem 2, with its assertions.
+* `sim/kernel_offgrid.py`: the weighted kernel polynomial on the continuum.
+
+## References
+
+[1] H. Buhrman, R. Cleve, R. de Wolf, C. Zalka. Bounds for small-error and zero-error quantum algorithms. FOCS 1999, arXiv:cs/9904019.
+[2] C. Zalka. A Grover-based quantum search of optimal order for an unknown number of marked elements. arXiv:quant-ph/9902049.
+[3] A. Gilyén, Y. Su, G. H. Low, N. Wiebe. Quantum singular value transformation and beyond. STOC 2019, arXiv:1806.01838.
+[4] T. J. Yoder, G. H. Low, I. L. Chuang. Fixed-point quantum search with an optimal number of queries. Phys. Rev. Lett. 113, 210501 (2014).
+[5] R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf. Quantum lower bounds by polynomials. J. ACM 48 (2001).
+[6] R. Koekoek, P. A. Lesky, R. F. Swarttouw. Hypergeometric Orthogonal Polynomials and Their q-Analogues. Springer, 2010.
+[7] E. A. Rakhmanov. Bounds for polynomials with a unit discrete norm. Ann. of Math. 165 (2007), 55-88.
+
+## Use of AI
+
+The results, proofs, scripts and Lean files in this folder were developed with Claude Opus 5.5 (Anthropic) and checked with scripts and the Lean proof assistant.
