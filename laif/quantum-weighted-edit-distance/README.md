@@ -1,0 +1,56 @@
+# Quantum bounded weighted edit distance
+
+13 December 2026
+
+Strings X, Y ∈ Σ^{≤n} are given by quantum oracles. A weight function w on edits is *normalized*: w(a, a) = 0 and every other substitution, insertion or deletion costs at least 1, with real values, given by an O(1)-time oracle. The weighted edit distance ed_w(X, Y) is the least total weight of an alignment of X onto Y. In the bounded problem a threshold k is given, and the task is to compute d = ed_w(X, Y) with an optimal alignment if d ≤ k, and to report d > k otherwise.
+
+## Result
+
+**Theorem 1 (Claim).** There is a quantum algorithm that, for every normalized weight function w, computes d = ed_w(X, Y) together with an optimal alignment, using Õ(√n + √(nd)) quantum queries and Õ(√(nd) + d³) time. It succeeds with high probability.
+
+The time model is that of [1]: quantum subroutines on O(log n) qubits, classical random-access memory, no QRAM. The weight oracle is part of the input and costs no queries.
+
+| | Previous best bound | This folder |
+|---|---|---|
+| Quantum queries, normalized weights | Θ(n) (classical reading of the input); no quantum bound known to us | Õ(√n + √(nd)), tight up to polylogarithmic factors |
+| Quantum time, normalized weights | Õ(n + √(nd³)) classical [2]; Õ(n + Wd²) for integer weights in [0, W], classical [4]; O(n + d²) for integer metric weights, classical [5] | Õ(√(nd) + d³) |
+| Quantum, unit weights | Õ(√n + √(nd)) queries, Õ(√(nd) + d²) time [1] | (special case) |
+
+The query bound matches the lower bound Ω(√(nd)) of the unit-weight case, which already counts the ones in a binary string [1]. Any classical algorithm needs Ω(n) queries already for d = 1. The time is sublinear for d = o(n^{1/3}) and equals Õ(√(nd)) for d ≤ n^{1/5}.
+
+## How it works
+
+The algorithm follows the recursive scheme of [1]: split X at its middle position x, find a position y such that (x, y) lies on an optimal alignment (an *anchor*), and recurse on both halves, with exponentially growing thresholds and paused recursive calls. In [1] an anchor is found inside a window around x in which X is compressible: i is the least position with |LZ(X(i..x])| ≤ 6k + 2 and j the largest with |LZ(X(x..j])| ≤ 6k + 2, where LZ denotes the LZ77 factorization. The window is retrieved with the quantum LZ77 algorithm of [1] in Õ(√(kn)) queries, and the local problem is then solved without further queries.
+
+With weights, the fixed window Y(i..j + |Y| − |X|] of the unit-weight case can have weighted distance far above k from X(i..j] even when ed_w(X, Y) is small. An example is X = cZ and Y = Zd, where only c and d have cheap insertion and deletion costs. This happens even for metric weights. The window therefore gets free ends:
+
+**Lemma 2 (weighted anchors).** Let ed_w(X, Y) ≤ k and let i, j be as above. Consider alignments of X(i..j] onto a fragment Y(y_s..y_e] with |y_s − i| ≤ k and |(|Y| − y_e) − (|X| − j)| ≤ k (with y_s = 0 if i = 0 and y_e = |Y| if j = |X|). For every such alignment of least weight and every point (x, y) on it, (x, y) lies on an optimal alignment of X onto Y. Conversely, every point (x, y) of an optimal alignment of X onto Y lies on such a least-weight local alignment.
+
+*Proof.* The restriction of an optimal alignment A of X onto Y is a feasible local alignment, so a least-weight local alignment A′ has weight at most k. Since all non-match operations cost at least 1, the unweighted costs of A and A′ are also at most k. Suppose that A and A′ have no common point (x_ℓ, y_ℓ) ≤ (x, y). If i > 0, then x − i ≥ 6k + 3, so the alignments of A and A′ onto Y(y_s..y] are disjoint. The compression lemma of [1] (Lemma 4.5, a statement about unweighted costs of arbitrary alignments) gives |LZ(X(i..x])| ≤ |i − i′| + 2k + 2k + 1 ≤ 6k + 1, where i′ is the row of A at column y_s and |i − i′| ≤ |i − y_s| + |y_s − i′| ≤ 2k. Then |LZ(X(i − 1..x])| ≤ 6k + 2, against the choice of i. If i = 0, both alignments start at (0, 0). A common point (x_r, y_r) ≥ (x, y) exists by symmetry. Between the two common points, both A and A′ are least-weight paths, so exchanging the parts gives an optimal alignment of X onto Y through (x, y), or a least-weight local alignment through (x, y). ∎
+
+**Lemma 3 (fixed ends).** Let lo ≤ hi be the range of allowed starts and elo ≤ ehi the range of allowed ends. Add a fresh symbol # with w(#, c) = 1 for every c ∈ Σ and deletion cost 1, and set X″ = #^{hi−lo} X(i..j] #^{ehi−elo} and Y″ = Y(lo..ehi]. A pad block that absorbs t ≤ hi − lo characters of Y costs exactly hi − lo, and one that absorbs more costs at least hi − lo plus the excess. Hence ed_w(X″, Y″) ≤ (hi − lo) + (ehi − elo) + k ≤ 5k. Moreover, the part of an optimal alignment of X″ onto Y″ that aligns X(i..j] satisfies the counting in the proof of Lemma 2, with the excess added to |i − y_s| and taken off the weight, so Lemma 2 applies to it in both directions.
+
+The local strings have LZ77 factorizations of O(k log² n) phrases [1]. The local instance (X″, Y″) is solved with the dynamic algorithm of [3, Theorem B.18] (trade-off parameter 1, threshold 5k). It starts from the empty string and builds X″ by one copy-paste per LZ77 phrase, or O(log n) copy-pastes for a self-overlapping phrase, in Õ(k²) time each. It is then queried with the O(k) edits of an optimal unweighted alignment of X″ onto Y″. That alignment comes from the compressed diagonal-transition algorithm used in [1] in Õ(k²) time. The query returns an optimal weighted alignment in Õ(k²) time, so a local instance costs Õ(k³) time and no queries. Testing a candidate anchor uses three such instances. In the cost accounting of [1], the time per level grows as the cube of the threshold instead of the square, and the argument goes through unchanged because d₁³ + d₂³ ≤ (d₁ + d₂)³.
+
+## Assuming
+
+- The quantum LZ77 factorization ([1], Theorem 1.2), the compression lemma ([1], Lemma 4.5), the compressed diagonal-transition algorithm ([1], Theorem 3.1) and the token scheduling of the recursion ([1], Section 4.1).
+- The dynamic bounded weighted edit distance algorithm with block edits ([3], Theorem B.18), initialized with the empty string.
+
+## Checks
+
+`sim/anchor_check.py` checks Lemmas 2 and 3 by exhaustive dynamic programming on random compressible strings of length 160 with random integer weights in [1, 4]. Ties between optimal local alignments are broken at random. Both directions of Lemma 2 are checked, for the free-end window and for the padded fixed-end instance, with the window constant 6 and with the smaller constant 1. The script also checks the example above, where a fixed window gives an anchor that lies on no optimal alignment. Run: `python3 sim/anchor_check.py 6 60 pad`.
+
+Not formalized: Theorem 1 and Lemmas 2 and 3 are written proofs (Claim).
+
+## References
+
+1. D. Gibney, C. Jin, T. Kociumaka, S. V. Thankachan. Near-optimal quantum algorithms for bounded edit distance and Lempel-Ziv factorization. SODA 2024, 3302-3332. arXiv:2311.01793.
+2. A. Cassis, T. Kociumaka, P. Wellnitz. Optimal algorithms for bounded weighted edit distance. FOCS 2023, 2177-2187.
+3. I. Boneh, E. Gorbachev, T. Kociumaka. Bounded weighted edit distance: dynamic algorithms and matching lower bounds. ESA 2025. arXiv:2507.02548.
+4. E. Gorbachev, T. Kociumaka. Bounded edit distance: optimal static and dynamic algorithms for small integer weights. STOC 2025, 2157-2166.
+5. J. Wang. Bounded weighted edit distance with metric costs. arXiv:2611.13984.
+
+## Use of AI
+
+The proofs, the scripts and this text were produced with Claude Opus 5.5.
