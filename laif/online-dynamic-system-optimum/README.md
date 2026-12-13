@@ -6,8 +6,8 @@ Posted 2026-12-13.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν on the fast link, ample capacity on the slow one); one router sends each particle on arrival and knows the inflow only up to the present | None known to us | The competitive ratio against the clairvoyant system optimum is exactly e/(e − 1) ≈ 1.582 for arbitrary inflows: one online rule is within e/(e − 1) of the optimum on every inflow, and for every rule, also randomized, and every ε > 0 some inflow forces a ratio above e/(e − 1) − ε | Claim, numerical checks |
-| Fluid version of single-machine scheduling with rejection: work arrives at rate u(t), the machine serves at rate ν, waiting work costs 1 per unit and time, and work may be rejected at any time at cost δ per unit | For unit jobs with equal rejection costs: between e/(e − 1) and 2 [1] | The competitive ratio is exactly e/(e − 1) for every input | Claim, numerical checks |
+| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν on the fast link, ample capacity on the slow one); one router sends each particle on arrival and knows the inflow only up to the present | None known to us | The competitive ratio against the clairvoyant system optimum is exactly e/(e − 1) ≈ 1.582 for arbitrary inflows: one online rule is within e/(e − 1) of the optimum on every inflow, and for every rule, also randomized, and every ε > 0 some inflow forces a ratio above e/(e − 1) − ε | Claim, numerical checks; analytic steps in Lean |
+| Fluid version of single-machine scheduling with rejection: work arrives at rate u(t), the machine serves at rate ν, waiting work costs 1 per unit and time, and work may be rejected at any time at cost δ per unit | For unit jobs with equal rejection costs: between e/(e − 1) and 2 [1] | The competitive ratio is exactly e/(e − 1) for every input | Claim, numerical checks; analytic steps in Lean |
 
 In words: a burst of demand above the capacity of the fast link can wait in its queue or take the slow link at once.
 Waiting pays off if the burst ends soon, since the queue then drains for free; the router does not know when it ends.
@@ -30,6 +30,10 @@ random bits. Its competitive ratio is the supremum over inflows of its (expected
 
 **Notation.** e(t) = (u(t) − ν)⁺ is the excess and s(t) = (ν − u(t))⁺ the spare capacity. Time is measured in
 units of δ where convenient; C = e/(e − 1).
+
+**Related work.** Online routing on capacity-constrained parallel networks has been studied in a static model,
+with worst-case limits of deterministic rules, in [2]; flow time with rejection penalties on a single machine, with
+rejection at any time, in [1, 3].
 
 ## Theorem 1 (lower bound)
 
@@ -123,11 +127,29 @@ on which the cost is exactly c times the optimum for every T; it solves V'(1 −
   capacity) gives 1.5831, 1.5805 and 1.5792 at time steps 0.01, 0.005 and 0.0025.
 - `sim/bursts.py`: c(ρ) of the remark by shooting, with c(10⁻⁹) = e/(e − 1) to 10⁻⁶ and the bound of Theorem 1.
 
-Not formalized: Theorems 1 and 2, Lemma 3 and Corollary 4.
+## Lean
+
+`lean/OnlineDso/Ski.lean` (Lean 4 with Mathlib; `lean/axioms.txt` lists only `propext`, `Classical.choice` and
+`Quot.sound`):
+
+- `cohort_cost`: ∫_0^L S + (1 − S(L)) = (e/(e − 1)) L, the cost per cohort in Theorem 2; `S_zero`, `S_one`,
+  `S_nonneg` and `move_weights` (the ski-rental weights e^a/(e − 1) integrate to one on [0, 1]).
+- `head_bound`, `tail_growth`, `tail_forces`, `ratio_ge`: the comparison steps of Theorem 1 (the bound for G(1) on
+  [0, 1], the exponential growth on [1, ∞), exponential against quadratic growth, and c ≥ e/(e − 1)), for paths
+  that have a derivative everywhere.
+- `nonvacuous_ski`: S is not constant, the hypotheses of `head_bound` hold for the path that queues all excess, and
+  the hypothesis of `ratio_ge` holds for c = 2.
+
+Not formalized: the flow model, the ledger and the coupling of Theorem 2, the exchange argument of Lemma 3, the
+reduction to the path G in Theorem 1 (including paths that are only Lipschitz), and Corollary 4.
 
 ## References
 
 [1] D. P. Bunde. Scheduling on a single machine to minimize total flow time with job rejections. Proceedings of the 2nd Multidisciplinary International Conference on Scheduling: Theory and Applications (MISTA), 2005, 562 to 572.
+
+[2] D. Jalota, D. Paccagnan, M. Schiffer, M. Pavone. Online routing over parallel networks: deterministic limits and data-driven enhancements. INFORMS Journal on Computing, 2023.
+
+[3] S.-H. Chan, T.-W. Lam, L.-K. Lee. Scheduling for weighted flow time and energy with rejection penalty. Theoretical Computer Science, 2012.
 
 ## Use of AI
 
