@@ -26,3 +26,4 @@ if __name__ == "__main__":
             print("K = %4d  tau_t = %.2f x tau_s rho_1: spread cold %.2e  warm %.2e" % (K, f, c, w), flush=True)
             assert c < 1e-6  # cold start collapses above the linear threshold
             if f <= 1.05: assert w > 0.1, "warm start should survive just above the threshold (K >= 16)"
+            if K >= 256 and f <= 1.1: assert w > 0.1

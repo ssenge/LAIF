@@ -10,9 +10,12 @@ second. With τ_s = 0.1 the teacher temperature in [1] is warmed up from 0.04 to
 reported as unstable. This folder gives the exact
 collapse boundary in a model where it can be computed, a global analysis for two prototypes, and a hysteresis
 for five or more prototypes: above the linear boundary a head that starts near uniform collapses, while a head that
-was first trained at a lower teacher temperature keeps its prototypes apart. Related critical
+was first trained at a lower teacher temperature stays non-uniform, with one or a few prototypes split off from the
+rest. Related critical
 points appear in [2], from a zero crossing of the loss Hessian of a passive Gaussian mixture probe on an evolving
-encoder, and in [3], from a per-mode linear stability analysis of joint-embedding predictive training.
+encoder, and in [3], from a per-mode linear stability analysis of joint-embedding predictive training. Redundant
+prototypes in trained DINO-type models (partial prototype collapse) are reported in [4], and centering is derived
+from a constraint on the teacher distribution in [5].
 
 ## Results
 
@@ -57,11 +60,14 @@ encoder, and in [3], from a per-mode linear stability analysis of joint-embeddin
   (K = 8), 0.955 (K = 16), 0.905 (K = 64), 0.855 (K = 1024) and 0.830 (K = 65536), for ρ = 0.8. For a general R
   with a simple top eigenvalue the heads with all rows along e₁ form an invariant set, on which the flow is the same
   gradient flow with ρ = ρ₁.
-- **Hysteresis in training.** For Gaussian views with ρ = (0.8, 0.5, 0.3, 0.1), online SGD on the DINO loss from a
-  near-uniform start collapses at every τ_t from 1.02 to 1.3 times τ_s ρ₁. After 3000 steps at τ_t = 0.5 τ_s ρ₁ the
+- **Hysteresis in training.** For Gaussian views with ρ = (0.8, 0.5, 0.3, 0.1), online SGD on the DINO loss with an
+  instantaneous teacher from a near-uniform start collapses at each of 1.02, 1.05, 1.1, 1.2 and 1.3 times τ_s ρ₁. After 3000 steps at τ_t = 0.5 τ_s ρ₁ the
   head stays non-uniform at 1.02 and 1.05 times τ_s ρ₁ for K = 16, and up to 1.1 times for K = 256. On the frozen
-  CIFAR-10 features the cold start collapses at every τ_t from 1.03 to 1.2 times τ_s ρ₁, and the warm start stays
-  non-uniform up to 1.06 times for K = 16 and at 1.2 times for K = 256.
+  CIFAR-10 features the cold start collapses at each of 1.03, 1.06, 1.1 and 1.2 times τ_s ρ₁, and the warm start
+  stays non-uniform up to 1.06 times for K = 16 and at 1.2 times for K = 256. In the Gaussian runs the surviving head
+  has one or two prototypes split off from the rest. The condition Φ(W₀) > Φ(0) is sufficient, not necessary: the
+  split branch stays locally stable somewhat beyond the value c_K (for K = 16 at 1.05 > 1/0.955), up to the fold
+  where it meets its saddle branch.
 
 ## Setting
 
@@ -144,9 +150,10 @@ has Φ > Φ(0) for small amplitude, and by continuity in τ_t the same holds for
 K ≤ 4 a numerical maximization of q(C)/(tr C)² over centred positive semidefinite C gives −1/2, −1/9 and −1/24 for
 K = 2, 3, 4 (all directions supercritical), and for K = 5, 6 the maximum 1/100 and 1/30 sits at the spike.
 
-**No collapse from above.** Φ is real-analytic, does not decrease along the flow, and tends to −∞ as ‖PW‖ → ∞ for
-ρ < 1 (F_τ(W) grows like E max_k w_k·g, and ρ < 1). A trajectory with Φ(W₀) > Φ(0) is therefore bounded, stays out
-of the uniform set, and converges to a critical point with Φ > Φ(0) by the Łojasiewicz inequality.
+**No collapse from above.** Φ does not decrease along the flow, and Φ(W) ≤ (ρ − 1)E max_k (PWg)_k + ρτ_t log K
+with E max_k (PWg)_k ≥ c‖PW‖ for some c > 0, so Φ → −∞ as ‖PW‖ → ∞ for ρ < 1. A trajectory with Φ(W₀) > Φ(0) is
+therefore bounded, and Φ stays at least Φ(W₀) > Φ(0) on it, so its distance to the uniform set stays bounded below.
+Its ω-limit set is a nonempty compact set of critical points with Φ ≥ Φ(W₀) (LaSalle invariance principle).
 
 ## Scope
 
@@ -163,7 +170,8 @@ of the uniform set, and converges to a critical point with Φ > Φ(0) by the Ło
   second moments, which is why it holds on the non-Gaussian real features. The global statements need Gaussian views
   and K = 2. The hysteresis statement needs Gaussian views and an isotropic R for an open set of starts; for a
   general R it covers starts with all rows along e₁, and the training runs cover generic starts. The onset values
-  c_K are computed on the one-dimensional spike family, so they bound the hysteresis window from one side only. With an EMA teacher the global convergence is not covered; local stability is.
+  c_K are computed on the one-dimensional spike family, so they bound the hysteresis window from one side only. The
+  gradient-flow structure needs an instantaneous teacher; with an EMA teacher the hysteresis is not covered. With an EMA teacher the global convergence is not covered; local stability is.
 
 ## Simulations
 
@@ -223,3 +231,7 @@ the flow, and the values c_K.
 2. F. Yang. Feature lottery? A bifurcation theory of concept emergence. arXiv:2605.24057, 2026.
 3. J. L. De Melo Costa, S. W. Ahn, F. Popineau, A. Rimmel, B.-L. Doan. Drive vs. decay: on the training dynamics of
    joint-embedding predictive architectures. arXiv:2610.02344, 2026.
+4. H. Govindarajan, P. Sidén, J. Roll, F. Lindsten. On partial prototype collapse in the DINO family of self-supervised
+   methods. arXiv:2410.14060, 2024.
+5. J. Kittler, S. Atito, M. Awais. Information theoretic underpinning of self-supervised learning by clustering.
+   arXiv:2605.11870, 2026.
