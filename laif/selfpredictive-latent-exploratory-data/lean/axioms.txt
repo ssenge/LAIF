@@ -1,0 +1,7 @@
+'OffSelfPred.delta_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffSelfPred.flow_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffSelfPred.mean_le_sqrt_conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffSelfPred.sum_sqrt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffSelfPred.risk_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffSelfPred.flow_total_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffSelfPred.mean_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

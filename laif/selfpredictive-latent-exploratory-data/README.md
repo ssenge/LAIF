@@ -1,0 +1,113 @@
+# Self-predictive latent models from exploratory data, without optimism
+
+2026-12-13
+
+In rich-observation reinforcement learning with latent dynamics [1], an observation x is emitted from a latent state
+s by a decodable emission, a decoder φ maps observations to latent states, and a latent model M predicts the next
+reward and latent state. The self-predictive error of a pair (M, φ) at (x, a) is
+
+  Δ_h(M, φ)(x, a) = D_H²( M_h(φ(x), a), φ_{h+1}♯M*_obs,h(x, a) ),
+
+the squared Hellinger distance between the predicted joint law of (r, s′) and the law of (r, φ(x′)) under the true
+dynamics. In [1] self-predictive estimation is combined with a latent planner through an optimism term, which makes
+the estimation error controllable along the policies the planner plays, and the authors expect that with additional
+exploratory data the optimism term can be removed ([1], footnote 10). This folder gives that statement with an
+explicit rate.
+
+## Results
+
+- **Occupancy-flow lemma.** For any decoder φ, latent model M and observation policy π, with q_h the law of
+  (φ(x_h), a_h) under π and π̄_h(a | s) = q_h(s, a)/q_h(s), the value of π in the true system and the value of the
+  Markov latent policy π̄ in M differ by at most Σ_h (e_h + δ_h) ≤ H (e_init + Σ_h e_h), where
+  e_h = E_{d^π_h} TV(M_h(φ(x), a), φ♯M*_obs,h(x, a)) and e_init is the error of the initial latent law.
+- **No optimism from exploratory data.** Let the data be n trajectories of a behaviour policy with occupancies μ_h,
+  and let C = max_{π ∈ Π_lat∘Φ} max_h ‖d^π_h/μ_h‖_∞ be the concentrability over policies that act on a decoded state.
+  Let (M̂, φ̂) be the debiased maximum likelihood estimate of [1, Algorithm 4] without its optimism term, and π̂ the
+  optimal policy of M̂ composed with φ̂. Under decoder and latent model realizability and mismatch completeness [1,
+  Assumption 4.4], with probability 1 − δ,
+
+  J(π*) − J(π̂) ≤ 2H √(H C β/n),  β = O(log(|M_lat| |L_lat| |Φ| H/δ)),
+
+  so n = O(H³ C log(|M_lat| |L_lat| |Φ| H/δ)/ε²) trajectories give risk ε. Only π* and π̂ need to be covered, and the
+  rate is ε⁻² with no condition on a base algorithm.
+
+## Setting
+
+Episodes of horizon H, finite action set A, rewards in [0, 1], and a latent MDP M*_lat whose states are emitted as
+observations by a decodable emission ψ*, as in [1]. The decoder class Φ contains the true decoder φ*, the latent
+model class M_lat contains M*_lat, and the class L_lat contains every Γ_φ∘M for φ ∈ Φ and M ∈ M_lat, where
+Γ_φ(s′ | s) = P_{x∼ψ*(s)}(φ(x) = s′) is the mismatch function of [1]. The data are n independent trajectories of a
+fixed behaviour policy; μ_h is its occupancy over (x_h, a_h). By [1, Lemma C.1], C equals the corresponding
+concentrability of the latent MDP over the stochastic policies Γ_Φ∘Π_lat, so it does not grow with the observation
+space. D_H² = ∫(√p − √q)², so TV ≤ D_H.
+
+## Proofs
+
+**Occupancy-flow lemma.** Write d_h = d^π_h and let q̂_h be the occupancy of π̄ in M. The law of φ(x_{h+1}) under π
+is q_{h+1}(s′) = Σ_{x,a} d_h(x, a) [φ♯M*_obs,h(x, a)](s′), and q_{h+1}(s′, a′) = q_{h+1}(s′) π̄_{h+1}(a′ | s′). In M,
+q̂_{h+1}(s′) = Σ_{s,a} q̂_h(s, a) M_h(s, a)(s′), with the same π̄ on actions. Grouping x by φ(x) = s gives
+Σ_{x,a} d_h(x, a) M_h(φ(x), a) = Σ_{s,a} q_h(s, a) M_h(s, a), so by convexity of total variation
+
+  δ_{h+1} := TV(q_{h+1}, q̂_{h+1}) ≤ δ_h + e_h,  δ_1 ≤ e_init.
+
+The expected reward at step h under π is Σ_{x,a} d_h(x, a) r̄_h(x, a), where r̄_h(x, a) is the mean reward under
+φ♯M*_obs,h(x, a). Replacing r̄_h(x, a) by the mean reward r̂_h(φ(x), a) of M changes it by at most e_h, since the
+reward is a coordinate of the joint law. Then Σ_{s,a} q_h r̂_h and Σ_{s,a} q̂_h r̂_h differ by at most δ_h, since both
+are probability vectors and r̂_h ∈ [0, 1]. Summing over h gives |J(π) − J_M(π̄)| ≤ Σ_h (e_h + δ_h), and the recursion
+gives δ_h ≤ e_init + Σ_{k<h} e_k, hence the bound H (e_init + Σ_h e_h).
+
+**Theorem.** Write ε_h(π) = E_{d^π_h} TV(M̂_h(φ̂(x), a), φ̂♯M*_obs,h(x, a)), and include the initial law as step 0.
+For π̂ = π_M̂∘φ̂ the policy depends on x only through φ̂(x), so π̄ = π_M̂ and the lemma gives
+J_M̂(π_M̂) − J(π̂) ≤ H Σ_h ε_h(π̂). For π* = π*_lat∘φ*, the lemma gives a Markov latent policy π̄ with
+J(π*) − J_M̂(π̄) ≤ H Σ_h ε_h(π*), and J_M̂(π̄) ≤ J_M̂(π_M̂) since π_M̂ is optimal in M̂. Adding the two inequalities,
+
+  J(π*) − J(π̂) ≤ H Σ_h (ε_h(π*) + ε_h(π̂)).
+
+Both policies lie in Π_lat∘Φ, so for each of them TV ≤ D_H, Jensen and concentrability give
+ε_h(π) ≤ √(E_{d^π_h} Δ_h) ≤ √(C E_{μ_h} Δ_h(M̂, φ̂)), and Cauchy-Schwarz over h gives
+Σ_h √(C E_μ Δ_h) ≤ √(H C Σ_h E_μ Δ_h). The estimation step is [1, Lemma G.1] with the optimism term removed: the
+loss there is the debiased log likelihood plus an additive term proportional to γ⁻¹, the argument (a tangent
+sequence bound for the log likelihood [2, Lemma 24] and mismatch completeness) does not use that term, and data
+from a fixed behaviour policy are a special case of the adaptive data allowed there. It gives
+Σ_h E_{μ_h} Δ_h(M̂, φ̂) ≤ β/n with probability 1 − δ. Combining the three displays gives the theorem.
+
+## Scope
+
+- The statistical assumptions are those of [1]: realizable decoder and latent model, and mismatch completeness,
+  which is what makes the self-predictive error estimable across decoders. The data are exploratory in the sense of
+  concentrability over Π_lat∘Φ; the planner is exact in M̂ (a planner with error ε_plan adds ε_plan).
+- Reward-free self-prediction admits the collapsed decoder as an exact zero-error solution. In the bound the reward
+  is part of the predicted law, so a decoder that merges states of different reward has positive Δ on covered data.
+- The constants are not optimized; the result is a sample bound, not a computational one.
+
+## Simulations
+
+- `flow_lemma.py`: the occupancy-flow lemma computed exactly on 300 random decodable latent MDPs (2 to 5 latent
+  states, 1 to 3 observations per state, 2 or 3 actions, horizon 1 to 6), with random decoders (a random fraction of
+  observations mapped to a random latent state), random latent models and random stochastic observation policies.
+  It asserts the recursion δ_{h+1} ≤ δ_h + e_h and the value bound; the largest ratio of the value gap to the bound
+  is 0.865. With φ = φ* and the true latent model the errors vanish and the values agree exactly.
+
+## Lean
+
+`lean/OffSelfPred/Flow.lean` (Lean 4, Mathlib rev d875a8de) checks the algebra of the proof:
+
+- `delta_le`, `flow_total`: the recursion δ_{h+1} ≤ δ_h + e_h with δ_0 ≤ e_init gives Σ_{h<H} (e_h + δ_h) ≤
+  H (e_init + Σ_{h<H} e_h) for nonnegative errors.
+- `mean_le_sqrt_conc`: for a probability vector d ≤ C μ and f ≥ 0, Σ d f ≤ √(C Σ μ f²) (Jensen and concentrability).
+- `sum_sqrt_le`: Σ_{h<H} √a_h ≤ √(H Σ a_h).
+- `risk_bound`: the assembly into 2H √(H C Σ_h Δ_h).
+- `flow_total_nonvacuous`, `mean_nonvacuous`: instances where the hypotheses hold with a positive error, the first
+  with equality in `flow_total` and the second with a strict inequality (1 against √2).
+
+`lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: the occupancy-flow lemma for distributions over observations and latent states (checked
+numerically), the estimation step of [1, Lemma G.1], and the coverability identity of [1, Lemma C.1].
+
+## References
+
+1. P. Amortila, D. J. Foster, N. Jiang, A. Krishnamurthy, Z. Mhammedi. Reinforcement learning under latent dynamics:
+   toward statistical and algorithmic modularity. NeurIPS 2024, arXiv:2410.17904.
+2. A. Agarwal, S. Kakade, A. Krishnamurthy, W. Sun. FLAMBE: structural complexity and representation learning of
+   low rank MDPs. NeurIPS 2020.
