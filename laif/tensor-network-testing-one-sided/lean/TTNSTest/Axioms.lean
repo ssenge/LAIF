@@ -2,6 +2,7 @@ import TTNSTest.Words
 import TTNSTest.WellCond
 import TTNSTest.ChainSplit
 import TTNSTest.ChainScalars
+import TTNSTest.ChainEdge
 
 #print axioms TTNSTest.tangent_le
 #print axioms TTNSTest.T_le
@@ -39,3 +40,14 @@ import TTNSTest.ChainScalars
 #print axioms TTNSTest.rejection_sum
 #print axioms TTNSTest.rejection_sum_sat
 #print axioms TTNSTest.power_mean
+#print axioms TTNSTest.block_const
+#print axioms TTNSTest.block_const_content
+#print axioms TTNSTest.log_four_lt
+#print axioms TTNSTest.poisson_const
+#print axioms TTNSTest.poisson_const_content
+#print axioms TTNSTest.exp_neg_three_lt
+#print axioms TTNSTest.distinct_const
+#print axioms TTNSTest.distinct_const_sat
+#print axioms TTNSTest.perm_tail
+#print axioms TTNSTest.perm_tail_sat
+#print axioms TTNSTest.perm_tail_content

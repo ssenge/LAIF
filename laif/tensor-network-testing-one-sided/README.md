@@ -126,9 +126,16 @@ Here a one-sided test must accept every matrix product state of bond dimension a
 - `power_mean`: (Σ_i z_i)^r/|s|^(r−1) ≤ Σ_i z_i^r for z ≥ 0 and r ≥ 1 (the Hölder step).
 - `final_const`: 1/8 + 2 exp(−2.27) < 1/3. Content: `final_const_content` shows the same inequality fails with 2 in place of 2.27.
 
+`lean/TTNSTest/ChainEdge.lean` (constants of the second single-edge argument in step (iv) of Theorem 4, for L ≥ (r + 1)(1 + ln(12(r + 1)))):
+
+- `block_const`: (r + 1) e^(1 − L/(r + 1)) ≤ 1/12. Content: `block_const_content` shows that it fails for r = 1, L = 2.
+- `poisson_const`: (r + 1) e^(−4L)(4eL/L)^L ≤ 1/12, using `log_four_lt` (ln 4 < 2). Content: `poisson_const_content` shows that it fails for L = 0.
+- `distinct_const`: for r ≥ 2 and D ≥ e²r², e^(−e²r²/4) + e^(−D) ≤ 1/6, using `exp_neg_three_lt` (e^(−3) < 1/12). Non-vacuity: `distinct_const_sat` checks the hypothesis for r = 2, D = 30.
+- `perm_tail`: for r ≥ 1 and D ≥ e²r², r^(2D)/D! ≤ e^(−D). Non-vacuity: `perm_tail_sat` checks the hypothesis for r = 1, D = 8, and `perm_tail_content` shows that the conclusion fails for r = 2, D = 1.
+
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: for Theorem 4, the acceptance identity, the distance bound, the block and Poisson estimates, the probability steps around the splitting step and the numerical constants of the second single-edge argument in step (iv), which `sim/poly_T0.py` checks; for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
+Not formalized: for Theorem 4, the acceptance identity, the distance bound, the block and Poisson estimates, the probability steps around the splitting step and the count of permutations by the Robinson-Schensted correspondence in step (iv); for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
 
 ## Simulations
 
