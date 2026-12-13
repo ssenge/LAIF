@@ -2,7 +2,7 @@
 
 2026-12-12
 
-Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). With the standard bit oracle the constant lies between 1 and 2. The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2. Theorem 5 adds an explicit worst-case bound for minimum finding with failure ε: at most 4.56·√(N ln(1/ε))·(1 + o(1)) comparison queries as ε → 0 with ln(1/ε)·(ln N)²/N → 0, and at least (½ − o(1))√(N ln(1/ε)).
+Search among N items with an unknown number k of marked items has to output a marked item with failure probability at most ε whenever k ≥ 1. Its quantum query complexity is Θ(√(N log(1/ε))) [1]. The best explicit algorithms use about 2.94√(N ln(1/ε)) queries [1, 2]. The lower bound of [1] has an unspecified constant; combined with the growth estimates of [7] for polynomials bounded at equally spaced points, the polynomial method [5] gives the constant 1/√2. This folder shows that the leading constant is exactly 1 with a phase oracle: every algorithm needs (1 − o(1))√(N ln(1/ε)) queries, with an explicit bound for every N, T and ε, and (1 + o(1))√(N ln(1/ε)) phase queries suffice for (ln N)² ≤ ln(1/ε) ≤ N/(8(ln N)⁴). The same constant holds for the standard bit oracle: every phase-oracle sequence of generalized amplitude-amplification iterates is matched, with the same failure probability on every input, by a standard-oracle algorithm with at most the same number of queries and one extra qubit (Theorem 6). The same Christoffel bound gives the ε-approximate degree of OR_N explicitly for every N and degree, up to a factor √N inside the exponent; its leading constant (1 + o(1))√(2N ln(1/ε)) also follows from [7]. For OR at small error the lower bound from approximate degree is therefore smaller by a factor √2 than the amplitude bound of Theorem 1, which is tight for phase oracles in the range of Theorem 2. Theorem 5 adds an explicit worst-case bound for minimum finding with failure ε: at most 4.56·√(N ln(1/ε))·(1 + o(1)) comparison queries as ε → 0 with ln(1/ε)·(ln N)²/N → 0, and at least (½ − o(1))√(N ln(1/ε)).
 
 ## Setting
 
@@ -20,7 +20,7 @@ Q_ε(N) is the least T for which such an algorithm exists. Write L = ln(1/ε).
 | Q_ε(N), lower bound, both models | Ω(√(N log(1/ε))) with an unspecified constant [1]; (1 − o(1))√(NL/2), implied by [5, 7] | **1/ε ≤ N(P_{T+2} − 1) < N e^{(T+2)²/(N−T−1)}** for every N, T ≤ N − 2, ε (Theorem 1), so Q_ε(N) ≥ (1 − o(1))√(NL) |
 | Q_ε(N), phase oracle, upper bound | about 2.94√(NL) [1, 2] | **(1 + O(1/ln N))√(NL)** for (ln N)² ≤ L ≤ N/(8(ln N)⁴) (Theorem 2) |
 | ε-approximate degree of OR_N | Θ(√(N log(1/ε))) [1]; (1 + o(1))√(2N log(1/ε)), implied by [5, 7], up to an absolute constant and a factor log N inside the exponent | **½ ln K_D ≤ ln(1/ε_D − 1) ≤ ½ ln(N K_D)** for the optimal error ε_D of degree D, so deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) (Theorem 4) |
-| Q_ε(N), standard oracle, upper bound | about 2.94√(NL) [1, 2] | **(2 + O(1/ln N))√(NL)** in the same range (Theorem 2) |
+| Q_ε(N), standard oracle, upper bound | about 2.94√(NL) [1, 2] | **(1 + O(1/ln N))√(NL)** in the same range (Theorems 2 and 6) |
 | Minimum finding with failure ε, worst-case queries | O(√(NL)) in expectation [9]; O(√N·L) in the worst case by repeating [8]; O(√(NL)) in the worst case with unspecified constants, implied by [10, 11] | **at most 4.56·√(NL)(1 + o(1))** on every input and every run, as L → ∞ with L(ln N)²/N → 0; at least (½ − o(1))√(NL), and (1 − o(1))√(NL) for algorithms with o(√(NL)) reference indices (Theorem 5) |
 
 Here P_n = ∏_{i=1}^{n} (N + i)/(N + 1 − i). The bound 2.94 is the constant 2.45 of [1], stated there for log base 2, in units of ln.
@@ -31,9 +31,9 @@ Here P_n = ∏_{i=1}^{n} (N + i)/(N + 1 − i). The bound 2.94 is the constant 2
 
 where K_d = Σ_{j=0}^{d} φ_j(0)² for the orthonormal polynomials φ_j of the uniform measure on {1, …, N}. Equivalently (T + 2)² > (N − T − 1)·ln(1/(Nε)). In particular, if L/ln N → ∞ and L/N → 0, then Q_ε(N) ≥ (1 − o(1))√(NL).
 
-**Theorem 2.** There are N₀ and C such that for N ≥ N₀ and (ln N)² ≤ L ≤ N/(8(ln N)⁴) there is a phase-oracle algorithm with failure at most ε on every input with k ≥ 1 and at most √(NL)(1 + C/ln N) queries. Each phase query costs two standard queries, so the standard oracle needs at most √(NL)(2 + 2C/ln N).
+**Theorem 2.** There are N₀ and C such that for N ≥ N₀ and (ln N)² ≤ L ≤ N/(8(ln N)⁴) there is a phase-oracle algorithm with failure at most ε on every input with k ≥ 1 and at most √(NL)(1 + C/ln N) queries. By Theorem 6 the same bound holds for the standard oracle.
 
-**Corollary 3.** In the range of Theorem 2, the phase-oracle query complexity is (1 + O(1/ln N))√(N ln(1/ε)). With the standard oracle, Q_ε(N)/√(N ln(1/ε)) lies between 1 − o(1) and 2 + o(1).
+**Corollary 3.** In the range of Theorem 2, the phase-oracle query complexity is (1 + O(1/ln N))√(N ln(1/ε)). By Theorem 6 the same holds for the standard oracle.
 
 **Theorem 4.** For 1 ≤ D ≤ N − 1 let ε_D be the least error max_x |p(x) − OR(x)| over real polynomials p of degree D on {0,1}^N. Then ε_D = 1/(1 + e^{G}), where G is the logarithm of max{q(0) : deg q ≤ D, |q(k)| ≤ 1 for k = 1, …, N}, and
 
@@ -54,6 +54,12 @@ The fixed-point search sequence of [4] also drives the failure to ε for every k
 queries on every input and in every run. For f = 1/2, c_f = π/(2√(2 ln 2)·(1 − 2^{−1/2})) ≈ 4.555; the least value is 4.554, near f = 0.51. Conversely, if L/ln N → ∞ and L/N → 0, every algorithm in this model makes at least (½ − o(1))√(NL) queries on some input, and at least (1 − o(1))√(NL) if it uses o(√(NL)) distinct reference indices; the algorithm above uses O((L + ln N) ln N) of them.
 
 For the lower bound take inputs with values in {0, 1}, and let x_i = 1 when T[i] = 0. An index of minimum value is then an index with x_i = 1 whenever k ≥ 1, so the algorithm solves search. Simulate it with the phase oracle of search: when a reference j appears for the first time, one controlled query reveals x_j, and if x_j = 1 the simulation stops and outputs j. Otherwise O_j is the phase oracle with β = π on the marked items, one query each. A T-query algorithm with r distinct references becomes a search algorithm with at most T + r queries and failure at most ε, and Theorem 1 gives T + r ≥ (1 − o(1))√(NL), with r ≤ T.
+
+**Generalized amplitude amplification with the standard oracle.** Let P = |s⟩⟨s| and let Π project onto the marked indices. A phase-oracle algorithm of generalized amplitude-amplification iterates prepares ψ = e^{iα_m P}·O_{β_m} ⋯ e^{iα_1 P}·O_{β_1}|s⟩ with m phase queries, O_β = I + (e^{iβ} − 1)Π; the algorithm of Theorem 2 has this form, up to global phases.
+
+**Theorem 6.** For every such ψ there is an algorithm with the standard oracle, one extra qubit and at most m standard queries whose failure probability equals ‖(I − Π)ψ‖² on every input. Each of its queries uses the extra qubit as target, between unitaries of the form (I − P) ⊗ I + P ⊗ K and unitaries on the extra qubit alone.
+
+The matching is global, not query by query: the standard-oracle algorithm prepares the pair (ψ ⊗ |0⟩ + ψ̄ ⊗ |1⟩)/√2, where ψ̄ comes from the conjugate phases −α_j, −β_j and has the same failure probability.
 
 ## Proof of Theorem 1
 
@@ -125,6 +131,37 @@ In both cases ln|b(x)| ≤ −s/2 + Err with Err = C(s·u*^{−1/2}·ln N + (s²
 
 **Queries.** With the crossing out of step 3, the number of queries depends only on n and ε, not on the input or the random choices. At depth j of the recursion the set has n_j ≤ f^j N + 1/(1 − f) items and the failure parameter is ε/2^j, so R_j ≤ (L + (j + 1) ln 2)/λ + 1. Since Σ_{a≤R} a^{−1/2} ≤ 2√R − 1 and |S ∖ Z| ≤ (1 − f)n, depth j costs at most (π/2)√((1 − f) n_j R_j) + 4R_j. Summing, Σ_j f^{j/2}√(L + (j + 1) ln 2 + λ) = √L/(1 − √f)·(1 + O(1/L)), and the remaining terms add O((L + ln N) ln N) over the O(ln N) levels and the final step 1. This gives the bound of Theorem 5. ∎
 
+## Proof of Theorem 6
+
+On an input with k marked items every state lies in the span of |u⟩ (uniform over the unmarked indices) and |t⟩ (uniform over the marked indices), tensored with the extra qubit, and |s⟩ = cos θ·|u⟩ + sin θ·|t⟩ with sin²θ = k/N; for k = 0 or k = N a formal |t⟩ or |u⟩ is added, and the identities below hold at every θ. With the extra qubit as target, one standard query is Π ⊗ X + (I − Π) ⊗ I. Conjugated by a unitary B on the extra qubit it becomes Q_R = (I − Π) ⊗ I + Π ⊗ R with R = BXB†, which covers every Hermitian unitary R other than ±I; Q_I costs no query. The free steps used are F_K = (I − P) ⊗ I + P ⊗ K with K unitary.
+
+Put w = e^{iθ}. A state is a 2 × 2 matrix M(w), with rows u, t and columns the basis of the extra qubit, whose entries are Laurent polynomials in w. With v = (1, −i)^T and v̄ = (1, i)^T,
+
+  P = I/2 + (vv^T·w² + v̄v̄^T·w^{−2})/4,  |s⟩ = (v·w + v̄·w^{−1})/2.
+
+Call M admissible of degree d (d odd) if M = Σ M_n w^n over odd n with |n| ≤ d and
+* (a) the Frobenius norm satisfies ‖M(w)‖ = 1 for |w| = 1, where ‖M(w)‖² = Σ tr(M_n†M_{n′}) w^{n′−n} is read as a Laurent polynomial;
+* (b) M_{−n} = Z M_n with Z = diag(1, −1);
+* (c) the second column of M_n is the complex conjugate of the first column of M_{−n};
+* (d) M_d = v·y^T for some vector y.
+
+The phase-oracle state ψ(w) satisfies ψ_{−n} = Z ψ_n, since P(1/w) = Z P(w) Z, and its coefficient of w^{2m+1} is a multiple of v. Hence the pair M = (ψ, ψ̄)/√2, where ψ̄ has the coefficients conj(ψ_{−n}), is admissible of degree 2m + 1, and its first row has squared norm (|ψ_u|² + |ψ̄_u|²)/2 = |ψ_u|², the failure probability of ψ.
+
+**Lemma.** If M is admissible of degree d ≥ 3, there are K and R as above such that Q_R F_K M is admissible of degree d − 2.
+
+*Proof.* Vectors of the form (p, p̄) form a real plane V, and every rotation or reflection of V extends to a complex 2 × 2 matrix that is unitary, maps V to V, and for a reflection is Hermitian. Write D = K − I, so F_K M = M + P·M·D^T.
+* The coefficient of w^{d+2} is (vv^T/4)·v·y^T·D^T = 0, since v^T v = 0.
+* The coefficient of w^d is v·(y + D(y/2 + z/4))^T with z^T = v^T M_{d−2}. It vanishes if K g = h for g = y/2 + z/4 and h = z/4 − y/2.
+* By (b), the coefficient of w^{2d−2} in ‖M(w)‖² equals 2 Re⟨y, z⟩, and by (a) it vanishes; so |g| = |h|.
+* By (b) and (c), the first row of every M_n has the form (p, p̄) and the second row the form (q, −q̄). So y, z, g and h lie in V, and a rotation K of V with K g = h exists. Since P(w) is real for |w| = 1 and K maps V to V, χ = F_K M again satisfies (a), (b) and (c), and it has degree at most d − 2.
+* Let a^T and b^T be the rows of χ_{d−2}. Then a and −i·b lie in V, and |a| = |b| by the coefficient of w^{2d−4} in ‖χ(w)‖². A reflection of V, or the identity, maps −i·b to −a; let R be the corresponding Hermitian unitary, so R b = −i·a. Then Q_R χ has rows a^T and −i·a^T at degree d − 2, which is (d), and (a) to (c) still hold. □
+
+Applying the lemma m times leaves an admissible state of degree 1, which by (b) and (d) is |s⟩·a_0^T with |a_0| = 1. If (K_j, R_j) comes from the j-th use of the lemma, then, since Q_R^{−1} = Q_R and F_K^{−1} = F_{K†},
+
+  M = F_{K_1†} Q_{R_1} F_{K_2†} Q_{R_2} ⋯ F_{K_m†} Q_{R_m} (|s⟩ ⊗ a_0)
+
+for every θ, an algorithm with at most m standard queries whose failure probability ‖(⟨u| ⊗ I)M‖² equals that of ψ at every θ, in particular at sin²θ = k/N for every k. □
+
 ## Numerical checks
 
 `sim/qsplp.py` solves the phase-oracle problem exactly as a linear program: minimize max_k |√(1 − k/N)·b(k)| over b of degree m with b(0) = 1, with the continuum condition imposed on a grid of spacing 1/8.
@@ -150,7 +187,7 @@ The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below 
 * `eval_zero_sq_le`, `or_degree_lower`: the same bound r(0)² ≤ N K_d δ², and (1 − ε)² ≤ N(P_{d+1} − 1)ε² for the approximation of OR (lower bound of Theorem 4).
 * `christoffel_8_2`, `search_lower_bound_content`, `or_degree_lower_content`: the Christoffel bound holds for N = 8, d = 2 with the exact constant K_2 = 109/56, and the conclusions exclude ε = 10⁻² (search) and ε = 1/10 (OR) there.
 
-Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn polynomial norms [6, (9.5.2)] and the Chu-Vandermonde sum, and is checked in exact arithmetic for N ≤ 16 (`sim/check_christoffel.py`). Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, and Theorem 2 (proved above).
+Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn polynomial norms [6, (9.5.2)] and the Chu-Vandermonde sum, and is checked in exact arithmetic for N ≤ 16 (`sim/check_christoffel.py`). Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, and Theorems 2, 5 and 6 (proved above).
 
 ## Files
 
@@ -161,6 +198,7 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 * `sim/equil.py`: the equilibrium measure, mass balance and potential −1/2.
 * `sim/construct2.py`: the explicit polynomial of the proof of Theorem 2, with its assertions.
 * `sim/kernel_offgrid.py`: the weighted kernel polynomial on the continuum.
+* `sim/standard_transfer.py`: Theorem 6. For random phase-oracle sequences it builds the conjugate pair, runs the layer reduction of the lemma in 80 or 120 digit arithmetic, asserts that every R is a Hermitian unitary and that every reduction step lowers the degree, and rebuilds the standard-oracle circuit; the failure probabilities agree to below 10⁻⁷⁰ on a grid of θ for m up to 48.
 * `sim/minfind.py`: Theorem 5. It asserts the tail bound (1 − f)^R against the exact hypergeometric product, evaluates the worst-case query count of the recursion (Q/√(NL) between 4.24 and 4.92 for N = 10⁶ to 10¹⁰ and L = 20 to 400), and runs the classical skeleton with a pessimistic model of exact search (a run with assumed count above the true count succeeds only at random); at N = 2000 and ε = 0.05 the observed failure rate is 0.006 in 4000 runs, and every run uses exactly the worst-case count.
 
 ## References
