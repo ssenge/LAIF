@@ -7,3 +7,8 @@
 'DinoTemp.psi_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DinoTemp.radial_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DinoTemp.root_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.spike_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.spike_q_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.no_collapse_of_lyapunov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.spike_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.lyapunov_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

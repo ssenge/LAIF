@@ -8,7 +8,9 @@ trained by cross-entropy to match the teacher, with a stop-gradient on the teach
 in [1]: a uniform output, and one prototype that takes all inputs. Sharpening counters the first and centering the
 second. With τ_s = 0.1 the teacher temperature in [1] is warmed up from 0.04 to 0.07, and higher values are
 reported as unstable. This folder gives the exact
-collapse boundary in a model where it can be computed, and a global analysis for two prototypes. Related critical
+collapse boundary in a model where it can be computed, a global analysis for two prototypes, and a hysteresis
+for five or more prototypes: above the linear boundary a head that starts near uniform collapses, while a head that
+was first trained at a lower teacher temperature keeps its prototypes apart. Related critical
 points appear in [2], from a zero crossing of the loss Hessian of a passive Gaussian mixture probe on an evolving
 encoder, and in [3], from a per-mode linear stability analysis of joint-embedding predictive training.
 
@@ -41,6 +43,25 @@ encoder, and in [3], from a per-mode linear stability analysis of joint-embeddin
   τ_t* = 0.0772 at τ_s = 0.1. A free linear head with K = 2 or K = 16 trained by the centred DINO loss on these frozen
   features (student and teacher inputs centred) leaves the uniform state at τ_t = 0.97 τ_t* and returns to it at
   τ_t = 1.03 τ_t*.
+- **Hysteresis for K ≥ 5.** For an isotropic cross-view moment R = ρI and Gaussian whitened views, the head flow with
+  an instantaneous teacher is the gradient flow Ẇ = (1/τ_s)∇Φ of
+
+  Φ(W) = ρ F_{τ_t}(W) − F_{τ_s}(W),  F_τ(W) = τ E log Σ_k exp(w_k·g/τ),  g ∼ N(0, I).
+
+  Its bifurcation at τ_t = ρτ_s is supercritical for K ≤ 4 and subcritical for K ≥ 5. Along the direction in which
+  one prototype leaves the other K − 1, the fourth-order coefficient of Φ is proportional to
+  (K − 1)(K² − 6K + 6)/K⁴, which is positive exactly for K ≥ 5. Hence for K ≥ 5 there are teacher temperatures
+  τ_t > ρτ_s at which the uniform state is locally stable and also non-uniform heads W₀ with Φ(W₀) > Φ(0) exist.
+  Since Φ does not decrease along the flow, no trajectory started from such a W₀ collapses: the boundary depends on
+  the history of τ_t. On the one-dimensional family "one prototype leaves", such heads exist from ρτ_s/τ_t = 0.990
+  (K = 8), 0.955 (K = 16), 0.905 (K = 64), 0.855 (K = 1024) and 0.830 (K = 65536), for ρ = 0.8. For a general R
+  with a simple top eigenvalue the heads with all rows along e₁ form an invariant set, on which the flow is the same
+  gradient flow with ρ = ρ₁.
+- **Hysteresis in training.** For Gaussian views with ρ = (0.8, 0.5, 0.3, 0.1), online SGD on the DINO loss from a
+  near-uniform start collapses at every τ_t from 1.02 to 1.3 times τ_s ρ₁. After 3000 steps at τ_t = 0.5 τ_s ρ₁ the
+  head stays non-uniform at 1.02 and 1.05 times τ_s ρ₁ for K = 16, and up to 1.1 times for K = 256. On the frozen
+  CIFAR-10 features the cold start collapses at every τ_t from 1.03 to 1.2 times τ_s ρ₁, and the warm start stays
+  non-uniform up to 1.06 times for K = 16 and at 1.2 times for K = 256.
 
 ## Setting
 
@@ -104,6 +125,29 @@ direction m has the extra term |m|²(1/τ_t − 1/τ_s) > 0. With c the mean tea
 matrix becomes R/τ_t − (I + mmᵀ)/τ_s, whose top generalized eigenvalue gives ρ̃₁. With centred student inputs the
 student term is I/τ_s and the boundary is ρ₁.
 
+**Gradient flow.** For R = ρI and Gaussian views, E[z | z′] = ρz′. With p_τ(x) = softmax(Wx/τ) the update of row k
+is (1/τ_s)(E[p_{τ_t,k}(z′) z] − E[p_{τ_s,k}(z) z]) = (1/τ_s)(ρ E[p_{τ_t,k}(g) g] − E[p_{τ_s,k}(g) g]), and
+∂F_τ/∂w_k = E[p_{τ,k}(g) g]. For a general R and rows w_k = v_k e₁, the outputs depend on z·e₁ and z′·e₁ only, and
+E[z | z′·e₁] = ρ₁(z′·e₁)e₁, so every row stays on the line through e₁ and the flow is the scalar problem with ρ₁.
+
+**Fourth-order coefficient.** The logits x = Wg are Gaussian with covariance C = WWᵀ, so F_τ(W) = τ f(C/τ²) with
+f(C) = E log Σ_k e^{x_k}. Write log Σ_k e^{x_k} = log K + Σ_n κ_n(x)/n!, with κ_n(x) the cumulants of x_I for an index
+I uniform on {1, …, K}. The odd terms have mean zero. For C1 = 0, E κ₂ = tr C/K and
+E κ₄ = (3/K)Σ_i C_ii² − (3/K²)((tr C)² + 2‖C‖_F²), so
+
+  f(C) = log K + tr C/(2K) + q(C)/8 + O(‖C‖³),  q(C) = (1/K)Σ_i C_ii² − ((tr C)² + 2‖C‖_F²)/K².
+
+Then Φ = const + a tr C/(2K) + b q(C)/8 + O(‖C‖³) with a = ρ/τ_t − 1/τ_s and b = ρ/τ_t³ − 1/τ_s³, and b > 0 near
+a = 0 for τ_t < τ_s. For C = vvᵀ with v the centred spike e₁ − 1/K, q(vvᵀ) = (1/K)Σ_i v_i⁴ − 3|v|⁴/K² = (K − 1)(K² − 6K + 6)/K⁴,
+which is positive iff K ≥ 5. At a = 0 the spike family therefore
+has Φ > Φ(0) for small amplitude, and by continuity in τ_t the same holds for ρτ_s/τ_t in an interval (c_K, 1). For
+K ≤ 4 a numerical maximization of q(C)/(tr C)² over centred positive semidefinite C gives −1/2, −1/9 and −1/24 for
+K = 2, 3, 4 (all directions supercritical), and for K = 5, 6 the maximum 1/100 and 1/30 sits at the spike.
+
+**No collapse from above.** Φ is real-analytic, does not decrease along the flow, and tends to −∞ as ‖PW‖ → ∞ for
+ρ < 1 (F_τ(W) grows like E max_k w_k·g, and ρ < 1). A trajectory with Φ(W₀) > Φ(0) is therefore bounded, stays out
+of the uniform set, and converges to a critical point with Φ > Φ(0) by the Łojasiewicz inequality.
+
 ## Scope
 
 - The analysis is for a linear head on features held fixed. In [1] the head is a weight-normalized layer behind an
@@ -117,7 +161,9 @@ student term is I/τ_s and the boundary is ρ₁.
   governed by the eigenvalues of C itself and in general differs from the formula with the symmetrized moment.
 - The threshold for any K and the centering statement are linear (local) results; the threshold itself needs only
   second moments, which is why it holds on the non-Gaussian real features. The global statements need Gaussian views
-  and K = 2. With an EMA teacher the global convergence is not covered; local stability is.
+  and K = 2. The hysteresis statement needs Gaussian views and an isotropic R for an open set of starts; for a
+  general R it covers starts with all rows along e₁, and the training runs cover generic starts. The onset values
+  c_K are computed on the one-dimensional spike family, so they bound the hysteresis window from one side only. With an EMA teacher the global convergence is not covered; local stability is.
 
 ## Simulations
 
@@ -130,6 +176,11 @@ student term is I/τ_s and the boundary is ρ₁.
   a free linear head with a centred teacher trained by SGD for τ_t from 0.5 to 1.3 times τ_s ρ₁ (two seeds each). It
   asserts growth below the boundary and decay above it. Set `CIFAR_DIR` to the folder that holds
   `cifar-10-batches-py`.
+- `spike.py`: Φ − Φ(0) on the spike family by quadrature, the smallest ρτ_s/τ_t (grid 0.005) at which it is
+  positive, for K from 2 to 65536; asserts that it is never positive below the threshold for K ≤ 4.
+- `hysteresis.py`, `hysteresis_real.py`: cold and warm starts of online SGD on the DINO loss (batch 4096 Gaussian
+  samples, or 512 view pairs of the frozen features, 6000 steps at the target τ_t), with asserts on collapse of the
+  cold start and survival of the warm start.
 
 ## Lean
 
@@ -147,13 +198,23 @@ two-prototype analysis:
   the radial drift is strictly negative for q = ρ = 1/2, κ = 3/2, ψ(κb) = 3/4, ψ(b) = 1/2; and
   g(b) = b/(1 + b) with κ = 2 has a strictly decreasing ratio and the root b = 1/2 at ρ = 2/3.
 
+`lean/DinoTemp/Hysteresis.lean` checks the algebra of the hysteresis statement:
+
+- `spike_q`: along the spike, (1/K)Σv_i⁴ − 3|v|⁴/K² = (K − 1)(K² − 6K + 6)/K⁴.
+- `spike_q_pos_iff`: for a natural number K ≥ 2 this is positive iff K ≥ 5.
+- `no_collapse_of_lyapunov`: a start strictly above the supremum of Φ on a set U never enters U along a trajectory on
+  which Φ does not decrease.
+- `spike_nonvacuous`, `lyapunov_nonvacuous`: K = 4 gives a negative and K = 8 a positive coefficient; a constant
+  trajectory satisfies the hypotheses of `no_collapse_of_lyapunov`.
+
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 Not formalized (Claim): the linearization, the congruence step and the Gaussian integration by parts; the
 monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
 the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
 the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability; the centering
-statement.
+statement; the gradient-flow identity, the cumulant expansion and its remainder, the boundedness and convergence of
+the flow, and the values c_K.
 
 ## References
 
