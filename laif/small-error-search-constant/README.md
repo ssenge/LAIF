@@ -22,6 +22,7 @@ Q_ε(N) is the least T for which such an algorithm exists. Write L = ln(1/ε).
 | ε-approximate degree of OR_N | Θ(√(N log(1/ε))) [1]; (1 + o(1))√(2N log(1/ε)), implied by [5, 7], up to an absolute constant and a factor log N inside the exponent | **½ ln K_D ≤ ln(1/ε_D − 1) ≤ ½ ln(N K_D)** for the optimal error ε_D of degree D, so deg_ε(OR_N) = (1 + o(1))√(2N ln(1/ε)) (Theorem 4) |
 | Q_ε(N), standard oracle, upper bound | about 2.94√(NL) [1, 2] | **(1 + O(1/ln N))√(NL)** in the same range (Theorems 2 and 6) |
 | Minimum finding with failure ε, worst-case queries | O(√(NL)) in expectation [9]; O(√N·L) in the worst case by repeating [8]; O(√(NL)) in the worst case with unspecified constants, implied by [10, 11] | **at most 1.26·√(NL)(1 + o(1))** on every input and every run, as L → ∞ with L/N → 0; every algorithm needs at least (1 − o(1))√(NL) on some input in some run (Theorem 5) |
+| Phase sequences e^{iα P}, e^{iβ Π} of two projectors given by controlled NOTs, calls per phase | 2 on each side [3] | **1 on each side**, for inputs in the range of P, prepared as the pair (V₊ψ ⊗ \|0⟩ + V₋ψ ⊗ \|1⟩)/√2 (Theorem 7) |
 
 Here P_n = ∏_{i=1}^{n} (N + i)/(N + 1 − i). The bound 2.94 is the constant 2.45 of [1], stated there for log base 2, in units of ln.
 
@@ -60,6 +61,18 @@ For the lower bound take inputs with values in {0, 1}. Let W be the set of indic
 **Theorem 6.** For every such ψ there is an algorithm with the standard oracle, one extra qubit and at most m standard queries whose failure probability equals ‖(I − Π)ψ‖² on every input. Each of its queries uses the extra qubit as target, between unitaries of the form (I − P) ⊗ I + P ⊗ K and unitaries on the extra qubit alone.
 
 The matching is global, not query by query: the standard-oracle algorithm prepares the pair (ψ ⊗ |0⟩ + ψ̄ ⊗ |1⟩)/√2, where ψ̄ comes from the conjugate phases −α_j, −β_j and has the same failure probability.
+
+**Two black-box projectors.** Let P and Π be projectors on a finite-dimensional Hilbert space H, available only through the controlled NOTs C_P NOT = P ⊗ X + (I − P) ⊗ I and C_Π NOT, or equivalently through controlled reflections, since a Hadamard gate on the target turns C_Π NOT into a controlled I − 2Π. For phases α_1, …, α_m and β_1, …, β_m put
+
+  V_± = e^{±iα_m P} e^{±iβ_m Π} ⋯ e^{±iα_1 P} e^{±iβ_1 Π}.
+
+**Theorem 7.** There are a unit vector a_0 ∈ C² and unitaries on one extra qubit, determined by the phases alone, such that a circuit with one extra qubit, at most m calls of C_Π NOT and at most m calls of C_P NOT maps ψ ⊗ a_0 to
+
+  (V₊ψ ⊗ |0⟩ + V₋ψ ⊗ |1⟩)/√2
+
+for every ψ in the range of P. Only this pair is prepared, not V₊ψ alone with the extra qubit restored. After a Hadamard gate on the extra qubit, its |0⟩ component is ½(V₊ + V₋)ψ.
+
+The usual implementation of e^{iφ(2Π − I)} takes two calls of C_Π NOT around a rotation of the extra qubit [3], and the pair above, prepared with the extra qubit in state |+⟩, is the state used for real polynomials in [3]; Theorem 7 prepares it with one call per phase on each side. With e^{iφ(2Π − I)} = e^{−iφ}e^{2iφΠ} the two conventions differ by a relative phase between the two components, which a phase gate on the extra qubit removes. Circuits of this shape, projector-controlled reflections alternating with rotations of one extra qubit, are used in [13] for complex polynomials of block-encoded matrices; Theorem 7 shows that they reproduce every phase sequence of [3] exactly, in the pair form above. For P = |s⟩⟨s| and Π the marked indices, Theorem 7 contains Theorem 6, now with P also given as a black box; in particular every fixed-point sequence of generalized amplitude-amplification iterates with m phase pairs runs with m standard queries.
 
 ## Proof of Theorem 1
 
@@ -177,6 +190,12 @@ Applying the lemma m times leaves an admissible state of degree 1, which by (b) 
 
 for every θ, an algorithm with at most m standard queries whose failure probability ‖(⟨u| ⊗ I)M‖² equals that of ψ at every θ, in particular at sin²θ = k/N for every k. □
 
+## Proof of Theorem 7
+
+By Jordan's lemma, H is an orthogonal sum of subspaces invariant under P and Π, of dimension 1 or 2. On a 2-dimensional block both are rank one, and there is an orthonormal basis u, t of the block with Π = |t⟩⟨t| and P = |p⟩⟨p|, p = cos θ·u + sin θ·t, 0 < θ < π/2. A 1-dimensional block inside the range of P is spanned by a vector p with Πp = 0 or Πp = p, which is the same picture at θ = 0 or θ = π/2 after adding a formal second vector, as in the proof of Theorem 6. Since P is block diagonal, the range of P is the orthogonal sum of its intersections with the blocks, each spanned by one such vector p.
+
+On a block, the computation of the proof of Theorem 6 applies with |s⟩ replaced by p, and the pair (V₊p, V₋p)/√2 is the admissible matrix M of that proof, since V₋ has the conjugate phases and the basis u, t is real. In the lemma, the vectors g and h lie in the real plane V and have equal length, so besides a rotation there is also a reflection K of V with K g = h (the identity if g = h). Its extension is a Hermitian unitary, so F_K = (I − P) ⊗ I + P ⊗ K is C_P NOT conjugated by a unitary on the extra qubit, one call, or no call if K = I. With this choice the lemma and the closing formula hold word for word. The resulting K_j, R_j and a_0 depend only on the phases, not on θ, so one circuit acts correctly on every block at once, and by linearity on every ψ in the range of P. The gates are computed classically from the phases; this computation loses digits with growing m and is carried out in high precision. □
+
 ## Numerical checks
 
 `sim/qsplp.py` solves the phase-oracle problem exactly as a linear program: minimize max_k |√(1 − k/N)·b(k)| over b of degree m with b(0) = 1, with the continuum condition imposed on a grid of spacing 1/8.
@@ -214,6 +233,7 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 * `sim/construct2.py`: the explicit polynomial of the proof of Theorem 2, with its assertions.
 * `sim/kernel_offgrid.py`: the weighted kernel polynomial on the continuum.
 * `sim/standard_transfer.py`: Theorem 6. For random phase-oracle sequences it builds the conjugate pair, runs the layer reduction of the lemma in 80 or 120 digit arithmetic, asserts that every R is a Hermitian unitary and that every reduction step lowers the degree, and rebuilds the standard-oracle circuit; the failure probabilities agree to below 10⁻⁷⁰ on a grid of θ for m up to 48.
+* `sim/general_projectors.py` with `sim/bothrefl.py`: Theorem 7. For random complex projectors P and Π of different ranks, with and without common vectors, and a random ψ in the range of P, it builds the circuit with one Π-controlled and one P-controlled reflection of the extra qubit per phase pair and asserts that it maps ψ ⊗ a_0 to the pair, with at most m calls of each, for m = 1, 3, 6, 10.
 * `sim/descent.py`: Theorem 5. It checks the query count of the fixed-point search by simulating its two-dimensional sequence, checks the stage bound p_i against a Monte Carlo run of the descent, and evaluates the worst-case query count of the algorithm with optimized parameters (the table above).
 * `sim/descent_cert.py`: Theorem 5. For every entry of the table it recomputes the stage parameters and checks, in mpmath interval arithmetic, the condition on the length of each fixed-point search and p_i ≤ ε/2^{k+1} for each stage, with the Poisson tails bounded by a finite sum and a geometric remainder.
 
@@ -231,6 +251,7 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 [10] Y. Hamoudi. Quantum sub-Gaussian mean estimator. ESA 2021, LIPIcs 204, 50:1-50:17.
 [11] M. de Graaf, R. de Wolf. On quantum versions of the Yao principle. STACS 2002.
 [12] G. Brassard, P. Høyer, M. Mosca, A. Tapp. Quantum amplitude amplification and estimation. Contemp. Math. 305 (2002), arXiv:quant-ph/0005055.
+[13] C. Sünderhauf. Generalized quantum singular value transformation. arXiv:2312.00723.
 
 ## Use of AI
 
