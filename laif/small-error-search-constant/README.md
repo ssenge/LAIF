@@ -137,7 +137,7 @@ Choose J_m with p_m ≤ ε/2 and J_{m−k} with p_{m−k} ≤ ε/2^{k+1}. Then s
 
 **Queries.** For the last stage let s = ⌈3L/ln L⌉, u = ⌈(L + s ln 2 + ln 4)/(ln ln L − ln 2)⌉ and J_m = s + u. More than u failed repetitions have probability at most 2^{J_m}δ^u ≤ ε/4, and with at least s successes the Poisson term is at most (e√L/s)^s ≤ e^{−(3/2 − o(1))L} ≤ ε/4, so p_m ≤ ε/2. A repetition costs l_m + 1 queries with l_m = (ln(4 ln L)/4)·√(N/r)·(1 + o(1)), so the last stage costs J_m(l_m + 1) = (L/4)·√(N/r)·(1 + O(1/ln ln L)). Stage m − k needs J_{m−k} = O(L + k) repetitions at cost O(ln ln L·√(N/(rβ^k))) each, which sums over k ≥ 1 to O(L e^{−√L/2})·√(N/r). The comparisons of step 1 add O(m(L + m)) = O(√L ln N + ln² N/L). Step 2 costs at most Σ_{a<r}((π/4)√(N/a) + 3/2) + r ≤ (π/2)√(Nr) + O(L). With r = (L/(2π))(1 + O(1/L)), both main terms equal (√(2π)/4)·√(NL), and their sum is √(π/2)·√(NL). With two calls per phase the first term doubles, and r = ⌈L/π⌉ gives √π. ∎
 
-For finite parameters `sim/descent.py` optimizes r, β, δ and every J_i and evaluates the exact worst-case count, with the tail sums in logarithms:
+For finite parameters `sim/descent.py` optimizes r, β, δ and every J_i and evaluates the exact worst-case count; `sim/descent_cert.py` checks the length of every fixed-point search and the failure bound p_i of every stage of these parameters in interval arithmetic:
 
 | L | 20 | 50 | 100 | 400 | 1000 |
 |---|---|---|---|---|---|
@@ -215,6 +215,7 @@ Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn poly
 * `sim/kernel_offgrid.py`: the weighted kernel polynomial on the continuum.
 * `sim/standard_transfer.py`: Theorem 6. For random phase-oracle sequences it builds the conjugate pair, runs the layer reduction of the lemma in 80 or 120 digit arithmetic, asserts that every R is a Hermitian unitary and that every reduction step lowers the degree, and rebuilds the standard-oracle circuit; the failure probabilities agree to below 10⁻⁷⁰ on a grid of θ for m up to 48.
 * `sim/descent.py`: Theorem 5. It checks the query count of the fixed-point search by simulating its two-dimensional sequence, checks the stage bound p_i against a Monte Carlo run of the descent, and evaluates the worst-case query count of the algorithm with optimized parameters (the table above).
+* `sim/descent_cert.py`: Theorem 5. For every entry of the table it recomputes the stage parameters and checks, in mpmath interval arithmetic, the condition on the length of each fixed-point search and p_i ≤ ε/2^{k+1} for each stage, with the Poisson tails bounded by a finite sum and a geometric remainder.
 
 ## References
 
