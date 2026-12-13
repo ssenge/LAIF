@@ -1,0 +1,8 @@
+'DinoTemp.mode_unstable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.ema_det_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.psi_scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.radial_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.threshold_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.psi_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.root_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
