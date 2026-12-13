@@ -6,17 +6,18 @@ Strings X, Y ∈ Σ^{≤n} are given by quantum oracles. A weight function w on 
 
 ## Result
 
-**Theorem 1 (Claim).** There is a quantum algorithm that, for every normalized weight function w, computes d = ed_w(X, Y) together with an optimal alignment, using Õ(√n + √(nd)) quantum queries and Õ(√n + √(nd) + d³) time. It succeeds with high probability. Given a threshold k, it stops within the budget for d = k when d > k.
+**Theorem 1 (Claim).** There is a quantum algorithm that, for every normalized weight function w, computes d = ed_w(X, Y) together with an optimal alignment, using Õ(√n + √(nd)) quantum queries and Õ(√n + √(nd) + d³) time. If all weights are integers at most W, the time is Õ(√n + √(nd) + min{W d², d^{2.5}}). It succeeds with high probability. Given a threshold k, it stops within the budget for d = k when d > k.
 
 The time model is that of [1]: quantum subroutines on O(log n) qubits, classical random-access memory, no QRAM. The weight oracle is part of the input and costs no queries.
 
 | | Previous best bound | This folder |
 |---|---|---|
 | Quantum queries, normalized weights | O(n) (reading the input); no quantum bound known to us | Õ(√n + √(nd)), tight up to polylogarithmic factors |
-| Quantum time, normalized weights | Õ(n + √(nd³)) classical [2]; Õ(n + Wd²) for integer weights at most W, classical [4]; O(n + d²) for integer metric weights, classical [5] | Õ(√n + √(nd) + d³) |
+| Quantum time, normalized weights | Õ(n + √(nd³)) classical [2]; O(n + d²) for integer metric weights, classical [5] | Õ(√n + √(nd) + d³) |
+| Quantum time, integer weights at most W | Õ(n + min{Wd², d^{2.5}}) classical [4] | Õ(√n + √(nd) + min{W d², d^{2.5}}) |
 | Quantum, unit weights | Õ(√n + √(nd)) queries, Õ(√(nd) + d²) time [1] | (special case) |
 
-The query bound matches the lower bound Ω(√(nd)) of the unit-weight case, which already counts the ones in a binary string [1]. Any classical algorithm needs Ω(n) queries already for d = 1. Up to polylogarithmic factors, the time is sublinear for d ≤ n^{1/3} and equals Õ(√n + √(nd)) for d ≤ n^{1/5}.
+The query bound matches the lower bound Ω(√(nd)) of the unit-weight case, which already counts the ones in a binary string [1]. Any classical algorithm needs Ω(n) queries already for d = 1. Up to polylogarithmic factors, the time is sublinear for d ≤ n^{1/3} and equals Õ(√n + √(nd)) for d ≤ n^{1/5}. For integer weights bounded by a constant, the time is Õ(√n + √(nd) + d²), the bound of the unit-weight case [1].
 
 ## How it works
 
@@ -36,12 +37,15 @@ Between the two common points, both A and A′ are least-weight paths, so exchan
 
 **Lemma 3 (fixed ends).** Let lo ≤ hi be the range of allowed starts and elo ≤ ehi the range of allowed ends. Add a fresh symbol # with w(#, c) = 1 for every c ∈ Σ and deletion cost 1, and set X″ = #^{hi−lo} X(i..j] #^{ehi−elo} and Y″ = Y(lo..ehi]. A pad block can absorb t ≤ hi − lo characters of Y at cost exactly hi − lo and never at less; absorbing more costs at least hi − lo plus the excess e. Hence ed_w(X″, Y″) ≤ (hi − lo) + (ehi − elo) + k ≤ 5k. Moreover, the part of an optimal alignment of X″ onto Y″ that aligns X(i..j] satisfies the counting in the proof of Lemma 2: the excess e is added to the start offset and taken off the weight, which gives 2k + e + 2k + 2(k − e) + 1 ≤ 6k + 1 on the left and the same bound on the right, so Lemma 2 applies to it in both directions.
 
-The local strings have LZ77 factorizations of O(k log² n) phrases [1]. The local instance (X″, Y″) is solved with the dynamic algorithm of [3, Theorem B.18] (trade-off parameter 1, threshold 5k). It starts from a one-character string and builds X″ by one copy-paste per LZ77 phrase, or O(log n) copy-pastes for a self-overlapping phrase, in Õ(k²) time each. It is then queried with the O(k) edits of an optimal unweighted alignment of X″ onto Y″. That alignment comes from the compressed diagonal-transition algorithm used in [1] in Õ(k²) time. The query returns an optimal weighted alignment in Õ(k²) time, so a local instance costs Õ(k³) time and no queries. Testing a candidate anchor uses three such instances. In the cost accounting of [1], the time per level grows as the cube of the threshold instead of the square; the argument goes through with the factor r⁹ of the time budget replaced by r¹³, because d₁³ + d₂³ ≤ (d₁ + d₂)³ and the geometric sums change only in their constants. In the base case |X| = 1, the answer is the least of the deletion of X[1] and the substitution or match of X[1] with one character of Y, plus the insertion of all other characters of Y; it reads the |Y| + 1 ≤ 3d characters of Y, since ed_w(X, Y) ≥ ed(X, Y) ≥ max(1, |Y| − 1). If X is empty, the answer is the total insertion cost of Y, with |Y| ≤ d queries.
+The local strings have LZ77 factorizations of O(k log² n) phrases [1]. The local instance (X″, Y″) is solved with the dynamic algorithm of [3, Theorem B.18] (trade-off parameter 1, threshold 5k). It starts from a one-character string and builds X″ by one copy-paste per LZ77 phrase, or O(log n) copy-pastes for a self-overlapping phrase, in Õ(k²) time each. It is then queried with the O(k) edits of an optimal unweighted alignment of X″ onto Y″. That alignment comes from the compressed diagonal-transition algorithm used in [1] in Õ(k²) time. The query returns an optimal weighted alignment in Õ(k²) time, so a local instance costs Õ(k³) time and no queries. Testing a candidate anchor uses three such instances. For integer weights at most W, the local instance is solved instead with the algorithm of [4, Theorem 7.6], which takes O(min{K² W log² n, K^{2.5} log³ n}) time plus O(K² log n) operations of the PILLAR interface (longest common prefix and suffix of two fragments, character access, length) on X″ and Y″, where K = ed_w(X″, Y″) ≤ 5k; it is stopped once the time bound for K = 5k is exceeded. The pads keep the weights integral. PILLAR access to X″ and Y″ comes from the dynamic structure of [3, Lemma B.16] over the string X″ · Y″, which is built from a one-character string by Õ(k) copy-pastes along the LZ77 phrases (O(log n) for a self-overlapping phrase), at O(log n (log log n)^{O(1)}) time per block edit and per operation. A local instance then costs Õ(k + min{W k², k^{2.5}}) time. Two copies of the whole algorithm, one for each term of the minimum, run side by side, and the first answer is taken.
+
+In the cost accounting of [1], the time per level grows as the cube (or W times the square, or the power 2.5) of the threshold instead of the square; the argument goes through with the factor r⁹ of the time budget replaced by r¹³, because d₁^p + d₂^p ≤ (d₁ + d₂)^p for p ≥ 1 and the geometric sums change only in their constants. In the base case |X| = 1, the answer is the least of the deletion of X[1] and the substitution or match of X[1] with one character of Y, plus the insertion of all other characters of Y; it reads the |Y| + 1 ≤ 3d characters of Y, since ed_w(X, Y) ≥ ed(X, Y) ≥ max(1, |Y| − 1). If X is empty, the answer is the total insertion cost of Y, with |Y| ≤ d queries.
 
 ## Assuming
 
 - The quantum LZ77 factorization ([1], Theorem 1.2), the compression lemma ([1], Lemma 4.5), the LZ77 size bounds ([1], Fact 2.3), the compressed diagonal-transition algorithm ([1], Theorem 3.1) and the token scheduling of the recursion ([1], Section 4.1).
-- The dynamic bounded weighted edit distance algorithm with block edits ([3], Theorem B.18), initialized with a one-character string.
+- The dynamic bounded weighted edit distance algorithm with block edits ([3], Theorem B.18) and the dynamic PILLAR structure ([3], Lemma B.16), initialized with a one-character string.
+- The PILLAR algorithm for integer weights ([4], Theorem 7.6).
 
 ## Checks
 
@@ -54,7 +58,7 @@ Not formalized: Theorem 1 and Lemmas 2 and 3 are written proofs (Claim).
 1. D. Gibney, C. Jin, T. Kociumaka, S. V. Thankachan. Near-optimal quantum algorithms for bounded edit distance and Lempel-Ziv factorization. SODA 2024, 3302-3332. arXiv:2311.01793.
 2. A. Cassis, T. Kociumaka, P. Wellnitz. Optimal algorithms for bounded weighted edit distance. FOCS 2023, 2177-2187.
 3. I. Boneh, E. Gorbachev, T. Kociumaka. Bounded weighted edit distance: dynamic algorithms and matching lower bounds. ESA 2025. arXiv:2507.02548.
-4. E. Gorbachev, T. Kociumaka. Bounded edit distance: optimal static and dynamic algorithms for small integer weights. STOC 2025, 2157-2166.
+4. E. Gorbachev, T. Kociumaka. Bounded edit distance: optimal static and dynamic algorithms for small integer weights. STOC 2025, 2157-2166. arXiv:2404.06401.
 5. J. Wang. Bounded weighted edit distance with metric costs. arXiv:2611.13984.
 
 ## Use of AI
