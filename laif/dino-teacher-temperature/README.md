@@ -68,6 +68,19 @@ from a constraint on the teacher distribution in [5].
   has one or two prototypes split off from the rest. The condition Φ(W₀) > Φ(0) is sufficient, not necessary: the
   split branch stays locally stable somewhat beyond the value c_K (for K = 16 at 1.05 > 1/0.955), up to the fold
   where it meets its saddle branch.
+- **EMA teacher, any K.** For exchangeable views with E z = 0, the linearization of the head flow with an
+  instantaneous teacher at any equilibrium W* is a symmetric matrix H on the centred heads. With an EMA teacher of
+  any rate η > 0, the linearization at (W*, W*) has exactly as many eigenvalues with positive real part as H has
+  positive eigenvalues, no eigenvalue on the imaginary axis away from 0, and a semisimple zero eigenvalue exactly on
+  ker H. So the EMA rate changes the stability of no equilibrium. For R = ρI and Gaussian views H = (1/τ_s)∇²Φ, so
+  every local maximum of Φ that is nondegenerate up to rotations of the feature space stays locally stable. For
+  K ≥ 5 and ρτ_s/τ_t in (c_K, 1) the maximum of Φ is attained at a non-uniform head (Φ is coercive on centred heads);
+  if it is nondegenerate in this sense, a stable uniform state and a stable non-uniform head coexist for every EMA
+  rate. In the
+  Gaussian runs with EMA momentum 0.99 the windows match those of the instantaneous teacher: the cold start decays at
+  each of 1.02, 1.05, 1.1 and 1.2 times τ_s ρ₁, and the warm start stays non-uniform at 1.02 and 1.05 times for
+  K = 16 and up to 1.1 times for K = 256. With momentum 0.998 the head moves more slowly: for K = 16 the warm start
+  at 1.2 times τ_s ρ₁ is still non-uniform after 8000 steps and has decayed to the uniform state after 40000.
 
 ## Setting
 
@@ -125,6 +138,24 @@ above. On the axis e₁ the linearization at r* is
 since r* is a down-crossing of ρ₁A − B its determinant η(2/τ_s)(B′ − ρ₁A′) is positive. In a transverse direction
 with eigenvalue ρ_i of R the determinant is η(2/τ_s)(ρ₁ − ρ_i)A(r*)/r* > 0. So r* e₁ is locally stable for every η.
 
+**EMA teacher, any K.** Let W* be an equilibrium; the EMA flow has the equilibria (W*, W*). On centred heads U, V
+put A_s[U, V] = τ_s⁻² E[(Uz)ᵀ J_s (Vz)] and A_t[U, V] = (τ_s τ_t)⁻¹ E[(Uz)ᵀ J_t (Vz′)], with J = diag p − ppᵀ at the
+student output p_s(W*z) and the teacher output p_t(W*z′). The form A_s is positive definite on centred heads (Σ ≻ 0
+and p_s > 0), and A_t is symmetric because (z, z′) and (z′, z) have the same law. With E z′ = 0 the centring term c
+vanishes identically. The instantaneous flow has the Jacobian H = A_t − A_s. With an EMA teacher the perturbations
+(x, y) of (W, W̄) obey x′ = −A_s x + A_t y, y′ = η(x − y); eliminating x = y + y′/η gives the damped system
+
+  y″ + C y′ + K y = 0,  C = ηI + A_s ≻ 0,  K = −ηH.
+
+For an eigenpair (λ, y), with m = |y|², c = y*Cy > 0 and k = y*Ky real, m λ² + c λ + k = 0. On the imaginary axis
+the imaginary part gives ωc = 0, so ω = 0. A zero eigenvalue needs Ky = 0, and a Jordan chain Ky₁ = −Cy₀ would give
+0 = y₀*Ky₁ = −y₀*Cy₀ < 0. For nonsingular K, deform C to μI along (1 − s)C + sμI: the matrix stays positive
+definite, no root crosses the imaginary axis and none escapes, and at s = 1 the system splits along the eigenvectors
+of K into λ² + μλ + κ = 0, which has a root with positive real part exactly when κ < 0. A singular K is reduced to
+this case by the perturbation K + εΠ, Π the projection on ker K, which moves the semisimple zero eigenvalues into
+the left half-plane. For R = ρI and Gaussian views, H = (1/τ_s)∇²Φ, and the kernel contains the tangent space of the
+rotation orbit W ↦ WQ.
+
 **Centering.** With z = m + ξ, Cov ξ = I and E ξ′ξᵀ = R, the second moments are I + mmᵀ and R + mmᵀ. Without
 centering the linearization is Ẇ = (1/(K τ_s)) P W ((R + mmᵀ)/τ_t − (I + mmᵀ)/τ_s), whose quadratic form in the
 direction m has the extra term |m|²(1/τ_t − 1/τ_s) > 0. With c the mean teacher logit, the teacher sees W̄ξ′, and the
@@ -171,7 +202,9 @@ Its ω-limit set is a nonempty compact set of critical points with Φ ≥ Φ(W�
   and K = 2. The hysteresis statement needs Gaussian views and an isotropic R for an open set of starts; for a
   general R it covers starts with all rows along e₁, and the training runs cover generic starts. The onset values
   c_K are computed on the one-dimensional spike family, so they bound the hysteresis window from one side only. The
-  gradient-flow structure needs an instantaneous teacher; with an EMA teacher the hysteresis is not covered. With an EMA teacher the global convergence is not covered; local stability is.
+  gradient-flow structure and the no-collapse statement need an instantaneous teacher. With an EMA teacher the
+  stability of each equilibrium is covered for every rate, not the basins of attraction and not the global
+  convergence; the EMA statement for any K needs zero-mean features.
 
 ## Simulations
 
@@ -189,6 +222,10 @@ Its ω-limit set is a nonempty compact set of critical points with Φ ≥ Φ(W�
 - `hysteresis.py`, `hysteresis_real.py`: cold and warm starts of online SGD on the DINO loss (batch 4096 Gaussian
   samples, or 512 view pairs of the frozen features, 6000 steps at the target τ_t), with asserts on collapse of the
   cold start and survival of the warm start.
+- `hysteresis_ema.py`: the same Gaussian runs with an EMA teacher, momentum 0.99 and 0.998 per step (8000 steps at
+  the target τ_t, 14000 for the cold start, warm phase 6000 steps), with asserts on decay of the cold start and
+  survival of the warm start, and (with `SLOW=1`) the decay of the slow warm head over 40000 steps; and
+  the eigenvalue count of y″ + Cy′ + Ky = 0 against the negative eigenvalues of K on 300 random instances (n = 6).
 
 ## Lean
 
@@ -220,7 +257,7 @@ two-prototype analysis:
 Not formalized (Claim): the linearization, the congruence step and the Gaussian integration by parts; the
 monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
 the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
-the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability; the centering
+the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability for K = 2 and the eigenvalue count of the EMA linearization for any K; the centering
 statement; the gradient-flow identity, the cumulant expansion and its remainder, the boundedness and convergence of
 the flow, and the values c_K.
 
