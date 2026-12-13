@@ -6,9 +6,9 @@ A set function f: 2^[n] → [−1, 1] is submodular if f(S) + f(T) ≥ f(S ∪ T
 
 | # | Result | Status |
 |---|---|---|
-| 1 | Every quantum algorithm for ε-minimizers needs Ω(√N) queries, N = min{n, 1/(4ε)}. Classical algorithms need Ω(N) queries on the same instances | Claim, instances checked by script |
+| 1 | Every quantum algorithm for ε-minimizers needs Ω(√N) queries, N = Θ(min{n, 1/ε}). Classical algorithms need Ω(N) queries on the same instances | Claim, instances checked by script |
 | 2 | If the minimizer has at most one element, an exact minimizer takes Θ(√n) quantum queries against Θ(n) classical queries | Claim |
-| 3 | Modular f: O(log(n/ε)) quantum queries suffice, while classical algorithms need Ω(n/log n) queries at ε = 1/8 | Claim, algorithm checked by exact simulation |
+| 3 | Modular f with real weights: O(log(n/ε)) quantum queries suffice, while classical algorithms need Ω(n/log n) queries at ε = 1/16 | Claim, algorithm checked by exact simulation |
 
 ## Model
 
@@ -30,22 +30,22 @@ The value f(S) depends only on |S ∩ B| and, when S ∩ B = {i} is a single ele
 
 Under the promise that some minimizer has at most one element, an exact minimizer takes Θ(√n) quantum queries and Θ(n) classical queries.
 
-*Proof.* Upper bounds: the minimum of f over ∅ and the n singletons is min f, and minimum finding [4] takes O(√n) quantum queries. Lower bounds: the instance of Theorem 1 with N = n has the minimizer {i*}, and an exact minimizer is an ε-minimizer for ε < 1/(2n). ∎
+*Proof.* Upper bounds: the minimum of f over ∅ and the n singletons is min f, and minimum finding [4] takes O(√n) quantum queries. Lower bounds: the instance of Theorem 1 with N the largest power of 2 with N ≤ n has the minimizer {i*}, and an exact minimizer is an ε-minimizer for ε < 1/(2n). ∎
 
 ## Theorem 3 (modular functions)
 
-Let f(S) = c + Σ_{i∈S} w_i. Set ℓ = ⌈4/ε⌉ + 1, M = 2^m with m = ⌈log₂(32nℓ/ε)⌉, and let b ≥ m + 2. Then 4m + 4 quantum queries find an ε-minimizer with probability at least 3/4. Every randomized classical algorithm makes at least ((1 − H(1/8))n − log₂(3/2))/log₂(2n + 1) ≥ 0.45 n/log₂(2n + 1) − 1 queries at ε = 1/8, where H is the binary entropy.
+Let f(S) = c + Σ_{i∈S} w_i. Set ℓ = ⌈4/ε⌉ + 1, M = 2^m with m = ⌈log₂(32nℓ/ε)⌉. Then 4m + 4 quantum queries find an ε-minimizer with probability at least 3/4. Every randomized classical algorithm makes at least ((1 − H(1/8))n − log₂(3/2))/log₂(2n + 1) ≥ 0.45 n/log₂(2n + 1) − 1 queries at ε = 1/16, where H is the binary entropy.
 
-*Algorithm.* This is the gradient algorithm of [3] for the linear function S ↦ f(S) − c.
+*Algorithm.* This is the gradient algorithm of [3] for the linear function S ↦ f(S) − c. For weights ±1/n it is the quantum version of coin weighing, where one query suffices [7].
 
 1. Query c = f(∅). Let h(S) = f(S) − c = Σ_{i∈S} w_i.
-2. For each i, prepare an m-qubit register z_i in uniform superposition over {0, ..., M − 1}. For j = 0, ..., m − 1 let S_j = {i : bit j of z_i is 1}. Compute h(S_j), multiply by the phase e^{2πi·2^j h(S_j)/8}, and uncompute (2 queries each). Since b ≥ m + 2, the phase is determined by the stored value. As Σ_j 2^j h(S_j) = Σ_i z_i w_i, the state becomes ⊗_i M^{−1/2} Σ_z e^{2πi z θ_i} |z⟩ with θ_i = w_i/8.
+2. For each i, prepare an m-qubit register z_i in uniform superposition over {0, ..., M − 1}. For j = 0, ..., m − 1 let S_j = {i : bit j of z_i is 1}. Compute h(S_j), multiply by the phase e^{2πi·2^j h(S_j)/8}, and uncompute (2 queries each). The stored value is exact, so the phase is a dyadic rotation. As Σ_j 2^j h(S_j) = Σ_i z_i w_i, the state becomes ⊗_i M^{−1/2} Σ_z e^{2πi z θ_i} |z⟩ with θ_i = w_i/8.
 3. Apply the inverse quantum Fourier transform to each register, measure, and read the outcome k_i as an estimate of θ_i in [−1/2, 1/2). Output S = {i : estimate < 0}.
 4. Run steps 1 to 3 twice and keep the output with the smaller value of f.
 
 *Analysis.* The excess of a set S is Σ_{i∈S, w_i>0} w_i + Σ_{i∉S, w_i<0} |w_i|. Also Σ_i |w_i| = f(P) − f(Q) ≤ 2, with P = {i : w_i > 0} and Q = {i : w_i < 0}, so |θ_i| ≤ 1/4. By the phase estimation bound of [6], the estimate is off by more than ℓ/M with probability at most 1/(2(ℓ − 1)) ≤ ε/8. A sign can be wrong only on this event or if |w_i| ≤ 8ℓ/M ≤ ε/(4n). The expected excess of one run is therefore at most n·ε/(4n) + 2·ε/8 = ε/2. By Markov's inequality one run fails with probability at most 1/2, and two runs fail with probability at most 1/4. A run uses 2m + 1 queries, and comparing the two outputs uses 2 more.
 
-*Classical bound.* Take c = 0 and w_i = σ_i/n with σ uniform in {±1}^n. The excess of S is the number of wrong signs divided by n, so an output at ε = 1/8 lies within Hamming distance n/8 of σ. Every answer f(S) is one of 2n + 1 values. By Yao's principle, a deterministic algorithm with q queries has at most (2n + 1)^q leaves, and each leaf covers at most 2^{H(1/8)n} sign vectors. Success probability 2/3 forces (2n + 1)^q · 2^{H(1/8)n} ≥ (2/3)·2^n. ∎
+*Classical bound.* Let n′ be the smallest power of 2 with n′ ≥ n, so n′ < 2n. Take c = 0 and w_i = σ_i/n′ with σ uniform in {±1}^n. The excess of S is the number of wrong signs divided by n′, so an output at ε = 1/16 lies within Hamming distance n′/16 < n/8 of σ. Every answer f(S) is one of 2n + 1 values. This is the classical coin-weighing setting. By Yao's principle, a deterministic algorithm with q queries has at most (2n + 1)^q leaves, and each leaf covers at most 2^{H(1/8)n} sign vectors. Success probability 2/3 forces (2n + 1)^q · 2^{H(1/8)n} ≥ (2/3)·2^n. ∎
 
 ## Checks
 
@@ -58,7 +58,7 @@ Let f(S) = c + Σ_{i∈S} w_i. Set ℓ = ⌈4/ε⌉ + 1, M = 2^m with m = ⌈log
 ## Scope
 
 - The quantum complexity of ε-minimization for general submodular f stays between Ω(√min{n, 1/ε}) and the classical Õ(n/ε²) [1].
-- Theorem 3 uses that the oracle returns the value to b bits. The phase in step 2 is then exact. With a noisy oracle the analysis does not apply.
+- Theorem 3 uses that the oracle returns exact values. With a noisy oracle the analysis does not apply.
 - For minimizers with at most s elements and integer values in [−M, M], Õ(sM²) classical queries suffice [1]. Scaled by 2N, the instances of Theorem 1 have integer values with M = 2N.
 
 ## References
@@ -69,6 +69,7 @@ Let f(S) = c + Σ_{i∈S} w_i. Set ℓ = ⌈4/ε⌉ + 1, M = 2^m with m = ⌈log
 4. C. Dürr, P. Høyer. A quantum algorithm for finding the minimum. arXiv:quant-ph/9607014.
 5. C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani. Strengths and weaknesses of quantum computing. SIAM J. Comput. 26 (1997) 1510. arXiv:quant-ph/9701001.
 6. R. Cleve, A. Ekert, C. Macchiavello, M. Mosca. Quantum algorithms revisited. Proc. R. Soc. Lond. A 454 (1998) 339. arXiv:quant-ph/9708016.
+7. B. M. Terhal, J. A. Smolin. Single quantum querying of a database. Physical Review A 58 (1998) 1822.
 
 ## Use of AI
 

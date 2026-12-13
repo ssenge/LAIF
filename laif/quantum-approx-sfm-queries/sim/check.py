@@ -1,10 +1,10 @@
-"""Checks for the query bounds of approximate submodular minimization (README of quantum-approx-sfm-queries).
+"""Checks for the query bounds of approximate submodular minimization (README of this folder).
 1. Hard instance f(S) = min(1, |S n (B - i*)|) - delta |S n B|, delta = 1/(2N): submodular, range in [-1, 1],
    unique minimizer on B is {i*}, every other trace on B costs at least delta, and f(S) is a function of
    |S n B| and of x_i = [i = i*] for the single element i of S n B (so one query = 2 search queries).
 2. Modular f: the Jordan phase-estimation algorithm with theta_i = w_i/8 and M from the README; the exact
    expected excess sum_i |w_i| P[wrong sign_i] is at most eps/2 for random weights with sum |w_i| <= 2.
-3. Classical counting bound for modular f with w_i = +-1/n and eps = 1/8."""
+3. Classical counting bound for modular f with w_i = +-1/n', n' = 2^ceil(log2 n), and eps = 1/16."""
 import itertools, math
 import numpy as np
 from fractions import Fraction as Fr
