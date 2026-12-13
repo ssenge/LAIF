@@ -20,7 +20,7 @@ Status: Claim. The exponents are evaluated by script with asserts, and the cost 
 | Quantum (max, min)-product, all-pairs bottleneck paths with edge weights | n^{2.473} [1]; with the bounds of [3] in the formula of [1], n^{2.46932}; classically n^{2.6856} | n^{2.45706} |
 | Quantum AE-MonoEq, AE-Monochromatic Triangle, (min, ≤)-product | n^{2.5} by quantum search over the third vertex or index | n^{2.45706} |
 | The same, if ω ≤ 9/4 [5] | n^{2.4445} for the (max, min)-product, from the formula of [1] if also ω(1, 1/2, 1) = 2 | n^{2.4167} |
-| The same, if ω(1, k, 1) = 1 + k + 1/(4k) for 1/2 ≤ k ≤ 1 [5] | n^{(9 − √17)/2} ≈ n^{2.4384} for the (max, min)-product, from the formula of [1] | n^{29/12} ≈ n^{2.4167} |
+| The same, with the rectangular bounds of [7, 8] | at most n^{(9 − √17)/2} ≈ n^{2.4384} for the (max, min)-product, from the formula of [1] with ω(a, b, c) ≤ (a + b + c)/2 + (ab/c + ac/b + bc/a)/4 [7] | n^{29/12} ≈ n^{2.4167}, since ω ≤ 9/4 [7] |
 
 All-pairs bottleneck paths with weights on the vertices instead of the edges have a quantum algorithm in n^{2.434} [4]; that problem is equivalent to maximum witnesses of Boolean products and is not covered here.
 
@@ -42,7 +42,7 @@ The searches cost Õ(n^{2 + f/2}). A Boolean product of shape a × m × b with a
 
 ## 3. Measurements
 
-[`sim/exponent.py`](sim/exponent.py) computes (5 + ω)/3 and the bound n^{(5−γ)/2} of [1, Theorem 4.1], with γ + 2ω(1 + γ, 1 + γ, 1) = 5, from the lower convex hull of the points of [3, Table 1]. It asserts that the bound of this work lies below the one of [1] for the published bounds, under ω ≤ 9/4 with ω(1, 1/2, 1) = 2, for ω = 2 (7/3 against 2.4), and for the closed form ω(1, k, 1) = 1 + k + 1/(4k) of [5], where ω(1 + γ, 1 + γ, 1) = 2 + 2γ + (1 − γ)²/4 gives γ = √17 − 4 and the bound (9 − √17)/2 ≈ 2.43845 of [1] against 29/12, and that the formula of [1] with the 2013 constants stays below 2.473. Run it with `python exponent.py` in `sim/`.
+[`sim/exponent.py`](sim/exponent.py) computes (5 + ω)/3 and the bound n^{(5−γ)/2} of [1, Theorem 4.1], with γ + 2ω(1 + γ, 1 + γ, 1) = 5, from the lower convex hull of the points of [3, Table 1]. It asserts that the bound of this work lies below the one of [1] for the published bounds, under ω ≤ 9/4 with ω(1, 1/2, 1) = 2, for ω = 2 (7/3 against 2.4), and for the rectangular bounds of [7, 8], where ω(1 + γ, 1 + γ, 1) ≤ 2 + 2γ + (1 − γ)²/4 gives γ = √17 − 4 and the bound (9 − √17)/2 ≈ 2.43845 of [1] against 29/12, and that the formula of [1] with the 2013 constants stays below 2.473. Run it with `python exponent.py` in `sim/`.
 
 ## 4. Lean
 
@@ -71,6 +71,8 @@ Lean 4 v4.36.0-rc1, Mathlib rev d875a8de5222f62cf1c2fafc7984588adadc990a.
 4. M. Kowaluk, A. Lingas. Quantum and approximation algorithms for maximum witnesses of Boolean matrix products. International Journal of Foundations of Computer Science, 2024, arXiv:2004.14064.
 5. OpenAI. An upper bound of 9/4 for the matrix multiplication exponent. 2026, github.com/openai/math.
 6. E. Dupont, M. Eisenberger, B. Kozlovskii, A. Mehrabian, F. J. R. Ruiz, A. See, R. Zhou, J. Alman, V. Vassilevska Williams, M. Balog. Improving the matrix multiplication exponent with modern optimization and AlphaEvolve. arXiv:2608.16884.
+7. A. Amanov, M. van den Berg, J. Zuiddam. Multiplying matrices via polynomials: exposition and barriers. arXiv:2610.30054.
+8. P. Uznański. Rectangular matrix multiplication from polynomial products. arXiv:2610.10494.
 
 ## Use of AI
 

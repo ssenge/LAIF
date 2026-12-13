@@ -4,7 +4,7 @@ Previous: n^{(5 - g)/2}, g the solution of g + 2 w(1 + g, 1 + g, 1) = 5 [1, Theo
 w(1 + g, 1 + g, 1) = (1 + g) w(1, 1/(1 + g), 1). w(1, k, 1) is convex in k and at least 2, so the lower
 convex hull of published points bounds it from above; the previous bound is evaluated with the same hull.
 Asserts: ours < previous for the published bounds of [3, Table 1], under w <= 9/4 with w(1, 1/2, 1) = 2, and for w = 2.
-Exact rectangular formula claimed in [5]: w(1 + g, 1 + g, 1) = 2 + 2g + (1 - g)^2/4, so g = sqrt(17) - 4 and the
+Rectangular bound of [7, 8]: w(1 + g, 1 + g, 1) <= 2 + 2g + (1 - g)^2/4, so g = sqrt(17) - 4 and the
 previous bound is (9 - sqrt(17))/2 = 2.43845; ours is 29/12 there.
 Run: python exponent.py
 """
@@ -35,7 +35,7 @@ for name, pts in cases.items():
     res[name] = (ours, prev)
     print(f"{name:10s}: ours (5+w)/3 = {ours:.6f}   previous [1] = {prev:.6f}   classical (3+w)/2 = {(3 + w(1.0)) / 2:.6f}")
 def rect(a, b, c):
-    """Exponent of the a x b x c format claimed in [5]: weights sorted x >= y >= z, x + y + max((x+y)z - xy, 0)^2/(4xyz)."""
+    """Upper bound on the exponent of the a x b x c format from [7, 8]: weights sorted x >= y >= z, x + y + max((x+y)z - xy, 0)^2/(4xyz)."""
     x, y, z = sorted((max(a, 0), max(b, 0), max(c, 0)), reverse=True)
     return x + y if z == 0 else x + y + max((x + y) * z - x * y, 0) ** 2 / (4 * x * y * z)
 wx = lambda k: rect(1, k, 1)
@@ -43,7 +43,7 @@ for gg in (0.05, 0.1231, 0.3):                    # homogeneity: w(1+g, 1+g, 1) 
     assert abs(rect(1 + gg, 1 + gg, 1) - (1 + gg) * wx(1 / (1 + gg))) < 1e-12
     assert abs(rect(1 + gg, 1 + gg, 1) - (2 + 2 * gg + (1 - gg) ** 2 / 4)) < 1e-12
 px, ox = previous(wx), (5 + wx(1.0)) / 3
-print(f"exact [5]  : ours (5+w)/3 = {ox:.6f}   previous [1] = {px:.6f}   classical (3+w)/2 = {(3 + wx(1.0)) / 2:.6f}")
+print(f"bound [7,8]: ours (5+w)/3 = {ox:.6f}   previous [1] = {px:.6f}   classical (3+w)/2 = {(3 + wx(1.0)) / 2:.6f}")
 assert abs(px - (9 - 17 ** 0.5) / 2) < 1e-9 and abs(ox - 29 / 12) < 1e-12 and ox < px
 # the 2013 value of [1]: alpha = 0.302, w = 2.3727 gives at most 2.473
 w13 = hull([(0.0, 2.0), (0.302, 2.0), (1.0, 2.3727)])
