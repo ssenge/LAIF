@@ -12,6 +12,7 @@ A recent preprint [1] claims a deterministic multitape Turing machine that multi
 | Reversible circuits for n-bit multiplication | O(n log n·4^{log* n}), implied by [7] | **n(log n)^{1/2+o(1)}** gates and ancillas (Corollary 2) |
 | Factoring by period finding [5], gates | Õ(n²) [3]; O(n² log n·4^{log* n}), implied by [7] | **n²(log n)^{1/2+o(1)}** (Corollary 3) |
 | Factoring with √n + 4 independent runs [3], gates per run | O(n^{3/2} log n) [3, Theorem 1.1] | **n^{3/2}(log n)^{1/2+o(1)}** (Corollary 3) |
+| Coding gap in undirected multiple-unicast networks | (log n)^c for a small constant c > 0 [9, 10] | **(log n)^{1/2−o(1)}**, with maximum degree O(1) (Corollary 4) |
 
 ## Setting
 
@@ -24,6 +25,8 @@ Integers are given in binary. A Boolean circuit has gates of fan-in at most 2; i
 **Corollary 2.** Under the same assumption there are reversible circuits with n(log n)^{1/2+o(1)} gates and ancillas that map |x, y, 0⟩ to |x, y, xy⟩, and for a fixed n-bit modulus N and a fixed a coprime to N, controlled circuits of the same size that map |c, y, 0⟩ to |c, a^c·y mod N, 0⟩ for y < N.
 
 **Corollary 3.** Under the same assumption, the quantum circuit of [5] that factors an n-bit integer has n²(log n)^{1/2+o(1)} gates, and each of the √n + 4 runs of the quantum circuit of [3] has n^{3/2}(log n)^{1/2+o(1)} gates, with the same success guarantee as in [3] (under its number-theoretic assumption).
+
+**Corollary 4.** Under the same assumption there are undirected multiple-unicast networks with n source-sink pairs, unit capacities and maximum degree O(1), in which network coding achieves rate 1 while every fractional multicommodity flow has rate at most (log n)^{−1/2+o(1)}. The constructions of [9, 10] give gaps (log n)^c for a small constant c > 0; in every undirected network the gap is O(log n), since the coding rate is at most the sparsest-cut value.
 
 ## Proof of Theorem 1
 
@@ -45,6 +48,8 @@ Corollary 2. A Boolean circuit of size s with fan-in 2 becomes a reversible circ
 
 Corollary 3. The circuit of [5] uses O(n) controlled modular multiplications by fixed constants and an approximate quantum Fourier transform with O(n log n) gates, so Corollary 2 gives n²(log n)^{1/2+o(1)} gates. For [3], the circuit size is O(log D·(d log³ d + d log log D + n log n) + d·poly(log d)) [3, equation (6)] with M(k) = O(k log k) inserted for the products, where d = √n and log D = Θ(√n). The term n log n is the squaring and multiplication of an n-bit register e modulo N, and the term d log³ d comes from the recursion T(d) = 2T(d/2) + M(d log d) for the products of the small primes. With M(k) = k(log k)^{1/2+o(1)} the first becomes n(log n)^{1/2+o(1)}, the second d(log d)^{5/2+o(1)}, and the total is n^{3/2}(log n)^{1/2+o(1)}. The probability analysis of [3] does not depend on how the products are computed. □
 
+Corollary 4. Shifting an n-bit string x by a given amount ℓ is multiplication by 2^ℓ, and 2^ℓ is produced from ℓ by a circuit of linear size, so Theorem 1 gives a circuit C for the shift function with fan-in and fan-out at most a constant c and size s = n(log n)^{1/2+o(1)}. As in [7, Section 4], fix a shift ℓ₀ for which at least n/2 of the pairs (x_j, y_{j+ℓ₀−1}) lie at distance at least (1/2)·log_{2c} n in the undirected graph of C, which exists since at most √n vertices lie within that distance of any vertex. With ℓ₀ hardwired, C with unit capacities is a network code of rate 1 for the n pairs. A multicommodity flow of rate r in the undirected graph sends r units along each pair, so the number of edges is at least r·(n/2)·(1/2)·log_{2c} n, while it is at most c·s. Hence r ≤ 4c·s/(n·log_{2c} n) = (log n)^{−1/2+o(1)}. □
+
 ## Scope
 
 The results are conditional on the construction of [1, Sections 2 to 6]. Its obliviousness at the granularity of records is checked against the description in [1], part by part as listed above; the error analysis, the template existence proofs and the repair program of the companion Fourier paper cited there are taken as stated. The rate of the o(1) term is not explicit, since the templates of [1] are found by enumeration with existence proofs. Qubit counts are not optimized: the reversible circuits use as many ancillas as gates, and for [3] the intermediate values of the repeated squaring are kept, since squaring modulo N is not invertible.
@@ -59,6 +64,8 @@ The results are conditional on the construction of [1, Sections 2 to 6]. Its obl
 [6] C. H. Bennett. Logical reversibility of computation. IBM J. Res. Dev. 17 (1973), 525-532.
 [7] P. Afshani, C. B. Freksen, L. Kamma, K. G. Larsen. Lower bounds for multiplication via network coding. ICALP 2019, arXiv:1902.10935.
 [8] N. Pippenger, M. J. Fischer. Relations among complexity measures. J. ACM 26 (1979), 361-381.
+[9] M. Braverman, Z. He. The multiple unicast conjecture is false. arXiv:2610.10108.
+[10] X. Zhang, B. Li, Z. Li. Network coding can beat routing in undirected multiple-unicast networks. arXiv:2610.09367.
 
 ## Use of AI
 
