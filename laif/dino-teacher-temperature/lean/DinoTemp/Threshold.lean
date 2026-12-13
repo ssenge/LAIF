@@ -79,6 +79,13 @@ theorem psi_nonvacuous :
   simp only [Set.mem_Ici] at hx hy
   exact one_div_le_one_div_of_le (by linarith) (by linarith)
 
+/-- Non-vacuity of `radial_neg`: its hypotheses hold for `q = ρ = 1/2`, `κ = 3/2`, `ψ(κ b) = 3/4`, `ψ(b) = 1/2`
+(with `ρ κ = 3/4 ≤ 1`), and there the drift is strictly negative. -/
+theorem radial_nonvacuous :
+    (0 : ℝ) ≤ 3/4 ∧ (3/4 : ℝ) ≤ 3/2 * (1/2) ∧ (1/2 : ℝ) ≤ 1/2 ∧ (0 : ℝ) ≤ 1/2 ∧ (1/2 : ℝ) * (3/2) ≤ 1 ∧
+    (0 : ℝ) ≤ 1/2 ∧ (1/2 : ℝ) * (3/4) - 1/2 < 0 := by
+  norm_num
+
 /-- Non-vacuity of `root_unique`: `g(b) = b/(1+b)` with `κ = 2` has a strictly antitone ratio
 `2(1+b)/(1+2b)` on `(0, ∞)`, and `ρ = 2/3` gives the root `b = 1/2`. -/
 theorem root_nonvacuous :

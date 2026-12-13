@@ -19,7 +19,9 @@ encoder, and in [3], from a per-mode linear stability analysis of joint-embeddin
 
   τ_t < ρ₁ τ_s,  ρ₁ = λ_max(Σ^{−1/2} R Σ^{−1/2}),
 
-  the top canonical correlation of the two views, for any number K of prototypes. For whitened features the same
+  the largest eigenvalue of the normalized cross-view moment (the top canonical correlation of the two views when
+  no negative eigenvalue is larger in modulus, as for augmentations that keep views positively correlated), for any
+  number K of prototypes. For whitened features the same
   holds with an EMA teacher of any rate. Without sharpening (τ_t = τ_s) the uniform state is never unstable, since
   ρ₁ ≤ 1.
 - **Global dynamics for two prototypes.** For jointly Gaussian whitened views with ρ₁ < 1 and K = 2, the head flow is exactly
@@ -35,7 +37,7 @@ encoder, and in [3], from a per-mode linear stability analysis of joint-embeddin
   side, and the boundary becomes τ_t < ρ̃₁τ_s with ρ̃₁ = λ_max((I + mmᵀ)^{−1/2} R (I + mmᵀ)^{−1/2}) ≤ ρ₁ (equality iff
   m ⊥ e₁). If the student input is centred as well, the boundary is τ_t < ρ₁τ_s.
 - **Real features.** For a randomly initialized ResNet-18 (seed 0, d = 512) on 4000 CIFAR-10 images with DINO-type
-  augmentations, the sample value of ρ₁ is 0.772, so
+  augmentations, the in-sample estimate of ρ₁ is 0.772, so
   τ_t* = 0.0772 at τ_s = 0.1. A free linear head with K = 2 or K = 16 trained by the centred DINO loss on these frozen
   features (student and teacher inputs centred) leaves the uniform state at τ_t = 0.97 τ_t* and returns to it at
   τ_t = 1.03 τ_t*.
@@ -107,8 +109,12 @@ student term is I/τ_s and the boundary is ρ₁.
 - The analysis is for a linear head on features held fixed. In [1] the head is a weight-normalized layer behind an
   MLP and the backbone trains jointly, so the canonical correlation of the features at initialization gives a
   prediction of the collapse onset, not of the full training run. The value 0.0772 measured here for a random
-  ResNet-18 on CIFAR-10 lies close to the value 0.07 of [1] for ImageNet, without a claim
+  ResNet-18 on CIFAR-10 is an in-sample estimate, biased upward at this sample size (the head is trained on the same
+  sample, so the 0.97/1.03 check tests the linearization on that sample). It lies near the value 0.07 of [1] for
+  ImageNet, without a claim
   that the two settings coincide.
+- The cross-view moment is assumed symmetric (symmetric augmentations). For an asymmetric moment C the boundary is
+  governed by the eigenvalues of C itself and in general differs from the formula with the symmetrized moment.
 - The threshold for any K and the centering statement are linear (local) results; the threshold itself needs only
   second moments, which is why it holds on the non-Gaussian real features. The global statements need Gaussian views
   and K = 2. With an EMA teacher the global convergence is not covered; local stability is.
@@ -136,8 +142,9 @@ two-prototype analysis:
 - `radial_neg`: for ρκ ≤ 1 and a Rayleigh quotient q ≤ ρ, the radial drift q ψ(κb) − ψ(b) is nonpositive.
 - `root_unique`: if b ↦ g(κb)/g(b) is strictly decreasing on (0, ∞), then ρ g(κb) = g(b) has at most one positive
   root.
-- `threshold_nonvacuous`, `psi_nonvacuous`, `root_nonvacuous`: the boundary at τ_s = 0.1, ρ = 0.772 separates
+- `threshold_nonvacuous`, `psi_nonvacuous`, `radial_nonvacuous`, `root_nonvacuous`: the boundary at τ_s = 0.1, ρ = 0.772 separates
   τ_t = 0.07 from τ_t = 0.08; φ(b) = 1/(1 + b) is antitone with a strict inequality at b = 1, κ = 2; and
+  the radial drift is strictly negative for q = ρ = 1/2, κ = 3/2, ψ(κb) = 3/4, ψ(b) = 1/2; and
   g(b) = b/(1 + b) with κ = 2 has a strictly decreasing ratio and the root b = 1/2 at ρ = 2/3.
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
