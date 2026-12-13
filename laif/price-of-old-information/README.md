@@ -8,8 +8,8 @@ Posted 2026-12-11.
 |---|---|---|---|
 | Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Claim; numerical check; the counting and minimax steps in Lean |
 | The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check; the counting and minimax steps in Lean |
-| The same network; the rates rise by any β > 0 with kβ ≥ s, including rises smaller than the free capacity | As above | With a_r = (min(rβ, s) − rs/k)Δ and A = max over r of a_r, every rule loses at least δA − δ√(2ν₁δA) on some set of routers, and the share rule loses exactly δa_r on every set of r routers; A is attained at r = max(1, ⌊s/β⌋) or ⌈s/β⌉ and equals (1 − s/(kβ))sΔ when s/β is an integer | Claim; numerical check |
-| Any number m of parallel links ordered by free-flow time, a point queue on each but the slowest; N_i and S_i are the capacity and the free capacity of the i fastest links, δ_i the gap to the next free-flow time | As above | With A_r = Σ_i δ_i(min(rβ, S_i) − rS_i/k)⁺Δ, every rule loses at least A_r − (r/k)√(2A_r)·Σ_i δ_i√N_i on some set of routers, for every r, and the share rule loses exactly A_r on every set of r routers: the price is max_r A_r up to a term of order √Δ | Claim; numerical check |
+| The same network; the rates rise by any β > 0 with kβ ≥ s, including rises smaller than the free capacity | As above | With a_r = (min(rβ, s) − rs/k)Δ and A = max over r of a_r, every rule loses at least δA − δ√(2ν₁δA) on some set of routers, and the share rule loses exactly δa_r on every set of r routers; A is attained at r = max(1, ⌊s/β⌋) or ⌈s/β⌉ and equals (1 − s/(kβ))sΔ when s/β is an integer | Claim; numerical check; the averaging and minimax steps in Lean |
+| Any number m of parallel links ordered by free-flow time, a point queue on each but the slowest; N_i and S_i are the capacity and the free capacity of the i fastest links, δ_i the gap to the next free-flow time | As above | With A_r = Σ_i δ_i(min(rβ, S_i) − rS_i/k)⁺Δ, every rule loses at least A_r − (r/k)√(2A_r)·Σ_i δ_i√N_i on some set of routers, for every r, and the share rule loses exactly A_r on every set of r routers: the price is max_r A_r up to a term of order √Δ | Claim; numerical check; the averaging and minimax steps in Lean |
 
 In words: a router that sees its own demand rise does not know whether the others rose at the same time. If it takes
 the free capacity of the fast link, all routers may do so together and build a queue; if it leaves the capacity
@@ -208,14 +208,28 @@ time Δ on the rule is optimal.
   - `share_rule`: the share rule keeps the link-1 inflow within capacity and loses at most δa;
   - `nonvacuous`: the hypotheses of `exists_large_deficit` hold on an instance with k = 2, and L* > 0 whenever
     a > 0;
-  - `lean/axioms.txt`: all of them use only propext, Classical.choice and Quot.sound.
+- `lean/OldInfo/Subsets.lean` (Theorems 3 and 4):
+  - `card_window`, `sum_window`, `sum_vol`: the cyclic windows of r routers have exactly r routers each, and every
+    router lies in exactly r of them, so the window volumes add up to rΣF¹ + (k − r)ΣF⁰;
+  - `exists_set_le`: some set of exactly r routers has window volume at most (r/k)ΣF¹ + (1 − r/k)ΣF⁰;
+  - `avg_deficit_ge`: with ΣF⁰ ≤ (N − s)Δ and ΣF¹ − NΔ ≤ V, the deficit against the optimum's volume
+    (N − s + m)Δ is at least mΔ − rsΔ/k − rV/k;
+  - `exists_set_prefixes`: for several groups of fastest links with weights δ_i ≥ 0, one set of exactly r routers
+    has Σ_i δ_i max(E_i, 0) at least Σ_i δ_i max(average of E_i, 0);
+  - `sqrt_step`: from ℓ ≥ Σ_i δ_i(a_i − cV_i), V_i ≤ √(2N_iℓ) and ℓ ≤ A = Σ_i δ_i a_i follows
+    ℓ ≥ A − c√(2A)Σ_i δ_i√N_i, the bound of Theorem 4 with c = r/k, and of Theorem 3 for one group;
+  - `share_prefix`: on each group the share rule adds r·min(β, S/k) ≤ S, and its deficit is
+    max(min(rβ, S) − rS/k, 0);
+  - `nonvacuous_subsets`: windows exist for k = 3, r = 2, and the hypotheses of `sqrt_step` hold on an instance
+    with a positive bound.
+- `lean/axioms.txt`: all of them use only propext, Classical.choice and Quot.sound.
 
 ## Scope
 
 - **Not formalized:** the queue dynamics (that D + q never decreases, the queue and waiting-time bounds), the
-  expectation step with Jensen's inequality, the averaging over sets and the minimaxes of Theorems 2 to 4, and the
-  share rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
-  Lean checks the counting and minimax steps of Theorem 1.
+  expectation step with Jensen's inequality, the averaging and the minimax of Theorem 2, the cost identity and the queue
+  bounds of Theorem 4, and the share rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
+  Lean checks the counting and minimax steps of Theorems 1, 3 and 4.
 - The instances are parallel links, with a queue on every link but the slowest, and one change of the rates: a
   rise by β per router, or, on two links, a fall by β per router of r routers with rβ ≤ w. Several changes within
   one delay and networks other than parallel links are not covered.
@@ -227,7 +241,7 @@ time Δ on the rule is optimal.
 - `README.md`: this page with the proof.
 - `sim/price_check.py`: the numerical checks.
 - `sim/mlinks_check.py`: the numerical checks of Theorem 4.
-- `lean/OldInfo/Price.lean`, `lean/OldInfo/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `lean/OldInfo/Price.lean`, `lean/OldInfo/Subsets.lean`, `lean/OldInfo/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 
