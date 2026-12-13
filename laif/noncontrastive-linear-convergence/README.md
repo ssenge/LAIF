@@ -19,7 +19,8 @@ with S₂ attracting and S₁ of saddle type. The convergence of the SG and EMA 
 where every one of 10,000 random trials with m = 1 converged. A per-mode analysis for isotropic data is in [2], under the
 assumption of a symmetric predictor; there the fixed points are symmetric, the asymmetric part is observed to vanish in
 simulations, and the non-symmetric case is left open. When the predictor is set from the statistics of its input
-instead of trained, a linear network provably learns a desirable projection [7].
+instead of trained, a linear network provably learns a desirable projection [7], and the eigenmode dynamics of such
+closed-form predictors under Euclidean and cosine losses are in [8].
 
 This folder proves global convergence for m = 1 and for isotropic data in every dimension, shows that the predictor
 becomes symmetric, and describes the structure of the equilibrium sets.
@@ -247,3 +248,4 @@ Not formalized: the convergence and null-set statements of Theorems 2 and 7, The
    Mathematical Surveys and Monographs 41, American Mathematical Society, 1995.
 7. X. Wang, X. Chen, S. S. Du, Y. Tian. Towards demystifying representation learning with non-contrastive
    self-supervision. arXiv:2110.04947.
+8. M. S. Halvagal, A. Laborieux, F. Zenke. Implicit variance regularization in non-contrastive SSL. arXiv:2212.04858.
