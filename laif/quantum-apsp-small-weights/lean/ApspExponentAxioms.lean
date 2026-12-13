@@ -3,6 +3,9 @@ import ApspExponent
 #print axioms ApspExponent.le_chord
 #print axioms ApspExponent.tau_published
 #print axioms ApspExponent.tau_nine_fourths
+#print axioms ApspExponent.tau_rect_exact
+#print axioms ApspExponent.tau_rect_attained
+#print axioms ApspExponent.rect_hyps_hold
 #print axioms ApspExponent.tau_ge_seven_thirds
 #print axioms ApspExponent.convexOn_affine
 #print axioms ApspExponent.published_hyps_hold

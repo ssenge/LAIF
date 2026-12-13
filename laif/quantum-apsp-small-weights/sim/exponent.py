@@ -6,6 +6,8 @@ so tau = max over l in [0, 1] of the minimum. w(1, k, 1) is convex in k and at l
 hull of published points is an upper bound for it.
 Asserts: tau = 2.413455 with the bounds of [5, Table 1]; tau = 19/8 on the segment from (1/2, 2) to (1, 9/4), so tau <= 19/8 if w <= 9/4 and w(1, 1/2, 1) = 2 [6, 7, 8]; tau = 7/3 if w = 2;
 tau below the quantum bound (5 + w)/3 implied by [1] and below the classical 2 + mu of [2].
+Exact rectangular formula claimed in [6] (rect below, w(1, k, 1) = 1 + k + 1/(4k) for k >= 1/2, else 2):
+tau = 2 + sqrt(2)/4 at l = 1 - 1/sqrt(2), and the classical 2 + mu = 5/2 (mu = 1/2).
 Run: python exponent.py
 """
 import numpy as np
@@ -46,6 +48,20 @@ for name, pts in cases.items():
     t, l = tau(w)
     om = w(1.0)
     print(f"{name:10s}: tau = {t:.6f} at l = {l:.4f};  (5+w)/3 = {(5 + om) / 3:.6f};  classical 2+mu = {2 + mu_of(w):.6f}")
+def rect(a, b, c):
+    """Exponent of the a x b x c format claimed in [6]: weights sorted x >= y >= z, x + y + max((x+y)z - xy, 0)^2/(4xyz)."""
+    x, y, z = sorted((max(a, 0), max(b, 0), max(c, 0)), reverse=True)
+    if min(x, y, z) == 0:
+        return x + y
+    return x + y + max((x + y) * z - x * y, 0) ** 2 / (4 * x * y * z)
+wx = lambda k: rect(1, k, 1)
+assert abs(wx(1) - 9 / 4) < 1e-12 and abs(wx(0.5) - 2) < 1e-12 and abs(wx(0.3) - 2) < 1e-12
+assert all(abs(wx(k) - (1 + k + 1 / (4 * k))) < 1e-12 for k in np.linspace(0.5, 1, 11))
+assert all(wx(k) <= hull(cases["omega 9/4"])(k) + 1e-12 for k in np.linspace(0, 1, 101))   # below the chord
+tx, lx = tau(wx)
+print(f"exact [6]  : tau = {tx:.6f} at l = {lx:.4f};  classical 2+mu = {2 + mu_of(wx):.6f}")
+assert abs(tx - (2 + 2 ** 0.5 / 4)) < 1e-6 and abs(lx - (1 - 2 ** -0.5)) < 1e-4
+assert abs(mu_of(wx) - 0.5) < 1e-9 and tx < 19 / 8
 w94 = hull(cases["omega 9/4"])
 t94, _ = tau(w94)
 assert abs(t94 - 19 / 8) < 1e-5

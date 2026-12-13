@@ -11,7 +11,7 @@ Here ω(1, k, 1) denotes the exponent of multiplying an n × n^k matrix by an n^
 τ = max over l ∈ [0, 1] of min{ l + ω(1, 1 − l, 1), 5/2 − l/2 }.
 
 1. With the published bounds on ω(1, k, 1) [5, Table 1], τ < 2.41346.
-2. If ω ≤ 9/4 and ω(1, 1/2, 1) = 2, as claimed in [6, 7, 8], then τ ≤ 19/8.
+2. If ω ≤ 9/4 and ω(1, 1/2, 1) = 2, as claimed in [6, 7, 8], then τ ≤ 19/8. If moreover ω(1, k, 1) = 1 + k + 1/(4k) for 1/2 ≤ k ≤ 1, the exact rectangular exponent claimed in [6], then τ = 2 + √2/4 ≈ 2.35355, attained at l = 1 − √2/2.
 3. For every value of the exponents, τ ≥ 7/3, with equality if ω = 2.
 
 Status: Claim. The exponent τ is evaluated by script with asserts, and its arithmetic is checked in Lean.
@@ -22,6 +22,7 @@ Status: Claim. The exponent τ is evaluated by script with asserts, and its arit
 |---|---|---|
 | Quantum APSP, directed graphs, weights in {−M, …, M}, M constant | n^{2.4571}, implied by [1] (ℓ distance products, quantum single-source shortest paths from a sample of n/ℓ vertices after one reweighting by potentials, quantum minimum finding); classically n^{2.5275} [2, 5] | n^{2.41346} |
 | The same, if ω ≤ 9/4 and ω(1, 1/2, 1) = 2 [6, 7, 8] | n^{29/12} ≈ n^{2.4167}, implied by [1]; classically n^{2.5} | at most n^{19/8} = n^{2.375} |
+| The same, if ω(1, k, 1) = 1 + k + 1/(4k) for 1/2 ≤ k ≤ 1 [6] | n^{29/12} ≈ n^{2.4167}, implied by [1]; classically n^{5/2} | n^{2 + √2/4 + o(1)} ≈ n^{2.35355} |
 
 ## 1. The algorithm
 
@@ -29,20 +30,20 @@ The bridging-set iteration of [2] starts with the weight matrix D and, for i = 1
 
 At the scale s = n^l the product is an n × n^{1−l} by n^{1−l} × n min-plus product with entries in {−M s, …, M s}. It is computed by the cheaper of two methods:
 
-- **Rectangular multiplication.** The encoding of entries x as polynomials in a variable of degree M s + x [3] turns the product into one integer product of the same shape with entries of O(M s log n) bits, in time n^{l + ω(1, 1 − l, 1) + o(1)}.
+- **Rectangular multiplication.** The encoding of entries x as polynomials in a variable of degree M s + x [3] turns the product into one integer product of the same shape with entries of O(M s log n) bits, in time n^{l + ω(1, 1 − l, 1) + o(1)}. The bounds of [6] are stated for arithmetic circuits over any field; each exponent is attained by a fixed bilinear algorithm applied recursively, with rational constants, so they apply to these integer products in the word RAM.
 - **Quantum minimum finding.** For each of the n² pairs (u, v), the minimum of D[u, b] + D[b, v] over b ∈ B is found by quantum minimum finding [4] with error 1/poly(n), in time Õ(n² · n^{(1−l)/2}). This method needs no bound on the entries.
 
 A union bound over the n² pairs and O(log n) scales keeps the error probability at 1/poly(n). The time is the sum over the scales of the cheaper cost, that is n^{τ + o(1)}.
 
 ## 2. Values
 
-The function k ↦ ω(1, k, 1) is convex and at least 2, so the lower convex hull of published points bounds it from above. With the points of [5, Table 1], the two costs balance between k = 0.80 and k = 0.90, at l ≈ 0.1731, which gives τ ≈ 2.413455. With ω ≤ 9/4 and ω(1, 1/2, 1) = 2, convexity puts ω(1, k, 1) on or below the segment from (1/2, 2) to (1, 9/4), and the balance on that segment at l = 1/4 gives τ ≤ 19/8. Since ω(1, k, 1) ≥ 2, the first cost is at least l + 2, and the balance with 5/2 − l/2 bounds τ below by 7/3.
+The function k ↦ ω(1, k, 1) is convex and at least 2, so the lower convex hull of published points bounds it from above. With the points of [5, Table 1], the two costs balance between k = 0.80 and k = 0.90, at l ≈ 0.1731, which gives τ ≈ 2.413455. With ω ≤ 9/4 and ω(1, 1/2, 1) = 2, convexity puts ω(1, k, 1) on or below the segment from (1/2, 2) to (1, 9/4), and the balance on that segment at l = 1/4 gives τ ≤ 19/8. With the closed form ω(1, k, 1) = 1 + k + 1/(4k) on [1/2, 1] claimed in [6], which lies below that segment, the first cost at the scale l ≤ 1/2 is 2 + 1/(4(1 − l)); it meets 5/2 − l/2 where (1 − l)² = 1/2, which gives τ = 2 + √2/4. The classical exponent 2 + μ is then exactly 5/2, since 1 + μ + 1/(4μ) = 1 + 2μ at μ = 1/2. Since ω(1, k, 1) ≥ 2, the first cost is at least l + 2, and the balance with 5/2 − l/2 bounds τ below by 7/3.
 
 The bound implied by [1] uses square products for paths with at most ℓ = n^l edges and quantum single-source shortest paths beyond, with cost n^{l + ω} + n^{5/2 − l/2}, which balances at (5 + ω)/3.
 
 ## 3. Measurements
 
-[`sim/exponent.py`](sim/exponent.py) evaluates τ on a grid of 200,001 values of l. It asserts τ = 2.413455 for the published bounds, 19/8 on the segment from (1/2, 2) to (1, 9/4), 7/3 for ω = 2, and that τ lies below (5 + ω)/3 and below the classical 2 + μ. Run it with `python exponent.py` in `sim/` (NumPy needed).
+[`sim/exponent.py`](sim/exponent.py) evaluates τ on a grid of 200,001 values of l. It asserts τ = 2.413455 for the published bounds, 19/8 on the segment from (1/2, 2) to (1, 9/4), 2 + √2/4 and the classical 5/2 for the closed form of [6], 7/3 for ω = 2, and that τ lies below (5 + ω)/3 and below the classical 2 + μ. Run it with `python exponent.py` in `sim/` (NumPy needed).
 
 ## 4. Lean
 
@@ -51,6 +52,7 @@ The bound implied by [1] uses square products for paths with at most ℓ = n^l e
 - `le_chord`: a convex function on [a, b] with w(a) ≤ A and w(b) ≤ B lies below the chord from (a, A) to (b, B).
 - `tau_published`: if w is convex on [4/5, 1] with w(4/5) ≤ 2.220639, w(9/10) ≤ 2.293941 and w(1) ≤ 2.371177, then min{l + w(1 − l), 5/2 − l/2} ≤ 2.41346 for every l ∈ [0, 1] (part 1).
 - `tau_nine_fourths`: if w is convex on [1/2, 1] with w(1/2) ≤ 2 and w(1) ≤ 9/4, the same minimum is at most 19/8 (part 2).
+- `tau_rect_exact`: if w(k) ≤ 1 + k + 1/(4k) on [1/2, 1], the same minimum is at most 2 + √2/4 (part 2, closed form); `tau_rect_attained` shows that for w(k) = 1 + k + 1/(4k) the scale l = 1 − √2/2 costs exactly 2 + √2/4, and `rect_hyps_hold` that this w meets the hypothesis.
 - `tau_ge_seven_thirds`: if w ≥ 2, the scale l = 1/3 costs at least 7/3 (part 3, lower bound).
 - `published_hyps_hold`, `nine_fourths_hyps_hold`: affine functions satisfy the hypotheses of both bounds; `published_not_trivial`: for that function the scale l = 0.173 costs more than 2.41; `bounds_can_fail`: for w = 3 both bounds fail.
 

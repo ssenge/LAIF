@@ -12,6 +12,9 @@ hypothesis.
 * `tau_published`: with `w` convex on `[4/5, 1]`, `w (4/5) ≤ 2.220639`, `w (9/10) ≤ 2.293941` and
   `w 1 ≤ 2.371177`, every scale costs at most `2.41346`.
 * `tau_nine_fourths`: with `w` convex on `[1/2, 1]`, `w (1/2) ≤ 2` and `w 1 ≤ 9/4`, every scale costs at most `19/8`.
+* `tau_rect_exact`: with `w k ≤ 1 + k + 1/(4k)` on `[1/2, 1]` (the closed form of the rectangular exponent
+  `ω(1, k, 1)` in that range, taken as a hypothesis), every scale costs at most `2 + √2/4`.
+* `tau_rect_attained`: for `w k = 1 + k + 1/(4k)` the scale `l = 1 - √2/2` costs exactly `2 + √2/4`.
 * `tau_ge_seven_thirds`: if `w ≥ 2` then the scale `l = 1/3` costs at least `7/3`.
 * `published_hyps_hold`, `published_not_trivial`: an affine `w` satisfies the hypotheses of `tau_published`, and for it
   the scale `l = 173/1000` costs more than `2.41`.
@@ -74,6 +77,47 @@ theorem tau_nine_fourths (w : ℝ → ℝ) (hconv : ConvexOn ℝ (Set.Icc (1 / 2
   have ht : (1 - l - 1 / 2) / (1 - 1 / 2) = 1 - 2 * l := by ring
   rw [ht] at hc
   nlinarith
+
+theorem tau_rect_exact (w : ℝ → ℝ)
+    (hw : ∀ k ∈ Set.Icc (1 / 2 : ℝ) 1, w k ≤ 1 + k + 1 / (4 * k)) :
+    ∀ l ∈ Set.Icc (0 : ℝ) 1, min (l + w (1 - l)) (5 / 2 - l / 2) ≤ 2 + Real.sqrt 2 / 4 := by
+  intro l hl
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have hs1 : 1 < Real.sqrt 2 := by nlinarith
+  by_cases hbig : 1 - Real.sqrt 2 / 2 ≤ l
+  · exact (min_le_right _ _).trans (by linarith)
+  rw [not_le] at hbig
+  apply (min_le_left _ _).trans
+  have hk : (1 - l) ∈ Set.Icc (1 / 2 : ℝ) 1 := ⟨by linarith, by linarith [hl.1]⟩
+  have hkpos : 0 < 1 - l := by linarith [hk.1]
+  have hprod : 1 < Real.sqrt 2 * (1 - l) := by nlinarith
+  have key : 1 / (4 * (1 - l)) ≤ Real.sqrt 2 / 4 := by
+    have h4 : 0 < 4 * (1 - l) := by positivity
+    have : 1 / (4 * (1 - l)) * (4 * (1 - l)) = 1 := by field_simp
+    nlinarith
+  have := hw _ hk
+  linarith
+
+/-- The closed form of `ω(1, k, 1)` for `k ∈ [1/2, 1]`. -/
+noncomputable def wRect (k : ℝ) : ℝ := 1 + k + 1 / (4 * k)
+
+theorem tau_rect_attained :
+    (1 - Real.sqrt 2 / 2) ∈ Set.Icc (0 : ℝ) 1 ∧
+      min ((1 - Real.sqrt 2 / 2) + wRect (1 - (1 - Real.sqrt 2 / 2))) (5 / 2 - (1 - Real.sqrt 2 / 2) / 2)
+        = 2 + Real.sqrt 2 / 4 := by
+  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs0 : 0 < Real.sqrt 2 := by positivity
+  have hs1 : Real.sqrt 2 < 2 := by nlinarith
+  refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+  have e1 : (1 - Real.sqrt 2 / 2) + wRect (1 - (1 - Real.sqrt 2 / 2)) = 2 + Real.sqrt 2 / 4 := by
+    have hinv : 1 / (4 * (Real.sqrt 2 / 2)) = Real.sqrt 2 / 4 := by
+      field_simp; nlinarith
+    simp only [wRect, sub_sub_cancel, hinv]; ring
+  rw [e1]; apply min_eq_left; linarith
+
+theorem rect_hyps_hold : ∀ k ∈ Set.Icc (1 / 2 : ℝ) 1, wRect k ≤ 1 + k + 1 / (4 * k) :=
+  fun _ _ => le_rfl
 
 theorem tau_ge_seven_thirds (w : ℝ → ℝ) (hw : ∀ k, 2 ≤ w k) :
     (1 / 3 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧ 7 / 3 ≤ min (1 / 3 + w (1 - 1 / 3)) (5 / 2 - (1 / 3) / 2) := by
