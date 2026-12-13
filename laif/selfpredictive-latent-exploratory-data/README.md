@@ -28,9 +28,9 @@ and no optimism.
   optimal policy of M̂ composed with φ̂. Under decoder and latent model realizability and mismatch completeness [1,
   Assumption 4.4], with probability 1 − δ,
 
-  J(π*) − J(π̂) ≤ 2H √((H + 1) C β/n),  β = O(log(|M_lat| |L_lat| |Φ| H/δ)),
+  J(π*) − J(π̂) ≤ 2H √((H + 1) C β/n),  β = O(H log(|M_lat| |L_lat| |Φ| H/δ)),
 
-  so n = O(H³ C log(|M_lat| |L_lat| |Φ| H/δ)/ε²) trajectories give risk ε. Coverage is needed only for π* and for
+  so n = O(H⁴ C log(|M_lat| |L_lat| |Φ| H/δ)/ε²) trajectories give risk ε. Coverage is needed only for π* and for
   the policies π_M∘φ (M ∈ M_lat, φ ∈ Φ) that the procedure can return, and the rate is ε⁻².
 
 ## Setting
@@ -81,9 +81,22 @@ Both policies lie in Π_lat∘Φ, so for each of them TV ≤ D_H, Jensen and con
 [1, Lemma G.1] with the optimism term removed: the loss there is the debiased log likelihood plus an additive term
 proportional to γ⁻¹, and the argument (a tangent sequence bound for the log likelihood [2, Lemma 24] and mismatch
 completeness) does not use that term. Applied to the observed contexts it bounds the in-sample sum
-Σ_i Σ_h E_{a∼π_b} Δ_h(M̂, φ̂)(x_h^(i), a) by β. Since the trajectories are independent and Δ_h ∈ [0, 2], a Bernstein
-bound with a union bound over M_lat∘Φ passes from the in-sample sum to Σ_h E_{μ_h} Δ_h(M̂, φ̂) ≤ β/n, at a constant
-factor absorbed in β. Combining the three displays gives the theorem.
+Σ_i Σ_h E_{a∼π_b} Δ_h(M̂, φ̂)(x_h^(i), a) by O(log(|M_lat| |L_lat| |Φ| H/δ)); here each context is the observed one,
+and only the target (r_h, x_{h+1}) is resampled. Since the trajectories are independent and the per-trajectory sum
+Σ_h Δ_h lies in [0, 2(H + 1)], a Bernstein bound with a union bound over M_lat∘Φ passes from the in-sample sum to
+Σ_h E_{μ_h} Δ_h(M̂, φ̂) ≤ β/n with β as stated. Combining the three displays gives the theorem.
+
+**Remark (a possible gap in a tangent step of [1]).** In the proof of [1, Lemma G.1], eq. (64) evaluates the tangent
+sequence on fresh trajectories and factorizes the expectation over the steps of a trajectory, using
+
+  −log E_traj Π_h Z_h ≥ ½ Σ_h E_{d_h} D_H²(M_h(φ(x), a), φ♯M*_obs,h(x, a)),  Z_h = √(M_h/φ♯M*_obs,h) at the sample.
+
+Each step alone satisfies this ([1, Lemma G.3]), but within a trajectory x_{h+1} is the next context, so the factors
+are dependent and the product inequality can fail: in `sim/tangent_check.py` a model that underpredicts a branch
+of mass p = 0.2 at step 1 and is wrong on that branch at step 2 gives 0.112 on the left against 0.306 on the right.
+This hints at a possible gap in that step. The route above, with observed contexts and a concentration step across
+trajectories, gives the conclusion of [1, Lemma G.1] up to a factor of order H in the logarithmic term, which is
+the form used here.
 
 ## Scope
 
@@ -101,6 +114,9 @@ factor absorbed in β. Combining the three displays gives the theorem.
   observations mapped to a random latent state), random latent models and random stochastic observation policies.
   It asserts the recursion δ_{h+1} ≤ δ_h + e_h and the value bound; the largest ratio of the value gap to the bound
   is 0.865. With φ = φ* and the true latent model the errors vanish and the values agree exactly.
+- `tangent_check.py`: both sides of the trajectory-level inequality of the Remark, computed exactly. It asserts the
+  single-step inequality on 200 random instances with H = 1 and finds the ratio 0.365 on the targeted instance;
+  random instances with H = 2, 3 stay above 1.
 
 ## Lean
 
