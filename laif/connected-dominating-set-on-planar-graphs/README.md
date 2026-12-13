@@ -18,7 +18,7 @@ Theorem 2 is stated against the fractional dominating set optimum, against which
 
 **Corollary 3.** For every ε ∈ (0, 1] there is a randomized algorithm with a constant number of rounds, depending on ε, that always outputs a connected dominating set S, with expected size E|S| ≤ (2 + ε) · γ_t(G), so E|S| ≤ (2 + ε) · γ_c(G) whenever γ_c(G) ≥ 2.
 
-For deterministic algorithms with a constant number of rounds, the previous best bound is a ratio of about 36 against γ_c(G), implied by the connection step of [2], which enlarges a dominating set by a factor of about 6, applied to the total dominating set of [1]. For randomized algorithms the same connection step applied to the scheme of [1, Theorem D] implies a ratio of about 6 in expectation. The algorithms below use the dominating sets of [1] and a different connection step, which uses planarity. Sparse connected spanning subgraphs of large girth also give the linear-size skeletons of [3].
+For deterministic algorithms with a constant number of rounds, the previous best bound is a ratio of 36 against γ_c(G), implied by the connection step of [2, Lemma 16], which enlarges a dominating set by a factor of 6, applied to the total dominating set of [1]. For randomized algorithms the same connection step applied to the scheme of [1, Theorem D] implies a ratio of about 6 in expectation. The algorithms below use the dominating sets of [1] and a different connection step, which uses planarity. Sparse connected spanning subgraphs of large girth also give the linear-size skeletons of [3].
 
 ## Connection step
 
@@ -66,12 +66,22 @@ The scripts build random planar graphs (Delaunay triangulations of random points
 
 Both need `networkx`, `numpy` and `scipy` and run in a few seconds.
 
+## Lean
+
+[`lean/CdsCount.lean`](lean/CdsCount.lean), Lean 4 with Mathlib, standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)). It checks the counting part of the proofs for total dominating sets, and the arithmetic of the constants of Theorems 1 and 2 and Corollary 3.
+
+- `two_mul_card_components_le`. For a simple graph G and a finite vertex set T in which every member of T has a neighbour in T, twice the number of components of G[T] is at most |T| (`components_surj` shows that every component is counted). It rests on `two_mul_card_image_le`: if every element of a finite set has another element with the same image under f, the image has at most half as many elements.
+- `card_union_biUnion_le`. Adding to T the ends of a family of edges adds at most the number of ends outside T: |T ∪ ⋃ ends(e)| ≤ |T| + Σ |ends(e) \ T|.
+- `size_bound`. For natural numbers t, c, x, L, S, m, r with L ≥ 3, S ≤ t + m + r, m + 2 ≤ 2c, 2c ≤ t, r ≤ 2x, and either x = 0 or (L − 1)(t − 1 + x) ≤ (L + 1)(t − 2), it gives S ≤ (2 + 4/(L − 1)) t. Here t = |T|, m is the cost of M, x is the number of edges of K outside a spanning tree and r is their cost; the last hypothesis is the edge bound for planar graphs of girth larger than L.
+- `ratio_total`, `ratio_dom` and `ratio_rand` give 6 (2 + 4/(L − 1)) ≤ 12 + ε for L − 1 ≥ 24/ε, 7 (3 + 4/(L − 1)) ≤ 21 + ε for L − 1 ≥ 28/ε, and (2 + 4/(L − 1))(1 + ε/6) ≤ 2 + ε for L − 1 ≥ 12/ε and 0 < ε ≤ 1. `choice_L` shows that L = ⌈k/ε⌉ + 1 meets L − 1 ≥ k/ε.
+- Non-vacuity. `size_bound_nonvacuous` meets all hypotheses of `size_bound` with x = 1 (t = 4, c = 2, L = 3, S = 8). `components_nonvacuous` applies the component bound to the path on two vertices. `label_bound_content` shows that the bound of `two_mul_card_image_le` fails for a single element without a partner. `ratio_total_attained` and `ratio_dom_attained` show that the bounds of `ratio_total` and `ratio_dom` are met with equality at ε = 1 with L = 25 and L = 29. `ratio_rand_instance` applies `ratio_rand` at ε = 1, L = 13, where the left side is 49/18.
+
 ## Scope
 
 - The factors 6 and 7 come from [1]. The connection step works on every total dominating set, with |S| < (2 + 4/(L − 1)) |T|, and on every dominating set, with |S| ≤ (3 + 4/(L − 1)) |D|.
 - The rounds are counted in LOCAL; the cycles of step 3 are collected with messages of unbounded size.
 - The guarantee of Corollary 3 holds in expectation, as the one of [1, Theorem D (i)].
-- Not formalized: the proofs above are on paper only.
+- Not formalized: that H is planar and connected, that K is connected, contains M and has girth larger than L, the edge bound for planar graphs of large girth (a hypothesis of `size_bound`), that M has at most c − 1 edges of positive cost (the hypothesis m + 2 ≤ 2c), that every edge of K adds at most its cost and every edge outside M costs at most 2 (the link from `card_union_biUnion_le` to the hypotheses S ≤ t + m + r and r ≤ 2x), the bound |S| ≤ (3 + 4/(L − 1)) |D| for Theorem 2, the comparisons between the optima γ_{t,f}, γ_t, γ_f and γ_c, the expectation step of Corollary 3, that S is a connected dominating set, the round count, and the results of [1].
 
 ## References
 
