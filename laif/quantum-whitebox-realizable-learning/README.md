@@ -6,7 +6,7 @@ Written 13 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | realizable learning with U, U† of any class closed under intersections, VC dimension d (intervals, axis-parallel boxes, conjunctions, k-CNF, linear subspaces, thresholds) | O((d + log(1/δ)) log⁹(1/ε)/√ε) [1] | O(d log(1/δ)/√ε), by a proper learner | Claim; simulated; spanning, essential-point, Grover-trial, time, cost-integral and confidence steps in Lean |
+| Thm 1 | realizable learning with U, U† of any class closed under intersections (or, by Remark 3, under unions), VC dimension d (intervals, axis-parallel boxes, conjunctions, k-CNF, linear subspaces, thresholds) | O((d + log(1/δ)) log⁹(1/ε)/√ε) [1] | O(d log(1/δ)/√ε), by a proper learner | Claim; simulated; spanning, essential-point, Grover-trial, time, cost-integral and confidence steps in Lean |
 | Cor 2 | the same, every sufficiently small constant δ | Ω(d/√ε) [1] | Θ(d/√ε) | Claim |
 
 So for classes closed under intersections the query complexity with U and U† is d/√ε up to a constant, with no factor depending on log(1/ε).
@@ -50,6 +50,8 @@ E Σ_{t: e_t ≥ ε} 1/e_t = E T_ε ≤ 6d/ε,  E Σ_{t: e_t ≥ ε} e_t^{−1/2
 *Confidence.* Make L = O(log(2/δ)) independent runs and output cl(S₁ ∪ ... ∪ S_L), the closure of all positive points seen. It lies in C, contains the output of every run and lies in c, so its error is at most the smallest error of the runs, and it fails only if every run fails. ∎
 
 **Corollary 2.** For every class closed under intersections with VC dimension d ≥ 2 and every sufficiently small constant δ, the query complexity of realizable learning with U and U† is Θ(d/√ε): the upper bound is Theorem 1 and the lower bound is [1, Section 6].
+
+**Remark 3 (classes closed under unions).** If C is closed under arbitrary unions, the class of complements {X \ c : c ∈ C} is closed under intersections and has the same VC dimension. Applying a NOT gate to the label qubit after U (and before U†) turns U into the state-preparation unitary for the complemented target, so Theorem 1 and Corollary 2 hold for C as well.
 
 Plugging the closure learner into the equivalence-query reduction of [1] prices every counterexample at O(1/√ε) and needs Ω(log(1/ε)) counterexamples already for thresholds; pricing each counterexample at O(e_t^{−1/2}) and counting stream time removes this factor.
 
