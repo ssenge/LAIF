@@ -1,6 +1,6 @@
 """K = 2 DINO head on whitened two-view Gaussian features: check the closed-form flow and its global behaviour.
 
-wdot = (4/tau_s) [ phi(2|w|/tau_t)/tau_t * R w - phi(2|w|/tau_s)/tau_s * w ],  phi(b) = E sigma'(b G).
+wdot = (2/tau_s) [ phi(2|w|/tau_t)/tau_t * R w - phi(2|w|/tau_s)/tau_s * w ],  phi(b) = E sigma'(b G).
 """
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -28,7 +28,7 @@ def psi(b):
 
 def flow(w, R, ts, tt):
     r = np.linalg.norm(w)
-    return 4 / ts * (phi(2 * r / tt) / tt * (R @ w) - phi(2 * r / ts) / ts * w)
+    return 2 / ts * (phi(2 * r / tt) / tt * (R @ w) - phi(2 * r / ts) / ts * w)
 
 def mc_grad(w, R, ts, tt, n, rng):
     d = len(w)
@@ -36,7 +36,7 @@ def mc_grad(w, R, ts, tt, n, rng):
     Z = rng.multivariate_normal(np.zeros(2 * d), C, size=n)
     z, zp = Z[:, :d], Z[:, d:]
     diff = sig(2 * zp @ w / tt) - sig(2 * z @ w / ts)
-    return 2 / ts * (diff[:, None] * z).mean(0)
+    return 1 / ts * (diff[:, None] * z).mean(0)
 
 def root(rho, ts, tt):
     """positive root of rho psi(2r/tt) = psi(2r/ts) by bisection on log r (assumes a sign change)."""
@@ -69,7 +69,7 @@ if __name__ == "__main__":
         finals = []
         for t in range(5):
             w = rng.normal(size=3) * rng.choice([1e-3, 1.0, 30.0])
-            sol = solve_ivp(lambda t, y: flow(y, R, ts, tt), (0, 400), w, rtol=1e-10, atol=1e-12)
+            sol = solve_ivp(lambda t, y: flow(y, R, ts, tt), (0, 800), w, rtol=1e-10, atol=1e-12)
             finals.append(sol.y[:, -1])
         rs = [np.linalg.norm(f) for f in finals]
         if tt < 0.7 * ts:

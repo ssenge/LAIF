@@ -6,7 +6,8 @@ In DINO-type self-distillation [1] a student head and a teacher head map two vie
 K prototypes, the teacher output is sharpened by a lower temperature τ_t < τ_s and centred, and the student is
 trained by cross-entropy to match the teacher, with a stop-gradient on the teacher. Two collapse modes are reported
 in [1]: a uniform output, and one prototype that takes all inputs. Sharpening counters the first and centering the
-second, and teacher temperatures above about 0.06 fail without a warm-up at τ_s = 0.1. This folder gives the exact
+second. With τ_s = 0.1 the teacher temperature in [1] is warmed up from 0.04 to 0.07, and higher values are
+reported as unstable. This folder gives the exact
 collapse boundary in a model where it can be computed, and a global analysis for two prototypes. Related critical
 points appear in [2], from a zero crossing of the loss Hessian of a passive Gaussian mixture probe on an evolving
 encoder, and in [3], from a per-mode linear stability analysis of joint-embedding predictive training.
@@ -21,20 +22,23 @@ encoder, and in [3], from a per-mode linear stability analysis of joint-embeddin
   the top canonical correlation of the two views, for any number K of prototypes. For whitened features the same
   holds with an EMA teacher of any rate. Without sharpening (τ_t = τ_s) the uniform state is never unstable, since
   ρ₁ ≤ 1.
-- **Global dynamics for two prototypes.** For jointly Gaussian whitened views and K = 2, the head flow is exactly
+- **Global dynamics for two prototypes.** For jointly Gaussian whitened views with ρ₁ < 1 and K = 2, the head flow is exactly
   ẇ = (2/τ_s)[(1/τ_t)φ(2|w|/τ_t) R w − (1/τ_s)φ(2|w|/τ_s) w], with φ(b) = E σ′(bG). If τ_t ≥ ρ₁ τ_s, every
   trajectory converges to the uniform state. If τ_t < ρ₁ τ_s and ρ₁ > ρ₂, there is a unique non-collapsed fixed
   point ±r* e₁, with r* the unique root of ρ₁ ψ(2r/τ_t) = ψ(2r/τ_s), ψ(b) = bφ(b), and every trajectory with
   w(0)·e₁ ≠ 0 converges to it. The head uses only the most invariant direction e₁, even when several canonical
-  correlations exceed τ_t/τ_s. With an EMA teacher the fixed points are the same, and r* e₁ is locally stable for
+  correlations exceed τ_t/τ_s (here τ_t/τ_s = ρ₁ = 1 is excluded). With an EMA teacher the fixed points are the same, and r* e₁ is locally stable for
   every EMA rate.
-- **Centering.** For features with mean m, without centering the mean direction is unstable for every τ_t < τ_s,
-  with excess growth rate proportional to |m|²(1/τ_t − 1/τ_s): one prototype takes all inputs. Centering the teacher
-  logits removes this mode and damps it by |m|²/τ_s, and the boundary returns to τ_t < ρ₁ τ_s for the centred
-  features.
-- **Real features.** For a randomly initialized ResNet-18 on CIFAR-10 with DINO-type augmentations, ρ₁ = 0.772, so
+- **Centering.** For features z = m + ξ with Cov ξ = I and E ξ′ξᵀ = R, without centering the mean direction
+  m̂ = m/|m| is unstable as soon as (m̂ᵀRm̂ + |m|²)/(1 + |m|²) > τ_t/τ_s, which for every τ_t < τ_s holds once |m| is
+  large enough: one prototype takes all inputs. Centering the teacher logits removes the |m|² term from the teacher
+  side, and the boundary becomes τ_t < ρ̃₁τ_s with ρ̃₁ = λ_max((I + mmᵀ)^{−1/2} R (I + mmᵀ)^{−1/2}) ≤ ρ₁ (equality iff
+  m ⊥ e₁). If the student input is centred as well, the boundary is τ_t < ρ₁τ_s.
+- **Real features.** For a randomly initialized ResNet-18 (seed 0, d = 512) on 4000 CIFAR-10 images with DINO-type
+  augmentations, the sample value of ρ₁ is 0.772, so
   τ_t* = 0.0772 at τ_s = 0.1. A free linear head with K = 2 or K = 16 trained by the centred DINO loss on these frozen
-  features leaves the uniform state at τ_t = 0.97 τ_t* and returns to it at τ_t = 1.03 τ_t*.
+  features (student and teacher inputs centred) leaves the uniform state at τ_t = 0.97 τ_t* and returns to it at
+  τ_t = 1.03 τ_t*.
 
 ## Setting
 
@@ -54,8 +58,8 @@ p ≈ (1/K)(1 + P·logits), so
 
   Ẇ = (1/(K τ_s)) P (W̄ R/τ_t − W Σ/τ_s) + higher order.
 
-With W̄ = W each row moves by the symmetric matrix A = R/τ_t − Σ/τ_s. The preconditioned flow has the same inertia
-as A (Sylvester), and A has a positive eigenvalue if and only if max_v vᵀRv/vᵀΣv > τ_t/τ_s, that is ρ₁ > τ_t/τ_s.
+With W̄ = W each row moves by the symmetric matrix A = R/τ_t − Σ/τ_s (Σ ≻ 0 assumed). A is congruent to
+Σ^{−1/2}AΣ^{−1/2} = M/τ_t − I/τ_s with M = Σ^{−1/2}RΣ^{−1/2}, so by Sylvester's law of inertia A has a positive eigenvalue if and only if max_v vᵀRv/vᵀΣv > τ_t/τ_s, that is ρ₁ > τ_t/τ_s.
 For whitened features and an EMA teacher, along an eigenvector of R with eigenvalue ρ the pair (w, w̄) obeys the
 matrix [[−a/τ_s, aρ/τ_t], [η, −η]] with a = 1/(K τ_s); its trace is negative and its determinant is
 aη(1/τ_s − ρ/τ_t), so the mode is unstable if and only if ρ > τ_t/τ_s, for every η > 0.
@@ -69,16 +73,19 @@ E[z g(w·z′)] = R w E g′(w·z′) and E[z g(w·z)] = w E g′(w·z). The flo
 The direction follows the Rayleigh quotient flow with a positive speed α(r), so uᵀRu increases and u → ±e₁ whenever
 u(0)·e₁ ≠ 0 and ρ₁ > ρ₂. On the radius, ṙ < 0 exactly when uᵀRu ψ(2r/τ_t) < ψ(2r/τ_s).
 
-- φ is decreasing in b, so ψ(κb) ≤ κψ(b) for κ = τ_s/τ_t ≥ 1. Hence uᵀRu ψ(2r/τ_t) ≤ ρ₁κψ(2r/τ_s), and for
-  ρ₁κ ≤ 1 the radius decreases strictly for all r > 0. Every trajectory converges to the uniform state.
+- φ is decreasing in b, so ψ(κb) ≤ κψ(b) for κ = τ_s/τ_t ≥ 1, with strict inequality for κ > 1. Hence
+  uᵀRu ψ(2r/τ_t) ≤ ρ₁κψ(2r/τ_s), and for ρ₁κ ≤ 1 (excluding ρ₁ = κ = 1) the radius decreases strictly for all
+  r > 0. For κ < 1 the same follows from ψ increasing (ψ′(b) = ∫σ′(u)γ(u/b)u²/b³ du > 0) and uᵀRu ≤ ρ₁ ≤ 1. The
+  bound ṙ ≤ r(α(r)ρ₁ − β(r)) < 0 is autonomous, so every trajectory converges to the uniform state.
 - For uniqueness, write ψ(eˣ) = ∫σ′(u) γ(u e^{−x}) du, with γ the standard normal density. This is the convolution
   in x of the density of Y = log|U| (U logistic), f_Y(y) = 2e^y σ′(e^y), with the kernel exp(−e^{2y}/2)/√(2π). The
   kernel is strictly log-concave. With u = e^y, (log f_Y)″ = −u(tanh(u/2) + (u/2) sech²(u/2)) < 0, so f_Y is
   log-concave. A convolution of log-concave functions is log-concave (the Prékopa theorem), so x ↦ log ψ(eˣ) is
-  strictly concave, and ψ(κb)/ψ(b) is strictly decreasing in b for κ > 1.
+  concave. It is real-analytic and not affine (its slope is 1 as x → −∞ and 0 as x → ∞), so its second derivative
+  has only isolated zeros and the function is strictly concave. Hence ψ(κb)/ψ(b) is strictly decreasing in b for
+  κ > 1.
 - The ratio ρ₁ψ(κb)/ψ(b) runs from ρ₁κ (as b → 0, since ψ(b) ∼ b/4) to ρ₁ (as b → ∞, since ψ → 1/√(2π)). So for
-  ρ₁κ > 1 > ρ₁ the radial equation on e₁ has exactly one positive root r*, repelling from below and attracting from
-  above.
+  ρ₁κ > 1 > ρ₁ the radial equation on e₁ has exactly one positive root r*, attracting on (0, ∞), and the origin repels.
 - The radius stays bounded: for large r, ṙ ≈ r(uᵀRu − 1)/(√(2π) τ_s r) < 0. Once uᵀRu > τ_t/τ_s, the origin repels.
 - The radial equation is asymptotically autonomous as u → ±e₁, so r → r*.
 
@@ -92,14 +99,15 @@ with eigenvalue ρ_i of R the determinant is η(2/τ_s)(ρ₁ − ρ_i)A(r*)/r* 
 **Centering.** With z = m + ξ, Cov ξ = I and E ξ′ξᵀ = R, the second moments are I + mmᵀ and R + mmᵀ. Without
 centering the linearization is Ẇ = (1/(K τ_s)) P W ((R + mmᵀ)/τ_t − (I + mmᵀ)/τ_s), whose quadratic form in the
 direction m has the extra term |m|²(1/τ_t − 1/τ_s) > 0. With c the mean teacher logit, the teacher sees W̄ξ′, and the
-matrix becomes R/τ_t − (I + mmᵀ)/τ_s.
+matrix becomes R/τ_t − (I + mmᵀ)/τ_s, whose top generalized eigenvalue gives ρ̃₁. With centred student inputs the
+student term is I/τ_s and the boundary is ρ₁.
 
 ## Scope
 
 - The analysis is for a linear head on features held fixed. In [1] the head is a weight-normalized layer behind an
   MLP and the backbone trains jointly, so the canonical correlation of the features at initialization gives a
   prediction of the collapse onset, not of the full training run. The value 0.0772 measured here for a random
-  ResNet-18 on CIFAR-10 lies close to the boundary of about 0.06 to 0.07 reported in [1] for ImageNet, without a claim
+  ResNet-18 on CIFAR-10 lies close to the value 0.07 of [1] for ImageNet, without a claim
   that the two settings coincide.
 - The threshold for any K and the centering statement are linear (local) results; the threshold itself needs only
   second moments, which is why it holds on the non-Gaussian real features. The global statements need Gaussian views
@@ -134,9 +142,11 @@ two-prototype analysis:
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: the linearization and the Gaussian integration by parts, the log-concavity of ψ(eˣ) (Prékopa), the
-convergence of the Rayleigh flow and of the asymptotically autonomous radial equation, and the EMA local stability
-(checked numerically).
+Not formalized (Claim): the linearization, the congruence step and the Gaussian integration by parts; the
+monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
+the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
+the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability; the centering
+statement.
 
 ## References
 
