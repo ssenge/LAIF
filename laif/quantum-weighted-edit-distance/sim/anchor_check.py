@@ -70,13 +70,13 @@ def edit(rng, X, sigma, e):
         else: s.insert(p, rng.choice(sigma))
     return "".join(s)
 
-def trial(rng, c, sigma="abc", W=4, n=160, padded=False):
+def trial(rng, c, sigma="abc", W=4, n=160, padded=False, emax=3):
     w = {}
     for a in sigma:
         w[(a, '')] = rng.randint(1, W); w[('', a)] = rng.randint(1, W)
         for b in sigma:
             if a != b: w[(a, b)] = rng.randint(1, W)
-    X = gen(rng, n, sigma, 0.3); Y = edit(rng, X, sigma, rng.randint(1, 3))
+    X = gen(rng, n, sigma, 0.3); Y = edit(rng, X, sigma, rng.randint(1, emax))
     F = dp(X, Y, w); B = dp(X[::-1], Y[::-1], {(k[0], k[1]): v for k, v in w.items()})
     d = F[len(X)][len(Y)]
     if d == 0: return None
@@ -124,30 +124,36 @@ if __name__ == "__main__":
     c = int(sys.argv[1]) if len(sys.argv) > 1 else 6
     N = int(sys.argv[2]) if len(sys.argv) > 2 else 300
     padded = len(sys.argv) > 3 and sys.argv[3] == "pad"
+    long = len(sys.argv) > 4 and sys.argv[4] == "long"   # long strings, small distances: many nontrivial windows
+    kw = dict(W=2, n=360, emax=1) if long else {}
     rng = random.Random(12345 + c)
     ok = bad = nontriv = 0
     for t in range(N):
-        r = trial(rng, c, padded=padded)
+        r = trial(rng, c, padded=padded, **kw)
         if r is None: continue
         good, (i, j, n, k, d) = r
         if i > 0 or j < n: nontriv += 1
         if good: ok += 1
         else: bad += 1; print("FAIL", c, (i, j, n, k, d))
-    print(f"padded={padded} c={c}: ok={ok} bad={bad} nontrivial windows={nontriv}")
+    print(f"padded={padded} long={long} c={c}: ok={ok} bad={bad} nontrivial windows={nontriv}")
     if c >= 6: assert bad == 0
 
 def fixed_window_counterexample(seed=7, n=220, W=50):
-    """X = c Z, Y = Z d with cheap indels only for c, d: the fixed local window
-    Y(i..j+|Y|-|X|] of the unweighted lemma gives a non-optimal anchor."""
+    """X = c Z, Y = Z d with cheap indels only for c, d, under a METRIC weight function on
+    {a,b,c,d,''}: the fixed local window Y(i..j+|Y|-|X|] of the unweighted lemma gives an
+    anchor that lies on no optimal alignment."""
     rng = random.Random(seed)
     Z = "".join(rng.choice("ab") for _ in range(n))
     X, Y = "c" + Z, Z + "d"
     sig = "abcd"; w = {}
+    gap = {'a': W, 'b': W, 'c': 1, 'd': 1}
     for a in sig:
-        w[(a, '')] = w[('', a)] = W
+        w[(a, '')] = w[('', a)] = gap[a]
         for b in sig:
-            if a != b: w[(a, b)] = 1
-    w[('c', '')] = 1; w[('', 'd')] = 1
+            if a != b: w[(a, b)] = 1 if {a, b} in ({'a', 'b'}, {'c', 'd'}) else W - 1
+    pts = list(sig) + ['']
+    cost = lambda a, b: 0 if a == b else w[(a, b)]
+    assert all(cost(a, b) <= cost(a, m) + cost(m, b) for a in pts for b in pts for m in pts)  # metric
     F = dp(X, Y, w); d = F[len(X)][len(Y)]
     B = dp(X[::-1], Y[::-1], w)
     k = d; T = 6 * k + 2; x = len(X) // 2
