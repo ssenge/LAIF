@@ -73,36 +73,56 @@ theorem sum_sqrt_le (a : ℕ → ℝ) (H : ℕ) (ha : ∀ h, 0 ≤ a h) :
   rw [← Real.sqrt_sq hm]
   exact Real.sqrt_le_sqrt hcs
 
-/-- Assembly: if the risk is at most `H ∑_h (e h + e' h)` and each per-step error along the two covered policies is
-at most `√(C Δ h)`, then the risk is at most `2 H √(H C ∑ Δ h)`. -/
-theorem risk_bound (risk C : ℝ) (e e' Δ : ℕ → ℝ) (H : ℕ) (hC : 0 ≤ C) (hΔ : ∀ h, 0 ≤ Δ h)
-    (hrisk : risk ≤ H * ∑ h ∈ range H, (e h + e' h))
+/-- Assembly: if the risk is at most `K ∑_{h < N} (e h + e' h)` and each per-step error along the two covered policies
+is at most `√(C Δ h)`, then the risk is at most `2 K √(N C ∑ Δ h)`. In the theorem `K = H` and `N = H + 1` (steps
+`0, …, H`, step `0` being the initial latent law). -/
+theorem risk_bound (risk C K : ℝ) (e e' Δ : ℕ → ℝ) (N : ℕ) (hC : 0 ≤ C) (hK : 0 ≤ K) (hΔ : ∀ h, 0 ≤ Δ h)
+    (hrisk : risk ≤ K * ∑ h ∈ range N, (e h + e' h))
     (he : ∀ h, e h ≤ Real.sqrt (C * Δ h)) (he' : ∀ h, e' h ≤ Real.sqrt (C * Δ h)) :
-    risk ≤ 2 * H * Real.sqrt (H * (C * ∑ h ∈ range H, Δ h)) := by
-  have hs : ∑ h ∈ range H, (e h + e' h) ≤ 2 * ∑ h ∈ range H, Real.sqrt (C * Δ h) := by
+    risk ≤ 2 * K * Real.sqrt (N * (C * ∑ h ∈ range N, Δ h)) := by
+  have hs : ∑ h ∈ range N, (e h + e' h) ≤ 2 * ∑ h ∈ range N, Real.sqrt (C * Δ h) := by
     rw [mul_sum]; exact sum_le_sum (fun h _ => by linarith [he h, he' h])
-  have hq := sum_sqrt_le (fun h => C * Δ h) H (fun h => mul_nonneg hC (hΔ h))
+  have hq := sum_sqrt_le (fun h => C * Δ h) N (fun h => mul_nonneg hC (hΔ h))
   rw [← mul_sum] at hq
-  have hH : (0 : ℝ) ≤ H := Nat.cast_nonneg H
-  calc risk ≤ H * ∑ h ∈ range H, (e h + e' h) := hrisk
-    _ ≤ H * (2 * ∑ h ∈ range H, Real.sqrt (C * Δ h)) := mul_le_mul_of_nonneg_left hs hH
-    _ ≤ H * (2 * Real.sqrt (H * (C * ∑ h ∈ range H, Δ h))) := by gcongr
-    _ = 2 * H * Real.sqrt (H * (C * ∑ h ∈ range H, Δ h)) := by ring
+  calc risk ≤ K * ∑ h ∈ range N, (e h + e' h) := hrisk
+    _ ≤ K * (2 * ∑ h ∈ range N, Real.sqrt (C * Δ h)) := mul_le_mul_of_nonneg_left hs hK
+    _ ≤ K * (2 * Real.sqrt (N * (C * ∑ h ∈ range N, Δ h))) := by gcongr
+    _ = 2 * K * Real.sqrt (N * (C * ∑ h ∈ range N, Δ h)) := by ring
 
-/-- Non-vacuity: the hypotheses of `flow_total` hold with a positive error, and the bound is attained. -/
+/-- Non-vacuity of `flow_total`: its hypotheses hold with positive errors `e h = 1/2` and gaps `δ h = h/2`, so the
+bounded quantity is positive. -/
 theorem flow_total_nonvacuous :
-    (fun _ : ℕ => (0 : ℝ)) 0 ≤ (0 : ℝ) ∧
-    ∑ h ∈ range 1, ((fun _ : ℕ => (1 / 2 : ℝ)) h + (fun _ : ℕ => (0 : ℝ)) h) =
-      (1 : ℕ) * ((0 : ℝ) + ∑ h ∈ range 1, (fun _ : ℕ => (1 / 2 : ℝ)) h) := by
-  norm_num
+    ∃ e δ : ℕ → ℝ, (∀ h, 0 ≤ e h) ∧ δ 0 ≤ 0 ∧ (∀ h, δ (h + 1) ≤ δ h + e h) ∧
+      0 < ∑ h ∈ range 3, (e h + δ h) ∧
+      ∑ h ∈ range 3, (e h + δ h) ≤ (3 : ℕ) * (0 + ∑ h ∈ range 3, e h) := by
+  refine ⟨fun _ => 1 / 2, fun h => (h : ℝ) / 2, fun _ => by norm_num, by norm_num,
+    fun h => by push_cast; linarith, by simp [sum_range_succ]; norm_num, ?_⟩
+  exact flow_total (fun _ => 1 / 2) (fun h => (h : ℝ) / 2) 0 3 (fun _ => by norm_num) (by norm_num)
+    (fun h => by push_cast; linarith)
 
-/-- Non-vacuity of `mean_le_sqrt_conc`: on two points with `d = (1/2, 1/2)`, `μ = d`, `C = 1`, `f = (0, 2)` the
-mean is `1` and the bound is `√2`, so the inequality is strict and not decided by a degenerate case. -/
+/-- Non-vacuity of `mean_le_sqrt_conc`: on two points with `d = μ = (1/2, 1/2)`, `C = 1` and `f = (0, 2)` all
+hypotheses hold and the inequality is strict (`1 < √2`). -/
 theorem mean_nonvacuous :
-    ∑ i : Fin 2, ![1/2, 1/2] i * ![0, 2] i = (1 : ℝ) ∧
-    Real.sqrt (1 * ∑ i : Fin 2, ![1/2, 1/2] i * ![(0 : ℝ), 2] i ^ 2) = Real.sqrt 2 := by
-  constructor
+    ∃ d μ f : Fin 2 → ℝ, ∃ C : ℝ, (∀ i, 0 ≤ d i) ∧ ∑ i, d i = 1 ∧ (∀ i, 0 ≤ f i) ∧ (∀ i, d i ≤ C * μ i) ∧
+      ∑ i, d i * f i < Real.sqrt (C * ∑ i, μ i * f i ^ 2) := by
+  refine ⟨![1/2, 1/2], ![1/2, 1/2], ![0, 2], 1, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i; fin_cases i <;> norm_num
   · norm_num [Fin.sum_univ_two]
-  · congr 1; norm_num [Fin.sum_univ_two]
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num
+  · norm_num [Fin.sum_univ_two]
+    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+
+/-- Non-vacuity of `risk_bound`: its hypotheses hold with a positive risk `1`, and the bound is attained. -/
+theorem risk_bound_nonvacuous :
+    ∃ e Δ : ℕ → ℝ, (∀ h, 0 ≤ Δ h) ∧ (1 : ℝ) ≤ 1 * ∑ h ∈ range 1, (e h + e h) ∧
+      (∀ h, e h ≤ Real.sqrt (1 * Δ h)) ∧
+      2 * 1 * Real.sqrt ((1 : ℕ) * (1 * ∑ h ∈ range 1, Δ h)) = 1 := by
+  have hs : Real.sqrt (1 * (1 / 4 : ℝ)) = 1 / 2 := by
+    rw [show (1 : ℝ) * (1 / 4) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  refine ⟨fun _ => 1 / 2, fun _ => 1 / 4, fun _ => by norm_num, by norm_num, fun _ => hs.ge, ?_⟩
+  simp only [sum_range_one, Nat.cast_one, one_mul]
+  rw [show Real.sqrt (1 / 4 : ℝ) = 1 / 2 by simpa using hs]; norm_num
 
 end OffSelfPred

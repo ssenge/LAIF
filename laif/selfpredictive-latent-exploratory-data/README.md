@@ -11,25 +11,27 @@ reward and latent state. The self-predictive error of a pair (M, φ) at (x, a) i
 the squared Hellinger distance between the predicted joint law of (r, s′) and the law of (r, φ(x′)) under the true
 dynamics. In [1] self-predictive estimation is combined with a latent planner through an optimism term, which makes
 the estimation error controllable along the policies the planner plays, and the authors expect that with additional
-exploratory data the optimism term can be removed ([1], footnote 10). This folder gives that statement with an
-explicit rate.
+exploratory data, as in hybrid reinforcement learning, the optimism term can be removed ([1], footnote 10). This
+folder gives an offline analogue of that statement, with an explicit rate: exploratory data alone, a plug-in planner,
+and no optimism.
 
 ## Results
 
 - **Occupancy-flow lemma.** For any decoder φ, latent model M and observation policy π, with q_h the law of
-  (φ(x_h), a_h) under π and π̄_h(a | s) = q_h(s, a)/q_h(s), the value of π in the true system and the value of the
+  (φ(x_h), a_h) under π and π̄_h(a | s) = q_h(s, a)/q_h(s) (arbitrary where q_h(s) = 0), the value of π in the true system and the value of the
   Markov latent policy π̄ in M differ by at most Σ_h (e_h + δ_h) ≤ H (e_init + Σ_h e_h), where
   e_h = E_{d^π_h} TV(M_h(φ(x), a), φ♯M*_obs,h(x, a)) and e_init is the error of the initial latent law.
 - **No optimism from exploratory data.** Let the data be n trajectories of a behaviour policy with occupancies μ_h,
-  and let C = max_{π ∈ Π_lat∘Φ} max_h ‖d^π_h/μ_h‖_∞ be the concentrability over policies that act on a decoded state.
+  let Π_lat be a set of latent policies that contains π*_lat and the optimal policy π_M of every M ∈ M_lat, and let
+  C = max_{π ∈ Π_lat∘Φ} max_h ‖d^π_h/μ_h‖_∞ be the concentrability over these policies acting on a decoded state.
   Let (M̂, φ̂) be the debiased maximum likelihood estimate of [1, Algorithm 4] without its optimism term, and π̂ the
   optimal policy of M̂ composed with φ̂. Under decoder and latent model realizability and mismatch completeness [1,
   Assumption 4.4], with probability 1 − δ,
 
-  J(π*) − J(π̂) ≤ 2H √(H C β/n),  β = O(log(|M_lat| |L_lat| |Φ| H/δ)),
+  J(π*) − J(π̂) ≤ 2H √((H + 1) C β/n),  β = O(log(|M_lat| |L_lat| |Φ| H/δ)),
 
-  so n = O(H³ C log(|M_lat| |L_lat| |Φ| H/δ)/ε²) trajectories give risk ε. Only π* and π̂ need to be covered, and the
-  rate is ε⁻² with no condition on a base algorithm.
+  so n = O(H³ C log(|M_lat| |L_lat| |Φ| H/δ)/ε²) trajectories give risk ε. Coverage is needed only for π* and for
+  the policies π_M∘φ (M ∈ M_lat, φ ∈ Φ) that the procedure can return, and the rate is ε⁻².
 
 ## Setting
 
@@ -37,9 +39,19 @@ Episodes of horizon H, finite action set A, rewards in [0, 1], and a latent MDP 
 observations by a decodable emission ψ*, as in [1]. The decoder class Φ contains the true decoder φ*, the latent
 model class M_lat contains M*_lat, and the class L_lat contains every Γ_φ∘M for φ ∈ Φ and M ∈ M_lat, where
 Γ_φ(s′ | s) = P_{x∼ψ*(s)}(φ(x) = s′) is the mismatch function of [1]. The data are n independent trajectories of a
-fixed behaviour policy; μ_h is its occupancy over (x_h, a_h). By [1, Lemma C.1], C equals the corresponding
-concentrability of the latent MDP over the stochastic policies Γ_Φ∘Π_lat, so it does not grow with the observation
-space. D_H² = ∫(√p − √q)², so TV ≤ D_H.
+fixed behaviour policy; μ_h is its occupancy over (x_h, a_h). Steps run over h = 0, …, H, where step 0 predicts the
+initial latent state φ_1(x_1) from an empty context, and completeness includes Γ_φ∘M_0. D_H² = ∫(√p − √q)², so
+TV ≤ D_H.
+
+C depends on the behaviour only through the latent MDP when the behaviour acts on the true latent state, b = b_lat∘φ*.
+By [1, Lemma C.2], the occupancy of π_lat∘φ at x is ψ*(x | φ*(x)) times the latent occupancy of the stochastic policy
+Γ_φ∘π_lat at φ*(x); with Γ_φ* = id the same holds for the behaviour. The emission factor cancels in the ratio, so
+
+  C ≤ max_{π ∈ Γ_Φ∘Π_lat} max_h ‖d^π_{lat,h}/d^{b}_{lat,h}‖_∞ / min_{s,a} b_lat(a | s),
+
+which does not depend on the observation space. For example, if the latent transitions do not depend on the action
+and the behaviour plays uniform actions, then C ≤ |A| for every decoder class. A behaviour that treats observations
+of one latent state differently can make C much larger than this latent quantity.
 
 ## Proofs
 
@@ -59,17 +71,19 @@ gives δ_h ≤ e_init + Σ_{k<h} e_k, hence the bound H (e_init + Σ_h e_h).
 **Theorem.** Write ε_h(π) = E_{d^π_h} TV(M̂_h(φ̂(x), a), φ̂♯M*_obs,h(x, a)), and include the initial law as step 0.
 For π̂ = π_M̂∘φ̂ the policy depends on x only through φ̂(x), so π̄ = π_M̂ and the lemma gives
 J_M̂(π_M̂) − J(π̂) ≤ H Σ_h ε_h(π̂). For π* = π*_lat∘φ*, the lemma gives a Markov latent policy π̄ with
-J(π*) − J_M̂(π̄) ≤ H Σ_h ε_h(π*), and J_M̂(π̄) ≤ J_M̂(π_M̂) since π_M̂ is optimal in M̂. Adding the two inequalities,
+J(π*) − J_M̂(π̄) ≤ H Σ_h ε_h(π*) (π̄ extended by π_M̂ where its fibre has no mass), and J_M̂(π̄) ≤ J_M̂(π_M̂) since π_M̂ is optimal in M̂. Adding the two inequalities,
 
   J(π*) − J(π̂) ≤ H Σ_h (ε_h(π*) + ε_h(π̂)).
 
 Both policies lie in Π_lat∘Φ, so for each of them TV ≤ D_H, Jensen and concentrability give
 ε_h(π) ≤ √(E_{d^π_h} Δ_h) ≤ √(C E_{μ_h} Δ_h(M̂, φ̂)), and Cauchy-Schwarz over h gives
-Σ_h √(C E_μ Δ_h) ≤ √(H C Σ_h E_μ Δ_h). The estimation step is [1, Lemma G.1] with the optimism term removed: the
-loss there is the debiased log likelihood plus an additive term proportional to γ⁻¹, the argument (a tangent
-sequence bound for the log likelihood [2, Lemma 24] and mismatch completeness) does not use that term, and data
-from a fixed behaviour policy are a special case of the adaptive data allowed there. It gives
-Σ_h E_{μ_h} Δ_h(M̂, φ̂) ≤ β/n with probability 1 − δ. Combining the three displays gives the theorem.
+Σ_{h=0}^H √(C E_μ Δ_h) ≤ √((H + 1) C Σ_h E_μ Δ_h) (C ≥ 1, and step 0 has ratio 1). The estimation step follows
+[1, Lemma G.1] with the optimism term removed: the loss there is the debiased log likelihood plus an additive term
+proportional to γ⁻¹, and the argument (a tangent sequence bound for the log likelihood [2, Lemma 24] and mismatch
+completeness) does not use that term. Applied to the observed contexts it bounds the in-sample sum
+Σ_i Σ_h E_{a∼π_b} Δ_h(M̂, φ̂)(x_h^(i), a) by β. Since the trajectories are independent and Δ_h ∈ [0, 2], a Bernstein
+bound with a union bound over M_lat∘Φ passes from the in-sample sum to Σ_h E_{μ_h} Δ_h(M̂, φ̂) ≤ β/n, at a constant
+factor absorbed in β. Combining the three displays gives the theorem.
 
 ## Scope
 
@@ -96,14 +110,16 @@ from a fixed behaviour policy are a special case of the adaptive data allowed th
   H (e_init + Σ_{h<H} e_h) for nonnegative errors.
 - `mean_le_sqrt_conc`: for a probability vector d ≤ C μ and f ≥ 0, Σ d f ≤ √(C Σ μ f²) (Jensen and concentrability).
 - `sum_sqrt_le`: Σ_{h<H} √a_h ≤ √(H Σ a_h).
-- `risk_bound`: the assembly into 2H √(H C Σ_h Δ_h).
-- `flow_total_nonvacuous`, `mean_nonvacuous`: instances where the hypotheses hold with a positive error, the first
-  with equality in `flow_total` and the second with a strict inequality (1 against √2).
+- `risk_bound`: the assembly: a risk at most K Σ_{h<N} (e_h + e′_h) with e_h, e′_h ≤ √(C Δ_h) is at most
+  2K √(N C Σ_h Δ_h); the theorem uses K = H and N = H + 1.
+- `flow_total_nonvacuous`, `mean_nonvacuous`, `risk_bound_nonvacuous`: explicit instances that satisfy every
+  hypothesis of the corresponding theorem with positive errors; `mean_nonvacuous` has a strict inequality (1 against
+  √2) and `risk_bound_nonvacuous` attains the bound with risk 1.
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 Not formalized: the occupancy-flow lemma for distributions over observations and latent states (checked
-numerically), the estimation step of [1, Lemma G.1], and the coverability identity of [1, Lemma C.1].
+numerically), the estimation step after [1, Lemma G.1], and the occupancy identity of [1, Lemma C.2].
 
 ## References
 
