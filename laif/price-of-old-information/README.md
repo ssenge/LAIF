@@ -10,12 +10,13 @@ Posted 2026-12-11.
 | The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check; the counting and minimax steps in Lean |
 | The same network; the rates rise by any β > 0 with kβ ≥ s, including rises smaller than the free capacity | As above | With a_r = (min(rβ, s) − rs/k)Δ and A = max over r of a_r, every rule loses at least δA − δ√(2ν₁δA) on some set of routers, and the share rule loses exactly δa_r on every set of r routers; A is attained at r = max(1, ⌊s/β⌋) or ⌈s/β⌉ and equals (1 − s/(kβ))sΔ when s/β is an integer | Claim; numerical check; the averaging and minimax steps in Lean |
 | Any number m of parallel links ordered by free-flow time, a point queue on each but the slowest; N_i and S_i are the capacity and the free capacity of the i fastest links, δ_i the gap to the next free-flow time | As above | With A_r = Σ_i δ_i(min(rβ, S_i) − rS_i/k)⁺Δ, every rule loses at least A_r − (r/k)√(2A_r)·Σ_i δ_i√N_i on some set of routers, for every r, and the share rule loses exactly A_r on every set of r routers: the price is max_r A_r up to a term of order √Δ | Claim; numerical check; the averaging and minimax steps in Lean |
+| Two parallel links as in the first row, rises β ≥ s; the routers form a regular hierarchy with g_ℓ blocks on level ℓ, and each router sees its own block of level ℓ Δ_ℓ late (0 = Δ₀ < Δ₁ < ... < Δ_h) and everything Δ_h late | As above | With A = sΣ_ℓ(1 − 1/g_ℓ)(Δ_{ℓ+1} − Δ_ℓ) and c = Σ_ℓ 1/g_ℓ, every rule loses at least δA − δc√(2ν₁δA) on some set of routers, and the rule that gives every block with a rising router the share s/g_ℓ loses at most δA: while its routers see each other, a block costs as much as one router | Claim; numerical check; the averaging and minimax steps in Lean |
 
 In words: a router that sees its own demand rise does not know whether the others rose at the same time. If it takes
 the free capacity of the fast link, all routers may do so together and build a queue; if it leaves the capacity
 unused, the optimum, which knows who rose, uses it. A quadratic queue cost against a linear detour cost fixes the
 balance, and to first order every rule loses the detour cost of the share 1 − 1/k of the free capacity over one
-delay Δ. A smaller rise β costs less: when s/β is an integer, the share is 1 − s/(kβ). A single router, or a central router that sees all demand, loses nothing.
+delay Δ. A smaller rise β costs less: when s/β is an integer, the share is 1 − s/(kβ). Routers that see each other sooner act as one router meanwhile: with g groups that see inside the group Δ₁ late and everything Δ₂ late, the share 1 − 1/k over Δ₂ drops to 1 − 1/k over Δ₁ and 1 − 1/g over the rest. A single router, or a central router that sees all demand, loses nothing.
 
 ## Model
 
@@ -40,6 +41,13 @@ min(ν₁ − s + rβ, ν₁) to link 1 from time 0 on and the rest to link 2.
 queues with capacities ν₁, ..., ν_{m−1}, and link m has ample capacity. Write N_i = ν₁ + ... + ν_i,
 δ_i = τ_{i+1} − τ_i and S_i = max(N_i − U₀, 0), the free capacity of the i fastest links. Up to time 0 the total
 rate is U₀, at time 0 every router of S rises by β > 0, and the optimum fills the links in order of free-flow time.
+
+**Hierarchical information (Theorem 5).** As in the first model, with β ≥ s, but the routers form a regular
+hierarchy: for ℓ = 0, ..., h they are split into g_ℓ blocks of k/g_ℓ routers each, where g₀ = k (single routers),
+g_h = 1, g_{h−1} ≥ 2, and every block of level ℓ is a union of blocks of level ℓ − 1. With delays
+0 = Δ₀ < Δ₁ < ... < Δ_h, router j knows at time t the inflows and routing decisions of the routers in its block of
+level ℓ up to time t − Δ_ℓ, for each ℓ < h, and everything, including the queue, up to time t − Δ_h. Phase ℓ is the
+interval [Δ_ℓ, Δ_{ℓ+1}), of length L_ℓ. For h = 1 this is the first model with Δ = Δ₁.
 
 **Falls (Theorem 2).** Up to time 0 the rates are constant with total U₀ = ν₁ + w, w > 0, and every rate is at
 least max(β, w/k). At time 0 every router of a set S with |S| = r falls by β, where 1 ≤ r ≤ k and rβ ≤ w; the
@@ -94,6 +102,16 @@ In the share rule a rising router sends s_l/k of its rise to link l, where s_l =
 of link l, in order of free-flow time until the rise is used up, and the rest to link m; from time Δ on all
 routers follow the optimum. It loses exactly A_r on every set of size r. So the price of Δ-old information is
 max_r A_r up to a term of order √Δ. For m = 2 and kβ ≥ s this is Theorem 3.
+
+**Theorem 5 (hierarchical information).** In the hierarchical model let A = sΣ_{ℓ<h}(1 − 1/g_ℓ)L_ℓ and
+c = Σ_{ℓ<h} 1/g_ℓ. For every rule there is a set S with expected loss at least δA − δc√(2ν₁δA). In the share rule,
+on phase ℓ every block of level ℓ that contains a rising router adds s/g_ℓ on link 1, taken from the rise of its
+rising router of smallest index, and the rest of every rise goes to link 2; from time Δ_h on the routers fill link
+1 up to ν₁ in the order of their index. On a set S that meets g'_ℓ blocks of level ℓ it loses exactly
+δsΣ_ℓ(1 − g'_ℓ/g_ℓ)L_ℓ ≤ δA, so the price of hierarchical information is δA up to a term of order √Δ_h. With two
+levels (g groups of k/g routers, the own group Δ₁ late, everything Δ₂ late) the price is
+δs((1 − 1/k)Δ₁ + (1 − 1/g)(Δ₂ − Δ₁)), which is δs(1/g − 1/k)(Δ₂ − Δ₁) below the price δ(1 − 1/k)sΔ₂ of Theorem 1
+with delay Δ₂.
 
 ## Proof
 
@@ -177,6 +195,27 @@ whenever ℓ ≤ A_r. For the share rule link l receives at most rs_l/k ≤ s_l 
 (min(rβ, S_i) − rS_i/k)Δ ≥ 0, and if β < S_i/k then rβ < S_i and both add rβ. So the loss is A_r, and from
 time Δ on the rule is optimal.
 
+**Theorem 5.** Fix a phase ℓ and a block B of level ℓ. At a time t < Δ_{ℓ+1} a router of B knows the routers
+outside B only up to time t − Δ_{ℓ+1} < 0, before any rise, since its blocks of level above ℓ are seen at least
+Δ_{ℓ+1} late and its blocks of level up to ℓ lie inside B. So the link-1 volume of B on phase ℓ is a random
+variable H_B(S ∩ B), the same in every instance. Let h_ℓ(B, i) and h⁰_ℓ(B) be the expectations of H_B({i}) and
+H_B(∅). The routers outside S receive at most (ν₁ − s)L_ℓ on phase ℓ together, so Σ_B h⁰_ℓ(B) ≤ (ν₁ − s)L_ℓ. In
+the instance S = {j}, with B_ℓ(j) the block of level ℓ that contains j, D(0) ≥ 0 gives
+
+  E[D(Δ_h)] ≥ Σ_ℓ (ν₁L_ℓ − h_ℓ(B_ℓ(j), j) − Σ_{B ≠ B_ℓ(j)} h⁰_ℓ(B)),
+
+and the loss is at least δE[D(Δ_h)], as in Theorem 1. In every block B of level ℓ choose a router t_ℓ(B) with the
+largest value of h_ℓ(B, ·), let T_ℓ be the set of these g_ℓ routers and W_ℓ = Σ_B h_ℓ(B, t_ℓ(B)). The largest
+value in a block is at least the mean, so the average over j of the phase-ℓ term is at least
+(1 − 1/g_ℓ)sL_ℓ − (W_ℓ − ν₁L_ℓ)/g_ℓ, and some j has E[D(Δ_h)] ≥ A − Σ_ℓ v_ℓ/g_ℓ with v_ℓ = max(W_ℓ − ν₁L_ℓ, 0).
+In the instance S = T_ℓ the queue at time Δ_{ℓ+1} is at least the link-1 inflow on phase ℓ minus ν₁L_ℓ, whose
+expectation is W_ℓ − ν₁L_ℓ, and D(Δ_{ℓ+1}) + q(Δ_{ℓ+1}) ≥ 0, so with Jensen's inequality the expected loss is at
+least v_ℓ²/(2ν₁); for ℓ = 0 this is the instance S = {1, ..., k}. If the worst expected loss λ is below δA, then
+v_ℓ ≤ √(2ν₁λ) ≤ √(2ν₁δA) for every ℓ and λ ≥ δA − δc√(2ν₁δA). For the share rule, a router of block B knows
+S ∩ B from time Δ_ℓ on, so it knows whether B adds s/g_ℓ. On phase ℓ the link-1 inflow is ν₁ − s + g'_ℓs/g_ℓ ≤ ν₁,
+no queue forms, and the optimum sends (1 − g'_ℓ/g_ℓ)sL_ℓ more to link 1. From time Δ_h on every router knows the
+current rates and the empty queue, and the rule equals the optimum.
+
 ## Checks
 
 - `sim/price_check.py` (Python 3, standard library only) checks, on random instances with 2 ≤ k ≤ 5:
@@ -196,6 +235,11 @@ time Δ on the rule is optimal.
   rules over all sets S, and 600 rules that move extra flow from link m to the fast links, constant or at the end
   of the window, stay above the bound for every r; the share rule loses exactly A_r on every set of size r. The
   loss after the window is taken as the lower estimate of the proof.
+- `sim/hier_check.py` checks Theorem 5 on hierarchies with block sizes (1, 2, 4), (1, 3, 6), (1, 2, 6) and
+  (1, 2, 4, 8): 135 instances with random rules, in which the link-1 volume of every block on its phase is a random
+  function of the rising routers in the block, have worst loss over all sets S at least the minimax value
+  min_v max(δ(A − cv), v²/(2ν₁)); the share rule loses exactly δsΣ_ℓ(1 − g'_ℓ/g_ℓ)L_ℓ on every set, so its worst
+  loss is δA; 150 rules that add a further share to every block with a rising router stay above the bound.
 
 - `lean/OldInfo/Price.lean` (Lean 4 with Mathlib):
   - `deficit_sum` and `deficit_sum_ge`: the sum of the deficits over the instances with one rising router is
@@ -222,14 +266,24 @@ time Δ on the rule is optimal.
     max(min(rβ, S) − rS/k, 0);
   - `nonvacuous_subsets`: windows exist for k = 3, r = 2, and the hypotheses of `sqrt_step` hold on an instance
     with a positive bound.
+- `lean/OldInfo/Hier.lean` (Theorem 5):
+  - `phase_avg`: on one phase with g blocks of b routers and Σ_B h⁰(B) ≤ (ν₁ − s)L, some choice t of one router
+    per block has b((g − 1)sL − (Σ_B h(B, t(B)) − ν₁L)) at most the sum of the phase deficits over all g·b routers;
+  - `hier_price_ge`: from λ ≥ δΣ_ℓ(a_ℓ − w_ℓv_ℓ) with w_ℓ ≥ 0 and λ ≥ v_ℓ²/(2ν₁) for every phase follows
+    λ ≥ δA − δc√(2ν₁δA) with A = Σ_ℓ a_ℓ and c = Σ_ℓ w_ℓ;
+  - `hier_share`: when 1 ≤ g' ≤ g blocks add s/g, the link-1 inflow stays within ν₁ and the phase deficit is at most
+    (1 − 1/g)sL;
+  - `nonvacuous_hier`: the hypotheses of `phase_avg` hold for g = b = 2, and those of `hier_price_ge` hold on an
+    instance with a positive bound.
 - `lean/axioms.txt`: all of them use only propext, Classical.choice and Quot.sound.
 
 ## Scope
 
 - **Not formalized:** the queue dynamics (that D + q never decreases, the queue and waiting-time bounds), the
   expectation step with Jensen's inequality, the averaging and the minimax of Theorem 2, the cost identity and the queue
-  bounds of Theorem 4, and the share rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
-  Lean checks the counting and minimax steps of Theorems 1, 3 and 4.
+  bounds of Theorem 4, the information structure of Theorem 5 (that a block's volume depends only on its own rising
+  routers), and the share rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
+  Lean checks the counting and minimax steps of Theorems 1, 3, 4 and 5.
 - The instances are parallel links, with a queue on every link but the slowest, and one change of the rates: a
   rise by β per router, or, on two links, a fall by β per router of r routers with rβ ≤ w. Several changes within
   one delay and networks other than parallel links are not covered.
@@ -241,7 +295,8 @@ time Δ on the rule is optimal.
 - `README.md`: this page with the proof.
 - `sim/price_check.py`: the numerical checks.
 - `sim/mlinks_check.py`: the numerical checks of Theorem 4.
-- `lean/OldInfo/Price.lean`, `lean/OldInfo/Subsets.lean`, `lean/OldInfo/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `sim/hier_check.py`: the numerical checks of Theorem 5.
+- `lean/OldInfo/Price.lean`, `lean/OldInfo/Subsets.lean`, `lean/OldInfo/Hier.lean`, `lean/OldInfo/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 

@@ -1,5 +1,6 @@
 import OldInfo.Price
 import OldInfo.Subsets
+import OldInfo.Hier
 
 #print axioms OldInfo.deficit_sum
 #print axioms OldInfo.deficit_sum_ge
@@ -21,3 +22,7 @@ import OldInfo.Subsets
 #print axioms OldInfo.sqrt_step
 #print axioms OldInfo.share_prefix
 #print axioms OldInfo.nonvacuous_subsets
+#print axioms OldInfo.phase_avg
+#print axioms OldInfo.hier_price_ge
+#print axioms OldInfo.hier_share
+#print axioms OldInfo.nonvacuous_hier

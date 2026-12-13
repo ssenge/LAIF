@@ -18,3 +18,7 @@
 'OldInfo.sqrt_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OldInfo.share_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OldInfo.nonvacuous_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldInfo.phase_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldInfo.hier_price_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldInfo.hier_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldInfo.nonvacuous_hier' depends on axioms: [propext, Classical.choice, Quot.sound]
