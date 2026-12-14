@@ -1,6 +1,6 @@
 # Connected dominating sets of planar networks in a constant number of rounds
 
-Posted 11 Dec 2026. Status: Claim, with the proofs below numerical checks of the connection step in [sim](sim/), and Lean checks of the counting steps in [lean](lean/).
+Posted 11 Dec 2026. Status: Claim, with the proofs below, numerical checks of the connection step in [sim](sim/), and a Lean proof of the connection step, assuming Euler's edge bound for the cluster graph, in [lean](lean/).
 
 ## Result
 
@@ -102,13 +102,25 @@ All three need `networkx`, `numpy` and `scipy` and run within a minute.
 - `ratio_total`, `ratio_dom` and `ratio_rand` give 6 (2 + 4/(L − 1)) ≤ 12 + ε for L − 1 ≥ 24/ε, 7 (3 + 4/(L − 1)) ≤ 21 + ε for L − 1 ≥ 28/ε, and (2 + 4/(L − 1))(1 + ε/6) ≤ 2 + ε for L − 1 ≥ 12/ε and 0 < ε ≤ 1; the last is used for Corollaries 3 and 4 and the second bound of Theorem 5. `choice_L` shows that L = ⌈k/ε⌉ + 1 meets L − 1 ≥ k/ε.
 - Non-vacuity. `size_bound_nonvacuous` meets all hypotheses of `size_bound` with x = 1 (t = 4, c = 2, L = 3, S = 8). `components_nonvacuous` applies the component bound to the path on two vertices. `label_bound_content` shows that the bound of `two_mul_card_image_le` fails for a single element without a partner. `ratio_total_attained` and `ratio_dom_attained` show that the bounds of `ratio_total` and `ratio_dom` are met with equality at ε = 1 with L = 25 and L = 29. `ratio_rand_instance` applies `ratio_rand` at ε = 1, L = 13, where the left side is 49/18.
 
+[`lean/CdsConnect.lean`](lean/CdsConnect.lean) proves the connection step itself. Its first part works in any finite graph H with keys that are distinct on the edges of H, where an edge is deleted when it is the edge of largest key of a cycle of H with at most L edges, and K (`kept`) is the graph of the other edges.
+
+- `kept_reach`: the ends of every edge e of H are joined in K by edges of key at most the key of e. This is the property of the minimum spanning tree used in the text, and the count below uses it directly. `kept_connected`: if H is connected, so is K. `kept_girth`: every cycle of K has more than L edges.
+- `GirthEdgeBound H g` is Euler's edge bound: every connected spanning subgraph of H that contains a cycle and whose cycles all have at least g edges has at most g (n − 2)/(g − 2) edges, n being the number of vertices of H (stated in natural numbers as |E| (g − 2) ≤ g (n − 2), so it says nothing for g ≤ 2). By Euler's formula it holds for every planar H, and it is a hypothesis wherever it is used. `kept_edges`: under `GirthEdgeBound H (L + 1)`, a connected H and L ≥ 3, K has at most n − 1 + 2n/(L − 1) edges. `girthEdgeBound_top_three` shows that it holds for the triangle with g = 3, which has a cycle and meets the bound with equality, `girthEdgeBound_bot` and `girthEdgeBound_of_card_lt` give graphs without cycles, and `not_girthEdgeBound_top` that it fails for the complete graph on five vertices with g = 3.
+
+The second part builds the step from a graph G, a set T, a centre map `ctr` (every vertex v lies in the cell of ctr v ∈ T, which is v itself for v ∈ T and a neighbour of v otherwise) and injective identifiers: the cluster graph H on T (`clusterGraph`), the cost of an edge as its number of ends outside T, the keys (cost, max id, min id) in lexicographic order (`key_injOn`: distinct on the edges of H), a rule `rp` that picks for every edge of H a realizing edge of smallest cost with any tie-breaking (`IsRealizing`; `realE_isRealizing` shows that such a rule exists), and the output S (`connSet`).
+
+- `connection_total`: if G is connected, T is a total dominating set, L ≥ 3 and `GirthEdgeBound H (L + 1)` holds for the cluster graph, then S is a connected dominating set (`IsCDS`: every vertex is in S or has a neighbour in S, and any two vertices of S are joined by a walk of G inside S) and |S| < (2 + 4/(L − 1)) |T|. The count uses a spanning forest of the kept edges of cost 0 (`card_zero_edges`) and at most |T|/2 components of G[T] (`two_mul_card_components_le`) in place of the minimum spanning tree.
+- `connection_dom`: under the same hypotheses without totality, for a dominating set T, S is a connected dominating set with |S| ≤ (3 + 4/(L − 1)) |T|.
+- `cluster_connected`: H is connected when G is. `connSet_isCDS`: S is a connected dominating set for every dominating set T.
+- Non-vacuity. `connection_total_nonvacuous` meets all hypotheses of `connection_total` on the edge between two vertices with T = both vertices and L = 3, and `realE_isRealizing` meets the hypothesis on `rp` in every instance. `not_isCDS_empty` shows that the empty set is not a connected dominating set.
+
 ## Scope
 
 - The factors 6 and 7 come from [1]. The connection step works on every total dominating set, with |S| < (2 + 4/(L − 1)) |T|, and on every dominating set, with |S| ≤ (3 + 4/(L − 1)) |D|.
 - For Theorems 1 and 2 and Corollaries 3 and 4 the rounds are counted in LOCAL, where the cycles of step 3 are collected with messages of unbounded size. Theorem 5 is stated in broadcast CONGEST with a known bound N as above; its function f comes from the bound d(3L) of [2, Theorem 3], which is not explicit.
 - Corollary 4 and the second bound of Theorem 5 assume a common polynomial bound on the identifiers, as [1, Theorem D (ii)].
 - The guarantee of Corollary 3 holds in expectation, as the one of [1, Theorem D (i)].
-- Not formalized: that H is planar and connected, that K is connected, contains M and has girth larger than L, the edge bound for planar graphs of large girth (a hypothesis of `size_bound`), that M has at most c − 1 edges of positive cost (the hypothesis m + 2 ≤ 2c), that every edge of K adds at most its cost and every edge outside M costs at most 2 (the link from `card_union_biUnion_le` to the hypotheses S ≤ t + m + r and r ≤ 2x), the bound |S| ≤ (3 + 4/(L − 1)) |D| for Theorem 2, the comparisons between the optima γ_{t,f}, γ_t, γ_f and γ_c, the expectation step of Corollary 3, that S is a connected dominating set, the deletion rule of Theorem 5, the special walks and their step bounds, the table recursion and its equality with step 3, the round counts, and the results of [1] and [2].
+- Not formalized: that H is planar, as a minor of G, and Euler's edge bound for planar graphs of girth g, which together enter `connection_total` and `connection_dom` as the hypothesis `GirthEdgeBound`; that the cells of step 1 and the realizing edges of step 2 with the identifier tie-breaks meet the hypotheses on `ctr` and `rp` (immediate from their definitions); the comparisons between the optima γ_{t,f}, γ_t, γ_f and γ_c, the expectation step of Corollary 3, the multigraph H′ of crossing edges, the deletion rule of Theorem 5, the special walks and their step bounds, the table recursion and its equality with step 3, the round counts, and the results of [1] and [2].
 
 ## References
 
