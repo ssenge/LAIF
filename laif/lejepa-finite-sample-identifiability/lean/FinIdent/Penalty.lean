@@ -24,7 +24,7 @@ open MeasureTheory
 variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]
 
 /-- The score identity `d/dθ E_θ[f] = ∫ s f` at `θ = 0` for a smooth parametric family (differentiation under the
-integral sign; van der Vaart, Asymptotic Statistics, Section 7.2). -/
+integral sign; Asymptotic Statistics, Section 7.2, reference [2] of the README). -/
 def ScoreIdentity (s f : Ω → ℝ) (E : ℝ → ℝ) : Prop := HasDerivAt E (∫ ω, s ω * f ω ∂μ) 0
 
 omit [IsProbabilityMeasure μ] in
@@ -35,7 +35,8 @@ theorem cov_zero_of_law_preserved (s f : Ω → ℝ) (E : ℝ → ℝ) (hE : ∀
     rw [this]; exact hasDerivAt_const _ _
   exact hS.unique hc
 
-/-- The classical M-estimation expansion (van der Vaart, Asymptotic Statistics, Theorem 5.21): an estimator that is
+/-- The classical M-estimation expansion (Asymptotic Statistics, Theorem 5.21, reference [2] of
+the README): an estimator that is
 asymptotically linear with influence function `ψ` has asymptotic variance `∫ ψ²`. -/
 def AsymptoticVariance (V : ℝ) (ψ : Ω → ℝ) : Prop := V = ∫ ω, ψ ω ^ 2 ∂μ
 

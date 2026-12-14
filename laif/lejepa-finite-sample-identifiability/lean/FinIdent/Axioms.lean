@@ -1,5 +1,6 @@
 import FinIdent.Score
 import FinIdent.Penalty
+import FinIdent.Minimax
 
 #print axioms FinIdent.hasDerivAt_loss
 #print axioms FinIdent.hasDerivAt_logDensity
@@ -14,3 +15,11 @@ import FinIdent.Penalty
 #print axioms FinIdent.penalized_avar_eq_iff
 #print axioms FinIdent.v2_ratio
 #print axioms FinIdent.penalized_nonvacuous
+#print axioms FinIdent.component_lower_bound
+#print axioms FinIdent.component_sq
+#print axioms FinIdent.attain_avar
+#print axioms FinIdent.sample_size_iff
+#print axioms FinIdent.one_sub_pow_eq
+#print axioms FinIdent.sample_const_tendsto_one
+#print axioms FinIdent.mixed_degree_ge
+#print axioms FinIdent.minimax_nonvacuous

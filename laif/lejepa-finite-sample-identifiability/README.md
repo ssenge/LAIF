@@ -35,8 +35,9 @@ sample complexity as a function of ρ.
   quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
   λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
-Status: the algebra of Theorems 1 and 2 and the variance identity of Theorem 4: Lean (section Lean), with the
-classical score identity and M-estimation expansion as named hypotheses. Theorems 2 to 4 otherwise: Claim, checked
+Status: the algebra of Theorems 1 and 2, the bound, sample size and mixed-degree inequality of Theorem 3, and the
+variance identity of Theorem 4: Lean (section Lean), with the classical score identity, local asymptotic minimax
+theorem and M-estimation expansion as named hypotheses. Theorems 2 to 4 otherwise: Claim, checked
 numerically (section Simulations). The scope is stated in section Scope.
 
 ## Setting
@@ -270,13 +271,26 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 - `penalized_nonvacuous`: on a one-point space s = 1, R = 0 satisfy the hypotheses, and R = s violates the
   orthogonality hypothesis.
 
+`lean/FinIdent/Minimax.lean` checks the steps of Theorem 3 that follow from the classical asymptotics:
+
+- `component_lower_bound`, `component_sq`: if the parameter risk is at least 1/(n I) (the local asymptotic minimax
+  theorem, the hypothesis `MinimaxBound`, [2, Theorem 8.11]), the component of the encoder error along v, which is
+  −‖v‖ times the parameter error, has risk at least ‖v‖²/(n I).
+- `attain_avar`: an estimator that is asymptotically linear with influence ‖v‖ s / I (hypothesis
+  `AsymptoticVariance`) has asymptotic variance ‖v‖²/I.
+- `sample_size_iff`, `one_sub_pow_eq`, `sample_const_tendsto_one`: with I_v = 2ρ²(1 − ρ^{k−1})‖v‖²/(1 − ρ²), the error
+  ‖v‖²/(n I_v) equals ε² iff n = (1 − ρ²)/(2ρ²(1 − ρ^{k−1})ε²), and the constant tends to 1/(k − 1) as ρ → 1.
+- `mixed_degree_ge`: for a field with parts of several degrees, c Σ_k ‖v_k‖²/(4(ρ − ρᵏ)) / ‖v‖² ≥ ‖v‖²/I_v
+  (Cauchy-Schwarz).
+- `minimax_nonvacuous`: n = 3 at ρ = 1/2, k = 2, ε = 1; two degrees give a strict inequality in `mixed_degree_ge`.
+
 `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Not formalized
 
 The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)), the
-Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u, and
-Theorem 3; for Theorem 4, the expansion of the penalty gradient (the formula for ι and the O_P(1/n) remainder) and the
+Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u; for Theorem 3, the asymptotic linearity of the whitened ERM over the product class, its
+regularity, and the first-order relation between the encoder error and the parameter estimate; for Theorem 4, the expansion of the penalty gradient (the formula for ι and the O_P(1/n) remainder) and the
 moments behind `v2_ratio`.
 
 ## References
