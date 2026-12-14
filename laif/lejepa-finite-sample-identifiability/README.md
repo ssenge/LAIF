@@ -28,8 +28,13 @@ sample complexity as a function of ρ.
   sample size for error ε² along v is therefore (1 − ρ²)/(2ρ²(1 − ρ^{k−1}) ε²) asymptotically. Its leading constant
   tends to 1/((k − 1) ε²) as the two views become equal (ρ → 1), although the factor 1/(1 − ρ) of the population bound
   grows without limit there.
+- **Theorem 4 (finite SIGReg weight).** With the whitening constraint replaced by a SIGReg penalty of fixed weight λ,
+  as in LeJEPA training, the estimator along v stays √n-consistent, but its asymptotic variance exceeds 1/(n I_v) by
+  an explicit factor 1 + Var R_λ/(a*⁴c²I_v), which is 1 only if the first variation of the penalty at the fitted law
+  is quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
+  λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
-Status: the algebra of Theorems 1 and 2: Lean (section Lean). Theorems 2 and 3 otherwise: Claim, checked
+Status: the algebra of Theorems 1 and 2: Lean (section Lean). Theorems 2 to 4 otherwise: Claim, checked
 numerically (section Simulations). The scope is stated in section Scope.
 
 ## Setting
@@ -143,6 +148,54 @@ b = −ḡ_ṽ/(4(ρ − ρᵏ)) + o_P(n^{−1/2}), with ḡ_ṽ the empirical m
 Var g_ṽ = c² I_v/‖v‖², and by Theorem 2, 4(ρ − ρᵏ) = c I_v/‖v‖². The central limit theorem gives
 √n b ⇒ N(0, ‖v‖²/I_v). ∎
 
+### Theorem 4
+
+Take the two-parameter class h_{a,θ} = a T_θ (a > 0, T_θ the flow of a γ-preserving field v) and the penalized
+estimator (â, θ̂) that minimizes
+
+    L̂(h) + λ Ŝ(h),  Ŝ = (S_n(h(x₁), …, h(x_n)) + S_n(h(x₁′), …, h(x_n′)))/2,
+
+    S_n(y₁, …, y_n) = (1/M) Σ_u ∫ |φ̂_u(t) − e^{−t²/2}|² W(t) dt,  φ̂_u(t) = (1/n) Σᵢ e^{i t u·yᵢ},
+
+over M fixed unit directions u with an even weight W ≥ 0 (the sliced Epps-Pulley statistic of SIGReg). The law of
+a T_θ(x) is N(0, a²I) for every θ, so the population objective is a²P(θ) + λ S(a), where P(θ) = E‖T_θx − T_θx′‖²
+differs from E ℓ̃ by a constant. Assume that a² · 2N(1 − ρ) + λ S(a) has a unique minimizer a* ∈ (0, 1) (for small λ
+the minimizer is the collapsed head a = 0). Put c = 2(1 − ρ²)/ρ and
+
+    ι(y) = −(2a*/M) Σ_u (u·v(y)) ∫ W(t) (e^{−a*²t²/2} − e^{−t²/2}) t sin(t a* u·y) dt,
+    r(y) = 2a*²(1 − ρ) y·v(y) + (λ/2) ι(y),  R_λ = r(x) + r(x′).
+
+Then √n θ̂ ⇒ N(0, V_λ) with
+
+    V_λ = (1/I_v) (1 + Var R_λ / (a*⁴ c² I_v)),
+
+so V_λ ≥ 1/I_v, with equality if and only if r = 0 almost everywhere. The normalized loss ℓ̃ over the class T_θ
+attains 1/I_v.
+
+*Proof.* At θ = 0 the population objective has the minimizer (a*, 0), and its Hessian is block diagonal, with
+a*²P″(0) = a*²c I_v in θ (Theorems 1 and 2 and the identity of Hessian and Fisher information in Theorem 3), since
+P′(0) = 0 and S does not depend on θ. The empirical θ-gradient at (a*, 0) is a*² ḡᵘ + λ ∂_θ Ŝ, with
+gᵘ = 2⟨x − x′, v − v′⟩ = g + 2(1 − ρ)(x·v + x′·v′) the derivative of the unnormalized loss. Split
+φ̂_u − e^{−t²/2} = (φ̂_u − e^{−a*²t²/2}) + (e^{−a*²t²/2} − e^{−t²/2}). The population mean of ∂_θ φ̂_u vanishes
+(the law does not move with θ), so the product of the two centred parts is O_P(1/n), and
+∂_θ Ŝ = (1/n) Σᵢ (ι(xᵢ) + ι(xᵢ′))/2 + O_P(1/n). The θ-gradient is therefore the mean of
+ζ = a*²gᵘ + (λ/2)(ι(x) + ι(x′)) = a*²g + R_λ, up to O_P(1/n). Each view has law γ for every θ, so
+E[s R_λ] = ∂_θ E_θ R_λ = 0, and with g = c s (Theorem 1), Cov(g, R_λ) = 0. Hence
+Var ζ = a*⁴c²I_v + Var R_λ and θ̂ = −ζ̄/(a*²c I_v) + o_P(n^{−1/2}). ∎
+
+For directions spread uniformly over the sphere, rotation invariance gives ι(y) = μ(|y|) y·v(y) for a radial
+function μ, so r(y) = (2a*²(1 − ρ) + (λ/2)μ(|y|)) y·v(y). A field with y·v ≡ 0, such as u, therefore loses nothing.
+For other fields the penalty restores efficiency only if μ is constant, that is, if its first variation at
+N(0, a*²I) is a quadratic function of y, as for a penalty on the second moment. The stationarity of a* matches the
+two terms of r on average, not pointwise.
+
+For v₂, the weight W(t) = e^{−t²/2} on [−4, 4] and 8 directions, the factor V_λ I_v is 1.081 (λ = 30), 1.099
+(λ = 100) and 1.109 (λ = 10⁵) at ρ = 0.5, with values 1.125 at ρ = 0.2 and 1.133 at ρ = 0.9 for λ = 10⁵; 32
+directions change these by about 0.003. The term (λ/2)ι is what separates them from the value 4/3 of the alignment loss with the scale
+held fixed. The expansion assumes λ fixed as n grows. The remainder λ · O_P(1/n) is of the order of the leading term
+once λ is of order √n: at n = 1000 the simulated value is 0.93 (λ = 30), 1.34 (λ = 100) and 4.7 (λ = 300), and at
+n = 2000 and λ = 1000 it is 34.
+
 ## Scope
 
 - The deformation preserves N(0, I_N); the world is the normal world of [1] with views coupled by the stationary
@@ -154,8 +207,9 @@ Var g_ṽ = c² I_v/‖v‖², and by Theorem 2, 4(ρ − ρᵏ) = c I_v/‖v‖
   scale √(1 − ρ²); at ρ = 1 the views coincide and carry none.
 - The sample size is per direction. Over a large class, the ERM also pays an error of order 1/n in every other
   direction of the class.
-- The estimator is the alignment loss under exact empirical whitening, as in Theorem 3 of [1]. With a finite SIGReg
-  weight instead of the constraint, the statements are not covered.
+- Theorems 1 to 3 are for the alignment loss under exact empirical whitening, as in Theorem 3 of [1]. Theorem 4 covers
+  a fixed SIGReg weight for the two-parameter class a T_θ, with full-batch minimization; minibatch estimates of the
+  penalty and larger classes are not covered.
 - Deformations that change the marginal law are also identifiable from the marginal (for example by SIGReg). They are
   not treated here.
 - The attainment in Theorem 3 is proved for classes that are finite-dimensional linear spans of fields of pure Hermite
@@ -173,6 +227,13 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
   12 %). The squared error along u, in the aligned frame, divided by ‖u‖²/(n I_u) = 1/(2nρ²): 1.11 (ρ = 0.2), 1.07 (0.5), 1.02 (0.8),
   1.14 (0.98), 1.01 (0.999). Also I_u/ρ² = 32 within 5 %. The lower bound itself is the cited theorem and is not
   tested numerically.
+- `sim/sigreg_penalty_eff.py`: N = 2, v₂, ρ = 0.5, n = 4000, 400 repetitions, the penalized estimator of Theorem 4
+  over the exact flow class (fourth-order Runge-Kutta, 8 steps) against the normalized loss: n Var θ̂ · I_v is 1.18
+  against 1.05 (λ = 30) and 1.05 against 0.93 (λ = 100), with variance ratios 1.12 (bootstrap 90 % interval 1.07 to
+  1.18) and 1.13 (1.06 to 1.21). A class x + θv that preserves the law only to first order is not used, since there
+  the penalty pulls θ̂ towards 0 whatever the deformation.
+- `sim/sigreg_influence.py`: the factor V_λ I_v of Theorem 4 by Monte Carlo (4 · 10⁵ pairs) for ρ = 0.2, 0.5, 0.9 and
+  λ from 30 to 10⁵, with a* from the closed form of S for N(0, a²I), and the value 4/3 without the penalty term.
 - `sim/erm_rate.py`, `sim/asym_const.py`: N = 1 sanity checks of the same estimator over Hermite features of degree 1
   to 4, at θ = 0. The error decays like 1/n at every ρ (median and 90 % quantile), and the first-order constant,
   including the term of the pooled mean, matches the simulated n E err within 14 % (150 repetitions).
@@ -199,7 +260,7 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 
 The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)), the
 Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u, and
-Theorem 3.
+Theorems 3 and 4.
 
 ## References
 
