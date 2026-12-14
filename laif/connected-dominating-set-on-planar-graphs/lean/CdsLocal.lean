@@ -3,7 +3,7 @@ import CdsConnect
 import LocalGather
 
 /-!
-# The connection step in the LOCAL model
+# The connection step in the message model
 
 Every node gets one input bit, whether it belongs to the set `T`. The cells, the cluster graph,
 the keys, the deletion of edges on short cycles and the realizing edges are all decided by the

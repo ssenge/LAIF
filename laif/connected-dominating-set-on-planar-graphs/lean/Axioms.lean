@@ -3,6 +3,7 @@ import CdsConnect
 import LocalGather
 import CdsLocal
 import CdsCompose
+import CdsRatio
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -73,3 +74,24 @@ import CdsCompose
 #print axioms CdsCompose.cds_ratio
 #print axioms CdsCompose.gammaT_top
 #print axioms CdsCompose.cds_ratio_nonvacuous
+#print axioms CdsRatio.gammaTF_nonneg
+#print axioms CdsRatio.gammaF_nonneg
+#print axioms CdsRatio.isTotalDom_of_isCDS
+#print axioms CdsRatio.gammaTF_le_card
+#print axioms CdsRatio.gammaTF_le_gammaT
+#print axioms CdsRatio.gammaTF_le_gammaC
+#print axioms CdsRatio.cds_compose_dom
+#print axioms CdsRatio.cds_ratio_total_gen
+#print axioms CdsRatio.cds_ratio_dom_gen
+#print axioms CdsRatio.ratio_le
+#print axioms CdsRatio.three_le_of
+#print axioms CdsRatio.cds_theorem1
+#print axioms CdsRatio.cds_theorem2
+#print axioms CdsRatio.gammaTF_top_ge
+#print axioms CdsRatio.gammaF_top_ge
+#print axioms CdsRatio.cds_theorems_nonvacuous
+#print axioms CdsRatio.cds_corollary3
+#print axioms CdsRatio.cds_corollary3_nonvacuous
+#print axioms CdsRatio.gammaT_le_gammaC
+#print axioms CdsRatio.cds_corollary4
+#print axioms CdsRatio.cds_corollary3_gammaC
