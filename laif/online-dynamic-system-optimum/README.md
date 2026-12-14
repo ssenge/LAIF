@@ -6,7 +6,7 @@ Posted 2026-12-13.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν on the fast link, ample capacity on the slow one); one router sends each particle on arrival and knows the inflow only up to the present | None known to us | The competitive ratio against the clairvoyant system optimum is exactly e/(e − 1) ≈ 1.582 for arbitrary inflows: one online rule is within e/(e − 1) of the optimum on every inflow, and for every rule, also randomized, and every ε > 0 some inflow forces a ratio above e/(e − 1) − ε | Claim, numerical checks; analytic steps in Lean |
+| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν on the fast link, ample capacity on the slow one); one router sends each particle on arrival and knows the inflow only up to the present | None known to us | The competitive ratio against the clairvoyant system optimum is exactly e/(e − 1) ≈ 1.582 for arbitrary inflows: one online rule is within e/(e − 1) of the optimum on every inflow, and for every rule, also randomized, and every ε > 0 some inflow forces a ratio above e/(e − 1) − ε | Lower bound, also for randomized rules: Lean. Upper bound: Claim, numerical checks; cost per cohort in Lean |
 | Fluid version of single-machine scheduling with rejection: work arrives at rate u(t), the machine serves at rate ν, waiting work costs 1 per unit and time, and work may be rejected at any time at cost δ per unit | For unit jobs with equal rejection costs: between e/(e − 1) and 2 [1] | The competitive ratio is exactly e/(e − 1) for every input | Claim, numerical checks; analytic steps in Lean |
 
 In words: a burst of demand above the capacity of the fast link can wait in its queue or take the slow link at once.
@@ -129,19 +129,27 @@ on which the cost is exactly c times the optimum for every T; it solves V'(1 −
 
 ## Lean
 
-`lean/OnlineDso/Ski.lean` (Lean 4 with Mathlib; `lean/axioms.txt` lists only `propext`, `Classical.choice` and
-`Quot.sound`):
+`lean/OnlineDso/` (Lean 4 with Mathlib; `lean/axioms.txt` lists only `propext`, `Classical.choice` and
+`Quot.sound`). The Lean model uses the units δ = 1 and ρν = 1, so ν = 1/ρ, and counts the cost ∫Q dt + ∫y dt over
+[0, ∞). The queue is the reflection at zero of the net inflow ∫_0^t (u − y − ν), which is the solution of the queue
+equation of the model. The optimum is the infimum of the cost over all feasible routings.
 
-- `cohort_cost`: ∫_0^L S + (1 − S(L)) = (e/(e − 1)) L, the cost per cohort in Theorem 2; `S_zero`, `S_one`,
-  `S_nonneg` and `move_weights` (the ski-rental weights e^a/(e − 1) integrate to one on [0, 1]).
-- `head_bound`, `tail_growth`, `tail_forces`, `ratio_ge`: the comparison steps of Theorem 1 (the bound for G(1) on
-  [0, 1], the exponential growth on [1, ∞), exponential against quadratic growth, and c ≥ e/(e − 1)), for paths
-  that have a derivative everywhere.
-- `nonvacuous_ski`: S is not constant, the hypotheses of `head_bound` hold for the path that queues all excess, and
-  the hypothesis of `ratio_ge` holds for c = 2.
+- `Lower.lean`: the model (`burst`, `queue`, `Feasible`, `cost`, `opt`, `Causal`), the offline routing of the
+  proof of Theorem 1 with its exact cost (`wit_feasible_cost`, `opt_le_witCost`), the reduction of an online rule
+  to its path on the burst that never ends (`path_props`, `lower_core`), and Theorem 1 for deterministic rules
+  (`lower_bound`): every causal rule with ratio c on all bursts has c ≥ (1 − 1/ν) e/(e − 1).
+- `Rand.lean`: Theorem 1 for randomized rules (`lower_bound_random`): a family of causal rules indexed by the
+  outcomes of a probability space, jointly measurable in outcome and time, with expected ratio c on all bursts
+  has the same bound.
+- `NonVac.lean`: `nonvacuous_lower`: the rule that queues the excess up to time 1 and sends it to link 2
+  afterwards is causal and has ratio 16 + 4/(ν − 1) on all bursts, so the hypotheses of Theorem 1 can hold. It
+  uses the bound `opt_ge` on the optimum of every burst from below.
+- `Ski.lean`: `cohort_cost`: ∫_0^L S + (1 − S(L)) = (e/(e − 1)) L, the cost per cohort in Theorem 2; `S_zero`,
+  `S_one`, `S_nonneg` and `move_weights` (the ski-rental weights e^a/(e − 1) integrate to one on [0, 1]); the
+  comparison steps `head_bound`, `tail_growth`, `tail_forces` and `ratio_ge` used by Theorem 1; `nonvacuous_ski`.
 
-Not formalized: the flow model, the ledger and the coupling of Theorem 2, the exchange argument of Lemma 3, the
-reduction to the path G in Theorem 1 (including paths that are only Lipschitz), and Corollary 4.
+Not formalized: the ledger, the clock and the coupling of Theorem 2, the exchange argument of Lemma 3, and
+Corollary 4.
 
 ## References
 
