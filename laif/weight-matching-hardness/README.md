@@ -8,11 +8,13 @@ Weight matching [1] aligns two networks of the same architecture by permuting th
 
 F(P₁, P₂) = ⟨W₁, P₁W₁'⟩ + ⟨W₂, P₂W₂'P₁ᵀ⟩ + ⟨W₃, W₃'P₂ᵀ⟩.
 
-**Claim.** Deciding whether F ≥ t is NP-complete for two hidden layers, already with 0/1 weights.
+NP-hardness of the weight-matching objective, strong and without a polynomial-time approximation scheme, is shown in [1] (Lemma 1), by a reduction from the quadratic assignment problem.
 
-**Reduction** from Balanced Complete Bipartite Subgraph [2] (given a bipartite graph with n vertices on each side and k, is there a K_{k,k}). Let W₁ = W₁' and W₃ = W₃' be all-ones matrices, which makes their terms constant, let W₂ = A be the biadjacency matrix of the graph, and let W₂' = B be the n × n zero matrix with a k × k all-ones block in the corner. Then ⟨A, P₂BP₁ᵀ⟩ is the number of edges of the graph between the vertex sets S and T onto which the block rows and columns are mapped, and every pair of k-sets S, T occurs. It is at most k², with equality exactly when S × T consists of edges, that is, when the graph contains K_{k,k}. So F reaches its constant part plus k² if and only if the graph has a balanced biclique of size k.
+**Claim.** Deciding whether F ≥ t is NP-complete for two hidden layers, already with 0/1 weights (hardness by a reduction from a different classical problem, and membership in NP).
 
-**Alternating best responses.** The scheme of [1] fixes all permutations but one and solves a linear assignment problem for that one. Its value never decreases. On the family above with A having its only k × k block of ones away from the first k rows and columns, the identity start is a fixed point of value 0, while the optimum is k².
+**Reduction** from Balanced Complete Bipartite Subgraph [2, 3] (given a bipartite graph and k, is there a K_{k,k}). Isolated vertices pad the smaller side, so both sides have n vertices, and k > n is a trivial no-instance. Let W₁ = W₁' and W₃ = W₃' be all-ones matrices, which makes their terms constant, let W₂ = A be the biadjacency matrix of the graph, and let W₂' = B be the n × n zero matrix with a k × k all-ones block in the corner. Then ⟨A, P₂BP₁ᵀ⟩ is the number of edges of the graph between the vertex sets S and T onto which the block rows and columns are mapped, and every pair of k-sets S, T occurs. It is at most k², with equality exactly when S × T consists of edges, that is, when the graph contains K_{k,k}. So F reaches its constant part plus k² if and only if the graph has a balanced biclique of size k.
+
+**Alternating best responses.** The scheme of [1] fixes all permutations but one and solves a linear assignment problem for that one, and its value never decreases. On the following family it has a fixed point of value k for every tie-breaking rule, while the optimum is k². Let A have a perfect matching on the first k rows and columns and a K_{k,k} on the rows and columns k+1 to 2k, and let B be the k × k block. From the identity, every row and column best response keeps the first k rows and columns, since all other rows and columns contribute 0 to the first k block columns and rows, so the value stays k.
 
 ## Lean
 
@@ -28,15 +30,17 @@ Not formalized: the NP-completeness statement itself and its membership in NP (t
 
 ## Script
 
-`sim/wm_hardness.py` (numpy and scipy, fixed seed, asserts): function preservation of the hidden-unit permutations and the distance identity for random two-hidden-layer networks; 50 brute-force instances with n = 5 and k ∈ {2, 3} in which the maximal overlap is k² exactly when the graph has a K_{k,k}; monotonicity of the alternating scheme on random instances and the fixed point of value 0 with optimum k².
+`sim/wm_hardness.py` (numpy and scipy, fixed seed, asserts): function preservation of the hidden-unit permutations and the distance identity for random two-hidden-layer networks; the full objective F with all-ones outer layers equals its constant part plus the overlap; 50 brute-force instances with n = 5 and k ∈ {2, 3} in which the maximal overlap is k² exactly when the graph has a K_{k,k}; monotonicity of the alternating scheme on random instances, and the fixed point of value k with optimum k² under 20 random tie-breakings (n = 8, k = 3).
 
 ## Scope and limits
 
 - The statement is about worst-case weights. It does not concern trained networks, and the matching used in practice [1] is a heuristic for this objective.
 - The weights W₁ and W₃ are chosen so that their terms do not depend on the permutations.
+- The Lean library builds against Mathlib revision d875a8de5222f62cf1c2fafc7984588adadc990a (`lean/lake-manifest.json`).
 - Width n and the weights are part of the input; for a fixed width the problem has n!² candidates.
 
 ## References
 
 1. S. K. Ainsworth, J. Hayase, S. Srinivasa. Git Re-Basin: Merging Models modulo Permutation Symmetries. ICLR 2023, arXiv:2209.04836.
 2. M. R. Garey, D. S. Johnson. Computers and Intractability: A Guide to the Theory of NP-Completeness. W. H. Freeman, 1979 (problem GT24).
+3. D. S. Johnson. The NP-completeness column: an ongoing guide. Journal of Algorithms 8(3), 1987.

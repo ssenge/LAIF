@@ -33,6 +33,12 @@ for k in (2, 3):
         A = (rng.random((n, n)) < rng.choice([0.5, 0.7, 0.85])).astype(float)
         m = max_overlap(A, B); assert (m == k * k) == has_biclique(A, k) and m <= k * k; checked += 1
 print("reduction instances checked:", checked)
+# (2b) full objective with all-ones W1,W1',W3,W3' (d=3, o=2): F = n*d + o*n + <A, P2 B P1^T>
+n, d, o, k = 5, 3, 2, 2; B = np.zeros((n, n)); B[:k, :k] = 1
+for _ in range(10):
+    A = (rng.random((n, n)) < 0.6).astype(float); P1, P2 = pm(rng.permutation(n)), pm(rng.permutation(n))
+    F = (np.ones((n, d)) * (P1 @ np.ones((n, d)))).sum() + (A * (P2 @ B @ P1.T)).sum() + (np.ones((o, n)) * (np.ones((o, n)) @ P2.T)).sum()
+    assert np.isclose(F, n * d + o * n + (A * (P2 @ B @ P1.T)).sum())
 # (3) alternating exact best responses (one LAP per layer, as in coordinate ascent over layers)
 def overlap(A, B, rho, kap): return float(sum(A[rho[i], kap[j]] * B[i, j] for i in range(len(B)) for j in range(len(B))))
 def alternate(A, B, rho, kap, rounds=10):
@@ -48,3 +54,16 @@ for _ in range(10):  # monotone on random instances
 n, k = 6, 2; A = np.zeros((n, n)); A[4:6, 4:6] = 1; B = np.zeros((n, n)); B[:k, :k] = 1
 h = alternate(A, B, np.arange(n), np.arange(n)); assert max(h) == 0 and max_overlap(A, B) == k * k
 print("alternating maximisation stays at 0, optimum", k * k)
+
+# (3b) strict fixed point, valid for every tie-breaking: a perfect matching on the first k rows/columns, a K_{k,k} on rows/columns k..2k-1.
+n, k = 8, 3; A = np.zeros((n, n)); A[range(k), range(k)] = 1; A[k:2 * k, k:2 * k] = 1; B = np.zeros((n, n)); B[:k, :k] = 1
+assert overlap(A, B, np.arange(n), np.arange(n)) == k and overlap(A, B, np.arange(k, 2 * k).tolist() + [i for i in range(n) if not k <= i < 2 * k], np.arange(k, 2 * k).tolist() + [i for i in range(n) if not k <= i < 2 * k]) == k * k
+def alternate_noisy(A, B, rho, kap, seed, rounds=6):
+    r = np.random.default_rng(seed); n = len(A); best = overlap(A, B, rho, kap)
+    for _ in range(rounds):
+        G = np.array([[sum(A[a, kap[j]] * B[i, j] for j in range(n)) for a in range(n)] for i in range(n)]) + 1e-6 * r.random((n, n)); rho = linear_sum_assignment(-G)[1]
+        H = np.array([[sum(A[rho[i], b] * B[i, j] for i in range(n)) for b in range(n)] for j in range(n)]) + 1e-6 * r.random((n, n)); kap = linear_sum_assignment(-H)[1]
+        best = max(best, overlap(A, B, rho, kap))
+    return best
+assert all(alternate_noisy(A, B, np.arange(n), np.arange(n), s) == k for s in range(20))
+print("strict fixed point: value", k, "for 20 random tie-breakings, optimum", k * k)
