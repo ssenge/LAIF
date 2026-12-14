@@ -125,6 +125,16 @@ For a base network w and a nearby network w′ = w + δ, the table gives the gai
 
 So the decoded difference of two nearby networks is 1.2 to 10 times as large as their difference, and its cosine with the difference is between 0.05 and 0.82.
 
+## Lean
+
+`lean/ThetaLatent/Canon.lean` and `lean/ThetaLatent/Pullback.lean`, library `ThetaLatent`, only the standard axioms (`lean/axioms.txt`). The library builds against the current Mathlib master of its manifest (`lean/lake-manifest.json`).
+
+- `sort_comp_perm`, `canonRows_perm`: sorting the rows of a layer by a key is invariant under permutations of the rows when the keys are pairwise different. `canonRows_not_invariant` shows that this assumption is needed (two rows with equal keys).
+- `MLP2.canon_act`: for a network with two hidden layers, sorting the first layer, reordering the columns of the second layer the same way, sorting the second layer and reordering the output columns gives a form that does not change when the hidden units of both layers are permuted, under the condition that the keys are pairwise different at both layers. An example shows that the conditions can hold. This is the canonical form of section 1.
+- `hasGradientAt_comp`: the gradient of a loss composed with a decoder is the adjoint of the Jacobian applied to the loss gradient. `weight_step`, `loss_change_latent_step`, `precond_nonneg`, `loss_change_neg`: a latent gradient step moves the decoded point to first order by the gradient preconditioned by J Jᵀ, which is positive semidefinite, and changes the loss by -η ‖Jᵀg‖², which is negative when the latent gradient is non-zero. This is the statement used in section 3.
+
+The measurements of the sections above are numerical and are not part of the Lean library.
+
 ## Limits
 
 - One task and one small architecture per test; seeds as listed; the optimization comparison uses a 62% target and learning-rate grids of 3 to 4 values.

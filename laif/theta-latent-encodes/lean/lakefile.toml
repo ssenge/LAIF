@@ -1,0 +1,10 @@
+name = "ThetaLatentLean"
+defaultTargets = ["ThetaLatent"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "ThetaLatent"
