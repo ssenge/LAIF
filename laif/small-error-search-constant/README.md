@@ -221,7 +221,16 @@ The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below 
 * `eval_zero_sq_le`, `or_degree_lower`: the same bound r(0)² ≤ N K_d δ², and (1 − ε)² ≤ N(P_{d+1} − 1)ε² for the approximation of OR (lower bound of Theorem 4).
 * `christoffel_8_2`, `search_lower_bound_content`, `or_degree_lower_content`: the Christoffel bound holds for N = 8, d = 2 with the exact constant K_2 = 109/56, and the conclusions exclude ε = 10⁻² (search) and ε = 1/10 (OR) there.
 
-Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn polynomial norms [6, (9.5.2)] and the Chu-Vandermonde sum, and is checked in exact arithmetic for N ≤ 16 (`sim/check_christoffel.py`). Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, and Theorems 2, 5 and 6 (proved above).
+`lean/SmallErrorSearch/Transfer.lean` proves Theorems 6 and 7, with only the standard axioms:
+
+* States on one block are Laurent polynomials in w = e^{iθ} with 2 × 2 complex coefficients; `ev_Phat`, `ev_sOf` and `ev_circ` show that evaluation at w = e^{iθ} gives P = |p⟩⟨p|, p = cos θ·u + sin θ·t, and the circuit on the block.
+* `Adm M d` is admissibility (a) to (d) of the proof of Theorem 6, with (a) as the coefficient identities Σ_n tr(M_n† M_{n+k}) = [k = 0]; `gram_op` shows that (a) is kept by every (I − E) ⊗ I + E ⊗ U with E a self-adjoint idempotent and U unitary.
+* `peel`: an admissible M of degree d ≥ 3 gives reflections K, R (the identity or [[0, b], [b̄, 0]] with |b| = 1) such that Q_R F_K M is admissible of degree d − 2; `adm_prep` shows that the pair (V₊ p, V₋ p)/√2 is admissible of degree 2m + 1.
+* `block_transfer`: for every phase list there are a unit vector a_0 and m pairs of reflections such that, for every θ, the circuit maps p(θ) ⊗ a_0 to (V₊ p ⊗ |0⟩ + V₋ p ⊗ |1⟩)/√2; `theorem6` gives the failure probability of the generalized amplitude-amplification state at every θ.
+* `theorem7`: the same a_0 and reflections work for linear maps P, Π on every complex vector space H with `JordanData P Π`, for every ψ with Pψ = ψ.
+* `jordanData_block`, `not_adm_zero`, `block_content`: the hypothesis `JordanData` holds for a single block, the zero state is not admissible, and no product state p(θ) ⊗ a equals the pair for the phases (π/2, π/2), so the conclusion is not an identity.
+
+Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn polynomial norms [6, (9.5.2)] and the Chu-Vandermonde sum, and is checked in exact arithmetic for N ≤ 16 (`sim/check_christoffel.py`); `JordanData P Π`, the decomposition of two projectors into common invariant blocks of dimension at most 2 (Jordan's lemma), in the form of vectors u_i, t_i and angles θ_i with P u_i = cos θ_i·p_i, P t_i = sin θ_i·p_i, Π u_i = 0, Π t_i = t_i and range P inside the span of the p_i. Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, Theorems 2 and 5 (proved above), and the unitarity of the circuit of Theorem 7 on H, which is shown on each block.
 
 ## Files
 

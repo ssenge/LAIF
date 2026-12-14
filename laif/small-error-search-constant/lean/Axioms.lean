@@ -16,3 +16,23 @@ open SmallErrorSearch
 #print axioms SmallErrorSearch.eval_zero_sq_le
 #print axioms SmallErrorSearch.or_degree_lower
 #print axioms SmallErrorSearch.or_degree_lower_content
+
+open SmallErrorSearch.Transfer
+
+#print axioms SmallErrorSearch.Transfer.adm_prep
+#print axioms SmallErrorSearch.Transfer.block_content
+#print axioms SmallErrorSearch.Transfer.block_transfer
+#print axioms SmallErrorSearch.Transfer.ev_Phat
+#print axioms SmallErrorSearch.Transfer.ev_sOf
+#print axioms SmallErrorSearch.Transfer.general_of_block
+#print axioms SmallErrorSearch.Transfer.gram_eq_support_sum
+#print axioms SmallErrorSearch.Transfer.gram_op
+#print axioms SmallErrorSearch.Transfer.IsRefl.conj_swap
+#print axioms SmallErrorSearch.Transfer.jordanData_block
+#print axioms SmallErrorSearch.Transfer.not_adm_zero
+#print axioms SmallErrorSearch.Transfer.peel
+#print axioms SmallErrorSearch.Transfer.peel_all
+#print axioms SmallErrorSearch.Transfer.reflect
+#print axioms SmallErrorSearch.Transfer.search_angle
+#print axioms SmallErrorSearch.Transfer.theorem6
+#print axioms SmallErrorSearch.Transfer.theorem7
