@@ -26,7 +26,15 @@ NP-hardness of the weight-matching objective, strong and without a polynomial-ti
 - `exists_overlap_iff_biclique`: some pair of permutations reaches k² exactly when A has a k × k all-ones submatrix.
 - Two examples show that the notion has content: the all-ones matrix reaches k², and the zero matrix does not for k ≥ 1.
 
-Not formalized: the NP-completeness statement itself and its membership in NP (the classic NP-completeness of the balanced biclique problem [2] is taken as known), and the statement about alternating best responses, which is checked by script.
+`lean/WeightMatching/Reduction.lean`:
+
+- `WMInstance`, `F`, `sqDist`: two networks with two hidden layers and natural-number weights, the inner product after permuting the hidden units, and the squared distance. `sqDist_add_two_F` shows that sqDist + 2F is the sum of the squared weights, so minimising the distance is maximising F.
+- `toWM`: the reduction from a balanced biclique instance. `toWM_iff` shows that the instance reaches its threshold 2n + k² exactly when the graph has a K_{k,k}, for every k (k > n gives a no-instance on both sides).
+- `size_toWM`: the size of the image is at most 10 (size + 1)².
+- `PolyReduction`, `PolyReduction.comp`, `weightMatching_hard`: reductions with a polynomial size bound compose, and if every problem of a class reduces to the balanced biclique problem (the classical result for NP, taken as a hypothesis) then every problem of the class reduces to weight matching with two hidden layers. A Turing-machine running time is not modelled; the reduction is an explicit formula.
+- Examples: a yes-instance and a no-instance of the biclique problem map to instances that reach and do not reach the threshold, and the threshold is attained with equality.
+
+Not formalized: membership in NP, the classical NP-completeness of the balanced biclique problem [2] (the hypothesis of `weightMatching_hard`), and the statement about alternating best responses, which is checked by script.
 
 ## Script
 
