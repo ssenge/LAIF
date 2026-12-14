@@ -286,13 +286,20 @@ matrices A_s (the student form) and A_t (the teacher form):
   (A_s = 1, A_t = 0, η = 1, eigenvalue −1) satisfies the hypotheses; `DampedInstability` holds in dimension one, so the
   assumed statement is consistent; both sides of `decoupled_unstable_iff` occur.
 
+`lean/DinoTemp/Symm.lean` checks the symmetry of the teacher form A_t[U, V] = E[(Uz)ᵀ J_t (Vz′)]:
+
+- `teacher_form_eq`: if E[z | z′] = ρz′ (coordinatewise, for a σ-algebra for which z′ and J_t are measurable), then
+  A_t[U, V] = ρ E[(Uz′)ᵀ J_t (Vz′)] (pull-out property of the conditional expectation, `integral_mul_of_condExp`).
+- `teacher_form_symm`: for symmetric J_t this gives A_t[U, V] = A_t[V, U].
+- `teacher_symm_nonvacuous`: the conditional-mean hypothesis holds on a one-point space with z = z′, ρ = 1.
+
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 Not formalized (Claim): the linearization and the Gaussian integration by parts; the
 monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
 the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
 the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability for K = 2; for any K, the identification of A_s and A_t as the second-derivative forms of the
-flow, their symmetry under E[z | z′] = ρz′, and the exact count of unstable eigenvalues (Lean gives the dichotomy:
+flow, and the exact count of unstable eigenvalues (Lean gives the dichotomy:
 stable for H ≤ 0, unstable otherwise); the centering
 statement; the gradient-flow identity, the cumulant expansion and its remainder, the boundedness and convergence of
 the flow, and the values c_K.

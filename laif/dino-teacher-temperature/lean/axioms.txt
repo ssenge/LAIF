@@ -31,3 +31,8 @@
 'DinoTemp.uniform_unstable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DinoTemp.threshold_form_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DinoTemp.threshold_matrix_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.integral_mul_of_condExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.dot_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.teacher_form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.teacher_form_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DinoTemp.teacher_symm_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
