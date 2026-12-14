@@ -257,12 +257,32 @@ two-prototype analysis:
 - `spike_nonvacuous`, `lyapunov_nonvacuous`: K = 4 gives a negative and K = 8 a positive coefficient; a constant
   trajectory satisfies the hypotheses of `no_collapse_of_lyapunov`.
 
+`lean/DinoTemp/Ema.lean` and `lean/DinoTemp/EmaMatrix.lean` check the EMA statement for any K, for complex
+matrices A_s (the student form) and A_t (the teacher form):
+
+- `ema_eig_iff`: (x, y) is an eigenvector of the EMA linearization x′ = −A_s x + A_t y, y′ = η(x − y) with eigenvalue
+  l if and only if x = ((η + l)/η) y and l²y + l(ηy + A_s y) + η(A_s − A_t)y = 0.
+- `damped_eig_re_neg`, `ema_eig_re_neg`: if A_s and A_s − A_t are positive semidefinite (H = A_t − A_s negative
+  semidefinite) and η > 0, every eigenvalue of the EMA linearization is 0 or has negative real part.
+- `damped_zero_semisimple`: for A_s positive definite and A_s − A_t Hermitian, the eigenvalue 0 has no Jordan chain.
+- `ema_unstable`: if A_s − A_t takes a negative value, the EMA linearization has an eigenvalue with positive real
+  part, for every η > 0, assuming the classical instability theorem for fully damped systems (`DampedInstability`,
+  the Kelvin-Tait-Chetaev theorem [6]).
+- `damped_root_re_neg`, `damped_no_imag_root`, `decoupled_unstable_iff`: the scalar steps (nonzero roots of
+  mλ² + cλ + k with m, c > 0, k ≥ 0 have negative real part; no root on the imaginary axis away from 0; λ² + μλ + κ
+  has a root of positive real part iff κ < 0).
+- `ema_nonvacuous`, `dampedInstability_unit`, `damped_nonvacuous`, `decoupled_nonvacuous`: an explicit eigenvector
+  (A_s = 1, A_t = 0, η = 1, eigenvalue −1) satisfies the hypotheses; `DampedInstability` holds in dimension one, so the
+  assumed statement is consistent; both sides of `decoupled_unstable_iff` occur.
+
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 Not formalized (Claim): the linearization, the congruence step and the Gaussian integration by parts; the
 monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
 the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
-the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability for K = 2 and the eigenvalue count of the EMA linearization for any K; the centering
+the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability for K = 2; for any K, the identification of A_s and A_t as the second-derivative forms of the
+flow, their symmetry under E[z | z′] = ρz′, and the exact count of unstable eigenvalues (Lean gives the dichotomy:
+stable for H ≤ 0, unstable otherwise); the centering
 statement; the gradient-flow identity, the cumulant expansion and its remainder, the boundedness and convergence of
 the flow, and the values c_K.
 
@@ -277,3 +297,4 @@ the flow, and the values c_K.
    methods. arXiv:2410.14060, 2024.
 5. J. Kittler, S. Atito, M. Awais. Information theoretic underpinning of self-supervised learning by clustering.
    arXiv:2605.11870, 2026.
+6. E. E. Zajac. The Kelvin-Tait-Chetaev theorem and extensions. Journal of the Astronautical Sciences, 1964.
