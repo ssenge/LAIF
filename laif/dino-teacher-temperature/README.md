@@ -68,8 +68,9 @@ from a constraint on the teacher distribution in [5].
   has one or two prototypes split off from the rest. The condition Φ(W₀) > Φ(0) is sufficient, not necessary: the
   split branch stays locally stable somewhat beyond the value c_K (for K = 16 at 1.05 > 1/0.955), up to the fold
   where it meets its saddle branch.
-- **EMA teacher, any K.** For exchangeable views with E z = 0, the linearization of the head flow with an
-  instantaneous teacher at any equilibrium W* is a symmetric matrix H on the centred heads. With an EMA teacher of
+- **EMA teacher, any K.** For zero-mean views with E[z | z′] = ρz′ (for example Gaussian views with R = ρΣ), the
+  linearization of the head flow with an instantaneous teacher at any equilibrium W* is a symmetric matrix H on the
+  centred heads; for exchangeable zero-mean views this holds at the uniform state. With an EMA teacher of
   any rate η > 0, the linearization at (W*, W*) has exactly as many eigenvalues with positive real part as H has
   positive eigenvalues, no eigenvalue on the imaginary axis away from 0, and a semisimple zero eigenvalue exactly on
   ker H. So the EMA rate changes the stability of no equilibrium. For R = ρI and Gaussian views H = (1/τ_s)∇²Φ, so
@@ -141,7 +142,10 @@ with eigenvalue ρ_i of R the determinant is η(2/τ_s)(ρ₁ − ρ_i)A(r*)/r* 
 **EMA teacher, any K.** Let W* be an equilibrium; the EMA flow has the equilibria (W*, W*). On centred heads U, V
 put A_s[U, V] = τ_s⁻² E[(Uz)ᵀ J_s (Vz)] and A_t[U, V] = (τ_s τ_t)⁻¹ E[(Uz)ᵀ J_t (Vz′)], with J = diag p − ppᵀ at the
 student output p_s(W*z) and the teacher output p_t(W*z′). The form A_s is positive definite on centred heads (Σ ≻ 0
-and p_s > 0), and A_t is symmetric because (z, z′) and (z′, z) have the same law. With E z′ = 0 the centring term c
+and p_s > 0), and A_t is symmetric under either condition. If E[z | z′] = ρz′, conditioning on z′ gives
+A_t[U, V] = ρ(τ_s τ_t)⁻¹ E[(Uz′)ᵀ J_t (Vz′)]. At the uniform state J_t is constant and E zz′ᵀ = E z′zᵀ for
+exchangeable views. In general A_t[U, V] − A_t[V, U] = (τ_s τ_t)⁻¹ E[(Uz)ᵀ (J_t(z′) − J_t(z)) (Vz′)] need not vanish,
+for example for Gaussian views with an anisotropic R at an equilibrium whose rows span several eigendirections. With E z′ = 0 the centring term c
 vanishes identically. The instantaneous flow has the Jacobian H = A_t − A_s. With an EMA teacher the perturbations
 (x, y) of (W, W̄) obey x′ = −A_s x + A_t y, y′ = η(x − y); eliminating x = y + y′/η gives the damped system
 
@@ -204,7 +208,8 @@ Its ω-limit set is a nonempty compact set of critical points with Φ ≥ Φ(W�
   c_K are computed on the one-dimensional spike family, so they bound the hysteresis window from one side only. The
   gradient-flow structure and the no-collapse statement need an instantaneous teacher. With an EMA teacher the
   stability of each equilibrium is covered for every rate, not the basins of attraction and not the global
-  convergence; the EMA statement for any K needs zero-mean features.
+  convergence. The EMA statement for any K needs zero-mean views with E[z | z′] = ρz′ (or the uniform state); for
+  other views the matrix A_t can be non-symmetric at non-uniform equilibria and the eigenvalue count is not covered.
 
 ## Simulations
 

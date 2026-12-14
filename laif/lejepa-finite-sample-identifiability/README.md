@@ -30,8 +30,9 @@ sample complexity as a function of ρ.
   grows without limit there.
 - **Theorem 4 (finite SIGReg weight).** With the whitening constraint replaced by a SIGReg penalty of fixed weight λ,
   as in LeJEPA training, the estimator along v stays √n-consistent, but its asymptotic variance exceeds 1/(n I_v) by
-  an explicit factor 1 + Var R_λ/(a*⁴c²I_v), which is 1 only if the first variation of the penalty at the fitted law
-  is quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
+  an explicit factor 1 + Var R_λ/(a*⁴c²I_v), which is 1 exactly when a residual r vanishes. For fields with
+  y·v ≢ 0 and directions spread uniformly, that requires a penalty whose first variation at the fitted law is
+  quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
   λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
 Status: the algebra of Theorems 1 and 2: Lean (section Lean). Theorems 2 to 4 otherwise: Claim, checked
@@ -159,7 +160,7 @@ estimator (â, θ̂) that minimizes
 
 over M fixed unit directions u with an even weight W ≥ 0 (the sliced Epps-Pulley statistic of SIGReg). The law of
 a T_θ(x) is N(0, a²I) for every θ, so the population objective is a²P(θ) + λ S(a), where P(θ) = E‖T_θx − T_θx′‖²
-differs from E ℓ̃ by a constant. Assume that a² · 2N(1 − ρ) + λ S(a) has a unique minimizer a* ∈ (0, 1) (for small λ
+differs from E ℓ̃ by a constant. Assume that a² · 2N(1 − ρ) + λ S(a) has a unique, nondegenerate minimizer a* ∈ (0, 1) (for small λ
 the minimizer is the collapsed head a = 0). Put c = 2(1 − ρ²)/ρ and
 
     ι(y) = −(2a*/M) Σ_u (u·v(y)) ∫ W(t) (e^{−a*²t²/2} − e^{−t²/2}) t sin(t a* u·y) dt,
@@ -169,8 +170,9 @@ Then √n θ̂ ⇒ N(0, V_λ) with
 
     V_λ = (1/I_v) (1 + Var R_λ / (a*⁴ c² I_v)),
 
-so V_λ ≥ 1/I_v, with equality if and only if r = 0 almost everywhere. The normalized loss ℓ̃ over the class T_θ
-attains 1/I_v.
+so V_λ ≥ 1/I_v, with equality if and only if r = 0 almost everywhere. The normalized loss ℓ̃ over the class T_θ,
+which uses ρ, attains 1/I_v; Theorem 3 gives the same value for the whitened alignment loss over the product class,
+which does not use ρ.
 
 *Proof.* At θ = 0 the population objective has the minimizer (a*, 0), and its Hessian is block diagonal, with
 a*²P″(0) = a*²c I_v in θ (Theorems 1 and 2 and the identity of Hessian and Fisher information in Theorem 3), since
