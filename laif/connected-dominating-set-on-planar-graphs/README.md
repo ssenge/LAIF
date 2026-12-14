@@ -1,6 +1,6 @@
 # Connected dominating sets of planar networks in a constant number of rounds
 
-Posted 11 Dec 2026. Status: Claim, with the proofs below, numerical checks of the connection step in [sim](sim/), and a Lean proof of the connection step, assuming Euler's edge bound for the cluster graph, in [lean](lean/).
+Posted 11 Dec 2026. Status: Claim, with the proofs below, numerical checks of the connection step in [sim](sim/), and a Lean proof of the connection step and its rounds in the message model, assuming Euler's edge bound for the cluster graph and, for the ratio of Corollary 4, the algorithm of [1], in [lean](lean/).
 
 ## Result
 
@@ -114,13 +114,23 @@ The second part builds the step from a graph G, a set T, a centre map `ctr` (eve
 - `cluster_connected`: H is connected when G is. `connSet_isCDS`: S is a connected dominating set for every dominating set T.
 - Non-vacuity. `connection_total_nonvacuous` meets all hypotheses of `connection_total` on the edge between two vertices with T = both vertices and L = 3, and `realE_isRealizing` meets the hypothesis on `rp` in every instance. `not_isCDS_empty` shows that the empty set is not a connected dominating set.
 
+[`lean/LocalGather.lean`](lean/LocalGather.lean), [`lean/CdsLocal.lean`](lean/CdsLocal.lean) and [`lean/CdsCompose.lean`](lean/CdsCompose.lean) count the rounds in the message model of Cslib, vendored unchanged in [`lean/Cslib`](lean/Cslib) with its licence and `PORTING.md`: synchronous rounds, a fixed vertex set V with injective identifiers, one algorithm fixed before the edges of the graph, which may use V and knows the vertex it runs on, and messages of `bits V I` bits, enough for anything a vertex can know on the vertex set V with inputs I, so that the model contains LOCAL.
+
+- `local_of_ball`: every decision that depends only on the inputs and neighbour sets of the vertices within distance R is computed by one algorithm in R + 1 rounds; `gather_run` shows that the algorithm `gather` collects this ball.
+- `memV_agree`: whether a vertex lies in S depends only on its ball of radius 3L + 5. Here T is given as one input bit per vertex, a vertex outside T takes as centre some neighbour in T, chosen from its own neighbourhood (`ctrL`), and the realizing edges are `realE`. `mem_connSet_iff` shows that this local test is membership in `connSet` whenever T is a dominating set.
+- `cds_local_total` and `cds_local_dom`: one algorithm outputs S after 3L + 6 rounds, with the guarantees of `connection_total` and `connection_dom`.
+- `run_local`: after t rounds the state of a vertex depends only on the inputs and neighbour sets within distance t. `cds_compose_total`: applying the connection step to the output T of any algorithm with r₀ rounds gives one algorithm with r₀ + 3L + 6 rounds and the guarantee of `connection_total`.
+- `cds_ratio`: let P be a class of graphs on which an algorithm computes in r₀ rounds a total dominating set with |T| ≤ (1 + ε/6) γ_t(G), as [1, Theorem D (ii)] does on planar graphs, and whose cluster graphs satisfy `GirthEdgeBound (L + 1)`, as for planar graphs. For 0 < ε ≤ 1 and L ≥ 12/ε + 1, one algorithm with r₀ + 3L + 6 rounds outputs on every connected G in P a connected dominating set with |S| ≤ (2 + ε) γ_t(G), where `gammaT` is the smallest size of a total dominating set (0 if there is none, which the hypothesis on the algorithm excludes on P). This is the first bound of Corollary 4, with the algorithm of [1] and Euler's bound as hypotheses. The connection step itself depends only on balls (`memV_agree`) and does not use V.
+- The rounds r₀ + 3L + 6 are more than the r₀ + 3L/2 + 6 of the text; both exceed r₀ by O(1/ε) for L = O(1/ε).
+- Non-vacuity. `cds_local_total_nonvacuous` meets the hypotheses of `cds_local_total` on the edge between two vertices with T = both vertices and L = 3. `memV_content` shows that an end vertex of the path on three vertices is not in S when only the middle vertex is in T. `cds_ratio_nonvacuous` meets the hypotheses of `cds_ratio` for the class consisting of the edge on two vertices, with the algorithm in which every vertex outputs true (γ_t = 2 by `gammaT_top`), ε = 1 and L = 13.
+
 ## Scope
 
 - The factors 6 and 7 come from [1]. The connection step works on every total dominating set, with |S| < (2 + 4/(L − 1)) |T|, and on every dominating set, with |S| ≤ (3 + 4/(L − 1)) |D|.
 - For Theorems 1 and 2 and Corollaries 3 and 4 the rounds are counted in LOCAL, where the cycles of step 3 are collected with messages of unbounded size. Theorem 5 is stated in broadcast CONGEST with a known bound N as above; its function f comes from the bound d(3L) of [2, Theorem 3], which is not explicit.
 - Corollary 4 and the second bound of Theorem 5 assume a common polynomial bound on the identifiers, as [1, Theorem D (ii)].
 - The guarantee of Corollary 3 holds in expectation, as the one of [1, Theorem D (i)].
-- Not formalized: that H is planar, as a minor of G, and Euler's edge bound for planar graphs of girth g, which together enter `connection_total` and `connection_dom` as the hypothesis `GirthEdgeBound`; that the cells of step 1 and the realizing edges of step 2 with the identifier tie-breaks meet the hypotheses on `ctr` and `rp` (immediate from their definitions); the comparisons between the optima γ_{t,f}, γ_t, γ_f and γ_c, the expectation step of Corollary 3, the multigraph H′ of crossing edges, the deletion rule of Theorem 5, the special walks and their step bounds, the table recursion and its equality with step 3, the round counts, and the results of [1] and [2].
+- Not formalized: that H is planar, as a minor of G, and Euler's edge bound for planar graphs of girth g, which together enter `connection_total` and `connection_dom` as the hypothesis `GirthEdgeBound`; that the cells of step 1 and the realizing edges of step 2 with the identifier tie-breaks meet the hypotheses on `ctr` and `rp` (immediate from their definitions; the algorithm in Lean breaks these ties by a fixed choice function and meets them by `ctrL_spec` and `realE_isRealizing`); the comparisons between the optima γ_{t,f}, γ_t, γ_f and γ_c, the expectation step of Corollary 3, the multigraph H′ of crossing edges, the deletion rule of Theorem 5, the special walks and their step bounds, the table recursion and its equality with step 3, the round counts of Theorem 5, the radius 3L/2 in place of 3L, and the results of [1] and [2].
 
 ## References
 

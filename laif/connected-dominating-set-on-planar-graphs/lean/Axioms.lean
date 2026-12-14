@@ -1,5 +1,8 @@
 import CdsCount
 import CdsConnect
+import LocalGather
+import CdsLocal
+import CdsCompose
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -36,3 +39,37 @@ import CdsConnect
 #print axioms CdsConnect.girthEdgeBound_of_card_lt
 #print axioms CdsConnect.connection_total_nonvacuous
 #print axioms CdsConnect.not_isCDS_empty
+#print axioms LocalGather.enc_inj
+#print axioms LocalGather.dec_enc
+#print axioms LocalGather.merge_some
+#print axioms LocalGather.gather_run
+#print axioms LocalGather.gather_out
+#print axioms LocalGather.ballData_re
+#print axioms LocalGather.local_of_ball
+#print axioms LocalGather.not_within_zero
+#print axioms CdsLocal.agree_symm
+#print axioms CdsLocal.agree_of_ballData
+#print axioms CdsLocal.ctrL_agree
+#print axioms CdsLocal.clusterGraph_eq
+#print axioms CdsLocal.hv_adj_imp
+#print axioms CdsLocal.realSet_agree
+#print axioms CdsLocal.real_agree
+#print axioms CdsLocal.deletedV_agree
+#print axioms CdsLocal.memV_agree
+#print axioms CdsLocal.isDeleted_iff
+#print axioms CdsLocal.mem_connSet_iff
+#print axioms CdsLocal.cds_local_alg
+#print axioms CdsLocal.outSet_eq
+#print axioms CdsLocal.cds_local_total
+#print axioms CdsLocal.cds_local_dom
+#print axioms CdsLocal.cds_local_total_nonvacuous
+#print axioms CdsLocal.memV_content
+#print axioms CdsCompose.run_local
+#print axioms CdsCompose.near_of_ballData
+#print axioms CdsCompose.compose_alg
+#print axioms CdsCompose.outT_eq_connSet
+#print axioms CdsCompose.cds_compose_total
+#print axioms CdsCompose.two_add_le
+#print axioms CdsCompose.cds_ratio
+#print axioms CdsCompose.gammaT_top
+#print axioms CdsCompose.cds_ratio_nonvacuous
