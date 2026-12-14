@@ -1,6 +1,7 @@
 import DirMWC
 import DirMWCSurvival
 import DirMWCShift
+import DirMWCSmall
 
 #print axioms DirMWC.wt_le_cons
 #print axioms DirMWC.wt_le_append_left
@@ -24,3 +25,11 @@ import DirMWCShift
 #print axioms DirMWCShift.none_covered
 #print axioms DirMWCShift.cond_ge_sub
 #print axioms DirMWCShift.shift_nonvacuous
+#print axioms DirMWCSmall.length_le_sum
+#print axioms DirMWCSmall.split_survival
+#print axioms DirMWCSmall.first_scale
+#print axioms DirMWCSmall.sum_scales
+#print axioms DirMWCSmall.sum_scales_lt
+#print axioms DirMWCSmall.length_le_sum_content
+#print axioms DirMWCSmall.split_survival_nonvacuous
+#print axioms DirMWCSmall.first_scale_nonvacuous
