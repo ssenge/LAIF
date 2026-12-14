@@ -132,10 +132,24 @@ the form used here.
   hypothesis of the corresponding theorem with positive errors; `mean_nonvacuous` has a strict inequality (1 against
   √2) and `risk_bound_nonvacuous` attains the bound with risk 1.
 
+`lean/OffSelfPred/Occupancy.lean` checks the occupancy-flow lemma for finite observation, latent and action sets,
+with the occupancies defined by their recursions from the initial laws, transitions and policies:
+
+- `gap_zero`, `gap_succ`: δ_0 = e_init and δ_{h+1} ≤ δ_h + e_h, with e_h = E_{d^π_h} TV(M_h(φ(x), a), φ♯P_h(x, a))
+  (`step_bound` is the fibre grouping and convexity step).
+- `value_step`: at step h the expected rewards in the true system and in M differ by at most e^r_h + δ_h, with
+  e^r_h = E_{d^π_h} |r̄_h(x, a) − r̂_h(φ(x), a)| (`mean_diff_le_tv`: means of a [0, 1] function under two laws differ by
+  at most their total variation).
+- `occupancy_flow`: |J(π) − J_M(π̄)| ≤ Σ_{h<H} (e^r_h + δ_h) ≤ H (e_init + Σ_{h<H} (e_h + e^r_h)). The state and reward
+  errors appear separately; both are at most the total variation of the joint law used in the statement above.
+- `pibar_spec`: π̄_h(a | s) = q_h(s, a)/q_h(s), uniform where q_h(s) = 0, is a policy and satisfies the conditional
+  law hypothesis of the lemma.
+- `occupancy_flow_tight`: one observation, state and action with true reward 1 and model reward 0 give value gap 1,
+  equal to the bound.
+
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: the occupancy-flow lemma for distributions over observations and latent states (checked
-numerically), the estimation step after [1, Lemma G.1], and the occupancy identity of [1, Lemma C.2].
+Not formalized: the occupancy-flow lemma for infinite observation spaces (Lean covers finite sets), the estimation step after [1, Lemma G.1], and the occupancy identity of [1, Lemma C.2].
 
 ## References
 
