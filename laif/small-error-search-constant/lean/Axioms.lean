@@ -25,6 +25,21 @@ open SmallErrorSearch
 #print axioms SmallErrorSearch.christoffel_sharp_8_2
 #print axioms SmallErrorSearch.search_lower_bound_uncond_content
 
+#print axioms SmallErrorSearch.univariate_of_polynomialMethod
+#print axioms SmallErrorSearch.theorem1
+#print axioms SmallErrorSearch.theorem1_log
+#print axioms SmallErrorSearch.theorem1_asymp
+#print axioms SmallErrorSearch.polynomialMethod_satisfiable
+#print axioms SmallErrorSearch.theorem1_satisfiable
+#print axioms SmallErrorSearch.theorem1_asymp_satisfiable
+#print axioms SmallErrorSearch.polynomialMethod_content
+#print axioms SmallErrorSearch.symQ_eval
+#print axioms SmallErrorSearch.kernel_feasible
+#print axioms SmallErrorSearch.gridMax_bounds
+#print axioms SmallErrorSearch.orError_eq
+#print axioms SmallErrorSearch.theorem4
+#print axioms SmallErrorSearch.theorem4_content
+
 open SmallErrorSearch.Transfer
 
 #print axioms SmallErrorSearch.Transfer.adm_prep

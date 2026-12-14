@@ -228,6 +228,13 @@ The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below 
 * `search_lower_bound_uncond`, `or_degree_lower_uncond`: the bounds of `search_lower_bound` and `or_degree_lower` with no hypothesis beyond d < N.
 * `christoffel_sharp_8_2`, `search_lower_bound_uncond_content`: the kernel polynomial (5x² − 51x + 109)/56 attains equality in the Christoffel bound for N = 8, d = 2, and the unconditional search bound excludes ε = 10⁻² there.
 
+`lean/SmallErrorSearch/Theorem1.lean` proves Theorems 1 and 4 from the polynomial method, with only the standard axioms:
+
+* `univariate_of_polynomialMethod`: amplitudes of degree at most T in the input bits give, through the factor (1 − x_i), symmetrization and the Cauchy-Schwarz inequality, a real polynomial r of degree at most T + 1 with r(0) = 1 and |r(k)| ≤ √ε on {1, …, N}.
+* `theorem1`, `theorem1_log`: 1/ε ≤ N(P_{T+2} − 1) < N exp((T + 2)²/(N − T − 1)) and (T + 2)² > (N − T − 1) ln(1/(Nε)) for T + 2 ≤ N; `theorem1_asymp`: N L (1 − √(L/N))(1 − ln N/L) ≤ (T + 2)² for ln N ≤ L ≤ N, the explicit form of Q_ε(N) ≥ (1 − o(1))√(NL).
+* `theorem4`, `gridMax_bounds`: ε_D = 1/(1 + e^G) with ½ ln K_D ≤ G ≤ ½ ln(N K_D), with ε_D and e^G defined as infimum and supremum; the symmetrization of OR is proved, and the kernel polynomial interpolates the Christoffel weights.
+* `polynomialMethod_satisfiable`, `theorem1_satisfiable`, `theorem1_asymp_satisfiable`, `polynomialMethod_content`, `theorem4_content`: the hypotheses hold together at small N, no 1-query algorithm on N = 8 reaches failure 1/100, and 1/5 < ε_2 < 1/2 for N = 8.
+
 `lean/SmallErrorSearch/Transfer.lean` proves Theorems 6 and 7, with only the standard axioms:
 
 * States on one block are Laurent polynomials in w = e^{iθ} with 2 × 2 complex coefficients; `ev_Phat`, `ev_sOf` and `ev_circ` show that evaluation at w = e^{iθ} gives P = |p⟩⟨p|, p = cos θ·u + sin θ·t, and the circuit on the block.
@@ -244,7 +251,7 @@ The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below 
 * `upper_bound`: for 81 ≤ L ≤ N there is a phase sequence of length at most √(NL)·(1 + 5L^{−1/4}) with failure at most e^{−L} for every k = 1, …, N; `upper_bound_log`: for N ≥ 8104 and (ln N)² ≤ L ≤ N/(8(ln N)⁴) the length is at most √(NL)·(1 + 5/√(ln N)).
 * `qsvtRealization_nil`, `failProb_nil_gt`, `poly_exists_content`, `upper_bound_admissible`, `upper_bound_log_admissible`: the hypothesis holds for the empty sequence, the empty sequence fails at k = 1 with probability above e^{−L}, every admissible b has a zero, and both parameter ranges are non-empty.
 
-Assuming: `QSVTRealization N`, the realization of the failure probability (1 − k/N)·b(k)² by m generalized amplitude-amplification iterates for every b of degree m with b(0) = 1, positive real zeros and (1 − x/N)·b(x)² ≤ 1 on [0, N], from [3, Theorems 3 and 17]; `JordanData P Π`, the decomposition of two projectors into common invariant blocks of dimension at most 2 (Jordan's lemma), in the form of vectors u_i, t_i and angles θ_i with P u_i = cos θ_i·p_i, P t_i = sin θ_i·p_i, Π u_i = 0, Π t_i = t_i and range P inside the span of the p_i. Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, the error term C/ln N of Theorem 2 (Lean has 5/√(ln N)), Theorem 5 (proved above), and the unitarity of the circuit of Theorem 7 on H, which is shown on each block.
+Assuming: `PolynomialMethod N T ε`, the amplitudes of a T-query algorithm are polynomials of degree at most T in the input bits [5, Lemma 4.1], for both oracle models since O_β is affine in the bits; `QSVTRealization N`, the realization of the failure probability (1 − k/N)·b(k)² by m generalized amplitude-amplification iterates for every b of degree m with b(0) = 1, positive real zeros and (1 − x/N)·b(x)² ≤ 1 on [0, N], from [3, Theorems 3 and 17]; `JordanData P Π`, the decomposition of two projectors into common invariant blocks of dimension at most 2 (Jordan's lemma), in the form of vectors u_i, t_i and angles θ_i with P u_i = cos θ_i·p_i, P t_i = sin θ_i·p_i, Π u_i = 0, Π t_i = t_i and range P inside the span of the p_i. Not formalized: the error term C/ln N of Theorem 2 (Lean has 5/√(ln N)), Theorem 5 (proved above), and the unitarity of the circuit of Theorem 7 on H, which is shown on each block.
 
 ## Files
 
