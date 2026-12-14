@@ -2,6 +2,8 @@ import OnlineDso.Ski
 import OnlineDso.Lower
 import OnlineDso.NonVac
 import OnlineDso.Rand
+import OnlineDso.RandNV
+import OnlineDso.Dual
 
 #print axioms OnlineDso.e_sub_one_pos
 #print axioms OnlineDso.S_zero
@@ -47,3 +49,7 @@ import OnlineDso.Rand
 #print axioms OnlineDso.competitive_thr
 #print axioms OnlineDso.nonvacuous_lower
 #print axioms OnlineDso.lower_bound_random
+#print axioms OnlineDso.nonvacuous_random
+#print axioms OnlineDso.triangle_swap
+#print axioms OnlineDso.weighted_monotone_nonneg
+#print axioms OnlineDso.weak_duality

@@ -144,6 +144,12 @@ equation of the model. The optimum is the infimum of the cost over all feasible 
 - `NonVac.lean`: `nonvacuous_lower`: the rule that queues the excess up to time 1 and sends it to link 2
   afterwards is causal and has ratio 16 + 4/(ν − 1) on all bursts, so the hypotheses of Theorem 1 can hold. It
   uses the bound `opt_ge` on the optimum of every burst from below.
+- `RandNV.lean`: `nonvacuous_random`: the hypotheses of the randomized version hold for a point seed with the
+  same rule.
+- `Dual.lean`: `weak_duality`: for every inflow u and every function p(t) = ∫_t^H (−q) with q ≥ −1 and 0 ≤ p ≤ 1 on
+  [0, H], every feasible routing costs at least ∫_0^H p(u − ν), a lower bound on the optimum for every inflow; with
+  `triangle_swap` (order of integration over 0 ≤ s ≤ t ≤ H) and `weighted_monotone_nonneg` (a weight with
+  nonnegative tails integrates to a nonnegative value against a monotone function).
 - `Ski.lean`: `cohort_cost`: ∫_0^L S + (1 − S(L)) = (e/(e − 1)) L, the cost per cohort in Theorem 2; `S_zero`,
   `S_one`, `S_nonneg` and `move_weights` (the ski-rental weights e^a/(e − 1) integrate to one on [0, 1]); the
   comparison steps `head_bound`, `tail_growth`, `tail_forces` and `ratio_ge` used by Theorem 1; `nonvacuous_ski`.

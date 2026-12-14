@@ -6,7 +6,7 @@ Posted 2026-12-11.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Claim; numerical check; the counting and minimax steps in Lean |
+| Flows over time with a point queue, two parallel links (free-flow times τ and τ + δ, capacity ν₁ on the fast link), k routers; each router knows its own inflow at once and everything else Δ time units late; the total rate rises by β ≥ s per router of an unknown set at an unknown time, s the free capacity of the fast link; total travel time against the dynamic system optimum | Equilibria with predicted travel times [1, 2]; route choice with stale information [3, 4]; to our knowledge no bound for every online rule | Every rule, deterministic or randomized, loses at least δa − δ√(2ν₁δa)/k on some set of routers, with a = (1 − 1/k)sΔ; sharing the old free capacity equally loses at most δa. So the price of Δ-old information is δ(1 − 1/k)sΔ up to a term of order √Δ, and it vanishes for one router | Lean, both bounds as flows over time; numerical check |
 | The same network with link 1 full and flow w on link 2; the rates of an unknown set of r routers fall by β each, rβ ≤ w | As above | Every rule loses at least δb − δ√(2δb((1 − r/k)²ν₁ + (r/k)²w)) on some such set or without a fall, b = r(β − w/k)Δ, and equal shares of the link-2 flow lose at most δb: a freed capacity is wasted for one delay, except the share w/k that the falling router can refill itself | Claim; numerical check; the counting and minimax steps in Lean |
 | The same network; the rates rise by any β > 0 with kβ ≥ s, including rises smaller than the free capacity | As above | With a_r = (min(rβ, s) − rs/k)Δ and A = max over r of a_r, every rule loses at least δA − δ√(2ν₁δA) on some set of routers, and the share rule loses exactly δa_r on every set of r routers; A is attained at r = max(1, ⌊s/β⌋) or ⌈s/β⌉ and equals (1 − s/(kβ))sΔ when s/β is an integer | Claim; numerical check; the averaging and minimax steps in Lean |
 | Any number m of parallel links ordered by free-flow time, a point queue on each but the slowest; N_i and S_i are the capacity and the free capacity of the i fastest links, δ_i the gap to the next free-flow time | As above | With A_r = Σ_i δ_i(min(rβ, S_i) − rS_i/k)⁺Δ, every rule loses at least A_r − (r/k)√(2A_r)·Σ_i δ_i√N_i on some set of routers, for every r, and the share rule loses exactly A_r on every set of r routers: the price is max_r A_r up to a term of order √Δ | Claim; numerical check; the averaging and minimax steps in Lean |
@@ -68,8 +68,8 @@ particles to link 1, and for S ≠ ∅ it sends rate exactly ν₁ to link 1 fro
 
 (ii) The share rule has loss at most δa on every instance with S ≠ ∅: a router whose rate rises at time 0 sends
 min(β, s/k) of the rise to link 1 and the rest to link 2 until time Δ, all routers otherwise send their particles
-as the optimum would for the rates they know, and from time Δ on the routers fill link 1 up to ν₁ in the order of
-their index. With |S| = r its loss is exactly δ(1 − r/k)sΔ.
+as the optimum would for the rates they know, and from time Δ on the routers split ν₁ on link 1 in proportion to
+their rates. With |S| = r its loss is exactly δ(1 − r/k)sΔ.
 
 So L* ≤ inf over rules of the worst loss ≤ δa, and the ratio of the two bounds tends to 1 as sΔ/(ν₁δ) grows.
 For k = 1, a = 0 and the router loses nothing.
@@ -252,6 +252,23 @@ current rates and the empty queue, and the rule equals the optimum.
   - `share_rule`: the share rule keeps the link-1 inflow within capacity and loses at most δa;
   - `nonvacuous`: the hypotheses of `exists_large_deficit` hold on an instance with k = 2, and L* > 0 whenever
     a > 0;
+- `lean/OldInfo/Flow.lean`, `lean/OldInfo/Thm1.lean`, `lean/OldInfo/Share.lean` (Theorem 1 as flows over time):
+  - the model: inflows of the routers (`Net.inflow`), a rule with a random seed shared by all routers that maps the
+    own inflow up to t and all inflows up to t − Δ to a link-1 rate (`InfoDelayed`, `Net.Admissible`), the queue as
+    the reflection of the net inflow of link 1 (`refl`, `Net.q`), the deficit D against the optimum (`Net.D`), and
+    the loss up to a horizon T, δD(T) + ∫q + q(T)²/(2ν₁), which is the total travel time of the particles entering
+    up to T minus that of the optimum (`Net.loss`);
+  - path facts: `q_fall` (the queue falls at rate at most ν₁), `Dq_mono` (D + q never decreases from time 0 on),
+    `D0_nonneg`, `q_Delta`, `tri` (after Δ the queue needs area q(Δ)²/(2ν₁), counting the remaining wait), and
+    `x_early`, `vol_congr` (before Δ a router acts alike in all instances in which it rises or not alike);
+  - `small_or_large` and `exp_bound`: the expected queue at T tends to 0 or its integral grows without bound;
+    `jensen_sq`: E[V]² ≤ E[V²];
+  - `Net.lower_bound`: Theorem 1 (i) for every admissible rule, deterministic or randomized: some instance with one
+    or all routers rising has expected loss up to T at least L* − ε for all large T, for every ε > 0;
+  - `Net.share_loss`, `Net.share_upper`: Theorem 1 (ii): the share rule is admissible (`admissible_share`), never
+    queues, and loses exactly δ(1 − r/k)sΔ ≤ δa up to every horizon T ≥ Δ on an instance with r ≥ 1 rising routers;
+  - `Net.nonvacuous_flow`: the hypotheses hold for k = 2 with the share rule, L* > 0 there, and the share rule loses
+    0 when both routers rise and 1/4 when one rises.
 - `lean/OldInfo/Subsets.lean` (Theorems 3 and 4):
   - `card_window`, `sum_window`, `sum_vol`: the cyclic windows of r routers have exactly r routers each, and every
     router lies in exactly r of them, so the window volumes add up to rΣF¹ + (k − r)ΣF⁰;
@@ -279,11 +296,13 @@ current rates and the empty queue, and the rule equals the optimum.
 
 ## Scope
 
-- **Not formalized:** the queue dynamics (that D + q never decreases, the queue and waiting-time bounds), the
-  expectation step with Jensen's inequality, the averaging and the minimax of Theorem 2, the cost identity and the queue
-  bounds of Theorem 4, the information structure of Theorem 5 (that a block's volume depends only on its own rising
-  routers), and the share rules as flows over time. These are written proofs; the script checks finite families of rules and instances, and
-  Lean checks the counting and minimax steps of Theorems 1, 3, 4 and 5.
+- **Lean scope:** Theorem 1 is checked as flows over time, both bounds. For a randomized rule Lean bounds the
+  expected loss up to a horizon T: for every ε > 0 it is at least L* − ε for all large T.
+- **Not formalized:** the flow-over-time parts of Theorems 2 to 5 (their queue dynamics and expectation steps follow
+  those of Theorem 1), the averaging and the minimax of Theorem 2, the cost identity and the queue bounds of Theorem 4,
+  the information structure of Theorem 5 (that a block's volume depends only on its own rising routers), and their
+  share rules as flows over time. These are written proofs; the script checks finite families of rules and
+  instances, and Lean checks the counting and minimax steps of Theorems 3, 4 and 5.
 - The instances are parallel links, with a queue on every link but the slowest, and one change of the rates: a
   rise by β per router, or, on two links, a fall by β per router of r routers with rβ ≤ w. Several changes within
   one delay and networks other than parallel links are not covered.
@@ -296,7 +315,7 @@ current rates and the empty queue, and the rule equals the optimum.
 - `sim/price_check.py`: the numerical checks.
 - `sim/mlinks_check.py`: the numerical checks of Theorem 4.
 - `sim/hier_check.py`: the numerical checks of Theorem 5.
-- `lean/OldInfo/Price.lean`, `lean/OldInfo/Subsets.lean`, `lean/OldInfo/Hier.lean`, `lean/OldInfo/Axioms.lean`, `lean/axioms.txt`: the Lean part.
+- `lean/OldInfo/*.lean`, `lean/axioms.txt`: the Lean part.
 
 ## References
 

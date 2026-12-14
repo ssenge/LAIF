@@ -42,3 +42,7 @@
 'OnlineDso.competitive_thr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlineDso.nonvacuous_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlineDso.lower_bound_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineDso.nonvacuous_random' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineDso.triangle_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineDso.weighted_monotone_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineDso.weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
