@@ -1,4 +1,5 @@
 import TTNSTest.Words
+import TTNSTest.Theorem1
 import TTNSTest.WellCond
 import TTNSTest.ChainSplit
 import TTNSTest.ChainScalars
@@ -51,3 +52,9 @@ import TTNSTest.ChainEdge
 #print axioms TTNSTest.perm_tail
 #print axioms TTNSTest.perm_tail_sat
 #print axioms TTNSTest.perm_tail_content
+#print axioms TTNSTest.edge_q_le
+#print axioms TTNSTest.edge_rej_le
+#print axioms TTNSTest.theorem1_edge
+#print axioms TTNSTest.theorem1
+#print axioms TTNSTest.hardInstanceAcc_sat
+#print axioms TTNSTest.theorem1_content

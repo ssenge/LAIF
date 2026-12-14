@@ -4,3 +4,4 @@ import TTNSTest.WellCond
 import TTNSTest.ChainSplit
 import TTNSTest.ChainScalars
 import TTNSTest.ChainEdge
+import TTNSTest.Theorem1

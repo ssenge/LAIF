@@ -109,12 +109,11 @@ lemma pow_div_exp_le_factorial (r : ℕ) : ((r : ℝ) / Real.exp 1) ^ r ≤ r.fa
   rw [div_le_iff₀ hfr] at h
   linarith [mul_comm (Real.exp (r : ℝ)) (r.factorial : ℝ)]
 
-/-- Main scalar step. Let `m` be the number of edges, `δ = 4ε²/m` the tail weight per edge and
-`N` the number of copies. If `N ≤ m^(1 - 1/r) r² / (8 e² ε²)` then
-`(1 - C(N,r) δ^r / r!)^m ≥ 3/4`, so the hard instance is accepted with probability at least `3/4`. -/
-theorem lower_bound {m r N : ℕ} {ε : ℝ} (hm : 1 ≤ m) (hr : 2 ≤ r) (hε : 0 < ε)
+/-- Per-edge step of `lower_bound`: under the same condition on `N`,
+`C(N, r) δ^r / r! ≤ 1/(4m)` with `δ = 4ε²/m`. -/
+theorem edge_q_le {m r N : ℕ} {ε : ℝ} (hm : 1 ≤ m) (hr : 2 ≤ r) (hε : 0 < ε)
     (hN : (N : ℝ) ≤ (m : ℝ) ^ (1 - (r : ℝ)⁻¹) * r ^ 2 / (8 * Real.exp 1 ^ 2 * ε ^ 2)) :
-    3 / 4 ≤ (1 - (N.choose r : ℝ) * (4 * ε ^ 2 / m) ^ r / r.factorial) ^ m := by
+    (N.choose r : ℝ) * (4 * ε ^ 2 / m) ^ r / r.factorial ≤ 1 / (4 * m) := by
   set δ : ℝ := 4 * ε ^ 2 / m with hδdef
   have hmpos : (0 : ℝ) < m := by exact_mod_cast hm
   have hδ : 0 ≤ δ := by positivity
@@ -157,10 +156,21 @@ theorem lower_bound {m r N : ℕ} {ε : ℝ} (hm : 1 ≤ m) (hr : 2 ≤ r) (hε 
           apply mul_le_mul_of_nonneg_left _ hU.le
           rw [div_le_one (by positivity)]; exact h2r
       _ ≤ 1 * (r.factorial : ℝ) ^ 2 := by linarith
+  exact (edge_le N r hδ).trans hq
+
+/-- Main scalar step. Let `m` be the number of edges, `δ = 4ε²/m` the tail weight per edge and
+`N` the number of copies. If `N ≤ m^(1 - 1/r) r² / (8 e² ε²)` then
+`(1 - C(N,r) δ^r / r!)^m ≥ 3/4`, so the hard instance is accepted with probability at least `3/4`. -/
+theorem lower_bound {m r N : ℕ} {ε : ℝ} (hm : 1 ≤ m) (hr : 2 ≤ r) (hε : 0 < ε)
+    (hN : (N : ℝ) ≤ (m : ℝ) ^ (1 - (r : ℝ)⁻¹) * r ^ 2 / (8 * Real.exp 1 ^ 2 * ε ^ 2)) :
+    3 / 4 ≤ (1 - (N.choose r : ℝ) * (4 * ε ^ 2 / m) ^ r / r.factorial) ^ m := by
+  set δ : ℝ := 4 * ε ^ 2 / m with hδdef
+  have hmpos : (0 : ℝ) < m := by exact_mod_cast hm
+  have hδ : 0 ≤ δ := by positivity
   -- Bernoulli
   set q' : ℝ := (N.choose r : ℝ) * δ ^ r / r.factorial
   have hq'0 : 0 ≤ q' := by positivity
-  have hq'q : q' ≤ 1 / (4 * m) := (edge_le N r hδ).trans hq
+  have hq'q : q' ≤ 1 / (4 * m) := edge_q_le hm hr hε hN
   have hq'2 : q' ≤ 2 := by
     have hm1' : (1 : ℝ) ≤ m := by exact_mod_cast hm
     have : 1 / (4 * (m : ℝ)) ≤ 2 := by

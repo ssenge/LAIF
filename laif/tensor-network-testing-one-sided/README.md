@@ -1,6 +1,6 @@
 # Bounds for testing tree tensor network states with one-sided error
 
-9 December 2026, upper bounds for well-conditioned matrix product states and for classical chain states 11 December 2026, extended to classical tree states 13 December 2026
+9 December 2026, upper bounds for well-conditioned matrix product states and for classical chain states 11 December 2026, extended to classical tree states 13 December 2026, Theorem 1 in Lean 14 December 2026
 
 **Problem.** Copies of an unknown pure state |ψ⟩ on the vertices of a tree G with n vertices are given. A tester must accept with probability 1 if |ψ⟩ is a tree tensor network state (TTNS) of bond dimension at most r on G, and reject with probability at least 1/3 if |ψ⟩ is ε-far from every such state in trace distance (one-sided error). Matrix product states (MPS) are the case where G is a path. The copy complexity is O(nr²/ε²) [1, 2]. For r ≥ 2 + log n, it was shown in [1] that Ω(nr²/(ε² log n)) copies are necessary with one-sided error, and for r ≥ C log n a lower bound of Ω(nr²/(ε² log²(nr))) holds even with two-sided error [5]. For constant r the best previous one-sided lower bound is Ω(√(nr) + r²) [3, as stated in 1], and [1] asks whether O(√n) copies could suffice.
 
@@ -17,7 +17,7 @@ For every constant r ≥ 3 this exceeds √n, so O(√n) copies do not suffice f
 
 Theorem 3 shows that the n-dependence of one-sided testing comes from small Schmidt coefficients: the hard instance above has β of order ε²/n. Theorem 4 shows that on classical tree states, a class that contains the hard instance on every tree, the lower bound of Theorem 1 is attained for every fixed r.
 
-**Status.** Claim. The edge rejection lemma (on words) and all scalar steps are checked in Lean (`lean/`); the reduction to rank tests and the distance of the hard instance are taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; its splitting step (by the minimax theorem) and its scalar steps are checked in Lean, and `sim/split_lp.py` checks the splitting step by linear programming on random instances; `sim/tree_accept.py` checks its acceptance identity on trees by brute force.
+**Status.** Theorem 1 is checked in Lean (`lean/`), with the reduction to rank tests of [1] as a stated hypothesis; the distance of the hard instance is taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; its splitting step (by the minimax theorem) and its scalar steps are checked in Lean, and `sim/split_lp.py` checks the splitting step by linear programming on random instances; `sim/tree_accept.py` checks its acceptance identity on trees by brute force.
 
 ## Setting
 
@@ -111,6 +111,13 @@ Here a one-sided test must accept every TTNS(G, r) with probability 1. For ε �
 - `pow_div_exp_le_factorial`: (r/e)^r ≤ r!.
 - `lower_bound`: for m ≥ 1, r ≥ 2, ε > 0 and N ≤ m^(1−1/r) r²/(8e²ε²), (1 − C(N, r)(4ε²/m)^r/r!)^m ≥ 3/4. Non-vacuity: `lower_bound_sat` shows the hypotheses hold with N = 100, and `lower_bound_content` shows that the conclusion fails for larger N.
 
+`lean/TTNSTest/Theorem1.lean` (Theorem 1):
+
+- `edge_rej_le`: for the letter law p = (1 − δ, δ/(d − 1), ..., δ/(d − 1)) of the hard instance (d ≥ 2, 0 ≤ δ ≤ 1), the words of length N with a strictly decreasing subsequence of length r + 1 have weight at most C(N, r)δ^r/r! (the edge lemma).
+- `theorem1_edge`: for m ≥ 1, r ≥ 2, 0 < ε² ≤ 1/6, d ≥ 2 and N ≤ m^(1−1/r) r²/(8e²ε²), the accepted words at one edge, with δ = 4ε²/m, have weight a with a^m ≥ 3/4.
+- `theorem1`: under the hypothesis `HardInstanceAcc` ([1, Lemma 4.2 and Eq. (19)]: every one-sided test with N copies accepts the hard instance with probability at least a^m), every such test accepts with probability at least 3/4. Non-vacuity: `hardInstanceAcc_sat` shows that the hypothesis is satisfiable, and `theorem1_content` shows that a^m ≥ 3/4 fails for N = 2, r = 1, d = 2, δ = 1/2, m = 2.
+- `edge_q_le`: C(N, r)(4ε²/m)^r/r! ≤ 1/(4m) under the condition on N.
+
 `lean/TTNSTest/WellCond.lean` (steps of Theorem 3):
 
 - `telescope`: for 0 ≤ s_k ≤ 1, c ≥ 0, ρ_k ≥ 0 and A_k ≤ s_k A_(k+1) + (1 − s_k)c + ρ_k, one has A_0 ≤ (Π_(k<K) s_k) A_K + c(1 − Π_(k<K) s_k) + Σ_(k<K) ρ_k, the unrolling of step (iv). Non-vacuity: `telescope_sat` checks the hypotheses for A = 1, s = 1/2, c = 1, ρ = 0, where the bound holds with equality.
@@ -139,7 +146,7 @@ Here a one-sided test must accept every TTNS(G, r) with probability 1. For ε �
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: for Theorem 4, the acceptance identity, the distance bound, the block and Poisson estimates, the probability steps around the splitting step and the count of permutations by the Robinson-Schensted correspondence in step (iv); for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the reduction to the rank test on each edge, the identity between its acceptance probability and the longest strictly decreasing subsequence, and the distance of φ_G (all taken from [1]).
+Not formalized: for Theorem 4, the acceptance identity, the distance bound, the block and Poisson estimates, the probability steps around the splitting step and the count of permutations by the Robinson-Schensted correspondence in step (iv); for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the distance of φ_G and the content of `HardInstanceAcc` (the reduction to the rank test on each edge and the identity between its acceptance probability and the longest strictly decreasing subsequence), all taken from [1].
 
 ## Simulations
 
