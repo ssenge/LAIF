@@ -44,3 +44,16 @@ open SmallErrorSearch.Transfer
 #print axioms SmallErrorSearch.Transfer.search_angle
 #print axioms SmallErrorSearch.Transfer.theorem6
 #print axioms SmallErrorSearch.Transfer.theorem7
+
+open SmallErrorSearch.UB
+
+#print axioms SmallErrorSearch.UB.count_condition
+#print axioms SmallErrorSearch.UB.poly_exists
+#print axioms SmallErrorSearch.UB.upper_bound_J
+#print axioms SmallErrorSearch.UB.upper_bound
+#print axioms SmallErrorSearch.UB.upper_bound_log
+#print axioms SmallErrorSearch.UB.qsvtRealization_nil
+#print axioms SmallErrorSearch.UB.failProb_nil_gt
+#print axioms SmallErrorSearch.UB.poly_exists_content
+#print axioms SmallErrorSearch.UB.upper_bound_log_admissible
+#print axioms SmallErrorSearch.UB.upper_bound_admissible
