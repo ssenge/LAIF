@@ -10,7 +10,7 @@ Written 13 Dec 2026.
 | Cor 2 | the same, every sufficiently small constant δ | Ω(d/√ε) [1] | Θ(d/√ε) | Claim |
 | Thm 4 | realizable learning with U, U† of every class of VC dimension d | O((d + log(1/δ)) log⁹(1/ε)/√ε) [1] | O((d + log(log(2/ε)/δ)) log^{5/4}(2/ε)/√ε), by boosting by majority with amplified filtering | Claim; simulated; potential, skipping and sum steps in Lean |
 | Thm 5 | multi-class realizable learning with U, U†, k ≥ 2 labels, Natarajan dimension d_N (stated open in [7]) | Ω(d_N/ε) and Õ(d_N log k/ε) with examples or copies [6] | O(L^{3/2} (d_N L + log(L log(2L/ε)/δ)) log^{5/4}(2L/ε)/√ε) with L = ⌈log₂ k⌉ | Claim; simulated counting steps; digit and VC-arithmetic steps in Lean |
-| Thm 6 | the same, d_N ≥ 2, every sufficiently small constant δ | | Ω(d_N/√ε) | Claim |
+| Thm 6 | the same, d_N ≥ 2, every sufficiently small constant δ | | Ω(d_N/√ε) | Lean, assuming the binary bound of [1, Theorem 6.3] |
 
 So for classes closed under intersections the query complexity with U and U† is d/√ε up to a constant, with no factor depending on log(1/ε). For every class the factor log⁹(1/ε) drops to log^{5/4}(1/ε), and the quadratic advantage holds for k labels.
 
@@ -118,9 +118,15 @@ So the quadratic advantage of [1] carries over to k labels, with factors polylog
 - `bit_vc_bound`: 2^t ≤ 2 t k² with t ≥ 0 and k ≥ 1 implies t ≤ 4 log₂ k + 6.
 - Non-vacuity: `potential_content` (a correct vote lowers the potential when α > 0), `quarter_content` (the sum exceeds N^{3/4} for N = 16), `bits_content` (1 and 3 differ only in digit 1), `bit_vc_content` (the premise fails at t = 20, k = 2).
 
+`lean/WhiteboxPAC/QCircuit.lean` is a model of query circuits: fixed unitaries on an oracle register and a workspace, calls to the oracle or its inverse controlled by the workspace, and a final measurement. The oracle acts on the oracle register and an ancilla of any finite size. `lean/WhiteboxPAC/LowerBound.lean` proves Theorem 6 in this model, for a finite domain and a finite label set:
+
+- `multiclass_lower_bound`: if C Natarajan-shatters S with |S| ≥ 2, every realizable (ε, δ)-learner for C with ε ≤ ε₀ and δ ≤ δ₀ makes at least κ(|S| − 1)/√ε calls, assuming `CubeLowerBound κ ε₀ δ₀`, the lower bound of [1, Theorem 6.3] for the class of all binary functions on a finite set. A learner must succeed for every target, every distribution and every unitary whose column at the start basis element is Σ_x √D(x) |x, c(x)⟩ times the start state of the ancilla, as in [1, Lemma 6.2].
+- `binLearner_learns`, `Usim_admissible`, `run_sim`: the multi-class learner, run with the simulated oracle (the binary oracle followed by a permutation of basis states), is a binary learner with the same number of calls.
+- Non-vacuity (`lean/WhiteboxPAC/LowerBoundContent.lean`): `exists_admissible` (an admissible oracle exists for every target and distribution), `zero_calls_fail` (a learner without calls does not learn the binary cube for ε < 1 and δ < 1/2), `nshatters_example` (the hypotheses on the class hold for all maps from two points to two labels).
+
 `lean/axioms.txt` lists the axioms of every theorem; all are standard.
 
-Not formalized: boosting by majority beyond the potential step, amplitude estimation and the ε-net theorem [9] in Theorem 4, the binomial peak bound (checked numerically for n ≤ 10⁵), the counting bound of [5], Theorem 6, the probabilistic statements (exchangeability in Lemma 2, the restart argument of Lemma 3, the stream-time identity of Lemma 4, Wald's identity and the Markov and Cauchy-Schwarz steps), the success probability formula of randomized trials [4], and the lower bound of [1].
+Not formalized: boosting by majority beyond the potential step, amplitude estimation and the ε-net theorem [9] in Theorem 4, the binomial peak bound (checked numerically for n ≤ 10⁵), the counting bound of [5], the probabilistic statements (exchangeability in Lemma 2, the restart argument of Lemma 3, the stream-time identity of Lemma 4, Wald's identity and the Markov and Cauchy-Schwarz steps), the success probability formula of randomized trials [4], and the lower bound of [1], which Theorem 6 takes as the hypothesis `CubeLowerBound`.
 
 ## Use of AI
 
