@@ -33,9 +33,19 @@ With γ = 1/2, given by the baby-step giant-step method of [3], this is the n^{4
 2. **Large degrees, quantumly.** The rest f̃ = f/g has only irreducible factors of degree greater than t, so it has r < n/t of them. The order of the Frobenius map of F_q[x]/(f̃), and of each of its powers, divides the least common multiple of the factor degrees, which is at most n^r. Run the DDF of [1, Algorithm 3]. In place of [1, Algorithm 2], call the order finding of [1, Algorithm 1] directly with ℓ = ⌈(n/t) log₂ n⌉ + 1 bits. A call on a factor of degree m costs ℓ·m^{1+o(1)} poly(log q). The factors at one level of the recursion are disjoint, and the recursion has depth O(log n) [1, Lemma 7], so step 2 costs n^{2+o(1)}/t · poly(log q). The power sequences [1, Proposition 8] and the factorization of the order [1, Proposition 9] stay within the same bound.
 3. **Balance.** The total is n^{1+o(1)}(t^γ + n/t) poly(log q). Take t = n^{1/(1+γ)}. To keep the average case of [1], first run [1, Algorithm 1] with ℓ = log² n, repeat it a constant number of times on a random failure, and fall back to steps 1 and 2 only when the order exceeds 2^ℓ. Equal-degree factorization finishes, and the squarefree part is handled as in [1].
 
+## Lean
+
+The folder `lean/` (library `PolyFactor`, Lean 4 with Mathlib) checks the following with the standard axioms only; `axioms.txt` lists them.
+
+- `length_le_div`, `lcmList_le_pow`, `lcmList_lt_two_pow`: a polynomial whose irreducible factors all have degree greater than t, of total degree at most n, has at most n/t factors, and the least common multiple of the degrees is at most n^r and below 2^ℓ with ℓ = (n/t)(log₂ n + 1) + 1, so ℓ bits suffice for order finding.
+- `algCost_le` (Theorem 1, cost): the total cost of the algorithm in a cost model in which small-degree extraction, order finding [1, Algorithm 1, Proposition 8] and the factorization of the order [1, Proposition 9] enter as named hypotheses, and the recursion is a list of at most D levels of disjoint nodes [1, Lemma 7]; `level_length_le` and `level_cost_le` bound one level.
+- `balance_left`, `balance_right`, `exponent_lt_four_thirds`, `exponent_half`, `exponent_third`, `exponent_three_eighths`: the choice t = n^{1/(1+γ)} and the exponents 4/3, 5/4, 14/11; the exponent is below 4/3 exactly when γ < 1/2.
+- `DivisorCover`, `divisorCover_factorial`, `not_divisorCover_same`: the covering condition of D(α, β) with nonzero differences is satisfiable, and with equal one-element sets it fails.
+- Non-vacuity: `hyps_hold` (the cost hypotheses hold for concrete cost functions), `validLevel_exists` (a valid level exists), `cost_bound_nontrivial` (n^{5/4} < n^{4/3} for n > 1).
+
 ## Scope
 
-- Claim: written proof, not formalized.
+- Lean: the cost model and the counting steps above. The correctness of the cited subroutines is taken from [1], [2], [3].
 - Assuming: [1, Algorithm 1, Algorithm 3, Lemma 7, Propositions 8 and 9], [2, Lemma 4.2, Lemma 4.3, Theorem 2.1, Theorem 4.8], [3] for γ = 1/2, and D(α, β) for Corollary 2.
 - D(α, β) is a hypothesis. The version of [2] in which S − T is replaced by a single arithmetic progression of length t^{2β} is false for α < 1/2 and β < 3/8, in particular at (1/3, 1/3) [4]. The sumset form used here is not covered by [4]. A single progression of positive integers of length t^{3/4+o(1)} with elements at most exp(t^{3/8+o(1)}) is not excluded by [4]; through [2, Proposition 3.4], with S and T shifted by a common constant so that all elements are positive, it would give D(3/8, 3/8) and the exponent 14/11.
 - Bit operations; F_q is given as F_p[y]/(h(y)); modular composition in n^{1+o(1)} poly(log q) time [3].
