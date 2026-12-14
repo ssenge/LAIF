@@ -2,6 +2,7 @@ import DinoTemp.Threshold
 import DinoTemp.Hysteresis
 import DinoTemp.Ema
 import DinoTemp.EmaMatrix
+import DinoTemp.ThresholdMatrix
 #print axioms DinoTemp.mode_unstable_iff
 #print axioms DinoTemp.ema_det_neg_iff
 #print axioms DinoTemp.psi_scale_le
@@ -29,3 +30,9 @@ import DinoTemp.EmaMatrix
 #print axioms DinoTemp.ema_unstable
 #print axioms DinoTemp.ema_nonvacuous
 #print axioms DinoTemp.dampedInstability_unit
+#print axioms DinoTemp.pos_eigen_of_pos_form
+#print axioms DinoTemp.row_mul_symm
+#print axioms DinoTemp.centring_mul_apply
+#print axioms DinoTemp.uniform_unstable_iff
+#print axioms DinoTemp.threshold_form_iff
+#print axioms DinoTemp.threshold_matrix_nonvacuous

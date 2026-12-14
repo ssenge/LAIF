@@ -248,6 +248,17 @@ two-prototype analysis:
   the radial drift is strictly negative for q = ρ = 1/2, κ = 3/2, ψ(κb) = 3/4, ψ(b) = 1/2; and
   g(b) = b/(1 + b) with κ = 2 has a strictly decreasing ratio and the root b = 1/2 at ρ = 2/3.
 
+`lean/DinoTemp/ThresholdMatrix.lean` checks the threshold for any K in matrix form, for the linearized flow
+W′ = P W A with P = I − 11ᵀ/K and A = R/τ_t − Σ/τ_s symmetric:
+
+- `pos_eigen_of_pos_form`: a symmetric matrix whose quadratic form takes a positive value has an eigenvector with a
+  positive eigenvalue (from the spectral theorem).
+- `uniform_unstable_iff`: for K ≥ 2, W ↦ P W A has an eigenvector with a positive eigenvalue if and only if
+  vᵀAv > 0 for some v.
+- `threshold_form_iff`: for τ_t, τ_s > 0, vᵀAv > 0 if and only if vᵀRv > (τ_t/τ_s) vᵀΣv; so the uniform state is
+  linearly unstable exactly when some ratio vᵀRv/vᵀΣv exceeds τ_t/τ_s.
+- `threshold_matrix_nonvacuous`: A = (1) satisfies the condition and A = (−1) does not.
+
 `lean/DinoTemp/Hysteresis.lean` checks the algebra of the hysteresis statement:
 
 - `spike_q`: along the spike, (1/K)Σv_i⁴ − 3|v|⁴/K² = (K − 1)(K² − 6K + 6)/K⁴.
@@ -277,7 +288,7 @@ matrices A_s (the student form) and A_t (the teacher form):
 
 `lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized (Claim): the linearization, the congruence step and the Gaussian integration by parts; the
+Not formalized (Claim): the linearization and the Gaussian integration by parts; the
 monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
 the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
 the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability for K = 2; for any K, the identification of A_s and A_t as the second-derivative forms of the
