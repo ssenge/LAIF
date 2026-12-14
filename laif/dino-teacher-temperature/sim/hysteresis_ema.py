@@ -42,6 +42,8 @@ if __name__ == "__main__":
                 if f <= 1.05: assert w[0] > 0.1
                 if K >= 256 and f <= 1.1: assert w[0] > 0.1
     if "SLOW" in os.environ:  # slow EMA: the warm head of K = 16 at 1.2 x decays, over a longer horizon
+        w8 = run(16, rho, ts, 1.2 * ts * rho[0], 0.998, 6000, 8000, 0)
         w = run(16, rho, ts, 1.2 * ts * rho[0], 0.998, 6000, 40000, 0)
-        print("m = 0.998 K = 16 tau_t = 1.20 x, 40000 steps: warm spread %.2e" % w[0]); assert w[0] < 1e-4
+        print("m = 0.998 K = 16 tau_t = 1.20 x: warm spread %.2e after 8000 steps, %.2e after 40000" % (w8[0], w[0]))
+        assert w8[0] > 1e-2 and w[0] < 1e-4
     print("ok")
