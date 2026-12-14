@@ -58,9 +58,19 @@ The text is split into O(n/m) segments of length at most 5m/4 + k, as in [2, Mai
 
 Reporting runs this on all segments. Decision runs Grover search over the segments.
 
+## Lean
+
+The folder `lean/` (library `WeightedEdit`, Lean 4 with Mathlib) checks the following with the standard axioms only; `axioms.txt` lists them. Weighted edit distance is defined by its dynamic program (`ed`), alignments as lists of operations.
+
+- `weighted_comparison` (Lemma 2), with `unit_le_of_normalized`, `le_mul_unit` and `cap_normalized`.
+- `ed_le_iff_ed_cap_le`, `ed_eq_of_ed_cap_le`: capping the weights at k+1 keeps the pairs at distance at most k and their distances.
+- `ed_map_le` (Lemma 3, first part): if every proxy operation costs at least the decoded operation, the proxy distance is at least the decoded distance.
+- `seg_read_le`, `decision_le`, `reporting_le`, `general_weights_le` (Theorem 1, query bounds): in a cost model where search over segments and the per-segment bounds of [2, Theorem 6.32] and [1, Proposition 6.5, Lemma 6.6] enter as hypotheses, the read-all case fits the per-segment bound, and the totals are √2·S·A·√(W'kn) for decision and 2A·√(W'k)·n/√m for reporting, with √(W'kn) ≤ √2·k√n for general weights.
+- Content: `weighted_comparison_nonvacuous` (two alignments of one pair with unweighted costs 1 and 2), `cap_strict` (capping changes a distance above k), `improves_previous` (for k ≥ 2 and m ≥ 4 the reporting time is below the previous bound).
+
 ## Scope
 
-- The proof adapts [1, Section 4] and [2, Theorem 6.32] and is written out in full only for the changed steps. It is not formalized in Lean.
+- The proof adapts [1, Section 4] and [2, Theorem 6.32] and is written out in full only for the changed steps. The adaptation of [1, Section 4] (the scaled covering function and the inequalities of Lemma 4.22 and Proposition 4.26 with weights) and the equality part of Lemma 3 are not formalized.
 - Assuming: [1, Section 4] (Lemmas 4.11, 4.18, 4.22, 4.23, Proposition 4.26, Lemma 4.27, Theorem 4.29); [1, Proposition 6.5, Lemma 6.6]; [2, Theorem 6.32, Corollary 6.21, Lemma 4.16]; [3, Main Theorem 2]; [4, Theorem 1.1].
 - For general weights the query bound is within a factor √W' ≤ √(k+1) of the lower bound for unit weights.
 

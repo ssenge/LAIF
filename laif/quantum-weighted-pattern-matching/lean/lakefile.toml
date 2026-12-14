@@ -1,0 +1,11 @@
+name = "WeightedEdit"
+defaultTargets = ["WeightedEdit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "WeightedEdit"
+roots = ["WeightedEdit", "WeightedEdit.Axioms"]
