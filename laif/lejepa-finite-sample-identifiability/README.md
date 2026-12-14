@@ -284,13 +284,28 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
   (Cauchy-Schwarz).
 - `minimax_nonvacuous`: n = 3 at ρ = 1/2, k = 2, ε = 1; two degrees give a strict inequality in `mixed_degree_ge`.
 
+`lean/FinIdent/Attain.lean` checks the attainment step of Theorem 3 (proof of 2):
+
+- `perturb_identity`: the nonlinear rows of Â C = Ŝ C Λ give C_n + D⁻¹ E_nl C_l = D⁻¹((F_nl C_l + (1 + F_nn) C_n) Λ
+  − E_nn C_n), with Â = diag(0, D) + E and Ŝ = 1 + F.
+- `perturb_bound`: if ‖E‖, ‖F‖ ≤ ε ≤ 1, ‖C_l‖ ≤ K and ‖C_n‖, ‖Λ‖ ≤ Kε (classical eigenvalue and eigenspace
+  perturbation), then ‖C_n + D⁻¹ E_nl C_l‖ ≤ ‖D⁻¹‖(3K² + K)ε²: the whitening term enters only at second order.
+- `half_gradient`, `quad_symm`: for a symmetric form Â the derivative of (c + te)ᵀÂ(c + te) at 0 is 2eᵀÂc, so the
+  cross block applied to the identity is half the empirical gradient.
+- `component_coeff`, `component_avar`, `regular_shift`: the component is −ḡ_ṽ/(4(ρ − ρᵏ)); from Var g_ṽ = c²I_v/‖v‖²
+  and 4(ρ − ρᵏ) = cI_v/‖v‖² its variance is ‖v‖²/I_v, and the shift under local alternatives is ‖v‖ per unit of h.
+- `sqrt_remainder_tendsto`: a remainder of size Bε_n² with ε_n ≤ M/√n vanishes after scaling by √n.
+- `attain_nonvacuous`: an explicit 1 + 1 feature instance of the eigen-equation and the identity.
+
 `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Not formalized
 
 The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)), the
-Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u; for Theorem 3, the asymptotic linearity of the whitened ERM over the product class, its
-regularity, and the first-order relation between the encoder error and the parameter estimate; for Theorem 4, the expansion of the penalty gradient (the formula for ι and the O_P(1/n) remainder) and the
+Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u; for Theorem 3, the classical inputs of the attainment step (Â − A and Ŝ − I of order n^{−1/2}
+in probability, the eigenvalue and eigenspace perturbation bounds, the central limit theorem, Slutsky's lemma and
+Le Cam's third lemma, all taken as hypotheses) and the first-order relation between the encoder error and the
+parameter estimate; for Theorem 4, the expansion of the penalty gradient (the formula for ι and the O_P(1/n) remainder) and the
 moments behind `v2_ratio`.
 
 ## References
