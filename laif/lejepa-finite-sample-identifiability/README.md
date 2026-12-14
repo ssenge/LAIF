@@ -35,9 +35,9 @@ sample complexity as a function of ρ.
   quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
   λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
-Status: the algebra of Theorems 1 and 2, the bound, sample size and mixed-degree inequality of Theorem 3, and the
-variance identity of Theorem 4: Lean (section Lean), with the classical score identity, local asymptotic minimax
-theorem and M-estimation expansion as named hypotheses. Theorems 2 to 4 otherwise: Claim, checked
+Status: the algebra of Theorems 1 and 2, the bound, sample size, attainment step and mixed-degree inequality of
+Theorem 3, and the variance identity of Theorem 4: Lean (section Lean), with the classical asymptotic results as
+hypotheses. The Hermite decomposition of Theorem 2 and the penalty expansion of Theorem 4: Claim, checked
 numerically (section Simulations). The scope is stated in section Scope.
 
 ## Setting
