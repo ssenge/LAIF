@@ -35,7 +35,8 @@ sample complexity as a function of ρ.
   quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
   λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
-Status: the algebra of Theorems 1 and 2: Lean (section Lean). Theorems 2 to 4 otherwise: Claim, checked
+Status: the algebra of Theorems 1 and 2 and the variance identity of Theorem 4: Lean (section Lean), with the
+classical score identity and M-estimation expansion as named hypotheses. Theorems 2 to 4 otherwise: Claim, checked
 numerically (section Simulations). The scope is stated in section Scope.
 
 ## Setting
@@ -256,13 +257,27 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 - `score_nonvacuous`: at ρ = 1/2 the score and the loss derivative take the nonzero values −2/3 and −2 at an explicit
   point of ℝ, so the algebraic identity is not between zeros and its hypotheses can hold.
 
+`lean/FinIdent/Penalty.lean` checks Theorem 4 on an abstract probability space, with s the score and R the residual:
+
+- `cov_zero_of_law_preserved`: if θ ↦ E_θ R is constant and the score identity d/dθ E_θ R = ∫ s R holds (classical,
+  the hypothesis `ScoreIdentity`, [2, Section 7.2]), then ∫ s R = 0.
+- `penalized_avar`: for an estimator that is asymptotically linear with influence −(a²c s + R)/(a²c I) (classical
+  M-estimation, the hypothesis `AsymptoticVariance`, [2, Theorem 5.21]) and ∫ s R = 0, the asymptotic variance is
+  1/I + ∫R²/(a⁴c²I²), with I = ∫ s².
+- `penalized_avar_ge`, `penalized_avar_eq_iff`: it is at least 1/I, with equality iff R = 0 almost everywhere.
+- `v2_ratio`: (24(1 − ρ)²(1 + ρ) + 4(1 − ρ)²(2 + 2ρ))/(24(1 − ρ)²(1 + ρ)) = 4/3, the value for v₂ without the penalty
+  term.
+- `penalized_nonvacuous`: on a one-point space s = 1, R = 0 satisfy the hypotheses, and R = s violates the
+  orthogonality hypothesis.
+
 `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Not formalized
 
 The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)), the
 Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u, and
-Theorems 3 and 4.
+Theorem 3; for Theorem 4, the expansion of the penalty gradient (the formula for ι and the O_P(1/n) remainder) and the
+moments behind `v2_ratio`.
 
 ## References
 
