@@ -221,6 +221,13 @@ The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below 
 * `eval_zero_sq_le`, `or_degree_lower`: the same bound r(0)² ≤ N K_d δ², and (1 − ε)² ≤ N(P_{d+1} − 1)ε² for the approximation of OR (lower bound of Theorem 4).
 * `christoffel_8_2`, `search_lower_bound_content`, `or_degree_lower_content`: the Christoffel bound holds for N = 8, d = 2 with the exact constant K_2 = 109/56, and the conclusions exclude ε = 10⁻² (search) and ε = 1/10 (OR) there.
 
+`lean/SmallErrorSearch/Christoffel.lean` removes the hypothesis `ChristoffelBound N d`, with only the standard axioms:
+
+* `wt_moment`, `wt_sq_sum`: with H(x) = ∏_{j=1}^{d}(x + j)·∏_{j=0}^{d}(N − j − x) and F its (d + 1)-st backward difference, the weights w_k = −F(k)/H(0) reproduce p(0) for every polynomial of degree at most d and have Σ_k w_k² = K_d exactly, for every d < N; the proof is summation by parts.
+* `christoffel`: `ChristoffelBound N d` for every d < N.
+* `search_lower_bound_uncond`, `or_degree_lower_uncond`: the bounds of `search_lower_bound` and `or_degree_lower` with no hypothesis beyond d < N.
+* `christoffel_sharp_8_2`, `search_lower_bound_uncond_content`: the kernel polynomial (5x² − 51x + 109)/56 attains equality in the Christoffel bound for N = 8, d = 2, and the unconditional search bound excludes ε = 10⁻² there.
+
 `lean/SmallErrorSearch/Transfer.lean` proves Theorems 6 and 7, with only the standard axioms:
 
 * States on one block are Laurent polynomials in w = e^{iθ} with 2 × 2 complex coefficients; `ev_Phat`, `ev_sOf` and `ev_circ` show that evaluation at w = e^{iθ} gives P = |p⟩⟨p|, p = cos θ·u + sin θ·t, and the circuit on the block.
@@ -230,7 +237,7 @@ The ratio ln(1/ε)/(m²/N) approaches 1 from above, and every value stays below 
 * `theorem7`: the same a_0 and reflections work for linear maps P, Π on every complex vector space H with `JordanData P Π`, for every ψ with Pψ = ψ.
 * `jordanData_block`, `not_adm_zero`, `block_content`: the hypothesis `JordanData` holds for a single block, the zero state is not admissible, and no product state p(θ) ⊗ a equals the pair for the phases (π/2, π/2), so the conclusion is not an identity.
 
-Assuming: `ChristoffelBound N d` for general N, which follows from the Hahn polynomial norms [6, (9.5.2)] and the Chu-Vandermonde sum, and is checked in exact arithmetic for N ≤ 16 (`sim/check_christoffel.py`); `JordanData P Π`, the decomposition of two projectors into common invariant blocks of dimension at most 2 (Jordan's lemma), in the form of vectors u_i, t_i and angles θ_i with P u_i = cos θ_i·p_i, P t_i = sin θ_i·p_i, Π u_i = 0, Π t_i = t_i and range P inside the span of the p_i. Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, Theorems 2 and 5 (proved above), and the unitarity of the circuit of Theorem 7 on H, which is shown on each block.
+Assuming: `JordanData P Π`, the decomposition of two projectors into common invariant blocks of dimension at most 2 (Jordan's lemma), in the form of vectors u_i, t_i and angles θ_i with P u_i = cos θ_i·p_i, P t_i = sin θ_i·p_i, Π u_i = 0, Π t_i = t_i and range P inside the span of the p_i. Not formalized: the reduction from algorithms or Boolean polynomials to the univariate polynomial (symmetrization [5]), the kernel polynomial of Theorem 4, Theorems 2 and 5 (proved above), and the unitarity of the circuit of Theorem 7 on H, which is shown on each block.
 
 ## Files
 

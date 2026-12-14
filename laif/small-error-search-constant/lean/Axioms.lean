@@ -17,6 +17,14 @@ open SmallErrorSearch
 #print axioms SmallErrorSearch.or_degree_lower
 #print axioms SmallErrorSearch.or_degree_lower_content
 
+#print axioms SmallErrorSearch.christoffel
+#print axioms SmallErrorSearch.wt_moment
+#print axioms SmallErrorSearch.wt_sq_sum
+#print axioms SmallErrorSearch.search_lower_bound_uncond
+#print axioms SmallErrorSearch.or_degree_lower_uncond
+#print axioms SmallErrorSearch.christoffel_sharp_8_2
+#print axioms SmallErrorSearch.search_lower_bound_uncond_content
+
 open SmallErrorSearch.Transfer
 
 #print axioms SmallErrorSearch.Transfer.adm_prep
