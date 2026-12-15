@@ -47,11 +47,22 @@ In the cost accounting of [1], the time per level grows as the cube (or W times 
 - The dynamic bounded weighted edit distance algorithm with block edits ([3], Theorem B.18) and the dynamic PILLAR structure ([3], Lemma B.16), initialized with a one-character string.
 - The PILLAR algorithm for integer weights ([4], Theorem 7.6).
 
+## Lean
+
+The folder `lean/` (library `WeightedEdit`, Lean 4 with Mathlib) checks the following with the standard axioms only; `axioms.txt` lists them. Weighted edit distance is defined by its dynamic program (`ed`), alignments as lists of operations.
+
+- Capping and comparison: `ed_le_iff_ed_cap_le`, `ed_eq_of_ed_cap_le` (capping the weights at k+1 keeps the pairs at distance at most k and their distances), `weighted_comparison`, `ed_map_le`.
+- Base case of the recursion: `ed_unit_ge_sub`, `ed_unit_ge_sub'` (the unweighted distance is at least the difference of the lengths; with `ed_mono` and `unit_le_of_normalized` this bounds `ed_w` from below for normalized weights).
+- `ed_unit_ge_max`: with no letter in common the unweighted distance is at least the larger length (pad blocks of Lemma 3).
+- `left_count`, `right_count`, `fixed_end_count`: the counting inequalities of Lemmas 2 and 3, each at most 6k + 1.
+- `power_split` (d₁^p + d₂^p ≤ (d₁ + d₂)^p for p ≥ 1) and `geom_sqrt_le` (the thresholds that double): the arithmetic of the time budget per level.
+- Content: `unit_normalized`, `cap_strict` (capping changes a distance above k).
+
 ## Checks
 
 `sim/anchor_check.py` checks Lemmas 2 and 3 by exhaustive dynamic programming on random compressible strings with random integer weights: length 160 with weights in [1, 4], and length 360 with weights in [1, 2] and one random edit, where most windows are proper (i > 0 or j < |X|). One least-weight local alignment is sampled at random among the ties. The first direction of Lemma 2 is checked for the free-end window and for the padded fixed-end instance, and the converse for the padded instance, with the window constant 6 and with the smaller constant 1. The script also checks the metric example above, where a fixed window gives an anchor that lies on no optimal alignment. Run: `python3 sim/anchor_check.py 6 60 pad long`.
 
-Not formalized: Theorem 1 and Lemmas 2 and 3 are written proofs (Claim).
+Not formalized: Theorem 1, the anchor Lemma 2, the pad-block Lemma 3 and the recursion with its token budget are written proofs (Claim). Lean covers the lemmas listed above.
 
 ## References
 
