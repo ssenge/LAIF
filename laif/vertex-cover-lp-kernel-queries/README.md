@@ -6,7 +6,7 @@ Written 22 Nov 2026.
 
 | | Previous best bound | This folder | Status |
 |---|---|---|---|
-| Upper | O(√k n + k^{3/2} √n) [1, Thm 1.1] | O(√k n + k²) | Claim; checked by script |
+| Upper | O(√k n + k^{3/2} √n) [1, Thm 1.1] | O(√k n + k²) | Lean, assuming the matching algorithms of [1, Thms 5.3, 1.9] and quantum search [3, 4]; checked by script |
 | Lower | Ω(√k n) for k ≤ (1 − ε)n [1, Thm 1.2] | | |
 
 With the lower bound of [1], the query complexity is Θ(√k n) for k = O(n^{2/3}), where [1] has it for k = O(√n). For √n ≤ k ≤ n the new bound is smaller than the bound of [1] by the factor min(k/√n, √(n/k)), which is n^{1/6} at k = n^{2/3}. At k = n^{3/4} it is O(n^{3/2}), against the bound O(n^{13/8}) of [1]. The bound of [1] uses a kernel built from a maximal matching and the vertices of degree above k. The bound here uses the half-integral LP kernel [2] instead, computed from a maximum matching of the bipartite double cover, which the matching algorithms of [1] find cheaply because the matching has at most 2k edges.
@@ -60,7 +60,16 @@ The library `VCKernel` in `lean/` (Lean 4, toolchain and Mathlib revision pinned
 * `cover_of_kernel`: if S covers every edge with both endpoints in V_{1/2}, then V_1 ∪ S is a vertex cover of G (the output step).
 * `search_cost`, `sum_sqrt_le`: the cost of the second phase of step 4. With at most p searching vertices, at most p vertices added in total, and searches over sets of at most p vertices, Σ_u √(p(t_u + 1)) ≤ √2 · p^{3/2}, by Σ_i √ℓ_i ≤ √(|I| Σ_i ℓ_i).
 
-**Not formalized:** the alternating-path computation of Z and the minimality of C, the kernel step, and the query count of steps 2, 3 and 6. The matching algorithms of [1], the search algorithms of [3, 4] and the LP kernel theorem of [2] enter as known results.
+Theorem 1 is proved as a statement about a query program (`QueryModel.lean`, `VCKernel/Algorithm.lean`), which sees the graph only through the answers to its queries:
+
+* `vertex_cover_queries`: for every finite graph and every k, the program is wrong with probability at most 1/3 (it outputs a set that is not a vertex cover of size at most k, or rejects although one exists). Every run costs at most `costBound c n k` queries, and for c, n, k ≥ 1 this is at most 143 c (√k n + k²), where c is the constant of the cited bounds.
+* `nt_true`, `konig_true`: the LP kernel theorem [2] and the theorem of Kőnig for the double cover, both proved in `VCKernel/Classic.lean`.
+
+It assumes the specifications of the cited algorithms, stated in `VCKernel/Prim.lean`: `KMatchSpec` and `MaxMatchSpec` for [1, Thms 5.3, 1.9] with success probability 9/10, reached by O(1) repetitions, and `SearchSpec` and `FindAllSpec` for [3, 4]. `AdjSpec` says that the adjacency oracle is correct. The costs of these calls are the cited bounds and are part of the cost function `qcost`. The cost of a find-all call is charged right after it, for the number of elements found.
+
+Non-vacuity: `specs_satisfiable` gives answers that meet all five specifications on every graph, `theorem1_instance` applies the theorem to a graph with one edge, and `wrong_none` shows an output that counts as wrong there.
+
+**Not formalized:** the matching algorithms of [1] and the search algorithms of [3, 4], which enter through these specifications, and the lower bound of [1].
 
 ## Use of AI
 

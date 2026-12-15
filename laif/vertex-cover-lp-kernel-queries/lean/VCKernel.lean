@@ -1,2 +1,11 @@
 import VCKernel.Basic
 import VCKernel.Axioms
+import VCKernel.Match
+import VCKernel.Kernel
+import VCKernel.Classic
+import VCKernel.Prim
+import VCKernel.Search
+import VCKernel.Bound
+import VCKernel.Algorithm
+import VCKernel.AlgorithmContent
+import VCKernel.AlgorithmAxioms
