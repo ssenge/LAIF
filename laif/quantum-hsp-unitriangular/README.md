@@ -10,7 +10,7 @@ Here the two hard cases are solved in time Õ(√p), by amplitude amplification 
 
 Since |U₄(F_p)| = p⁶, this is time |G|^{1/12+o(1)}. The query complexity of the HSP is polylog |G| for every group [7], so the comparison is about time. The reduction of [1] combined with quantum collision finding for p-to-1 functions [6] finds the hard cases in time Õ(p^{5/3}) with quantum random access memory, and the algorithm of [3] runs in time p^{O(p log p)} for these groups.
 
-Status: Claim. Lemmas 2 and 3 are checked in Lean (`lean/UnitriHSP.lean`), and the group-theoretic steps by brute force for p = 5 and p = 7 (`sim/reduction_check.py`).
+Status: Lean, assuming the cited results as named hypotheses ([1, Proposition 2], [2, Theorem 6], [5] and amplitude amplification [4]) in a cost model (Section 4). Lemmas 2 and 3, the correctness of the search over the direction and the cost bound O(√p polylog p) are checked in Lean (`lean/UnitriHSP.lean`, `lean/UnitriHSPMain.lean`), and the group-theoretic steps by brute force for p = 5 and p = 7 (`sim/reduction_check.py`).
 
 ## Before and after
 
@@ -62,6 +62,15 @@ So the right ratio is the unique marked item among the p − 1 candidates, and a
 - `sigma_mul`, `sigma_eq_conj`, `sigma_inF`: σ_r is conjugation by diag(1, 1, 1, r), respects the product and maps F_(1,r) onto F_(1,1) (Lemma 3);
 - `example_instance`: for p = 5 an element with b₁ = 2, z = 1, c₂ = 1 lies in F_(1,3) and not in F_(1,2), so the notions are not vacuous.
 
+`lean/UnitriHSPMain.lean` (standard axioms only, `lean/axioms.txt`) proves Theorem 1 from the cited results. The model: a procedure is a normalized expectation over its outcomes together with an upper bound on its expected cost (queries and further gates). The cited results enter as hypotheses on such procedures, each a `def ... : Prop` and an argument of the theorem: `HSPReduction` (the reduction of [1, Proposition 2]: with solvers for the two easy branches it outputs the hidden subgroup or a residual oracle with a reconstruction map, with probability at least 9/10 and cost at most B), `HSP_FpmZp` ([2, Theorem 6]), `HSP_Heisenberg` ([5]) and `BBHT_unknown` (amplitude amplification with unknown success probability [4]: expected calls at most C√(N/M) for M marked items among N).
+
+- `lemma2_case1`, `lemma2_case2`, `lemma2_cyclic`, `lemma2_pair`: Lemma 2 for subgroups (the cyclic case and the case with a known part), with `remaining_direction` and `marked_unique`: the direction r = c₂/b₁ is the only marked candidate.
+- `line_split`, `conjugate_line`, `restricted_hides`, `undo_hiddenAt`, `output_correct`: F_(1,s) is a semidirect product F_p⁴ ⋊ Z_p, σ_r maps F_(1,r) onto F_(1,1), the restricted oracle hides the image of H ∩ F_(1,r), and σ_r^{-1} recovers H.
+- `verify_sound`, `verify_complete`, `wrong_output`, `trial_zero`: a verified witness is accepted exactly at the marked direction; a wrong direction never passes.
+- `algorithm_success`, `algorithm_cost`, `hsp_total_cost`: the algorithm (reduction, amplification over the p − 1 directions, one fresh run at the selected direction) is correct with probability at least 2/3 and its expected cost is at most (2C + 3) c₀ √p (log p)^k when every primitive costs at most c₀ (log p)^k.
+- `unitriangular_hsp`: Theorem 1, for p ≥ 5 prime, every oracle f and every hidden subgroup H of U₄(F_p): the output equals H with probability at least 2/3 and the expected cost is at most (2C + 3) c₀ √p (log p)^k.
+- Non-vacuity: `unitriangular_hsp_content` gives, for p = 5, explicit procedures that satisfy `HSPReduction`, `HSP_FpmZp`, `HSP_Heisenberg` and `BBHT_unknown` (a table look-up of cost 5⁶ and an exact amplifier), a cyclic instance whose marked direction is 3 (slope 2 returns only the identity), and shows that an incorrect reduction returning the trivial subgroup fails on it. `marked_content` and `hsp_total_cost_content` show that the marking and the cost bound can fail without their hypotheses.
+
 ## 5. Script
 
 `sim/reduction_check.py` checks by brute force, for p = 5 and p = 7, all of the following:
@@ -76,7 +85,7 @@ So the right ratio is the unique marked item among the p − 1 candidates, and a
 
 - The algorithm is not polynomial in log p. A polynomial-time algorithm would have to find the ratio r, the image of H in U₄/K ≅ F_p², directly. That is the question of producing coset states of HK, and it remains open.
 - The run on F_(1,1) uses [2, Theorem 6] with m = 4. There Z_p acts on K by one Jordan block of size 3 and one of size 1, so F_(1,1) has class 3, while F_(1,0) and F_(0,1) have class 2.
-- Not formalized: the reduction of [1], the algorithms of [2] and [5], and the amplitude amplification step. Lean covers Lemmas 2 and 3.
+- Not formalized: the reduction of [1], the algorithms of [2] and [5] and amplitude amplification [4] themselves; they enter as the named hypotheses above. The cost model is an abstract expectation with a cost bound, not a circuit model.
 
 ## References
 
