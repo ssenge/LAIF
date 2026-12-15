@@ -400,4 +400,50 @@ theorem cds_corollary3_gammaC (P : SimpleGraph V → Prop) {σ₀ : Type} {B₀ 
   refine ⟨h1, h2, fun hc => h2.trans ?_⟩
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast gammaT_le_gammaC G hc) (by linarith)
 
+/-- `γ_{t,f}(G) ≤ 2 γ_f(G)` when every vertex has a neighbour: for a fractional dominating set
+`x` and a neighbour `f v` of every `v`, moving a second copy of `x v` to `f v` gives a fractional
+total dominating set of twice the size. -/
+theorem gammaTF_le_two_gammaF (G : SimpleGraph V) (h : ∀ v, ∃ u, G.Adj v u) :
+    gammaTF G ≤ 2 * gammaF G := by
+  set f : V → V := fun v => Classical.choose (h v)
+  have hf : ∀ v, G.Adj v (f v) := fun v => Classical.choose_spec (h v)
+  have hne : {s | ∃ x : V → ℝ, (∀ v, 0 ≤ x v) ∧
+      (∀ v, 1 ≤ ∑ u ∈ Finset.univ.filter (fun u => u = v ∨ G.Adj v u), x u) ∧
+        ∑ v, x v = s}.Nonempty :=
+    ⟨_, fun _ => 1, fun _ => zero_le_one, fun v => Finset.single_le_sum (f := fun _ => (1 : ℝ))
+      (fun _ _ => zero_le_one) (Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl rfl⟩), rfl⟩
+  have key : ∀ s ∈ {s | ∃ x : V → ℝ, (∀ v, 0 ≤ x v) ∧
+      (∀ v, 1 ≤ ∑ u ∈ Finset.univ.filter (fun u => u = v ∨ G.Adj v u), x u) ∧
+        ∑ v, x v = s}, gammaTF G ≤ 2 * s := by
+    rintro s ⟨x, hx, hdom, rfl⟩
+    set y : V → ℝ := fun u => x u + ∑ v ∈ Finset.univ.filter (fun v => f v = u), x v
+    have hfib : ∑ u, ∑ v ∈ Finset.univ.filter (fun v => f v = u), x v = ∑ v, x v := by
+      simp_rw [Finset.sum_filter]
+      rw [Finset.sum_comm]
+      simp
+    have hin : ∀ u, 0 ≤ ∑ v ∈ Finset.univ.filter (fun v => f v = u), x v :=
+      fun u => Finset.sum_nonneg fun v _ => hx v
+    apply csInf_le
+    · refine ⟨0, ?_⟩
+      rintro s ⟨z, hz, -, rfl⟩
+      exact Finset.sum_nonneg fun v _ => hz v
+    · refine ⟨y, fun u => add_nonneg (hx u) (hin u), fun w => ?_, ?_⟩
+      · have hins : Finset.univ.filter (fun u => u = w ∨ G.Adj w u) =
+            insert w (Finset.univ.filter (G.Adj w)) := by
+          ext u; simp
+        have hnot : w ∉ Finset.univ.filter (G.Adj w) := by simp
+        have h1 := hdom w
+        rw [hins, Finset.sum_insert hnot] at h1
+        have h2 : x w ≤ ∑ u ∈ Finset.univ.filter (G.Adj w),
+            ∑ v ∈ Finset.univ.filter (fun v => f v = u), x v := by
+          calc x w ≤ ∑ v ∈ Finset.univ.filter (fun v => f v = f w), x v :=
+                Finset.single_le_sum (fun v _ => hx v) (by simp)
+            _ ≤ _ := Finset.single_le_sum (fun u _ => hin u) (by simp [hf w])
+        calc (1 : ℝ) ≤ x w + ∑ u ∈ Finset.univ.filter (G.Adj w), x u := h1
+          _ ≤ ∑ u ∈ Finset.univ.filter (G.Adj w), y u := by
+            simp only [y, Finset.sum_add_distrib]; linarith
+      · simp only [y, Finset.sum_add_distrib, hfib]; ring
+  have : gammaTF G / 2 ≤ gammaF G := le_csInf hne (fun s hs => by have := key s hs; linarith)
+  linarith
+
 end CdsRatio

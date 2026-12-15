@@ -72,6 +72,7 @@
 'CdsRatio.isTotalDom_of_isCDS' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CdsRatio.gammaTF_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CdsRatio.gammaTF_le_gammaT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CdsRatio.gammaTF_le_two_gammaF' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CdsRatio.gammaTF_le_gammaC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CdsRatio.cds_compose_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CdsRatio.cds_ratio_total_gen' depends on axioms: [propext, Classical.choice, Quot.sound]

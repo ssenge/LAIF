@@ -79,6 +79,7 @@ import CdsRatio
 #print axioms CdsRatio.isTotalDom_of_isCDS
 #print axioms CdsRatio.gammaTF_le_card
 #print axioms CdsRatio.gammaTF_le_gammaT
+#print axioms CdsRatio.gammaTF_le_two_gammaF
 #print axioms CdsRatio.gammaTF_le_gammaC
 #print axioms CdsRatio.cds_compose_dom
 #print axioms CdsRatio.cds_ratio_total_gen
