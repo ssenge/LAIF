@@ -6,7 +6,7 @@ Written 22 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Q(C_n), lower bound | Ω(n) [1]; upper bound O(n log n) by binary search in every column [1] | Ω(n log n), so Q(C_n) = Θ(n log n) | Claim; checked by script for n ≤ 7 |
+| Thm 1 | Q(C_n), lower bound | Ω(n) [1]; upper bound O(n log n) by binary search in every column [1] | Ω(n log n), so Q(C_n) = Θ(n log n) | Lean, assuming the spectral adversary bound [3, 4] and Hilbert's inequality [5]; checked by script for n ≤ 7 |
 
 Theorem 1 confirms the conjecture Q(C_n) = Θ(n log n) of [1]. For half graphs with both rows and columns permuted, the bound Ω(n log n) follows from the lower bound for sorting [2], as noted in [1]. Theorem 1 gives the same order when the rows are fixed.
 
@@ -59,7 +59,14 @@ The library `HalfGraph` in `lean/` (Lean 4, toolchain and Mathlib revision pinne
 * `swap_apply_col`, `swap_swap_back`: for a fixed column j, the exchange of j with the column π^{−1}(b) puts the value b into column j, and the exchange with the column that now holds π(j) returns π. So the block from the group a to the group b is a bijection.
 * `block_norm_le`: the triangle step ‖Σ_b B_b x_b‖ ≤ Σ_b m_b ‖x_b‖ for operators with ‖B_b‖ ≤ m_b.
 
-**Not formalized:** the norm of Γ, the bound ‖Γ_q‖ ≤ ‖K_i‖ and the final bound. The spectral adversary bound and the inequality Σ_{s,t} x_s y_t/(s + t − 1) ≤ π‖x‖‖y‖ are classical.
+* `theorem1`: for n ≥ 2 and 0 ≤ ε < 1/2, every algorithm with T queries that outputs π with probability at least 1 − ε on every input satisfies T ≥ (1 − 2√(ε(1 − ε)))/2 · (n H_{n−1} − n + 1)/π. Algorithms are given by unitaries on a finite-dimensional space with the oracle |q, b, w⟩ ↦ |q, b ⊕ x_q, w⟩ (`HalfGraph/Adversary.lean`).
+* `theorem1_omega`: for n ≥ 8 and error 1/3, T ≥ (1 − 2√(2/9))/4 · n ln n/π.
+* `specNorm_restrict_le`, `gamma_rowsum`: ‖Γ_q‖ ≤ π for every query q, and the row sums of Γ.
+* Non-vacuity: `theorem1_instance` and `exAlg_succeeds` give an algorithm with one query that is always correct for n = 2, `zero_query_impossible` shows that no algorithm without queries has error below 1/2, and `constAlg_fails` that a constant output fails.
+
+The two assumptions are stated as `SpectralAdversary` ([3], with the constant of [4, Thm. 2]) and `HilbertIneq` ([5, Theorem 315], for finitely supported nonnegative sequences).
+
+**Not formalized:** the proofs of these two classical inequalities, and the upper bound O(n log n) of [1].
 
 ## Use of AI
 
