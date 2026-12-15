@@ -6,7 +6,7 @@ Written 8 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | list all 4-cycles | O(min{n² + t, (m^{4/3} + t) log² n}) time classically [2], which nearly matches conditional lower bounds for classical algorithms under the 3SUM hypothesis (see [2]); a quantum speedup is stated as open in [1] | Õ(n + P^{2/3} (1+t)^{1/3} + P^{1/2} t^{3/4} + t√n) time, with P ≤ n²/2 + 4t and P ≤ mΔ | Claim; checked by script; counting steps in Lean |
+| Thm 1 | list all 4-cycles | O(min{n² + t, (m^{4/3} + t) log² n}) time classically [2], which nearly matches conditional lower bounds for classical algorithms under the 3SUM hypothesis (see [2]); a quantum speedup is stated as open in [1] | Õ(n + P^{2/3} (1+t)^{1/3} + P^{1/2} t^{3/4} + t√n) time, with P ≤ n²/2 + 4t and P ≤ mΔ | Claim; checked by script; counting steps in Lean, and Lemma 1(b) in Lean given the identity of Lemma 1(a) |
 | Cor 2 | the same, in terms of n | as above | Õ(n + n^{4/3} (1+t)^{1/3} + n t^{3/4}) for t ≤ n², polynomially below n² + t whenever t ≤ n^{4/3−ε}; Õ(n^{4/3}) when t is polylogarithmic | Claim |
 
 To our knowledge this is the first quantum algorithm for listing 4-cycles. Deciding whether G has a 4-cycle (t = 0 against t ≥ 1) is a different task: Õ(n^{5/4}) queries suffice in the adjacency matrix model [6], and the algorithm here decides it in Õ(n^{4/3}) time: if P > C(n, 2), two 2-paths share their endpoints and a 4-cycle exists by Lemma 1, and otherwise one walk of Lemma 2 takes Õ(n + P^{2/3}). Against the classical bound O(m^{4/3} + t), Corollary 2 is polynomially smaller when 1 + t ≤ (m/n)⁴ n^{−ε} and t ≤ m^{16/9} n^{−4/3−ε}, for example for t polylogarithmic and m ≥ n^{1+ε}.
@@ -74,9 +74,11 @@ By Lemma 1 every 4-cycle is output, from both of its classes, and listed once. L
 - `second_moment`: min{1, x}/2 ≤ x/(1 + x) for x ≥ 0; `pair_prob`: r²/(4P²) ≤ r(r − 1)/(P(P − 1)) for 2 ≤ r ≤ P. Both are steps of Lemma 2 (with |D| in place of P).
 - Non-vacuity: `twoPaths_content` shows that `twoPaths_le` holds with equality for one class with one 2-path.
 
-`lean/axioms.txt` lists the axioms of all twelve theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+- `path_count_from_cycle_count` (`lean/FourCycle/Paths.lean`): if Σ C(c, 2) = 2t, the identity of Lemma 1(a), then P = Σ c is at most the number of endpoint pairs plus 4t, the bound of Lemma 1(b). `path_count_nonvacuous` gives an instance, one 4-cycle with two endpoint pairs and two 2-paths each.
 
-**Not formalized:** Lemma 1(a), Lemma 2 apart from the arithmetic above, Lemma 3, Theorem 1 and Corollary 2; the quantum walk framework [3, 4], its reuse and data structure [7] and the search of [5] are cited.
+`lean/axioms.txt` lists the axioms of all fourteen theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Not formalized:** Lemma 1(a), which enters Lemma 1(b) as a hypothesis, Lemma 2 apart from the arithmetic above, Lemma 3, Theorem 1 and Corollary 2; the quantum walk framework [3, 4], its reuse and data structure [7] and the search of [5] are cited.
 
 ## Use of AI
 
