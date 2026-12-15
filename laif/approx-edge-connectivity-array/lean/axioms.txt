@@ -6,3 +6,7 @@
 'ApproxCut.degSum_needs_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApproxCut.fresh_cost_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ApproxCut.exhausted_cost_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowApproxCut.phase_bound_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowApproxCut.approximation_intervals_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowApproxCut.approximation_intervals_separate_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RowApproxCut.separated_values_have_disjoint_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]

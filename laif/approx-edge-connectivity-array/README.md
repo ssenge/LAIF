@@ -8,7 +8,7 @@ Written 1 Dec 2026.
 |---|---|---|---|---|
 | Thm 1 | (1 ± ε)-approximation of λ, simple graphs | Õ(√(mn)/ε) by quantum cut sparsification [3]; λ exactly in Õ(√(mn)) [2] and in O(n(λ+1)^{3/2} log n) [5] | O(n ε^{−2} log⁵ n + n ε^{−3} log^{5/2} n) queries | Claim; counting inequalities in Lean |
 | Thm 3 | (1 ± ε)-approximation of the weight λ of a minimum cut, weights in {1, …, τ} | Õ(√(mn)/ε) [3]; exactly in Õ(√(mnτ)) [2] | O(n√τ ε^{−2} log⁵ n + n ε^{−3} log^{11/2} n) queries | Claim |
-| Thm 2 | lower bound for the (1 ± ε)-approximation of λ | Ω(n) from connectivity [1] | Ω(n/(ε√L)) on simple graphs with λ ∈ [L, 4L], 2/ε ≤ L ≤ n/16; Ω(n/√ε) for ε ≥ 32/n | Claim |
+| Thm 2 | lower bound for the (1 ± ε)-approximation of λ | Ω(n) from connectivity [1] | Ω(n/(ε√L)) on simple graphs with λ ∈ [L, 4L], 2/ε ≤ L ≤ n/16; Ω(n/√ε) for ε ≥ 32/n | Claim; separation step in Lean |
 
 With the Ω(n) lower bound for connectivity [1], which any approximation of λ decides, the approximate edge connectivity of a simple graph is Θ̃(n) queries for constant ε. Computing λ exactly needs Ω(n^{3/2}) queries on dense graphs [4, 6], so on dense simple graphs approximation is cheaper than exact computation by a factor of about √n. The question whether a minimum cut of an unweighted graph can be approximated with fewer than √(mn) queries is Open Problem 3 of [2].
 
@@ -107,10 +107,12 @@ The library `ApproxCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 - `ApproxCut.sum_sqrt_le_card`: Σ√x_C ≤ √(N Σx_C) for N terms;
 - `ApproxCut.phase_bound`: if each component costs at most a_C + √(3/p) + √(3u_C/p), with Σa_C ≤ n, at most N components and Σu_C ≤ 2iN, then a phase costs at most n + N√(3/p) + √(6iN²/p);
 - `ApproxCut.degSum_needs_cross`, `ApproxCut.fresh_cost_sat`, `ApproxCut.exhausted_cost_sat` (content of the statements, in `lean/ApproxCut/NonVacuity.lean`): in the triangle the degrees over one vertex exceed |S|², so the term for the leaving edges is needed; the hypotheses of the two cost lemmas hold on concrete numbers, where the search cost exceeds a, so the second term of each bound is needed.
+- `RowApproxCut.approximation_intervals_separate` (in `lean/ApproxCut/Separation.lean`): if 0 < ε ≤ 1/3, w > 0 and Δ > 3εw, then (1 + ε)2w < (1 − ε)2(w + Δ), and `separated_values_have_disjoint_outputs`: no single output is then a (1 ± ε)-approximation of both values. This is the separation step of Theorem 2;
+- `RowApproxCut.approximation_intervals_separate_sat` and `RowApproxCut.phase_bound_sat`: the hypotheses of the separation step and of `phase_bound` hold on concrete numbers.
 
 `lean/SmallCut/Certificate.lean` is the module of the same name from `laif/small-cuts-array-queries`, which supplies the sum of square roots used here.
 
-**Not formalized:** Theorems 2 and 3, Lemma 3, the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
+**Not formalized:** Theorem 1 beyond the inequalities above, Theorem 2 beyond the separation step (the graph family, the passage from algorithms to polynomials [12] and the degree bound [13]), Theorem 3, Lemma 3, the algorithm and its query count, correctness, the link from the Grover costs to the hypotheses of `phase_bound`, and the facts (K), (C), (NI), (G) and [11]. Of these, (C), (NI), (G) and [11] are classical and used as stated in the sources, and (K) in the form above.
 
 ## Scripts
 
