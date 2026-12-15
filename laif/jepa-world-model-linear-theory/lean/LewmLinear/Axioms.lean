@@ -1,4 +1,8 @@
 import LewmLinear.Basic
+import LewmLinear.ZeroLoss
+import LewmLinear.InverseDyn
+import LewmLinear.Control
+import LewmLinear.Stationary
 
 #print axioms LewmLinear.predErr_eq
 #print axioms LewmLinear.trace_mul_transpose_nonneg
@@ -13,3 +17,69 @@ import LewmLinear.Basic
 #print axioms LewmLinear.response_le_fails_without_noise
 #print axioms LewmLinear.response_le_nonvacuous_leak
 #print axioms LewmLinear.response_zero_nonvacuous
+#print axioms LewmLinear.trace_eigvec
+#print axioms LewmLinear.trace_conj_nonneg
+#print axioms LewmLinear.psd_conj_eq_zero
+#print axioms LewmLinear.trace_mul_transpose_eq_zero
+#print axioms LewmLinear.loss_ge_smallest
+#print axioms LewmLinear.incl_conj
+#print axioms LewmLinear.incl_orth
+#print axioms LewmLinear.incl_sq
+#print axioms LewmLinear.decoupled_min
+#print axioms LewmLinear.decoupled_min_indep
+#print axioms LewmLinear.loss_zero_iff
+#print axioms LewmLinear.minimizer_orthogonal
+#print axioms LewmLinear.traceExtremal_fin_one
+#print axioms LewmLinear.loss_ge_smallest_nonvacuous
+#print axioms LewmLinear.decoupled_min_nonvacuous
+#print axioms LewmLinear.loss_zero_iff_nonvacuous
+#print axioms LewmLinear.minimizer_orthogonal_nonvacuous
+#print axioms LewmLinear.leak_eq_mul_transpose
+#print axioms LewmLinear.cov_resid_eq
+#print axioms LewmLinear.cov_resid_psd
+#print axioms LewmLinear.invErr_eq_scalar
+#print axioms LewmLinear.invErr_eq_sq
+#print axioms LewmLinear.invLoss_eq
+#print axioms LewmLinear.inv_loss
+#print axioms LewmLinear.quad_aux
+#print axioms LewmLinear.quad_form
+#print axioms LewmLinear.static_dir
+#print axioms LewmLinear.sq_inv
+#print axioms LewmLinear.Meps_eq
+#print axioms LewmLinear.Geps_eq
+#print axioms LewmLinear.share_formula
+#print axioms LewmLinear.lambda_threshold
+#print axioms LewmLinear.inv_loss_nonvacuous
+#print axioms LewmLinear.static_dir_nonvacuous
+#print axioms LewmLinear.share_formula_nonvacuous
+#print axioms LewmLinear.lambda_threshold_nonvacuous
+#print axioms LewmLinear.eigSorted_fin_one
+#print axioms LewmLinear.sumSmallest_fin_one
+#print axioms LewmLinear.sumLargest_fin_one
+#print axioms LewmLinear.cov_action
+#print axioms LewmLinear.Wt_isHermitian
+#print axioms LewmLinear.psd_conj_pow
+#print axioms LewmLinear.psd_self_mul_transpose'
+#print axioms LewmLinear.telescope
+#print axioms LewmLinear.W_le_one
+#print axioms LewmLinear.T_max
+#print axioms LewmLinear.Wt_conj
+#print axioms LewmLinear.reach_ellipsoid
+#print axioms LewmLinear.pow_transpose_static
+#print axioms LewmLinear.T_static
+#print axioms LewmLinear.mu_threshold
+#print axioms LewmLinear.Wt_ex
+#print axioms LewmLinear.cov_action_nonvacuous
+#print axioms LewmLinear.W_le_one_nonvacuous
+#print axioms LewmLinear.T_max_nonvacuous
+#print axioms LewmLinear.reach_ellipsoid_nonvacuous
+#print axioms LewmLinear.T_static_nonvacuous
+#print axioms LewmLinear.mu_threshold_nonvacuous
+#print axioms LewmLinear.zero_grad_blind
+#print axioms LewmLinear.zero_grad_blind_matrix
+#print axioms LewmLinear.zero_grad_blind_nonvacuous
+#print axioms LewmLinear.quad_pos
+#print axioms LewmLinear.rotation_objective
+#print axioms LewmLinear.rotation_objective_nonvacuous
+#print axioms LewmLinear.unsquared_not_min
+#print axioms LewmLinear.unsquared_not_min_nonvacuous
