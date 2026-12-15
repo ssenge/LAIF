@@ -8,6 +8,7 @@ Posted 2026-12-09.
 |---|---|---|---|
 | Circular arborescence routing to a destination d with k ≥ 3 arc-disjoint spanning arborescences rooted at d: number of failed edges tolerated | k − 1 for k ≤ 4 with suitably built arborescences, and for k arborescences from k/2 edge-disjoint Hamiltonian cycles; ⌊k/2⌋ − 1 in general [1] | k − 1 whenever two arborescences that share an edge are cyclically consecutive | Lean |
 | Static routing functions on k ≥ 4 arc-disjoint arborescences, k − 1 of them cyclically adjacent | k − 1 for k ≤ 5 [1] | k − 1, implied by Theorem 1 and Lemma 5 of [1] | Claim (Theorem 1 in Lean) |
+| Graphs with m ≥ 1 edge-disjoint 2-edge-connected spanning subgraphs, circular arborescence routing | 2m − 1 for m edge-disjoint Hamiltonian cycles [1] | 2m − 1 | Lean, assuming [2, Theorem 1] |
 
 Whether every k-edge-connected graph admits static routing functions that tolerate k − 1 failed edges is settled for
 k ≤ 5 [1]. By Theorem 2 it holds for every graph that has, for each destination d, k arc-disjoint spanning
@@ -73,14 +74,16 @@ k = 2m + 1 and apply Theorem 2.
 
 ## Checks
 
-- `lean/CircularRouting/Cyclic.lean`:
-  - `step`: one step of circular arborescence routing on a state (vertex, counter), the counter modulo k naming the
-    arborescence.
-  - `hits_false`: no infinite sequence of hits as in the proof of Theorem 1, for fewer than k failed edges.
-  - `circular_delivers`: Theorem 1. From every state the packet reaches d after finitely many steps.
-  - `circular_delivers_nonvacuous`: three arc-disjoint arborescences of K₄ satisfy all hypotheses, with two failed
-    edges.
-  - `k_failures_can_cut`: in the same instance three failed edges keep a packet from d forever.
+- `lean/Row/Main.lean`:
+  - `step`: one step of circular arborescence routing on a state (vertex, arborescence).
+  - `circular_routing_resilient`: Theorem 1. From every state the packet reaches d after finitely many steps.
+  - `nonvacuous`: three arc-disjoint arborescences of K₄ satisfy all hypotheses, with two failed edges.
+  - `fails_with_k_failures`: in the same instance three failed edges keep a packet from d forever.
+- `lean/Row/TwoEdge.lean`:
+  - `EdmondsTwoBranchings`: the assumed classical theorem [2, Theorem 1], for two branchings in a 2-edge-connected graph.
+  - `resilient_one_failure`: two arc-disjoint arborescences tolerate one failed edge.
+  - `two_edge_connected_resilient`: the first part of Corollary 3, for every m ≥ 1. The 2m arborescences use edges of G.
+  - `nonvacuous_two_edge`: the hypotheses on the subgraphs hold for two edge-disjoint Hamiltonian cycles of K₅.
 - `lean/axioms.txt`: all theorems use only propext, Classical.choice and Quot.sound.
 - `sim/check_cyclic.py` checks two cyclically adjacent decompositions of 6-edge-connected graphs on 9 vertices
   (`sim/decompositions.json`, six arborescences each, every pair of consecutive arborescences sharing edges)
@@ -89,8 +92,12 @@ k = 2m + 1 and apply Theorem 2.
 
 ## Scope
 
+- **Lean covers** Theorem 1 and the first part of Corollary 3. The latter assumes one classical theorem as a named
+  hypothesis: a 2-edge-connected graph has two arc-disjoint spanning arborescences rooted at any vertex, which is
+  Theorem 1 of [2] for the digraph with both orientations of every edge. It replaces the orientation argument in the
+  proof above.
 - **Assuming:** Lemma 5 of [1] in Theorem 2 and the second part of Corollary 3.
-- **Not formalized:** Theorem 2 and Corollary 3. The Lean model identifies an arc with its two end vertices, so it
+- **Not formalized:** Theorem 2 and the second part of Corollary 3. The Lean model identifies an arc with its two end vertices, so it
   covers graphs without parallel edges; the paper proof of Theorem 1 holds for multigraphs.
 - Theorem 2 needs the arborescences. For k ≥ 6 their existence in every k-edge-connected graph is not established
   here.
@@ -98,12 +105,14 @@ k = 2m + 1 and apply Theorem 2.
 ## Files
 
 - `README.md`: this page.
-- `lean/CircularRouting/Cyclic.lean`: Theorem 1; `lean/CircularRouting/Axioms.lean`, `lean/axioms.txt`.
+- `lean/Row/Main.lean`: Theorem 1; `lean/Row/TwoEdge.lean`: Corollary 3, first part; `lean/Row/Axioms.lean`,
+  `lean/axioms.txt`.
 - `sim/check_cyclic.py`, `sim/decompositions.json`: the exhaustive check (Python 3, standard library only).
 
 ## References
 
 1. M. Chiesa, A. Gurtov, A. Mądry, S. Mitrović, I. Nikolaevskiy, A. Panda, M. Schapira, S. Shenker. Exploring the limits of static failover routing. arXiv:1409.0034.
+2. J. Edmonds. Edge-disjoint branchings. Combinatorial Algorithms, 1973.
 
 ## Use of AI
 
