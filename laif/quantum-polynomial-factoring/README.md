@@ -41,11 +41,18 @@ The folder `lean/` (library `PolyFactor`, Lean 4 with Mathlib) checks the follow
 - `algCost_le` (Theorem 1, cost): the total cost of the algorithm in a cost model in which small-degree extraction, order finding [1, Algorithm 1, Proposition 8] and the factorization of the order [1, Proposition 9] enter as named hypotheses, and the recursion is a list of at most D levels of disjoint nodes [1, Lemma 7]; `level_length_le` and `level_cost_le` bound one level.
 - `balance_left`, `balance_right`, `exponent_lt_four_thirds`, `exponent_half`, `exponent_third`, `exponent_three_eighths`: the choice t = n^{1/(1+γ)} and the exponents 4/3, 5/4, 14/11; the exponent is below 4/3 exactly when γ < 1/2.
 - `DivisorCover`, `divisorCover_factorial`, `not_divisorCover_same`: the covering condition of D(α, β) with nonzero differences is satisfiable, and with equal one-element sets it fails.
+The module `lean/PolyFactorMain.lean` (library `PolyFactorMain`) proves the correctness of the reduction and the total cost:
+
+- `few_factors`, `frobenius_order_dvd_lcm`, `small_factor_divides`: a squarefree monic f over a finite field all of whose irreducible factors have degree greater than t has at most deg f / t of them; the Frobenius order of every element of K[X]/(f) divides the lcm of the degrees; and if g is irreducible of degree dividing s − s', then g divides x^{q^s} − x^{q^{s'}} for the corresponding powers.
+- `smallPart_dvd`, `small_factor_in_smallPart`, `rest_correct`, `reduction_correct`: if the covering condition `DivisorCover` holds for S and T, the small part g of f (built from S and T) contains every irreducible factor of degree at most t, and the rest h = f / g is monic and squarefree with all irreducible factors of degree greater than t, at most n/t of them, and a ^ (q ^ L) = a on K[X]/(h) for some 0 < L < 2^ℓ with ℓ = ell n t, so ℓ bits suffice for order finding.
+- `total_cost`: with t = ⌈n^{1/(1+γ)}⌉ and at most ⌊log₂ n⌋ + 1 levels, the cost is at most λ(n) · n^{1+γ/(1+γ)} · (C_x 2^γ + C_o + C_f) (⌊log₂ n⌋ + 2)², under the three cost hypotheses `ExtractionBound`, `OrderFindingBound` and `FactorBound`.
+- `theorem1`: correctness and cost together.
+- Non-vacuity: `theorem1_cost_content` (an explicit instance of all hypotheses with n = 4, t = 2), `rest_correct_content_small`, `rest_correct_content_rest` and `smallPart_content` (instances of the correctness statements with a nontrivial small part and a nontrivial rest), `few_factors_needs_hbig` (the degree condition cannot be dropped).
 - Non-vacuity: `hyps_hold` (the cost hypotheses hold for concrete cost functions), `validLevel_exists` (a valid level exists), `cost_bound_nontrivial` (n^{5/4} < n^{4/3} for n > 1).
 
 ## Scope
 
-- Lean: the cost model and the counting steps above. The correctness of the cited subroutines is taken from [1], [2], [3].
+- Lean: the correctness of the reduction, the cost model and the counting steps above. The correctness and cost of the cited subroutines are taken from [1], [2], [3].
 - Assuming: [1, Algorithm 1, Algorithm 3, Lemma 7, Propositions 8 and 9], [2, Lemma 4.2, Lemma 4.3, Theorem 2.1, Theorem 4.8], [3] for γ = 1/2, and D(α, β) for Corollary 2.
 - D(α, β) is a hypothesis. The version of [2] in which S − T is replaced by a single arithmetic progression of length t^{2β} is false for α < 1/2 and β < 3/8, in particular at (1/3, 1/3) [4]. The sumset form used here is not covered by [4]. A single progression of positive integers of length t^{3/4+o(1)} with elements at most exp(t^{3/8+o(1)}) is not excluded by [4]; through [2, Proposition 3.4], with S and T shifted by a common constant so that all elements are positive, it would give D(3/8, 3/8) and the exponent 14/11.
 - Bit operations; F_q is given as F_p[y]/(h(y)); modular composition in n^{1+o(1)} poly(log q) time [3].
