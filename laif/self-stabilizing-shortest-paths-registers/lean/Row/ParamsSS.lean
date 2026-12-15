@@ -21,7 +21,7 @@ For parent outputs every entry of `M` is one bit (`L = 1`). With `Y = 2 ^ h`, `2
 weight `Y + 6`, and `param_choice_ss_bit_nonvacuous` instantiates it for `n = 2 ^ 40`, `S = 63`, `Y = 2 ^ 13`.
 -/
 
-namespace BdspSpace
+namespace Row
 
 theorem param_choice_ss (n S L h Y p N T : ℕ)
     (hL : 2 ≤ L) (hW : 4 * 2 ^ L ≤ n) (hY : Y = 2 ^ h) (h1 : 1 ≤ h) (hhL : h ≤ L + 2)
@@ -224,4 +224,4 @@ theorem param_choice_ss_bit_nonvacuous :
   ⟨2 ^ 40, 63, 13, 2 ^ 13, 2 ^ 25, 2 ^ 21, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num⟩
 
-end BdspSpace
+end Row

@@ -6,8 +6,8 @@ Posted 2026-12-08.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Self-stabilizing exact single-source shortest-path distances, synchronous state model, registers of S bits with 72(S + 1) ≤ n, weights in {1, ..., n} | Ω(D) rounds; Ω(log n) bits per register for silent algorithms for spanning trees and related tasks [1]; no lower bound on the stabilization time in terms of the register size | Every deterministic algorithm with S-bit registers has stabilization time greater than √(n / (72(S + 1))) on some instance of hop diameter at most log n + 5, even from a configuration that was stabilized before a single weight decrease | Claim; the counting step and the parameter choice in Lean |
-| Same model, shortest-path trees: every node outputs a neighbour on a shortest path to s | as above | Stabilization time greater than √(n / (36 log n (S + 1))) for 288(S + 1) ≤ n, on the same kind of instances; Ω(√n / log n) rounds with O(log n)-bit registers | Claim; the counting step and the parameter choice in Lean |
+| Self-stabilizing exact single-source shortest-path distances, synchronous state model, registers of S bits with 72(S + 1) ≤ n, weights in {1, ..., n} | Ω(D) rounds; Ω(log n) bits per register for silent algorithms for spanning trees and related tasks [1]; no lower bound on the stabilization time in terms of the register size | Every deterministic algorithm with S-bit registers has stabilization time greater than √(n / (72(S + 1))) on some instance of hop diameter at most log n + 5, even from a configuration that was stabilized before a single weight decrease | Lean |
+| Same model, shortest-path trees: every node outputs a neighbour on a shortest path to s | as above | Stabilization time greater than √(n / (36 log n (S + 1))) for 288(S + 1) ≤ n, on the same kind of instances; Ω(√n / log n) rounds with O(log n)-bit registers | Lean |
 
 For S = O(log n) registers this gives Ω(√(n / log n)) rounds on networks whose hop diameter is O(log n), and
 stabilization within polylogarithmically many rounds needs registers of n / polylog(n) bits. The bound comes
@@ -137,24 +137,39 @@ show all weights it has ever seen.
   update i and output j, that x_j has exactly one shortest-path neighbour, c_{j,ℓ−1} if M_ij = 1 and t_ℓ otherwise,
   that all weights are at most ℓ + 7, that the moving cut with the edge s t_ℓ has at most h boundary edges per
   round, and that the one-way simulation reproduces the states on B_t for t ≤ ℓ.
-- `lean/BdspSpace/Counting.lean`: `count_bound_states` proves the counting inequality N p L ≤ (S + 1)Q + N K for any
-  advice made of Q states of at most S bits and K message bits per row; `count_bound_nonvacuous` shows that it can
-  hold with equality.
-- `lean/BdspSpace/ParamsSS.lean`: `param_choice_ss` proves that under 18(S + 1)Y² ≤ n, p = ⌊n / (4Y)⌋ and
-  4(S + 1)Y ≤ LN ≤ 4(S + 1)YL the instance has at most n nodes, the registers of P hold at most half of the bits of
-  M, the counting inequality with K = T h (S + 1) forces Y ≤ T, and the weights are at most n.
-  `param_choice_ss_nonvacuous` shows that all hypotheses hold for n = 2^40 and S = 63 with Y = 2^14.
-  `param_choice_ss_bit` proves the same four statements for Theorem 3 (one bit per entry, 2 ≤ h,
-  9h(S + 1)Y² ≤ n, N = 4(S + 1)Y, largest weight Y + 6), and `param_choice_ss_bit_nonvacuous` instantiates it for
-  n = 2^40 and S = 63 with Y = 2^13.
-- `lean/axioms.txt`: all these theorems use only propext, Classical.choice and Quot.sound.
+- `lean/`: Lean 4 library `Row`, with no assumed hypotheses; `lean/axioms.txt` shows that all theorems use only
+  propext, Classical.choice and Quot.sound. The modules:
+  - `Row/Model.lean`: the synchronous state model (registers of S bits, deterministic algorithms, stabilized
+    configurations); `Alg.sim`: Lemma 2, the one-way simulation.
+  - `Row/Counting.lean`, `Row/ParamsSS.lean`: the counting inequality (`count_inj`) and the parameter choice
+    (`param_choice_ss`).
+  - `Row/Core.lean`: `core`, the information argument for an abstract instance family `Gadget`: choice of the
+    stabilized configuration, injectivity and counting.
+  - `Row/Graph.lean`, `Row/Hop.lean`, `Row/Dist.lean`, `Row/Cut.lean`, `Row/Assemble.lean`: the instance G(M) of
+    Theorem 1: nodes, weights and node count, hop diameter, Lemma 1 (`V.dist_path`), Lemma 2 (`V.nbr_V`), and
+    `gadget_exists`, which builds the instance for all parameters in range.
+  - `Row/Main.lean`: `theorem1` (Theorem 1 as stated above, with ⌊log n⌋ for the hop bound) and `corollary2`
+    (the quantitative sentence: stabilization within τ rounds forces n < 72(S + 1)τ²).
+  - `Row/Tree.lean`, `Row/Tree2.lean`, `Row/TreeGadget.lean`, `Row/Main3.lean`: the instance of Theorem 3
+    (unique parents, `V.dist_x`, `V.dist_tl`, `V.dist_pre`, `gadget_exists3`), `theorem3` and `corollary3`
+    (stabilization within τ rounds forces n < 36λ(S + 1)τ²).
+  - Content checks: `selfStab_exists`, `selfStab3_exists` (the algorithm hypotheses are satisfiable),
+    `theorem1_params_nonvacuous`, `theorem3_params_nonvacuous` (n = 2^40, S = 63), `gadget_nonvacuous`,
+    `parentGood_nontrivial` (the parent predicate rejects wrong outputs).
+  - `Row/Axioms.lean`: the `#print axioms` checks.
 
 ## Scope
 
-- **Not formalized:** Lemmas 1 and 2 (the distances in G(M), the hop diameter and the one-way simulation), the
-  unique parents of Theorem 3, the
-  choice of the stabilized configuration, and so the hypothesis of `count_bound_states` that each row can be
-  decoded. These are written proofs, with the numerical checks above.
+- **Lean covers** Theorem 1, Theorem 3 and the quantitative forms of Corollary 2 and of its tree analogue
+  (`corollary2`, `corollary3`), including the constructions of G(M) and of the instance of Theorem 3 and Lemmas 1
+  and 2, with no assumed hypotheses.
+- **Not formalized:** the asymptotic restatements (S = O(log n) gives Ω(√(n / log n)), and Ω(√n / log n) for
+  trees) are not separate theorems; they follow from the explicit inequalities. Nodes read the registers of their
+  neighbours through a total step function, the algorithm may depend on n, and "not stabilized within R rounds"
+  means an incorrect output at some round t ≥ R. Outputs are natural numbers; in Theorem 3 the output is the
+  index of a neighbour. No concrete self-stabilizing algorithm for n ≥ 256 is exhibited, so the hypotheses on τ
+  of `corollary2` and `corollary3` are not shown to be satisfiable; the algorithm hypotheses of `theorem1` and
+  `theorem3` are, by `selfStab_exists` and `selfStab3_exists` (n = 1).
 - The theorem is stated for deterministic algorithms and for the synchronous execution.
 - The weights are integers up to n. The bound says nothing about networks whose shortest paths have few hops.
 
@@ -162,8 +177,8 @@ show all weights it has ever seen.
 
 - `README.md`: this page with the proof.
 - `sim/gadget.py`, `sim/parents.py`, `sim/params_ss.py`: the checks above (Python 3, standard library only).
-- `lean/BdspSpace/Counting.lean`, `lean/BdspSpace/ParamsSS.lean`: the counting step and the parameter choice;
-  `lean/BdspSpace/Axioms.lean`, `lean/axioms.txt`.
+- `lean/Row/*.lean`, `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/lake-manifest.json`, `lean/axioms.txt`: the
+  Lean library.
 
 ## References
 

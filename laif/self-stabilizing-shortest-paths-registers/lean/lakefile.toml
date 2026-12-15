@@ -1,5 +1,4 @@
-name = "BdspSpace"
-defaultTargets = ["BdspSpace"]
+name = "Rows"
 
 [[require]]
 name = "mathlib"
@@ -7,4 +6,4 @@ scope = "leanprover-community"
 rev = "master"
 
 [[lean_lib]]
-name = "BdspSpace"
+name = "Row"
