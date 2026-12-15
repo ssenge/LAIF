@@ -107,10 +107,11 @@ second bound also holds with mu replaced by any mu' >= mu, in the form P[Z >= 2 
 
 **Lemma 1 (weak thinning; Lemma 1 of [SQRT_TIME.md](SQRT_TIME.md)).** Let 1 <= k_u < Theta_2 and
 1 <= k_{u-1} < Theta_2. Then with probability at least 5/24 there is a success at some time in
-[u, u + 5 ts s].
+[u, u + 5 ts s], and its ts further steps end by time u + 5 ts s as well.
 
 The proof given there uses only that all steps are weak while an output fires and the last value before the
-step is below Theta_2 = 8^s, and s >= 4.
+step is below Theta_2 = 8^s, and s >= 4. The success comes by time u + x with x <= ts (6 s ln 2 + 2 ln 2) + 1, and
+x + ts <= 5 ts s since s >= 8 here.
 
 Call a time v >= 2 a *clean entry at level l*, 2 <= l <= A, if k_{v-1} and k_v lie in
 [Theta_l, Theta_{l+1}), where Theta_{A+1} := infinity; call it a *weak entry* if k_{v-1} and k_v lie in
@@ -157,17 +158,17 @@ Y + 1 steps are concerned, the failure probability is at most (Y + 1) e^{-4^s/3}
 has the property. QED
 
 **Lemma 5 (any state).** Under the hypotheses of the theorem let t >= 3. With probability at least 1/5 there
-is a success at some time in [t, t + D].
+is a success at some time u >= t with u + ts <= t + D.
 
 *Proof.* If k_t = 0 or (k_{t-1}, k_t) is a start, a fresh time v <= t + 3 follows; by Lemma 3 and Lemma 1 a
 success occurs by time v + Y + 5 ts s with probability at least 0.99 (5/24) >= 1/5. Otherwise the state is a
 descent, and Lemma 4 gives u <= t + Y + 1 with k_{u-1}, k_u < Theta_2. If k_u >= 1, then u is a weak entry and
 Lemma 1 gives a success by time u + 5 ts s with probability at least 5/24. If k_u = 0, a fresh time
-v <= u + 3 follows and the first case applies. In all cases the success occurs by time
+v <= u + 3 follows and the first case applies. In all cases the success and its ts further steps end by time
 t + (Y + 1) + 3 + Y + 5 ts s = t + D, with probability at least 0.98 (5/24) >= 1/5. QED
 
 **Proof of the theorem.** Apply Lemma 5 at the times 3, 3 + D, 3 + 2 D, ...: given the past, each block of D
-steps contains a success with probability at least 1/5, so the first 7 blocks contain none with probability at
+steps contains a success and its ts further steps with probability at least 1/5, so the first 7 blocks contain none with probability at
 most 0.8^7 <= 1/4. With the coupling, the failure probability is at most 1/2, and a success at a time
 t <= 3 + 7 D <= tc uses the times t, ..., t + ts <= tc + ts. The bound on D follows from
 Y <= (A - 2)(3 s + 1) + L/(s^{A-1} - 1) + 2. QED

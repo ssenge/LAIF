@@ -103,7 +103,8 @@ Tail bounds for Z ~ Bin(A, p) with mean mu = A p: P[Z <= mu/2] <= e^{-mu/8}, P[Z
 P[Z = 0] <= e^{-mu}.
 
 **Lemma 1 (weak thinning).** Let 1 <= k_u = K < Theta and 1 <= k_{u-1} < Theta, and x = ceil(2 ts ln(2K)).
-Then with probability at least 5/24 there is a success at some time in [u, u + x]. For s >= 4, x <= 5 ts s.
+Then with probability at least 5/24 there is a success at some time in [u, u + x]. For s >= 4, x <= 5 ts s and
+x + ts <= 5 ts s + 1, so the success and its ts further steps end by time u + 5 ts s + 1.
 
 *Proof.* As long as an output fires, all steps from u on are weak and no output starts, so each of the K
 outputs survives each step independently with probability r; put d = 1 - r = 1/(2 ts) <= 1/2. Let tau be the
@@ -113,7 +114,7 @@ j r/(j r + d) >= 2/3; for K = 1, tau = u. The surviving output then fires for ts
 probability r^{ts} >= 1/2. Two given outputs both survive x steps with probability r^{2x}, and
 r^x <= e^{-x/(2 ts)} <= 1/(2K), so tau > u + x has probability at most K^2 r^{2x}/2 <= 1/8. Hence a success
 at tau <= u + x has probability at least (2/3)(1/2) - 1/8 > 1/5. With K < 8^s,
-x <= ts (6 s ln 2 + 2 ln 2) + 1 <= 5 ts s for s >= 4. QED
+x <= ts (6 s ln 2 + 2 ln 2) + 1 <= 5 ts s and x + ts <= ts (6 s ln 2 + 2 ln 2 + 1) + 1 <= 5 ts s + 1 for s >= 4. QED
 
 **Lemma 2 (strong thinning).** Let L >= 16, s >= log2 L and let v be fresh. With probability at least 0.99 there is a time
 u <= v + X + 1 with 1 <= k_u < Theta and 1 <= k_{u-1} < Theta.
@@ -130,19 +131,19 @@ strong steps. By a union bound all three bounds hold at all these steps except w
 k_{u-1} = k_i in [1, Theta) and k_u in [1, k_i]. QED
 
 **Lemma 3 (any state).** Under the hypotheses of the theorem let t >= 3. With probability at least 1/5 there
-is a success at some time in [t, t + D].
+is a success at some time u >= t with u + ts <= t + D.
 
 *Proof.* If k_t = 0 or (k_{t-1}, k_t) is a start, a fresh time v <= t + 3 follows; by Lemma 2 and Lemma 1 a
-success occurs by time v + X + 1 + 5 ts s with probability at least 0.99 (5/24) >= 1/5. Otherwise the state is
+success occurs, with its ts further steps, by time v + X + 1 + 5 ts s + 1 with probability at least 0.99 (5/24) >= 1/5. Otherwise the state is
 a descent. While two consecutive values k_j, k_{j+1} are at least Theta, the step from j+1 to j+2 is strong and
 k_{j+2} <= 2 q k_{j+1} except with probability e^{-4^s/3}; so except with probability X e^{-4^s/3} <= 0.01
 there is a time u <= t + X + 2 with k_{u-1}, k_u < Theta. If k_u >= 1, Lemma 1 gives a success by time
-u + 5 ts s with probability at least 5/24. If k_u = 0, a fresh time v <= u + 3 follows and the first case
-applies. In all cases the success occurs by time t + (X + 2) + 3 + (X + 1) + 5 ts s <= t + D, with probability
+u + 5 ts s + 1 (further steps included) with probability at least 5/24. If k_u = 0, a fresh time v <= u + 3 follows and the first case
+applies. In all cases the success and its further steps end by time t + (X + 2) + 3 + (X + 1) + 5 ts s + 1 <= t + D, with probability
 at least 0.98 (5/24) >= 1/5. QED
 
 **Proof of the theorem.** s >= sqrt(L/ts) >= log2 L >= 4. Apply Lemma 3 at the times 3, 3 + D, 3 + 2 D, ...:
-given the past, each block of D steps contains a success with probability at least 1/5, so the first 7 blocks
+given the past, each block of D steps contains a success and its ts further steps with probability at least 1/5, so the first 7 blocks
 contain none with probability at most 0.8^7 <= 1/4. With the coupling, the failure probability is at most 1/2,
 and a success at a time t <= 3 + 7 D <= tc uses the times t, ..., t + ts <= tc + ts. Finally
 X <= 2 + (4/3) L/s <= 2 + (4/3) sqrt(ts L) and ts s <= sqrt(ts L) + ts <= 2 sqrt(ts L), which gives
