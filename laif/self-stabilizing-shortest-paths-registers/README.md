@@ -7,7 +7,7 @@ Posted 2026-12-08.
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
 | Self-stabilizing exact single-source shortest-path distances, synchronous state model, registers of S bits with 72(S + 1) ≤ n, weights in {1, ..., n} | Ω(D) rounds; Ω(log n) bits per register for silent algorithms for spanning trees and related tasks [1]; no lower bound on the stabilization time in terms of the register size | Every deterministic algorithm with S-bit registers has stabilization time greater than √(n / (72(S + 1))) on some instance of hop diameter at most log n + 5, even from a configuration that was stabilized before a single weight decrease | Lean |
-| Same model, shortest-path trees: every node outputs a neighbour on a shortest path to s | as above | Stabilization time greater than √(n / (36 log n (S + 1))) for 288(S + 1) ≤ n, on the same kind of instances; Ω(√n / log n) rounds with O(log n)-bit registers | Lean |
+| Same model with 288(S + 1) ≤ n and weights in {1, ..., √n}, shortest-path trees: every node outputs a neighbour on a shortest path to s | as above | Stabilization time greater than √(n / (36 log n (S + 1))) for 288(S + 1) ≤ n, on the same kind of instances; Ω(√n / log n) rounds with O(log n)-bit registers | Lean |
 
 For S = O(log n) registers this gives Ω(√(n / log n)) rounds on networks whose hop diameter is O(log n), and
 stabilization within polylogarithmically many rounds needs registers of n / polylog(n) bits. The bound comes
@@ -153,7 +153,7 @@ show all weights it has ever seen.
   - `Row/Tree.lean`, `Row/Tree2.lean`, `Row/TreeGadget.lean`, `Row/Main3.lean`: the instance of Theorem 3
     (unique parents, `V.dist_x`, `V.dist_tl`, `V.dist_pre`, `gadget_exists3`), `theorem3` and `corollary3`
     (stabilization within τ rounds forces n < 36λ(S + 1)τ²).
-  - Content checks: `selfStab_exists`, `selfStab3_exists` (the algorithm hypotheses are satisfiable),
+  - Content checks: `selfStab_exists`, `selfStab3_exists` (self-stabilizing algorithms exist for n = 1),
     `theorem1_params_nonvacuous`, `theorem3_params_nonvacuous` (n = 2^40, S = 63), `gadget_nonvacuous`,
     `parentGood_nontrivial` (the parent predicate rejects wrong outputs).
   - `Row/Axioms.lean`: the `#print axioms` checks.
@@ -167,9 +167,9 @@ show all weights it has ever seen.
   trees) are not separate theorems; they follow from the explicit inequalities. Nodes read the registers of their
   neighbours through a total step function, the algorithm may depend on n, and "not stabilized within R rounds"
   means an incorrect output at some round t ≥ R. Outputs are natural numbers; in Theorem 3 the output is the
-  index of a neighbour. No concrete self-stabilizing algorithm for n ≥ 256 is exhibited, so the hypotheses on τ
-  of `corollary2` and `corollary3` are not shown to be satisfiable; the algorithm hypotheses of `theorem1` and
-  `theorem3` are, by `selfStab_exists` and `selfStab3_exists` (n = 1).
+  index of a neighbour. The Lean files construct self-stabilizing algorithms only for n = 1
+  (`selfStab_exists`, `selfStab3_exists`). For n ≥ 256, the range of the theorems, they do not show that the
+  algorithm hypothesis, or the hypotheses on τ of `corollary2` and `corollary3`, can be satisfied.
 - The theorem is stated for deterministic algorithms and for the synchronous execution.
 - The weights are integers up to n. The bound says nothing about networks whose shortest paths have few hops.
 
