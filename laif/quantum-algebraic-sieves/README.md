@@ -42,7 +42,14 @@ The packing baselines are the values of [2, Section 4.7], and 30.82 is 1.7707^6 
 - `choose_sq_le`, `hamiltonicity_prob_le_one`, `kpath_prob_le_one` (content of the statements): the probabilities P in the two bounds are at most 1, through C(a, b)² ≤ C(2a, a).
 - `hamiltonicity_cost_not_five_halves`, `kpath_cost_not_five_halves`: the base 8/3 cannot be replaced by 5/2, since the two inequalities then fail at t = 16 and t = 11.
 
-**Not machine-checked:** BBHT, the reductions of [1] and [2] (including that P is a lower bound on the probability that a random choice is admissible), the cases of n and k not divisible by 6, the choice of the minimizing parameter (an upper bound at one parameter value suffices), the reversible implementation, the TSP threshold test, and the set packing exponents, which are numerical.
+`lean/QuantumSieveAll.lean` extends the Hamiltonicity bound to every even n and adds a counting statement and an identity. With hamP n m = C(n/2 − 1, n/2 − m − 1)² / C(n, n/2):
+
+- `hamiltonicity_cost_all`: for every even n ≥ 6 there is m < n/2 with 4^{n/2+m}/hamP n m ≤ (n + 1)^6 (8/3)^n, that is, 2^L/√P ≤ (n + 1)³ (8/3)^{n/2} for L = n/2 + m.
+- `ham_partition_count`: for even n, the number of subsets S of the n-cycle with |S| = n/2 and exactly m arcs inside S is at least C(n/2 − 1, n/2 − m − 1)². Dividing by C(n, n/2) gives the probability P of the argument for a fixed cycle.
+- `tsp_test_identity`: in a finite field F of characteristic two with a generator g of the multiplicative group and degrees D, W < |F| − 1, Σ_l T(g^l) Σ_{j ≤ W} (γ g^{−l})^j = Σ_{j ≤ W} c_j γ^j for T(y) = Σ_{j ≤ D} c_j y^j, the identity behind the threshold test.
+- Content of the statements: `hamP_pos_le_one`, `ham_partition_count_content` (the count is 12 for n = 6, m = 1), `hamiltonicity_cost_all_content` (hamP 6 1 = 1/5 and hamP 12 2 = 25/231), `tsp_test_identity_content`.
+
+**Not machine-checked:** BBHT, the reductions of [1] and [2] (including that a run is admissible with probability P and that the sum is nonzero with probability at least 1/2), odd n and the cases of k not divisible by 6 for k-path, the choice of the minimizing parameter (an upper bound at one parameter value suffices), the reversible implementation, the rest of the TSP threshold test (that c is nonzero exactly when an admissible tour of weight at most W exists), and the set packing exponents, which are numerical.
 
 ## Numerical check
 
