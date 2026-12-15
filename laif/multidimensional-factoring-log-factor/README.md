@@ -10,7 +10,7 @@ to have a basis of short vectors. In [1] this is proved unconditionally for rand
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Factoring and discrete logarithms modulo N ≤ 2^n, quantum circuit with O(√n) calls | O(n^{3/2} log³ n) gates and O(n log³ n) qubits [1, Thms 1.1 and 1.2], with O(n log² n) qubits stated in [1, Remark 1.3]; O(n^{3/2} log n) gates and O(n log n) qubits under the number-theoretic conjecture of [2, 3, 4] | O(n^{3/2} log² n) gates and O(n log² n) qubits | Claim, using the zero-free half plane Re s > 1/2 for the L-functions of all characters, proved in Lean in [5]; the inequalities of Lemma 1 checked by script |
+| Thm 1 | Factoring and discrete logarithms modulo N ≤ 2^n, quantum circuit with O(√n) calls | O(n^{3/2} log³ n) gates and O(n log³ n) qubits [1, Thms 1.1 and 1.2], with O(n log² n) qubits stated in [1, Remark 1.3]; O(n^{3/2} log n) gates and O(n log n) qubits under the number-theoretic conjecture of [2, 3, 4] | O(n^{3/2} log² n) gates and O(n log² n) qubits | Lean, assuming the zero-free half plane Re s > 1/2 for the L-functions of all characters (proved in Lean in [5]), [1, Prop. 3.9, Thm 3.18, Lemmas 4.1 and 4.2] and [3, Lemma 5] as hypotheses; the inequalities of Lemma 1 also checked by script |
 
 That the hypothesis on the zeros would remove a logarithmic factor is noted in [1, Section 1.4 (1)]. Here the proof is given: with that hypothesis, random primes up to X = e^{21d}, of O(d) bits, suffice for the short basis of [1, Thm 3.18], and all other steps of [1] stay as they are.
 
@@ -57,7 +57,24 @@ n=16384: product cost old/new divided by log2 d = 46.7
 n=65536: product cost old/new divided by log2 d = 45.7
 ```
 
-**Not formalized:** all of the folder. The results of [1] used above, the explicit formula behind [1, Prop. 3.9], and the circuits of [3, 4] are taken from the literature, and the hypothesis on the zeros from [5].
+## Lean
+
+`lean/` (Lean 4.36.0-rc1, Mathlib revision pinned in `lean/lakefile.toml`; only `propext`, `Classical.choice` and `Quot.sound`, listed in `lean/axioms.txt`) proves Theorem 1 from the cited results, which enter as named hypotheses, each a `def ... : Prop` and an argument of the theorem:
+
+- `GRH_Dirichlet`: no zeros of L(s, χ) with Re s > 1/2 for every non-principal Dirichlet character χ (the hypothesis of [5]).
+- `CharSumBound`: the bound |Σ_{p ≤ X} ψ(p)| ≤ A π(X) X^{−1/2} log³(NX) for non-principal ψ modulo N whose L-function has no zero with Re s > 1/2 [1, Prop. 3.9].
+- `ShortBasisFromMoments`: [1, Thm 3.18] in the form used above: if the second-moment bound of Lemma 1 holds for the distribution of b, then the lattice L has a basis of norm at most e^{42(d+r)} with probability 1 − O(d^{−d}).
+- `ProductCostBound` ([1, Lemma 4.1]) and `CircuitCostBound` ([3, Lemma 5] with [1, Lemma 4.2]): the operation count of the product of d numbers of m bits and the gate and qubit counts of the circuit.
+
+What is proved:
+
+- `first_moment_bound`, `second_moment_bound`, `lemma1`: under `GRH_Dirichlet` and `CharSumBound`, for all large d, every N ≤ e^{d²} and every H ≥ e^{10d}, the sum over the characters of order at least e^{10d} of E[|F_{χ,H}(b)|²]^{1/2} is at most d^{−2d} H^d, for d independent uniform primes up to ⌊e^{21d}⌋ not dividing N. The arithmetic of the two inequalities is `char_bound_arith` and `union_arith`.
+- `pi_lower`: π(⌊e^{21d}⌋) ≥ 4d², and `sampling_step`: for d ≥ 1680 and N ≤ e^{d²}, the probability that d⁴ uniform integers up to ⌊e^{21d}⌋ contain fewer than d primes not dividing N is at most 1/N. `bits_le`: these primes have at most 31d bits.
+- `cost_arithmetic`, `cost_theorem`: with d = ⌈√n⌉ and m ≤ 31d, m d log d log(md) ≤ 2000 n log² n, and the circuit has O(n^{3/2} log² n) gates and O(n log² n) qubits.
+- `theorem1`: the four statements together (random primes give a short basis with probability 1 − O(d^{−d}); the sampling step; the bit length; the cost).
+- Non-vacuity: `cost_arithmetic_content`, `char_bound_arith_content`, `union_arith_content`, `lemma1_content` and `theorem1_content` (the two cost hypotheses hold for T = m d log d log(md) and the matching G and Q).
+
+**Assuming:** the hypotheses above. **Not formalized:** the explicit formula behind [1, Prop. 3.9], the proof of [1, Thm 3.18], and the circuits of [3, 4]; the Lean statement counts gates and qubits through `CircuitCostBound`, not through a circuit model.
 
 ## Use of AI
 

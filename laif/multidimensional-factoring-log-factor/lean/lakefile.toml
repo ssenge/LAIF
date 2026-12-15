@@ -1,0 +1,27 @@
+name = "MultiFactor"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "MultiFactorMain"
+
+[[lean_lib]]
+name = "MultiFactorMoment"
+
+[[lean_lib]]
+name = "MultiFactorPrimes"
+
+[[lean_lib]]
+name = "MultiFactorNV"
+
+[[lean_lib]]
+name = "MultiFactorSampling"
+
+[[lean_lib]]
+name = "MultiFactorTheorem1"
+
+[[lean_lib]]
+name = "MultiFactorAudit"
