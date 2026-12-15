@@ -6,7 +6,7 @@ Written 8 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Claim; checked by script; counting steps in Lean |
+| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Claim; Lemmas 2 and 4 in Lean, Lemma 3 in Lean assuming negative association [5], expected cost of one search in Lean assuming the success probability of a level [3]; checked by script |
 | Cor 2 | the same, with the promise that every class has two elements | Õ(N^{2/3} (1+K)^{2/3}), implied by [2] | Θ̃(N^{2/3} K^{1/3}) queries and time for 1 ≤ K ≤ N^{2/5} pairs, with the lower bound implied by [4, Theorem 12] | Claim |
 
 The algorithm of [1] reuses the state of a quantum walk after each collision it outputs, and its analysis uses that f is random. Corollary 2 gives the same bound for every function whose classes have two elements, and Theorem 1 extends it to all functions, by removing each class completely from the domain of the walk and by keeping the marked fraction of every walk bounded away from 1.
@@ -58,7 +58,15 @@ An algorithm for Corollary 2 that is correct with probability 2/3 therefore find
 
 ## Lean
 
-`lean/CollList` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks the counting steps.
+`lean/CollList` (Lean 4, Mathlib revision pinned in `lean/lakefile.toml`) checks Lemmas 2, 3 and 4, the expected cost of one search, and counting steps.
+
+- `lemma2`: Lemma 2, for every finite domain D and 2 ≤ r ≤ |D|.
+- `lemma3`: Lemma 3, assuming `NegAssocSample`, the negative association of a random r-subset [5, Theorem 2.11].
+- `lemma4`: the bijection of Lemma 4, as an equality of the numbers of subsets on both sides, with the map S ↦ S \ X.
+- `search_expCost`: the search of Section 2, with levels i = 1, 2, … run twice each, has expected cost at most 136 κ (⌊√s⌋ + 1)/√ε for a marked fraction 0 < ε ≤ 1/2 of the s-subsets, where a level costs κ 2^i (⌊√s⌋ + 1). It assumes `PhaseSearchSpec`: a level with 2^{−i} < θ/4 and sin² θ = ε fails with probability at most 2/3.
+- Non-vacuity: `lemma2_content`, `lemma4_content`, `phaseSpec_content` and, for r = 0, `negAssoc_zero` give instances of the hypotheses, and `lemma3_needs_marked`, `lemma4_needs_admissible`, `negAssoc_needs_monotone` and `searchLoop_needs_spec` show that the conclusions can fail without them.
+
+The counting steps:
 
 - `pair_prob`: r²/(4P²) ≤ r(r − 1)/(P(P − 1)) for 2 ≤ r ≤ P, the lower bound on the probability q that a fixed pair lies in a random r-subset.
 - `second_moment`: min{1, x}/2 ≤ x/(1 + x) for x ≥ 0, the last step of Lemma 2.
@@ -69,9 +77,9 @@ An algorithm for Corollary 2 that is correct with probability 2/3 therefore find
 - `inv_sqrt_step` and `reuse_sum`: Σ_{l ≤ k} l^{−1/2} ≤ 2√k, the sum over the chained searches in Theorem 1.
 - Non-vacuity: `second_moment_class_content` shows that the hypotheses of `second_moment_class` hold for λ = 1 and μ = 1/8, and that the factor 11 cannot be replaced by 10 there.
 
-`lean/axioms.txt` lists the axioms of all nine theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/axioms.txt` lists the axioms of the printed theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Not formalized:** Lemmas 2, 3 and 4, Theorem 1 and Corollary 2 apart from the steps above; negative association [5], the walk and its search iterate [1, 3], Grover search [6] and the lower bound [4, Theorem 12] are cited.
+**Not formalized:** Theorem 1 (the stages, guesses, tests and set-ups, the search for the remaining preimages, and the total cost) and Corollary 2; the statement of Lemma 4 on quantum states beyond the bijection; negative association [5], the walk and its search iterate [1, 3], Grover search [6] and the lower bound [4, Theorem 12] are cited.
 
 ## Use of AI
 
