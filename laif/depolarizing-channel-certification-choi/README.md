@@ -19,7 +19,7 @@ So for testers that query on halves of maximally entangled states, the copy comp
 
 There is a non-adaptive tester that feeds each of n channel uses one half of a maximally entangled state, accepts D with probability at least 2/3, and rejects every M with ‖M − D‖_◇ ≥ ε with probability at least 2/3, where
 
-n = O( (d_in^{5/3} d_out + d_in²) L^5 / ε² + d_in² d_out^{2/3} L^3 / ε^{4/3} ),  L = log(d_in d_out/ε).
+n = O( (d_in^{5/3} d_out + d_in²) L^5 / ε² + d_in² d_out^{2/3} L^{10/3} / ε^{4/3} ),  L = log(d_in d_out/ε).
 
 **Proof sketch.**
 
