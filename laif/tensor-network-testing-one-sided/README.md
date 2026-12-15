@@ -1,6 +1,6 @@
 # Bounds for testing tree tensor network states with one-sided error
 
-9 December 2026, upper bounds for well-conditioned matrix product states and for classical chain states 11 December 2026, extended to classical tree states 13 December 2026, Theorem 1 in Lean 14 December 2026
+9 December 2026, upper bounds for well-conditioned matrix product states and for classical chain states 11 December 2026, extended to classical tree states 13 December 2026, Theorem 1 in Lean 14 December 2026, steps of Theorem 4 in Lean 15 December 2026
 
 **Problem.** Copies of an unknown pure state |ψ⟩ on the vertices of a tree G with n vertices are given. A tester must accept with probability 1 if |ψ⟩ is a tree tensor network state (TTNS) of bond dimension at most r on G, and reject with probability at least 1/3 if |ψ⟩ is ε-far from every such state in trace distance (one-sided error). Matrix product states (MPS) are the case where G is a path. The copy complexity is O(nr²/ε²) [1, 2]. For r ≥ 2 + log n, it was shown in [1] that Ω(nr²/(ε² log n)) copies are necessary with one-sided error, and for r ≥ C log n a lower bound of Ω(nr²/(ε² log²(nr))) holds even with two-sided error [5]. For constant r the best previous one-sided lower bound is Ω(√(nr) + r²) [3, as stated in 1], and [1] asks whether O(√n) copies could suffice.
 
@@ -17,7 +17,7 @@ For every constant r ≥ 3 this exceeds √n, so O(√n) copies do not suffice f
 
 Theorem 3 shows that the n-dependence of one-sided testing comes from small Schmidt coefficients: the hard instance above has β of order ε²/n. Theorem 4 shows that on classical tree states, a class that contains the hard instance on every tree, the lower bound of Theorem 1 is attained for every fixed r.
 
-**Status.** Theorem 1 is checked in Lean (`lean/`), with the reduction to rank tests of [1] as a stated hypothesis; the distance of the hard instance is taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; its splitting step (by the minimax theorem) and its scalar steps are checked in Lean, and `sim/split_lp.py` checks the splitting step by linear programming on random instances; `sim/tree_accept.py` checks its acceptance identity on trees by brute force.
+**Status.** Theorem 1 is checked in Lean (`lean/`), with the reduction to rank tests of [1] as a stated hypothesis; the distance of the hard instance is taken from [1]. `sim/` checks the rejection bound by exact enumeration and Monte Carlo. Theorem 3 is a Claim with a written proof; its telescoping, its decreasing-chain step and its scalar bound are checked in Lean, and `sim/wellcond.py` checks its type lemma by Monte Carlo. Theorem 4 is a Claim with a written proof; the main statement of each step (i) to (vii) is checked in Lean as a separate theorem, step (i) with the weak Schur sampling identity of [4] as a stated hypothesis, and the assembly of these steps into the bound on N is not formalized; `sim/split_lp.py` checks the splitting step by linear programming on random instances; `sim/tree_accept.py` checks its acceptance identity on trees by brute force.
 
 ## Setting
 
@@ -144,9 +144,41 @@ Here a one-sided test must accept every TTNS(G, r) with probability 1. For ε �
 - `distinct_const`: for r ≥ 2 and D ≥ e²r², e^(−e²r²/4) + e^(−D) ≤ 1/6, using `exp_neg_three_lt` (e^(−3) < 1/12). Non-vacuity: `distinct_const_sat` checks the hypothesis for r = 2, D = 30.
 - `perm_tail`: for r ≥ 1 and D ≥ e²r², r^(2D)/D! ≤ e^(−D). Non-vacuity: `perm_tail_sat` checks the hypothesis for r = 1, D = 8, and `perm_tail_content` shows that the conclusion fails for r = 2, D = 1.
 
-`lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+The remaining modules check the steps of the proof of Theorem 4 one by one. Build each with `lake build TTNSTest.<Module>`, for example `lake build TTNSTest.AccIdentity`. The word rearrangement probability f(w) of the proof is `shuf r w`, and the acceptance E[Π_(k ∈ S) f(w_k)] of N samples on a set S of edges is `AccS p r N S`.
 
-Not formalized: for Theorem 4, the acceptance identity, the distance bound, the block and Poisson estimates, the probability steps around the splitting step and the count of permutations by the Robinson-Schensted correspondence in step (iv); for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the distance of φ_G and the content of `HardInstanceAcc` (the reduction to the rank test on each edge and the identity between its acceptance probability and the longest strictly decreasing subsequence), all taken from [1].
+`lean/TTNSTest/AccIdentity.lean` (step (i)):
+
+- `acceptance_identity`: let p be a site-factor law on a rooted tree, given by the laminar family of the vertex sets T_k, and let the projector of every edge be Σ_π c_k(π) π with coefficients that satisfy `WSSCoeff`. Then for every order of the edges the acceptance of N copies of the classical tree state by the product of the projectors equals E[Π_k f(w_k)]. The hypothesis `WSSCoeff` is the weak Schur sampling identity of [4]: c_k is a class function, and the sum of c_k(π) over the permutations π that fix a word w is f(w). Non-vacuity: `wss_two` and `wss_one` prove `WSSCoeff` for the symmetric projector on two copies (r = 1) and for one copy, `pathTree_rooted` and `star3_rooted` show that paths and the star with three leaves are instances, and `ex_accept` evaluates one case to 3/4.
+
+`lean/TTNSTest/Distance.lean` (step (ii)), with TTNS(G, r) defined as the real vectors of Schmidt rank at most r at every edge cut:
+
+- `far_imp_U`: if r ≥ 1 and the classical tree state ψ_p of a site-factor law is ε-far from TTNS(G, r), then Pr[y_k ∉ S_k for some k] ≥ ε² for all sets S_k of at most r letters. It rests on `cond_mem_ttns` (the conditioned state lies in TTNS(G, r)) and `overlap_cond` (its overlap with ψ_p). Farness is required against real vectors only, which is implied by farness against complex ones. Content: `ex_not_mem` gives a classical tree state on one edge that is not in TTNS(G, 1).
+
+`lean/TTNSTest/Shuffle.lean`, `lean/TTNSTest/Acc.lean` and `lean/TTNSTest/Poisson.lean` (step (iii)):
+
+- `shuf_le_restrict` and `shuf_groups`: adding letters does not increase f, and g disjoint groups of r + 1 distinct letters give f(w) ≤ (1 − 1/(r + 1)!)^g. Content: `shuf_example`, f = 1/2 for the word (1, 0) and r = 1, where the second bound is attained.
+- `antitone_le_two_mix`: for a nonincreasing sequence a with values in [0, 1], a(M) is at most twice its mean at a Poisson(M/2) index. `poisson_split` and `poisson_indep` give the independence of the letter counts in disjoint blocks of a Poissonized word, and `poi_lower_tail` is the lower tail bound used in step (iv).
+
+`lean/TTNSTest/HeavyEdge.lean`, `lean/TTNSTest/HeavyEdge2.lean` and `lean/TTNSTest/RSKCount.lean` (step (iv)), for a letter law with mass at least τ outside every set of at most r letters:
+
+- `heavy_edge_one`: the acceptance E f(w) at one edge is at most 1/3 once Nτ ≥ (2r + 1)(Q_r ln 3 + 1). `edge_marginal` identifies it with the acceptance of the edge under p.
+- `heavy_edge_two`: for r ≥ 2 it is at most 1/3 once Nτ ≥ 4e²r²β_r/(1 − e^(−β_r)). The Lean proof works with a fixed number of copies in place of the Poissonized count of step (iv).
+- `card_noRej_le`: at most r^(2D) permutations of D letters have no strictly decreasing subsequence of length r + 1.
+- Non-vacuity: `heavy_edge_example` and `heavy_edge_two_example` are instances of the two thresholds, `heavy_edge_zero` and `heavy_edge_two_zero` show that the conclusion fails with no copies, and `card_noRej_two` is a case of equality.
+
+`lean/TTNSTest/BaseCopy.lean` (step (v)):
+
+- `good_prob`: if Σ_k τ_k² ≤ U/4 and U > 0, then B(x) ≤ U/2 with probability at least 1/2. `Ux_ge`: for such x, U_x ≥ U/2.
+- `base_copy`: if the acceptance given the base copy x is at most β for a set of x of probability at least 1/2, then the acceptance with M + 3 copies is at most 1/8 + β. Non-vacuity: `goodProb_hyp_example` and `baseCopy_example`.
+
+`lean/TTNSTest/Thinning.lean` and `lean/TTNSTest/PoissonEdge.lean` (step (vii)):
+
+- `thinning_bound`: for a split s ≥ 0 of p with Σ_k s(y, k) ≤ p(y), the acceptance of M further copies given x is at most 2 Π_k E[1 − [edge k shows r letters other than x_k]/(r + 1)!], with independent Poisson counts of means M s(y, k)/2. Non-vacuity: `thinning_hyp_example` and `evX_example`.
+- `poisson_distinct`: if the letters other than x_k and outside any set of at most r − 1 letters have total rate at least θ, then r letters other than x_k appear with probability at least (1 − e^(−θ/r))^r. Content: `bound_fails_without_hyp` shows that the bound fails without the hypothesis.
+
+`lean/axioms.txt` lists the axioms of the main theorems and of the content lemmas: only `propext`, `Classical.choice` (printed as `choice` in modules that open the namespace `Classical`) and `Quot.sound`.
+
+Not formalized: for Theorem 4, the assembly of the steps into the condition on N and the final rejection probability, including the bounds Σ_k τ_k² ≤ U/4 at the end of step (iv) and θ_k ≤ τ_k in step (vi), the content of `WSSCoeff`, the commutation of the edge projectors, the acceptance of every state in TTNS(G, r) with probability 1, the description of TTNS(G, r) by Schmidt ranks at the edge cuts and the extension to local isometries; for Theorem 3, the truncation chain and the singular value step, the one-cut step through weak Schur sampling and the probability estimates of the type lemma; for Theorem 1, the distance of φ_G and the content of `HardInstanceAcc` (the reduction to the rank test on each edge and the identity between its acceptance probability and the longest strictly decreasing subsequence), all taken from [1].
 
 ## Simulations
 
