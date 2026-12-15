@@ -4,3 +4,6 @@ import MaskThr.Equivariance
 import MaskThr.Ridge
 import MaskThr.Efficiency
 import MaskThr.Structured
+import MaskThr.Invariance
+import MaskThr.Moments
+import MaskThr.Expansion
