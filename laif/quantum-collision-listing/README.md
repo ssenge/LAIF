@@ -6,8 +6,8 @@ Written 8 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Claim; Lemmas 2 and 4 in Lean, Lemma 3 in Lean assuming negative association [5], expected cost of one search in Lean assuming the success probability of a level [3]; checked by script |
-| Cor 2 | the same, with the promise that every class has two elements | Õ(N^{2/3} (1+K)^{2/3}), implied by [2] | Θ̃(N^{2/3} K^{1/3}) queries and time for 1 ≤ K ≤ N^{2/5} pairs, with the lower bound implied by [4, Theorem 12] | Claim |
+| Thm 1 | list all collisions of an arbitrary f | Õ(N^{2/3} (1+L)^{2/3} + √N Σ_u √c_u), implied by [2] (a new walk for each class); Õ(N^{2/3} K^{1/3}) for random functions [1] | Õ(N^{2/3} (1+K)^{1/3} + N^{1/2} K^{3/4} + √N Σ_u √c_u) time; the minimum of both bounds by running the two algorithms alternately | Lean, assuming [1, 3, 4, 5, 6] as hypotheses: cost accounting of Theorem 1 and Corollary 2, Lemmas 2 to 4, expected cost of one search; checked by script |
+| Cor 2 | the same, with the promise that every class has two elements | Õ(N^{2/3} (1+K)^{2/3}), implied by [2] | Θ̃(N^{2/3} K^{1/3}) queries and time for 1 ≤ K ≤ N^{2/5} pairs, with the lower bound implied by [4, Theorem 12] | Lean, assuming the lower bound [4, Theorem 12]; upper-bound arithmetic and lower-bound constants in Lean |
 
 The algorithm of [1] reuses the state of a quantum walk after each collision it outputs, and its analysis uses that f is random. Corollary 2 gives the same bound for every function whose classes have two elements, and Theorem 1 extends it to all functions, by removing each class completely from the domain of the walk and by keeping the marked fraction of every walk bounded away from 1.
 
@@ -77,9 +77,22 @@ The counting steps:
 - `inv_sqrt_step` and `reuse_sum`: Σ_{l ≤ k} l^{−1/2} ≤ 2√k, the sum over the chained searches in Theorem 1.
 - Non-vacuity: `second_moment_class_content` shows that the hypotheses of `second_moment_class` hold for λ = 1 and μ = 1/8, and that the factor 11 cannot be replaced by 10 there.
 
+`lean/CollListMain.lean` (standard axioms only) checks the cost accounting of Theorem 1 and Corollary 2, on top of `lean/CollList`:
+
+- `stage_cost`: one stage with guess g, 1 ≤ g < N^{2/3}, costs at most 60 · N^{2/3} g^{1/3} for g ≤ N^{2/5} and 60 · N^{1/2} g^{3/4} otherwise, from the walk cost r_g + g √r_g + N √(g/r_g) with the optimal r_g (`rg_bounds`, `balance_identities`, `cost_comparison`).
+- `stages_sum`: the stages g = 1, 2, 4, …, 2^G add up to at most 8 (N^{2/3} (2^G)^{1/3} + N^{1/2} (2^G)^{3/4}).
+- `listing_total_cost`: if stage i costs at most C₀ times the stage cost, 2^I < N^{2/3} and 2^I ≤ 4(K + 1), the total is at most 1000 C₀ (N^{2/3} (K + 1)^{1/3} + N^{1/2} (K + 1)^{3/4}).
+- `listing_cost`: the expected cost of the chain of stages followed by the recovery of the preimages, in the query model of `lean/QueryModel.lean`, is at most 56 · 96000 · 5C (N^{2/3} (K + 1)^{1/3} + N^{1/2} (K + 1)^{3/4}) + B √N Σ_u √c_u. It assumes `RadixCost` (set-up cost of the radix tree [1]), a walk cost bounded by `walkBudget` (the walk of [1] with the phase search of [3], see `find_expCost`, `find_sum`, `restart_cost`) and `GroverCost` (the search for the preimages of a class [6]).
+- `failed_test_bound`, `search_marked_bound`, `pairProb_upper`, `pairProb_growth`: the marked fraction of a stage stays bounded after the classes found so far are removed, and a failed test is rare.
+- `cor2_upper`: N^{1/2} K^{3/4} ≤ N^{2/3} K^{1/3} for 1 ≤ K ≤ N^{2/5}, and `cor2_stage_sum`: the two terms of Theorem 1 are at most 4 N^{2/3} K^{1/3} there.
+- `cor2_chebyshev`, `cor2_mid`, `cor2_prob`, `demand_lower`, `lower_scale`, `cor2_lower`: the constants of the lower bound of Corollary 2. For K ≥ 64 and K/4 ≤ μ ≤ K/2, V ≤ μ: 4V/μ² + V/(K − μ)² ≤ 20/K; a positive constant 1/28 remains after a loss of at most 1/56; and the lower bound N^{2/3} K^{1/3} up to a factor 16 follows from the bound for finding j disjoint 2-collisions of a random function [4, Theorem 12], which enters as the hypothesis `LiuZhandry`.
+- Non-vacuity: `stage_cost_content`, `stages_sum_content`, `listing_total_cost_content`, `listing_cost_content` (an explicit program for which `RadixCost` and `GroverCost` hold), `failed_test_bound_content`, `cor2_upper_content`, `cor2_lower_content` (`LiuZhandry` holds for an explicit instance and fails with zero queries), `MNRSIterateCost_content`; `cor2_upper_needs_range` and `listing_total_cost_needs_cost` give inputs outside the stated range where the conclusion fails.
+
 `lean/axioms.txt` lists the axioms of the printed theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
-**Not formalized:** Theorem 1 (the stages, guesses, tests and set-ups, the search for the remaining preimages, and the total cost) and Corollary 2; the statement of Lemma 4 on quantum states beyond the bijection; negative association [5], the walk and its search iterate [1, 3], Grover search [6] and the lower bound [4, Theorem 12] are cited.
+**Assuming:** negative association [5], the walk and its search iterate [1, 3] (`MNRSIterateCost`, `PhaseSearchSpec`), the set-up cost of the radix tree [1] (`RadixCost`), Grover search [6] (`GroverCost`) and the lower bound [4, Theorem 12] (`LiuZhandry`).
+
+**Not formalized:** the quantum-state description of the walk, the stages and tests as an algorithm on quantum states (the Lean statement is about the expected cost of a classical-control program over oracle queries), and the statement of Lemma 4 on quantum states beyond the bijection.
 
 ## Use of AI
 

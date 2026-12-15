@@ -11,3 +11,6 @@ name = "CollList"
 
 [[lean_lib]]
 name = "QueryModel"
+
+[[lean_lib]]
+name = "CollListMain"
