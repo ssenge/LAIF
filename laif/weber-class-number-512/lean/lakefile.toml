@@ -1,0 +1,9 @@
+name = "Rows"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "Row"
