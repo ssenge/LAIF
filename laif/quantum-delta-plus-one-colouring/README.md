@@ -6,8 +6,8 @@ Written 22 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | (Δ + 1)-colouring, quantum queries | Õ(n^{4/3}) [1, Cor. 4]; lower bound Ω(n) with adjacency queries only [4] | O(min{n√Δ log n, n^{3/2} Δ^{−1/2} log² n}) = O(n^{5/4} log^{3/2} n) | Claim; checked by script |
-| Cor 2 | (1 + ε)Δ-colouring, quantum queries | Õ(ε^{−1} n^{5/4}) [1, Cor. 6] | Õ(n^{5/4}), independent of ε | Claim |
+| Thm 1 | (Δ + 1)-colouring, quantum queries | Õ(n^{4/3}) [1, Cor. 4]; lower bound Ω(n) with adjacency queries only [4] | O(min{n√Δ log n, n^{3/2} Δ^{−1/2} log² n}) = O(n^{5/4} log^{3/2} n) | Lean, assuming palette sparsification [2], a Chernoff bound [6] and quantum search [3, 5]; checked by script |
+| Cor 2 | (1 + ε)Δ-colouring, quantum queries | Õ(ε^{−1} n^{5/4}) [1, Cor. 6] | Õ(n^{5/4}), independent of ε | Lean, with the same assumptions |
 
 Theorem 1 gives the bound Õ(n^{5/4}) that [1, Section 4] names as the target of a quantum neighbourhood algorithm with Õ(n√Δ) queries. The classical query complexity is Θ̃(n^{3/2}) [2, 1]. The lower bound Ω(n) of [4] holds when only adjacency queries are available; a matching lower bound for the combined model is open.
 
@@ -57,7 +57,18 @@ The library `Colouring` in `lean/` (Lean 4, toolchain and Mathlib revision pinne
 * `vertex_cost`, `total_cost`: a vertex with N ≤ M candidates and t ≤ T marked ones costs √(N(t + 1)) + √N L ≤ √M(√(T + 1) + L), summed over the vertices.
 * `balance`, with `min_sq_le`: the square of min{n√Δ L, n^{3/2}Δ^{−1/2} L²} is at most n^{5/2} L³, so the minimum is at most n^{5/4} L^{3/2}.
 
-**Not formalized:** the tail bounds on t_v and |C_v|, the search algorithms and the first-moment budget, and Corollary 2. The palette sparsification theorem [2] and quantum search [3, 5] are taken from the literature.
+Theorem 1 and Corollary 2 are proved as statements about a query program (`QueryModel.lean`, `Colouring/Algorithm.lean`), which sees the graph only through the answers to its queries. The program uses the neighbourhood search exactly when Δ is at most the bound 2ℓ²n/(Δ + 1) + 11 ln n on |C_v|.
+
+* `quantum_colouring`: for n ≥ 12 above the threshold of the palette sparsification theorem, the output is a proper colouring with Δ + 1 colours with probability at least 2/3, and every run makes at most n + 2 + 6 c_s n^{5/4} W^{3/2} queries, where c_s is the constant of the search bound and W = √(2ℓ² + 11 ln n + 1) + ln n.
+* `quantum_colouring_polylog`: the same with W = O(log n) inserted, which gives O(n^{5/4} log^{3/2} n).
+* `eBound_nbr`, `eBound_adj`: the two terms of the minimum, c_s √Δ W and c_s √(n/Δ) W² per vertex.
+* `quantum_colouring_eps`: Corollary 2, for every number of colours k ≥ (1 + ε)Δ with εΔ ≥ 1.
+
+The assumptions are `PaletteSparsification` [2, Theorem 1] with failure probability 1/n, `ChernoffUpper` [6], and in `ColSpec` the correctness of the oracles and the bound for finding all marked items [3, 5] with error n^{−3} and an expected number of calls.
+
+Non-vacuity: `colSpec_exists` gives answers that meet the specification on every graph, `list_colouring_can_fail` shows that lists without a proper colouring exist, and `colourH_missing_edge` that a missing conflict edge can make the output improper.
+
+**Not formalized:** the palette sparsification theorem [2], the Chernoff bound [6] and the search algorithms [3, 5], which enter as hypotheses.
 
 ## Use of AI
 
@@ -70,3 +81,4 @@ Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approa
 3. M. Boyer, G. Brassard, P. Høyer, A. Tapp. Tight bounds on quantum searching. Fortschritte der Physik 46, 1998. arXiv:quant-ph/9605034.
 4. J. Morris, F. Song. Simple vertex coloring algorithms. arXiv:2102.07089, 2021.
 5. C. Dürr, M. Heiligman, P. Høyer, M. Mhalla. Quantum query complexity of some graph problems. SIAM Journal on Computing 35(6), 2006. arXiv:quant-ph/0401091.
+6. S. Boucheron, G. Lugosi, P. Massart. Concentration Inequalities. Oxford University Press, 2013.
