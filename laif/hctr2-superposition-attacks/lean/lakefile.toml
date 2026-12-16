@@ -1,5 +1,5 @@
 name = "SimonHCTR"
-defaultTargets = ["SimonHCTR"]
+defaultTargets = ["SimonHCTR", "HctrA", "HctrB", "HctrC", "HctrD1", "HctrD2", "HctrD3", "HctrE", "HctrF"]
 
 [[require]]
 name = "mathlib"

@@ -122,7 +122,7 @@ The post-processing is Gaussian elimination on D ≤ 3n bits and a few field ope
 
 ## 8. Formal verification
 
-[`lean/`](lean/) is a Lean 4 library `SimonHCTR` on Mathlib, with no `sorry`, and only the standard axioms (propext, Classical.choice, Quot.sound), listed by `lean/SimonHCTR/Axioms.lean`. Build with `lake build` in `lean/`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
+[`lean/`](lean/) is a Lean 4 library `SimonHCTR` on Mathlib, with no `sorry`, and only the standard axioms (propext, Classical.choice, Quot.sound), listed by `lean/SimonHCTR/Axioms.lean`. Build with `lake build SimonHCTR HctrA HctrB HctrC HctrD1 HctrD2 HctrD3 HctrE HctrF` in `lean/`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
 
 | Part | Theorems |
 |---|---|
@@ -146,9 +146,9 @@ The post-processing is Gaussian elimination on D ≤ 3n bits and a few field ope
 
 `sum_simonProb` is the identity Pr[y ∈ Y] = |Y^⊥|^{−1} Σ_{t ∈ Y^⊥} p(t) for the exact output distribution of one Simon sample, written as real sums over GF(2)^D, and `sum_simonProb_le` holds for every subspace Y.
 
-**Assuming:** the ideal cipher model (independent uniform permutations), and for the hash of HCTR++ a model with a nonzero unit ξ and a nonzero length block. No further hypotheses are used for Theorem 1; the earlier abstract forms `HctrE.thm1_hctrpp` and `HctrD2.expGamma_lt_four` are instantiated by `HctrF`.
+**Assuming:** the ideal cipher model (independent uniform permutations), and for the hash of HCTR++ a model with a nonzero unit ξ and a nonzero length block. For CHCTR the event that the two hash values w₁ and w₂ coincide is an abstract predicate in `HctrE` with the probability bound as a hypothesis on it (`hW`, `hWs`); it is not derived from the two cipher outputs on zero. No further hypotheses are used for Theorem 1; the earlier abstract forms `HctrE.thm1_hctrpp` and `HctrD2.expGamma_lt_four` are instantiated by `HctrF`.
 
-**Not formalized.** The quantum circuit and its output distribution as a physical process (the distribution is taken as the formula of `simonProb_eq`), uniformity of the derived key in HCTR2-TwKD, AES and POLYVAL themselves (the hash enters as an additive map, or as a polynomial for key recovery), partial last blocks and the length and tweak encodings, and the passage from the expected number of samples to a query count.
+**Not formalized.** The step h = w·xⁿ of the hash and the tie of w to the cipher output on zero in CHCTR, the key recovery for HCTR++ as a conjunct of `thm1_hctrpp_concrete` (it is `HctrE.recover_S1`), the quantum circuit and its output distribution as a physical process (the distribution is taken as the formula of `simonProb_eq`), uniformity of the derived key in HCTR2-TwKD, AES and POLYVAL themselves (the hash enters as an additive map, or as a polynomial for key recovery), partial last blocks and the length and tweak encodings, and the passage from the expected number of samples to a query count.
 
 ## References
 
