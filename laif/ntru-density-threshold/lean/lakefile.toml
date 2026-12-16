@@ -32,3 +32,9 @@ name = "NtruOrth"
 
 [[lean_lib]]
 name = "NtruParseval"
+
+[[lean_lib]]
+name = "NtruLimits"
+
+[[lean_lib]]
+name = "NtruLimitsAxioms"
