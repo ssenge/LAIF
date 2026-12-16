@@ -85,3 +85,72 @@ name = "MlweM"
 
 [[lean_lib]]
 name = "MlweMAxioms"
+
+[[lean_lib]]
+name = "U11C4_Axioms"
+
+[[lean_lib]]
+name = "U11C4_CRT"
+
+[[lean_lib]]
+name = "U11C4_Cor4"
+
+[[lean_lib]]
+name = "U11C4_Iter"
+
+[[lean_lib]]
+name = "U11C4_Lattice"
+
+[[lean_lib]]
+name = "U11C6_Axioms"
+
+[[lean_lib]]
+name = "U11C6_Cor6"
+
+[[lean_lib]]
+name = "U11C6_Crt"
+
+[[lean_lib]]
+name = "U11C6_NonVac"
+
+[[lean_lib]]
+name = "U11C6_Torus"
+
+[[lean_lib]]
+name = "U11L2_Axioms"
+
+[[lean_lib]]
+name = "U11L2_CRT"
+
+[[lean_lib]]
+name = "U11L2_Final"
+
+[[lean_lib]]
+name = "U11L2_Torus"
+
+[[lean_lib]]
+name = "U11L2_World"
+
+[[lean_lib]]
+name = "U11T5_Axioms"
+
+[[lean_lib]]
+name = "U11T5_CRT"
+
+[[lean_lib]]
+name = "U11T5_Final"
+
+[[lean_lib]]
+name = "U11T5_Galois"
+
+[[lean_lib]]
+name = "U11T5_Torus"
+
+[[lean_lib]]
+name = "U11T7_Alg"
+
+[[lean_lib]]
+name = "U11T7_Axioms"
+
+[[lean_lib]]
+name = "U11T7_CRT"
