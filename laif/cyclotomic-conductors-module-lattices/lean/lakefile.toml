@@ -52,3 +52,309 @@ name = "CycM"
 
 [[lean_lib]]
 name = "CycMAxioms"
+
+[[lean_lib]]
+name = "U12L1_Axioms"
+
+[[lean_lib]]
+name = "U12L1_Lemma1"
+
+[[lean_lib]]
+name = "U12L12_Axioms"
+
+[[lean_lib]]
+name = "U12L12_Lemma12"
+
+[[lean_lib]]
+name = "U12L12_NonVac"
+
+[[lean_lib]]
+name = "U12L12_RowSum"
+
+[[lean_lib]]
+name = "U12L13_Axioms"
+
+[[lean_lib]]
+name = "U12L13_Count"
+
+[[lean_lib]]
+name = "U12L13_Divisors"
+
+[[lean_lib]]
+name = "U12L13_LemB"
+
+[[lean_lib]]
+name = "U12L13_Lemma13"
+
+[[lean_lib]]
+name = "U12L13_Mat"
+
+[[lean_lib]]
+name = "U12L13_NonVac"
+
+[[lean_lib]]
+name = "U12L13_ProbB"
+
+[[lean_lib]]
+name = "U12L13_Real"
+
+[[lean_lib]]
+name = "U12L13_RealB"
+
+[[lean_lib]]
+name = "U12L13_Split"
+
+[[lean_lib]]
+name = "U12L13_SumA"
+
+[[lean_lib]]
+name = "U12L13_Window"
+
+[[lean_lib]]
+name = "U12L16_Axioms"
+
+[[lean_lib]]
+name = "U12L16_Basis"
+
+[[lean_lib]]
+name = "U12L16_Degree"
+
+[[lean_lib]]
+name = "U12L16_Dual"
+
+[[lean_lib]]
+name = "U12L16_Embed"
+
+[[lean_lib]]
+name = "U12L16_Fixed"
+
+[[lean_lib]]
+name = "U12L16_Ident"
+
+[[lean_lib]]
+name = "U12L16_Main"
+
+[[lean_lib]]
+name = "U12L16_NonVac"
+
+[[lean_lib]]
+name = "U12L16_Prime"
+
+[[lean_lib]]
+name = "U12L17_Axioms"
+
+[[lean_lib]]
+name = "U12L17_Descent"
+
+[[lean_lib]]
+name = "U12L17_Instance"
+
+[[lean_lib]]
+name = "U12L17_Main"
+
+[[lean_lib]]
+name = "U12L19_Any"
+
+[[lean_lib]]
+name = "U12L19_Axioms"
+
+[[lean_lib]]
+name = "U12L19_Basic"
+
+[[lean_lib]]
+name = "U12L19_Deg"
+
+[[lean_lib]]
+name = "U12L19_Gram"
+
+[[lean_lib]]
+name = "U12L19_Latt"
+
+[[lean_lib]]
+name = "U12L19_Main"
+
+[[lean_lib]]
+name = "U12L19_ModLat"
+
+[[lean_lib]]
+name = "U12L19_Nd"
+
+[[lean_lib]]
+name = "U12L19_NonVac"
+
+[[lean_lib]]
+name = "U12L19_Norm"
+
+[[lean_lib]]
+name = "U12L19_Nu"
+
+[[lean_lib]]
+name = "U12L19_RdLat"
+
+[[lean_lib]]
+name = "U12L22_Axioms"
+
+[[lean_lib]]
+name = "U12L22_Det"
+
+[[lean_lib]]
+name = "U12L22_Free"
+
+[[lean_lib]]
+name = "U12L22_Gen"
+
+[[lean_lib]]
+name = "U12L22_Inv"
+
+[[lean_lib]]
+name = "U12L22_Main"
+
+[[lean_lib]]
+name = "U12L22_Mod"
+
+[[lean_lib]]
+name = "U12L22_Nonvac"
+
+[[lean_lib]]
+name = "U12L22_Prob"
+
+[[lean_lib]]
+name = "U12L22_Ring"
+
+[[lean_lib]]
+name = "U12L22_Setup"
+
+[[lean_lib]]
+name = "U12L23_Axioms"
+
+[[lean_lib]]
+name = "U12L23_Lattice"
+
+[[lean_lib]]
+name = "U12L24_Action"
+
+[[lean_lib]]
+name = "U12L24_Axioms"
+
+[[lean_lib]]
+name = "U12L24_Main"
+
+[[lean_lib]]
+name = "U12L24_Norm"
+
+[[lean_lib]]
+name = "U12L24_Spec"
+
+[[lean_lib]]
+name = "U12L24_Trace"
+
+[[lean_lib]]
+name = "U12L25_Axioms"
+
+[[lean_lib]]
+name = "U12L25_Ldl"
+
+[[lean_lib]]
+name = "U12L25_Main"
+
+[[lean_lib]]
+name = "U12L4_Axioms"
+
+[[lean_lib]]
+name = "U12L4_Const"
+
+[[lean_lib]]
+name = "U12L5_Axioms"
+
+[[lean_lib]]
+name = "U12L5_Content"
+
+[[lean_lib]]
+name = "U12L5_Lemma5"
+
+[[lean_lib]]
+name = "U12L6_Axioms"
+
+[[lean_lib]]
+name = "U12L6_Core"
+
+[[lean_lib]]
+name = "U12L6_Lemma6"
+
+[[lean_lib]]
+name = "U12L6_Main"
+
+[[lean_lib]]
+name = "U12L6_Model"
+
+[[lean_lib]]
+name = "U12L6_NonVac"
+
+[[lean_lib]]
+name = "U12L7_Axioms"
+
+[[lean_lib]]
+name = "U12L7_Content"
+
+[[lean_lib]]
+name = "U12L7_Descent"
+
+[[lean_lib]]
+name = "U12L7_Ground"
+
+[[lean_lib]]
+name = "U12L7_Main"
+
+[[lean_lib]]
+name = "U12L7_Places"
+
+[[lean_lib]]
+name = "U12L7_Real"
+
+[[lean_lib]]
+name = "U12L8_Axioms"
+
+[[lean_lib]]
+name = "U12L8_Coset"
+
+[[lean_lib]]
+name = "U12L8_Gamma"
+
+[[lean_lib]]
+name = "U12L9_Axioms"
+
+[[lean_lib]]
+name = "U12L9_Prime"
+
+[[lean_lib]]
+name = "U12P2_Axioms"
+
+[[lean_lib]]
+name = "U12P2_Prop2"
+
+[[lean_lib]]
+name = "U12T1_Axioms"
+
+[[lean_lib]]
+name = "U12T1_Content"
+
+[[lean_lib]]
+name = "U12T1_Gram"
+
+[[lean_lib]]
+name = "U12T1_Hn"
+
+[[lean_lib]]
+name = "U12T1_Solver"
+
+[[lean_lib]]
+name = "U12T1_Steps"
+
+[[lean_lib]]
+name = "U12T1_Thm1"
+
+[[lean_lib]]
+name = "U12T18_Axioms"
+
+[[lean_lib]]
+name = "U12T18_Main"
