@@ -19,3 +19,36 @@ globs = ["Targets", "Targets.+"]
 [[lean_lib]]
 name = "Units"
 globs = ["Units.+"]
+
+[[lean_lib]]
+name = "U03T1_Alg"
+
+[[lean_lib]]
+name = "U03T1_Axioms"
+
+[[lean_lib]]
+name = "U03T1_Cited"
+
+[[lean_lib]]
+name = "U03T1_Correct"
+
+[[lean_lib]]
+name = "U03T1_Cost"
+
+[[lean_lib]]
+name = "U03T1_Gd"
+
+[[lean_lib]]
+name = "U03T1_Group"
+
+[[lean_lib]]
+name = "U03T1_Main"
+
+[[lean_lib]]
+name = "U03T1_Model"
+
+[[lean_lib]]
+name = "U03T1_Nonvac"
+
+[[lean_lib]]
+name = "U03T1_Solve"

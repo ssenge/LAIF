@@ -1,0 +1,32 @@
+import U03T1_Nonvac
+
+#print axioms UnitriHSP.proj
+#print axioms UnitriHSP.lemma2_direction
+#print axioms UnitriHSP.card_inter_mul_card_img
+#print axioms UnitriHSP.img_card_cyc
+#print axioms UnitriHSP.img_card_pair
+#print axioms UnitriHSP.Theta_mul
+#print axioms UnitriHSP.Theta_injective
+#print axioms UnitriHSP.Theta_range
+#print axioms UnitriHSP.Phi_mul
+#print axioms UnitriHSP.Phi_injective
+#print axioms UnitriHSP.Phi_range
+#print axioms UnitriHSP.hides_transfer
+#print axioms UnitriHSP.Gd.ThetaHom_injective
+#print axioms UnitriHSP.solve_correct
+#print axioms UnitriHSP.passed_sound
+#print axioms UnitriHSP.step2_good
+#print axioms UnitriHSP.stage_good
+#print axioms UnitriHSP.alg_good
+#print axioms UnitriHSP.Prim.Ag_le
+#print axioms UnitriHSP.Prim.appl_le
+#print axioms UnitriHSP.Prim.solve1_le
+#print axioms UnitriHSP.poly_bound
+#print axioms UnitriHSP.capOf_bounds
+#print axioms UnitriHSP.exists_prims
+#print axioms UnitriHSP.unitriangular_hsp_explicit
+#print axioms UnitriHSP.theorem1_hsp
+#print axioms UnitriHSP.tablePrims_spec
+#print axioms UnitriHSP.table_red
+#print axioms UnitriHSP.nonvac_instance
+#print axioms UnitriHSP.fails_without_reduction
