@@ -1,0 +1,34 @@
+name = "NtruThreshold"
+defaultTargets = ["NtruMain"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "NtruEmb"
+
+[[lean_lib]]
+name = "NtruFamily"
+
+[[lean_lib]]
+name = "NtruGamma"
+
+[[lean_lib]]
+name = "NtruGauss"
+
+[[lean_lib]]
+name = "NtruLog"
+
+[[lean_lib]]
+name = "NtruMain"
+
+[[lean_lib]]
+name = "NtruMoments"
+
+[[lean_lib]]
+name = "NtruOrth"
+
+[[lean_lib]]
+name = "NtruParseval"

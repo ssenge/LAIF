@@ -1,0 +1,8 @@
+'NtruThreshold.threshold_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.chebyshev_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.embedding_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.ntru_density_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.ntru_hyp_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.ntru_bound_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.ntru_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NtruThreshold.embedding_parseval_odd_false' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -45,7 +45,19 @@ For Γ ~ Gamma(2, 1), E ln Γ = ψ(2) = 1 − γ and Var ln Γ = ψ′(2) = π²
 
 ## Status
 
-Theorem 1: Claim, with the short proof above, checked by script. Corollary 2: numerical. The samples use rounded Gaussians, not the exact discrete Gaussian sampler of [2], and do not check the invertibility of f modulo q or the existence of the completion of the key basis.
+Theorem 1: Lean, assuming the log-moments of the Gamma(2, 1) law (`GammaLogMoments`, E ln Γ = 1 − γ and Var ln Γ = π²/6 − 1, the values ψ(2) and ψ′(2) of the digamma and trigamma functions); checked by script. Corollary 2: numerical. The samples use rounded Gaussians, not the exact discrete Gaussian sampler of [2], and do not check the invertibility of f modulo q or the existence of the completion of the key basis.
+
+## Lean
+
+`lean/` (Lean 4.36.0-rc1, Mathlib revision pinned in `lean/lakefile.toml`; only `propext`, `Classical.choice` and `Quot.sound`, listed in `lean/axioms.txt`). Here `GM n f g` is the n-th root of the product over the n embeddings of |σ_j(f)|² + |σ_j(g)|².
+
+- `ntru_density_threshold` (Theorem 1): for n ≥ 2 a power of two, independent N(0, c² q/(2n)) coefficients of f and g, and every ε > 0, P(|ln(GM/q) − ln(c² e^{1−γ}/2)| ≥ ε) ≤ (π²/3 − 2)/(n ε²). It takes `GammaLogMoments` as hypothesis.
+- `embedding_parseval`: for even n, the embeddings of the odd roots of x^n + 1 give n/2 times the coefficient inner product (the orthogonality used in the proof), with `embedding_parseval_odd_false` showing that evenness is needed.
+- `chebyshev_step`: Chebyshev's inequality for the average of m independent log-Gamma terms with the stated mean and variance.
+- `threshold_algebra`: c² e^{1−γ}/2 < 1 exactly when c < √(2 e^{γ−1}).
+- Non-vacuity: `ntru_hyp_satisfiable` (the probability space with independent N(0, c² q/(2n)) coordinates exists), `ntru_nonvacuous` (the theorem applied to it) and `ntru_bound_content` (the bound is positive and below 1 for ε = 1).
+
+**Assuming:** `GammaLogMoments`. The Lean statement covers Theorem 1; the numerical Corollary 2 and the script are not formalized.
 
 ## References
 
