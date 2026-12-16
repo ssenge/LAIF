@@ -458,7 +458,7 @@ noncomputable def dihedralSuccess {p N : ℕ} [NeZero p] (D : Decoder p N) (t : 
 
 /-- the dihedral property at `p` with constant `C`: there are `N ≤ 2^{C √(log₂ p)}` coset states with
 independent uniform labels and a measurement (a POVM depending on the labels, with running time
-`T ≤ 2^{C √(log₂ p)}`) which outputs the hidden shift with probability at least `1/2`, for every `t`. -/
+`T ≤ 2^{C √(log₂ p)}`, a number that the formal statement does not tie to the decoder) which outputs the hidden shift with probability at least `1/2`, for every `t`. -/
 def KuperbergAt (C : ℝ) (p : ℕ) [NeZero p] : Prop :=
   ∃ (N T : ℕ) (D : Decoder p N), (N : ℝ) ≤ (2 : ℝ) ^ (C * Real.sqrt (Real.logb 2 p)) ∧
     (T : ℝ) ≤ (2 : ℝ) ^ (C * Real.sqrt (Real.logb 2 p)) ∧ ∀ t : ZMod p, 1 / 2 ≤ dihedralSuccess D t

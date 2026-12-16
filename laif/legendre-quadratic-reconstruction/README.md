@@ -4,7 +4,7 @@ Written 6 Nov 2026.
 
 Given oracle access to x ↦ χ(f(x)) for an unknown polynomial f over a finite field, with χ the Legendre symbol (or another multiplicative character), the task is to find f. For linear f this is the shifted Legendre symbol problem, which van Dam, Hallgren and Ip [1] solved in quantum polynomial time. For degree d ≥ 2, Russell and Shparlinski [2] showed that O(d) quantum queries suffice, but no time-efficient quantum algorithm was known; the question is stated as open in the survey of Childs and van Dam [3]. Ivanyos, Karpinski, Santha, Saxena and Shparlinski [4] give a quantum algorithm with classical queries in time about e^{d/2} for the oracle x ↦ f(x)^e, which is about p for quadratics under the Legendre symbol, e = (p − 1)/2. For quadratics, classical collision methods in the style of [7, 8, 12] reach about √p, and quantum collision search about p^{1/3} (Section 2). Superposition access to the oracle is assumed, as in [1, 2]. In two or more variables the problem becomes easier for a quantum computer: Theorem 3 recovers quadrics in polynomial time.
 
-**Theorem 1 (hidden constant term).** Let F be a finite field with q elements, χ a nontrivial multiplicative character of F, and f = h − D with h ∈ F[X] known of degree d ≥ 1 and D ∈ F unknown. A quantum algorithm with one oracle call (two for a non-real χ) and poly(d, log q) further operations outputs D, in the ideal circuit, with probability exactly
+**Theorem 1 (hidden constant term).** Let F be a finite field with q elements, χ a nontrivial multiplicative character of F, and f = h − D with h ∈ F[X] known of degree 1 ≤ d < q and D ∈ F unknown. A quantum algorithm with one oracle call (two for a non-real χ) and poly(d, log q) further operations outputs D, in the ideal circuit, with probability exactly
 
   Σ_{j ≥ 0} |H_j ∖ {D}|² / q²  ≥  (1 − d/q)² / d,
 
@@ -156,11 +156,15 @@ The circuits of Theorem 1 and of the coset step of Theorem 2 are formalized as u
 
 The circuit of Theorem 3 for n even (steps 1 to 4 of Section 3) is formalized in the same way (`LegCirc3`): the oracle, the Fourier gate over F^n, the direction gate and the transform over the line parameter are isometries (`oracleFlagGateG_nrm`, `fourierGateN_nrm`, `dirGate_nrm`), the amplitude of the final state is the exact Fourier formula (`state4_apply`, `fcoef_eq`), the peak lemma holds for the circuit (`circuit_peak`), and its measurement distribution equals the model `LegModel.runProb` (`circuit_runProb`). Non-vacuity: `circuit_content`, `fourierGateN_fails_without_primitive`.
 
+With the two normals and the offset drawn independently and uniformly, the probability that the choice is not generic (dependent normals, Q*(ν) = 0, or D_H = 0 on one of the four phase-1 hyperplanes) is at most 17/q, and the failure probability of Theorem 3 for odd n over the random choice is at most δ + (14M + 17)/q for q ≥ 62 (`LegGen.pr_not_generic`, `theorem3_odd_random`; non-vacuity `pr_not_generic_content`, `theorem3_odd_random_content`, `pr_not_generic_fails_n2`).
+
 The circuit of Theorem 3 for odd n (`LegCirc4`) restricts the query to an affine hyperplane: `hEmbed` is the embedding F^(n-1) → F^n (injective, `hEmbed_injective`), the restricted query state is the push-forward of the even-n state of the restricted quadratic form (`state1_transfer`, `queryH_eq_push`), its norm is 1, and its measurement distribution equals the model of `LegOdd` (`hyperplane_runProb`, `hyperplane_circuit`), under the conditions Q*(ν) ≠ 0 and D_H ≠ 0 of Section 3. Non-vacuity: `hyperplane_content` (an instance over F_5 with n = 3), `embed_fails_without_rank`, `restricted_singular_instance`.
+
+In Lean, Theorem 2 bounds the number of coset states and of rounds by 2^{O(√log p)} for p ≥ 17; the time and space of the decoder of the dihedral algorithm are not part of the Lean statement (the hypothesis `LegG.KuperbergAt` bounds the number N of coset states), and the inputs `Q1` and `θ` of `LegMain.theorem2` are parameters of the success analysis.
 
 **Assuming:** the Weil bound for the quadratic character ([17, Theorem 5.41]) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
 
-**Not formalized.** For Theorem 3 with n odd, the probability that the random normals and offsets are generic (the theorem holds for every generic choice); the running time of the classical post-processing; the simulations of Section 4 are numerical checks.
+**Not formalized.** The time and space of the decoder of the dihedral algorithm (Theorem 2), the running time of the classical post-processing; the simulations of Section 4 are numerical checks.
 
 ## References
 

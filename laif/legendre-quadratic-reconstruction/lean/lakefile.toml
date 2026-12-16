@@ -44,3 +44,6 @@ name = "LegCirc3"
 
 [[lean_lib]]
 name = "LegCirc4"
+
+[[lean_lib]]
+name = "LegGen"
