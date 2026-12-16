@@ -154,3 +154,11 @@ name = "U11T7_Axioms"
 
 [[lean_lib]]
 name = "U11T7_CRT"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Units"
+globs = ["Units.+"]
