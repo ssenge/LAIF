@@ -41,3 +41,11 @@ name = "CollListCor"
 
 [[lean_lib]]
 name = "CollListCorAxioms"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Units"
+globs = ["Units.+"]
