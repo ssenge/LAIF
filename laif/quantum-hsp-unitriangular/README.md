@@ -71,6 +71,9 @@ So the right ratio is the unique marked item among the p − 1 candidates, and a
 - `unitriangular_hsp`: Theorem 1, for p ≥ 5 prime, every oracle f and every hidden subgroup H of U₄(F_p): the output equals H with probability at least 2/3 and the expected cost is at most (2C + 3) c₀ √p (log p)^k.
 - Non-vacuity: `unitriangular_hsp_content` gives, for p = 5, explicit procedures that satisfy `HSPReduction`, `HSP_FpmZp`, `HSP_Heisenberg` and `BBHT_unknown` (a table look-up of cost 5⁶ and an exact amplifier), a cyclic instance whose marked direction is 3 (slope 2 returns only the identity), and shows that an incorrect reduction returning the trivial subgroup fails on it. `marked_content` and `hsp_total_cost_content` show that the marking and the cost bound can fail without their hypotheses.
 
+
+`lean/Units/` (standard axioms only, `lean/axioms.txt`) holds the supporting steps of the Lean statement over `ZMod p`: `T04_Codec` (binary encoding of the group elements of U₄(p): decoding returns the element, the encoding is injective, the limb is the coordinate, and the bit oracle of a function agrees with it on encodings), and `T09_a_VerifyLogic` (the acceptance test on generators: membership in ⟨h₁⟩ is the linear test b₁ = z = c₂ = 0 with the (b₂, c₁, a) proportionality, `accept_sound`, `verify_sound`, `verify_complete`). Definitions of the oracle model used by these modules are in `lean/Targets/`.
+
 ## 5. Script
 
 `sim/reduction_check.py` checks by brute force, for p = 5 and p = 7, all of the following:
