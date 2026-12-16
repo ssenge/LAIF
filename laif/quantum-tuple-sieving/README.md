@@ -11,7 +11,7 @@ Here the method of [1] is carried to k − 1 nested levels, one random product c
 1. 4-tuple sieving runs in time 2^{0.304495d + o(d)} with the minimal 4-tuple memory 2^{0.172369d + o(d)}. This concerns k = 4; with larger k, less time is possible at this memory (part 2 and [2, Table 2]).
 2. For every memory exponent m in [0.1625, 0.1887), k-tuple sieving with some k ∈ {4, 5, 6} runs in time 2^{t(m)d + o(d)}, where t(m) is the entry of the table of Section 3 at the largest listed memory not above m. In particular t(m) < 0.2989 on this range.
 
-Status: Claim (heuristic). The cost formula is evaluated and optimized by script, and the script reproduces the exponent 0.284551 of [1]; its derivation is the written argument of Sections 1 and 2. Given the cost formula as a hypothesis, the exponents of Theorem 1 and the comparison with the previous best are checked in Lean (Section 6).
+Status: Claim (heuristic). The cost formula is evaluated and optimized by script, and the script reproduces the exponent 0.284551 of [1]; its derivation is the written argument of Sections 1 and 2. The exponents of Theorem 1 and the comparison with the previous best are checked in Lean, with the cost formula derived in a cost model from the cited primitives and the random-vectors heuristic (Section 6).
 
 ## Before and after
 
@@ -72,7 +72,7 @@ Run each with `python <script>` in `sim/` (SciPy needed).
 - The argument of [1, Lemma 3.16] is carried to more levels, where the expected number of good vectors in a bucket per prefix is at most one; only upper bounds on these counts enter.
 - Memory is classical memory readable in superposition, with unit cost per access, as for all the exponents compared here. With an access cost that grows with the list size, the exponents change, see [4, Section 3.4].
 - The exponents of the table come from numerical optimization and are not claimed optimal.
-- Lean covers the arithmetic of Theorem 1 from the cost formula (see Section 6). The derivation of the cost formula from the algorithm (the nested search with one product code per level, Sections 1 and 2) is the written argument and is not formalized.
+- Lean covers the arithmetic of Theorem 1 and the derivation of the cost formula from the nested search in an abstract cost model, with the cited primitives and the random-vectors heuristic of [1] as named hypotheses (see Section 6).
 
 ## 6. Lean
 
@@ -84,7 +84,9 @@ Run each with `python <script>` in `sim/` (SciPy needed).
 - `TupMain`: `theorem1_part1` (memory exponent 0.172369 ± 10⁻⁶ and time 0.3045), `theorem1_part2` and `theorem1_part2_table` (for every m in [0.1625, 0.1887) there are k in {4, 5, 6} and a time t < 0.2989 with `Ach k m t`, with the table entry up to the six-decimal tolerance), `compare_part1`, `table_lt_prev` (the comparison with the previous best: 0.3045 < 0.3178 and every table entry below 0.2989).
 - Non-vacuity: `NestedSearchCost_content`, `theorems_instance`, `theorem1_part1_needs_hypothesis`, `theorem1_part2_needs_hypothesis`, `time4_bad_gt` (another 4-tuple configuration exceeds the bound).
 
-**Assuming:** `NestedSearchCost`, the cost formula for the nested search. The derivation of this formula from the algorithm is a Claim.
+- `TupE`: the derivation of the cost formula. The nested search is a program (`sieveProg`: repetitions of the table build and a two-oracle search whose check is completed by nested searches) in a cost model (a search over 2^{Nd} candidates with 2^{Sd} marked elements costs 2^{((N+S)/2 + c)d}, sequential parts cost the maximum, repetitions add). `nestedSearchCost_derived` proves `NestedSearchCost` for the model, and `theorem1_part1_derived`, `theorem1_part2_derived` are the theorems of `TupMain` with no hypothesis on the cost formula; `stdModel_hyp`, `part1_std`, `part2_std` give the standard model. Non-vacuity: `nestedSearchCost_fails_without_grover`, `part1_fails_without_grover`, `achMono`.
+
+**Assuming:** the cost formula holds in the model of `TupE` under four named hypotheses: `GroverRule` (amplitude amplification and the two-oracle search of [1, Sec. 2.3.3]), `CapVolume` ([1, Lemma 2.7]), `WedgeVolume` ([1, Lemma 2.8]) and `RandomLike` (the heuristic of [1, Sec. 4] that the list vectors behave like random vectors). The sieve of Theorem 1 is heuristic in this sense, as in [1]. `TupMain` states the theorems for an abstract `NestedSearchCost`, and `TupE` instantiates it.
 
 ## References
 
