@@ -29,3 +29,15 @@ name = "CollListG"
 
 [[lean_lib]]
 name = "CollListGAxioms"
+
+[[lean_lib]]
+name = "CollListCorProb"
+
+[[lean_lib]]
+name = "CollListCorUp"
+
+[[lean_lib]]
+name = "CollListCor"
+
+[[lean_lib]]
+name = "CollListCorAxioms"

@@ -1,0 +1,30 @@
+import CollListCor
+
+#print axioms CollListProb.card_moves
+#print axioms CollListProb.ev_XX
+#print axioms CollListProb.ev_Zn
+#print axioms CollListProb.ev_Zn_sq
+#print axioms CollListProb.Vr_le
+#print axioms CollListProb.pr_markov
+#print axioms CollListProb.pr_two
+#print axioms CollListProb.pr_one
+#print axioms CollListProb.pr_cheb_low
+#print axioms CollListProb.pr_cheb_high
+#print axioms CollListProb.pr_Tr_le
+#print axioms CollListProb.ev_prod3
+#print axioms CollListProb.pr_three
+#print axioms CollListProb.good_prob
+#print axioms CollListMain.cor2_listing_cost
+#print axioms CollListMain.cor2_listing_cost_content
+#print axioms CollListMain.cor2_stage_sum_needs_range
+#print axioms CollListMain.mu_range
+#print axioms CollListMain.loss_le
+#print axioms CollListMain.classes_eq
+#print axioms CollListMain.Good_promise
+#print axioms CollListMain.Good_found
+#print axioms CollListMain.cor2_lower_alg
+#print axioms CollListMain.exists_good
+#print axioms CollListMain.fullClass_LZ
+#print axioms CollListMain.cor2_lower_alg_content
+#print axioms CollListMain.cor2_lower_alg_needs_LZ
+#print axioms CollListMain.cor2_lower_alg_needs_listing
