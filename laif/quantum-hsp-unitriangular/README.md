@@ -85,7 +85,7 @@ So the right ratio is the unique marked item among the p − 1 candidates, and a
 
 - The algorithm is not polynomial in log p. A polynomial-time algorithm would have to find the ratio r, the image of H in U₄/K ≅ F_p², directly. That is the question of producing coset states of HK, and it remains open.
 - The run on F_(1,1) uses [2, Theorem 6] with m = 4. There Z_p acts on K by one Jordan block of size 3 and one of size 1, so F_(1,1) has class 3, while F_(1,0) and F_(0,1) have class 2.
-- Not formalized: the reduction of [1], the algorithms of [2] and [5] and amplitude amplification [4] themselves; they enter as the named hypotheses above. The cost model is an abstract expectation with a cost bound, not a circuit model.
+- Not formalized: the reduction of [1], the algorithms of [2] and [5] and amplitude amplification [4] themselves; they enter as the named hypotheses above. The cost model is an abstract expectation with a cost bound, not a circuit model. The Lean bound is on the expected number of queries and further gates for one prime p, with constants that are uniform in p exactly when the constants of the named hypotheses are; the cost is not tied to queries and gates separately in the model. The failure of the bound without the hypothesis `hE` is not shown by `hsp_total_cost_content`.
 
 ## References
 
