@@ -52,6 +52,8 @@ The module `lean/PolyFactorMain.lean` (library `PolyFactorMain`) proves the corr
 - Non-vacuity: `hyps_hold` (the cost hypotheses hold for concrete cost functions), `validLevel_exists` (a valid level exists), `cost_bound_nontrivial` (n^{5/4} < n^{4/3} for n > 1).
 
 - Modules `U05T1_Depth`, `U05T1_Cost`, `U05T1_Main`, `U05T1_Content` (`theorem1_tree`, `sum_degs_eq`): the recursion tree of the distinct-degree stage. A node carries the order of a power of the Frobenius map and the list of irreducible degrees; a child either keeps s and drops every prime exponent of the order, or at least doubles s. The depth is at most 2 log₂ n and the levels are valid levels (`PolyFactor.ValidLevel`). Each node costs order finding, the factorization of the order and one gcd per prime divisor of the order plus two, at most ℓ prime divisors. For every well-formed tree whose root lists the degrees of the rest h, the total cost (squarefree stage, extraction, the recursion, the equal-degree stage) is at most λ(n) · n^{1+γ/(1+γ)} · B with B polylogarithmic, under the named cost hypotheses `GcdBound`, `SquarefreeBound`, `EqualDegreeBound`. Non-vacuity: a concrete well-formed tree, a chain violating the step condition that is deeper than the bound, and a cost exceeding the bound once the gcd hypothesis is dropped. The step relation is part of the well-formedness predicate and is not derived from an executable model of the algorithm; the case with no factor above t is the extraction cost alone.
+- `lean/Units/T02_Cost_depth_constant` (the total cost with a depth constant) and `lean/Units/T03_Ell_real` (the number of bits ℓ for order finding as in Section 2).
+
 
 ## Scope
 

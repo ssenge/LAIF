@@ -39,3 +39,11 @@ name = "U05T1_Depth"
 
 [[lean_lib]]
 name = "U05T1_Main"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Units"
+globs = ["Units.+"]
