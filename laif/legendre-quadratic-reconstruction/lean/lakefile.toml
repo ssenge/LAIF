@@ -68,3 +68,36 @@ name = "LegH"
 
 [[lean_lib]]
 name = "LegHAxioms"
+
+[[lean_lib]]
+name = "U08T1_Axioms"
+
+[[lean_lib]]
+name = "U08T1_Cost"
+
+[[lean_lib]]
+name = "U08T2_Axioms"
+
+[[lean_lib]]
+name = "U08T2_Content"
+
+[[lean_lib]]
+name = "U08T2_Main"
+
+[[lean_lib]]
+name = "U08T2_Space"
+
+[[lean_lib]]
+name = "U08T2_Wrong"
+
+[[lean_lib]]
+name = "U08T3_Axioms"
+
+[[lean_lib]]
+name = "U08T3_Content"
+
+[[lean_lib]]
+name = "U08T3_Even"
+
+[[lean_lib]]
+name = "U08T3_Odd"
