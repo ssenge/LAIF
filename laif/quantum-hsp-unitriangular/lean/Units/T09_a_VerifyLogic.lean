@@ -13,7 +13,7 @@ and six candidate generators `gs` of a subgroup of the line `F_(1,1)`, define
 (ii) Soundness: acceptance implies `Marked T ⟨h₁⟩ r`. (iii) Completeness: if the generators generate
 `hiddenAt T r` and `Marked T ⟨h₁⟩ r` then some generator is accepted.
 Proof: README Section 3 (one query `f(x) = f(e)` verifies an element outside the known part),
-Lean `accept_sound`, `accept_complete`.
+Lean `verify_sound`, `verify_complete`.
 -/
 
 namespace Targets

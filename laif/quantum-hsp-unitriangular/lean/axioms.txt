@@ -36,3 +36,6 @@
 'Targets.accept_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Targets.accept_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Targets.not_marked_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Targets.prep_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Targets.prep_normalized_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Targets.fails_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
