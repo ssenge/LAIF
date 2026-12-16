@@ -15,3 +15,5 @@
 'ShorC.cor2_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShorC.cor3_shor_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ShorC.cor3_regev_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorD.cor4_network_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShorD.cor4_content' depends on axioms: [propext, Classical.choice, Quot.sound]
