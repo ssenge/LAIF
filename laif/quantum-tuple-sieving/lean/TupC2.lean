@@ -3,7 +3,7 @@ import TupA
 /-!
 # table rows 8 to 13 (k = 3, 4), exponents of the nested k-tuple search
 
-Statement review block (the statements to be checked are `RowClaim`, `row08` to `row13`, `NestedSearchCost`).
+Main statements: `RowClaim`, `row08` to `row13`, `NestedSearchCost`.
 
 
 Hypothesis (result of another paper, taken as argument, never an axiom):

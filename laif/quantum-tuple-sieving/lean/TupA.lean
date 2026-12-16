@@ -4,7 +4,7 @@ import Mathlib
 Sources. [1] = Engelberts, Chen, Gilani, van Hoof, Jeffery, de Wolf, arXiv:2510.08473 (Lemmas 2.7, 2.8, Section 2.3.3,
 Section 3.3, Section 4, eq. (4), Theorem 3.1). README of the README, sections 1 and 2.
 
-STATEMENTS:
+Statements:
 * `capExp`, `wedgeExp` : exponents (log2 / d) of the cap p(a) and the wedge W(a,b|t) of [1, Lemmas 2.7, 2.8].
 * `timeExp k m ts as` : the cost formula of README Section 2 for general k, with the recursion `ccR` for c_i.
 * `NestedSearchCost alg` : hypothesis (def : Prop), cost of the nested two-oracle search of [1, Sec 2.3.3, 3.3, 4]
