@@ -28,3 +28,9 @@ name = "TupE"
 
 [[lean_lib]]
 name = "TupAxioms"
+
+[[lean_lib]]
+name = "TupMin"
+
+[[lean_lib]]
+name = "TupMinAxioms"
