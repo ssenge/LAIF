@@ -61,3 +61,11 @@ name = "U09T2_Regime"
 
 [[lean_lib]]
 name = "U09T2_Rows"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Units"
+globs = ["Units.+"]
