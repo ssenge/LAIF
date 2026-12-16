@@ -189,7 +189,7 @@ transform with `O(n log n)` gates. -/
 def ShorCircuitCost (Rc G : ℝ → ℝ) : Prop :=
   ∃ c : ℝ, 0 ≤ c ∧ ∀ x ≥ 1, G x ≤ c * (x * Rc x + x * Real.log x)
 
-/-- Hypothesis (Regev [3, equation (6)] with the multiplication cost `M` inserted, as in the proof of
+/-- Hypothesis ([3, equation (6)] with the multiplication cost `M` inserted, as in the proof of
 Corollary 3): with `d = n^(1/2)` and `log D = Θ(n^(1/2))`, the circuit size per run is
 `O(log D (d log^3 d + d log log D + n log n) + d poly(log d))`, where the term `n log n` is the cost `M n`
 of the multiplications of `n`-bit numbers and `d log^3 d` comes from the recursion
@@ -228,7 +228,7 @@ theorem cor3_arith_shor {e : ℝ} (he : 0 ≤ e) {Rc G : ℝ → ℝ}
     rw [Real.rpow_two]; nlinarith
   exact ((h1.add h2).const_mul hc).mono 1 hG
 
-/-- Corollary 3, Regev's circuit [3]: `n^(3/2) (log n)^(e+o(1))` gates per run. -/
+/-- Corollary 3, the circuit of [3]: `n^(3/2) (log n)^(e+o(1))` gates per run. -/
 theorem cor3_arith_regev {e : ℝ} (he : 0 ≤ e) {M G : ℝ → ℝ}
     (hM : Thm1Cost e M) (h : RegevCircuitCost M G) : Bnd (3 / 2) e G := by
   obtain ⟨c, hc, k, hG⟩ := h

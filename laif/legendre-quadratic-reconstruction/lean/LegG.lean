@@ -5,7 +5,7 @@ import LegendreRecon.Shift
 # Theorem 2 components (injectivity, coset states, assembly)
 
 Statements:
-* `WeilBound : Prop`   Weil/Schmidt bound for the quadratic character (hypothesis, not proved).
+* `WeilBound : Prop`   Weil bound for the quadratic character (hypothesis, not proved).
 * `KuperbergDHSP : Prop`   Kuperberg's dihedral hidden subgroup algorithm (hypothesis, not proved);
   `KuperbergAt C p` is its statement for one prime.
 * C1 `reflect_eq_shift`, `valueMap_eq_f`.
@@ -29,8 +29,8 @@ open scoped Matrix ComplexOrder
 namespace LegG
 
 open scoped Classical in
-/-- Weil bound for the quadratic character (Weil 1948; Schmidt, "Equations over finite fields", Thm. 2C;
-Lidl-Niederreiter, "Finite Fields", Thm. 5.41 with `d = 2`): if `p` is an odd prime, `f` is a monic
+/-- Weil bound for the quadratic character (Weil bound, [17, Thm. 5.41];
+with `d = 2`): if `p` is an odd prime, `f` is a monic
 polynomial over `F_p` with exactly `m` distinct roots in the algebraic closure and `f` is not of the form
 `c * g^2`, then `|∑_a χ(f(a))| ≤ (m - 1) √p`, `χ` the quadratic character. -/
 def WeilBound : Prop :=
@@ -456,15 +456,15 @@ noncomputable def dihedralSuccess {p N : ℕ} [NeZero p] (D : Decoder p N) (t : 
   (1 / (p : ℝ) ^ N) * ∑ k : Fin N → ZMod p,
     (star (tensorVec t k) ⬝ᵥ (D.M k t *ᵥ tensorVec t k)).re
 
-/-- Kuperberg's property at `p` with constant `C`: there are `N ≤ 2^{C √(log₂ p)}` coset states with
+/-- the dihedral property at `p` with constant `C`: there are `N ≤ 2^{C √(log₂ p)}` coset states with
 independent uniform labels and a measurement (a POVM depending on the labels, with running time
 `T ≤ 2^{C √(log₂ p)}`) which outputs the hidden shift with probability at least `1/2`, for every `t`. -/
 def KuperbergAt (C : ℝ) (p : ℕ) [NeZero p] : Prop :=
   ∃ (N T : ℕ) (D : Decoder p N), (N : ℝ) ≤ (2 : ℝ) ^ (C * Real.sqrt (Real.logb 2 p)) ∧
     (T : ℝ) ≤ (2 : ℝ) ^ (C * Real.sqrt (Real.logb 2 p)) ∧ ∀ t : ZMod p, 1 / 2 ≤ dihedralSuccess D t
 
-/-- Kuperberg's algorithm for the dihedral hidden subgroup problem (Kuperberg, SIAM J. Comput. 35 (2005),
-Thm. 1.1; with `O(log p)` quantum space: Regev, arXiv:quant-ph/0406151): there is `C > 0` such that
+/-- the dihedral hidden subgroup algorithm for the dihedral hidden subgroup problem ([5],
+Thm. 1.1; with `O(log p)` quantum space: [10]): there is `C > 0` such that
 for every prime `p ≥ 3` the property `KuperbergAt C p` holds. -/
 def KuperbergDHSP : Prop :=
   ∃ C : ℝ, 0 < C ∧ ∀ (p : ℕ) [Fact p.Prime], 3 ≤ p → KuperbergAt C p
@@ -712,10 +712,10 @@ lemma cost_poly_le (p : ℕ) (hp : 16 ≤ p) (m : ℕ) (hm : (m : ℝ) ≤ 200 *
     _ ≤ (2 : ℝ) ^ (11 * Real.sqrt L) :=
         Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
 
-/-- **Theorem 2 (cost, assembly).** Assume the Weil bound and Kuperberg's algorithm. Then there is a
+/-- **Theorem 2 (cost, assembly).** Assume the Weil bound and the dihedral hidden subgroup algorithm. Then there is a
 constant `C'` such that for every prime `p ≥ 17`, every `s` and every `D ≠ 0`: with `m ≤ 200 (log p + 1) + 1`
 random offsets the map `f₀` is injective for at least half of the offset tuples; for every injective `f₀`
-the `N` coset-state runs of C3 feed the decoder exactly as in Kuperberg's hypothesis (success `≥ 1/2`);
+the `N` coset-state runs of C3 feed the decoder exactly as in the dihedral hypothesis (success `≥ 1/2`);
 one round (offsets, coset states, decoder, Theorem 1 step of success probability `θ ≥ (1 - 2/p)²/2`) succeeds
 with probability at least `1/16`; and the expected number of oracle calls and running time of the restart
 loop, `E[rounds] · (2 m N + Q₁ + T)`, is at most `2^{C' √(log₂ p)}`. Here `Q₁` is the number of oracle calls

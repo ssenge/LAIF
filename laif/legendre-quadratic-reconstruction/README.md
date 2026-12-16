@@ -63,7 +63,7 @@ Write f(x) = (x + s)² − D with D ≠ 0, and put t = 2s.
 1. **Injective encoding.** Choose m random offsets and set f₀(x) = (χ(f(x + a_i)))_i and f₁(x) = (χ(f(−x − a_i)))_i, each computed with m oracle calls into a value register. Since f(−x − a) = (−x − a + s)² − D = f(x − t + a), f₁(x) = f₀(x − t).
 2. **Injectivity.** For x ≠ y the polynomials u(a) = f(x + a) and v(a) = f(y + a) are distinct monic squarefree quadratics, so uv has degree 4 and is not a constant times a square, and the Weil bound gives |Σ_a χ(u(a)v(a))| ≤ 3√p. The two polynomials share at most one root. Hence χ(u(a)) = χ(v(a)) for at most p/2 + 1.5√p + 1 values of a, a fraction β ≤ 1/2 + 2/√p. A union bound over pairs shows that f₀ fails to be injective for at most p²(βp)^m of the p^m offset tuples, so m = ⌈log(2p²)/log(1/β)⌉ = O(log p) gives an injective f₀ with probability at least 1/2. The bound β < 1 needs p > 16; smaller p are handled by exhaustive search.
 3. **Coset states.** Preparing 2^{−1/2} Σ_{b, x} |b⟩|x⟩|f_b(x)⟩ and measuring the last register gives (|0⟩|x₀⟩ + |1⟩|x₀ + t⟩)/√2 for a uniformly random x₀. The Fourier transform on the second register and a measurement give a uniform label k and the qubit |0⟩ + ψ(kt)|1⟩: the input of the dihedral hidden subgroup problem on D_p.
-4. **Sieve.** Kuperberg's algorithm [5] or his second algorithm [6] (quantum space O(log p)) finds t from 2^{O(√log p)} such states, so s = t/2.
+4. **Sieve.** The algorithm of [5] or the second algorithm of [6] (quantum space O(log p)) finds t from 2^{O(√log p)} such states, so s = t/2.
 5. **Constant term.** Theorem 1 with h(x) = (x + s)² gives D with probability about 1/2. A wrong candidate f' agrees with f on at most a fraction β of the points by the same Weil argument, so O(log p) random tests confirm the answer, and a failure (for example a non-injective f₀) is caught and the algorithm restarts.
 
 Each coset state costs m oracle calls, since the value register is measured rather than uncomputed, so the total cost is 2^{O(√log p)}.
@@ -129,7 +129,7 @@ This takes seven runs of the even algorithm, each with failure probability δ/7.
 
 [`sim/multivar.py`](sim/multivar.py) ([log](sim/multivar.log)) runs the whole algorithm of Theorem 3. Each run's measurement distributions are computed exactly from a state vector built from the oracle table alone. The recovery uses only the measured (k₀, w) and oracle values, and it restarts when a classical check at random points fails. The output f̂ satisfies χ(f̂(x)) = χ(f(x)) at every point in all 48 trials: n = 2 (p = 101, 211), n = 4 (p = 17, 31), n = 3 (p = 31, 61) through hyperplanes, and n = 5 (p = 13). For n = 2 a typical recovery takes 5 runs. At small p the per-sample error 2/p meets about n² unknowns, so more restarts are needed (thousands of runs for n = 5, p = 13).
 
-[`sim/sieve.py`](sim/sieve.py) ([log](sim/sieve.log)) is a label-level simulation of a Kuperberg-type sieve on Z_p followed by iterative phase estimation: combining two coset qubits gives the sum or difference of their labels with probability 1/2 each, independently of t, and only the final measurements depend on t. A random hidden t is recovered in every run for primes near 2¹⁶, 2²⁰, 2²⁴, 2²⁸ and 2³². At these sizes the number of oracle calls (10⁷ to 3·10⁸) is far above the collision baselines (about 10⁷ classical queries at 2³²); the gain is asymptotic.
+[`sim/sieve.py`](sim/sieve.py) ([log](sim/sieve.log)) is a label-level simulation of a dihedral-type sieve on Z_p followed by iterative phase estimation: combining two coset qubits gives the sum or difference of their labels with probability 1/2 each, independently of t, and only the final measurements depend on t. A random hidden t is recovered in every run for primes near 2¹⁶, 2²⁰, 2²⁴, 2²⁸ and 2³². At these sizes the number of oracle calls (10⁷ to 3·10⁸) is far above the collision baselines (about 10⁷ classical queries at 2³²); the gain is asymptotic.
 
 ## 5. Limits
 
@@ -152,7 +152,7 @@ This takes seven runs of the even algorithm, each with failure probability δ/7.
 | Theorem 3 for n even: M ≥ 8d + 16 ln(1/δ) independent runs, d = n + n(n+1)/2, recover (s, ssᵀ − DA⁻¹) and then χ(f̂) = χ(f) on all of Fⁿ with failure probability at most δ + 2M/q, for q ≥ 62 | `LegMain.theorem3_even`, `theorem3_even_explicit`, `theorem3_even_content`, `theorem3_even_fails_without_runs` |
 | Theorem 3 for n odd: the hyperplane reduction, and for every generic choice of the two normals and offsets (independent normals, Q\*(ν) ≠ 0, D_H ≠ 0 on the four phase-1 hyperplanes) failure probability at most δ + 14M/q for q ≥ 62 and M ≥ 8d + 16 ln(7/δ), d = m + m(m+1)/2 with n = m + 1 | `LegE.*`, `LegOdd.*`, `LegMain.theorem3_odd`, `theorem3_odd_content` |
 
-**Assuming:** the Weil bound for the quadratic character (Schmidt, Theorem 2C; Lidl and Niederreiter, Theorem 5.41) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
+**Assuming:** the Weil bound for the quadratic character ([17, Theorem 5.41]) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
 
 **Not formalized.** The quantum circuits themselves (Fourier transforms, coherent root finding, measurement of the rank) and the running time of the classical post-processing; for Theorem 3 with n odd, the probability that the random normals and offsets are generic (the theorem holds for every generic choice); the simulations of Section 4 are numerical checks.
 
@@ -174,6 +174,7 @@ This takes seven runs of the even algorithm, each with failure probability δ/7.
 14. A. M. Childs, L. J. Schulman, U. V. Vazirani. Quantum algorithms for hidden nonlinear structures. FOCS 2007. arXiv:0705.2784.
 15. G. Brassard, P. Høyer, A. Tapp. Quantum cryptanalysis of hash and claw-free functions. LATIN 1998, LNCS 1380, 163-169. arXiv:quant-ph/9705002.
 16. S. Kopparty. Recovering polynomials over finite fields from noisy character values. arXiv:2601.07137, 2026.
+17. R. Lidl, H. Niederreiter. Finite Fields. Encyclopedia of Mathematics and its Applications 20, Cambridge University Press, 2nd edition, 1997.
 
 ## Use of AI
 

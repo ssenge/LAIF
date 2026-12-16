@@ -1,4 +1,4 @@
-"""Label-level simulation of a Kuperberg-type sieve on Z_p, followed by iterative phase estimation.
+"""Label-level simulation of a dihedral-type sieve on Z_p, followed by iterative phase estimation.
 
 Each coset state of the hidden shift f1(x) = f0(x - t), t = 2s, is a qubit |0> + w^{k t}|1> (w = e^{2 pi i/p})
 with a uniform label k (shift_check.py checks this exactly). Combining two qubits by a CNOT and measuring the

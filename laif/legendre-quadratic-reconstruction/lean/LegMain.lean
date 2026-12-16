@@ -14,8 +14,8 @@ Uses `LegF.theorem1`, `LegG.theorem2_cost` (with `LegG.WeilBound`, `LegG.Kuperbe
 
 Statements
   Hypotheses (named, `def ... : Prop`, never axioms), both defined in LegG:
-    `LegG.WeilBound`      Weil/Schmidt bound for the quadratic character (Thm. 2C of Schmidt; Lidl-Niederreiter 5.41).
-    `LegG.KuperbergDHSP`  Kuperberg's dihedral hidden subgroup algorithm (SIAM J. Comput. 35 (2005), Thm. 1.1).
+    `LegG.WeilBound`      Weil bound for the quadratic character (hypothesis, source [17, Thm. 5.41]).
+    `LegG.KuperbergDHSP`  the dihedral hidden subgroup algorithm of [5, Thm. 1.1].
   Theorem 1  `theorem1`        success probability >= (1 - d/q)^2 / d (exact formula sum_j |H_j \ {D}|^2/q^2 in LegF).
   Theorem 2  `theorem2`        cost 2^{C' sqrt(log2 p)} assuming WeilBound and KuperbergDHSP.
   Theorem 3  `theorem3_even`   n even: M independent runs of the exact one-run distribution (LegModel.runProb:
@@ -64,7 +64,7 @@ theorem theorem1_content :
 /-! ### Theorem 2 -/
 
 /-- **Theorem 2 (all squarefree monic quadratics over `F_p`), assuming `WeilBound` and `KuperbergDHSP`.**
-The cost of the restart loop (offsets, coset states, Kuperberg decoder, Theorem 1 step with candidate test)
+The cost of the restart loop (offsets, coset states, dihedral decoder, Theorem 1 step with candidate test)
 is at most `2^{C' √(log₂ p)}`, with injectivity of `f₀` for all but a `1/2` fraction of offset tuples, uniform
 labels (exactly), and success probability `≥ 1/16` per round. See `LegG.theorem2_cost`. -/
 theorem theorem2 (hW : LegG.WeilBound) (hK : LegG.KuperbergDHSP) (C1 : ℝ) :
