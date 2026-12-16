@@ -55,3 +55,9 @@ name = "MultiFactorSBContent"
 
 [[lean_lib]]
 name = "MultiFactorShortBasis"
+
+[[lean_lib]]
+name = "MultiFactorFix1"
+
+[[lean_lib]]
+name = "MultiFactorFix2"
