@@ -29,3 +29,6 @@ name = "HctrD3"
 
 [[lean_lib]]
 name = "HctrE"
+
+[[lean_lib]]
+name = "HctrF"
