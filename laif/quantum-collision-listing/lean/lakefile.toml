@@ -49,3 +49,63 @@ globs = ["Targets", "Targets.+"]
 [[lean_lib]]
 name = "Units"
 globs = ["Units.+"]
+
+[[lean_lib]]
+name = "U02C2_Arith"
+
+[[lean_lib]]
+name = "U02C2_Axioms"
+
+[[lean_lib]]
+name = "U02C2_Content"
+
+[[lean_lib]]
+name = "U02C2_Cor2"
+
+[[lean_lib]]
+name = "U02C2_Count"
+
+[[lean_lib]]
+name = "U02C2_Good"
+
+[[lean_lib]]
+name = "U02C2_Lower"
+
+[[lean_lib]]
+name = "U02C2_Model"
+
+[[lean_lib]]
+name = "U02C2_Prob"
+
+[[lean_lib]]
+name = "U02C2_Small"
+
+[[lean_lib]]
+name = "U02C2_Stats"
+
+[[lean_lib]]
+name = "U02L3_Axioms"
+
+[[lean_lib]]
+name = "U02L3_Estimates"
+
+[[lean_lib]]
+name = "U02T1_AlgB"
+
+[[lean_lib]]
+name = "U02T1_Alt"
+
+[[lean_lib]]
+name = "U02T1_Axioms"
+
+[[lean_lib]]
+name = "U02T1_Findall"
+
+[[lean_lib]]
+name = "U02T1_Lemma5"
+
+[[lean_lib]]
+name = "U02T1_NonDom"
+
+[[lean_lib]]
+name = "U02T1_Theorem1"
