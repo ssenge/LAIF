@@ -160,11 +160,11 @@ With the two normals and the offset drawn independently and uniformly, the proba
 
 The circuit of Theorem 3 for odd n (`LegCirc4`) restricts the query to an affine hyperplane: `hEmbed` is the embedding F^(n-1) → F^n (injective, `hEmbed_injective`), the restricted query state is the push-forward of the even-n state of the restricted quadratic form (`state1_transfer`, `queryH_eq_push`), its norm is 1, and its measurement distribution equals the model of `LegOdd` (`hyperplane_runProb`, `hyperplane_circuit`), under the conditions Q*(ν) ≠ 0 and D_H ≠ 0 of Section 3. Non-vacuity: `hyperplane_content` (an instance over F_5 with n = 3), `embed_fails_without_rank`, `restricted_singular_instance`.
 
-In Lean, Theorem 2 bounds the number of coset states and of rounds by 2^{O(√log p)} for p ≥ 17; the time and space of the decoder of the dihedral algorithm are not part of the Lean statement (the hypothesis `LegG.KuperbergAt` bounds the number N of coset states), and the inputs `Q1` and `θ` of `LegMain.theorem2` are parameters of the success analysis.
+In Lean, `LegMain.theorem2` bounds the number of coset states and of rounds by 2^{O(√log p)} for p ≥ 17; `LegFix.theorem2_cost_model` adds an abstract cost model for the decoder (`CostModel`, `KuperbergCostDHSP`) so that the cost T of the decoder is part of the statement, with non-vacuity `kuperbergCostAt_two`, `kuperbergCostAt_three`, `kuperbergCostAt_empty_fails`, `theorem2_instance_17`. The inputs `Q1` and `θ` of `LegMain.theorem2` are parameters of the success analysis. `LegFix.theorem3_even_content_nontrivial` and `theorem3_odd_content_nontrivial` give instances (q = 241 and q = 8419) where the failure bound is below 1.
 
 **Assuming:** the Weil bound for the quadratic character ([17, Theorem 5.41]) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
 
-**Not formalized.** The time and space of the decoder of the dihedral algorithm (Theorem 2), the running time of the classical post-processing; the simulations of Section 4 are numerical checks.
+**Not formalized.** The cost model of the decoder is a parameter (how a machine realizes it is not modelled), the running time of the classical post-processing; the simulations of Section 4 are numerical checks.
 
 ## References
 

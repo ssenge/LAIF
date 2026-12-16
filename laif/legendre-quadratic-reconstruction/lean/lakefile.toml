@@ -47,3 +47,6 @@ name = "LegCirc4"
 
 [[lean_lib]]
 name = "LegGen"
+
+[[lean_lib]]
+name = "LegFix"
