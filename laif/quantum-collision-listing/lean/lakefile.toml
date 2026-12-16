@@ -23,3 +23,9 @@ name = "CollListFixAxioms"
 
 [[lean_lib]]
 name = "CollListFixNA"
+
+[[lean_lib]]
+name = "CollListG"
+
+[[lean_lib]]
+name = "CollListGAxioms"
