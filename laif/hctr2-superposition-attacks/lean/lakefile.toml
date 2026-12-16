@@ -89,3 +89,11 @@ name = "U07T2_Content"
 
 [[lean_lib]]
 name = "U07T2_Partial"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Units"
+globs = ["Units.+"]
