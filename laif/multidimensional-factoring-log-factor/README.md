@@ -63,7 +63,7 @@ n=65536: product cost old/new divided by log2 d = 45.7
 
 - `GRH_Dirichlet`: no zeros of L(s, χ) with Re s > 1/2 for every non-principal Dirichlet character χ (the hypothesis of [5]).
 - `CharSumBound`: the bound |Σ_{p ≤ X} ψ(p)| ≤ A π(X) X^{−1/2} log³(NX) for non-principal ψ modulo N whose L-function has no zero with Re s > 1/2 [1, Prop. 3.9].
-- `ShortBasisFromMoments`: [1, Thm 3.18] in the form used above: if the second-moment bound of Lemma 1 holds for the distribution of b, then the lattice L has a basis of norm at most e^{42(d+r)} with probability 1 − O(d^{−d}).
+- `ShortBasisFromMoments`: [1, Thm 3.18] in the form used above: if the second-moment bound of Lemma 1 holds for the distribution of b, then the lattice L has a basis of norm at most e^{42(d+r)} with probability 1 − O(d^{−d}). It is proved from the cited lemmas of [1] by `shortBasisFromMoments_of_cited`, so that `theorem1` can be applied with the five hypotheses `Lemma34`, `Lemma37`, `Lemma38`, `Lemma316` and `Lemma317` ([1, Lemmas 3.4, 3.7, 3.8, 3.16, 3.17], stated for all tuples of units modulo N) in place of `ShortBasisFromMoments`. The original statements of [1, Prop. 3.14] and [1, Thm 3.18] are `Prop314` and `Thm318` in `MultiFactorSBHyp`.
 - `ProductCostBound` ([1, Lemma 4.1]) and `CircuitCostBound` ([3, Lemma 5] with [1, Lemma 4.2]): the operation count of the product of d numbers of m bits and the gate and qubit counts of the circuit.
 
 What is proved:
@@ -72,9 +72,10 @@ What is proved:
 - `pi_lower`: π(⌊e^{21d}⌋) ≥ 4d², and `sampling_step`: for d ≥ 1680 and N ≤ e^{d²}, the probability that d⁴ uniform integers up to ⌊e^{21d}⌋ contain fewer than d primes not dividing N is at most 1/N. `bits_le`: these primes have at most 31d bits.
 - `cost_arithmetic`, `cost_theorem`: with d = ⌈√n⌉ and m ≤ 31d, m d log d log(md) ≤ 2000 n log² n, and the circuit has O(n^{3/2} log² n) gates and O(n log² n) qubits.
 - `theorem1`: the four statements together (random primes give a short basis with probability 1 − O(d^{−d}); the sampling step; the bit length; the cost).
+- `MultiFactorShortBasis`, `MultiFactorSB*`: the derivation of `ShortBasisFromMoments` from the cited lemmas of [1] (the second-moment step, the L2 triangle inequality and Chebyshev's inequality, the choice of the two box sizes H₀ and H₁ and the norm bound e^{42(d+r)}). Non-vacuity: `shortBasis_instance`, `no_short_basis`, `shortBasis_needs_moments`.
 - Non-vacuity: `cost_arithmetic_content`, `char_bound_arith_content`, `union_arith_content`, `lemma1_content` and `theorem1_content` (the two cost hypotheses hold for T = m d log d log(md) and the matching G and Q).
 
-**Assuming:** the hypotheses above. **Not formalized:** the explicit formula behind [1, Prop. 3.9], the proof of [1, Thm 3.18], and the circuits of [3, 4]; the Lean statement counts gates and qubits through `CircuitCostBound`, not through a circuit model.
+**Assuming:** the hypotheses above. **Not formalized:** the explicit formula behind [1, Prop. 3.9], the proofs of the cited lemmas of [1], and the circuits of [3, 4]; the Lean statement counts gates and qubits through `CircuitCostBound`, not through a circuit model.
 
 ## Use of AI
 

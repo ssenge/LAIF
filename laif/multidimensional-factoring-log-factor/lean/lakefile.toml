@@ -25,3 +25,33 @@ name = "MultiFactorTheorem1"
 
 [[lean_lib]]
 name = "MultiFactorAudit"
+
+[[lean_lib]]
+name = "MultiFactorSBDefs"
+
+[[lean_lib]]
+name = "MultiFactorSBChar"
+
+[[lean_lib]]
+name = "MultiFactorSBCount"
+
+[[lean_lib]]
+name = "MultiFactorSBGeom"
+
+[[lean_lib]]
+name = "MultiFactorSBHyp"
+
+[[lean_lib]]
+name = "MultiFactorSBNum"
+
+[[lean_lib]]
+name = "MultiFactorSBProb"
+
+[[lean_lib]]
+name = "MultiFactorSBStep"
+
+[[lean_lib]]
+name = "MultiFactorSBContent"
+
+[[lean_lib]]
+name = "MultiFactorShortBasis"

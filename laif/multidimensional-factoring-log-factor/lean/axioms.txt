@@ -16,3 +16,7 @@
 'MultiFactor.second_moment_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiFactor.lemma1_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MultiFactor.theorem1_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFactor.shortBasisFromMoments_of_cited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFactor.shortBasis_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFactor.no_short_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MultiFactor.shortBasis_needs_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
