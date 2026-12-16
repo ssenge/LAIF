@@ -1,5 +1,4 @@
-name = "MlweConstants"
-defaultTargets = ["MlweConstants"]
+name = "module_lwe_search_svp"
 
 [[require]]
 name = "mathlib"
@@ -8,3 +7,15 @@ rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 
 [[lean_lib]]
 name = "MlweConstants"
+
+[[lean_lib]]
+name = "MlweA"
+
+[[lean_lib]]
+name = "MlweB"
+
+[[lean_lib]]
+name = "MlweC"
+
+[[lean_lib]]
+name = "MlweD"

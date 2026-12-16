@@ -154,7 +154,7 @@ in time and with a number of copies of the advice polynomial in m, k, q, c, p, 1
 
 ## Lean
 
-The library `MlweConstants` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) uses only the axioms propext, Classical.choice and Quot.sound (`lean/axioms.txt`).
+The libraries `MlweConstants`, `MlweA`, `MlweB`, `MlweC` and `MlweD` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) use only the axioms propext, Classical.choice and Quot.sound (`lean/axioms.txt`).
 
 - Lemma 2:
   - `l_bounds` gives `1/2 ≤ lα ≤ 1`, so `kappa0_ge` gives `κ_0 ≥ e^{−π}`.
@@ -187,7 +187,15 @@ The library `MlweConstants` in `lean/` (Lean v4.36.0-rc1, Mathlib d875a8de) uses
   - `decode_5a_example`, `decision_example` and `hyps_satisfiable` give instances of the hypotheses of the main lemmas.
   - `centre_example` shows that truncating first and then negating gives a different cell.
 
-**Not formalized:** Theorem 1, Lemmas 2 and 3, Corollary 4, Theorem 5, Corollary 6, Lemma 8 and Theorem 7 are Claims. Lean checks the constants and inequalities listed above. The probabilistic and lattice statements are not checked in Lean: the inequalities of Hoeffding and Pinsker, the Gaussian divergence, the module structure, the steps taken from [1], and step 5(e). Theorems 1, 5 and 7 and Corollaries 4 and 6 inherit all hypotheses and bounds of [1, Theorem C] and [1, Section 10], and Theorem 5 those of Lemmas 22, 23 and 25 of [cyclotomic-conductors-module-lattices](../cyclotomic-conductors-module-lattices/).
+Modules `MlweA`, `MlweB`, `MlweC`, `MlweD` (library names as in `lean/lakefile.toml`) add the following. The lattice and quantum content of [1] is not modelled: a reduction is an abstract predicate `Red c P F` ("a quantum algorithm reduces approximate search SVP within the factor F to a solver with parameters P over the conductor c"), and the steps of the proofs that are not arithmetic or probabilistic enter as named hypotheses, each a `def ... : Prop`.
+
+- `MlweA` (Lemmas 2 and 3): `lemma2a`, `lemma2b`, `lemma2b_uniform` (the test T_W accepts with probability at least 0.9δ at rates in B_α and at most δ/10 when one rate is at least α(2N)^{1/2}), with `hoeffding_upper`, `hoeffding_lower`, `gauss_cos_sin`, `shift_bound`, `integral_cosAvg`; `lemma3a_secret`, `lemma3a_uniform_secret`, `lemma3a_uniform_samples` (the rotated test has the same acceptance probabilities), `lemma3b_block`, `eigenblocks_orthogonal`, `orth_invariant`, `gaussModel_law`, `gaussModel_indep` (the slot structure of Lemma 3(b)).
+- `MlweB` (steps 1 to 8 of Theorem 1): `theorem1_iteration`: under `LWEToGaussian` (the one-round statement of [1, Proposition 22.2]) and αq ≥ C n^{1/2} κ with C ≥ 4C₁, the iteration reaches every target radius, the radii decay by a factor √2 per round, `rounds_bound` gives the number of rounds, and the final vectors have norm at most 2C₁nκρ/α (`final_norm`).
+- `MlweC` (Corollaries 4 and 6, Theorem 5): `thm5a_of_core`, `thm5b_of_a`, `cor6_of_core` derive Theorem 5(a), Theorem 5(b) and Corollary 6, with their constants and the parameter conditions (`Basic`, `Cond`, `RoundOK`, `kappa`), from the hypotheses `IterCore` (steps 1 to 7 of the proof of Theorem 5(a)), `Lemma25Transfer` (Theorem 5(b), from the module lattice of rank 4d) and `SphereRescale` (Corollary 6, from Lemma 2(a) at perturbed rates, Pinsker's inequality and the Gaussian divergence); `MonoRed` and `LpPoly` are the monotonicity and bit-length conditions.
+- `MlweD` (Lemma 8 and Theorem 7): `lemma8_core`, `tail_sum_le`, `estimate_prob` (the probabilistic core of the search-to-decision reduction), `thm7_numbers`, `eps_compare`, `div_sqrt34`, and `theorem7`: Theorem 7 with the factor (M₁N)^{1/4} from `Cor6Spec` (Corollary 6) and `Lemma8Stmt` (Lemma 8, whose ring-theoretic distribution identities are the field `hpv` of `Lemma8Model`).
+- Non-vacuity: `lemma2a_content`, `lemma2a_needs_solver`, `lemma2b_content`, `lemma2b_needs_far`, `lemma3a_content`, `lemma3b_content`, `lemma3b_needs_commute`, `iteration_nonvacuous`, `iteration_needs_hyp`, `iterCore_nonvac`, `sphereRescale_nonvac`, `lemma25_nonvac`, `basic_nonvac`, `theorem7_hyps_satisfiable`, `lemma8Model_nonempty`, `interface_hyps_satisfiable`, `tail_hyps_satisfiable`.
+
+**Assuming:** `LWEToGaussian` ([1, Proposition 22.2]). **Not formalized:** the steps `IterCore` (steps 1 to 7 of the proof of Theorem 5(a)), `SphereRescale` (proof of Corollary 4 and 6) and `Lemma25Transfer` (Theorem 5(b)), and the statements `Cor6Spec`, `Lemma8Stmt` and `OutMono` used as interface hypotheses in `MlweD`; they are taken as hypotheses over the abstract predicate `Red c P F`, so Theorems 1, 5 and 7 are Claims, with the Lean results above.
 
 ## References
 

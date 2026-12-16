@@ -10,7 +10,7 @@
    "rev": "d875a8de5222f62cf1c2fafc7984588adadc990a",
    "name": "mathlib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "master",
+   "inputRev": "d875a8de5222f62cf1c2fafc7984588adadc990a",
    "inherited": false,
    "configFile": "lakefile.lean"
   },
@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "MlweConstants",
+ "name": "QuantumSieve",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }
