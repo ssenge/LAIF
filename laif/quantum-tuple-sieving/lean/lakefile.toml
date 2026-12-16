@@ -1,0 +1,24 @@
+name = "quantum_tuple_sieving"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "TupA"
+
+[[lean_lib]]
+name = "TupB"
+
+[[lean_lib]]
+name = "TupC1Enc"
+
+[[lean_lib]]
+name = "TupC1"
+
+[[lean_lib]]
+name = "TupC2"
+
+[[lean_lib]]
+name = "TupMain"

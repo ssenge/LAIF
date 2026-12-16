@@ -11,7 +11,7 @@ Here the method of [1] is carried to k − 1 nested levels, one random product c
 1. 4-tuple sieving runs in time 2^{0.304495d + o(d)} with the minimal 4-tuple memory 2^{0.172369d + o(d)}. This concerns k = 4; with larger k, less time is possible at this memory (part 2 and [2, Table 2]).
 2. For every memory exponent m in [0.1625, 0.1887), k-tuple sieving with some k ∈ {4, 5, 6} runs in time 2^{t(m)d + o(d)}, where t(m) is the entry of the table of Section 3 at the largest listed memory not above m. In particular t(m) < 0.2989 on this range.
 
-Status: Claim. The cost formula is evaluated and optimized by script, and the script reproduces the exponent 0.284551 of [1]; its derivation is the written argument of Sections 1 and 2.
+Status: Claim (heuristic). The cost formula is evaluated and optimized by script, and the script reproduces the exponent 0.284551 of [1]; its derivation is the written argument of Sections 1 and 2. Given the cost formula as a hypothesis, the exponents of Theorem 1 and the comparison with the previous best are checked in Lean (Section 6).
 
 ## Before and after
 
@@ -72,7 +72,19 @@ Run each with `python <script>` in `sim/` (SciPy needed).
 - The argument of [1, Lemma 3.16] is carried to more levels, where the expected number of good vectors in a bucket per prefix is at most one; only upper bounds on these counts enter.
 - Memory is classical memory readable in superposition, with unit cost per access, as for all the exponents compared here. With an access cost that grows with the list size, the exponents change, see [4, Section 3.4].
 - The exponents of the table come from numerical optimization and are not claimed optimal.
-- Not formalized in Lean.
+- Lean covers the arithmetic of Theorem 1 from the cost formula (see Section 6). The derivation of the cost formula from the algorithm (the nested search with one product code per level, Sections 1 and 2) is the written argument and is not formalized.
+
+## 6. Lean
+
+`lean/` (Lean 4.36.0-rc1, Mathlib revision pinned in `lean/lakefile.toml`; only `propext`, `Classical.choice` and `Quot.sound`, listed in `lean/axioms.txt`). The sieve predicate `Ach k m t` says that k-tuple sieving runs with memory exponent m and time exponent t. The hypothesis `NestedSearchCost Ach` states that every admissible configuration of chain cosines and bucket cosines achieves the time given by the cost formula of Section 2 (the algorithmic model and heuristics of [1], carried to k − 1 nested levels); `AchMono Ach` states that more memory and more time are allowed.
+
+- `TupA`: the cap and wedge exponents and the cost formula, with the exponent 0.284551 of [1] at k = 3 (`k3_reproduces`).
+- `TupB`: the 4-tuple configuration at the minimal memory: `memExp4` lies in (0.172368, 0.172370), the chain count 4m + Σ p(t_i) = m, and the cost formula is enclosed in [0.3044949, 0.3044954] (`time4_enclosure`, `time4_lt_previous`).
+- `TupC1`, `TupC1Enc`, `TupC2`: the certified time bounds of the table rows for k = 4, 5, 6 and k = 3, 4.
+- `TupMain`: `theorem1_part1` (memory exponent 0.172369 ± 10⁻⁶ and time 0.3045), `theorem1_part2` and `theorem1_part2_table` (for every m in [0.1625, 0.1887) there are k in {4, 5, 6} and a time t < 0.2989 with `Ach k m t`, with the table entry up to the six-decimal tolerance), `compare_part1`, `table_lt_prev` (the comparison with the previous best: 0.3045 < 0.3178 and every table entry below 0.2989).
+- Non-vacuity: `NestedSearchCost_content`, `theorems_instance`, `theorem1_part1_needs_hypothesis`, `theorem1_part2_needs_hypothesis`, `time4_bad_gt` (another 4-tuple configuration exceeds the bound).
+
+**Assuming:** `NestedSearchCost`, the cost formula for the nested search. The derivation of this formula from the algorithm is a Claim.
 
 ## References
 
