@@ -28,3 +28,30 @@ name = "MlweF"
 
 [[lean_lib]]
 name = "MlweG"
+
+[[lean_lib]]
+name = "MlweH0"
+
+[[lean_lib]]
+name = "MlweH1"
+
+[[lean_lib]]
+name = "MlweH2a"
+
+[[lean_lib]]
+name = "MlweH2b"
+
+[[lean_lib]]
+name = "MlweH3a"
+
+[[lean_lib]]
+name = "MlweH3b"
+
+[[lean_lib]]
+name = "MlweH3c"
+
+[[lean_lib]]
+name = "MlweH"
+
+[[lean_lib]]
+name = "MlweI"
