@@ -34,3 +34,15 @@ name = "TupMin"
 
 [[lean_lib]]
 name = "TupMinAxioms"
+
+[[lean_lib]]
+name = "U09T1_Axioms"
+
+[[lean_lib]]
+name = "U09T1_Main"
+
+[[lean_lib]]
+name = "U09T1_NonVac"
+
+[[lean_lib]]
+name = "U09T1_Rows"
