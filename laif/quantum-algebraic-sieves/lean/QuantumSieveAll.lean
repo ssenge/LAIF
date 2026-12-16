@@ -463,20 +463,33 @@ theorem hamiltonicity_cost_all_content :
   have h₄ : Nat.choose 12 6 = 924 := by decide
   norm_num [hamP, h₁, h₂, h₃, h₄]
 
-/-- The unit of the binary field generates the group for the constant polynomial one.
-The degree bound excludes the monomial of degree one, which has the same evaluation. -/
+/-- Instance of the threshold identity over the field with four elements (characteristic 2, `|F| - 1 = 3`),
+with `D = W = 1` and `c j = 1` for `j ≤ 1`: for every generator `g` of the unit group and every `γ`,
+the sum equals `1 + γ`. The degrees `D = W = 1` are positive, so they are not forced to zero. -/
 theorem tsp_test_identity_content :
-    ringChar (ZMod 2) = 2 ∧ orderOf (1 : (ZMod 2)ˣ) = Fintype.card (ZMod 2) - 1 ∧
-    0 < Fintype.card (ZMod 2) - 1 ∧
-    (∀ j : ℕ, 0 < j → (if j = 0 then (1 : ZMod 2) else 0) = 0) ∧
-    (∑ l ∈ Finset.range (Fintype.card (ZMod 2) - 1),
-      ((1 : ZMod 2) ^ l) ^ 1) ≠ 0 := by
-  refine ⟨ringChar.eq _ 2, ?_, ?_, ?_, ?_⟩
-  · simp [ZMod.card]
-  · simp [ZMod.card]
-  · intro j hj
-    exact if_neg hj.ne'
-  · simp [ZMod.card]
+    ∃ (_ : Fact (Nat.Prime 2)) (_ : Fintype (GaloisField 2 2)) (_ : DecidableEq (GaloisField 2 2)),
+    ringChar (GaloisField 2 2) = 2 ∧ Fintype.card (GaloisField 2 2) - 1 = 3 ∧
+    ∃ g : (GaloisField 2 2)ˣ, orderOf g = Fintype.card (GaloisField 2 2) - 1 ∧
+      ∀ γ : GaloisField 2 2,
+        ∑ l ∈ Finset.range (Fintype.card (GaloisField 2 2) - 1),
+          (∑ j ∈ Finset.range (1 + 1), (if j ≤ 1 then (1 : GaloisField 2 2) else 0) * ((g : GaloisField 2 2) ^ l) ^ j) *
+          (∑ j ∈ Finset.range (1 + 1), (γ * ((g : GaloisField 2 2) ^ l)⁻¹) ^ j) = 1 + γ := by
+  classical
+  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  letI : Fintype (GaloisField 2 2) := Fintype.ofFinite _
+  have hcard : Fintype.card (GaloisField 2 2) = 4 := by
+    rw [← Nat.card_eq_fintype_card, GaloisField.card 2 2 (by norm_num)]; norm_num
+  have h2 : ringChar (GaloisField 2 2) = 2 := ringChar.eq _ 2
+  refine ⟨inferInstance, inferInstance, inferInstance, h2, by rw [hcard], ?_⟩
+  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := (GaloisField 2 2)ˣ)
+  have hord : orderOf g = Fintype.card (GaloisField 2 2) - 1 := by
+    rw [orderOf_eq_card_of_forall_mem_zpowers hg, Nat.card_eq_fintype_card, Fintype.card_units]
+  refine ⟨g, hord, fun γ => ?_⟩
+  have key := tsp_test_identity h2 g hord (fun j => if j ≤ 1 then 1 else 0) 1 1
+    (by rw [hcard]; norm_num) (by rw [hcard]; norm_num) (fun j hj => by simp; omega) γ
+  rw [key]
+  simp [Finset.sum_range_succ]
+
 end QuantumSieveAll
 
 #print axioms QuantumSieveAll.hamiltonicity_cost_all
