@@ -28,3 +28,9 @@ name = "CycG"
 
 [[lean_lib]]
 name = "CycH"
+
+[[lean_lib]]
+name = "CycI"
+
+[[lean_lib]]
+name = "CycJ"
