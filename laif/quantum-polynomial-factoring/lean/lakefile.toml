@@ -12,3 +12,9 @@ roots = ["PolyFactor", "PolyFactorAxioms"]
 
 [[lean_lib]]
 name = "PolyFactorMain"
+
+[[lean_lib]]
+name = "AxiomsAll"
+
+[[lean_lib]]
+name = "PolyFactorFix"
