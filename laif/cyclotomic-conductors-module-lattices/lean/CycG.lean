@@ -866,6 +866,65 @@ theorem content_theorem20 :
   refine ⟨⟨1, 1, 1, [], fun _ => 1, fun _ => le_rfl, 0, fun h => absurd h (by norm_num)⟩, .sub (), ?_, by norm_num, by simp⟩
   simp [DecGood]
 
+/-- `tp 5 = 1`: the conductor `5` has a chain of one prime step. -/
+theorem tp_five : tp 5 = 1 := by decide +kernel
+
+/-- The tower with a wrong base algorithm outputs `x + 1` at every level. -/
+theorem badBase_solve_fst (i x : ℕ) : (badBase.solve i x).1 = x + 1 := by
+  induction i with
+  | zero => rfl
+  | succ i ih => simp [Tower.solve, Trace.out, Prog.trace, badBase, idTower, ih] at *
+
+/-- Non-vacuity of Theorem 15 (algorithmic form), through `theorem15_algorithm` itself: the identity tower family
+satisfies `FamilyPrim`, hence the conclusion `AlgHolds15` of the theorem holds for `p = 5`, `k = 1`; and for a
+family whose base algorithm is wrong the conclusion fails. -/
+theorem content_theorem15 :
+    AlgHolds15 (fun _ _ => idTower) 1 5 1 (CycD.bigP ((5 - 1) / 2)) (CycD.mstar 1 (5 - 1) 1 (CycD.bigP ((5 - 1) / 2))) ∧
+    ¬ AlgHolds15 (fun _ _ => badBase) 1 5 1 (CycD.bigP ((5 - 1) / 2)) (CycD.mstar 1 (5 - 1) 1 (CycD.bigP ((5 - 1) / 2))) := by
+  refine ⟨(theorem15_algorithm (fun _ _ => idTower) 1 1 le_rfl le_rfl (content_familyPrim 1 le_rfl).1 5 1
+    (by norm_num) le_rfl).2.2.2.1, ?_⟩
+  intro h
+  have := (h (0 : ℕ) 1 le_rfl (by simp [idTower])).1
+  have h2 := badBase_solve_fst (tp 5 + 1) 0
+  simp only [badBase, idTower] at this h2
+  omega
+
+instance fact_prime_five : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+
+/-- Non-vacuity of Theorem 18 (algorithmic form), through `theorem18_algorithm` itself: with the identity tower
+family and `Thm1011 := FiltAlg` (so that `FiltrationTransfer` holds), the conclusion for `p = 5` holds, including
+the constants `μ² τ² = 2`; for a family whose base algorithm is wrong, `FiltAlg` fails. -/
+theorem content_theorem18 :
+    (FiltAlg (fun _ _ => idTower) 1 1 5 ∧ CycD.mu2 5 * CycD.tau2 5 = 2) ∧
+    ¬ FiltAlg (fun _ _ => badBase) 1 1 5 := by
+  refine ⟨?_, ?_⟩
+  · have h := theorem18_algorithm (fun _ _ => idTower) 1 1 le_rfl le_rfl (content_familyPrim 1 le_rfl).1
+      (FiltAlg (fun _ _ => idTower) 1 1) (fun _ h => h) 5 (by norm_num)
+    exact ⟨h.1, h.2.2.2.2.2⟩
+  · intro h
+    have := (h 0 (0 : ℕ) 1 le_rfl (by simp [idTower])).1
+    have h2 := badBase_solve_fst (tp 5 + 1) 0
+    simp only [badBase, idTower] at this h2
+    omega
+
+/-- The decoder program of the instance of Theorem 20 below: it returns the true list without any query. -/
+def retProg (I : DecInst Unit Unit) : Prog Unit Unit (DecOut Unit Unit) := .ret (.list I.lst)
+
+/-- Non-vacuity of Theorem 20 (algorithmic statement), through `theorem20_algorithm` itself: with the decoder
+program `retProg` (no queries, no steps; its guarantee `hP` holds for every oracle), `c = 9`, `γ = 3/2`,
+`ndmin = 1`, the radius exists and every decoder instance of that radius returns the list, within the stated
+number of steps. -/
+theorem content_theorem20_alg :
+    ∃ ρ : ℝ, 0 < ρ ∧ (∃ r : ℚ, ρ ^ 2 = r) ∧ 1 / ((3 / 2 : ℚ) : ℝ) ≤ ρ ∧
+      CycE.vJ (CycE.Jleast (3 / 2 : ℚ) 9) / CycE.nu 9 ^ (1 / (CycE.Jleast (3 / 2 : ℚ) 9 : ℝ)) * ρ < 1 ∧
+      ∀ I : DecInst Unit Unit, I.rho = ρ → I.ndmin = 1 →
+        I.B = CycE.vJ (CycE.Jleast (3 / 2 : ℚ) 9) / CycE.nu 9 ^ (1 / (CycE.Jleast (3 / 2 : ℚ) 9 : ℝ)) →
+        ((retProg I).trace (fun _ => ((), 0))).res = .list I.lst ∧ (I.lst.length : ℝ) ≤ I.bd ∧
+          ((retProg I).trace (fun _ => ((), 0))).out.2 ≤ 0 + 0 * 0 :=
+  (theorem20_algorithm (X := Unit) (W := Unit) (fun _ _ => True) (fun _ => 0) retProg 0 0 0 0 (3 / 2) (by norm_num)
+    9 (by norm_num) (fun I o _ => ⟨rfl, by simp [retProg, Prog.trace], by simp [retProg, Prog.trace],
+      by simp [retProg, Prog.trace]⟩) (fun _ => ((), 0)) (fun _ => trivial) (fun _ _ => le_rfl) 1 one_pos).1
+
 end CycG
 
 #print axioms CycG.solve_good_cost
@@ -893,3 +952,6 @@ end CycG
 #print axioms CycG.content_theorem3
 #print axioms CycG.content_familyPrim
 #print axioms CycG.content_theorem20
+#print axioms CycG.content_theorem15
+#print axioms CycG.content_theorem18
+#print axioms CycG.content_theorem20_alg

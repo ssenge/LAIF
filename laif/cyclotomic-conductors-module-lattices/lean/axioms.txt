@@ -193,3 +193,6 @@
 'CycJ.theorem1_steps' depends on axioms: [propext, choice, Quot.sound]
 'CycJ.theorem1_steps_content' depends on axioms: [propext, choice, Quot.sound]
 'CycJ.theorem1_steps_needs_cost' depends on axioms: [propext, choice, Quot.sound]
+'CycG.content_theorem15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycG.content_theorem18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycG.content_theorem20_alg' depends on axioms: [propext, Classical.choice, Quot.sound]

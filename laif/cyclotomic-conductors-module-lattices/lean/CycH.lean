@@ -879,8 +879,13 @@ theorem sampler_conclusion_can_fail :
   norm_num at this
 
 /-- Theorem 10(a): the hypotheses are jointly satisfiable (one point space, `n = 50`, `k = 2`, `d = 1`,
-`ν = τ = 1`, `γ0 = 3`, `η = 1`, a decoder that returns the single solution), so `thm10a` is not vacuous. -/
-theorem thm10a_hyps_satisfiable : True := by
+`ν = τ = 1`, `γ0 = 3`, `η = 1`, a decoder that returns the single solution), so `thm10a` is not vacuous. The statement is the conclusion of `thm10a` for this instance, all of whose
+hypotheses are discharged in the proof. -/
+theorem thm10a_hyps_satisfiable :
+    (Dist.uniform Unit).pr (fun ω => Out.list ({()} : Finset Unit) ≠ Out.fail ∧
+        ¬ ∃ L, Out.list ({()} : Finset Unit) = Out.list L ∧ () ∈ L ∧ (L.card : ℝ) ≤ 1)
+      ≤ 7 * Real.exp (2 * ((0:ℕ):ℝ)) * (3 / 2 : ℝ) ^ 2 * Real.log (2 * 2) * Real.exp (-(1 * ((50:ℕ):ℝ) / 5))
+        + Real.exp (-((1:ℝ) ^ 2 * ((2:ℕ):ℝ) * ((50:ℕ):ℝ) / 1 ^ 4)) + 0 := by
   have hlog : 0 < Real.log (2 * 2) := Real.log_pos (by norm_num)
   have hex : Real.exp (-1 / 3) ≤ Real.exp (-1 / 4) := Real.exp_le_exp.mpr (by norm_num)
   have hrel : Ref1Small (fun _ σ : ℝ => σ = 0) 1 1 2 50 2 1 := by
@@ -919,7 +924,7 @@ theorem thm10a_hyps_satisfiable : True := by
       refine le_trans (Dist.pr_mono _ (F := fun _ => False) ?_) ?_
       · intro ω h; simp at h
       · rw [pr_false]; positivity)
-  trivial
+  exact this
 
 /-- Theorem 10(a) needs the decoder specification: in the same instance with a decoder that returns the empty
 list, the failure event has probability one, while the bound of `thm10a` is below one. -/
@@ -950,11 +955,25 @@ theorem thm10a_spec_needed :
         ≤ 7 * (3 / 2 : ℝ) ^ 2 * 2 * (1 / 100) := by gcongr
     linarith
 
+/-- The output family of the instance of Theorem 21(c): the standard basis vectors of `ℝ⁸`. -/
+noncomputable def v21c : Fin (4 * Module.finrank ℝ (Fin 2 → ℝ)) → (Fin 8 → ℝ) :=
+  fun i => Pi.single (Fin.cast (by simp) i) 1
+
 set_option maxHeartbeats 2000000 in
 /-- Theorem 21(c), probabilistic form: the hypotheses of `thm21c_prob` are jointly satisfiable
 (`E = ℝ²`, `F = ℝ⁸` with the sup norm, `Λ = ℤ`-span of everything, `η ≡ 1`, `C = 6`, `C' = β = δ = m = 1`,
 `q = 10`, output the standard basis, no sampler failure), so the theorem is not vacuous. -/
-theorem thm21c_prob_hyps_satisfiable : True := by
+theorem thm21c_prob_hyps_satisfiable :
+    ∃ vOut : Unit → Fin (Module.finrank ℝ (Fin 2 → ℝ)) → (Fin 2 → ℝ),
+      (∀ _ω : Unit, ¬ False →
+          GoodOut (⊤ : Submodule ℤ (Fin 8 → ℝ)) (fun _ _ => (1:ℝ)) 1 1 1 (4 * Module.finrank ℝ (Fin 2 → ℝ)) 1
+            v21c →
+          LinearIndependent ℝ (vOut _ω) ∧ (∀ j, vOut _ω j ∈ (⊤ : Submodule ℤ (Fin 2 → ℝ))) ∧
+            CycF.CoverProp ((fun (_ : ℝ) (_ : Submodule ℤ (Fin 2 → ℝ)) => (1:ℝ)) ((1 / ((Module.finrank ℝ (Fin 2 → ℝ) : ℕ) * (1:ℕ) : ℝ)) ^ (6:ℝ))) (4 * 6 * 1 * Real.sqrt (Module.finrank ℝ (Fin 2 → ℝ)))
+              (⊤ : Submodule ℤ (Fin 2 → ℝ)) (vOut _ω)) ∧
+      1 - (1 / 2 : ℝ) ^ Module.finrank ℝ (Fin 2 → ℝ) ≤ (Dist.uniform Unit).pr (fun _ω =>
+        ¬ False ∧ GoodOut (⊤ : Submodule ℤ (Fin 8 → ℝ)) (fun _ _ => (1:ℝ)) 1 1 1
+          (4 * Module.finrank ℝ (Fin 2 → ℝ)) 1 v21c) := by
   let π : (Fin 8 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) :=
     LinearMap.funLeft ℝ ℝ (fun i : Fin 2 => (Fin.castLE (by norm_num) i : Fin 8))
   let ι : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 8 → ℝ) :=
@@ -983,11 +1002,11 @@ theorem thm21c_prob_hyps_satisfiable : True := by
   have hE : Module.finrank ℝ (Fin 2 → ℝ) = 2 := by simp
   have hF : Module.finrank ℝ (Fin 8 → ℝ) = 4 * Module.finrank ℝ (Fin 2 → ℝ) := by simp
   have h8 : 4 * Module.finrank ℝ (Fin 2 → ℝ) = 8 := by simp
-  let v : Fin (4 * Module.finrank ℝ (Fin 2 → ℝ)) → (Fin 8 → ℝ) := fun i => Pi.single (Fin.cast h8 i) 1
+  let v : Fin (4 * Module.finrank ℝ (Fin 2 → ℝ)) → (Fin 8 → ℝ) := v21c
   have hli : LinearIndependent ℝ v := by
     convert (Pi.basisFun ℝ (Fin 8)).linearIndependent.comp _ (Fin.cast_injective h8) using 1
-    funext i; simp [v, Pi.basisFun_apply]
-  have hnorm : ∀ i, ‖v i‖ = 1 := fun i => by simp [v, Pi.norm_single]
+    funext i; simp [v, v21c, Pi.basisFun_apply]
+  have hnorm : ∀ i, ‖v i‖ = 1 := fun i => by simp [v, v21c, Pi.norm_single]
   have hspan : Submodule.span ℝ (Set.range v) = ⊤ := by
     haveI : Nonempty (Fin (4 * Module.finrank ℝ (Fin 2 → ℝ))) := ⟨⟨0, by omega⟩⟩
     exact hli.span_eq_top_of_card_eq_finrank (by simp)
@@ -1025,11 +1044,12 @@ theorem thm21c_prob_hyps_satisfiable : True := by
       refine le_trans (Dist.pr_mono _ (F := fun _ => False) ?_) ?_
       · intro ω h; exact h hgood
       · rw [pr_false]; positivity)
-  trivial
+  exact this
 
 /-- Theorem 21(b), probabilistic form: the hypotheses can hold (`R = ℝ`, `τ = 2`, `t = 4`, `β = 1`, `β' = 2`, an
 oracle that always answers `1`). -/
-theorem thm21b_prob_hyps_satisfiable : True := by
+theorem thm21b_prob_hyps_satisfiable :
+    1 ≤ (Dist.uniform Unit).pr (fun ω => True ∧ 2 * |(1:ℝ)| ≤ 2) := by
   have := thm21b_prob (Dist.uniform Unit) (R := ℝ) (m := 1) (fun z => 2 * |z 0|) (fun z => |z 0|)
     (τ := 2) (t := 4) (β := 1) (β' := 2) (δ := 1) (by norm_num) (fun z => by simp [CycF.Lemma12])
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (fun _ => fun _ => (1:ℝ)) (fun _ _ => True)
@@ -1039,7 +1059,7 @@ theorem thm21b_prob_hyps_satisfiable : True := by
         Dist.pr_mono _ fun ω _ => by simp
       rw [(Dist.uniform Unit).pr_true] at h
       exact h)
-  trivial
+  exact this
 
 /-- Theorem 21(b) needs the comparison of norms (Lemma 12): with `nrm = 10 |z|` and `cnrm = |z|`, an oracle for
 the coefficient norm `β = 1` with success probability `1` is not an oracle for `β' = 2`. -/
@@ -1072,17 +1092,26 @@ theorem thm10c_norm_nonvacuous :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) hb hnd
   exact ⟨1, 1, 1, 4, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, hb, hnd, this.1, this.2⟩
 
-/-- Theorem 11(c): the hypotheses of `thm11c` can hold (`n = 1`, `ν = 1`, `N = 4`, `Z = 2.1`, `q = 5`). -/
-theorem thm11c_hyps_satisfiable : True := by
+/-- Theorem 11(c): the hypotheses of `thm11c` can hold (`n = 1`, `ν = 1`, `N = 4`, `Z = 2.1`, `q = 5`, with
+the filtration statement `Filt` equal to `ν N^(1/(2n)) < ν q^(1/2)`), and the conclusion `Filt` is then a true
+statement obtained from the disjunction hypothesis. -/
+theorem thm11c_hyps_satisfiable :
+    ∃ (n : ℕ) (ν N Z q : ℝ), 0 < n ∧ 0 < ν ∧ 0 ≤ N ∧ 0 < q ∧ ν * N ^ (1 / (2 * (n:ℝ))) ≤ Z ∧
+      (N ^ (1 / (n:ℝ)) < q ∨ Z < ν * q ^ (1 / 2 : ℝ)) ∧ ν * N ^ (1 / (2 * (n:ℝ))) < ν * q ^ (1 / 2 : ℝ) := by
   have h1 : (4:ℝ) ^ ((1:ℝ) / (2 * (1:ℕ))) = 2 := by
     have : (4:ℝ) = 2 ^ (2:ℝ) := by norm_num
     rw [this, ← Real.rpow_mul (by norm_num)]; norm_num
   have h2 : (21 / 10 : ℝ) < Real.sqrt 5 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   rw [Real.sqrt_eq_rpow] at h2
+  have h3 : (1:ℝ) * (4:ℝ) ^ ((1:ℝ) / (2 * (1:ℕ))) < 1 * (5:ℝ) ^ (1 / 2 : ℝ) := by
+    rw [h1]; linarith
+  have hd : (4:ℝ) ^ ((1:ℝ) / ((1:ℕ):ℝ)) < 5 ∨ (21 / 10 : ℝ) < 1 * (5:ℝ) ^ (1 / 2 : ℝ) :=
+    Or.inr (by simpa using h2)
   have := thm11c (n := 1) (by norm_num) (ν := 1) (N := 4) (Z := 21 / 10) (q := 5) (by norm_num) (by norm_num)
-    (by norm_num) (by rw [h1]; norm_num) (Filt := True) (fun _ => trivial)
-    (Or.inr (by simpa using h2))
-  trivial
+    (by norm_num) (by rw [h1]; norm_num)
+    (Filt := (1:ℝ) * (4:ℝ) ^ ((1:ℝ) / (2 * (1:ℕ))) < 1 * (5:ℝ) ^ (1 / 2 : ℝ)) (fun h => h) hd
+  exact ⟨1, 1, 4, 21 / 10, 5, by norm_num, by norm_num, by norm_num, by norm_num, by rw [h1]; norm_num,
+    hd, this⟩
 
 end NonVac
 
