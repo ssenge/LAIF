@@ -18,7 +18,7 @@ Status: Claim (heuristic). The cost formula is evaluated and optimized by script
 | Problem | Previous best bound | This work |
 |---|---|---|
 | Quantum 4-tuple sieving at the minimal memory 0.1724 | time 0.3178 [2, Table 3] | time 0.3045 |
-| Quantum sieving with memory 2^{md}, m ∈ [0.1625, 0.1875] | time 0.2989, from the k-sieve at memory 0.1395 [2, Table 2] | t(m) from 0.2982 (m = 0.1625) to 0.2873 (m = 0.1846) |
+| Quantum sieving with memory 2^{md}, m ∈ [0.1625, 0.1887) | time 0.2989, from the k-sieve at memory 0.1395 [2, Table 2] | t(m) from 0.2982 (m = 0.1625) to 0.2873 (m = 0.1846) |
 
 ## 1. The algorithm
 
@@ -85,6 +85,8 @@ Run each with `python <script>` in `sim/` (SciPy needed).
 - Non-vacuity: `NestedSearchCost_content`, `theorems_instance`, `theorem1_part1_needs_hypothesis`, `theorem1_part2_needs_hypothesis`, `time4_bad_gt` (another 4-tuple configuration exceeds the bound).
 
 - `TupE`: the derivation of the cost formula. The nested search is a program (`sieveProg`: repetitions of the table build and a two-oracle search whose check is completed by nested searches) in a cost model (a search over 2^{Nd} candidates with 2^{Sd} marked elements costs 2^{((N+S)/2 + c)d}, sequential parts cost the maximum, repetitions add). `nestedSearchCost_derived` proves `NestedSearchCost` for the model, and `theorem1_part1_derived`, `theorem1_part2_derived` are the theorems of `TupMain` with no hypothesis on the cost formula; `stdModel_hyp`, `part1_std`, `part2_std` give the standard model. Non-vacuity: `nestedSearchCost_fails_without_grover`, `part1_fails_without_grover`, `achMono`.
+
+The Lean statement of part 1 is for the configuration (1/4, 1/√6, √(3/8)) with memory exponent 0.172369 ± 10⁻⁶ and time 0.3045; that no 4-tuple configuration has smaller memory and the o(d) terms are not modelled. The table entries of part 2 hold with a tolerance of 5·10⁻⁶ in the memory and in the time. `GroverRule` is stated in Lean for all reals, while its source concerns 0 ≤ S ≤ N and c ≥ 0, and `WedgeVolume` carries the guard wq < 1 in place of the range condition |α − β| ≤ θ ≤ α + β of [1, Lemma 2.8].
 
 **Assuming:** the cost formula holds in the model of `TupE` under four named hypotheses: `GroverRule` (amplitude amplification and the two-oracle search of [1, Sec. 2.3.3]), `CapVolume` ([1, Lemma 2.7]), `WedgeVolume` ([1, Lemma 2.8]) and `RandomLike` (the heuristic of [1, Sec. 4] that the list vectors behave like random vectors). The sieve of Theorem 1 is heuristic in this sense, as in [1]. `TupMain` states the theorems for an abstract `NestedSearchCost`, and `TupE` instantiates it.
 
