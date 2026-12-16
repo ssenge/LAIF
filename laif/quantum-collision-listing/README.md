@@ -48,7 +48,7 @@ In a stage with guess g, at most 2g classes are found, the classes are found whi
 - 3 ≤ K < 64: P(Z ≥ 1) ≥ μ²/E Z² ≥ μ/(1 + μ) ≥ K/(K + 4) and, by Markov, P(Z > K) ≤ μ/(K + 1) ≤ K/(2K + 2), so c ≥ 3/7 − 3/8 − o(1).
 - K ∈ {1, 2}: P(Z ≥ 1) ≥ μ/(1 + μ) ≥ K/(K + 4), and P(Z ≥ K + 1) ≤ E C(Z, K + 1) ≤ μ^{K+1}/(K + 1)! + o(1), where the main term counts K + 1 disjoint pairs, and K + 1 pairs that share elements span v elements in c' < v/2 groups of equal values, which happen with probability M^{c' − v} among at most N^v choices, so they add O(1/N); so c ≥ 1/5 − 1/8 − o(1) for K = 1 and c ≥ 1/3 − 1/6 − o(1) for K = 2.
 
-An algorithm for Corollary 2 that is correct with probability 2/3 therefore finds j 2-collisions of a random function into a set of size M with probability at least 2c/3, and this needs Ω(j^{2/3} M^{1/3}) = Ω(N^{2/3} K^{1/3}) queries by [4, Theorem 12], which holds for random functions on any domain. ∎
+An algorithm for Corollary 2 that is correct with probability 2/3 therefore finds j 2-collisions of a random function into a set of size M with probability at least 2c/3, and this needs Ω(j^{2/3} M^{1/3}) = Ω(N^{2/3} K^{1/3}) queries by [4, Theorem 12], which is applied here to random functions from a domain of size N to a range of size M; that this regime is covered by the statement of [4, Theorem 12] is part of the hypothesis `LiuZhandry`. ∎
 
 ## Scripts
 
@@ -92,7 +92,7 @@ The counting steps:
 
 **Assuming:** negative association [5], the walk and its search iterate [1, 3] (`MNRSIterateCost`, `PhaseSearchSpec`), the set-up cost of the radix tree [1] (`RadixCost`), Grover search [6] (`GroverCost`) and the lower bound [4, Theorem 12] (`LiuZhandry`).
 
-**Not formalized:** the quantum-state description of the walk, the stages and tests as an algorithm on quantum states (the Lean statement is about the expected cost of a classical-control program over oracle queries), and the statement of Lemma 4 on quantum states beyond the bijection.
+**Not formalized:** correctness with high probability and the random number of stages, the derivation of the stage hypotheses `hprev` and `hk` from the tests, the link K = Σ C(c_u, 2) between the collision count and the class sizes, the second algorithm (a walk per class) and the alternating run, the reduction from an algorithm to the quantities μ, V, p and the loss of Corollary 2 (these are free reals in `cor2_lower`) together with the Chebyshev and Markov steps; the Lean statements `RadixCost`, `GroverCost` and `listing_cost` are for the O-version without polylog factors, `MNRSIterateCost` is a cost cap on the walk iterate (an assumption on the implementation, with the gap of the walk as in [1, 3]), and `LiuZhandry` is an implication on free reals with a per-instance constant, to be read with the domain and range conditions of [4, Theorem 12]. The instance of `NegAssocSample` in `Content.lean` is the case r = 0. The quantum-state description of the walk, the stages and tests as an algorithm on quantum states (the Lean statement is about the expected cost of a classical-control program over oracle queries), and the statement of Lemma 4 on quantum states beyond the bijection.
 
 ## Use of AI
 
