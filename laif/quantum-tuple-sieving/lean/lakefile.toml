@@ -25,3 +25,6 @@ name = "TupMain"
 
 [[lean_lib]]
 name = "TupE"
+
+[[lean_lib]]
+name = "TupAxioms"

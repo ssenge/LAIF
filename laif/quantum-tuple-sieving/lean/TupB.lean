@@ -188,6 +188,15 @@ lemma c2f_ge {C : Cfg4} {m : ℝ} : (m + capExp C.a2) / 2 ≤ c2f m C := by
   have h2 := le_max_left (m + capExp C.a2) (2 * c3f m C)
   linarith
 
+/-- One step `s ↦ s + 1 - 2 √s t` of the squared norms of the chain `s_{i+1} = s_i - x_{i+1}`. -/
+noncomputable def stepB (s t : ℝ) : ℝ := s + 1 - 2 * Real.sqrt s * t
+
+/-- The chain of three levels closes: all squared norms are positive (start `‖s_1‖² = 1`) and the last one is at
+most one. -/
+def chain4 (t1 t2 t3 : ℝ) : Prop :=
+  0 < stepB 1 t1 ∧ 0 < stepB (stepB 1 t1) t2 ∧ 0 < stepB (stepB (stepB 1 t1) t2) t3 ∧
+    stepB (stepB (stepB 1 t1) t2) t3 ≤ 1
+
 /-- The regime in which the formula applies (the scripts reject all other configurations): all wedge
 arguments are below one, the quantities `m + p(a_i)` and `m + W(t1, a1 | a1)` are non-negative, and a
 prefix has at most one completion in expectation per repetition. -/
@@ -198,7 +207,7 @@ def Valid4 (m : ℝ) (C : Cfg4) : Prop :=
   wedgeArg C.t1 C.a1 C.a1 < 1 ∧ wedgeArg C.t2 C.a2 C.a2 < 1 ∧ wedgeArg C.t3 C.a3 C.a3 < 1 ∧
   0 ≤ m + capExp C.a1 ∧ 0 ≤ m + capExp C.a2 ∧ 0 ≤ m + capExp C.a3 ∧
   0 ≤ m + wedgeExp C.t1 C.a1 C.a1 ∧ 0 ≤ sols4 m C ∧ sols4 m C ≤ T1f m C ∧
-  sols4 m C ≤ T1f m C + m + wedgeExp C.t2 C.a2 C.a2
+  sols4 m C ≤ T1f m C + m + wedgeExp C.t2 C.a2 C.a2 ∧ chain4 C.t1 C.t2 C.t3
 
 /-- Hypothesis (cost formula of the nested search). [1, Sec. 2.3.3, 3.3, 4], carried to `k - 1 = 3` levels
 in README Section 1: in the model of [1], for every valid configuration, 4-tuple sieving with memory exponent
@@ -1009,6 +1018,23 @@ lemma c2_enclosure : (1894867459/120000000000 : ℝ) ≤ c2f (memExp4 ct1 ct2 ct
     linarith
 
 
+lemma chain4_main : chain4 ct1 ct2 ct3 := by
+  have hr : Real.sqrt (3 / 2) ^ 2 = 3 / 2 := Real.sq_sqrt (by norm_num)
+  have hrp : 0 < Real.sqrt (3 / 2) := Real.sqrt_pos.2 (by norm_num)
+  have h6 : Real.sqrt 6 = 2 * Real.sqrt (3 / 2) := by
+    rw [Real.sqrt_eq_iff_mul_self_eq (by norm_num) (by positivity)]; nlinarith
+  have h38 : Real.sqrt (3 / 8) = 3 / (4 * Real.sqrt (3 / 2)) := by
+    rw [Real.sqrt_eq_iff_mul_self_eq (by norm_num) (by positivity)]
+    field_simp; nlinarith
+  have s1 : stepB 1 ct1 = 3 / 2 := by simp [stepB, ct1]; norm_num
+  have s2 : stepB (3 / 2) ct2 = 3 / 2 := by
+    unfold stepB ct2; rw [h6]; field_simp; nlinarith
+  have s3 : stepB (3 / 2) ct3 = 1 := by
+    unfold stepB ct3; rw [h38]; field_simp; nlinarith
+  unfold chain4
+  rw [s1, s2, s3]
+  exact ⟨by norm_num, by norm_num, by norm_num, le_refl _⟩
+
 lemma valid4_main : Valid4 (memExp4 ct1 ct2 ct3) cfg4 := by
   have hm := memExp4_main_enc
   have hS := sols4_enclosure; have hT1 := T1_enclosure
@@ -1026,7 +1052,7 @@ lemma valid4_main : Valid4 (memExp4 ct1 ct2 ct3) cfg4 := by
   simp only [cfg4_t1, cfg4_t2, cfg4_t3, cfg4_a1, cfg4_a2, cfg4_a3]
   refine ⟨by unfold a1; norm_num, by unfold a2; norm_num, by unfold a3; norm_num, ⟨c1, e1⟩, ⟨c2, e2⟩, ⟨c3, e3⟩,
     main_cover_1_arg, main_cover_2_arg, main_cover_3_arg, main_wl_1_arg, main_wl_2_arg, main_wl_3_arg,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, chain4_main⟩
   all_goals linarith [hm.1, hm.2, ca1.1, ca1.2, ca2.1, ca2.2, ca3.1, ca3.2, w1.1, w1.2, w2.1, w2.2, hS.1, hS.2, hT1.1, hT1.2]
 
 
@@ -1098,7 +1124,7 @@ theorem valid4_bad : Valid4 (memExp4 ct1 ct2 ct3) cfgBad := by
   unfold sols4 T1f at *
   refine ⟨by unfold ab; norm_num, by unfold ab; norm_num, by unfold ab; norm_num, ⟨c1, e1⟩, ⟨c2, e2⟩, ⟨c3, e3⟩,
     bad_cover_1_arg, bad_cover_2_arg, bad_cover_3_arg, bad_wl_1_arg, bad_wl_2_arg, bad_wl_3_arg,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, chain4_main⟩
   all_goals linarith [hm.1, hm.2, h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2, h5.1, h5.2, h6.1, h6.2, hl.1, hl.2, h1.1, h1.2]
 
 theorem time4_bad_not_le : ¬ time4 (memExp4 ct1 ct2 ct3) cfgBad ≤ 0.3045 := by

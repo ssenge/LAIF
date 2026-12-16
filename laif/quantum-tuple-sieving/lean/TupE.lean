@@ -26,6 +26,82 @@ namespace TupE
 
 open TupC2
 
+/-- Range data of one level used by the volume hypotheses. -/
+def Rng' (x : ℝ × ℝ) : Prop :=
+  0 < x.1 ∧ x.1 < 1 ∧ 0 < x.2 ∧ x.2 < 1 ∧ wq x.2 x.2 x.1 < 1 ∧ wq x.1 x.2 x.2 < 1
+
+/-- A wedge `W(a, a | t)` is no larger than the cap `p(a)` (so the number of repetitions is nonnegative). -/
+lemma Wf_le_p {a t : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (ht0 : 0 < t) (ht1 : t < 1) (hw : wq a a t < 1) :
+    Wf a a t ≤ p a := by
+  unfold Wf p
+  apply mul_le_mul_of_nonneg_left _ (by norm_num)
+  have h1t : 0 < 1 - t ^ 2 := by nlinarith
+  have hle : a ^ 2 ≤ wq a a t := by
+    unfold wq
+    rw [le_div_iff₀ h1t]
+    nlinarith [mul_nonneg (sq_nonneg a) (sq_nonneg (1 - t))]
+  apply Real.logb_le_logb_of_le (by norm_num) (by linarith) (by linarith)
+
+lemma p_nonpos {a : ℝ} (h0 : 0 < a) (h1 : a < 1) : p a ≤ 0 := by
+  unfold p
+  have : Real.logb 2 (1 - a ^ 2) ≤ 0 := Real.logb_nonpos (by norm_num) (by nlinarith) (by nlinarith)
+  linarith
+
+/-- The range lemma behind `WedgeVolume`: for cosines in `(0,1)` the condition `wq a b t < 1` already implies
+`|alpha - beta| <= theta <= alpha + beta` for the angles `alpha = arccos a`, `beta = arccos b`, `theta = arccos t`. -/
+lemma wedge_range {a b t : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (hb0 : 0 < b) (hb1 : b < 1) (ht0 : 0 < t) (ht1 : t < 1)
+    (hw : wq a b t < 1) :
+    |Real.arccos a - Real.arccos b| ≤ Real.arccos t ∧ Real.arccos t ≤ Real.arccos a + Real.arccos b := by
+  have h1t : 0 < 1 - t ^ 2 := by nlinarith
+  have hq : a ^ 2 + b ^ 2 - 2 * a * b * t < 1 - t ^ 2 := by
+    unfold wq at hw
+    rw [div_lt_one h1t] at hw
+    exact hw
+  have key : (a * b - t) ^ 2 ≤ (1 - a ^ 2) * (1 - b ^ 2) := by nlinarith
+  have hsq : |a * b - t| ≤ Real.sqrt (1 - a ^ 2) * Real.sqrt (1 - b ^ 2) := by
+    rw [← Real.sqrt_mul (by nlinarith)]
+    exact Real.abs_le_sqrt key
+  have hcA : Real.cos (Real.arccos a) = a := Real.cos_arccos (by linarith) (by linarith)
+  have hcB : Real.cos (Real.arccos b) = b := Real.cos_arccos (by linarith) (by linarith)
+  have hcT : Real.cos (Real.arccos t) = t := Real.cos_arccos (by linarith) (by linarith)
+  have hsA : Real.sin (Real.arccos a) = Real.sqrt (1 - a ^ 2) := Real.sin_arccos a
+  have hsB : Real.sin (Real.arccos b) = Real.sqrt (1 - b ^ 2) := Real.sin_arccos b
+  have aA : Real.arccos a < Real.pi / 2 := by
+    rw [Real.arccos_lt_pi_div_two]; exact ha0
+  have aB : Real.arccos b < Real.pi / 2 := by
+    rw [Real.arccos_lt_pi_div_two]; exact hb0
+  have a0 := Real.arccos_nonneg a
+  have b0 := Real.arccos_nonneg b
+  have t0 := Real.arccos_nonneg t
+  have tπ := Real.arccos_le_pi t
+  have hab := abs_le.1 hsq
+  constructor
+  · by_contra hcon
+    push_neg at hcon
+    have habs : |Real.arccos a - Real.arccos b| ≤ Real.pi := by
+      rw [abs_le]; constructor <;> linarith
+    have := Real.strictAntiOn_cos ⟨t0, tπ⟩ ⟨abs_nonneg _, habs⟩ hcon
+    rw [hcT] at this
+    have hc : Real.cos |Real.arccos a - Real.arccos b| = Real.cos (Real.arccos a - Real.arccos b) := Real.cos_abs _
+    rw [hc, Real.cos_sub, hcA, hcB, hsA, hsB] at this
+    linarith [hab.1, hab.2]
+  · by_contra hcon
+    push_neg at hcon
+    have := Real.strictAntiOn_cos ⟨by linarith, by linarith⟩ ⟨t0, tπ⟩ hcon
+    rw [hcT, Real.cos_add, hcA, hcB, hsA, hsB] at this
+    linarith [hab.1, hab.2]
+
+lemma ell_nonneg {L : List (ℝ × ℝ)} (hL : ∀ x ∈ L, Rng' x) : 0 ≤ ell L := by
+  unfold ell
+  apply List.sum_nonneg
+  intro z hz
+  obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hz
+  have h := hL y hy
+  have := Wf_le_p h.2.2.1 h.2.2.2.1 h.1 h.2.1 h.2.2.2.2.1
+  show 0 ≤ p y.2 - Wf y.2 y.2 y.1
+  linarith
+
+
 /-! ## The abstract model -/
 
 /-- Primitives of the model: `grover N S c` is the cost exponent of a search over `2^{N d}` candidates with
@@ -54,16 +130,23 @@ noncomputable def Prog.cost (M : Model) : Prog → ℝ
 
 /-- HYPOTHESIS (classical): amplitude amplification / Grover search (BBHT) and the two-oracle search of
 [1, Sec. 2.3.3]: finding all `2^{S d}` marked elements among `2^{N d}` candidates, each checked at cost `2^{c d}`,
-costs `2^{((N + S)/2 + c) d}` up to `2^{o(d)}`. -/
-def GroverRule (M : Model) : Prop := ∀ N S c, M.grover N S c = (N + S) / 2 + c
+costs `2^{((N + S)/2 + c) d}` up to `2^{o(d)}`. The rule is only meaningful for `0 <= S <= N` and `c >= 0` (the
+number of marked elements is between one and the number of candidates, the check cost is nonnegative), and is
+assumed only there. -/
+def GroverRule (M : Model) : Prop :=
+  ∀ N S c : ℝ, 0 ≤ S → S ≤ N → 0 ≤ c → M.grover N S c = (N + S) / 2 + c
 
 /-- HYPOTHESIS ([1, Lemma 2.7]): the volume exponent of a spherical cap of cosine `c` is `(1/2) log2 (1 - c^2)`. -/
 def CapVolume (M : Model) : Prop := ∀ c, 0 < c → c < 1 → M.cap c = p c
 
 /-- HYPOTHESIS ([1, Lemma 2.8]): the volume exponent of the wedge (intersection of two caps of cosines `a`, `b`
-with centres of cosine `t`) is `(1/2) log2 (1 - (a^2 + b^2 - 2abt)/(1 - t^2))` when this argument is below one. -/
+with centres of cosine `t`) is `(1/2) log2 (1 - (a^2 + b^2 - 2abt)/(1 - t^2))` when this argument is below one
+and the angles `alpha = arccos a`, `beta = arccos b`, `theta = arccos t` satisfy `|alpha - beta| <= theta <= alpha + beta`
+(the range of the lemma). -/
 def WedgeVolume (M : Model) : Prop :=
-  ∀ a b t, 0 < a → a < 1 → 0 < b → b < 1 → 0 < t → t < 1 → wq a b t < 1 → M.wedge a b t = Wf a b t
+  ∀ a b t, 0 < a → a < 1 → 0 < b → b < 1 → 0 < t → t < 1 → wq a b t < 1 →
+    |Real.arccos a - Real.arccos b| ≤ Real.arccos t → Real.arccos t ≤ Real.arccos a + Real.arccos b →
+    M.wedge a b t = Wf a b t
 
 /-- HYPOTHESIS (heuristic of [1, Sec. 4], random-looking list vectors): `2^{m d}` list vectors put
 `2^{(m + v) d}` of them in a region of volume `2^{v d}` (expected count exponent). -/
@@ -71,6 +154,14 @@ def RandomLike (M : Model) : Prop := ∀ m v, M.count m v = m + v
 
 /-- All four hypotheses on the primitives. -/
 def ModelHyp (M : Model) : Prop := GroverRule M ∧ CapVolume M ∧ WedgeVolume M ∧ RandomLike M
+
+/-- The range condition adds nothing: `WedgeVolume` is equivalent to the statement with only `wq a b t < 1`. -/
+lemma wedgeVolume_iff (M : Model) : WedgeVolume M ↔
+    ∀ a b t, 0 < a → a < 1 → 0 < b → b < 1 → 0 < t → t < 1 → wq a b t < 1 → M.wedge a b t = Wf a b t :=
+  ⟨fun h a b t ha0 ha1 hb0 hb1 ht0 ht1 hw =>
+      h a b t ha0 ha1 hb0 hb1 ht0 ht1 hw (wedge_range ha0 ha1 hb0 hb1 ht0 ht1 hw).1
+        (wedge_range ha0 ha1 hb0 hb1 ht0 ht1 hw).2,
+   fun h a b t ha0 ha1 hb0 hb1 ht0 ht1 hw _ _ => h a b t ha0 ha1 hb0 hb1 ht0 ht1 hw⟩
 
 /-! ## The nested search for a strategy -/
 
@@ -122,7 +213,8 @@ noncomputable def costM (M : Model) (L : List (ℝ × ℝ)) : ℝ := (sieveProg 
 
 /-- Valid strategies: the regime in which the cost formula is the cost of the program (README Section 2: cap
 and wedge exponents defined, `m + p(a_i) >= 0`, `m + W(t_1, a_1 | a_1) >= 0`, at most one completion per prefix in
-expectation), at the memory exponent of the chain. The three renderings of `NestedSearchCost` all imply it. -/
+expectation), at the memory exponent of the chain, and the chain closes (`chainOK`: all squared norms of the chain are positive
+and the last one is at most one, so the tuple is realizable). The three renderings of `NestedSearchCost` all imply it. -/
 def Valid (L : List (ℝ × ℝ)) : Prop :=
   2 ≤ L.length ∧
   (∀ x ∈ L, 0 < x.1 ∧ x.1 < 1 ∧ 0 < x.2 ∧ x.2 < 1 ∧ wq x.2 x.2 x.1 < 1 ∧ wq x.1 x.2 x.2 < 1) ∧
@@ -130,7 +222,8 @@ def Valid (L : List (ℝ × ℝ)) : Prop :=
   (match L with
     | [] => False
     | x :: r => 0 ≤ memOf L + Wf x.1 x.2 x.2 ∧
-        noExcess (memOf L) (max 0 (memOf L - ell L)) (2 * memOf L + Wf x.1 x.2 x.2) r)
+        noExcess (memOf L) (max 0 (memOf L - ell L)) (2 * memOf L + Wf x.1 x.2 x.2) r) ∧
+  chainOK 1 (L.map Prod.fst)
 
 /-- The sieve predicate of the model: some valid `k`-tuple strategy of memory at most `m` has cost at most `t`
 (so `Ach M k m t` iff `t` is at least the minimum cost over strategies of memory at most `m`). -/
@@ -176,17 +269,18 @@ lemma alg (l m S P W c : ℝ) :
 section Core
 variable {M : Model}
 
-/-- Range data of one level used by the volume hypotheses. -/
-def Rng (x : ℝ × ℝ) : Prop :=
-  0 < x.1 ∧ x.1 < 1 ∧ 0 < x.2 ∧ x.2 < 1 ∧ wq x.2 x.2 x.1 < 1 ∧ wq x.1 x.2 x.2 < 1
+abbrev Rng := Rng'
+
 
 lemma cap_eq (hC : CapVolume M) {x : ℝ × ℝ} (h : Rng x) : M.cap x.1 = p x.1 ∧ M.cap x.2 = p x.2 :=
   ⟨hC _ h.1 h.2.1, hC _ h.2.2.1 h.2.2.2.1⟩
 
 lemma wedge_eq (hW : WedgeVolume M) {x : ℝ × ℝ} (h : Rng x) :
-    M.wedge x.2 x.2 x.1 = Wf x.2 x.2 x.1 ∧ M.wedge x.1 x.2 x.2 = Wf x.1 x.2 x.2 :=
-  ⟨hW _ _ _ h.2.2.1 h.2.2.2.1 h.2.2.1 h.2.2.2.1 h.1 h.2.1 h.2.2.2.2.1,
-   hW _ _ _ h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.2⟩
+    M.wedge x.2 x.2 x.1 = Wf x.2 x.2 x.1 ∧ M.wedge x.1 x.2 x.2 = Wf x.1 x.2 x.2 := by
+  have r1 := wedge_range h.2.2.1 h.2.2.2.1 h.2.2.1 h.2.2.2.1 h.1 h.2.1 h.2.2.2.2.1
+  have r2 := wedge_range h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.2
+  exact ⟨hW _ _ _ h.2.2.1 h.2.2.2.1 h.2.2.1 h.2.2.2.1 h.1 h.2.1 h.2.2.2.2.1 r1.1 r1.2,
+   hW _ _ _ h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.2 r2.1 r2.2⟩
 
 lemma reps_eq (hC : CapVolume M) (hW : WedgeVolume M) {L : List (ℝ × ℝ)} (hL : ∀ x ∈ L, Rng x) :
     reps M L = ell L := by
@@ -228,25 +322,46 @@ lemma right_eq (hW : WedgeVolume M) (hR : RandomLike M) (m : ℝ) {x : ℝ × �
   unfold rightN; rw [hR, (wedge_eq hW h).2]
 
 lemma complete_cost (hG : GroverRule M) (hC : CapVolume M) (hW : WedgeVolume M) (hR : RandomLike M) (m : ℝ) :
-    ∀ r : List (ℝ × ℝ), (∀ x ∈ r, Rng x) → Prog.cost M (complete M m r) = cc m r := by
+    ∀ r : List (ℝ × ℝ), (∀ x ∈ r, Rng x) → (∀ x ∈ r, 0 ≤ m + p x.2) →
+      Prog.cost M (complete M m r) = cc m r ∧ 0 ≤ cc m r := by
   unfold GroverRule at hG
   intro r
   induction r with
-  | nil => intro _; simp [complete, Prog.cost, cc]
+  | nil => intro _ _; simp [complete, Prog.cost, cc]
   | cons x t ih =>
-    intro h
+    intro h hB
     have hx : Rng x := h x (by simp)
+    have hbx : 0 ≤ m + p x.2 := hB x (by simp)
+    have hbk : bucketN M m x.2 = m + p x.2 := bucket_eq hC hR m hx
     cases t with
     | nil =>
-      simp only [complete, Prog.cost, hG, cc, bucket_eq hC hR m hx]
-      ring
+      have e : M.grover (bucketN M m x.2) 0 0 = (m + p x.2) / 2 := by
+        rw [hG _ _ _ le_rfl (by rw [hbk]; exact hbx) le_rfl, hbk]; ring
+      refine ⟨?_, ?_⟩
+      · simp only [complete, Prog.cost, e, cc]
+      · simp only [cc]; linarith
     | cons y r =>
-      have ih' := ih (fun z hz => h z (by simp [hz]))
-      simp only [complete, Prog.cost, hG, cc, bucket_eq hC hR m hx, right_eq hW hR m hx, ih', add_zero]
-      rw [max_half]
+      obtain ⟨ih1, ih2⟩ := ih (fun z hz => h z (by simp [hz])) (fun z hz => hB z (by simp [hz]))
+      have e : M.grover (bucketN M m x.2) 0 0 = (m + p x.2) / 2 := by
+        rw [hG _ _ _ le_rfl (by rw [hbk]; exact hbx) le_rfl, hbk]; ring
+      have hc0 : 0 ≤ max ((m + p x.2) / 2) (cc m (y :: r)) :=
+        le_trans (by linarith) (le_max_left _ _)
+      have hN : 0 ≤ max 0 (rightN M m x.1 x.2) := le_max_left _ _
+      have e2 : M.grover (max 0 (rightN M m x.1 x.2)) 0
+          (max ((m + p x.2) / 2) (cc m (y :: r))) =
+          (max 0 (rightN M m x.1 x.2) + 0) / 2 + max ((m + p x.2) / 2) (cc m (y :: r)) :=
+        hG _ _ _ le_rfl hN hc0
+      have hcc : 0 ≤ cc m (x :: y :: r) := by
+        simp only [cc]
+        exact add_nonneg (div_nonneg (le_max_left _ _) (by norm_num))
+          (div_nonneg (le_trans hbx (le_max_left _ _)) (by norm_num))
+      refine ⟨?_, hcc⟩
+      simp only [complete, Prog.cost, e, ih1, add_zero] at e2 ⊢
+      rw [e2, right_eq hW hR m hx, cc, max_half]
 
 /-- **The nested search computes the cost formula.** Under the hypotheses on the primitives, the cost of the
-program of a valid strategy is the formula of README Section 2. -/
+program of a valid strategy is the formula of README Section 2. Every search of the program lies in the range of
+`GroverRule` (`0 <= S <= N`, check cost `>= 0`), as shown in the proof. -/
 theorem cost_eq (hH : ModelHyp M) {L : List (ℝ × ℝ)} (hv : Valid L) :
     costM M L = sieveTimeS (memOf L) L := by
   obtain ⟨hG, hC, hW, hR⟩ := hH
@@ -260,10 +375,22 @@ theorem cost_eq (hH : ModelHyp M) {L : List (ℝ × ℝ)} (hv : Valid L) :
   have hmem : memM M (x :: r) = memOf (x :: r) := memM_eq hC hrng
   have hrep : reps M (x :: r) = ell (x :: r) := reps_eq hC hW hrng
   have hsol := sol_eq hC hW hR hrng
-  have hcomp := complete_cost hG hC hW hR (memOf (x :: r)) r hr
+  have hB : ∀ y ∈ x :: r, 0 ≤ memOf (x :: r) + p y.2 := hv.2.2.1
+  have hcomp := complete_cost hG hC hW hR (memOf (x :: r)) r hr (fun y hy => hB y (by simp [hy]))
+  have hb1 : 0 ≤ memOf (x :: r) + p x.2 := hB x (by simp)
+  have hp1 : p x.2 ≤ 0 := p_nonpos hx.2.2.1 hx.2.2.2.1
+  have hm0 : 0 ≤ memOf (x :: r) := by linarith
+  have hw1 : 0 ≤ memOf (x :: r) + Wf x.1 x.2 x.2 := hv.2.2.2.1.1
+  have hell : 0 ≤ ell (x :: r) := ell_nonneg hrng
+  have hS0 : 0 ≤ max 0 (memOf (x :: r) - ell (x :: r)) := le_max_left _ _
+  have hS1 : max 0 (memOf (x :: r) - ell (x :: r)) ≤ memOf (x :: r) + (memOf (x :: r) + p x.2) :=
+    max_le (by linarith) (by linarith)
+  have hS2 : max 0 (memOf (x :: r) - ell (x :: r)) ≤ memOf (x :: r) + (memOf (x :: r) + Wf x.1 x.2 x.2) :=
+    max_le (by linarith) (by linarith)
   unfold costM sieveProg sieveTimeS
   rw [hmem]
-  simp only [Prog.cost, hG', hrep, hsol, bucket_eq hC hR _ hx, right_eq hW hR _ hx, hcomp]
+  simp only [Prog.cost, hrep, hsol, bucket_eq hC hR _ hx, right_eq hW hR _ hx, hcomp.1]
+  rw [hG' _ _ _ hS0 hS1 le_rfl, hG' _ _ _ hS0 hS2 hcomp.2]
   exact alg _ _ _ _ _ _
 
 end Core
@@ -275,9 +402,9 @@ section C2
 variable {M : Model}
 
 lemma valid_of_adm {m : ℝ} {L : List (ℝ × ℝ)} (h : Admissible m L) : Valid L ∧ m = memOf L := by
-  obtain ⟨h2, hm, hlev, _, hs, hp, hmatch⟩ := h
+  obtain ⟨h2, hm, hlev, hch, hs, hp, hmatch⟩ := h
   subst hm
-  refine ⟨⟨h2, fun x hx => ?_, hp, ?_⟩, rfl⟩
+  refine ⟨⟨h2, fun x hx => ?_, hp, ?_, hch⟩, rfl⟩
   · have := hlev x hx
     exact ⟨this.1, this.2.1, this.2.2.1, this.2.2.2.1, this.2.2.2.2.2.1, this.2.2.2.2.2.2⟩
   · rcases L with _ | ⟨x, r⟩
@@ -476,7 +603,15 @@ lemma regime_len {m : ℝ} {cs : List ℝ} {Wl Wa : List ℝ} (h : TupC1.CostReg
   · simp [TupC1.CostRegime, TupC1.capList] at h
   · simp
 
-lemma valid_of_c1 {ts cs : List ℝ} (hlev : TupC1.LevelsOK ts cs)
+lemma chainOK_of_c1 : ∀ (ts : List ℝ) (s : ℝ), TupC1.ChainPos ts s → TupC1.chainEnd ts s ≤ 1 → chainOK s ts := by
+  intro ts
+  induction ts with
+  | nil => intro s _ h; exact h
+  | cons t ts ih =>
+    intro s h1 h2
+    exact ⟨h1.1, ih _ h1.2 h2⟩
+
+lemma valid_of_c1 {ts cs : List ℝ} (hlev : TupC1.LevelsOK ts cs) (hch : TupC1.ChainOK ts)
     (hreg : TupC1.CostRegime (TupC1.memExp ts) (TupC1.capList cs) (TupC1.wlList ts cs) (TupC1.waList ts cs)) :
     Valid (ts.zip cs) := by
   have hl := levelsOK_len ts cs hlev
@@ -493,7 +628,7 @@ lemma valid_of_c1 {ts cs : List ℝ} (hlev : TupC1.LevelsOK ts cs)
   simp only [TupC1.CostRegime, TupC1.capList, TupC1.wlList] at hreg
   obtain ⟨hnn, hw0, hco⟩ := hreg
   have hd := diffSum_eq (t0 :: t1 :: ts'') (c0 :: c1 :: cs'')
-  refine ⟨?_, levelsOK_rng _ _ hlev, ?_, ?_⟩
+  refine ⟨?_, levelsOK_rng _ _ hlev, ?_, ?_, ?_⟩
   · simp
   · rw [← hm]; exact allNonneg_zip _ _ _ (by simpa [TupC1.capList] using hnn)
   · show 0 ≤ memOf _ + Wf t0 c0 c0 ∧ _
@@ -508,13 +643,15 @@ lemma valid_of_c1 {ts cs : List ℝ} (hlev : TupC1.LevelsOK ts cs)
         TupC1.capList (c0 :: c1 :: cs'') from rfl, hd]
     rw [hsol] at hco
     exact compOK_noExcess _ _ (t1 :: ts'') (c1 :: cs'') _ hco
+  · rw [List.map_fst_zip hl.le]
+    exact chainOK_of_c1 _ _ hch.1 hch.2
 
 /-- The model gives `TupMain.NestedSearchCostC1`. -/
 theorem nsc_c1 (hH : ModelHyp M) : TupMain.NestedSearchCostC1 (Ach M) := by
-  intro ts cs hlev _ hreg
+  intro ts cs hlev hch hreg
   have hl := levelsOK_len ts cs hlev
   have h2 := regime_len hreg
-  have hv := valid_of_c1 hlev hreg
+  have hv := valid_of_c1 hlev hch hreg
   have hm := memExp_eq hl
   refine ⟨ts.zip cs, by simp [hl], hv, hm.symm.le, ?_⟩
   rw [cost_eq hH hv, ← hm, timeK_eq _ hl h2]
@@ -546,11 +683,11 @@ lemma ell_lvl4 (C : TupB.Cfg4) : ell (lvl4 C) = TupB.ell4 C := by
 lemma valid_of_valid4 {C : TupB.Cfg4} (h : TupB.Valid4 (TupB.memExp4 C.t1 C.t2 C.t3) C) :
     Valid (lvl4 C) ∧ 0 ≤ TupB.memExp4 C.t1 C.t2 C.t3 - ell (lvl4 C) := by
   obtain ⟨⟨a1p, a1l⟩, ⟨a2p, a2l⟩, ⟨a3p, a3l⟩, ⟨t1p, t1l⟩, ⟨t2p, t2l⟩, ⟨t3p, t3l⟩, g1, g2, g3, w1, w2, w3,
-    c1, c2, c3, hw1, hS, hS1, hS2⟩ := h
+    c1, c2, c3, hw1, hS, hS1, hS2, hch⟩ := h
   have hm := memOf_lvl4 C
   have hS' : 0 ≤ TupB.memExp4 C.t1 C.t2 C.t3 - ell (lvl4 C) := by
     rw [ell_lvl4]; exact hS
-  refine ⟨⟨by simp [lvl4], ?_, ?_, ?_⟩, hS'⟩
+  refine ⟨⟨by simp [lvl4], ?_, ?_, ?_, ?_⟩, hS'⟩
   · intro x hx
     simp only [lvl4, List.mem_cons, List.not_mem_nil, or_false] at hx
     rcases hx with rfl | rfl | rfl
@@ -570,6 +707,9 @@ lemma valid_of_valid4 {C : TupB.Cfg4} (h : TupB.Valid4 (TupB.memExp4 C.t1 C.t2 C
     rw [← hm, max_eq_right (hm ▸ hS'), hm]
     rw [ell_lvl4]
     exact ⟨hS1, hS2, trivial⟩
+  · obtain ⟨q1, q2, q3, q4⟩ := hch
+    simp only [lvl4, List.map_cons, List.map_nil, chainOK, stepS]
+    exact ⟨q1, q2, q3, q4⟩
 
 lemma sieveTimeS_lvl4 {C : TupB.Cfg4} (hS : 0 ≤ TupB.memExp4 C.t1 C.t2 C.t3 - ell (lvl4 C)) :
     sieveTimeS (TupB.memExp4 C.t1 C.t2 C.t3) (lvl4 C) = TupB.time4 (TupB.memExp4 C.t1 C.t2 C.t3) C := by
@@ -627,7 +767,7 @@ noncomputable def stdModel : Model :=
 
 /-- The hypotheses on the primitives are satisfiable: the standard model satisfies all four. -/
 lemma stdModel_hyp : ModelHyp stdModel :=
-  ⟨fun _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ _ _ _ _ _ _ _ => rfl, fun _ _ => rfl⟩
+  ⟨fun _ _ _ _ _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ _ _ _ _ _ _ _ _ _ => rfl, fun _ _ => rfl⟩
 
 /-- The conclusion of part 1 holds in the standard model (not vacuous). -/
 theorem part1_std :
@@ -641,18 +781,6 @@ theorem part2_std {m : ℝ} (h0 : 0.1625 ≤ m) (h1 : m < 0.1887) :
     ∃ k : ℕ, (k = 4 ∨ k = 5 ∨ k = 6) ∧ ∃ t : ℝ, t < 0.2989 ∧ Ach stdModel k m t :=
   theorem1_part2_derived stdModel stdModel_hyp h0 h1
 
-/-- A wedge `W(a, a | t)` is no larger than the cap `p(a)` (so the number of repetitions is nonnegative). -/
-lemma Wf_le_p {a t : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (ht0 : 0 < t) (ht1 : t < 1) (hw : wq a a t < 1) :
-    Wf a a t ≤ p a := by
-  unfold Wf p
-  apply mul_le_mul_of_nonneg_left _ (by norm_num)
-  have h1t : 0 < 1 - t ^ 2 := by nlinarith
-  have hle : a ^ 2 ≤ wq a a t := by
-    unfold wq
-    rw [le_div_iff₀ h1t]
-    nlinarith [mul_nonneg (sq_nonneg a) (sq_nonneg (1 - t))]
-  apply Real.logb_le_logb_of_le (by norm_num) (by linarith) (by linarith)
-
 /-- The model with a wrong search cost: a search always costs `1000` (violating `GroverRule`), the rest as in the
 standard model. -/
 noncomputable def badModel : Model := { stdModel with grover := fun _ _ _ => 1000 }
@@ -662,7 +790,7 @@ lemma badModel_hyp_rest : CapVolume badModel ∧ WedgeVolume badModel ∧ Random
 
 lemma badModel_not_grover : ¬ GroverRule badModel := by
   intro h
-  have := h 0 0 0
+  have := h 0 0 0 le_rfl le_rfl le_rfl
   simp [badModel, stdModel] at this
 
 /-- Without the Grover rule every strategy costs at least `1000`. -/
@@ -708,6 +836,46 @@ theorem std_cost_cfg4 (hv : Valid (lvl4 TupB.cfg4)) :
     costM stdModel (lvl4 TupB.cfg4) = sieveTimeS (memOf (lvl4 TupB.cfg4)) (lvl4 TupB.cfg4) :=
   cost_eq stdModel_hyp hv
 
+
+/-! ## Non-vacuity of the repaired statements -/
+
+/-- `Valid` is satisfiable: the `k = 4` configuration of the written proof is valid (including the chain-closing
+condition). -/
+theorem valid_cfg4 : Valid (lvl4 TupB.cfg4) := by
+  have h : TupB.Valid4 (TupB.memExp4 TupB.cfg4.t1 TupB.cfg4.t2 TupB.cfg4.t3) TupB.cfg4 := by
+    rw [TupB.cfg4_t1, TupB.cfg4_t2, TupB.cfg4_t3]; exact TupB.valid4_main
+  exact (valid_of_valid4 h).1
+
+/-- The chain-closing condition is needed: a list of two levels whose chain does not close is not valid. -/
+theorem not_valid_open_chain : ¬ Valid [((1 : ℝ) / 100, (1 : ℝ) / 2), ((1 : ℝ) / 100, (1 : ℝ) / 2)] := by
+  intro h
+  have h5 := h.2.2.2.2
+  simp only [List.map_cons, List.map_nil, chainOK, stepS] at h5
+  obtain ⟨_, _, h3⟩ := h5
+  have e1 : (1 : ℝ) + 1 - 2 * Real.sqrt 1 * (1 / 100) = 1.98 := by simp; norm_num
+  rw [e1] at h3
+  have hs : Real.sqrt 1.98 ≤ 2 := by
+    rw [Real.sqrt_le_left (by norm_num)]; norm_num
+  have hs0 := Real.sqrt_nonneg 1.98
+  nlinarith
+
+/-- Hence `Ach` has content: in every model, no strategy with the open chain above is counted. -/
+theorem not_ach_open_chain (M : Model) (m t : ℝ)
+    (h : ∀ L : List (ℝ × ℝ), L.length + 1 = 3 → Valid L → memOf L ≤ m → costM M L ≤ t → False) : ¬ Ach M 3 m t := by
+  rintro ⟨L, hk, hv, hm, hc⟩
+  exact h L hk hv hm hc
+
+/-- `GroverRule` constrains the model only on `0 <= S <= N`, `c >= 0`: a model with an arbitrary search cost
+outside this range still satisfies it, but not the unrestricted equation. -/
+theorem grover_range_only :
+    ∃ M : Model, GroverRule M ∧ ¬ (∀ N S c : ℝ, M.grover N S c = (N + S) / 2 + c) := by
+  refine ⟨{ stdModel with grover := fun N S c => if 0 ≤ S ∧ S ≤ N ∧ 0 ≤ c then (N + S) / 2 + c else 7 }, ?_, ?_⟩
+  · intro N S c h0 h1 h2
+    simp [h0, h1, h2]
+  · intro h
+    have := h 0 1 0
+    norm_num at this
+
 end Main
 
 #print axioms nestedSearchCost_derived
@@ -719,5 +887,14 @@ end Main
 #print axioms nestedSearchCost_fails_without_grover
 #print axioms part1_fails_without_grover
 #print axioms achMono
+#print axioms valid_cfg4
+#print axioms not_valid_open_chain
+#print axioms grover_range_only
+#print axioms wedgeVolume_iff
+#print axioms wedge_range
+#print axioms cost_eq
+#print axioms nsc_c1
+#print axioms nsc_c2
+#print axioms nsc_b
 
 end TupE
