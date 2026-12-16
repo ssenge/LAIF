@@ -1,0 +1,20 @@
+import QuantumSieveRun
+#print axioms QuantumSieveRun.sum_pairing
+#print axioms QuantumSieveRun.inclusion_exclusion
+#print axioms QuantumSieveRun.runSum_eq
+#print axioms QuantumSieveRun.runSum_eq_zero
+#print axioms QuantumSieveRun.not_runBit_of_no_solution
+#print axioms QuantumSieveRun.runSum_ne_zero_prob
+#print axioms QuantumSieveRun.marked_fraction
+#print axioms QuantumSieveRun.marked_eq_empty
+#print axioms QuantumSieveRun.search_runs
+#print axioms QuantumSieveRun.cost_step
+#print axioms QuantumSieveRun.ham_adm_frac
+#print axioms QuantumSieveRun.ham_run_cost
+#print axioms QuantumSieveRun.kpath_run_cost
+#print axioms QuantumSieveRun.BBHTAt_one
+#print axioms QuantumSieveRun.xModel_content
+#print axioms QuantumSieveRun.x2Model_fails
+#print axioms QuantumSieveRun.vanishing_fails_without_pairing
+#print axioms QuantumSieveRun.ham_run_hypotheses_content
+#print axioms QuantumSieveRun.kpath_hypotheses_content

@@ -11,3 +11,9 @@ name = "QuantumSieve"
 
 [[lean_lib]]
 name = "QuantumSieveAll"
+
+[[lean_lib]]
+name = "QuantumSieveRun"
+
+[[lean_lib]]
+name = "QuantumSieveRunAxioms"
