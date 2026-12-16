@@ -50,3 +50,9 @@ name = "U06R_Main"
 
 [[lean_lib]]
 name = "U06R_Moment"
+
+[[lean_lib]]
+name = "U06T1_Axioms"
+
+[[lean_lib]]
+name = "U06T1_Limit"
