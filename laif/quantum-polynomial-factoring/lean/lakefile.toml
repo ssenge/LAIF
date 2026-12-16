@@ -24,3 +24,18 @@ name = "PolyFactorCorrect"
 
 [[lean_lib]]
 name = "PolyFactorCorrectAxioms"
+
+[[lean_lib]]
+name = "U05T1_Axioms"
+
+[[lean_lib]]
+name = "U05T1_Content"
+
+[[lean_lib]]
+name = "U05T1_Cost"
+
+[[lean_lib]]
+name = "U05T1_Depth"
+
+[[lean_lib]]
+name = "U05T1_Main"
