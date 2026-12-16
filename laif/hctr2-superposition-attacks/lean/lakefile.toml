@@ -8,3 +8,24 @@ rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 
 [[lean_lib]]
 name = "SimonHCTR"
+
+[[lean_lib]]
+name = "HctrA"
+
+[[lean_lib]]
+name = "HctrB"
+
+[[lean_lib]]
+name = "HctrC"
+
+[[lean_lib]]
+name = "HctrD1"
+
+[[lean_lib]]
+name = "HctrD2"
+
+[[lean_lib]]
+name = "HctrD3"
+
+[[lean_lib]]
+name = "HctrE"
