@@ -64,3 +64,18 @@ name = "AxiomsAll"
 
 [[lean_lib]]
 name = "MlweK"
+
+[[lean_lib]]
+name = "MlweLNum"
+
+[[lean_lib]]
+name = "MlweLDist"
+
+[[lean_lib]]
+name = "MlweL"
+
+[[lean_lib]]
+name = "MlweLTrunc"
+
+[[lean_lib]]
+name = "MlweLAxioms"
