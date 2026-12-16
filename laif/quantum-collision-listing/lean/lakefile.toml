@@ -14,3 +14,12 @@ name = "QueryModel"
 
 [[lean_lib]]
 name = "CollListMain"
+
+[[lean_lib]]
+name = "CollListFix"
+
+[[lean_lib]]
+name = "CollListFixAxioms"
+
+[[lean_lib]]
+name = "CollListFixNA"
