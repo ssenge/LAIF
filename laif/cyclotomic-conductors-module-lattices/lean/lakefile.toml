@@ -34,3 +34,21 @@ name = "CycI"
 
 [[lean_lib]]
 name = "CycJ"
+
+[[lean_lib]]
+name = "CycK"
+
+[[lean_lib]]
+name = "CycKAxioms"
+
+[[lean_lib]]
+name = "CycL"
+
+[[lean_lib]]
+name = "CycLAxioms"
+
+[[lean_lib]]
+name = "CycM"
+
+[[lean_lib]]
+name = "CycMAxioms"

@@ -1,0 +1,36 @@
+import CycM
+/-! Axioms of the theorems of CycM. -/
+#print axioms CycM.thm21aProbO_of_old
+#print axioms CycM.thm21aProb_of_O
+#print axioms CycM.thm21aProbMinO_of_old
+#print axioms CycM.thm21aProbMin_of_O
+#print axioms CycM.thm21aProbO_of_min
+#print axioms CycM.thm21c_prob_min_O
+#print axioms CycM.thm21aCostV_of_old
+#print axioms CycM.thm21aCost_of_V
+#print axioms CycM.thm21c_cost_V
+#print axioms CycM.cor136cG_of_old
+#print axioms CycM.cor136c_of_G
+#print axioms CycM.thm11b_G
+#print axioms CycM.cor136cG_content
+#print axioms CycM.thm11b_G_needs_gen
+#print axioms CycM.thmCcQ_apply
+#print axioms CycM.thm10c_final_Q
+#print axioms CycM.thmCcQ_content
+#print axioms CycM.pt_pr_pos
+#print axioms CycM.pt_pr_neg
+#print axioms CycM.goodOutMin_std
+#print axioms CycM.thm21aProbMinO_content
+#print axioms CycM.thm21aProbMin_needs_oracle
+#print axioms CycM.mStar_le_succ
+#print axioms CycM.mStar_pos
+#print axioms CycM.bcost_mono
+#print axioms CycM.bcost_max
+#print axioms CycM.thm3b
+#print axioms CycM.thm3b_content
+#print axioms CycM.bcost_fails_large_bits
+#print axioms CycM.levels_spec
+#print axioms CycM.thm3a_steps
+#print axioms CycM.idTower_family
+#print axioms CycM.thm3a_steps_content
+#print axioms CycM.family_fails_bad_base
