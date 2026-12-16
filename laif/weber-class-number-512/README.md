@@ -8,7 +8,7 @@
 
 6,262,503,984,490,932,358,745,721,482,528,922,841,978,219,389,975,605,329.
 
-The theorem holds relative to the three published theorems that [1] takes as hypotheses (the averaged Colmez conjecture [5, Theorem 1.1] and the Brumer–Stark conjecture [6, Theorem 1.3], [7, Theorem 1.1]); no form of the generalized Riemann hypothesis is assumed.
+The theorem holds relative to the three published theorems that [1] takes as hypotheses (the averaged Colmez conjecture [5, Theorem 1.1] and the Brumer–Stark conjecture [6, Theorem 1.3], [7, Theorem 1.1]). The Riemann hypothesis for totally real fields enters only in the form of the theorem of [1], named in the list below as a hypothesis of the Lean statement; the Riemann hypothesis for the zeta function of the wide Hilbert class field is not assumed separately.
 
 Previous proof: both statements under the generalized Riemann hypothesis [2, Theorem 2.2 and Corollary 2.4]. Our contribution: the hypothesis used there is a case of the extended Riemann hypothesis for totally real fields proved in [1], so the conditional statements of [2] hold as stated above. Implied by [1] and [2].
 
@@ -38,7 +38,7 @@ Lean, assuming the hypotheses below. The Lean library `Row` (`lean/`, Lean toolc
 - `ERHTotallyReal`: the extended Riemann hypothesis for totally real fields, the theorem `totallyReal_poleRemovedZeta` of [1] (commit c578e9b), relative to [5, Theorem 1.1], [6, Theorem 1.3], [7, Theorem 1.1].
 - `DedekindFunctionalEquation`: the classical functional equation of the completed Dedekind zeta function.
 - `HilbertClassFieldExists`: existence of the Hilbert class field in the wide sense (class field theory).
-- `ConditionalClassNumbers`: [2, Theorem 2.2 and Corollary 2.4]. The Riemann hypothesis for the zeta function of the wide Hilbert class field of K implies h(K) = 1 and h(Q(ζ_512)) equals the number above. This is the conclusion of [2] as stated there; its proof (explicit formula, computations) is not formalized.
+- `ConditionalClassNumbers`: [2, Theorem 2.2 and Corollary 2.4]. The Riemann hypothesis for the zeta function of the wide Hilbert class field of K implies h(K) = 1 and h(Q(ζ_512)) equals the number above. This is the form used in the proof of [2, Theorem 2.2] (explicit formula for the zeta function of the wide Hilbert class field), stated as a conditional implication; its proof (explicit formula, computations) is not formalized.
 - `UnitsRootTimesReal`: [4, Corollary 4.13], every unit of Z[ζ_512] is a power of ζ times a real unit.
 - `CyclotomicUnitIndex`: [4, Lemma 8.1 and Theorem 8.2], the cyclotomic units of the real subfield have index h⁺ in its unit group.
 

@@ -4,7 +4,7 @@ import Mathlib
 # Class number one for the real cyclotomic field of conductor 512
 
 Setting: `K = ℚ(ζ + ζ⁻¹)` for `ζ` a primitive 512-th root of unity, inside `ℚ(ζ_512)`.
-Claim: `h(K) = 1` and `h(ℚ(ζ_512))` is an explicit integer, from four inputs,
+Claim: `h(K) = 1` and `h(ℚ(ζ_512))` is an explicit integer, from six inputs,
 all taken as hypotheses (`def ... : Prop`):
 
 * the extended Riemann hypothesis for totally real fields (`ERHTotallyReal`),
@@ -12,6 +12,8 @@ all taken as hypotheses (`def ... : Prop`):
 * existence of the wide Hilbert class field (`HilbertClassFieldExists`),
 * the conditional class number computation under the Riemann hypothesis for the zeta function
   of the wide Hilbert class field (`ConditionalClassNumbers`).
+* the units of the cyclotomic field are a root of unity times a real unit (`UnitsRootTimesReal`),
+* the index of the cyclotomic units (`CyclotomicUnitIndex`).
 -/
 
 open NumberField NumberField.InfinitePlace Complex
