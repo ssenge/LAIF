@@ -18,3 +18,9 @@ name = "AxiomsAll"
 
 [[lean_lib]]
 name = "PolyFactorFix"
+
+[[lean_lib]]
+name = "PolyFactorCorrect"
+
+[[lean_lib]]
+name = "PolyFactorCorrectAxioms"
