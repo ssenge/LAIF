@@ -41,3 +41,51 @@ name = "HctrH"
 
 [[lean_lib]]
 name = "HctrHAxioms"
+
+[[lean_lib]]
+name = "U07L2_Axioms"
+
+[[lean_lib]]
+name = "U07L2_Lemma2"
+
+[[lean_lib]]
+name = "U07L3_Algebra"
+
+[[lean_lib]]
+name = "U07L3_Axioms"
+
+[[lean_lib]]
+name = "U07L3_Main"
+
+[[lean_lib]]
+name = "U07L3_Scheme"
+
+[[lean_lib]]
+name = "U07P8_Axioms"
+
+[[lean_lib]]
+name = "U07P8_Prop8"
+
+[[lean_lib]]
+name = "U07T1_Axioms"
+
+[[lean_lib]]
+name = "U07T1_Content"
+
+[[lean_lib]]
+name = "U07T1_Main"
+
+[[lean_lib]]
+name = "U07T1_TwKD"
+
+[[lean_lib]]
+name = "U07T1_Uniform"
+
+[[lean_lib]]
+name = "U07T2_Axioms"
+
+[[lean_lib]]
+name = "U07T2_Content"
+
+[[lean_lib]]
+name = "U07T2_Partial"
