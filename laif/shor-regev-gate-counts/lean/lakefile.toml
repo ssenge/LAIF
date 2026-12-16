@@ -22,3 +22,9 @@ name = "ShorE"
 
 [[lean_lib]]
 name = "ShorF"
+
+[[lean_lib]]
+name = "ShorG"
+
+[[lean_lib]]
+name = "ShorGAxioms"
