@@ -26,7 +26,7 @@ The method of Theorem 2 writes f(x) = (x + s)² − D with D ≠ 0. The function
 
 satisfy f₁(x) = f₀(x − 2s) exactly, and f₀ is injective with high probability by the Weil bound. The injectivity makes the labels of the resulting coset states exactly uniform. This is the abelian hidden shift problem on Z_p with injective functions, equivalent to the dihedral hidden subgroup problem, which Kuperberg's sieve [5, 6] solves in time 2^{O(√log p)}. Theorem 1 then gives D, and a classical test on random points confirms f. The squarefree condition excludes f = (x + s)², where χ(f(x)) = 1 except at one point and Ω(√p) queries are necessary.
 
-Status: Claim. The exact amplitude identity, the success probability of Theorem 1 for each measured rank, the norm of the Gauss sum, the hidden shift identity and the union bound for injectivity (with the Weil bound as a hypothesis) are in Lean. For Theorem 3 the Gauss sums, the exact Fourier formula for diagonal A, the line coefficients, the peak of the second transform and the algebra of the sample equations are in Lean. Theorem 1 and the reduction of Theorem 2 are checked by exact state-vector simulation, and the sieve and phase estimation by a label-level simulation for primes up to 2³². Theorem 3 is checked by exact state-vector simulation of the whole algorithm for n = 2, 3, 4, 5.
+Status: Claim for the circuits and running times; the exact distributions and the success and failure bounds of Theorems 1 and 3 and the cost bound of Theorem 2 (from the two hypotheses) are in Lean. Theorem 1 and the reduction of Theorem 2 are also checked by exact state-vector simulation, and the sieve and phase estimation by a label-level simulation for primes up to 2³². Theorem 3 is checked by exact state-vector simulation of the whole algorithm for n = 2, 3, 4, 5.
 
 ## Before and after
 
@@ -141,22 +141,20 @@ This takes seven runs of the even algorithm, each with failure probability δ/7.
 
 ## 6. Formal verification
 
-[`lean/`](lean/) is a Lean 4 library `LegendreRecon` on Mathlib with 28 theorems, no `sorry`, and only the standard axioms (propext, Classical.choice, Quot.sound), as listed by `lean/LegendreRecon/Axioms.lean` in [`lean/axioms.txt`](lean/axioms.txt). Build with `lake build` in `lean/`.
+[`lean/`](lean/) is a Lean 4 library on Mathlib (Lean 4.36.0-rc1, Mathlib revision pinned in `lean/lakefile.toml`), with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound), listed in [`lean/axioms.txt`](lean/axioms.txt). Build with `lake build` in `lean/`. The quantum circuits enter through the exact probability distributions that they produce: the amplitudes and the probabilities of the measured outcomes are computed in Lean from the Fourier formulas, and the claims are proved about these distributions. Each main theorem has a non-vacuity lemma that gives an instance of its hypotheses and a case in which its conclusion fails without a hypothesis.
 
 | Part | Theorems |
 |---|---|
-| Σ_k χ(k)ψ(ka) = χ⁻¹(a) g(χ, ψ) for all a, over any finite field and nontrivial χ | `sum_char_mul_add` |
-| Theorem 1, amplitude of the outcome D: Σ_k χ(k)ψ(−kD) Σ_y w(y)χ(y − D)ψ(ky) = g(χ, ψ) Σ_{y ≠ D} w(y) | `amplitude` |
-| \|g(χ, ψ)\|² = q for primitive ψ; \|χ(u)\|² = 1 for u ≠ 0; norm of the start state | `normSq_gaussSum`, `normSq_char`, `normSq_state` |
-| Theorem 1, success probability \|H ∖ {D}\|/q for the start state 1_H(y)χ(y − D), that is, for each measured rank | `success_probability` |
-| Theorem 2, reflection symmetry and f₁(x) = f₀(x − 2s) | `quad_reflect`, `f1_eq_shift` |
-| Theorem 2, at most q² c^m offset tuples give a non-injective f₀ when each pair agrees on at most c offsets | `card_not_injective_le` |
-| Theorem 3, Gauss sums in odd characteristic: Σ_y ψ(cy²) = χ(c)G and Σ_y ψ(cy² + by) = χ(c)Gψ(−b²/(4c)) for c ≠ 0, Σ_t χ(t)ψ(α/t) = χ(α)G, with the number of square roots 1 + χ(u) for the quadratic character | `sum_psi_sq`, `sum_psi_quad`, `sum_char_psi_inv`, `card_sqrts_quadraticChar`, `psi_sum`, `sum_psi_mul_eq_zero`, `chi_mul_self`, `chi_inv_eq`, `chi_pow_even` |
-| Theorem 3, the identity q Σ_k Σ_{y² = D Q*(k)} ψ(y − k·(x + s)) = G^{n+2} χ(D det A) χ(f(x)) and the Fourier formula (★), for diagonal A and even n | `term_eq`, `dual_cone`, `sum_psi_dot`, `fourier_coeff` |
-| Theorem 3, the coefficients on a line k = λk₀, the amplitude q − 2 of the outcome w after the transform over λ, the linear form of the sample equation, and k₀·s′ = 0, k₀ᵀM′k₀ = 0 when both roots annihilate (s′, M′) | `line_coeff`, `line_peak`, `sample_linear`, `both_signs` |
-| Theorem 3, the hypotheses on χ and ψ can hold: in every finite field of odd characteristic the quadratic character, read in ℂ, is nontrivial, quadratic and counts square roots as 1 + χ(u); and F = ZMod 3 has odd characteristic and a primitive additive character | `gauss_hypotheses`, `gauss_hypotheses_zmod_three` |
+| Σ_k χ(k)ψ(ka) = χ⁻¹(a) g(χ, ψ) for all a, over any finite field and nontrivial χ; amplitude of the outcome D; \|g(χ, ψ)\|² = q | `sum_char_mul_add`, `amplitude`, `normSq_gaussSum`, `normSq_char`, `normSq_state` |
+| Theorem 1, exact success probability Σ_j P(j) P(D \| j) with P(D \| j) = \|H_j ∖ {D}\|/q, and the bound (1 − d/q)²/d, for every h of degree 1 ≤ d < q | `LegF.theorem1`, `LegMain.theorem1`, `theorem1_content` |
+| Theorem 2, reflection symmetry, injectivity of f₀ for all but a 1/2 fraction of the offset tuples (m ≥ 200 (ln p + 1) offsets), exactly uniform labels, success probability ≥ 1/16 per round, total cost 2^{C′√(log₂ p)}, assuming the Weil bound and the dihedral hidden subgroup algorithm | `quad_reflect`, `f1_eq_shift`, `card_not_injective_le`, `LegG.theorem2_cost`, `LegMain.theorem2`, `theorem2_content` |
+| Theorem 3, Gauss sums in odd characteristic, the exact Fourier formula (★) for every symmetric invertible A, the distribution of one run (direction, line states, peak probabilities, Parseval, Schwartz–Zippel count), the cone bound and the Chernoff bound for the rank of the samples, and the equivalence of the output with f up to a square factor | `sum_psi_sq`, `sum_psi_quad`, `fourier_coeff`, `LegA.fourier_formula_general`, `LegB.*`, `LegWhole.*`, `LegModel.*` |
+| Theorem 3 for n even: M ≥ 8d + 16 ln(1/δ) independent runs, d = n + n(n+1)/2, recover (s, ssᵀ − DA⁻¹) and then χ(f̂) = χ(f) on all of Fⁿ with failure probability at most δ + 2M/q, for q ≥ 62 | `LegMain.theorem3_even`, `theorem3_even_explicit`, `theorem3_even_content`, `theorem3_even_fails_without_runs` |
+| Theorem 3 for n odd: the hyperplane reduction, and for every generic choice of the two normals and offsets (independent normals, Q\*(ν) ≠ 0, D_H ≠ 0 on the four phase-1 hyperplanes) failure probability at most δ + 14M/q for q ≥ 62 and M ≥ 8d + 16 ln(7/δ), d = m + m(m+1)/2 with n = m + 1 | `LegE.*`, `LegOdd.*`, `LegMain.theorem3_odd`, `theorem3_odd_content` |
 
-**Not formalized.** The quantum circuits (Fourier transform, coherent root finding, measurement of the rank), the product over the steps, the sum over ranks and the lower bound of Theorem 1; the Weil bound, used as the hypothesis on c; the dihedral hidden subgroup algorithms of [5, 6]; the final classical test. For Theorem 3: the reduction of a general A to a diagonal one by a linear change of variables, the probabilities of the runs, the rank and Chernoff argument, and the hyperplane geometry for odd n.
+**Assuming:** the Weil bound for the quadratic character (Schmidt, Theorem 2C; Lidl and Niederreiter, Theorem 5.41) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
+
+**Not formalized.** The quantum circuits themselves (Fourier transforms, coherent root finding, measurement of the rank) and the running time of the classical post-processing; for Theorem 3 with n odd, the probability that the random normals and offsets are generic (the theorem holds for every generic choice); the simulations of Section 4 are numerical checks.
 
 ## References
 

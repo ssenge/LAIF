@@ -8,3 +8,30 @@ rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 
 [[lean_lib]]
 name = "LegendreRecon"
+
+[[lean_lib]]
+name = "LegA"
+
+[[lean_lib]]
+name = "LegB"
+
+[[lean_lib]]
+name = "LegE"
+
+[[lean_lib]]
+name = "LegF"
+
+[[lean_lib]]
+name = "LegG"
+
+[[lean_lib]]
+name = "LegWhole"
+
+[[lean_lib]]
+name = "LegModel"
+
+[[lean_lib]]
+name = "LegOdd"
+
+[[lean_lib]]
+name = "LegMain"
