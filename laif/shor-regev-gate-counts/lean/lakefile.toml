@@ -1,0 +1,18 @@
+name = "shor_regev_gate_counts"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "ShorA"
+
+[[lean_lib]]
+name = "ShorB"
+
+[[lean_lib]]
+name = "ShorC"
+
+[[lean_lib]]
+name = "ShorD"

@@ -54,6 +54,19 @@ Corollary 4. Shifting an n-bit string x by a given amount ℓ is multiplication 
 
 The results are conditional on the construction of [1, Sections 2 to 6]. Its obliviousness at the granularity of records is checked against the description in [1], part by part as listed above; the error analysis, the template existence proofs and the repair program of the companion Fourier paper cited there are taken as stated. The rate of the o(1) term is not explicit, since the templates of [1] are found by enumeration with existence proofs. Qubit counts are not optimized: the reversible circuits use as many ancillas as gates, and for [3] the intermediate values of the repeated squaring are kept, since squaring modulo N is not invertible.
 
+## Lean
+
+`lean/` (Lean 4.36.0-rc1, Mathlib revision pinned in `lean/lakefile.toml`; only `propext`, `Classical.choice` and `Quot.sound`, listed in `lean/axioms.txt`). Circuits are a concrete model (`ShorB`: lists of instructions with a size and an evaluation function); the cited results enter as named hypotheses, each a `def ... : Prop` and an argument of the theorem.
+
+- `Assumption1` (`ShorB`): the construction of [1, Sections 2 to 6] as an oblivious record program: for every ε > 0 and all large n an admissible program with record width k ≤ c₀ log n, whose operations are circuits of size at most c₀ k log k log log k, computes n-bit multiplication in total time at most C n (log n)^{1/2+ε}.
+- `theorem1`: under `Assumption1`, for every ε > 0 there are K and N such that for n ≥ N there is a circuit of fan-in and fan-out at most 2 computing the n-bit product with at most K n (log n)^{1/2+ε} gates (`circuit_of_oblivious` is the unrolling, `size_le` the size count; `circuit_of_HvdH` is the same statement for an oblivious multiplier of time n log n).
+- `ShorA`: `ObliviousSimulation` is the classical simulation of an oblivious machine by a circuit [8] as a hypothesis, with `oblivious_circuit_family_size`, `size_from_running_time`, `fanout_two_size` for the size count.
+- `ShorC`: `Thm1Cost` (the size bound of Theorem 1), `BennettRev` ([6]), `ModMulStep`, `ShorCircuitCost` ([5]) and `RegevCircuitCost` ([3, equation (6)]) are the hypotheses. `cor2_arith`: reversible multiplication and controlled modular multiplication have n (log n)^{e+o(1)} gates and ancillas; `cor3_arith_shor`: n² (log n)^{e+o(1)} gates for the circuit of [5]; `cor3_arith_regev`: n^{3/2} (log n)^{e+o(1)} gates per run for [3]. The lemmas `Bnd.add`, `Bnd.mul_rpow`, `polylog_le`, `term_small_products` handle the o(1) terms.
+- `ShorD`: `cor4_network_gap`: from a family of networks with maximum degree at most c, coding rate 1 and flow rate at most 4c · size/(n log_{2c} n) (`CodingGapReduction`, [7, 9, 10]) and size n (log n)^{1/2+o(1)}, the flow rate is at most (log n)^{−1/2+o(1)} and the gap is at least (log n)^{1/2−ε} for large n.
+- Non-vacuity: `ObliviousSimulation_content`, `admissible_content`, `unroll_content`, `theorem1_content` (the conclusion fails for a circuit of size 0), `cor2_content`, `cor3_shor_content`, `cor3_regev_content` (`not_bnd_rpow`: the bounds are not trivial), `instFam_sizeBound`, `not_sizeBound_bad`, `cor4_content`.
+
+**Assuming:** `Assumption1` (the construction of [1]), `ObliviousSimulation` [8], `BennettRev` [6] and the circuit structure of [5] and [3]. **Not formalized:** these results themselves, and the reduction `CodingGapReduction` of Corollary 4 (the construction of the network from a circuit following [7, 9, 10] and the flow bound): `cor4_network_gap` takes it as a hypothesis, so Corollary 4 is a Claim in Lean up to this step.
+
 ## References
 
 [1] OpenAI. The logarithmic exponent of integer multiplication on tapes. OpenAI Math Release preprint, 24 Nov 2026.
