@@ -35,3 +35,9 @@ name = "HctrF"
 
 [[lean_lib]]
 name = "HctrG"
+
+[[lean_lib]]
+name = "HctrH"
+
+[[lean_lib]]
+name = "HctrHAxioms"
