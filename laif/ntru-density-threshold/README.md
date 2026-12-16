@@ -59,6 +59,8 @@ Theorem 1: Lean, assuming the log-moments of the Gamma(2, 1) law (`GammaLogMomen
 
 **Assuming:** `GammaLogMoments`. The Lean statement covers the probability bound of Theorem 1 (`NtruMain`) and, in `NtruLimits`, the limit statements for sequences of Gaussian key models: `ntru_log_gm_tendsto` (the log of GM/q converges in law to the stated limit), `ntru_limit_one`, `ntru_limit_zero` and the equivalence with c < c* (`ntru_limit_iff`), with the instance `ntru_limit_one_instance` and the failure on the wrong side of the threshold (`ntru_limit_wrong_side`). The numerical Corollary 2 and the script are not formalized. That `GammaLogMoments` holds is the classical computation of ψ(2) = 1 − γ and ψ′(2) = π²/6 − 1 and is not machine-checked here.
 
+Modules `U06R_Moment`, `U06R_Chebyshev`, `U06R_Main` (`normSq_mean_var`, `norm_sq_concentration`, `norm_concentration`, `norm_ge_threshold`): the remark after Theorem 1 on the norm of a Gaussian key. For 2n independent N(0, c²q/(2n)) coefficients (n ≥ 1), the squared norm ‖(f,g)‖² has mean c²q and variance 2c⁴q²/(2n) (from the fourth Gaussian moment 3v², proved from the derivatives of the Gaussian density), Chebyshev's inequality gives concentration of ‖(f,g)‖²/q around c² and of ‖(f,g)‖/√q around c, and hence the probability that the norm exceeds a threshold below c√q tends to 1. The decimal value c* = 1.1447… is not computed in Lean: only the definition c* = √(2e^{γ−1}) is used.
+
 ## References
 
 1. Anthropic. Galactic quasi-polynomial quantum algorithms for integral and module lattices. November 2026. https://github.com/anthropics/formal-math/tree/main/lattices (commit 487d559), papers/01-quasi-polynomial-quantum-algorithms.pdf.

@@ -38,3 +38,15 @@ name = "NtruLimits"
 
 [[lean_lib]]
 name = "NtruLimitsAxioms"
+
+[[lean_lib]]
+name = "U06R_Axioms"
+
+[[lean_lib]]
+name = "U06R_Chebyshev"
+
+[[lean_lib]]
+name = "U06R_Main"
+
+[[lean_lib]]
+name = "U06R_Moment"
