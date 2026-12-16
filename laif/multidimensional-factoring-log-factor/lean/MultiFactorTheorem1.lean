@@ -114,7 +114,7 @@ def ProductCostBound (T : ℕ → ℕ → ℝ) : Prop :=
   ∃ c : ℝ, 0 ≤ c ∧ ∀ m d : ℕ, 2 ≤ d → 0 ≤ T m d ∧
     T m d ≤ c * ((m * d : ℕ) : ℝ) * Real.log d * Real.log (m * d)
 
-/-- [3, Lemma 5], combined with the conversion of classical to quantum circuits
+/-- [3], combined with the conversion of classical to quantum circuits
 [1, Lemma 4.2]: the circuit with `d` multiplications of `m`-bit numbers for an `n`-bit
 modulus has `G n d m ≤ c d (n log n + T m d)` gates and `Q n d m ≤ c (n log n + T m d)` qubits
 (`G` counts all calls). -/
@@ -176,7 +176,7 @@ theorem cost_theorem (T : ℕ → ℕ → ℝ) (G Q : ℕ → ℕ → ℕ → �
 /-- **Theorem 1** (assembled from the proof in order). Assume the zero-free half plane
 (`GRH_Dirichlet`), the character sum bound (`CharSumBound`), the short basis theorem in terms of
 second moments (`ShortBasisFromMoments`), and the cost bounds of [1, Lemma 4.1] and
-[3, Lemma 5] (`ProductCostBound`, `CircuitCostBound`). Then
+[3] (`ProductCostBound`, `CircuitCostBound`). Then
 (1) for random primes `≤ ⌊e^{21 d}⌋` the lattice has a basis of norm `≤ e^{42(d+r)}` with
 probability `1 - O(d^{-d})`;
 (2) `d⁴` uniform integers up to `⌊e^{21 d}⌋` contain fewer than `d` primes not dividing `N` with

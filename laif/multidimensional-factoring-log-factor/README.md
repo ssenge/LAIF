@@ -6,11 +6,11 @@ Written 23 Nov 2026.
 
 L = {(e_1, …, e_d, f_1, …, f_r) ∈ Z^{d+r} : b_1^{e_1} ⋯ b_d^{e_d} x_1^{f_1} ⋯ x_r^{f_r} ≡ 1 (mod N)}
 
-to have a basis of short vectors. In [1] this is proved unconditionally for random primes b_i ≤ d^{1000d}, which have O(d log d) bits.
+to have a basis of short vectors. In [1] this is proved unconditionally for random primes b_i ≤ d^{10d}, which have O(d log d) bits.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Factoring and discrete logarithms modulo N ≤ 2^n, quantum circuit with O(√n) calls | O(n^{3/2} log³ n) gates and O(n log³ n) qubits [1, Thms 1.1 and 1.2], with O(n log² n) qubits stated in [1, Remark 1.3]; O(n^{3/2} log n) gates and O(n log n) qubits under the number-theoretic conjecture of [2, 3, 4] | O(n^{3/2} log² n) gates and O(n log² n) qubits | Lean, assuming the zero-free half plane Re s > 1/2 for the L-functions of all characters (proved in Lean in [5]), [1, Prop. 3.9, Thm 3.18, Lemmas 4.1 and 4.2] and [3, Lemma 5] as hypotheses; the inequalities of Lemma 1 also checked by script |
+| Thm 1 | Factoring and discrete logarithms modulo N ≤ 2^n, quantum circuit with O(√n) calls | O(n^{3/2} log³ n) gates and O(n log³ n) qubits [1, Thms 1.1 and 1.2], with O(n log² n) qubits stated in [1, Remark 1.3]; O(n^{3/2} log n) gates and O(n log n) qubits under the number-theoretic conjecture of [2, 3, 4] | O(n^{3/2} log² n) gates and O(n log² n) qubits | Lean, assuming the zero-free half plane Re s > 1/2 for the L-functions of all characters (proved in Lean in [5]), [1, Prop. 3.9, Thm 3.18, Lemmas 4.1 and 4.2] and [3] as hypotheses; the inequalities of Lemma 1 also checked by script |
 
 That the hypothesis on the zeros would remove a logarithmic factor is noted in [1, Section 1.4 (1)]. Here the proof is given: with that hypothesis, random primes up to X = e^{21d}, of O(d) bits, suffice for the short basis of [1, Thm 3.18], and all other steps of [1] stay as they are.
 
@@ -28,7 +28,7 @@ E[|F_{χ,H}(b)|²] ≤ (2H + 1)^d (Σ_{|h| ≤ 2H} |E χ^h(b_1)|)^d.
 
 If ord(χ) ≥ e^{10d}, at most 4H e^{−10d} + 1 of the h with |h| ≤ 2H make χ^h principal, and each of the other at most 4H + 1 terms is at most e^{−10d}. So the inner sum is at most 10 H e^{−10d}, and E[|F_{χ,H}(b)|²] ≤ 30^d e^{−10d²} H^{2d}. There are fewer than N ≤ e^{d²} characters, so the sum in the claim is at most e^{d²} 30^{d/2} e^{−5d²} H^d ≤ d^{−2d} H^d. ∎
 
-Lemma 1 is stronger than the bound that [1, Prop. 3.14] gives for X = d^{1000d} through the zero-density estimate and the exceptional characters of [1, Lemmas 3.11 to 3.13]: it sums over all characters of large order, not only over those trivial on the subgroup used there. With the hypothesis no character is exceptional, and the union bound over all characters suffices.
+Lemma 1 is stronger than the bound that [1, Prop. 3.14] gives for X = d^{10d} through the zero-density estimate and the exceptional characters of [1, Lemmas 3.11 to 3.13]: it sums over all characters of large order, not only over those trivial on the subgroup used there. With the hypothesis no character is exceptional, and the union bound over all characters suffices.
 
 ## Theorem 1, the proof
 
@@ -36,13 +36,13 @@ Lemma 1 is stronger than the bound that [1, Prop. 3.14] gives for X = d^{1000d} 
 
 **Sampling.** A uniform integer up to X is a prime not dividing N with probability at least c/log X = c/(21d), so d⁴ samples contain d such primes with probability 1 − O(1/N), as in [1, Lemma 4.3].
 
-**Cost.** The only step of the circuit of [3, 4] that depends on the size of the b_i is the product ∏ b_i^{t_i} with t_i ∈ {0, 1} [1, Section 4.2]. For d numbers of m bits it takes O(m d log d · log(md)) operations [1, Lemma 4.1], and a reversible circuit of the same order of gates and qubits. With m = O(d) this is O(d² log² d) = O(n log² n), in place of O(d² log³ d) for m = O(d log d) in [1]. The circuit of [3, Lemma 5] then has O(d(n log n + n log² n)) = O(n^{3/2} log² n) gates, and the qubit count is O(n log n) plus the O(n log² n) of the product, with the plain conversion of [1, Lemma 4.2] from classical to quantum circuits. The classical parts, the extra uniform element x for factoring [1, Lemma 4.5] and the discrete logarithm reduction [1, Section 4.2] are unchanged. ∎
+**Cost.** The only step of the circuit of [3, 4] that depends on the size of the b_i is the product ∏ b_i^{t_i} with t_i ∈ {0, 1} [1, Section 4.2]. For d numbers of m bits it takes O(m d log d · log(md)) operations [1, Lemma 4.1], and a reversible circuit of the same order of gates and qubits. With m = O(d) this is O(d² log² d) = O(n log² n), in place of O(d² log³ d) for m = O(d log d) in [1]. The circuit of [3] then has O(d(n log n + n log² n)) = O(n^{3/2} log² n) gates, and the qubit count is O(n log n) plus the O(n log² n) of the product, with the plain conversion of [1, Lemma 4.2] from classical to quantum circuits. The classical parts, the extra uniform element x for factoring [1, Lemma 4.5] and the discrete logarithm reduction [1, Section 4.2] are unchanged. ∎
 
 The remaining logarithmic factor is the gap between primes of O(d) bits and the primes of O(log d) bits assumed in [2, 3, 4]. A related question, how many small primes with exponents 0 or 1 generate (Z/qZ)^× for almost all q, is studied in [6]. In Lemma 1 the bound on each character must beat the number of characters, about e^{d²}, which needs log X of order d; the case X = d^{O(1)} stays open.
 
 ## Scripts
 
-`sim/check_bounds.py` checks the two inequalities of Lemma 1 numerically (the character bound from some d on for several values of A, and the union over e^{d²} characters for 2 ≤ d < 5000), and compares the product cost m d log d log(md) for m = log₂(d^{1000d}) and m = log₂(e^{21d}); the ratio divided by log₂ d stays near a constant.
+`sim/check_bounds.py` checks the two inequalities of Lemma 1 numerically (the character bound from some d on for several values of A, and the union over e^{d²} characters for 2 ≤ d < 5000), and compares the product cost m d log d log(md) for m = log₂(d^{10d}) and m = log₂(e^{21d}); the ratio divided by log₂ d stays near a constant.
 
 ```
 python sim/check_bounds.py
@@ -51,10 +51,10 @@ A=10: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 57
 A=1000: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 68
 A=1e+06: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 84
 e^{d^2} 30^{d/2} e^{-5d^2} <= d^{-2d} for 2 <= d < 5000
-n=1024: product cost old/new divided by log2 d = 49.3
-n=4096: product cost old/new divided by log2 d = 47.9
-n=16384: product cost old/new divided by log2 d = 46.7
-n=65536: product cost old/new divided by log2 d = 45.7
+n=1024: product cost old/new divided by log2 d = 0.35
+n=4096: product cost old/new divided by log2 d = 0.35
+n=16384: product cost old/new divided by log2 d = 0.35
+n=65536: product cost old/new divided by log2 d = 0.35
 ```
 
 ## Lean
@@ -64,7 +64,7 @@ n=65536: product cost old/new divided by log2 d = 45.7
 - `GRH_Dirichlet`: no zeros of L(s, χ) with Re s > 1/2 for every non-principal Dirichlet character χ (the hypothesis of [5]).
 - `CharSumBound`: the bound |Σ_{p ≤ X} ψ(p)| ≤ A π(X) X^{−1/2} log³(NX) for non-principal ψ modulo N whose L-function has no zero with Re s > 1/2 [1, Prop. 3.9].
 - `ShortBasisFromMoments`: [1, Thm 3.18] in the form used above: if the second-moment bound of Lemma 1 holds for the distribution of b, then the lattice L has a basis of norm at most e^{42(d+r)} with probability 1 − O(d^{−d}). It is proved from the cited lemmas of [1] by `shortBasisFromMoments_of_cited`, so that `theorem1` can be applied with the five hypotheses `Lemma34`, `Lemma37`, `Lemma38`, `Lemma316` and `Lemma317` ([1, Lemmas 3.4, 3.7, 3.8, 3.16, 3.17], stated for all tuples of units modulo N) in place of `ShortBasisFromMoments`. The original statements of [1, Prop. 3.14] and [1, Thm 3.18] are `Prop314` and `Thm318` in `MultiFactorSBHyp`.
-- `ProductCostBound` ([1, Lemma 4.1]) and `CircuitCostBound` ([3, Lemma 5] with [1, Lemma 4.2]): the operation count of the product of d numbers of m bits and the gate and qubit counts of the circuit.
+- `ProductCostBound` ([1, Lemma 4.1]) and `CircuitCostBound` ([3] with [1, Lemma 4.2]): the operation count of the product of d numbers of m bits and the gate and qubit counts of the circuit.
 
 What is proved:
 
@@ -75,7 +75,7 @@ What is proved:
 - `MultiFactorShortBasis`, `MultiFactorSB*`: the derivation of `ShortBasisFromMoments` from the cited lemmas of [1] (the second-moment step, the L2 triangle inequality and Chebyshev's inequality, the choice of the two box sizes H₀ and H₁ and the norm bound e^{42(d+r)}). Non-vacuity: `shortBasis_instance`, `no_short_basis`, `shortBasis_needs_moments`.
 - Non-vacuity: `cost_arithmetic_content`, `char_bound_arith_content`, `union_arith_content`, `lemma1_content` and `theorem1_content` (the two cost hypotheses hold for T = m d log d log(md) and the matching G and Q).
 
-**Assuming:** the hypotheses above. **Not formalized:** the explicit formula behind [1, Prop. 3.9], the proofs of the cited lemmas of [1], and the circuits of [3, 4]; the Lean statement counts gates and qubits through `CircuitCostBound`, not through a circuit model.
+**Assuming:** the hypotheses above. **Not formalized:** the explicit formula behind [1, Prop. 3.9], the proofs of the cited lemmas of [1], and the circuits of [3, 4]; the Lean statement counts gates and qubits through `CircuitCostBound`, not through a circuit model. The gate and qubit bounds are proved from `ProductCostBound` and `CircuitCostBound` for functions that satisfy them; `CircuitCostBound` is stated for all n, d ≥ 2 and m (the use in the proof has d = ⌈√n⌉). The vectors x_1, …, x_r of the Lean hypothesis `ShortBasisFromMoments` are fixed, while [1, Thm 3.18] also allows them to depend on b. Non-vacuity of the moment lemmas is shown for small cases (`lemma1_content`, `shortBasis_instance`) and of the cost hypotheses for T = m d log d log(md).
 
 ## Use of AI
 

@@ -19,11 +19,11 @@ for d in range(2, 5000):
     assert d * d + d / 2 * math.log(30) - 5 * d * d <= -2 * d * math.log(d)
 print("e^{d^2} 30^{d/2} e^{-5d^2} <= d^{-2d} for 2 <= d < 5000")
 
-# (3) product cost m d log d log(md), with d = sqrt(n): old m = 1000 d log2 d, new m = 21 d / ln 2
+# (3) product cost m d log d log(md), with d = sqrt(n): old m = 10 d log2 d, new m = 21 d / ln 2
 for n in [2**10, 2**12, 2**14, 2**16]:
     d = math.isqrt(n)
     T = lambda m: m * d * math.log(d) * math.log(m * d)
-    old, new = T(1000 * d * math.log2(d)), T(21 * d / math.log(2))
+    old, new = T(10 * d * math.log2(d)), T(21 * d / math.log(2))
     r = old / new / math.log2(d)
-    print(f"n={n}: product cost old/new divided by log2 d = {r:.1f}")
-    assert r >= 30  # the saving is at least a constant times log d
+    print(f"n={n}: product cost old/new divided by log2 d = {r:.2f}")
+    assert r >= 0.3  # the saving is at least a constant times log d
