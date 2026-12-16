@@ -1,0 +1,34 @@
+import MlweM
+
+#print axioms MlweM.xmul_mem_iff
+#print axioms MlweM.dgm_map
+#print axioms MlweM.ecoef_law
+#print axioms MlweM.noise_indep
+#print axioms MlweM.lemma2a_lattice
+#print axioms MlweM.lemma2_lattice
+#print axioms MlweM.lemma2b_lattice
+#print axioms MlweM.lemma2b_uniform_lattice
+#print axioms MlweM.lemma2a_lattice_content
+#print axioms MlweM.lemma2b_lattice_content
+#print axioms MlweM.lemma2a_needs_box
+#print axioms MlweM.lemma2b_needs_far
+#print axioms MlweM.xmul_evec
+#print axioms MlweM.nuE_xpow
+#print axioms MlweM.sampleLaw_rot
+#print axioms MlweM.lemma3a_lattice
+#print axioms MlweM.lemma3_lattice
+#print axioms MlweM.lemma3a_lattice_uniform
+#print axioms MlweM.rotE_complex
+#print axioms MlweM.theta_cos_injective
+#print axioms MlweM.lemma3b_lattice
+#print axioms MlweM.lemma3a_lattice_content
+#print axioms MlweM.lemma3b_lattice_content
+#print axioms MlweM.lemma3b_lattice_needs_commute
+#print axioms MlweM.latData8_outMono
+#print axioms MlweM.latData8_initOut
+#print axioms MlweM.lemma8_lattice
+#print axioms MlweM.theorem7_lattice
+#print axioms MlweM.instK_smooth
+#print axioms MlweM.dist_instK_45
+#print axioms MlweM.cond8_45
+#print axioms MlweM.lemma8_lattice_content

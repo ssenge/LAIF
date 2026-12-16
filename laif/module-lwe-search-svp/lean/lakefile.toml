@@ -79,3 +79,9 @@ name = "MlweLTrunc"
 
 [[lean_lib]]
 name = "MlweLAxioms"
+
+[[lean_lib]]
+name = "MlweM"
+
+[[lean_lib]]
+name = "MlweMAxioms"
