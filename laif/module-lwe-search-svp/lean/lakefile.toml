@@ -58,3 +58,9 @@ name = "MlweI"
 
 [[lean_lib]]
 name = "MlweJ"
+
+[[lean_lib]]
+name = "AxiomsAll"
+
+[[lean_lib]]
+name = "MlweK"
