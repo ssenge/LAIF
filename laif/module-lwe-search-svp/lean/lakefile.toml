@@ -19,3 +19,12 @@ name = "MlweC"
 
 [[lean_lib]]
 name = "MlweD"
+
+[[lean_lib]]
+name = "MlweE"
+
+[[lean_lib]]
+name = "MlweF"
+
+[[lean_lib]]
+name = "MlweG"
