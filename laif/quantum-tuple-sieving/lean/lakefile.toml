@@ -46,3 +46,18 @@ name = "U09T1_NonVac"
 
 [[lean_lib]]
 name = "U09T1_Rows"
+
+[[lean_lib]]
+name = "U09T2_Axioms"
+
+[[lean_lib]]
+name = "U09T2_Interval"
+
+[[lean_lib]]
+name = "U09T2_Main"
+
+[[lean_lib]]
+name = "U09T2_Regime"
+
+[[lean_lib]]
+name = "U09T2_Rows"
