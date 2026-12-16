@@ -61,3 +61,24 @@ name = "MultiFactorFix1"
 
 [[lean_lib]]
 name = "MultiFactorFix2"
+
+[[lean_lib]]
+name = "U04L1_Axioms"
+
+[[lean_lib]]
+name = "U04L1_Lemma1"
+
+[[lean_lib]]
+name = "U04T1_Axioms"
+
+[[lean_lib]]
+name = "U04T1_Circuit"
+
+[[lean_lib]]
+name = "U04T1_Cost"
+
+[[lean_lib]]
+name = "U04T1_Params"
+
+[[lean_lib]]
+name = "U04T1_Product"
