@@ -8,7 +8,7 @@ namespace NtruThreshold
 open MeasureTheory ProbabilityTheory Real
 open scoped NNReal ENNReal
 
-/-- Classical: for Γ ~ Gamma(2,1) (density x e^{-x} on (0,∞)), E ln Γ = ψ(2) = 1 - γ and Var ln Γ = ψ'(2) = π²/6 - 1. Source: digamma/trigamma at 2 (Abramowitz-Stegun 6.3.2, 6.4.2). -/
+/-- Classical: for Γ ~ Gamma(2,1) (density x e^{-x} on (0,∞)), E ln Γ = ψ(2) = 1 - γ and Var ln Γ = ψ'(2) = π²/6 - 1. Source: ψ(1) = -γ, ψ'(1) = π²/6 and the recurrences ψ(z+1) = ψ(z) + 1/z, ψ'(z+1) = ψ'(z) - 1/z² (Abramowitz-Stegun 6.3.2, 6.3.5, 6.4.2, 6.4.6). -/
 def GammaLogMoments : Prop :=
   (∫ x in Set.Ioi (0:ℝ), Real.log x * (x * Real.exp (-x))) = 1 - Real.eulerMascheroniConstant ∧
   (∫ x in Set.Ioi (0:ℝ), (Real.log x - (1 - Real.eulerMascheroniConstant)) ^ 2 * (x * Real.exp (-x))) = Real.pi ^ 2 / 6 - 1

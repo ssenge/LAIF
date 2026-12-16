@@ -57,7 +57,7 @@ Theorem 1: Lean, assuming the log-moments of the Gamma(2, 1) law (`GammaLogMomen
 - `threshold_algebra`: c² e^{1−γ}/2 < 1 exactly when c < √(2 e^{γ−1}).
 - Non-vacuity: `ntru_hyp_satisfiable` (the probability space with independent N(0, c² q/(2n)) coordinates exists), `ntru_nonvacuous` (the theorem applied to it) and `ntru_bound_content` (the bound is positive and below 1 for ε = 1).
 
-**Assuming:** `GammaLogMoments`. The Lean statement covers Theorem 1; the numerical Corollary 2 and the script are not formalized.
+**Assuming:** `GammaLogMoments`. The Lean statement covers the probability bound of Theorem 1; the limit statements (probability tending to 1 or 0) and the equivalence with GM < q, the numerical Corollary 2 and the script are not formalized. That `GammaLogMoments` holds is the classical computation of ψ(2) = 1 − γ and ψ′(2) = π²/6 − 1 and is not machine-checked here.
 
 ## References
 
