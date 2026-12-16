@@ -164,7 +164,9 @@ In Lean, `LegMain.theorem2` bounds the number of coset states and of rounds by 2
 
 **Assuming:** the Weil bound for the quadratic character ([17, Theorem 5.41]) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
 
-**Not formalized.** The cost model of the decoder is a parameter (how a machine realizes it is not modelled), the running time of the classical post-processing; the simulations of Section 4 are numerical checks.
+Modules `LegH`, `LegHCore`, `LegHPost`, `LegHQuadric`, `LegHSolve`: the classical post-processing as programs in a register machine with unit-cost field operations (a constant counts as one instruction, a zero pivot is repaired branch-free); the program for the constant term and its correctness (`halfProg_correct`), the test of the quadratic coefficients (`quadTest_correct`, `thm2Post_correct`), the nested step (`nestedBlocks_correct`), the elimination that solves the linear system for Theorem 3 (`elimProg_solves`, correct when the kernel is trivial), the polynomial cost bound of the post-processing of Theorem 3 (`thm3Post_cost_poly`) and the total cost of Theorem 2 as the sum of the decoder cost and the post-processing (`theorem2_total_cost`, instance `theorem2_total_instance_17`).
+
+**Not formalized.** The cost model of the decoder is a parameter (how a machine realizes it is not modelled); for Theorem 3 the register-level correctness of the stages that write the equation coefficients and assemble the system (only the solve and the final character stage are proved correct) and the link between the equation of the samples and the linear system; the simulations of Section 4 are numerical checks.
 
 ## References
 

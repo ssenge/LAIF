@@ -50,3 +50,21 @@ name = "LegGen"
 
 [[lean_lib]]
 name = "LegFix"
+
+[[lean_lib]]
+name = "LegHCore"
+
+[[lean_lib]]
+name = "LegHSolve"
+
+[[lean_lib]]
+name = "LegHPost"
+
+[[lean_lib]]
+name = "LegHQuadric"
+
+[[lean_lib]]
+name = "LegH"
+
+[[lean_lib]]
+name = "LegHAxioms"
