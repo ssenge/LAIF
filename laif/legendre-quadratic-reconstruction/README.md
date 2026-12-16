@@ -156,9 +156,11 @@ The circuits of Theorem 1 and of the coset step of Theorem 2 are formalized as u
 
 The circuit of Theorem 3 for n even (steps 1 to 4 of Section 3) is formalized in the same way (`LegCirc3`): the oracle, the Fourier gate over F^n, the direction gate and the transform over the line parameter are isometries (`oracleFlagGateG_nrm`, `fourierGateN_nrm`, `dirGate_nrm`), the amplitude of the final state is the exact Fourier formula (`state4_apply`, `fcoef_eq`), the peak lemma holds for the circuit (`circuit_peak`), and its measurement distribution equals the model `LegModel.runProb` (`circuit_runProb`). Non-vacuity: `circuit_content`, `fourierGateN_fails_without_primitive`.
 
+The circuit of Theorem 3 for odd n (`LegCirc4`) restricts the query to an affine hyperplane: `hEmbed` is the embedding F^(n-1) → F^n (injective, `hEmbed_injective`), the restricted query state is the push-forward of the even-n state of the restricted quadratic form (`state1_transfer`, `queryH_eq_push`), its norm is 1, and its measurement distribution equals the model of `LegOdd` (`hyperplane_runProb`, `hyperplane_circuit`), under the conditions Q*(ν) ≠ 0 and D_H ≠ 0 of Section 3. Non-vacuity: `hyperplane_content` (an instance over F_5 with n = 3), `embed_fails_without_rank`, `restricted_singular_instance`.
+
 **Assuming:** the Weil bound for the quadratic character ([17, Theorem 5.41]) and the dihedral hidden subgroup algorithm of [5] (Theorem 1.1), both as named hypotheses `LegG.WeilBound` and `LegG.KuperbergDHSP`, used in Theorem 2 only.
 
-**Not formalized.** The quantum circuits of Theorem 3 for odd n (the restriction of the oracle to an affine hyperplane; their measurement distribution is taken as the model of `LegOdd`), the running time of the classical post-processing, and for Theorem 3 with n odd the probability that the random normals and offsets are generic (the theorem holds for every generic choice); the simulations of Section 4 are numerical checks.
+**Not formalized.** For Theorem 3 with n odd, the probability that the random normals and offsets are generic (the theorem holds for every generic choice); the running time of the classical post-processing; the simulations of Section 4 are numerical checks.
 
 ## References
 

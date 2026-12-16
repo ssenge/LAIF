@@ -41,3 +41,6 @@ name = "LegCirc"
 
 [[lean_lib]]
 name = "LegCirc3"
+
+[[lean_lib]]
+name = "LegCirc4"
