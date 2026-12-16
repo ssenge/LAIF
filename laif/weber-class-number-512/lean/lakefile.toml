@@ -7,3 +7,27 @@ rev = "master"
 
 [[lean_lib]]
 name = "Row"
+
+[[lean_lib]]
+name = "U13R3_Axioms"
+
+[[lean_lib]]
+name = "U13R3_Main"
+
+[[lean_lib]]
+name = "U13R5_Axioms"
+
+[[lean_lib]]
+name = "U13R5_Final"
+
+[[lean_lib]]
+name = "U13R5_Index"
+
+[[lean_lib]]
+name = "U13R5_Real"
+
+[[lean_lib]]
+name = "U13R6_Axioms"
+
+[[lean_lib]]
+name = "U13R6_Transfer"
