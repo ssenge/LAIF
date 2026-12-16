@@ -1,0 +1,24 @@
+name = "cyclotomic_conductors_module_lattices"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "CycA"
+
+[[lean_lib]]
+name = "CycB"
+
+[[lean_lib]]
+name = "CycC"
+
+[[lean_lib]]
+name = "CycD"
+
+[[lean_lib]]
+name = "CycE"
+
+[[lean_lib]]
+name = "CycF"
