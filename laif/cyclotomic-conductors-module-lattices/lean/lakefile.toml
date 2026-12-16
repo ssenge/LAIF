@@ -358,3 +358,11 @@ name = "U12T18_Axioms"
 
 [[lean_lib]]
 name = "U12T18_Main"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets", "Targets.+"]
+
+[[lean_lib]]
+name = "Units"
+globs = ["Units.+"]

@@ -16,7 +16,7 @@ The canonical filtration of `Res M` is a strictly increasing chain of subgroups 
 quotients are semistable with strictly decreasing slopes.
 
 Results of the cited paper [1] enter as named hypotheses: `Thm107` ([1, Theorem 10.7]),
-`Lemma4c`, `Lemma4d` (the slope bounds of Lemma 4, in the form used below),
+`Lemma4c`, `Lemma4d` (the slope bounds of Lemma 4 of the proof, in the form used below),
 `FirstTermIneq` (the slope inequality [1, Lemma 10.6] applied to the map `X1 ⊗ O → M`, with the
 norm bound of Lemma 4(c)), and the chain property of the output of Approx ([1, Theorem 14.1(a)]).
 -/
