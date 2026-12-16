@@ -1,7 +1,4 @@
 -- Formalization of: multidimensional factoring / discrete logarithms, one logarithmic factor less.
--- Targets: cost_arithmetic, char_bound_arith, union_arith (statements as given), then Lemma 1.
--- Statement adjustments: `GRH_Dirichlet` gets the instance binder `[NeZero q]` (needed for the
--- L-function of a Dirichlet character), and `cost_arithmetic` has its stray comment removed.
 import Mathlib
 import MultiFactorMoment
 import MultiFactorPrimes
