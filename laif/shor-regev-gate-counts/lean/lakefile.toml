@@ -16,3 +16,6 @@ name = "ShorC"
 
 [[lean_lib]]
 name = "ShorD"
+
+[[lean_lib]]
+name = "ShorE"
