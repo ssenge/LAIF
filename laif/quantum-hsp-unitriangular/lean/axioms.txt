@@ -19,3 +19,6 @@
 'UnitriHSP.marked_content' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnitriHSP.unitriangular_hsp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'UnitriHSP.unitriangular_hsp_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitriHSP.hsp_total_cost_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitriHSP.algorithm_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitriHSP.algorithm_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

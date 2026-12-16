@@ -706,17 +706,31 @@ theorem marked_content : ∀ s : ZMod 5, (∃ k : ℕ, (k : ZMod 5) ≠ 0 ∧ in
 theorem hsp_total_cost_content :
     (∀ N M : ℕ, 1 ≤ M → M ≤ N → (1 : ℝ) ≤ 1 * Real.sqrt ((N : ℝ) / M)) ∧
     ¬ ((10 : ℝ) * (1 * Real.log 5 ^ (0 : ℝ)) ≤
-      1 * 1 * Real.sqrt 5 * Real.log 5 ^ (0 : ℝ)) := by
-  constructor
+      1 * 1 * Real.sqrt 5 * Real.log 5 ^ (0 : ℝ)) ∧
+    ∃ E : ℕ → ℕ → ℝ,
+      ¬ (∀ N M : ℕ, 1 ≤ M → M ≤ N → E N M ≤ 1 * Real.sqrt ((N : ℝ) / M)) ∧
+      ¬ (E (5 - 1) 1 * (1 * Real.log (5 : ℕ) ^ (0 : ℝ)) ≤
+        1 * 1 * Real.sqrt (5 : ℕ) * Real.log (5 : ℕ) ^ (0 : ℝ)) := by
+  have h5 : Real.sqrt 5 < 10 := by
+    have h : Real.sqrt 5 ≤ Real.sqrt 9 := Real.sqrt_le_sqrt (by norm_num)
+    have h9 : Real.sqrt 9 = 3 := by
+      rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3)]
+    linarith
+  refine ⟨?_, ?_, fun _ => 10, ?_, ?_⟩
   · intro N M hM hN
     have hm : 0 < (M : ℝ) := by exact_mod_cast (show 0 < M by omega)
     rw [one_mul, Real.one_le_sqrt, le_div_iff₀ hm, one_mul]
     exact_mod_cast hN
-  · have h : Real.sqrt 5 ≤ Real.sqrt 9 := Real.sqrt_le_sqrt (by norm_num)
-    have h9 : Real.sqrt 9 = 3 := by
-      rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3)]
-    rw [h9] at h
-    norm_num <;> linarith
+  · simp only [Real.rpow_zero, mul_one]
+    intro h; linarith
+  · intro h
+    have := h 4 1 le_rfl (by norm_num)
+    have h2 : Real.sqrt ((4 : ℕ) / ((1 : ℕ) : ℝ)) = 2 := by
+      rw [show (((4 : ℕ) : ℝ) / ((1 : ℕ) : ℝ)) = 2 ^ 2 by norm_num,
+        Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
+    rw [h2] at this; norm_num at this
+  · simp only [Real.rpow_zero, mul_one]
+    intro h; norm_num at h; linarith
 
 namespace Five
 
@@ -870,6 +884,9 @@ end UnitriHSP
 #print axioms UnitriHSP.lemma2_case2
 #print axioms UnitriHSP.marked_iff_case1
 #print axioms UnitriHSP.hsp_total_cost
+#print axioms UnitriHSP.hsp_total_cost_content
+#print axioms UnitriHSP.algorithm_success
+#print axioms UnitriHSP.algorithm_cost
 #print axioms UnitriHSP.marked_content
 #print axioms UnitriHSP.unitriangular_hsp
 #print axioms UnitriHSP.unitriangular_hsp_content
