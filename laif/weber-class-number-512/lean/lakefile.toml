@@ -49,3 +49,9 @@ name = "U13X_Main"
 
 [[lean_lib]]
 name = "U13X_Numeric"
+
+[[lean_lib]]
+name = "U13ZAxioms"
+
+[[lean_lib]]
+name = "U13Z_Main"
