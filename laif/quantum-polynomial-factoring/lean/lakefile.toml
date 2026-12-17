@@ -47,3 +47,45 @@ globs = ["Targets", "Targets.+"]
 [[lean_lib]]
 name = "Units"
 globs = ["Units.+"]
+
+[[lean_lib]]
+name = "U05C2_Algebra"
+
+[[lean_lib]]
+name = "U05C2_Asymp"
+
+[[lean_lib]]
+name = "U05C2_Axioms"
+
+[[lean_lib]]
+name = "U05C2_Content"
+
+[[lean_lib]]
+name = "U05C2_Correct"
+
+[[lean_lib]]
+name = "U05C2_Cost"
+
+[[lean_lib]]
+name = "U05C2_Defs"
+
+[[lean_lib]]
+name = "U05C2_Final1"
+
+[[lean_lib]]
+name = "U05C2_Final2"
+
+[[lean_lib]]
+name = "U05C2_Final3"
+
+[[lean_lib]]
+name = "U05C2_Levels"
+
+[[lean_lib]]
+name = "U05C2_Main"
+
+[[lean_lib]]
+name = "U05C2_Sizes"
+
+[[lean_lib]]
+name = "U05C2_Stages"
