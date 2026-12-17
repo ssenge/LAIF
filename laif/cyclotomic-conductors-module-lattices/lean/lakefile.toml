@@ -465,3 +465,15 @@ name = "U12X_Main"
 
 [[lean_lib]]
 name = "U12X_Slopes"
+
+[[lean_lib]]
+name = "U12ZAxioms"
+
+[[lean_lib]]
+name = "U12Z_Count"
+
+[[lean_lib]]
+name = "U12Z_Main"
+
+[[lean_lib]]
+name = "U12Z_Norm"
