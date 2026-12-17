@@ -82,3 +82,63 @@ name = "U04T1_Params"
 
 [[lean_lib]]
 name = "U04T1_Product"
+
+[[lean_lib]]
+name = "U04T1_Count"
+
+[[lean_lib]]
+name = "U04T1_Facts"
+
+[[lean_lib]]
+name = "U04T1_Geom"
+
+[[lean_lib]]
+name = "U04T1_Inner"
+
+[[lean_lib]]
+name = "U04T1_Model"
+
+[[lean_lib]]
+name = "U04T1_Perp"
+
+[[lean_lib]]
+name = "U04T1_Pipe"
+
+[[lean_lib]]
+name = "U04T1_Read"
+
+[[lean_lib]]
+name = "U04T1_Runs"
+
+[[lean_lib]]
+name = "U04T1_SB"
+
+[[lean_lib]]
+name = "U04T1_SB1"
+
+[[lean_lib]]
+name = "U04T1_SBCount"
+
+[[lean_lib]]
+name = "U04T1_SBMain"
+
+[[lean_lib]]
+name = "U04T1_SBThm"
+
+[[lean_lib]]
+name = "U04T1_SamplingExp"
+
+[[lean_lib]]
+name = "U04T1_SamplingLaw"
+
+[[lean_lib]]
+name = "U04CMAxioms"
+
+[[lean_lib]]
+name = "U04CM_Main"
+
+[[lean_lib]]
+name = "U04CM_Product"
+
+[[lean_lib]]
+name = "U04CM_Sampler"
