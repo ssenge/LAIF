@@ -335,3 +335,30 @@ globs = ["Targets", "Targets.+"]
 [[lean_lib]]
 name = "Units"
 globs = ["Units.+"]
+
+[[lean_lib]]
+name = "U01YAxioms"
+
+[[lean_lib]]
+name = "U01Y_Bridges"
+
+[[lean_lib]]
+name = "U01Y_Generic"
+
+[[lean_lib]]
+name = "U01Y_Layers"
+
+[[lean_lib]]
+name = "U01Y_Main"
+
+[[lean_lib]]
+name = "U01Y_Paths"
+
+[[lean_lib]]
+name = "U01Y_Run"
+
+[[lean_lib]]
+name = "U01Y_Search"
+
+[[lean_lib]]
+name = "U01Y_Tours"
