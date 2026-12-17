@@ -158,6 +158,8 @@ Further modules in `lean/Units/`: `T01_Lemma2_SC` (the explicit hidden subgroup 
 
 Modules `lean/U07X_Main` and `U07X_Generic`: binary coordinates of the POLYVAL quotient. The powers of the residue class of the variable, in increasing order of degree, give binary coordinates of width 128 (`polyvalBasis`, `polyvalBits_pow`, `polyval_width`), with a non-vacuity statement (`polyval_width_content`).
 
+Modules `lean/U07Y_Generic` and `lean/U07Y_Main`: the gate-level Simon sampling circuit. Binary oracle circuits are run on states of an input register and an output register (`run_append`, `run_cnotLayer`, `run_xorCircuit`); a layer of Hadamard gates, the CNOT layer that copies the oracle value into the output register and a second layer of Hadamard gates give the Simon amplitude (`simon_amplitude`, `gateProb_simon`), and for an oracle that factors through an additive map the measurement outcome is orthogonal to the hidden subgroup (`simon_lift`, `gate_sample_orthogonal`). The statement is orthogonality of the sample; it makes no claim of uniformity on the orthogonal complement.
+
 ## References
 
 1. P. Crowley, N. Huckleberry, E. Biggers. Length-preserving encryption with HCTR2. Cryptology ePrint Archive 2021/1441.
