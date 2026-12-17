@@ -101,3 +101,13 @@ name = "U08T3_Even"
 
 [[lean_lib]]
 name = "U08T3_Odd"
+
+[[lean_lib]]
+name = "U08CMAxioms"
+
+[[lean_lib]]
+name = "U08CM_Generic"
+
+[[lean_lib]]
+name = "U08CM_Main"
+
