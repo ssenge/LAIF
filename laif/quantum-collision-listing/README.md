@@ -108,6 +108,8 @@ Modules `CollListCor`, `CollListCorUp`, `CollListCorProb`: Corollary 2 for K col
 
 Claude Opus 5.5 (Anthropic) was used to develop the algorithm and proofs, to write the check scripts and the Lean file, and to draft the text.
 
+Modules `lean/U02L4_State` and `lean/U02L4_Content`: Lemma 4 as a statement on quantum states. A state of the walk is an amplitude function on subsets of a finite set; measuring X(S) gives the outcome X with probability |{S marked : X(S) = X}| / |marked|, and after deleting the entries of X the state is the uniform superposition over the unmarked (r − |X|)-subsets of D′. `U02L4_Content` shows that the statement is not empty.
+
 ## References
 
 [1] X. Bonnetain, A. Chailloux, A. Schrottenloher, Y. Shen. Finding many collisions via reusable quantum walks. EUROCRYPT 2023. arXiv:2205.14023.

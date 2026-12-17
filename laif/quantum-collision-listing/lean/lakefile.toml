@@ -109,3 +109,12 @@ name = "U02T1_NonDom"
 
 [[lean_lib]]
 name = "U02T1_Theorem1"
+
+[[lean_lib]]
+name = "U02L4_Axioms"
+
+[[lean_lib]]
+name = "U02L4_Content"
+
+[[lean_lib]]
+name = "U02L4_State"
