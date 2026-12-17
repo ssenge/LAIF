@@ -162,3 +162,15 @@ globs = ["Targets", "Targets.+"]
 [[lean_lib]]
 name = "Units"
 globs = ["Units.+"]
+
+[[lean_lib]]
+name = "U11L8_Alg"
+
+[[lean_lib]]
+name = "U11L8_Axioms"
+
+[[lean_lib]]
+name = "U11L8_Crt"
+
+[[lean_lib]]
+name = "U11L8_Slot"
