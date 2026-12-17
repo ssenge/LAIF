@@ -97,3 +97,12 @@ globs = ["Targets", "Targets.+"]
 [[lean_lib]]
 name = "Units"
 globs = ["Units.+"]
+
+[[lean_lib]]
+name = "U07XAxioms"
+
+[[lean_lib]]
+name = "U07X_Generic"
+
+[[lean_lib]]
+name = "U07X_Main"

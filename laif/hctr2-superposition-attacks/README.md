@@ -156,6 +156,8 @@ Further modules in `lean/Units/`: `T01_Lemma2_SC` (the explicit hidden subgroup 
 
 **Not formalized.** The field GF(2^128) with its fixed polynomial (x is a fixed nonzero element), the key recovery for HCTR++ as a conjunct inside `thm1_hctrpp_concrete` itself (it is the separate conjunct of `thm1_hctrpp_concrete_hash`), the gate-level circuit (CNOT from x into the output register, the |+⟩ trick on the first block) and the oracle built from the cipher, uniformity of the derived key in HCTR2-TwKD, AES and POLYVAL themselves (the hash enters as an additive map, or as a polynomial for key recovery), partial last blocks and the length and tweak encodings, and the passage from the expected number of samples to a query count.
 
+Modules `lean/U07X_Main` and `U07X_Generic`: binary coordinates of the POLYVAL quotient. The powers of the residue class of the variable, in increasing order of degree, give binary coordinates of width 128 (`polyvalBasis`, `polyvalBits_pow`, `polyval_width`), with a non-vacuity statement (`polyval_width_content`).
+
 ## References
 
 1. P. Crowley, N. Huckleberry, E. Biggers. Length-preserving encryption with HCTR2. Cryptology ePrint Archive 2021/1441.
