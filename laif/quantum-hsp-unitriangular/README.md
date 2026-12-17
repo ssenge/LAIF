@@ -92,6 +92,9 @@ So the right ratio is the unique marked item among the p − 1 candidates, and a
 
 Modules `lean/U03T1_*` (Lean: cost model with named primitive costs): the algorithm of Theorem 1 as a randomized procedure that carries separate counters for queries to the hiding function and for further gates (`U03T1_Model`, `U03T1_Cited`, `U03T1_Alg`), correctness of its stages (`U03T1_Correct`, `U03T1_Group`, `U03T1_Gd`), the amplified solver with a one-sided check (`U03T1_Solve`), the gate and query accounting (`U03T1_Cost`) and the theorem for all primes p ≥ 5 (`U03T1_Main`), with a non-vacuity instance and the failure without the hypotheses (`U03T1_Nonvac`). The primitives are the gate costs of addition, multiplication and zero test on ℓ-bit numbers (`U03T1_Cost.Prim`) and three named hypotheses `def ... : Prop`: the reduction of [1, Proposition 2 with Section 4.4 and Propositions 3, 5, 6, 7, 8] (`CitedR`), the algorithm of [2, Theorem 6] for F_p⁴ ⋊ Z_p (`CitedB`) and amplitude amplification with unknown success probability [4] (`CitedQ`).
 
+Modules `lean/U03CM_*` (Lean: cost model with named primitive costs): a second accounting of Theorem 1 with two counters for the reduction, the search over the nonzero slopes and a fresh run (`U03CM_Counts`, `U03CM_Search`), and the total (`U03CM_Main`): for a bound B = c (log p)^k of the cited procedures, the query bound has degree 2k in log p and the further gate bound has degree 4k, with constants independent of p. The primitives are named hypotheses: the reduction, residual oracle and decoding [1, Proposition 2], the semidirect product solver [2, Theorem 6], the order p⁵ solver [5, Theorem 1], amplification with unknown success probability [4, Theorem 3], and the local costs of arithmetic, label comparison, preparation and reflection [8, 9].
+
+
 ## References
 
 1. D. Poquillon. Perspectives on the hidden subgroup problem over unitriangular groups. arXiv:2611.23590 (2026).

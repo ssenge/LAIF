@@ -52,3 +52,15 @@ name = "U03T1_Nonvac"
 
 [[lean_lib]]
 name = "U03T1_Solve"
+
+[[lean_lib]]
+name = "U03CMAxioms"
+
+[[lean_lib]]
+name = "U03CM_Counts"
+
+[[lean_lib]]
+name = "U03CM_Main"
+
+[[lean_lib]]
+name = "U03CM_Search"
