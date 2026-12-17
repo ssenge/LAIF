@@ -453,3 +453,15 @@ name = "U12XT20_Filtration"
 
 [[lean_lib]]
 name = "U12XT20_Packing"
+
+[[lean_lib]]
+name = "U12XAxioms"
+
+[[lean_lib]]
+name = "U12X_Generic"
+
+[[lean_lib]]
+name = "U12X_Main"
+
+[[lean_lib]]
+name = "U12X_Slopes"

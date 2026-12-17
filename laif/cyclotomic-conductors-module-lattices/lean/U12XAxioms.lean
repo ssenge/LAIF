@@ -1,0 +1,37 @@
+import U12X_Main
+
+#print axioms U12X.rank_change
+#print axioms U12X.twist_pure
+#print axioms U12X.twist_smul
+#print axioms U12X.rank_restrict
+#print axioms U12X.conjugate_rank
+#print axioms U12X.conjugate_le
+#print axioms U12X.orbitSum_add
+#print axioms U12X.orbitSum_pure
+#print axioms U12X.orbitSum_one
+#print axioms U12X.trace_expansion
+#print axioms U12X.descend
+#print axioms U12X.Determinants.First.semistable
+#print axioms U12X.Determinants.First.maximum
+#print axioms U12X.Determinants.line_max
+#print axioms U12X.Extended.slope_eq
+#print axioms U12X.lemma4b
+#print axioms U12X.evaluate_nonzero
+#print axioms U12X.TraceMetric.bound
+#print axioms U12X.lemma4c
+#print axioms U12X.cyclotomic_upper
+#print axioms U12X.annihilator_rank
+#print axioms U12X.quotient_dual
+#print axioms U12X.dual_degree
+#print axioms U12X.loss_bound
+#print axioms U12X.lemma4d
+#print axioms U12X.Example.first_line
+#print axioms U12X.Example.tensor_rank
+#print axioms U12X.Example.unit_extension
+#print axioms U12X.Example.unit_semistable
+#print axioms U12X.Example.lemma4b_nonvacuous
+#print axioms U12X.Example.unit_map
+#print axioms U12X.Example.lemma4c_nonvacuous
+#print axioms U12X.Example.rational_bound
+#print axioms U12X.Example.unit_min
+#print axioms U12X.Example.lemma4d_nonvacuous
