@@ -28,3 +28,171 @@ name = "ShorG"
 
 [[lean_lib]]
 name = "ShorGAxioms"
+
+[[lean_lib]]
+name = "U10C2_Arith"
+
+[[lean_lib]]
+name = "U10C2_Axioms"
+
+[[lean_lib]]
+name = "U10C2_Blocks"
+
+[[lean_lib]]
+name = "U10C2_Compute"
+
+[[lean_lib]]
+name = "U10C2_Est"
+
+[[lean_lib]]
+name = "U10C2_Main"
+
+[[lean_lib]]
+name = "U10C2_NonVac"
+
+[[lean_lib]]
+name = "U10C2_PartA"
+
+[[lean_lib]]
+name = "U10C2_PartB"
+
+[[lean_lib]]
+name = "U10C2_Red"
+
+[[lean_lib]]
+name = "U10C2_Rev"
+
+[[lean_lib]]
+name = "U10C3a_Axioms"
+
+[[lean_lib]]
+name = "U10C3a_Blocks"
+
+[[lean_lib]]
+name = "U10C3a_Main"
+
+[[lean_lib]]
+name = "U10C3a_Model"
+
+[[lean_lib]]
+name = "U10C3a_Mult"
+
+[[lean_lib]]
+name = "U10C3a_NonVac"
+
+[[lean_lib]]
+name = "U10C3a_Order"
+
+[[lean_lib]]
+name = "U10C3a_QFT"
+
+[[lean_lib]]
+name = "U10C3a_Shor"
+
+[[lean_lib]]
+name = "U10C3b_Add"
+
+[[lean_lib]]
+name = "U10C3b_Barrett"
+
+[[lean_lib]]
+name = "U10C3b_Bits"
+
+[[lean_lib]]
+name = "U10C3b_Circuit"
+
+[[lean_lib]]
+name = "U10C3b_Cl"
+
+[[lean_lib]]
+name = "U10C3b_ClMath"
+
+[[lean_lib]]
+name = "U10C3b_Mul"
+
+[[lean_lib]]
+name = "U10C3b_NF"
+
+[[lean_lib]]
+name = "U10C3b_NFB"
+
+[[lean_lib]]
+name = "U10C3b_Scan"
+
+[[lean_lib]]
+name = "U10C4_Axioms"
+
+[[lean_lib]]
+name = "U10C4_Circuit"
+
+[[lean_lib]]
+name = "U10C4_Code"
+
+[[lean_lib]]
+name = "U10C4_Compose"
+
+[[lean_lib]]
+name = "U10C4_Content"
+
+[[lean_lib]]
+name = "U10C4_Decoder"
+
+[[lean_lib]]
+name = "U10C4_Flow"
+
+[[lean_lib]]
+name = "U10C4_Main"
+
+[[lean_lib]]
+name = "U10C4_Mult"
+
+[[lean_lib]]
+name = "U10C4_Net"
+
+[[lean_lib]]
+name = "U10C4_Shift"
+
+[[lean_lib]]
+name = "U10T1_AnyFn"
+
+[[lean_lib]]
+name = "U10T1_Circuit"
+
+[[lean_lib]]
+name = "U10T1_Diag"
+
+[[lean_lib]]
+name = "U10T1_FanOut"
+
+[[lean_lib]]
+name = "U10T1_Init"
+
+[[lean_lib]]
+name = "U10T1_Machine"
+
+[[lean_lib]]
+name = "U10T1_Prog"
+
+[[lean_lib]]
+name = "U10T1_RP"
+
+[[lean_lib]]
+name = "U10T1_Reg"
+
+[[lean_lib]]
+name = "U10CMAxioms"
+
+[[lean_lib]]
+name = "U10CM_Circuits"
+
+[[lean_lib]]
+name = "U10CM_Main"
+
+[[lean_lib]]
+name = "U10CM_Network"
+
+[[lean_lib]]
+name = "U10CM_Runs"
+
+[[lean_lib]]
+name = "U10CM_Templates"
