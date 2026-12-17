@@ -96,6 +96,8 @@ Modules `U09T2_Interval`, `U09T2_Regime`, `U09T2_Rows`, `U09T2_Main` (`U09T2.the
 Modules `lean/Units/T09_Conc_a` (upper tail of the number of list vectors in a region), `T09_Row08` and `T09_Row09` (table rows of Theorem 1, part 2, at the memories 0.18 and 0.1825, with the exact memory bound).
 
 
+Modules `lean/U09X_*` (Lean: cost model with named primitive costs): Theorem 1 in `U09X_Main.theorem1`. The minimum memory exponent over closing four-chains is proved in `minimalMemory4` (`memory4_lower`: for every valid chain the exponent is at least the value 0.172369 of the optimal chain, with the memory exponent written as minus one sixth of the binary logarithm of the product of the three squared sines, `memExp4_log`), the time exponent 0.3044954 of the minimum-memory chain and the table of the memories in [0.1625, 0.1887) with the listed time and tolerance 10⁻⁶ follow, with time below 0.2989 at every memory of the table. The nested search cost is derived from the algorithm in `nestedSearchCost`. The primitives are named hypotheses: `GroverRule` for search [1, Section 2.3.3], `CapVolume` and `WedgeVolume` for spherical volumes [1, Lemmas 2.7 and 2.8] and `RandomLike` for expected counts [1, Section 4]. `minimalMemory4_nonvac`, `nestedSearchCost_nonvac` and `theorem1_nonvac` give instances in which the hypotheses hold, and a constant search exponent of 1000 precludes both bounds.
+
 ## References
 
 1. L. Engelberts, Y. Chen, A. S. Gilani, M.-I. van Hoof, S. Jeffery, R. de Wolf. An improved quantum algorithm for 3-tuple lattice sieving. arXiv:2510.08473.
