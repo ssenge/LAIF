@@ -186,3 +186,15 @@ name = "U11P_Generic"
 
 [[lean_lib]]
 name = "U11P_Main"
+
+[[lean_lib]]
+name = "U11ZAxioms"
+
+[[lean_lib]]
+name = "U11Z_Circuit"
+
+[[lean_lib]]
+name = "U11Z_Main"
+
+[[lean_lib]]
+name = "U11Z_Uniform"
