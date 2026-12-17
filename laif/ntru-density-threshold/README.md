@@ -39,6 +39,9 @@ with Γ_j independent Gamma(2, 1) variables (a χ² variable with 4 degrees of f
 
 For Γ ~ Gamma(2, 1), E ln Γ = ψ(2) = 1 − γ and Var ln Γ = ψ′(2) = π²/6 − 1, where ψ is the digamma function. With nσ² = c²q/2, the mean of ln(GM/q) is ln(c² e^{1−γ}/2) and its variance is 2ψ′(2)/n = (π²/3 − 2)/n; the bound follows from Chebyshev's inequality. For c < c* the centre ln(c² e^{1−γ}/2) is negative, so (★) holds outside an event of probability O(1/n); for c > c* the centre is positive and (★) fails outside such an event. ∎
 
+Modules `lean/U06X_Main` and `U06X_Generic`: Theorem 1 (a) and (b) in the form `theorem_one_a` (the probability bound for every ε > 0, from `GammaLogMoments`) and `theorem_one_b` (the limit statement for a key sequence, from `GammaLogMoments` and a key-sequence hypothesis), with the bound GM ≤ ‖(f, g)‖² for even n (`GM_le_pairSq`) and the limit of a bound of order 1/nᵢ (`U06X_Generic`).
+
+
 ## Numerical checks
 
 `sim/threshold_check.py` asserts the closed form of c* and the limit 1.0446, samples continuous Gaussian keys for c ∈ {1.10, 1.13, 1.16, 1.20} and n up to 16384 (output in `sim/out_threshold_check.txt`; at n = 16384 the fractions are 1, 1, 0, 0), and samples rounded Gaussian keys with the parameters of Corollary 2.

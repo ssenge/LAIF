@@ -56,3 +56,12 @@ name = "U06T1_Axioms"
 
 [[lean_lib]]
 name = "U06T1_Limit"
+
+[[lean_lib]]
+name = "U06XAxioms"
+
+[[lean_lib]]
+name = "U06X_Generic"
+
+[[lean_lib]]
+name = "U06X_Main"
