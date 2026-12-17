@@ -111,3 +111,17 @@ name = "U08CM_Generic"
 [[lean_lib]]
 name = "U08CM_Main"
 
+[[lean_lib]]
+name = "U08XAxioms"
+
+[[lean_lib]]
+name = "U08X_Circuit"
+
+[[lean_lib]]
+name = "U08X_Count"
+
+[[lean_lib]]
+name = "U08X_Generic"
+
+[[lean_lib]]
+name = "U08X_Main"
