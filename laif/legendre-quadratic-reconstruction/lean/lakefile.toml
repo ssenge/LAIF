@@ -125,3 +125,15 @@ name = "U08X_Generic"
 
 [[lean_lib]]
 name = "U08X_Main"
+
+[[lean_lib]]
+name = "U08ZAxioms"
+
+[[lean_lib]]
+name = "U08Z_Main"
+
+[[lean_lib]]
+name = "U08Z_Values"
+
+[[lean_lib]]
+name = "U08Z_Verify"
