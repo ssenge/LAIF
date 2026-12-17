@@ -302,3 +302,28 @@ name = "U01C9_Axioms"
 
 [[lean_lib]]
 name = "U01C9_TSPBelow"
+
+[[lean_lib]]
+name = "U01CMAxioms"
+
+[[lean_lib]]
+name = "U01CM_ArbGroups"
+
+[[lean_lib]]
+name = "U01CM_Generic"
+
+[[lean_lib]]
+name = "U01CM_Graph"
+
+[[lean_lib]]
+name = "U01CM_Instances"
+
+[[lean_lib]]
+name = "U01CM_Main"
+
+[[lean_lib]]
+name = "U01CM_Model"
+
+[[lean_lib]]
+name = "U01CM_Packing"
+

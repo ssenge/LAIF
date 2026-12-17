@@ -68,6 +68,8 @@ Modules with the prefix `U01` (one claim each, with `*_Axioms` modules; standard
 
   Sizes: n ≤ 10, k ≤ 6, q = 3.
 
+Modules `lean/U01CM_*` (Lean: cost model with named primitive costs): claims C10 and C12 as budgets of the run: for a polynomial primitive allowance B, K trials and D evaluations per label subset, 42 K / √P queries, 420 B K D 2^L / √P gates, 3 B qubits and no quantum random access queries (`U01CM_Main`: `C10`, `C12`). The model is in `U01CM_Model` (a query is one invocation of the reversible predicate or a check of a measured value), the counting lemmas for the grouped contraction algorithm in `U01CM_ArbGroups`, independent tests at a common error budget in `U01CM_Generic`, the uniform split and the number of samples in `U01CM_Graph`, the types of a packing of p disjoint q-sets in `U01CM_Packing`, and satisfiable instances in `U01CM_Instances`. The primitives are named hypotheses: BBHT search iterations, checks, reflection gates and input wires (`BBHT`), reversible summand evaluation, addition, zero testing and scratch wires (`Reversible`), and counting, partition decoding and index registers (`Counting`).
+
 ## References
 
 [1] A. Björklund. Determinant sums for undirected Hamiltonicity. SIAM J. Comput. 43(1), 2014. arXiv:1008.0541.
