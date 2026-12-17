@@ -108,7 +108,11 @@ theorem slotGroup_equiv_galois (c : ℕ) (hc : 0 < c) :
 
 /-- **Theorem 7 over the concrete algebra** (residue field `ZMod q`, discretized torus, product
 Gaussian slot noise), from the cited hypotheses `PinskerAll`, `GaussKL`, the world laws, the
-one-round step `Prop22`, and the smoothing estimate `Smooth8`. -/
+one-round step `Prop22`, and the smoothing estimate `Smooth8`. For these weights, which are Gaussian in the
+centred representative with no wrap-around, `Smooth8` holds at precision 0 (`Lr = 1`) and can fail at positive precision at noise
+rates close to 1 (for `c = 4`, `q = 5`, `Lr = 2`, `α = 4/5`, `δ = 1/10`, `m = 1` the total variation is about
+`0.0052`, above `δ / (40 m) = 0.0025`). The periodized weights of `U11P_Alg` are the model for which `Smooth8` is
+stated; see `U11P.theorem7_periodized`. -/
 theorem theorem7_concrete (Lr : ℕ) (hL : 0 < Lr) (OutW : ℕ → ℕ → ℝ → ℝ → Prop)
     {C1 Ce : ℝ} (hC1 : 0 < C1) (hCe : 0 < Ce)
     (hW : (dataC Lr hL OutW).toW.WorldOK) (hP : (dataC Lr hL OutW).toW.PinskerAll)

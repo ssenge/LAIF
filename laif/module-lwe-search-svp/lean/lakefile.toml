@@ -174,3 +174,15 @@ name = "U11L8_Crt"
 
 [[lean_lib]]
 name = "U11L8_Slot"
+
+[[lean_lib]]
+name = "U11PAxioms"
+
+[[lean_lib]]
+name = "U11P_Alg"
+
+[[lean_lib]]
+name = "U11P_Generic"
+
+[[lean_lib]]
+name = "U11P_Main"
