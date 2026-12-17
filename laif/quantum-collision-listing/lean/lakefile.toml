@@ -118,3 +118,21 @@ name = "U02L4_Content"
 
 [[lean_lib]]
 name = "U02L4_State"
+
+[[lean_lib]]
+name = "U02CMAxioms"
+
+[[lean_lib]]
+name = "U02CM_Classes"
+
+[[lean_lib]]
+name = "U02CM_Main"
+
+[[lean_lib]]
+name = "U02CM_Primitives"
+
+[[lean_lib]]
+name = "U02CM_Run"
+
+[[lean_lib]]
+name = "U02CM_Stages"
