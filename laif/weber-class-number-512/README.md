@@ -56,6 +56,8 @@ Modules `U13R3_Main`, `U13R5_Real`, `U13R5_Index`, `U13R5_Final`, `U13R6_Transfe
 
 **Not formalized:** the contents of [1], [2], [5], [6], [7] and the two cited facts of [4] enter as the hypotheses above. Mathlib's `dedekindZeta` is the Dirichlet series, so the analytic continuation enters through `ERHTotallyReal`. That the hypotheses can hold together is not proved in Lean; they are the published theorems.
 
+Modules `lean/U13X_*`: Theorem D (the bound of [2, Lemma 5.2], `U13X_Formula.theoremD`) and Corollary E (the class number of the real field of conductor 512 is less than 147, `U13X_Main.corollaryE`) from named hypotheses: `ERHTotallyReal`, `DedekindFunctionalEquation`, `GaussianExplicitFormula`, existence and data of the Hilbert class field, principal splitting, the root discriminant formula `Discriminant512` ([2, Section 6]) and the principal splitting of the ten primes of residue class 1 or −1 modulo 512 `PrincipalPrimes512` ([2, Lemma 7.1 and Section 7]). The numerical steps (the archimedean integral, the lower bound from the primes and the rounding to 147) are proved in `U13X_Integral` and `U13X_Numeric`.
+
 ## References
 
 1. AxiomMath. The extended Riemann hypothesis for totally real fields. Lean 4 repository, commit c578e9b (29 November 2026). https://github.com/AxiomMath/erh-totally-real

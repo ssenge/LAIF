@@ -31,3 +31,21 @@ name = "U13R6_Axioms"
 
 [[lean_lib]]
 name = "U13R6_Transfer"
+
+[[lean_lib]]
+name = "U13XAxioms"
+
+[[lean_lib]]
+name = "U13X_Formula"
+
+[[lean_lib]]
+name = "U13X_Generic"
+
+[[lean_lib]]
+name = "U13X_Integral"
+
+[[lean_lib]]
+name = "U13X_Main"
+
+[[lean_lib]]
+name = "U13X_Numeric"
