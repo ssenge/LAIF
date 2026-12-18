@@ -137,3 +137,18 @@ name = "U08Z_Values"
 
 [[lean_lib]]
 name = "U08Z_Verify"
+
+[[lean_lib]]
+name = "U08T3Axioms"
+
+[[lean_lib]]
+name = "U08T3_Cost"
+
+[[lean_lib]]
+name = "U08T3_Main"
+
+[[lean_lib]]
+name = "U08T3_Random"
+
+[[lean_lib]]
+name = "U08T3_Recovery"
