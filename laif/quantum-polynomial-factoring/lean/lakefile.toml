@@ -164,3 +164,18 @@ name = "U05V_Cost"
 
 [[lean_lib]]
 name = "U05V_Special"
+
+[[lean_lib]]
+name = "U05WAxioms"
+
+[[lean_lib]]
+name = "U05W_Content"
+
+[[lean_lib]]
+name = "U05W_Cost"
+
+[[lean_lib]]
+name = "U05W_Levels"
+
+[[lean_lib]]
+name = "U05W_Main"
