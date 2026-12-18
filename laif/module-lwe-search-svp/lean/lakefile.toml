@@ -360,3 +360,24 @@ name = "U11H3_Slot"
 
 [[lean_lib]]
 name = "U11H3_Var"
+
+[[lean_lib]]
+name = "U11JAxioms"
+
+[[lean_lib]]
+name = "U11J_Main"
+
+[[lean_lib]]
+name = "U11J_NonVac"
+
+[[lean_lib]]
+name = "U11QAxioms"
+
+[[lean_lib]]
+name = "U11Q_Det"
+
+[[lean_lib]]
+name = "U11Q_Main"
+
+[[lean_lib]]
+name = "U11Q_Prob"
