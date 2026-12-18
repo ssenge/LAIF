@@ -432,3 +432,30 @@ name = "U11Y_Rot"
 
 [[lean_lib]]
 name = "U11Y_Seg"
+
+[[lean_lib]]
+name = "U11M3Axioms"
+
+[[lean_lib]]
+name = "U11M3_Dg"
+
+[[lean_lib]]
+name = "U11M3_Main"
+
+[[lean_lib]]
+name = "U11M3_SD"
+
+[[lean_lib]]
+name = "U11M3_Summ"
+
+[[lean_lib]]
+name = "U11M3_World"
+
+[[lean_lib]]
+name = "U11M4Axioms"
+
+[[lean_lib]]
+name = "U11M4_Main"
+
+[[lean_lib]]
+name = "U11M4_NonVac"
