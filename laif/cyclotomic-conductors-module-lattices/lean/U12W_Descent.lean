@@ -69,9 +69,12 @@ def Minimum (L : CycA.EucLat) (θ : ℝ) : Prop :=
   (∀ (s : ℕ), 0 < s → ∀ v : Fin s → L.Λ, 0 < sqDet L v → θ ^ (2*s) ≤ sqDet L v) ∧
   (∃ (s : ℕ), 0 < s ∧ ∃ v : Fin s → L.Λ, θ ^ (2*s) = sqDet L v)
 
-/-- [1, Section 10, Theorem 10.7]. The first minimum is positive and bounds
-the determinants of lines and nonzero kernels. Each canonical filtration has
-primitive terms and increasing semistable pieces. Its isometric image is canonical. -/
+/-- For conductors that are powers of two this is contained in [1, Definition 9.3,
+Theorem 10.1, Corollary 10.8 and Corollary 11.4(a)]; for the other conductors it is our
+own statement, with the canonical filtration as a primitive. It concerns lattices of rank at
+least one. The first minimum is positive and bounds the determinants of lines and nonzero
+kernels. Each canonical filtration has primitive terms and increasing semistable pieces.
+Its isometric image is canonical. -/
 def N1 : Prop :=
   0 < R.ndmin ∧
   Minimum R.L R.ndmin ∧
@@ -84,12 +87,13 @@ def N1 : Prop :=
     (1 ≤ q.j → 0 ≤ q.nd ∧ ∃ v : Fin (q.j * (R.d i).totient) → R.L.Λ,
       0 < sqDet R.L v ∧ q.nd ^ (2 * (q.j * (R.d i).totient)) = sqDet R.L v)
 
-/-- [1, Section 10, Theorem 10.7]. Uniqueness of the canonical terms. -/
+/-- Uniqueness of the canonical terms, [1, Definition 9.3 and Theorem 10.1] for conductors
+that are powers of two and our own statement for the other conductors. -/
 def N2 : Prop :=
   ∀ i, i ≤ R.t → ∀ A B, (R.Q i).canonical A → (R.Q i).canonical B → A = B
 
-/-- [1, Section 10, Theorem 10.7 and Theorem 11.14, Step 1].
-Covolumes multiply for the orthogonal quotient norm, including the quotient by D. -/
+/-- [1, Lemma 10.5 (additivity) and Theorem 11.14, Step 1], and our own statement for the
+other conductors. Covolumes multiply for the orthogonal quotient norm, including the quotient by D. -/
 def E1 : Prop :=
   ∀ i, i ≤ R.t →
     let q := R.Q i
@@ -98,7 +102,8 @@ def E1 : Prop :=
       q.det (m+1) = q.det m * q.T.ν (m+1) ^ (q.rank (m+1) - q.rank m)) ∧
     q.det q.cut = q.nd ^ (q.j * (R.d i).totient) * q.quotient
 
-/-- [1, Theorem 11.14, Step 2, (11.3)]. For a stable term, the image of z is
+/-- [1, Proposition 11.8, Lemma 11.10(c) and Theorem 11.14, Step 2, (11.3)], and our own
+statement for the other conductors. For a stable term, the image of z is
 zero or has full rank and finite index. In the latter case the quotient metric
 dominates the weighted ring metric. The kernel has real dimension j φ(d). -/
 def E23 : Prop :=
@@ -129,8 +134,9 @@ def Window (γ : ℚ) (c : ℕ) (θ ρ : ℝ) : Prop :=
   0 < ρ ∧ (∃ q : ℚ, ρ ^ 2 = q) ∧ θ / γ ≤ ρ ∧
     vJ (Jleast γ c) / nu c ^ (1 / (Jleast γ c : ℝ)) * ρ < θ
 
-/-- [1, Corollary 11.17]. The arithmetic primitive compares powers and
-approximates θ² to relative error δ/4. The squared radius is rounded upwards. -/
+/-- [1, Corollary 11.17] gives a radius ϱ ≥ ndmin/γ with ϱ² rational. The explicit form
+below is our own statement: the arithmetic primitive compares powers and approximates θ² to
+relative error δ/4, and the squared radius is rounded upwards. -/
 def RadiusArithmetic (γ : ℚ) : Prop :=
   (∃ ρ, Window γ c R.ndmin ρ) →
   ∃ δ q : ℚ, 0 < (δ : ℝ) ∧ (δ : ℝ) ≤ 1 ∧

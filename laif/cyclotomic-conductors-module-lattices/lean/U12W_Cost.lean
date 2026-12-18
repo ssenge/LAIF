@@ -43,7 +43,8 @@ structure Sizes where
   powerBasis : ℕ
   encoding : ℕ
 
-/-- [1, Theorem 11.14(b), Step 3 and Corollary 11.17]. Local estimates
+/-- Our own statement; [1, Theorem 11.14(b), Step 3 and Corollary 11.17] give only
+polynomial bounds. Local estimates
 for a reduced basis. The determinant loss of the projected ring contributes n².
 The inverse metric enters through its square root. -/
 def BitEstimates (C N J β : ℕ) (s : Sizes) : Prop :=
@@ -142,20 +143,24 @@ def polynomial (C N J β M levels F : ℕ) :=
   (J+1) * work C N J β ^ C + levels * callBound C N J β F +
     J * M * work C N J β ^ C + work C N J β ^ C
 
-/-- [1, Corollary 11.17 and Theorem 11.14(b)]. Arithmetic for J comparisons,
+/-- Our own statement of explicit bounds; [1, Corollary 11.17 and Theorem 11.14(b)] give
+polynomial bounds. Arithmetic for J comparisons,
 radius selection, intersections, and output. -/
 def ArithmeticCost (L : Ledger) (C N J β t : ℕ) : Prop :=
   L.setup ≤ (J+1) * work C N J β ^ C ∧ L.finish ≤ work C N J β ^ C ∧
   ∀ i, i < t+2 → (L.call i).arithmetic ≤ (1 + N + J + (L.call i).size.encoding)^C
 
-/-- [1, Theorem 11.14(b), Step 3]. Orthogonalization and basis reduction
+/-- Our own statement of explicit bounds; [1, Theorem 11.14(b), Step 3] gives polynomial
+bounds. Orthogonalization and basis reduction
 are charged on the input plus the length of the filtration answer. -/
 def GramSchmidtCost (L : Ledger) (C N J t : ℕ) : Prop :=
   ∀ i, i < t+2 → (L.call i).gramSchmidt ≤
     (1 + N + J + (L.call i).size.encoding + (L.call i).filterCost)^C
 
-/-- [1, Theorem A and Theorem 11.14(b)]. The filtration primitive at a
-divisor of c, with rank bounded by k*, has multiplier F from Theorem 3(a). -/
+/-- [1, Theorem A and Theorem 11.14(b)]. The filtration primitive at a divisor of c, with
+rank bounded by k*, has multiplier F from Theorem 3(a). The classical form is a bound that
+holds for every run, which is stronger than the bound on the expected number of steps of
+the randomized search in [1, Theorem A]; the quantum form is that of [1, Theorem B]. -/
 def FiltrationCost (L : Ledger) (C N J t F c K : ℕ) (rank conductor : ℕ → ℕ) : Prop :=
   ∀ i, i < t+2 → conductor i ∣ c → rank i ≤ K →
     (L.call i).filterCost ≤ F * (1 + N + J + (L.call i).size.encoding)^C
