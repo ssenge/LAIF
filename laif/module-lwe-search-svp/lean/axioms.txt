@@ -351,3 +351,6 @@
 'U11Z.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U11Z.zeroGuess_success' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U11Z.lemma2_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11V2.compress_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11V2.lemma3b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11V2.lemma3b_fails_N1' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -198,3 +198,9 @@ name = "U11Z_Main"
 
 [[lean_lib]]
 name = "U11Z_Uniform"
+
+[[lean_lib]]
+name = "U11V2Axioms"
+
+[[lean_lib]]
+name = "U11V2_Main"
