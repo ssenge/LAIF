@@ -246,3 +246,9 @@ name = "U11RAxioms"
 
 [[lean_lib]]
 name = "U11R_Main"
+
+[[lean_lib]]
+name = "U11CCAxioms"
+
+[[lean_lib]]
+name = "U11CC_Main"
