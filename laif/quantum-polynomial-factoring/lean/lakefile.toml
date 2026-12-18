@@ -137,3 +137,15 @@ name = "U05B_Levels"
 
 [[lean_lib]]
 name = "U05B_Main"
+
+[[lean_lib]]
+name = "U05DAxioms"
+
+[[lean_lib]]
+name = "U05D_Average"
+
+[[lean_lib]]
+name = "U05D_Checked"
+
+[[lean_lib]]
+name = "U05D_Main"
