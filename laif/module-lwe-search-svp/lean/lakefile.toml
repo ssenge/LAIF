@@ -381,3 +381,54 @@ name = "U11Q_Main"
 
 [[lean_lib]]
 name = "U11Q_Prob"
+
+[[lean_lib]]
+name = "U11WAxioms"
+
+[[lean_lib]]
+name = "U11W_Main"
+
+[[lean_lib]]
+name = "U11M2Axioms"
+
+[[lean_lib]]
+name = "U11M2_Main"
+
+[[lean_lib]]
+name = "U11B1Axioms"
+
+[[lean_lib]]
+name = "U11B1_Arith"
+
+[[lean_lib]]
+name = "U11B1_Main"
+
+[[lean_lib]]
+name = "U11B1_Model"
+
+[[lean_lib]]
+name = "U11B1_NonVac"
+
+[[lean_lib]]
+name = "U11YAxioms"
+
+[[lean_lib]]
+name = "U11Y_Deriv"
+
+[[lean_lib]]
+name = "U11Y_Geom"
+
+[[lean_lib]]
+name = "U11Y_Main"
+
+[[lean_lib]]
+name = "U11Y_Mat"
+
+[[lean_lib]]
+name = "U11Y_NonVac"
+
+[[lean_lib]]
+name = "U11Y_Rot"
+
+[[lean_lib]]
+name = "U11Y_Seg"
