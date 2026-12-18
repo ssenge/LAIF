@@ -492,3 +492,12 @@ name = "U12W_Example"
 
 [[lean_lib]]
 name = "U12W_Main"
+
+[[lean_lib]]
+name = "U12MAxioms"
+
+[[lean_lib]]
+name = "U12M_Cost"
+
+[[lean_lib]]
+name = "U12M_Main"
