@@ -552,3 +552,48 @@ name = "U12S_Prob"
 
 [[lean_lib]]
 name = "U12S_Run"
+
+[[lean_lib]]
+name = "U12Q1Axioms"
+
+[[lean_lib]]
+name = "U12Q1_Gram"
+
+[[lean_lib]]
+name = "U12Q1_Main"
+
+[[lean_lib]]
+name = "U12Q1_NonVac"
+
+[[lean_lib]]
+name = "U12Q1_Real"
+
+[[lean_lib]]
+name = "U12Q1_Round"
+
+[[lean_lib]]
+name = "U12Q1_Run"
+
+[[lean_lib]]
+name = "U12Q4Axioms"
+
+[[lean_lib]]
+name = "U12Q4_Chain"
+
+[[lean_lib]]
+name = "U12Q4_Final"
+
+[[lean_lib]]
+name = "U12Q4_Main"
+
+[[lean_lib]]
+name = "U12Q4_NonVac"
+
+[[lean_lib]]
+name = "U12Q4_Tail"
+
+[[lean_lib]]
+name = "U12Q4_Trace"
+
+[[lean_lib]]
+name = "U12Q4_Trunc"
