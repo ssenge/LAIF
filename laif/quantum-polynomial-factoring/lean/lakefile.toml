@@ -179,3 +179,21 @@ name = "U05W_Levels"
 
 [[lean_lib]]
 name = "U05W_Main"
+
+[[lean_lib]]
+name = "U05XAxioms"
+
+[[lean_lib]]
+name = "U05X_Content"
+
+[[lean_lib]]
+name = "U05X_Conv"
+
+[[lean_lib]]
+name = "U05X_Fixed"
+
+[[lean_lib]]
+name = "U05X_Main"
+
+[[lean_lib]]
+name = "U05X_Wire"
