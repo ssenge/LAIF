@@ -534,3 +534,21 @@ name = "U12N_Main"
 
 [[lean_lib]]
 name = "U12N_Steps"
+
+[[lean_lib]]
+name = "U12SAxioms"
+
+[[lean_lib]]
+name = "U12S_Arith"
+
+[[lean_lib]]
+name = "U12S_Inst"
+
+[[lean_lib]]
+name = "U12S_Main"
+
+[[lean_lib]]
+name = "U12S_Prob"
+
+[[lean_lib]]
+name = "U12S_Run"
