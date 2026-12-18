@@ -528,3 +528,12 @@ name = "U11M8_NonVac"
 
 [[lean_lib]]
 name = "U11M8_Prob"
+
+[[lean_lib]]
+name = "U11M6dAxioms"
+
+[[lean_lib]]
+name = "U11M6d_Gamma"
+
+[[lean_lib]]
+name = "U11M6d_Main"

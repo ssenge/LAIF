@@ -1,0 +1,32 @@
+import U11M6d_Main
+
+#print axioms U11M6.Exp.Fnum_pos
+#print axioms U11M6.integrable_quad_weighted
+#print axioms U11M6.integrable_quad_Φ0
+#print axioms U11M6.integrable_quad
+#print axioms U11M6.integrable_tau_weighted
+#print axioms U11M6.integrable_tau_wt
+#print axioms U11M6.integrable_Φ0_tau_wt
+#print axioms U11M6.Bform_symm
+#print axioms U11M6.Bform_add_right
+#print axioms U11M6.Bform_smul_right
+#print axioms U11M6.Bform_add_left
+#print axioms U11M6.Bform_smul_left
+#print axioms U11M6.inner_gammaOp
+#print axioms U11M6.continuous_Fnum
+#print axioms U11M6.continuous_Fden
+#print axioms U11M6.continuous_Bform
+#print axioms U11M6.gamma_sa
+#print axioms U11M6.gammaOp_continuous
+#print axioms U11M6.gamma_cont
+#print axioms U11M6.tr_Ei_Gamma
+#print axioms U11M6.gamma_const
+#print axioms U11M6.gamma_const_tr_zero
+#print axioms U11M6.tr_Ei_gamma_exExpNonConst_pos
+#print axioms U11M6.gammaOp_exExpNonConst_ne_zero
+#print axioms U11M6.ex_Bform_symm
+#print axioms U11M6.ex_gamma_sa
+#print axioms U11M6.ex_gamma_cont
+#print axioms U11M6.ex_tr_Ei_Gamma
+#print axioms U11M6.ex_gamma_const
+#print axioms U11M6.not_gamma_zero_of_nonconst
