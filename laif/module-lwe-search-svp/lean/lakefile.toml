@@ -459,3 +459,51 @@ name = "U11M4_Main"
 
 [[lean_lib]]
 name = "U11M4_NonVac"
+
+[[lean_lib]]
+name = "U11M6bAxioms"
+
+[[lean_lib]]
+name = "U11M6b_Defs"
+
+[[lean_lib]]
+name = "U11M6b_Main"
+
+[[lean_lib]]
+name = "U11ADAxioms"
+
+[[lean_lib]]
+name = "U11AD_Dec"
+
+[[lean_lib]]
+name = "U11AD_Gamma"
+
+[[lean_lib]]
+name = "U11AD_GammaNV"
+
+[[lean_lib]]
+name = "U11AD_Lattice"
+
+[[lean_lib]]
+name = "U11AD_Main"
+
+[[lean_lib]]
+name = "U11AD_NonVac"
+
+[[lean_lib]]
+name = "U11AD_Prop209"
+
+[[lean_lib]]
+name = "U11AD_Slot"
+
+[[lean_lib]]
+name = "U11M6aAxioms"
+
+[[lean_lib]]
+name = "U11M6a_Exp"
+
+[[lean_lib]]
+name = "U11M6a_Main"
+
+[[lean_lib]]
+name = "U11M6a_NonVac"
