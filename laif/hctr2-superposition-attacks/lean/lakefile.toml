@@ -142,3 +142,9 @@ name = "U07TAxioms"
 
 [[lean_lib]]
 name = "U07T_Main"
+
+[[lean_lib]]
+name = "U07VAxioms"
+
+[[lean_lib]]
+name = "U07V_Main"
