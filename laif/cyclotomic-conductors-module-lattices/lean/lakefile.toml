@@ -519,3 +519,18 @@ name = "U12R_Rank"
 
 [[lean_lib]]
 name = "U12R_Square"
+
+[[lean_lib]]
+name = "U12NAxioms"
+
+[[lean_lib]]
+name = "U12N_Hyp"
+
+[[lean_lib]]
+name = "U12N_Inst"
+
+[[lean_lib]]
+name = "U12N_Main"
+
+[[lean_lib]]
+name = "U12N_Steps"
