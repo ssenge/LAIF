@@ -234,3 +234,9 @@ name = "U11HAxioms"
 
 [[lean_lib]]
 name = "U11H_Main"
+
+[[lean_lib]]
+name = "U11KAxioms"
+
+[[lean_lib]]
+name = "U11K_Main"
