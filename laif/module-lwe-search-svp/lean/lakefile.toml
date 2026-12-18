@@ -252,3 +252,33 @@ name = "U11CCAxioms"
 
 [[lean_lib]]
 name = "U11CC_Main"
+
+[[lean_lib]]
+name = "U11GAxioms"
+
+[[lean_lib]]
+name = "U11G_Main"
+
+[[lean_lib]]
+name = "U11G_Model"
+
+[[lean_lib]]
+name = "U11G_NonVac"
+
+[[lean_lib]]
+name = "U11DAxioms"
+
+[[lean_lib]]
+name = "U11D_Main"
+
+[[lean_lib]]
+name = "U11EAxioms"
+
+[[lean_lib]]
+name = "U11E_Gauss"
+
+[[lean_lib]]
+name = "U11E_Main"
+
+[[lean_lib]]
+name = "U11E_Tail"
