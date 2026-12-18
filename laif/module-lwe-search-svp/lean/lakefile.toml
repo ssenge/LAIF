@@ -513,3 +513,18 @@ name = "U11M6rAxioms"
 
 [[lean_lib]]
 name = "U11M6r_Main"
+
+[[lean_lib]]
+name = "U11M8Axioms"
+
+[[lean_lib]]
+name = "U11M8_Det"
+
+[[lean_lib]]
+name = "U11M8_Main"
+
+[[lean_lib]]
+name = "U11M8_NonVac"
+
+[[lean_lib]]
+name = "U11M8_Prob"
