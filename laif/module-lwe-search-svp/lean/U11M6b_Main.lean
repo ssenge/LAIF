@@ -360,6 +360,7 @@ theorem integrable_wt {n N m : ℕ} {b : Fin n → VS n} (hb : LinearIndependent
   obtain ⟨c, hc, hdom⟩ := dom_wt (m := m) hsa hidem a
   have hwt_cont : Continuous (wt Ei a : (Fin m → VS n × RN N) → ℝ) := by
     unfold wt
+    simp_rw [← toESL_apply]
     fun_prop
   have hdom0 : Integrable (fun y : Fin m → VS n × RN N => ∏ i, Real.exp (-c * ‖y i‖ ^ 2))
       (νm b N m) := by

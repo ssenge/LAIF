@@ -507,3 +507,9 @@ name = "U11M6a_Main"
 
 [[lean_lib]]
 name = "U11M6a_NonVac"
+
+[[lean_lib]]
+name = "U11M6rAxioms"
+
+[[lean_lib]]
+name = "U11M6r_Main"
