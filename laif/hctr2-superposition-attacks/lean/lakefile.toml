@@ -115,3 +115,9 @@ name = "U07Y_Generic"
 
 [[lean_lib]]
 name = "U07Y_Main"
+
+[[lean_lib]]
+name = "U07ZAxioms"
+
+[[lean_lib]]
+name = "U07Z_Main"
