@@ -675,3 +675,36 @@ name = "U12Q5_Numbers"
 
 [[lean_lib]]
 name = "U12Q5_Stein"
+
+[[lean_lib]]
+name = "U12H1Axioms"
+
+[[lean_lib]]
+name = "U12H1_Basis"
+
+[[lean_lib]]
+name = "U12H1_Main"
+
+[[lean_lib]]
+name = "U12H1_NonVac"
+
+[[lean_lib]]
+name = "U12H1_Res"
+
+[[lean_lib]]
+name = "U12OAxioms"
+
+[[lean_lib]]
+name = "U12O_Form"
+
+[[lean_lib]]
+name = "U12O_Main"
+
+[[lean_lib]]
+name = "U12O_Nonvac"
+
+[[lean_lib]]
+name = "U12O_Pairing"
+
+[[lean_lib]]
+name = "U12O_Ring"
