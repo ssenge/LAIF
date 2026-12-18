@@ -149,3 +149,18 @@ name = "U05D_Checked"
 
 [[lean_lib]]
 name = "U05D_Main"
+
+[[lean_lib]]
+name = "U05VAxioms"
+
+[[lean_lib]]
+name = "U05V_Blocks"
+
+[[lean_lib]]
+name = "U05V_Content"
+
+[[lean_lib]]
+name = "U05V_Cost"
+
+[[lean_lib]]
+name = "U05V_Special"
