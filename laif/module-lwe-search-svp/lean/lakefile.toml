@@ -204,3 +204,21 @@ name = "U11V2Axioms"
 
 [[lean_lib]]
 name = "U11V2_Main"
+
+[[lean_lib]]
+name = "U11AAxioms"
+
+[[lean_lib]]
+name = "U11A_Cells"
+
+[[lean_lib]]
+name = "U11A_Laws"
+
+[[lean_lib]]
+name = "U11A_Main"
+
+[[lean_lib]]
+name = "U11A_Rotation"
+
+[[lean_lib]]
+name = "U11A_Test"
