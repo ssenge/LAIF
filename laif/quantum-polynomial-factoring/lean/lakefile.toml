@@ -128,3 +128,12 @@ name = "U05Z_Checked"
 
 [[lean_lib]]
 name = "U05Z_Main"
+
+[[lean_lib]]
+name = "U05BAxioms"
+
+[[lean_lib]]
+name = "U05B_Levels"
+
+[[lean_lib]]
+name = "U05B_Main"
