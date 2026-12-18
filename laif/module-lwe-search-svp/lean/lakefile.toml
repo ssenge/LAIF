@@ -282,3 +282,18 @@ name = "U11E_Main"
 
 [[lean_lib]]
 name = "U11E_Tail"
+
+[[lean_lib]]
+name = "U11FAxioms"
+
+[[lean_lib]]
+name = "U11F_Arith"
+
+[[lean_lib]]
+name = "U11F_Main"
+
+[[lean_lib]]
+name = "U11F_Model"
+
+[[lean_lib]]
+name = "U11F_NonVac"
