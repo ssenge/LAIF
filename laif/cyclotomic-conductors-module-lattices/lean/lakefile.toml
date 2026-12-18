@@ -477,3 +477,18 @@ name = "U12Z_Main"
 
 [[lean_lib]]
 name = "U12Z_Norm"
+
+[[lean_lib]]
+name = "U12WAxioms"
+
+[[lean_lib]]
+name = "U12W_Cost"
+
+[[lean_lib]]
+name = "U12W_Descent"
+
+[[lean_lib]]
+name = "U12W_Example"
+
+[[lean_lib]]
+name = "U12W_Main"

@@ -1,0 +1,33 @@
+import U12W_Example
+
+#print axioms U12W.radius
+#print axioms U12W.line_bound
+#print axioms U12W.stable
+#print axioms U12W.det_le
+#print axioms U12W.small_kernel
+#print axioms U12W.query_le
+#print axioms U12W.exact_points
+#print axioms U12W.base_degree
+#print axioms U12W.packed
+#print axioms U12W.encoding_le
+#print axioms U12W.nodes_le
+#print axioms U12W.total_le
+#print axioms U12W.theorem20
+#print axioms U12W.without_dimension
+#print axioms U12W.Square.coord_sq
+#print axioms U12W.Square.min_coord
+#print axioms U12W.Square.vertical_span
+#print axioms U12W.Square.filtration_good
+#print axioms U12W.Square.rotate_mem
+#print axioms U12W.Square.action_map
+#print axioms U12W.Square.minimum_three
+#print axioms U12W.Square.squareN1
+#print axioms U12W.Square.unique_terms
+#print axioms U12W.Square.additive
+#print axioms U12W.Square.quotient_bound
+#print axioms U12W.Square.nu_four
+#print axioms U12W.Square.j_four
+#print axioms U12W.Square.arithmetic
+#print axioms U12W.Square.slices_four
+#print axioms U12W.Square.enumerated
+#print axioms U12W.Square.theorem20_nonvacuous
