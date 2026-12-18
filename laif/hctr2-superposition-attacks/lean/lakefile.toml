@@ -127,3 +127,12 @@ name = "U07WAxioms"
 
 [[lean_lib]]
 name = "U07W_Main"
+
+[[lean_lib]]
+name = "U07PAxioms"
+
+[[lean_lib]]
+name = "U07P_Bound"
+
+[[lean_lib]]
+name = "U07P_Main"
