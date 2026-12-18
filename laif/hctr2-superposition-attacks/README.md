@@ -51,7 +51,7 @@ S_C = {(d·w₁w₂, d, d·(w₁ ⊕ w₂)) : d ∈ K}, of dimension n.
 *Proof.* Lemma 1 for the first layer gives the output shift (λ₁(δ), δ) = (λ₂(δ), δ), and Lemma 1 for the second layer turns it into the same shift. For l = 2, λᵢ(δ) = δ₁wᵢ² ⊕ δ₂wᵢ, and in characteristic 2, λ₁(δ) ⊕ λ₂(δ) = (w₁ ⊕ w₂)(δ₁(w₁ ⊕ w₂) ⊕ δ₂). So δ₂ = δ₁(w₁ ⊕ w₂), and then λ₁(δ) = δ₁w₁² ⊕ δ₁(w₁ ⊕ w₂)w₁ = δ₁w₁w₂. ∎
 
 **Lemma 3 (HCTR++).** Write a 2n-bit value as (first half, second half), and let Λᵢ be the linear part of the hash under hᵢ.
-(a) For S_P = {((Λ₁δ)₀, δ) : Λ₁δ = Λ₂δ, (Λ₁δ)₁ = 0}: Enc(x ⊕ s) = Enc(x) ⊕ s. For a rest of two hash blocks, S_P = {(a, d, d·(w₁ ⊕ w₂)) : d·w₁w₂ = (a, 0)}, of dimension n.
+(a) For S_P = {((Λ₁δ)₀, δ) : Λ₁δ = Λ₂δ, (Λ₁δ)₁ = 0}: Enc(x ⊕ s) = Enc(x) ⊕ s. For a rest of two hash blocks and w₁ ≠ w₂, S_P = {(a, d, d·(w₁ ⊕ w₂)) : d·w₁w₂ = (a, 0)}, of dimension n.
 (b) For S₁ = {((Λ₁δ)₀, δ) : (Λ₁δ)₁ = 0}, the rest of Enc(x) ⊕ x is S₁-invariant. For a rest of one hash block, S₁ = {(a, d) : d·w₁ = (a, 0)}. Decryption is the same map with h1 and h2 exchanged.
 
 *Proof.* The masked first block and the half that selects the key are unchanged, so the rekeyed block and the keystream are. The rest of the output changes by δ. In (a) the second hash changes by Λ₂δ = (a, 0), so the half that selects the inverse key is unchanged and the first output block changes by a. ∎
