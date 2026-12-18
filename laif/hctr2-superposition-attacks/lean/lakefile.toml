@@ -136,3 +136,9 @@ name = "U07P_Bound"
 
 [[lean_lib]]
 name = "U07P_Main"
+
+[[lean_lib]]
+name = "U07TAxioms"
+
+[[lean_lib]]
+name = "U07T_Main"
