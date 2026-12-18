@@ -297,3 +297,66 @@ name = "U11F_Model"
 
 [[lean_lib]]
 name = "U11F_NonVac"
+
+[[lean_lib]]
+name = "U11H2Axioms"
+
+[[lean_lib]]
+name = "U11H2_Integral"
+
+[[lean_lib]]
+name = "U11H2_Lattice"
+
+[[lean_lib]]
+name = "U11H2_Main"
+
+[[lean_lib]]
+name = "U11H2_Model"
+
+[[lean_lib]]
+name = "U11H2_NonVac"
+
+[[lean_lib]]
+name = "U11H3Axioms"
+
+[[lean_lib]]
+name = "U11H3_Density"
+
+[[lean_lib]]
+name = "U11H3_Elem"
+
+[[lean_lib]]
+name = "U11H3_Fiber"
+
+[[lean_lib]]
+name = "U11H3_Geom"
+
+[[lean_lib]]
+name = "U11H3_Lat"
+
+[[lean_lib]]
+name = "U11H3_Main"
+
+[[lean_lib]]
+name = "U11H3_Meas"
+
+[[lean_lib]]
+name = "U11H3_Moments"
+
+[[lean_lib]]
+name = "U11H3_NonVac"
+
+[[lean_lib]]
+name = "U11H3_Norm"
+
+[[lean_lib]]
+name = "U11H3_PartC"
+
+[[lean_lib]]
+name = "U11H3_Prod"
+
+[[lean_lib]]
+name = "U11H3_Slot"
+
+[[lean_lib]]
+name = "U11H3_Var"
