@@ -636,3 +636,42 @@ name = "U12Q2_Reach"
 
 [[lean_lib]]
 name = "U12Q2_Run"
+
+[[lean_lib]]
+name = "U12Q3Axioms"
+
+[[lean_lib]]
+name = "U12Q3_Core"
+
+[[lean_lib]]
+name = "U12Q3_GS"
+
+[[lean_lib]]
+name = "U12Q3_Main"
+
+[[lean_lib]]
+name = "U12Q3_NonVac"
+
+[[lean_lib]]
+name = "U12Q5Axioms"
+
+[[lean_lib]]
+name = "U12Q5_Chain"
+
+[[lean_lib]]
+name = "U12Q5_Integral"
+
+[[lean_lib]]
+name = "U12Q5_Main"
+
+[[lean_lib]]
+name = "U12Q5_Matrix"
+
+[[lean_lib]]
+name = "U12Q5_NonVac"
+
+[[lean_lib]]
+name = "U12Q5_Numbers"
+
+[[lean_lib]]
+name = "U12Q5_Stein"
