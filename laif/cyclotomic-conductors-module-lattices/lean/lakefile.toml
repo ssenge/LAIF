@@ -708,3 +708,20 @@ name = "U12O_Pairing"
 
 [[lean_lib]]
 name = "U12O_Ring"
+
+[[lean_lib]]
+name = "U12H4Axioms"
+
+[[lean_lib]]
+name = "U12H4_Basis"
+
+[[lean_lib]]
+name = "U12H4_Dual"
+
+[[lean_lib]]
+name = "U12H4_Main"
+
+[[lean_lib]]
+name = "U12H4_RankOne"
+
+
