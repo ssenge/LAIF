@@ -64,3 +64,9 @@ name = "U03CM_Main"
 
 [[lean_lib]]
 name = "U03CM_Search"
+
+[[lean_lib]]
+name = "U03FAxioms"
+
+[[lean_lib]]
+name = "U03F_Main"
