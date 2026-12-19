@@ -612,3 +612,24 @@ name = "U11N5_Iface"
 
 [[lean_lib]]
 name = "U11N5_Main"
+
+[[lean_lib]]
+name = "U11M6cAxioms"
+
+[[lean_lib]]
+name = "U11M6c_Deriv"
+
+[[lean_lib]]
+name = "U11M6c_Main"
+
+[[lean_lib]]
+name = "U11N9Axioms"
+
+[[lean_lib]]
+name = "U11N9_Iface"
+
+[[lean_lib]]
+name = "U11N9_Main"
+
+[[lean_lib]]
+name = "U11N9_NonVac"
