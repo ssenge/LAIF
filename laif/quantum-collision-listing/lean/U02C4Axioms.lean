@@ -1,0 +1,31 @@
+import U02C4_Main
+
+#print axioms U02C4.embed_expCost
+#print axioms U02C4.embed_lawOut
+#print axioms U02C4.searchLoop_lawOut_none
+#print axioms U02C4.searchP_expCost_eq
+#print axioms U02C4.natSqrt_le_realSqrt
+#print axioms U02C4.searchThreshold_spec
+#print axioms U02C4.searchThreshold_le_of_lt
+#print axioms U02C4.searchThreshold_min
+#print axioms U02C4.searchThreshold_ge_three
+#print axioms U02C4.searchThreshold_pow_le
+#print axioms U02C4.searchLoop_lawOut_none_le
+#print axioms U02C4.cert_decay_le
+#print axioms U02C4.searchP_expCost_noneMass
+#print axioms U02C4.searchP_expCost
+#print axioms U02C4.searchP_expCost_collapsed
+#print axioms U02C4.markedFrac_findRate_bound
+#print axioms U02C4.searchP_findRate
+#print axioms U02C4.searchP_total_findRate
+#print axioms U02C4.embed_searchLoop_costLE
+#print axioms U02C4.searchP_costLE
+#print axioms U02C4.searchP_expCost_worst
+#print axioms U02C4.detLaw_I_Level
+#print axioms U02C4.probLaw_I_Level
+#print axioms U02C4.searchP_expCost_det_instance
+#print axioms U02C4.searchP_expCost_prob_instance
+#print axioms U02C4.searchP_findRate_instance
+#print axioms U02C4.pure_none_not_I_Level
+#print axioms U02C4.searchP_expCost_needs_I_Level
+#print axioms U02C4.searchP_expCost_needs_markedFrac_le_half
