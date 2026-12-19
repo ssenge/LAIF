@@ -217,3 +217,15 @@ name = "U02C9_Main"
 
 [[lean_lib]]
 name = "U02C9_Reveal"
+
+[[lean_lib]]
+name = "U02C10Axioms"
+
+[[lean_lib]]
+name = "U02C10_Glue"
+
+[[lean_lib]]
+name = "U02C10_Iface"
+
+[[lean_lib]]
+name = "U02C10_Main"
