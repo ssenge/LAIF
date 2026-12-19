@@ -178,3 +178,12 @@ name = "U02C5_Iface"
 
 [[lean_lib]]
 name = "U02C5_Main"
+
+[[lean_lib]]
+name = "U02C8Axioms"
+
+[[lean_lib]]
+name = "U02C8_Iface"
+
+[[lean_lib]]
+name = "U02C8_Main"
