@@ -936,3 +936,9 @@ name = "U11N24_Main"
 
 [[lean_lib]]
 name = "U11N24_Params"
+
+[[lean_lib]]
+name = "U11N25Axioms"
+
+[[lean_lib]]
+name = "U11N25_Main"
