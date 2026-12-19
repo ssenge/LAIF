@@ -1014,3 +1014,18 @@ name = "U12A9_Main"
 
 [[lean_lib]]
 name = "U12A9_NonVac"
+
+[[lean_lib]]
+name = "U12A10Axioms"
+
+[[lean_lib]]
+name = "U12A10_Decode"
+
+[[lean_lib]]
+name = "U12A10_Final"
+
+[[lean_lib]]
+name = "U12A10_Main"
+
+[[lean_lib]]
+name = "U12A10_NonVac"

@@ -20,8 +20,10 @@ on the explicit probability space (`U12A8`).
 The classical statements of `U12A1_Hyp` (`PoissonFacts`, `ReverseMinkowski`, `CanonSpec`,
 `Cor112`, `Lemma105`) remain explicit parameters. For `theorem10a_final` and `theorem10c_final`,
 the decoder `dec` and its single-level rank-one clauses `U12A8.DecoderClauses` remain explicit
-parameters because module `U12A6` is absent; for `theorem10a_4dvd_final`, `U12A8.Thm1114aSpec`
-enters as an explicit parameter as required for conductors divisible by 4.
+parameters (the explicit decoder `decode1` of `U12A6` satisfies the clauses by `U12A6.decode1_correct`,
+and `U12A10` states the theorems for it); for `theorem10a_4dvd_final`, `U12A8.Thm1114aSpec`
+enters as an explicit parameter: it is the generalisation to arbitrary conductors of the statement
+of [1, Theorem 11.14(a)], which is for a power-of-two ring degree.
 
 Part B instantiates `U12Y5.Thm1011Args` at a prime conductor `p ≥ 5` with `theorem10a_final`,
 `theorem10c_final`, `U12Y2.theorem11b`, `U12Y2.theorem11c`, `U12Y2.norm_uOf`, `U12Y2.sq_len`,
