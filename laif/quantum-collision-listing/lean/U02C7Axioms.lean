@@ -1,0 +1,50 @@
+import U02C7_Main
+
+#print axioms U02C7.levelNone_eq_one_sub_levelFound
+
+#print axioms U02C7.exp_two_mul_I_sub_one
+#print axioms U02C7.exp_two_mul_I_ne_one
+#print axioms U02C7.geom_exp_eq_of_sin_ne_zero
+#print axioms U02C7.amp_eq_of_sin_ne_zero
+#print axioms U02C7.amp_eq_one_of_sin_eq_zero
+#print axioms U02C7.amp_sq_of_sin_ne_zero
+#print axioms U02C7.amp_sq_of_sin_eq_zero
+#print axioms U02C7.amp_sq
+#print axioms U02C7.amp_zero_re
+#print axioms U02C7.amp_zero_im
+#print axioms U02C7.amp_sub_one_zero
+#print axioms U02C7.amp_one_sub_zero
+#print axioms U02C7.dft_orthog
+#print axioms U02C7.amp_inner
+#print axioms U02C7.amp_parseval
+#print axioms U02C7.amp_overlap_eq
+#print axioms U02C7.norm_sub_sq_eq
+#print axioms U02C7.zero_term_eq
+#print axioms U02C7.levelFound_eq_closed
+#print axioms U02C7.levelNone_eq_closed
+#print axioms U02C7.levelFound_ge_overlap_P0
+
+#print axioms U02C7.theta_mem
+#print axioms U02C7.mul_theta_gt_four
+#print axioms U02C7.pow_two_ge_eight
+#print axioms U02C7.M_sin_theta_ge
+#print axioms U02C7.M_sin_two_theta_ge
+#print axioms U02C7.P0_le_inv_sq
+#print axioms U02C7.inv_M_sin_sq_le_theta_sq
+#print axioms U02C7.P0_le_num
+#print axioms U02C7.P0_le_seven_hundredths
+#print axioms U02C7.overlap_le_inv
+#print axioms U02C7.overlap_le_num
+#print axioms U02C7.levelFound_ge_uncoupled
+#print axioms U02C7.levelNone_le_coupled
+#print axioms U02C7.levelFound_ge
+#print axioms U02C7.fejer_ok
+#print axioms U02C7.levelNone_three_eighths_three
+#print axioms U02C7.not_I_Fejer_tenth
+#print axioms U02C7.levelNone_half_three
+#print axioms U02C7.fejer_nonvac_half
+#print axioms U02C7.fejer_nonvac_small
+#print axioms U02C7.levelNone_one
+#print axioms U02C7.failing_no_precision
+#print axioms U02C7.levelNone_at_one
+#print axioms U02C7.failing_out_of_range
