@@ -362,3 +362,12 @@ name = "U01Y_Search"
 
 [[lean_lib]]
 name = "U01Y_Tours"
+
+[[lean_lib]]
+name = "U01Q1Axioms"
+
+[[lean_lib]]
+name = "U01Q1_Grover"
+
+[[lean_lib]]
+name = "U01Q1_Main"
