@@ -235,3 +235,12 @@ name = "U02C9QAxioms"
 
 [[lean_lib]]
 name = "U02C9Q_Main"
+
+[[lean_lib]]
+name = "U02NVAxioms"
+
+[[lean_lib]]
+name = "U02NV_Main"
+
+[[lean_lib]]
+name = "U02NV_NegAssoc"
