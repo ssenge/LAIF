@@ -70,3 +70,9 @@ name = "U03FAxioms"
 
 [[lean_lib]]
 name = "U03F_Main"
+
+[[lean_lib]]
+name = "U03QAxioms"
+
+[[lean_lib]]
+name = "U03Q_Main"

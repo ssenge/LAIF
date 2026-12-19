@@ -1,0 +1,33 @@
+import U03Q_Main
+
+#print axioms U03Q.card_U4
+#print axioms U03Q.card_U4_le_card_bits
+#print axioms U03Q.injHide_injective
+#print axioms U03Q.injHide_hides
+#print axioms U03Q.injHide_not_const
+#print axioms U03Q.tablePrims_spec
+#print axioms U03Q.six_mul_ell_le
+#print axioms U03Q.nonvac_citedR_of
+#print axioms U03Q.nonvac_citedB_of
+#print axioms U03Q.algBox_spec_nonvac_all
+#print axioms U03Q.algBox_spec_cited_all
+#print axioms U03Q.ell_seven
+#print axioms U03Q.algBox_cap_fail_7
+#print axioms U03Q.theorem1_hsp_nonvac
+#print axioms U03Q.HSPReduction_of_S
+#print axioms U03Q.HSPReduction_of_S_split
+#print axioms U03Q.budget_condition_iff
+#print axioms U03Q.algorithm_cost_S
+#print axioms U03Q.BBHT_unknown_of_src
+#print axioms U03Q.BBHT_src_zero_iff
+#print axioms U03Q.amplify_BBHT_src_five
+#print axioms U03Q.amplifyWithOverhead_spec
+#print axioms U03Q.finish_success_src
+#print axioms U03Q.algorithm_success_src
+#print axioms U03Q.finish_cost_src
+#print axioms U03Q.algorithm_cost_src
+#print axioms U03Q.unitriangular_hsp_src
+#print axioms U03Q.reduction0_valid
+#print axioms U03Q.redCall_valid
+#print axioms U03Q.redCall_fails_old
+#print axioms U03Q.unitriangular_hsp_src_content
