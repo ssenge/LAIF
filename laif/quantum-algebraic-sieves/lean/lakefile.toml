@@ -371,3 +371,15 @@ name = "U01Q1_Grover"
 
 [[lean_lib]]
 name = "U01Q1_Main"
+
+[[lean_lib]]
+name = "U01Q2Axioms"
+
+[[lean_lib]]
+name = "U01Q2_Main"
+
+[[lean_lib]]
+name = "U01Q3Axioms"
+
+[[lean_lib]]
+name = "U01Q3_Main"
