@@ -855,3 +855,21 @@ name = "U11NV_Lat"
 
 [[lean_lib]]
 name = "U11NV_Main"
+
+[[lean_lib]]
+name = "U11N18Axioms"
+
+[[lean_lib]]
+name = "U11N18_LamPath"
+
+[[lean_lib]]
+name = "U11N18_Main"
+
+[[lean_lib]]
+name = "U11N18_NearModel"
+
+[[lean_lib]]
+name = "U11N18_NonVac"
+
+[[lean_lib]]
+name = "U11N19_Def"
