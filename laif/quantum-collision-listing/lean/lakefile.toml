@@ -166,3 +166,15 @@ name = "U02C6_Iface"
 
 [[lean_lib]]
 name = "U02C6_Main"
+
+[[lean_lib]]
+name = "U02C5Axioms"
+
+[[lean_lib]]
+name = "U02C5_Cost"
+
+[[lean_lib]]
+name = "U02C5_Iface"
+
+[[lean_lib]]
+name = "U02C5_Main"
