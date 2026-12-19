@@ -1,0 +1,30 @@
+import U11N11_Main
+
+#print axioms U11N11.hasDerivAt_lnF
+#print axioms U11N11.lnF_deriv
+#print axioms U11N11.exExp_Fμ_eq_one
+#print axioms U11N11.exExp_lnF_eq_zero
+#print axioms U11N11.exExp_tr_eq_zero
+#print axioms U11N11.exExp_DerivF
+#print axioms U11N11.lnF_deriv_nonvac
+#print axioms U11N11.exExpNonConst_Fμ_eq
+#print axioms U11N11.exExpNonConst_hasDerivAt_lnF_zero
+#print axioms U11N11.lnF_deriv_sign_flip_fails_at_zero
+#print axioms U11N11.lnF_deriv_sign_flip_fails
+#print axioms U11N11.slotModel_of_experiment
+#print axioms U11N11.slotModel_t
+#print axioms U11N11.isClosed_G0Sub
+#print axioms U11N11.isDG_expLaw1
+#print axioms U11N11.modelOfExp
+#print axioms U11N11.isLat_expX
+#print axioms U11N11.tripleOfExp
+#print axioms U11N11.tripleOfExp_Γ
+#print axioms U11N11.tripleOfExp_F
+#print axioms U11N11.exExp_EGE
+#print axioms U11N11.exExp_KG
+#print axioms U11N11.exExp_slotModel
+#print axioms U11N11.exExp_slotModel_agrees_exModel
+#print axioms U11N11.slotModel_of_experiment_nonvac
+#print axioms U11N11.tripleOfExp_nonvac
+#print axioms U11N11.modelBelowHalf
+#print axioms U11N11.triple_fails_below_half
