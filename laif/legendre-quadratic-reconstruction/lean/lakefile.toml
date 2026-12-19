@@ -152,3 +152,12 @@ name = "U08T3_Random"
 
 [[lean_lib]]
 name = "U08T3_Recovery"
+
+[[lean_lib]]
+name = "U08QAxioms"
+
+[[lean_lib]]
+name = "U08Q_Hyp"
+
+[[lean_lib]]
+name = "U08Q_Main"
