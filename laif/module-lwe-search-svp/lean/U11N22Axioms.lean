@@ -1,0 +1,55 @@
+import U11N22_Main
+
+/-! `#print axioms` for every main theorem of the modules `U11N22_*`. -/
+
+#print axioms U11N22.slotData_T_norm_le
+#print axioms U11N22.slotData_ip_norm_le
+#print axioms U11N22.Jμ_norm_le_sqrt_two
+#print axioms U11N22.Jμ_norm_le_on_Icc
+#print axioms U11N22.smoothAt_mono
+#print axioms U11N22.smoothAt_of_dual_mass
+#print axioms U11N22.smoothAt_of_h3_smooth
+#print axioms U11N22.smoothSubStmt_of_smoothWindow
+#print axioms U11N22.smoothSubStmt_of_basis
+#print axioms U11N22.accurate_and_smoothSub_of_fact23e
+#print axioms U11N22.coordPart_le_noiseSub
+#print axioms U11N22.e0_mem_slotSpace
+#print axioms U11N22.coordPart_le_slotSpace
+#print axioms U11N22.coordPart_map_P_eq_self
+#print axioms U11N22.finrank_coordPart_eq_two
+#print axioms U11N22.hnoise_of_N_eq_two
+#print axioms U11N22.not_ipSlotCompat_of_three_le
+#print axioms U11N22.not_ipCompatStmt_of_three_le
+#print axioms U11N22.scaled_ipm_inner_e_eq
+#print axioms U11N22.ip_inner_e_iff_slotData_diff
+#print axioms U11N22.ip_inner_e_of_slotAdjointAlign
+#print axioms U11N22.ipCompatStmt_of_N_eq_two
+#print axioms U11N22.ipCompatStmt_of_hyp
+#print axioms U11N22.nonvac_smoothSub_Z
+#print axioms U11N22.nonvac_ipCompat_Z
+#print axioms U11N22.failing_smoothSub_unsmooth
+#print axioms U11N22.failing_smoothSub_wrong_m
+#print axioms U11N22.failing_ipCompat_nonzero_offset
+#print axioms U11N22.failing_ipCompat_dim_ge_three
+#print axioms U11N22.smoothSub_of_solverExp
+#print axioms U11N22.smoothSub_of_fact23e
+#print axioms U11N22.ipCompat_of_solverExp_N2
+#print axioms U11N22.ipCompat_of_solverExp
+#print axioms U11N22.ipCompat_impossible_of_three_le
+#print axioms U11N22.nonvac_U11N22_main
+#print axioms U11N22.basisWindow_of_ext
+#print axioms U11N22.smoothSub_of_ext
+#print axioms U11N22.accurate_and_smoothSub_of_ext
+#print axioms U11N22.ipCompat2_of_ext
+#print axioms U11N22.ipSlotCompat2_of_ipSlotCompat
+#print axioms U11N22.ipSlotCompat2_iff_of_N_eq_two
+#print axioms U11N22.noiseGen_not_le_slotOrbit_of_three_le
+#print axioms U11N22.ipCompat_old_false_new_true_of_three_le
+#print axioms U11N22.adapt_KG_ext
+#print axioms U11N22.kg_of_ipSlotCompat2
+#print axioms U11N22.kg_of_ext
+#print axioms U11N22.nonvac_ext_Z
+#print axioms U11N22.failing_ext_unsmooth
+#print axioms U11N22.failing_ext_wrong_m
+#print axioms U11N22.failing_ext_nonzero_offset
+#print axioms U11N22.failing_ipSlotCompat2_nonzero_offset
