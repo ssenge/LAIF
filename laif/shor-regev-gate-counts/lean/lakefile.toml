@@ -196,3 +196,84 @@ name = "U10CM_Runs"
 
 [[lean_lib]]
 name = "U10CM_Templates"
+
+[[lean_lib]]
+name = "U10R1Axioms"
+
+[[lean_lib]]
+name = "U10R1_Machines"
+
+[[lean_lib]]
+name = "U10R1_Main"
+
+[[lean_lib]]
+name = "U10R1_MultiFn"
+
+[[lean_lib]]
+name = "U10R1_NonVac"
+
+[[lean_lib]]
+name = "U10R1_StepSim"
+
+[[lean_lib]]
+name = "U10R2Axioms"
+
+[[lean_lib]]
+name = "U10R2_Adder"
+
+[[lean_lib]]
+name = "U10R2_Main"
+
+[[lean_lib]]
+name = "U10R2_Or"
+
+[[lean_lib]]
+name = "U10R2_Unroll"
+
+[[lean_lib]]
+name = "U10R3Axioms"
+
+[[lean_lib]]
+name = "U10R3_Content"
+
+[[lean_lib]]
+name = "U10R3_Main"
+
+[[lean_lib]]
+name = "U10R0_Iface"
+
+[[lean_lib]]
+name = "U10R7Axioms"
+
+[[lean_lib]]
+name = "U10R7_BridgeC2"
+
+[[lean_lib]]
+name = "U10R7_BridgeC3a"
+
+[[lean_lib]]
+name = "U10R7_BridgeC4"
+
+[[lean_lib]]
+name = "U10R7_Main"
+
+[[lean_lib]]
+name = "U10R7_StepSim"
+
+[[lean_lib]]
+name = "U10R7_T1Circ"
+
+[[lean_lib]]
+name = "U10R7_Unroll"
+
+[[lean_lib]]
+name = "U10R6Axioms"
+
+[[lean_lib]]
+name = "U10R6_Main"
+
+[[lean_lib]]
+name = "U10R6_NonVac"
+
+[[lean_lib]]
+name = "U10R6_Translate"
