@@ -993,3 +993,24 @@ name = "U12A6_Main"
 
 [[lean_lib]]
 name = "U12A6_NonVac"
+
+[[lean_lib]]
+name = "U12A9Axioms"
+
+[[lean_lib]]
+name = "U12A9_Bridge"
+
+[[lean_lib]]
+name = "U12A9_Copies"
+
+[[lean_lib]]
+name = "U12A9_Discharge"
+
+[[lean_lib]]
+name = "U12A9_Final"
+
+[[lean_lib]]
+name = "U12A9_Main"
+
+[[lean_lib]]
+name = "U12A9_NonVac"
