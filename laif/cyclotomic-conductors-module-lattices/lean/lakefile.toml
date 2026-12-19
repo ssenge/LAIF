@@ -969,3 +969,27 @@ name = "U12A2_NonVac"
 
 [[lean_lib]]
 name = "U12A2_Norms"
+
+[[lean_lib]]
+name = "U12A6Axioms"
+
+[[lean_lib]]
+name = "U12A6_Cor"
+
+[[lean_lib]]
+name = "U12A6_Dec"
+
+[[lean_lib]]
+name = "U12A6_Emb"
+
+[[lean_lib]]
+name = "U12A6_Glue4"
+
+[[lean_lib]]
+name = "U12A6_Hyp"
+
+[[lean_lib]]
+name = "U12A6_Main"
+
+[[lean_lib]]
+name = "U12A6_NonVac"
