@@ -3,7 +3,7 @@ import U11N18_NonVac
 import U11N21_Main
 
 /-!
-# Concrete non-vacuity on `ℤ` and `exExpOffset`, and failing cases
+# Concrete examples on `ℤ` and `exExpOffset`, and failing cases
 
 Instantiates `U11N21.Data` and every main theorem of `U11N21_Data` and `U11N21_Main` on the
 concrete `ℤ` instance of `U11N18_NonVac` (`U11N15.latZ`, `U11N18.familyZ16`,
@@ -18,6 +18,9 @@ concrete `ℤ` instance of `U11N18_NonVac` (`U11N15.latZ`, `U11N18.familyZ16`,
   `slotModel.Prop209c`, `U11N4.I_Prop209c`, `prop209c_of_data`, `prop209c_of_smoothAt`, and
   `prop209c_of_expSmoothSub` jointly with `U11N18.familyZ16` and `U11N18.ExpLink`;
 * `nonvac_smooth_bridge`: instantiates `smooth_of_smoothAt` and `smoothAt_of_smooth` on `bZ16`.
+
+The examples at `N = 2` are components (single fields and earlier structures); none of them is an
+instance of `U11N25.ClosedSolverInst2`, and `SolverAdv` requires `N_slot ≥ 3`.
 
 Also proves four explicit failing cases demonstrating that the hypotheses cannot be dropped:
 * `failing_prop209c_shifted_lnF0`: shifting `lnF0` violates both `ExpProp209cEnd` and
@@ -428,9 +431,9 @@ def dataZ16 (u0 : U11G.VS 16) : Data 16 2 where
     have h0 : (U11N18.exExpOffset u0).lnF0 μ = 0 := rfl
     rw [h0, h, Real.log_one]
 
-/-! ## Non-vacuity lemmas on the `ℤ` instance of `U11N18_NonVac` -/
+/-! ## Examples on the `ℤ` lattice of `U11N18_NonVac` -/
 
-/-- Non-vacuity of the smoothness bridge `smooth_of_smoothAt` and `smoothAt_of_smooth` on the
+/-- Example for the smoothness bridge `smooth_of_smoothAt` and `smoothAt_of_smooth` on the
 concrete lattice `bZ16 = (1 / 8) ℤ^16`. -/
 theorem nonvac_smooth_bridge :
     U11H2.SmoothAt U11N18.epsSmNV (1 / 2) (Submodule.span ℤ (Set.range bZ16)) ∧
@@ -438,7 +441,7 @@ theorem nonvac_smooth_bridge :
   ⟨smoothAt_bZ16,
    smooth_of_smoothAt (by unfold U11N18.epsSmNV; norm_num) (by norm_num) smoothAt_bZ16⟩
 
-/-- Non-vacuity of `Prop209cStmt`, `expProp209cEnd_of_data`, `expProp209cSeg_of_data`,
+/-- Example for `Prop209cStmt`, `expProp209cEnd_of_data`, `expProp209cSeg_of_data`,
 `slotModel_prop209c_of_data`, `i_prop209c_of_data`, `prop209c_of_data`, `prop209c_of_smoothAt`,
 and `prop209c_of_expSmoothSub` on the concrete `ℤ` instance (`U11N15.latZ`, `U11N18.familyZ16`,
 `U11N18.exExpOffset`) of `U11N18_NonVac`. -/

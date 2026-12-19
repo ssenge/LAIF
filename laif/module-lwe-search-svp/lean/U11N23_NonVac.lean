@@ -3,7 +3,7 @@ import U11N18_NonVac
 import U11N23_Main
 
 /-!
-# Concrete non-vacuity on `ℤ` and `exExpOffset`, and failing cases
+# Concrete examples on `ℤ` and `exExpOffset`, and failing cases
 
 Instantiates the Algorithm 21.11 constructions of `U11N23_Enc`, `U11N23_Rej`, `U11N23_Batch`, and
 `U11N23_Main` on concrete instances:
@@ -11,12 +11,15 @@ Instantiates the Algorithm 21.11 constructions of `U11N23_Enc`, `U11N23_Rej`, `U
 * `slotDataZ16` and `dataZ16`: concrete `SlotData` and `U11N23.Data` over the `ℤ` lattice
   `U11N15.latZ`, `U11N18.familyZ16`, and `U11N18.EF_Z16` (`U11N18.exExpOffset`), using a two-point
   experiment space (`Bool`) with exact acceptance probability `1 / 2` and nonzero rejecting matrix;
-* `nonvac_slotBatches_Z16` and `nonvac_nearMoMStmt_Z16`: non-vacuity of `slotBatches_valid`,
+* `nonvac_slotBatches_Z16` and `nonvac_nearMoMStmt_Z16`: examples for `slotBatches_valid`,
   `slotBatches_nearMoM`, `nearMoMStmt_of_data`, and `nearMoM_of_data` on `dataZ16`;
 * `nonvac_enc_nontrivial`: non-triviality of `pack1`/`toΘ`/`toW`, `pack2`/`toG`, and `frobE` on
   nonzero inputs;
 * `nonvac_rejSample_sharp`: sharpness of `rejSample_prob` and `rejSample_prob_sub_le` at `T = 1`
   with acceptance probability `1 / 2`.
+
+The examples at `N = 2` are components (single fields and earlier structures); none of them is an
+instance of `U11N25.ClosedSolverInst2`, and `SolverAdv` requires `N_slot ≥ 3`.
 
 Also proves five explicit failing cases showing that none of the validity conditions can be
 dropped:
@@ -144,9 +147,9 @@ def dataZ16 :
   hJ := fun _ _ _ j u _ _ μ _ => U11N18.exExpOffset_Jμ_norm_le (u j) μ
   slotData := fun _ _ _ j u _ _ => slotDataZ16 (u j)
 
-/-! ## Non-vacuity theorems -/
+/-! ## Examples -/
 
-/-- Concrete non-vacuity of `slotBatches_valid` and `slotBatches_nearMoM` on
+/-- Example for `slotBatches_valid` and `slotBatches_nearMoM` on
 `U11N18.exExpOffset u0` with exact acceptance probability `1 / 2`. -/
 theorem nonvac_slotBatches_Z16 (u0 : U11G.VS 16) :
     U11N18.NearMoMValid
@@ -173,8 +176,7 @@ theorem nonvac_slotBatches_Z16 (u0 : U11G.VS 16) :
     slotBatches_nearMoM (by norm_num) le_rfl theta0_two_one_pos (by norm_num) (by norm_num)
       (fun μ _ => U11N18.exExpOffset_Jμ_norm_le u0 μ) (slotDataZ16 u0)⟩
 
-/-- Concrete non-vacuity of `nearMoMStmt_of_data` and `nearMoM_of_data` on the `ℤ` lattice
-instance `dataZ16`. -/
+/-- Example for `nearMoMStmt_of_data` and `nearMoM_of_data` on `dataZ16` over the `ℤ` lattice. -/
 theorem nonvac_nearMoMStmt_Z16 :
     NearMoMStmt dataZ16 ∧
     ∀ r S i j u, i < dataZ16.F.I → U11Q.tn u ≤ 1 →

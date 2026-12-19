@@ -7,15 +7,15 @@ import U11N9_NonVac
 import U11Z_Main
 
 /-!
-# Non-vacuity instances and failing cases for the assembled one-round reduction
+# Examples and failing cases for the assembled one-round reduction
 
 Provides:
 
 * `qIdeal`, the ideal quantum-sampling interface for every module lattice `X` and integer `R`;
 * `idealRoundSys`, an instance of the full round-and-iteration chain on `U11M3.stdLat` backed by
   `qIdeal`, where all one-round hypotheses hold and `Reach = 1`;
-* `H221_satisfiable` and `prop22_components_nonvac`, component-level non-vacuity of the one-round
-  theorem;
+* `H221_satisfiable` and `prop22_components_nonvac`, component-level examples for the one-round
+  theorem (components only; no joint instance at real reduction parameters is constructed);
 * failing cases: `round_needs_small_f` (using the thresholded interface `qCut` and a decoder
   with `0 < S` and `f >= 1/2`), `reach_needs_segment_bound`, `const_solver_not_solves`, and
   `const_test_not_decodable`.
@@ -269,7 +269,7 @@ theorem ideal_world_chain (step : ℝ → ℝ) (rMin hi : ℝ) (N : ℕ) (HSmoot
       simp only [hok, ite_true, ih, mul_one]
   exact ⟨hR1, hR2, hR3, hC197, hReach⟩
 
-/-! ## Component-level non-vacuity and satisfiability of `H221` -/
+/-! ## Component-level examples and satisfiability of `H221` -/
 
 /-- The dimension condition `H221 n N f0` is satisfiable for every batch size `N` and every
 positive threshold `f0`, for sufficiently large `n`. -/
@@ -303,7 +303,7 @@ theorem H221_satisfiable (N : ℕ) {f0 : ℝ} (hf0 : 0 < f0) :
 theorem H221_concrete : H221 16 1 (1 / 1000) := by
   refine ⟨le_rfl, ?_, ?_⟩ <;> norm_num
 
-/-- Component-level non-vacuity of the one-round assembly: combines the non-vacuity of the box
+/-- Component-level examples for the one-round assembly: combines the examples for the box
 solver test (`U11Z.lemma2_nonvacuous`), the ideal quantum interface (`qIdeal_spec` and
 `U11M7.ideal_hyps`), the slot-segment decodability theorem (`U11G.lemma5e_nonvacuous`), the finite
 decoder test (`U11Q.nonvac_test_decoder`), the dimension condition (`H221_concrete`), and the

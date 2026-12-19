@@ -4,10 +4,11 @@ import U11N14_Main
 import U11N4_NonVac
 
 /-!
-# Real-parameter satisfiability of the numeric hypotheses of `U11N14.ClosedInst'`
+# Simultaneous satisfiability of the arithmetic hypotheses of `U11N14.ClosedInst'`
 
 Bundles every numeric hypothesis of `U11N14.ClosedInst'` into `ClosedInstNumHyps` and certifies
-the projection via `closedInst'_satisfies_numHyps`.
+the projection via `closedInst'_satisfies_numHyps`. A `ClosedInst'` itself is not constructed at
+the parameters below.
 
 Main results:
 

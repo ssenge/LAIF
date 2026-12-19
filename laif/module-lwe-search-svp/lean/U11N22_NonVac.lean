@@ -3,9 +3,9 @@ import U11N22_SmoothSub
 import U11N22_IpCompat
 
 /-!
-# Concrete non-vacuity on `ℤ` and failing cases for `SmoothSubStmt` and `IpCompatStmt`
+# Concrete examples on `ℤ` and failing cases for `SmoothSubStmt` and `IpCompatStmt`
 
-Instantiates the theorems of `U11N22_SmoothSub` and `U11N22_IpCompat` on the `ℤ` lattice instance
+Instantiates the theorems of `U11N22_SmoothSub` and `U11N22_IpCompat` on the `ℤ` lattice example
 (`U11N15.latZ`, `U11N18.familyZ16`, `U11N19.SF_Z16`, `U11N19.exSolverExp`) and proves concrete
 failing cases showing that:
 
@@ -24,7 +24,7 @@ open scoped ENNReal RealInnerProductSpace
 
 namespace U11N22
 
-/-! ## Non-vacuity on the `ℤ` instance (`U11N15.latZ`, `U11N19.SF_Z16`) -/
+/-! ## Examples on the `ℤ` lattice (`U11N15.latZ`, `U11N19.SF_Z16`) -/
 
 /-- The first standard basis vector in `U11G.VS 16`. -/
 def e0_16 : U11G.VS 16 := EuclideanSpace.single (0 : Fin 16) (1 : ℝ)
@@ -61,7 +61,7 @@ lemma exSolverExp_smoothWindow (u0 : U11G.VS 16) :
   change U11H2.SmoothAt U11N18.epsSmNV ((1 : ℝ) / 2) ⊥
   exact U11N18.smoothAt_bot
 
-/-- Concrete non-vacuity of `SmoothSubStmt` on the `ℤ` instance `U11N19.SF_Z16` and
+/-- Example for `SmoothSubStmt` on `U11N19.SF_Z16` and
 `U11N15.latZ`: `Jμ_norm_le_sqrt_two`, `smoothSubStmt_of_smoothWindow`, and
 `accurate_and_smoothSub_of_fact23e` all hold. -/
 theorem nonvac_smoothSub_Z
@@ -83,7 +83,7 @@ theorem nonvac_smoothSub_Z
       (exSolverExp_smoothWindow (u j)),
     h1.1⟩
 
-/-- Concrete non-vacuity of `IpCompatStmt` on the `ℤ` instance `U11N19.SF_Z16` at zero offset:
+/-- Example for `IpCompatStmt` on `U11N19.SF_Z16` at zero offset:
 `SlotAdjointAlign`, `U11N19.IpCompatStmt`, and `U11N11.I_KG` hold via `ipCompatStmt_of_N_eq_two`. -/
 theorem nonvac_ipCompat_Z
     (r : ℝ) (samp : U11M3.Sampler U11N15.latZ) (i : ℕ) (j : Fin 1) :

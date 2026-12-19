@@ -2,10 +2,10 @@ import Mathlib
 import U11N17_Slot
 
 /-!
-# Concrete instances and counterexamples for the slot experiment interfaces
+# Concrete examples and counterexamples for the slot experiment interfaces
 
 Provides concrete `Exp 16 2` witnesses showing that `I_DerivF_all`, `I_EGE_all`, `I_KG_all`, and
-`slotModel_of_exp` are non-vacuous with strictly positive slot trace and nonzero offset term,
+`slotModel_of_exp` have examples with strictly positive slot trace and nonzero offset term,
 together with two counterexamples:
 
 * `exExpBadIp : Exp 16 2`: satisfies every field of `Exp 16 2`, violates `IpSlotCompat`, and
@@ -21,9 +21,9 @@ open scoped RealInnerProductSpace
 
 namespace U11N17
 
-/-! ### Non-vacuity instances -/
+/-! ### Examples -/
 
-/-- Non-vacuity of `I_DerivF_all`: on `exExpNonConst`, the derivative identity holds and the
+/-- Example for `I_DerivF_all`: on `exExpNonConst`, the derivative identity holds and the
 derivative of `Fμ` at `0` is strictly positive. -/
 theorem I_DerivF_all_nonvac :
     ∃ E : Exp 16 2,
@@ -36,7 +36,7 @@ theorem I_DerivF_all_nonvac :
   rw [tr_Ei_Gamma exExpNonConst 0, mul_sub, mul_div_cancel₀ _ hF.ne'] at hprod
   exact hprod
 
-/-- Non-vacuity of `I_EGE_all`: on `exExpNonConst`, the scalar compression identity holds with
+/-- Example for `I_EGE_all`: on `exExpNonConst`, the scalar compression identity holds with
 strictly positive slot trace and nonzero second-moment operator at `0`. -/
 theorem I_EGE_all_nonvac :
     ∃ E : Exp 16 2,
@@ -107,7 +107,7 @@ theorem exExpKG_IpSlotCompat : IpSlotCompat exExpKG := by
     toES 16 2 (0, ipmEx (exExpKG.Pi exExpKG.u0) w)
   exact Submodule.starProjection_eq_self_iff.2 ((mem_plane_iff _).2 rfl)
 
-/-- Non-vacuity of `I_KG_all`: on `exExpKG`, `IpSlotCompat` and `U11N11.I_KG` hold with strictly
+/-- Example for `I_KG_all`: on `exExpKG`, `IpSlotCompat` and `U11N11.I_KG` hold with strictly
 positive slot trace and nonzero offset term `((1 / 2) tr(E_i Γ_0) e^{-0}) • P_i u_0`. -/
 theorem I_KG_all_nonvac :
     ∃ E : Exp 16 2,
@@ -127,7 +127,7 @@ theorem I_KG_all_nonvac :
     have hu : exExpKG.Pi exExpKG.u0 ≠ 0 := bEx_li.ne_zero 0
     exact smul_ne_zero hc hu
 
-/-- Non-vacuity of `slotModel_of_exp`: on `exExpKG`, the assembled `SlotModel 16 2` has strictly
+/-- Example for `slotModel_of_exp`: on `exExpKG`, the assembled `SlotModel 16 2` has strictly
 positive slot trace `t 0`. -/
 theorem slotModel_of_exp_nonvac :
     ∃ (E : Exp 16 2) (hIp : IpSlotCompat E), 0 < (slotModel_of_exp E hIp).t 0 := by

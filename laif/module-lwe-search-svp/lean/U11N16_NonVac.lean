@@ -5,7 +5,7 @@ import U11N16_Slot
 import U11N16_MoM
 
 /-!
-# Concrete non-vacuity instances and failing cases
+# Concrete examples and failing cases
 
 Constructs:
 * `P1` and `lat1`: rank-1 module lattice `ℤ` in `ℝ^1` (`N = 1, d = 1, n = 1, R = 1`);
@@ -617,7 +617,7 @@ def tinyFamily :
   nearP_nonneg := fun _ => zero_le_one
   nearP_le_one := fun _ => le_rfl
 
-/-- Non-vacuity for `(1)-(3)` and `hF23b_concrete`, `hBab_concrete`, `hMoM_concrete`, and
+/-- Example for `(1)-(3)` and `hF23b_concrete`, `hBab_concrete`, `hMoM_concrete`, and
 `U11N15.failLe_concrete` on the explicit rank-1, `d = 1`, `S_cnt = 1` instance `tinySpec`. -/
 theorem nonvac_concrete_witnesses (hF23c : Fact23cDGauss) (S : U11M3.Sampler lat1) :
     Nonempty (SlotConcLinkKept (U11N15.concreteM one_pos tinySpec sTiny 1 1) (1 / 4) 1) ∧
@@ -687,7 +687,7 @@ theorem nonvac_concrete_witnesses (hF23c : Fact23cDGauss) (S : U11M3.Sampler lat
     (fun _ => trivial)
   exact ⟨h1, h2, h3, hF23b, hBab, hMoM, hFail⟩
 
-/-! ## Non-vacuity for `hL213e_concrete` in dimension `16` -/
+/-! ## Example for `hL213e_concrete` in dimension `16` -/
 
 /-- Additive embedding of `U11M3.P0.n = 2` into `Fin 1 → U11N7.En 16` via the first two standard
 basis vectors. -/
@@ -775,7 +775,7 @@ def family16 :
   nearP_nonneg := fun _ => zero_le_one
   nearP_le_one := fun _ => le_rfl
 
-/-- Non-vacuity lemma for `hL213e_concrete` on `family16` and `U11N14.smoothModelOf`. -/
+/-- Example for `hL213e_concrete` on `family16` and `U11N14.smoothModelOf`. -/
 theorem nonvac_hL213e_concrete (S : U11M3.Sampler U11M3.stdLat) :
     U11N12.I_Lemma213e (U11N15.decoderRoundData_concrete family16).θ0
       ((U11N15.decoderRoundData_concrete family16).Θs 2 S)

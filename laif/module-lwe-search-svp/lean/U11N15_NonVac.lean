@@ -3,7 +3,7 @@ import U11N12_NonVac
 import U11N15_Concrete
 
 /-!
-# Non-vacuity on `ℤ` and failing cases
+# Examples on `ℤ` and failing cases
 
 Instantiates `RoundSpec`, `Dmodel`, `concreteM`, `concreteUOf`, `roundLink_concrete`,
 `decoderRoundData_concrete`, and `hRoundLink_of_concrete` on the one-dimensional lattice `ℤ`
@@ -124,7 +124,7 @@ lemma groupG_latZ_le_L (y : U11M2.Eu Pz.n) (hy : y ∈ U11M7.groupG latZ 1) :
   simp only [Nat.cast_one, one_smul] at hy'
   exact mem_dualX_latZ y hy'
 
-/-! ## Concrete `RoundSpec` and non-vacuity instance on `ℤ` -/
+/-! ## Concrete `RoundSpec` and example on `ℤ` -/
 
 /-- Additive embedding of `ℝ^1` into one slot `Fin 1 → ℝ^1`. -/
 def embZ : U11M2.Eu Pz.n →+ (Fin 1 → U11N7.En Pz.n) where
@@ -177,7 +177,7 @@ def familyZ : ConcreteRoundFamily Pz latZ 1 (U11N12.qIdeal latZ 1) 1 Pz.n Pz.n w
   nearP_nonneg := fun _ => zero_le_one
   nearP_le_one := fun _ => le_rfl
 
-/-- Non-vacuity on the one-dimensional lattice `ℤ` (`latZ`): the truncation ball of radius `1`
+/-- Example on the one-dimensional lattice `ℤ` (`latZ`): the truncation ball of radius `1`
 contains distinct points `0` and `e0Z` in the same `dualX latZ`-coset, `roundLink_concrete`
 produces a `U11N13.I_RoundDataLink` witness, `hRoundLink_of_concrete` discharges `hRoundLink`
 for `decoderRoundData_concrete familyZ`, and `failLe_concrete` establishes `U11N12.I_FailLe`. -/

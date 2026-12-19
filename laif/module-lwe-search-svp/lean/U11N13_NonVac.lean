@@ -5,9 +5,9 @@ import U11N12_NonVac
 import U11N4_NonVac
 
 /-!
-# Concrete non-vacuity instances and failing case
+# Concrete examples and failing case
 
-Constructs a joint instance `nonvacData` on `U11M3.stdLat` backed by `U11N12.qIdeal`,
+Constructs a joint example `nonvacData` on `U11M3.stdLat` backed by `U11N12.qIdeal`,
 `U11N12.zeroDecStd`, and the Algorithm 21.11 models `goodModelOf` (extending `U11N4.goodModel`
 to arbitrary offsets), verifying both `failLe_of_roundData` and `R2_of_nearProb` on a reachable
 non-decodable segment. Also constructs `failing_decoder_exceeds_model`, where the realized
@@ -283,7 +283,7 @@ lemma nonvacModel_segND_true :
     have hpos := U11N4.theta0_pos
     linarith
 
-/-- Joint non-vacuity instance for `failLe_of_roundData` and `R2_of_nearProb`: on `nonvacData`,
+/-- Joint example for `failLe_of_roundData` and `R2_of_nearProb`: on `nonvacData`,
 every round satisfies `U11N12.I_FailLe`, `U11N12.I_R2` holds at `ε0 = 1/4`, and `gNonvac` is an
 actual reachable non-decodable segment with `1 - 1/4 <= nearP gNonvac`. -/
 theorem nonvac_failLe_and_R2 :

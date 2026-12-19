@@ -24,8 +24,10 @@ reduction ([1, Sections 20 to 21]):
   by construction;
 * `ClosedSolverInst`, `ClosedSolverInst.toConcreteClosedInst''`, `RedSolver`, and
   `thm5a_solver_of_facts`: Theorem 5(a) for solver-backed concrete decoder-branch instances;
-* Concrete non-vacuity on the `ℤ` lattice (`U11N18.familyZ16`) and `U11N18.exExpOffset`, together
-  with failing cases for `GapStmt` and `IpCompatStmt`.
+* Examples on the `ℤ` lattice (`U11N18.familyZ16`) and `U11N18.exExpOffset`, together
+  with failing cases for `GapStmt` and `IpCompatStmt`. The examples at `N = 2` are components: the
+  experiment `exSolverExp` has constant acceptance and does not satisfy `SolverAdv`, which requires
+  `N_slot ≥ 3`.
 -/
 
 noncomputable section
@@ -454,7 +456,7 @@ theorem thm5a_solver_of_facts
   obtain ⟨C, hCpos, hRed⟩ := U11N18.thm5a_concrete'' h53 hBtail hF23c hLI hC hL hC1 hCe
   exact ⟨C, hCpos, fun c P hc hbound i => hRed c P hc hbound i.toConcreteClosedInst''⟩
 
-/-! ## (5) Non-vacuity on the `ℤ` instance (`U11N18_NonVac`) and failing cases -/
+/-! ## (5) Examples on the `ℤ` lattice (`U11N18_NonVac`) and failing cases -/
 
 /-- Zero `U11H3.SlotData` (with `ip = 0`, `T = 0`, `m = 0`) matching experiments with `ipm = 0`. -/
 def zeroSlotData (n N : ℕ) : U11H3.SlotData n N where
@@ -707,7 +709,7 @@ def SF_Z16 : (r : ℝ) → (S : U11M3.Sampler U11N15.latZ) → ℕ → Fin 1 →
     (Fin 1 → U11G.VS 16) → SolverExp 16 2 :=
   fun _ _ _ j u => exSolverExp (u j)
 
-/-- Non-vacuity on the `ℤ` instance (`U11N18.familyZ16`) and `exSolverExp`:
+/-- Example on the `ℤ` lattice (`U11N18.familyZ16`) with `exSolverExp` (a component at `N = 2`):
 * `LinkedOffsets SF_Z16` holds, and `explink_of_construction` proves `U11N18.ExpLink` for
   `roundFamilyOf U11N18.familyZ16 SF_Z16`;
 * `SmoothSubStmt`, `Prop209cStmt`, and `NearMoMStmt` hold for `exSolverExp u0`;
@@ -766,7 +768,7 @@ theorem nonvac_Z_solver (u0 : U11G.VS 16) :
     ⟨U11N12.exExp_hnoise, U11N12.exExp_hip_e⟩
   exact ⟨hOff, hLink, hSm, h209c, hMoM, hIp⟩
 
-/-- Non-vacuity instantiation of `thm5a_solver_of_facts` at `C1 = 1, Ce = 1`. -/
+/-- `thm5a_solver_of_facts` at `C1 = 1, Ce = 1`. -/
 theorem nonvac_thm5a_solver_of_facts
     (h53 : U11N12.Lemma53c) (hBtail : U11N12.Fact23bTail) (hF23c : U11N16.Fact23cDGauss)
     (hLI : U11N18.LinearImagesAll) (hC : U11N18.Cor54aAll) (hL : U11N18.Lemma205All) :

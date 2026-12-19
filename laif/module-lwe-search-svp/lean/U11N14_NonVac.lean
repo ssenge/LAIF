@@ -4,9 +4,9 @@ import U11N13_NonVac
 import U11N2_NonVac
 
 /-!
-# Concrete non-vacuity instance and failing cases
+# Concrete example and failing cases
 
-Constructs a concrete decoder-round instance `nonvacData14` on `U11M3.stdLat` backed by
+Constructs a concrete decoder-round example `nonvacData14` on `U11M3.stdLat` backed by
 `U11N12.qIdeal`, `U11N12.zeroDecStd`, a symmetric three-error finite model `sym3Model`, and
 offset-matching smooth slot models `smoothSegOf`, verifying all four derivations (`hF23b_of`,
 `hBab_of`, `hMoM_of`, `hL213e_of`) together with `U11N13.failLe_of_roundData`.
@@ -567,7 +567,7 @@ def nonvacData14 :
       (U11N12.qIdeal U11M3.stdLat 1) 1 (U11G.VS 16) :=
   U11N13.withNearP nonvacData14Base nonvacNM14
 
-/-- Joint non-vacuity lemma: on the concrete instance `nonvacData14` backed by `sym3Model` and
+/-- Joint example: on the concrete round `nonvacData14` backed by `sym3Model` and
 `nonvacNM14`, all four structural derivations `hF23b_of`, `hBab_of`, `hMoM_of`, and `hL213e_of`
 (together with `U11N13.failLe_of_roundData`) apply and yield the corresponding interface
 predicates. -/

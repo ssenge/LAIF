@@ -1,8 +1,8 @@
 import U11N10_Main
 /-!
-# Non-vacuity and failing cases for `U11N10_Main`
+# Examples and failing cases for `U11N10_Main`
 
-* the trivial instance satisfies all four clauses of `I_Prop22Fl`, and `rw_thm5a_abs` applies;
+* the one-point instance (every clause `True`) satisfies all four clauses of `I_Prop22Fl`, and `rw_thm5a_abs` applies;
 * without the link clause the conclusion is false (`Red := False`);
 * the window of slot rates of the divergence bound is narrower than the rate box.
 -/
@@ -10,21 +10,21 @@ open Real MlweC MlweE MlweH
 
 namespace U11N10
 
-/-- Trivial index family. -/
+/-- One-point index family. -/
 abbrev Idx : ℕ → Par → Type := fun _ _ => Unit
 
-/-- The trivial instance satisfies every clause of `I_Prop22Fl`. -/
+/-- The one-point instance satisfies every clause of `I_Prop22Fl`. -/
 lemma nonvac_iface (C1 Ce : ℝ) :
     I_Prop22Fl (ι := Idx) (fun _ _ _ => True) (fun _ _ _ _ => True) C1 Ce :=
   ⟨fun _ _ _ _ _ _ _ _ _ => trivial, fun _ _ _ _ => ⟨1, one_pos, trivial⟩,
     fun _ _ _ _ _ _ _ _ => trivial, fun _ _ _ _ _ => trivial⟩
 
-/-- Theorem 5(a) holds for the trivial instance, as given by `rw_thm5a_abs`. -/
+/-- Theorem 5(a) holds for the one-point instance, as given by `rw_thm5a_abs`. -/
 lemma nonvac_thm5a : Thm5aStmt (fun _ _ _ => True) :=
   rw_thm5a_abs (ι := Idx) (Good := fun _ _ _ _ => True) (C1 := 1) (Ce := 1) one_pos one_pos
     monoRed_nonvac (nonvac_iface 1 1)
 
-/-- The step clauses hold trivially, so `rw_thm5a` applies to the trivial instance. -/
+/-- The step clauses are the clauses of `nonvac_iface`, so `rw_thm5a` applies to the one-point instance. -/
 lemma nonvac_step (C1 Ce : ℝ) : I_Step (ι := Idx) (fun _ _ _ _ => True) C1 Ce :=
   ⟨(nonvac_iface C1 Ce).1, (nonvac_iface C1 Ce).2.1, (nonvac_iface C1 Ce).2.2.1⟩
 

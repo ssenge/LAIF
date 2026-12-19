@@ -2,7 +2,7 @@ import Mathlib
 import U11N25_Main
 
 /-!
-# Non-trivial success probability of `thm5a_final`
+# Success probability at least `1/2` for `thm5a_final`
 
 `U11N25.Chosen2` fixes `ε1 = 1`, so the guaranteed success probability `1 - ε1` of the recursion is
 `0`. Here `Chosen3` is `Chosen2` with `ε1 = 1/2`; the round error level is then
@@ -11,8 +11,11 @@ import U11N25_Main
 * `succProb i` is the success probability of the `(l - 1)`-step recursion of an instance `i`;
 * `thm5a_final_half`: for every instance with `ε1 = 1/2` the success probability is at least `1/2`
   and the output factor is at most `C n κ / α`;
-* `GeomBuilder3`: existence of an instance with the choices `Chosen3`, and its consequence
-  `nonvac3_of_geomBuilder3`.
+* `GeomBuilder3`: the hypothesis that an instance with the choices `Chosen3` exists, and its
+  consequence `nonvac3_of_geomBuilder3`.
+
+An explicit instance of `ClosedSolverInst2` is not constructed; the experiment examples with
+`N_slot = 2` are components, and `SolverAdv` requires `N_slot ≥ 3`.
 -/
 
 noncomputable section
@@ -60,7 +63,7 @@ theorem thm5a_final_half
   rw [hi] at h1'
   exact ⟨by linarith, h2⟩
 
-/-- Existence of an instance with the explicit choices `Chosen3` (`ε1 = 1/2`) and `R = 2^a`. -/
+/-- Hypothesis: existence of an instance with the explicit choices `Chosen3` (`ε1 = 1/2`) and `R = 2^a`. -/
 def GeomBuilder3 (C1 Ce : ℝ) (c : ℕ) (P : MlweC.Par) : Prop :=
   ∃ Nsmp : ℕ, 1 ≤ Nsmp ∧ (Nsmp : ℝ) * ((1 : ℝ) / 2) ^ P.n ≤ 1 / 32 ∧
     ∃ i : ClosedSolverInst2 C1 Ce c P,

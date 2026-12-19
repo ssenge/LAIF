@@ -27,7 +27,9 @@ are derived:
 `c = 2^j` with `j ≥ 5` and every `ClosedSolverInst2` the recursion succeeds with probability at least
 `1 - ε1` and the output factor is at most the stated bound. The reduction predicate quantifies over
 all instances. The existence of an instance with the explicit parameter choices of `U11N24` enters
-only the non-vacuity statement `thm5a_final_nonvac` (through `GeomBuilder2`).
+only the existence statement `thm5a_final_nonvac` (through `GeomBuilder2`). No `ClosedSolverInst2` is
+constructed: the experiment examples with `N_slot = 2` are components, and `SolverAdv` requires
+`N_slot ≥ 3`.
 
 ## Remaining named hypotheses
 
@@ -59,7 +61,7 @@ smooth regime, as in Lemma 2.13(e). The statement `Exp.Smooth ∧ spanX = ⊤` i
 data of `SolverExp2`, since `Exp.Smooth` is an unconstrained proposition and `spanX = ⊤` needs the
 lattice rank `rX = n`.
 
-At the `ℤ` instance the solver advantage fails (`failing_solverAdv_Z`): its acceptance is constant,
+At the `ℤ` experiment the solver advantage fails (`failing_solverAdv_Z`): its acceptance is constant,
 so `SolverAdv` is exercised only through `U11N20.nonvac_adv_core` and `GapParam` through
 `U11N20.nonvac_gapParam_Z`.
 -/
@@ -410,7 +412,7 @@ theorem thm5a_final
   exact ⟨C, hCpos, fun c P hc hbound _ i =>
     hRed c P hc hbound (i.toConcreteClosedInst'' h32c hFa hLI3)⟩
 
-/-! ## Non-vacuity and failing cases -/
+/-! ## Existence statements, examples and failing cases -/
 
 /-- The explicit parameter choices of `U11N24` for a `ClosedSolverInst2`. -/
 def Chosen2 {C1 Ce : ℝ} {c : ℕ} {P : MlweC.Par} (i : ClosedSolverInst2 C1 Ce c P) : Prop :=
@@ -441,8 +443,8 @@ theorem thm5a_final_nonvac {C1 Ce : ℝ} (j : ℕ) (P : MlweC.Par) (_hj : 5 ≤ 
   · exact i.hf0_003
 
 /-- Real parameters of `U11NV` (`c = 32`, `n = 16`, rank one, `q = 257`): the conductor and
-dimension conditions hold and the arithmetic conditions of the explicit parameter choices hold for
-one sample. -/
+dimension conditions hold and the arithmetic conditions of the explicit parameter choices are
+satisfiable for one sample (no instance is constructed). -/
 theorem nonvac_numeric (B d0 : ℝ) :
     MlweC.Cond 32 U11NV.par16 ∧ U11NV.par16.d = 1 ∧ U11NV.par16.n = 16 ∧
     U11N24.ArithOK 16 1 (U11N24.N1Of (1 / (4 * ((1 : ℕ) : ℝ))) (U11N24.f0Of 1))
@@ -450,7 +452,7 @@ theorem nonvac_numeric (B d0 : ℝ) :
   ⟨U11NV.realParams_satisfy.1, U11NV.realParams_satisfy.2.2.1,
     U11NV.realParams_satisfy.2.2.2.1, U11N24.arith_nonvac B d0⟩
 
-/-- Non-vacuity on the `ℤ` instance (`N = 2`, `n = 16`): the smooth sublattice statement, the
+/-- Example on the `ℤ` experiment (`N = 2`, `n = 16`), a component: the smooth sublattice statement, the
 corrected slot compatibility with `I_KG`, Proposition 20.9(c) and the median-of-means validity hold,
 the gap parameter relation holds at `ϖ = ln((1 + 0.9 δ)/(1 + δ/10))`, and the solver advantage is
 violated by the constant acceptance of this experiment. -/

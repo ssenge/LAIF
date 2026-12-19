@@ -3,7 +3,7 @@ import U11N15_NonVac
 import U11N18_Main
 
 /-!
-# Concrete non-vacuity on `ℤ` and `exExp`, and failing cases
+# Concrete examples on `ℤ` and `exExp`, and failing cases
 
 Instantiates the experiment-backed constructions of `U11N18_LamPath`, `U11N18_NearModel`, and
 `U11N18_Main` on:
@@ -13,6 +13,9 @@ Instantiates the experiment-backed constructions of `U11N18_LamPath`, `U11N18_Ne
   one-dimensional integer lattice `U11N15.latZ` (`ℤ`) of `U11N15_NonVac`;
 * `U11M6.exExpNonConst`, verifying non-triviality (`gammaLam exExpNonConst 0 0 ≠ 0`) together
   with `prop209a_of_exp`.
+
+The examples at `N = 2` are components (single fields and earlier structures); none of them is an
+instance of `U11N25.ClosedSolverInst2`, and `SolverAdv` requires `N_slot ≥ 3`.
 
 Also proves four explicit failing cases demonstrating that none of the remaining named hypotheses
 (`ExpGap`, `ExpProp209cEnd`, `ExpSmoothSub`, `NearMoMValid`) can be dropped:
@@ -418,7 +421,7 @@ lemma epsP_epsSmNV_le_half : U11H2.epsP epsSmNV 16 ≤ 1 / 2 := by
   unfold U11H2.epsP epsSmNV
   norm_num
 
-/-- Non-vacuity on the `ℤ` lattice `U11N15.latZ` and the `exExp` experiment (`exExpOffset`):
+/-- Example on the `ℤ` lattice `U11N15.latZ` with the experiment `exExpOffset` (components at `N = 2`):
 all derived witnesses (`varpiOf`, `ExpLink` / `hmatch_of_expLink`, `prop209a_of_exp`,
 `prop209b_of_exp`, `prop209bG_of_exp`, `prop209c_of_expProp209cEnd`, `nearMoM_of_lemma215`,
 and `U11N15.failLe_concrete`) hold jointly, and `U11M6.exExp` satisfies `prop209a_of_exp`
@@ -497,7 +500,7 @@ theorem nonvac_Z_exExp
   · exact U11N15.failLe_concrete (U11N12.qIdeal U11N15.latZ 1) one_pos specZ16 one_pos 1 1
       (fun _ => trivial)
 
-/-- Non-trivial scaling-path non-vacuity on `U11M6.exExpNonConst`: `prop209a_of_exp` holds and
+/-- Scaling-path example on `U11M6.exExpNonConst`: `prop209a_of_exp` holds and
 the second-moment difference operator `gammaLam exExpNonConst 0 0` is nonzero. -/
 theorem nonvac_exExpNonConst_lam :
     U11N4.I_Prop209a True (GmOfExp U11M6.exExpNonConst 1) (lnFendOfExp U11M6.exExpNonConst 1)
