@@ -1270,3 +1270,5 @@
 'U11N25.failing_arith_f0' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U11N25.failing_inst2_small_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U11N25.failing_inst2_sigmaplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11N26.thm5a_final_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11N26.nonvac3_of_geomBuilder3' depends on axioms: [propext, Classical.choice, Quot.sound]

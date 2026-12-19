@@ -942,3 +942,9 @@ name = "U11N25Axioms"
 
 [[lean_lib]]
 name = "U11N25_Main"
+
+[[lean_lib]]
+name = "U11N26Axioms"
+
+[[lean_lib]]
+name = "U11N26_Main"
