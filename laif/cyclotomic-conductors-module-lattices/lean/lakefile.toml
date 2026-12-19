@@ -948,3 +948,24 @@ name = "U12A1_Inst"
 
 [[lean_lib]]
 name = "U12A1_Main"
+
+[[lean_lib]]
+name = "U12A2Axioms"
+
+[[lean_lib]]
+name = "U12A2_Defs"
+
+[[lean_lib]]
+name = "U12A2_Dual"
+
+[[lean_lib]]
+name = "U12A2_Index"
+
+[[lean_lib]]
+name = "U12A2_Main"
+
+[[lean_lib]]
+name = "U12A2_NonVac"
+
+[[lean_lib]]
+name = "U12A2_Norms"
