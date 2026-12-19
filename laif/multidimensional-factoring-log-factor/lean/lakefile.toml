@@ -142,3 +142,15 @@ name = "U04CM_Product"
 
 [[lean_lib]]
 name = "U04CM_Sampler"
+
+[[lean_lib]]
+name = "U04QAxioms"
+
+[[lean_lib]]
+name = "U04Q_Cost"
+
+[[lean_lib]]
+name = "U04Q_Lattice"
+
+[[lean_lib]]
+name = "U04Q_Main"
