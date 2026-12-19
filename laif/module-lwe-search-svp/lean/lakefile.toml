@@ -633,3 +633,18 @@ name = "U11N9_Main"
 
 [[lean_lib]]
 name = "U11N9_NonVac"
+
+[[lean_lib]]
+name = "U11N3Axioms"
+
+[[lean_lib]]
+name = "U11N3_FinProb"
+
+[[lean_lib]]
+name = "U11N3_Iface"
+
+[[lean_lib]]
+name = "U11N3_Main"
+
+[[lean_lib]]
+name = "U11N3_NonVac"
