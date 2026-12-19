@@ -1,0 +1,29 @@
+import U02C6_Main
+
+#print axioms U02C6.chain_pot_expCost
+#print axioms U02C6.pot_init_bound
+#print axioms U02C6.pot_init_bound_promise
+#print axioms U02C6.stage_expCost_worst
+#print axioms U02C6.stageP_expCost_worst
+#print axioms U02C6.stage_safe_full
+#print axioms U02C6.stageP_safe_full
+#print axioms U02C6.stage_expCost_fin
+#print axioms U02C6.stage_expCost_scan
+#print axioms U02C6.stage_expCost_pot
+#print axioms U02C6.stage_expCost
+#print axioms U02C6.listProg_expCost_core
+#print axioms U02C6.listProg_expCost
+#print axioms U02C6.stageP_expCost_pot
+#print axioms U02C6.listProgP_expCost_general
+#print axioms U02C6.listProgP_expCost
+#print axioms U02C6.listProgP_expCost_promised
+#print axioms U02C6.listProgP_correct
+#print axioms U02C6.I_Level_aL_det
+#print axioms U02C6.H_BBHT_aG_exact
+#print axioms U02C6.I_Finds_fOne
+#print axioms U02C6.listProg_expCost_nonvac_hyp
+#print axioms U02C6.listProg_expCost_nonvac_concrete
+#print axioms U02C6.listProg_needs_radix
+#print axioms U02C6.listProg_small_eq
+#print axioms U02C6.listProg_small_exceeds_scale
+#print axioms U02C6.listProg_needs_sigma_term
