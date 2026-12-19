@@ -199,3 +199,9 @@ name = "U02C7_Kernel"
 
 [[lean_lib]]
 name = "U02C7_Main"
+
+[[lean_lib]]
+name = "U02C8LAxioms"
+
+[[lean_lib]]
+name = "U02C8L_Link"
