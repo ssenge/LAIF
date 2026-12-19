@@ -8,7 +8,7 @@ Here the method of [1] is carried to k − 1 nested levels, one random product c
 
 **Theorem 1 (heuristic).** In the model of [1] (classical memory readable in superposition, 2^{o(d)} qubits), under the heuristics of [1, Section 4]:
 
-1. 4-tuple sieving runs in time 2^{0.304495d + o(d)} with the minimal 4-tuple memory 2^{0.172369d + o(d)}. This concerns k = 4; with larger k, less time is possible at this memory (part 2 and [2, Table 2]).
+1. 4-tuple sieving runs in time 2^{0.304496d + o(d)} with the minimal 4-tuple memory 2^{0.172370d + o(d)} (the memory exponent is 0.172369 up to 10⁻⁶). This concerns k = 4; with larger k, less time is possible at this memory (part 2 and [2, Table 2]).
 2. For every memory exponent m in [0.1625, 0.1887), k-tuple sieving with some k ∈ {4, 5, 6} runs in time 2^{t(m)d + o(d)}, where t(m) is the entry of the table of Section 3 at the largest listed memory not above m. In particular t(m) < 0.2989 on this range.
 
 Status: Claim (heuristic). The cost formula is evaluated and optimized by script, and the script reproduces the exponent 0.284551 of [1]; its derivation is the written argument of Sections 1 and 2. The exponents of Theorem 1 and the comparison with the previous best are checked in Lean, with the cost formula derived in a cost model from the cited primitives and the random-vectors heuristic (Section 6).
@@ -18,7 +18,7 @@ Status: Claim (heuristic). The cost formula is evaluated and optimized by script
 | Problem | Previous best bound | This work |
 |---|---|---|
 | Quantum 4-tuple sieving at the minimal memory 0.1724 | time 0.3178 [2, Table 3] | time 0.3045 |
-| Quantum sieving with memory 2^{md}, m ∈ [0.1625, 0.1887) | time 0.2989, from the k-sieve at memory 0.1395 [2, Table 2] | t(m) from 0.2982 (m = 0.1625) to 0.2873 (m = 0.1846) |
+| Quantum sieving with memory 2^{md}, m ∈ [0.1625, 0.1887) | time 0.2989, from the k-sieve at memory 0.1395 [2, Table 2] | t(m) from 0.2983 (m = 0.1625) to 0.2874 (m = 0.1846) |
 
 ## 1. The algorithm
 
@@ -34,27 +34,27 @@ max(ℓ + m, ℓ + S + max(T₀ − S, T₁ − S + 2c₂)/2),
 
 where c_i is the cost of completing a prefix at level i: c_{k−1} = (m + p(a_{k−1}))/2 for the last bucket, and c_i = max(0, m + W(t_i, a_i | a_i))/2 + max(m + p(a_i), 2c_{i+1})/2 for the levels in between: an amplification over the bucket with the angle test, nested in an amplification over the vectors at the right angle with the next check. The formula is used when a prefix has at most one completion in expectation, which holds at every configuration reported here; the scripts reject other configurations. For k = 3 this is equation (4) of [1].
 
-At the minimal 4-tuple memory, cos tᵢ = (1/4, 1/√6, √(3/8)) and the optimal cos aᵢ = (0.232941, 0.421080, 0.421080) give ℓ = 0.132126, S = 0.040243, buckets of 2^{0.1321d}, 2^{0.0316d} and 2^{0.0316d} vectors, and equal preprocessing and search costs of 0.304495.
+At the minimal 4-tuple memory, cos tᵢ = (1/4, 1/√6, √(3/8)) and the optimal cos aᵢ = (0.232941, 0.421080, 0.421080) give ℓ = 0.132126, S = 0.040243, buckets of 2^{0.1321d}, 2^{0.0316d} and 2^{0.0316d} vectors, and equal preprocessing and search costs of 0.3044954.
 
 ## 3. Trade-off
 
 | Memory m | Best k | Time t(m) |
 |---|---|---|
-| 0.1625 | 6 | 0.298236 |
-| 0.1650 | 6 | 0.296795 |
-| 0.1675 | 6 | 0.295680 |
-| 0.1700 | 5 | 0.294306 |
-| 0.1725 | 5 | 0.292926 |
-| 0.1750 | 5 | 0.292104 |
-| 0.1775 | 4 | 0.289559 |
-| 0.1800 | 4 | 0.288084 |
-| 0.1825 | 4 | 0.287445 |
-| 0.1846 | 4 | 0.287305 |
+| 0.1625 | 6 | 0.298262 |
+| 0.1650 | 6 | 0.296819 |
+| 0.1675 | 6 | 0.295704 |
+| 0.1700 | 5 | 0.294325 |
+| 0.1725 | 5 | 0.292943 |
+| 0.1750 | 5 | 0.292125 |
+| 0.1775 | 4 | 0.289575 |
+| 0.1800 | 4 | 0.288099 |
+| 0.1825 | 4 | 0.287459 |
+| 0.1846 | 4 | 0.287314 |
 | 0.1900 | 3 | 0.280649 |
 | 0.1925 | 3 | 0.279693 |
 | 0.1929 | 3 | 0.279680 |
 
-Each entry is a configuration found by numerical optimization with three starting points, which agree to six decimals; its time is an upper bound for that memory. The entries for k = 3 are the algorithm of [1] with other inner products in the configuration, which [1, Lemma 3.16] covers; they are implied by [1] and listed for comparison.
+Each entry for memory 0.1625 to 0.1846 is the time of a configuration found by numerical optimization, rounded up to six decimals so that it is an upper bound for that memory; the optimizer's own six-decimal values in `sim/curve.csv` are lower by 9·10⁻⁶ to 26·10⁻⁶. The three entries for k = 3 (memory 0.1900 to 0.1929) lie outside the range [0.1625, 0.1887) of Theorem 1, part 2, and are not part of the certified table of Section 6. They are the algorithm of [1] with other inner products in the configuration, which [1, Lemma 3.16] covers; they are implied by [1] and listed for comparison, with the optimizer's six-decimal values.
 
 ## 4. Measurements
 
@@ -81,6 +81,7 @@ Run each with `python <script>` in `sim/` (SciPy needed).
 - `TupA`: the cap and wedge exponents and the cost formula, with the exponent 0.284551 of [1] at k = 3 (`k3_reproduces`).
 - `TupB`: the 4-tuple configuration at the minimal memory: `memExp4` lies in (0.172368, 0.172370), the chain count 4m + Σ p(t_i) = m, and the cost formula is enclosed in [0.3044949, 0.3044954] (`time4_enclosure`, `time4_lt_previous`).
 - `TupC1`, `TupC1Enc`, `TupC2`: the certified time bounds of the table rows for k = 4, 5, 6 and k = 3, 4.
+- `TupMain`, `U09T1_*`, `U09X_Main` use the optimizer's six-decimal values of the table (`TupMain.table`, with `U09T1.tableTol` adding 10⁻⁶); the entries of Section 3 above are the rounded-up entries `U09T2.tPlus` of the modules `U09T2_*` below.
 - `TupMain`: `theorem1_part1` (memory exponent 0.172369 ± 10⁻⁶ and time 0.3045), `theorem1_part2` and `theorem1_part2_table` (for every m in [0.1625, 0.1887) there are k in {4, 5, 6} and a time t < 0.2989 with `Ach k m t`, with the table entry up to the six-decimal tolerance), `compare_part1`, `table_lt_prev` (the comparison with the previous best: 0.3045 < 0.3178 and every table entry below 0.2989).
 - Non-vacuity: `NestedSearchCost_content`, `theorems_instance`, `theorem1_part1_needs_hypothesis`, `theorem1_part2_needs_hypothesis`, `time4_bad_gt` (another 4-tuple configuration exceeds the bound).
 
@@ -97,6 +98,8 @@ Modules `lean/Units/T09_Conc_a` (upper tail of the number of list vectors in a r
 
 
 Modules `lean/U09X_*` (Lean: cost model with named primitive costs): Theorem 1 in `U09X_Main.theorem1`. The minimum memory exponent over closing four-chains is proved in `minimalMemory4` (`memory4_lower`: for every valid chain the exponent is at least the value 0.172369 of the optimal chain, with the memory exponent written as minus one sixth of the binary logarithm of the product of the three squared sines, `memExp4_log`), the time exponent 0.3044954 of the minimum-memory chain and the table of the memories in [0.1625, 0.1887) with the listed time and tolerance 10⁻⁶ follow, with time below 0.2989 at every memory of the table. The nested search cost is derived from the algorithm in `nestedSearchCost`. The primitives are named hypotheses: `GroverRule` for search [1, Section 2.3.3], `CapVolume` and `WedgeVolume` for spherical volumes [1, Lemmas 2.7 and 2.8] and `RandomLike` for expected counts [1, Section 4]. `minimalMemory4_nonvac`, `nestedSearchCost_nonvac` and `theorem1_nonvac` give instances in which the hypotheses hold, and a constant search exponent of 1000 precludes both bounds.
+
+Module `U09Q_Main` (`U09Q.theorem1_2`): the rounded form of Theorem 1, part 1. For every model `M` of the cost model of `TupE` satisfying the four primitive hypotheses `GroverRule` [1, Section 2.3.3], `CapVolume` and `WedgeVolume` [1, Lemmas 2.7 and 2.8] and `RandomLike` [1, Section 4], `theorem1_2` gives `Ach M 4 0.1724 0.3045`: 4-tuple sieving with memory exponent 0.1724 and time exponent 0.3045. It follows from `U09X.theorem1` (memory exponent 0.172369 < 0.172370, time exponent 0.3044954) by monotonicity of `Ach`. `theorem1_2_prev` states 0.3045 < 0.3178 [2, Table 3], and that the minimal memory exponent lies below 0.1724; `theorem1_2_mem_lower` shows that no closing 4-chain with cosines in (0, 1) has memory exponent at most 0.1723. `theorem1_2_nonvac` is the instance for the standard model `stdModel`, in which the four hypotheses hold. `theorem1_2_fails_badModel` gives a model with a search exponent of 1000, in which `CapVolume`, `WedgeVolume` and `RandomLike` hold, `GroverRule` fails, and `Ach badModel 4 0.1724 0.3045` fails. The same module compares each row of the six-decimal table (`rowNN_cmp`, rows 1 to 10, memory 0.1625 to 0.1846) with `U09T1.tableTol` and with the rounded-up entries `U09T2.tPlus`. The rows with memory 0.1900 to 0.1929 are outside the range of these tables (`row11_outside`, `row12_outside`, `row13_outside`).
 
 ## References
 
