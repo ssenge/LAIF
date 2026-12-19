@@ -205,3 +205,15 @@ name = "U02C8LAxioms"
 
 [[lean_lib]]
 name = "U02C8L_Link"
+
+[[lean_lib]]
+name = "U02C9Axioms"
+
+[[lean_lib]]
+name = "U02C9_Iface"
+
+[[lean_lib]]
+name = "U02C9_Main"
+
+[[lean_lib]]
+name = "U02C9_Reveal"
