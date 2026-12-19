@@ -741,3 +741,21 @@ name = "U11N10_Main"
 
 [[lean_lib]]
 name = "U11N10_NonVac"
+
+[[lean_lib]]
+name = "U11N12Axioms"
+
+[[lean_lib]]
+name = "U11N12_Adapters"
+
+[[lean_lib]]
+name = "U11N12_Iface"
+
+[[lean_lib]]
+name = "U11N12_Main"
+
+[[lean_lib]]
+name = "U11N12_NonVac"
+
+[[lean_lib]]
+name = "U11N12_Slot"
