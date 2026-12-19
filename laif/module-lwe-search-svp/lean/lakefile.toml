@@ -834,3 +834,24 @@ name = "U11N16_NonVac"
 
 [[lean_lib]]
 name = "U11N16_Slot"
+
+[[lean_lib]]
+name = "U11N17Axioms"
+
+[[lean_lib]]
+name = "U11N17_Main"
+
+[[lean_lib]]
+name = "U11N17_NonVac"
+
+[[lean_lib]]
+name = "U11N17_Slot"
+
+[[lean_lib]]
+name = "U11NV_Axioms"
+
+[[lean_lib]]
+name = "U11NV_Lat"
+
+[[lean_lib]]
+name = "U11NV_Main"
