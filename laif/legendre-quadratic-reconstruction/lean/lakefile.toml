@@ -161,3 +161,9 @@ name = "U08Q_Hyp"
 
 [[lean_lib]]
 name = "U08Q_Main"
+
+[[lean_lib]]
+name = "U08M1Axioms"
+
+[[lean_lib]]
+name = "U08M1_Main"
