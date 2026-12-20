@@ -113,3 +113,15 @@ name = "U06M2_Limits"
 
 [[lean_lib]]
 name = "U06M2_T1"
+
+[[lean_lib]]
+name = "U06W1Axioms"
+
+[[lean_lib]]
+name = "U06W1_Gamma"
+
+[[lean_lib]]
+name = "U06W1_Main"
+
+[[lean_lib]]
+name = "U06W1_Mgf"
