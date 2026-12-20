@@ -154,3 +154,15 @@ name = "U07M1Axioms"
 
 [[lean_lib]]
 name = "U07M1_Main"
+
+[[lean_lib]]
+name = "U07M2Axioms"
+
+[[lean_lib]]
+name = "U07M2_Generic"
+
+[[lean_lib]]
+name = "U07M2_Main"
+
+[[lean_lib]]
+name = "U07M2_Scheme"
