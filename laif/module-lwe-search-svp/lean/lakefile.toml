@@ -1032,3 +1032,48 @@ name = "U11N39Axioms"
 
 [[lean_lib]]
 name = "U11N39_Main"
+
+[[lean_lib]]
+name = "U11M5Axioms"
+
+[[lean_lib]]
+name = "U11M5_Accept"
+
+[[lean_lib]]
+name = "U11M5_Fail"
+
+[[lean_lib]]
+name = "U11M5_Main"
+
+[[lean_lib]]
+name = "U11M5_NonVac"
+
+[[lean_lib]]
+name = "U11M9Axioms"
+
+[[lean_lib]]
+name = "U11M9_Fourier"
+
+[[lean_lib]]
+name = "U11M9_Main"
+
+[[lean_lib]]
+name = "U11M10Axioms"
+
+[[lean_lib]]
+name = "U11M10_Decomp"
+
+[[lean_lib]]
+name = "U11M10_Main"
+
+[[lean_lib]]
+name = "U11M10_Slots"
+
+[[lean_lib]]
+name = "U11M1Axioms"
+
+[[lean_lib]]
+name = "U11M1_Main"
+
+[[lean_lib]]
+name = "U11M1_Thm1"
