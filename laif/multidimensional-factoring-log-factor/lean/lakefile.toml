@@ -178,3 +178,12 @@ name = "U04M2_Main"
 
 [[lean_lib]]
 name = "U04M2_Thm"
+
+[[lean_lib]]
+name = "U04M3Axioms"
+
+[[lean_lib]]
+name = "U04M3_Main"
+
+[[lean_lib]]
+name = "U04M3_Product"
