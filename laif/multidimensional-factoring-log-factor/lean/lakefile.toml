@@ -154,3 +154,27 @@ name = "U04Q_Lattice"
 
 [[lean_lib]]
 name = "U04Q_Main"
+
+[[lean_lib]]
+name = "U04M1Axioms"
+
+[[lean_lib]]
+name = "U04M1_Main"
+
+[[lean_lib]]
+name = "U04M2Axioms"
+
+[[lean_lib]]
+name = "U04M2_Content"
+
+[[lean_lib]]
+name = "U04M2_Final"
+
+[[lean_lib]]
+name = "U04M2_Kernel"
+
+[[lean_lib]]
+name = "U04M2_Main"
+
+[[lean_lib]]
+name = "U04M2_Thm"
