@@ -1029,3 +1029,24 @@ name = "U12A10_Main"
 
 [[lean_lib]]
 name = "U12A10_NonVac"
+
+[[lean_lib]]
+name = "U12LBAxioms"
+
+[[lean_lib]]
+name = "U12LB_Choice"
+
+[[lean_lib]]
+name = "U12LB_Main"
+
+[[lean_lib]]
+name = "U12LB_NonVac"
+
+[[lean_lib]]
+name = "U12LBBAxioms"
+
+[[lean_lib]]
+name = "U12LB_Cost"
+
+[[lean_lib]]
+name = "U12LB_MainB"

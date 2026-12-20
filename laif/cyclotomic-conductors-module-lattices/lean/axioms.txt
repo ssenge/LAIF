@@ -1256,3 +1256,19 @@
 'U12A10.theorem18_explicit_nonvac' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U12A10.failing_noncanon_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U12A10.failing_noncanon_decode1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.choice_baseSpec' depends on axioms: [Classical.choice]
+'U12LB.choice_stepSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.choice_solve' depends on axioms: [propext, Classical.choice]
+'U12LB.famThm3_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.famPrim_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.D0_total' does not depend on any axioms
+'U12LB.D0_pos' does not depend on any axioms
+'U12LB.D1_not_total' does not depend on any axioms
+'U12LB.choice_solve_D0_level3' depends on axioms: [propext, Classical.choice]
+'U12LB.bcost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.mStar_mono_C' depends on axioms: [propext, Quot.sound]
+'U12LB.bcostSteps_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.bcost_max_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.bcost_max_of_family_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.bcostBits_fails_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U12LB.bcostSteps_fails_large' depends on axioms: [propext, Classical.choice, Quot.sound]
