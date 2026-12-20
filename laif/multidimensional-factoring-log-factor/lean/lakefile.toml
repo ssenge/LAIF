@@ -187,3 +187,39 @@ name = "U04M3_Main"
 
 [[lean_lib]]
 name = "U04M3_Product"
+
+[[lean_lib]]
+name = "U04W1Axioms"
+
+[[lean_lib]]
+name = "U04W1_Abs"
+
+[[lean_lib]]
+name = "U04W1_Bennett"
+
+[[lean_lib]]
+name = "U04W1_Conv"
+
+[[lean_lib]]
+name = "U04W1_Final"
+
+[[lean_lib]]
+name = "U04W1_Main"
+
+[[lean_lib]]
+name = "U04W1_Nodes"
+
+[[lean_lib]]
+name = "U04W1_Product"
+
+[[lean_lib]]
+name = "U04W1_Prog"
+
+[[lean_lib]]
+name = "U04W1_Rev"
+
+[[lean_lib]]
+name = "U04W1_Sem"
+
+[[lean_lib]]
+name = "U04W1_Wires"
