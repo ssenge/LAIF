@@ -58,9 +58,12 @@ Theorem 1: Lean, assuming the log-moments of the Gamma(2, 1) law (`GammaLogMomen
 - `embedding_parseval`: for even n, the embeddings of the odd roots of x^n + 1 give n/2 times the coefficient inner product (the orthogonality used in the proof), with `embedding_parseval_odd_false` showing that evenness is needed.
 - `chebyshev_step`: Chebyshev's inequality for the average of m independent log-Gamma terms with the stated mean and variance.
 - `threshold_algebra`: c² e^{1−γ}/2 < 1 exactly when c < √(2 e^{γ−1}).
-- Non-vacuity: `ntru_hyp_satisfiable` (the probability space with independent N(0, c² q/(2n)) coordinates exists), `ntru_nonvacuous` (the theorem applied to it) and `ntru_bound_content` (the bound is positive and below 1 for ε = 1).
+- Instances: `ntru_hyp_satisfiable` (the probability space with independent N(0, c² q/(2n)) coordinates exists), `ntru_nonvacuous` (the theorem applied to it) and `ntru_bound_content` (the bound is positive and below 1 for ε = 1).
 
-**Assuming:** `GammaLogMoments`. The Lean statement covers the probability bound of Theorem 1 (`NtruMain`) and, in `NtruLimits`, the limit statements for sequences of Gaussian key models: `ntru_log_gm_tendsto` (the log of GM/q converges in law to the stated limit), `ntru_limit_one`, `ntru_limit_zero` and the equivalence with c < c* (`ntru_limit_iff`), with the instance `ntru_limit_one_instance` and the failure on the wrong side of the threshold (`ntru_limit_wrong_side`). The numerical Corollary 2 and the script are not formalized. That `GammaLogMoments` holds is the classical computation of ψ(2) = 1 − γ and ψ′(2) = π²/6 − 1 and is not machine-checked here.
+**Assuming:** `GammaLogMoments`.
+
+**Model assumption:** the key model, stated in the hypotheses of Theorem 1 (`hind`, `hlaw`) and of the limit statements (`KeySeqHyp`): the 2n coefficients of f and g are independent N(0, c² q/(2n)). This is a Gaussian key model, not the ternary or discrete Gaussian key distribution of a deployed scheme; instances are `gaussKey_exists` and `ntru_hyp_satisfiable`.
+ The Lean statement covers the probability bound of Theorem 1 (`NtruMain`) and, in `NtruLimits`, the limit statements for sequences of Gaussian key models: `ntru_log_gm_tendsto` (the log of GM/q converges in law to the stated limit), `ntru_limit_one`, `ntru_limit_zero` and the equivalence with c < c* (`ntru_limit_iff`), with the instance `ntru_limit_one_instance` and the failure on the wrong side of the threshold (`ntru_limit_wrong_side`). The numerical Corollary 2 and the script are not formalized. That `GammaLogMoments` holds is the classical computation of ψ(2) = 1 − γ and ψ′(2) = π²/6 − 1 and is not machine-checked here.
 
 Module `U06T1_Limit`: the threshold constant c* = √(2 e^{γ−1}) of Theorem 1 as a standalone definition with its algebraic characterisation.
 
