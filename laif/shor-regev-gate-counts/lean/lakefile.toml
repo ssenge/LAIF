@@ -277,3 +277,15 @@ name = "U10R6_NonVac"
 
 [[lean_lib]]
 name = "U10R6_Translate"
+
+[[lean_lib]]
+name = "U10M1Axioms"
+
+[[lean_lib]]
+name = "U10M1_Cut"
+
+[[lean_lib]]
+name = "U10M1_Main"
+
+[[lean_lib]]
+name = "U10M1_NonVac"
