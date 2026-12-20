@@ -41,7 +41,7 @@ where u = Δd/2, v = Δ(d − 1/d) and φ(z) = (e^{−z} − 1 + z)/z². Their l
 
 **Theorem 1 (a jump operator with a large error).** Let L = |0⟩⟨1|, so ‖L‖₂ = ‖L‖∞ = 1, and take the input state |1⟩⟨1|. Then the one-step error of WML is Δ² (2d−3)/4 + O(Δ³).
 
-- For d ≥ 5 and small Δ this exceeds Δ² (2d+3)/8. The excess is 7% at d = 5 and grows towards a factor 2 as d grows.
+- For d ≥ 5 and small Δ this exceeds Δ² (2d+3)/8. The excess is about 8% at d = 5 and grows towards a factor 2 as d grows.
 - The n-step error exceeds (2d+3) t²/(8n) for small t and n > 2dt. At t = 0.02 the ratio is 1.06 (d = 5), 1.18 (d = 6), 1.35 (d = 8) and 1.53 (d = 12).
 - Full-rank perturbations of L give the same picture.
 
