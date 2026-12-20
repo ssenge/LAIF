@@ -87,3 +87,15 @@ name = "U09M1Axioms"
 
 [[lean_lib]]
 name = "U09M1_Main"
+
+[[lean_lib]]
+name = "U09W1Axioms"
+
+[[lean_lib]]
+name = "U09W1_Discrete"
+
+[[lean_lib]]
+name = "U09W1_Main"
+
+[[lean_lib]]
+name = "U09W1_Sieve"
