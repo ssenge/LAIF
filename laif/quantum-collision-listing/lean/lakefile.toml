@@ -268,3 +268,22 @@ name = "U02M1Axioms"
 
 [[lean_lib]]
 name = "U02M1_Main"
+
+[[lean_lib]]
+name = "U02W1Axioms"
+
+[[lean_lib]]
+name = "U02W1_Main"
+
+[[lean_lib]]
+name = "U02W4Axioms"
+
+[[lean_lib]]
+name = "U02W4_Average"
+
+[[lean_lib]]
+name = "U02W4_Iterate"
+
+[[lean_lib]]
+name = "U02W4_Main"
+
