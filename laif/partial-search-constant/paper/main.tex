@@ -1,0 +1,752 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\thelemma}{\Alph{lemma}}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{c_*}
+\newcommand{\tG}{\tau_*}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\ut}{\tilde u}
+
+\title{The optimal saving constant of quantum partial search}
+\author{Sebastian Senge\\Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In partial search a database of $N=Kb$ items is divided into $K$ blocks of $b$ items, one item is marked, and the task is to name the block of the marked item. The best known algorithm uses $(\pi/4)\sqrt N-\cG(K)\sqrt b+o(\sqrt b)$ queries, with an explicit constant $\cG(K)$ between $0.3253$ and $0.3425$. Earlier optimality results cover only algorithms built from global and local search steps, and only for large blocks. We prove lower bounds for every algorithm: any workspace, any unitaries, intermediate measurements and the usual oracles.\\
+Every exact algorithm makes at least $\arccos(1/\sqrt K)/(2\arcsin(1/\sqrt N))$ queries, so it saves at most $c_0(K)\sqrt b+1$ queries with $c_0(K)=(\sqrt K/2)\arcsin(1/\sqrt K)\le0.5554$; with error at most $\delta<1/2$ on every input a similar angle bound holds.\\
+Every exact algorithm makes at least $\sqrt K\,\tau_*(K)/\arcsin\sqrt{K/N}\ge(\pi/4)\sqrt N-\cG(K)\sqrt b-(\pi/4)K/\sqrt N$ queries, for every $K\ge2$ and $b\ge1$, where $\tau_*(K)=\pi/4-\cG(K)/\sqrt K$. The error term tends to zero as $N$ grows.\\
+Every algorithm with average error $\delta$ below an explicit threshold makes at least $\sqrt K\,(\tau_*(K)-\eps_K(\delta))/\arcsin\sqrt{K/N}$ queries, with $\eps_K(\delta)=O(\delta^{1/4})$ for $K\ge3$ and $O(\delta^{1/6})$ for $K=2$.\\
+So no exact algorithm saves more than $\cG(K)\sqrt b+(\pi/4)K/\sqrt N$ queries, and for algorithms whose error tends to zero the optimal saving constant is exactly $\cG(K)$. Rounded up, the bound equals the exact optimum of the semidefinite program in most tested cases; in a few cases, such as $K=5$, $N=5$ and $K=4$, $N=12$, the optimum is one query higher. The proof reduces every algorithm to a two-dimensional control problem, shows that one query is exactly one step of that problem, and solves the problem with an explicit value function. The first bound for exact algorithms and the third bound, for exact algorithms and in the limit of vanishing error, are machine-checked in Lean~4 from the query model to the final inequality.
+\end{abstract}
+
+\section{Introduction}
+
+Quantum search~\cite{Gro96} finds one marked item among $N$ items with about $(\pi/4)\sqrt N$ queries to an oracle. In partial search, introduced in~\cite{GR04}, the $N=Kb$ items are divided into $K$ blocks of $b$ items each, and only the block that contains the marked item is wanted. Naming the block is easier than finding the item, but only slightly: the number of queries that can be saved is proportional to $\sqrt b$, not to $\sqrt N$.
+
+The algorithm of~\cite{GR04} combines global amplitude-amplification steps, which are search iterations on the whole database, with local amplitude-amplification steps, which run search iterations in all blocks at once. With the parameters optimized in~\cite{Kor05} (see also~\cite{JWZK26}), it uses
+\[
+T_*=\frac\pi4\sqrt N-\cG(K)\sqrt b+o(\sqrt b)
+\]
+queries and errs with probability $o(1)$. Here $\cG(K)=\eta_K-\alpha_K$, where $\eta_K$ and $\alpha_K$ are fixed by
+\begin{equation}\label{eq:grk}
+\tan\frac{2\eta_K}{\sqrt K}=\frac{\sqrt{3K-4}}{K-2},\quad 0<\frac{2\eta_K}{\sqrt K}\le\frac\pi2,\qquad
+\cos2\alpha_K=\frac{K-2}{2(K-1)},\quad 0<\alpha_K<\frac\pi2
+\end{equation}
+(for $K=2$ the first condition reads $2\eta_2/\sqrt2=\pi/2$). Numerically $\cG\approx0.3253$, $0.3371$, $0.3398$, $0.3419$ for $K=2,3,4,8$, and $\cG(K)\to\sqrt3/2-\pi/6\approx0.3424$ as $K\to\infty$~\cite[Eq.~(21)]{JWZK26}. Within the class of algorithms built from global and local steps, the question whether some other sequence of steps saves more was raised in~\cite{JWZK26}, and the algorithm of~\cite{GR04,JWZK26} was shown to be optimal in this class in the large-block limit in~\cite{ZCWK26}.
+
+For general algorithms, which may use workspace, arbitrary unitaries between queries and intermediate measurements, the best lower bound known to us is the one of~\cite{GR04}: every algorithm with error $O(N^{-1/4})$ needs $(\pi/4)(1-1/\sqrt K)\sqrt N-o(\sqrt N)$ queries. Written for the saving $S=(\pi/4)\sqrt N-T$, this is $S\le(\pi/4)\sqrt b+o(\sqrt N)$. It is natural to conjecture that $\cG(K)$ is the optimal saving constant over all algorithms. This paper proves the conjecture for exact algorithms and for algorithms whose error tends to zero.
+
+\subsection{Results}
+
+The number of queries $T$ is fixed in advance, and an algorithm is \emph{exact} if it names the block with certainty on every input.
+
+\begin{itemize}
+\item \textbf{Angle bound (Theorem~\ref{thm:angle}).} Every exact algorithm makes
+\[
+T\ge\frac{\arccos(1/\sqrt K)}{2\arcsin(1/\sqrt N)}
+\]
+queries. So $S\le c_0(K)\sqrt b+1$ with $c_0(K)=(\sqrt K/2)\arcsin(1/\sqrt K)$, which is $0.5554$ for $K=2$ and tends to $1/2$. With error at most $\delta<1/2$ on every input, the same bound holds with $\arccos\sqrt{1/K+(1-1/K)\,2\sqrt{\delta(1-\delta)}}$ in the numerator.
+\item \textbf{Optimal constant (Theorems~\ref{thm:reduction} and~\ref{thm:main}).} Every exact algorithm makes $T\ge\sqrt N\,V_K-(\sqrt N/2)\sqrt{\lambda+\lambda^2}$ queries, $\lambda=b^{-1/2}$, where $V_K$ is the value of a two-dimensional control problem, and $V_K=\tau_*(K)=\pi/4-\cG(K)/\sqrt K$ for every $K\ge2$. Hence $T\ge(\pi/4)\sqrt N-\cG(K)\sqrt b-(\sqrt K/2)\,b^{1/4}\sqrt{1+b^{-1/2}}$.
+\item \textbf{Exact finite-$N$ bound (Theorem~\ref{thm:exact}).} One query is exactly one step of duration $\arcsin(\sqrt{K/N})/\sqrt K$ of the control problem. Hence every exact algorithm makes
+\[
+T\ge\frac{\sqrt K\,\tau_*(K)}{\arcsin\sqrt{K/N}}\ge\frac\pi4\sqrt N-\cG(K)\sqrt b-\frac\pi4\,\frac K{\sqrt N}
+\]
+queries, for every $K\ge2$ and every $b\ge1$. For $K=4$ and $N=10^6$ this is $T\ge615.4$, and the exact optimum is $616$.
+\item \textbf{Vanishing error (Theorems~\ref{thm:error} and~\ref{thm:exact}).} Every algorithm with average error $\delta$ below an explicit threshold makes at least $\sqrt K(\tau_*(K)-\eps_K(\delta))/\arcsin\sqrt{K/N}$ queries, with an explicit $\eps_K(\delta)$ that is $O(\delta^{1/4})$ for $K\ge3$ and $O(\delta^{1/6})$ for $K=2$. For every error $\delta=\delta(N)\to0$ the saving is at most $\cG(K)\sqrt b+o(\sqrt b)$, and the algorithm of~\cite{GR04,JWZK26} attains this constant.
+\end{itemize}
+
+Table~\ref{tab:results} compares these bounds with the previous ones. All proofs are written out in full. Theorem~\ref{thm:angle}~(a) and Theorem~\ref{thm:exact}, the latter for exact algorithms and in the limit of vanishing error in the form $T\beta/\sqrt K\ge\tau_*(K)$, are machine-checked in Lean~4 from the query model to the final inequality (Section~\ref{sec:lean}). The error term $(\pi/4)K/\sqrt N$ of Theorem~\ref{thm:exact} tends to zero; Theorems~\ref{thm:reduction} to~\ref{thm:error}, with the larger term $b^{1/4}$, are a simpler route to the constant. Theorems~\ref{thm:error} and~\ref{thm:exact} give the leading constant with error only in the limit $\delta\to0$; for a fixed error such as $1/3$, Theorem~\ref{thm:angle}~(b) applies.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright}p{3.6cm}>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Saving $S=(\pi/4)\sqrt N-T$ & Previous best bound & This paper\\
+\midrule
+every $K$, any algorithm & $S\le(\pi/4)\sqrt b+o(\sqrt N)$ for error $O(N^{-1/4})$~\cite{GR04} & $S\le c_0(K)\sqrt b+1$ (exact), $c_0\le0.5554$; angle bound for error $\delta<1/2$ (Thm.~\ref{thm:angle})\\
+every $K$, exact algorithms & $S\le(\pi/4)\sqrt b+o(\sqrt N)$, implied by~\cite{GR04} & $S\le\cG(K)\sqrt b+(\pi/4)K/\sqrt N$ for every $N=Kb$ (Thm.~\ref{thm:exact})\\
+every $K$, error $\delta\to0$ & $S\le(\pi/4)\sqrt b+o(\sqrt N)$ for error $O(N^{-1/4})$~\cite{GR04} & $S\le\cG(K)\sqrt b+\eps_K(\delta)\sqrt N+(\pi/4)K/\sqrt N$ (Thm.~\ref{thm:exact})\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds on the number of saved queries. The algorithm of~\cite{GR04,JWZK26} saves $\cG(K)\sqrt b+o(\sqrt b)$ with error $o(1)$.}
+\label{tab:results}
+\end{table}
+
+\subsection{Methods}
+
+The proof has three steps. First, the symmetry group of the problem, the permutations that respect the blocks, splits the joint state of algorithm and input into three isotypic components. The norm $p$ of the first component and the norm $s$ of the second, divided by $\sqrt{K-1}$, start at $(1,0)$, end on the line $s=p$ for an exact algorithm, and change by a controlled amount per query (Section~\ref{sec:sym}). The algorithm itself need not be symmetric. A short argument with the angle $\arccos p$ already gives Theorem~\ref{thm:angle} (Section~\ref{sec:angle}).
+
+Second, the discrete evolution of $(p,s)$ is dominated by a continuous control problem in which $p$ and $s$ move with speeds bounded by twice the norm of the third component (Section~\ref{sec:reduction}). Global steps move $p$ alone, and local steps move $p$ and $s$ in opposite directions at full speed.
+
+Third, in the coordinates $u\propto p-s$ and $w\propto p+s$ the control problem becomes a shortest-path problem with weight $1/V$ and the $\ell_1$ norm on velocities, where $V$ is proportional to the norm of the third component. Two explicit families of strategies define a function $W$, and we show that $W$ is a calibration: it cannot decrease faster than the cost of any path. The structural reason is an exchange inequality: a move in $w$ is cheaper when it is made early. This forces optimal paths to slide along the wall $s=0$ first, which is the global phase of~\cite{GR04}, and then to move in $u$ alone, which is the local phase (Section~\ref{sec:value}). Evaluating $W$ at the start gives the constant $\cG(K)$ exactly. Bounded error enters only through the end condition, and a terminal estimate of $W$ near the target gives Theorem~\ref{thm:error} (Section~\ref{sec:error}). Finally, a closer look at a single query shows that it is exactly one step of the control problem, of duration $\arcsin(\sqrt{K/N})/\sqrt K$. With a bounded weight in place of $1/V$, which handles paths that touch $r=0$, this gives Theorem~\ref{thm:exact} with an error term that tends to zero (Section~\ref{sec:exact}).
+
+\section{Model and notation}\label{sec:model}
+
+The items are $x\in[N]=\{1,\dots,N\}$, divided into blocks $1,\dots,K$ of $b$ items each, and $k(x)$ denotes the block of $x$. An algorithm acts on a Hilbert space $H$ of any finite dimension. It starts in a fixed state $\psi^0\in H$, applies fixed unitaries $U_0,\dots,U_T$ on $H$ and, between them, $T$ queries to the oracle $O_x$ of the marked item $x$. We write
+\[
+O_x=1-2E_x,
+\]
+where $E_x$ are orthogonal projectors on $H$ with $E_xE_y=0$ for $x\ne y$. This covers the phase oracle ($E_x=\ketbra xx\otimes1$), the bit oracle ($E_x=\ketbra xx\otimes\ketbra--\otimes1$ with $\ket-=(\ket0-\ket1)/\sqrt2$) and the controlled phase oracle ($E_x=\ketbra11\otimes\ketbra xx\otimes1$), each with any workspace. Intermediate measurements are deferred to the end, so the final output is a measurement $\{M_k\}_{k=1}^K$ on the final state, outcome $k$ naming block $k$. The state on input $x$ after $t$ queries is $\psi_x^t$. The algorithm is exact if $\langle\psi_x^T,M_{k(x)}\psi_x^T\rangle=1$ for every $x$. Its error on input $x$ is $1-\langle\psi^T_x,M_{k(x)}\psi^T_x\rangle$, and its average error is the mean of this over $x\in[N]$.
+
+We follow the input in superposition. Put
+\[
+\Psi_t=N^{-1/2}\sum_{x\in[N]}\ket x\otimes\psi_x^t\in\C^N\otimes H .
+\]
+The group $S_b\wr S_K$ of permutations of $[N]$ that map blocks to blocks splits $\C^N$ into three isotypic parts with orthogonal projectors
+\[
+\Pi_1=J/N,\qquad\Pi_2=B-J/N,\qquad\Pi_3=1-B,
+\]
+of dimensions $d_1=1$, $d_2=K-1$ and $d_3=N-K$. Here $J$ is the all-ones matrix and $B$ averages over each block, $(Bv)_x=b^{-1}\sum_{k(y)=k(x)}v_y$. The diagonal entries are $(\Pi_j)_{xx}=d_j/N$. We let $\Pi_j$ act on the first factor and set
+\[
+p=\|\Pi_1\Psi\|,\qquad s=\frac{\|\Pi_2\Psi\|}{\sqrt{K-1}},\qquad r=\|\Pi_3\Psi\|,\qquad p^2+(K-1)s^2+r^2=1.
+\]
+In terms of the block averages $\varphi_k=b^{-1}\sum_{k(x)=k}\psi_x$ and the total average $\bar\varphi=K^{-1}\sum_k\varphi_k=N^{-1}\sum_x\psi_x$,
+\begin{equation}\label{eq:ps}
+p=\|\bar\varphi\|,\qquad K(K-1)s^2=\sum_{k=1}^K\|\varphi_k-\bar\varphi\|^2 ,
+\end{equation}
+since $\|(B\otimes1)\Psi\|^2=K^{-1}\sum_k\|\varphi_k\|^2$. The unitaries $U_t$ act on $H$ alone, so they commute with $\Pi_j\otimes1$ and leave $p$, $s$ and $r$ unchanged. Only the queries move $(p,s,r)$.
+
+\section{Symmetry reduction}\label{sec:sym}
+
+\begin{lemma}[one query]\label{lem:query}
+A query maps $\Psi$ to $\Psi'=\Psi-2\Pi\Psi$ with $\Pi=\sum_x\ketbra xx\otimes E_x$. Let $h=\|\Pi\Psi\|^2$. Then
+\begin{enumerate}
+\item[\textup{(a)}] $\|\Pi_j\Pi\Psi\|^2=(d_j/N)\,h$ for $j=1,2,3$;
+\item[\textup{(b)}] $\sqrt h\le g(p,s,r):=\dfrac{p+(K-1)s}{\sqrt N}+\sqrt{1-\dfrac KN}\,r$, where $(p,s,r)$ may be taken at $\Psi$ or at $\Psi'$;
+\item[\textup{(c)}] $|p'-p|\le2\sqrt{h/N}$ and $|s'-s|\le2\sqrt{h/N}$, where $p',s'$ belong to $\Psi'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $E_xE_y=0$ for $x\ne y$, $\Pi\Pi_j\Pi=\sum_x(\Pi_j)_{xx}\ketbra xx\otimes E_x=(d_j/N)\Pi$. Hence $\|\Pi_j\Pi\Psi\|^2=\langle\Psi,\Pi\Pi_j\Pi\Psi\rangle=(d_j/N)h$, which is (a). Then
+\[
+h=\langle\Psi,\Pi\Psi\rangle=\sum_j\langle\Pi_j\Psi,\Pi_j\Pi\Psi\rangle\le\sum_j\|\Pi_j\Psi\|\sqrt{d_jh/N},
+\]
+and with $\|\Pi_1\Psi\|=p$, $\|\Pi_2\Psi\|=\sqrt{K-1}\,s$ and $\|\Pi_3\Psi\|=r$ this is (b) at $\Psi$. Since $\Pi\Psi'=-\Pi\Psi$, the same argument applies at $\Psi'$. Part (c) follows from $\Pi_j\Psi'=\Pi_j\Psi-2\Pi_j\Pi\Psi$, the triangle inequality and (a); for $s$ the factor $\sqrt{d_2}=\sqrt{K-1}$ cancels.
+\end{proof}
+
+\begin{lemma}[start and end]\label{lem:ends}
+At the start $p=1$ and $s=0$. If the algorithm is exact, then $s=p$ at the end.
+\end{lemma}
+
+\begin{proof}
+At the start all $\psi_x$ are equal, so $\varphi_k=\bar\varphi=\psi^0$ in~\eqref{eq:ps}. At the end of an exact algorithm, $\psi_x\perp\psi_y$ whenever $k(x)\ne k(y)$, because the measurement $\{M_k\}$ tells them apart with certainty. So the Gram matrix of the $\psi_x$ is block diagonal. Let $S_k$ be the sum of the entries of its block $k$. Then $p^2=\|\bar\varphi\|^2=N^{-2}\sum_kS_k$ and $\|(B\otimes1)\Psi\|^2=K^{-1}\sum_k\|\varphi_k\|^2=K^{-1}b^{-2}\sum_kS_k=KN^{-2}\sum_kS_k$. Hence $(K-1)s^2=\|(B\otimes1)\Psi\|^2-p^2=(K-1)p^2$.
+\end{proof}
+
+\section{The angle bound}\label{sec:angle}
+
+\begin{theorem}\label{thm:angle}
+Let $K\ge2$ and $N=Kb$.
+\begin{enumerate}
+\item[\textup{(a)}] Every exact partial-search algorithm makes
+\[
+T\ge\frac{\arccos(1/\sqrt K)}{2\arcsin(1/\sqrt N)}\ge\frac\pi4\sqrt N-c_0(K)\sqrt b-1,\qquad c_0(K)=\frac{\sqrt K}2\arcsin\frac1{\sqrt K}
+\]
+queries. The constant $c_0(K)$ decreases in $K$ from $c_0(2)=0.5554$ (rounded up) to $1/2$; for instance $c_0(4)=\pi/6=0.5236$.
+\item[\textup{(b)}] An algorithm that names the block with error at most $\delta<1/2$ on every input makes
+\[
+T\ge\frac{\arccos\sqrt{1/K+(1-1/K)\,2\sqrt{\delta(1-\delta)}}}{2\arcsin(1/\sqrt N)}
+\]
+queries. The argument of the square root is less than $1$ for every $\delta<1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $p=\cos\omega$ with $\omega\in[0,\pi/2]$ and $\sin\theta=1/\sqrt N$. Since $(K-1)s^2+r^2=\sin^2\omega$, the Cauchy-Schwarz inequality gives
+\[
+g=\frac p{\sqrt N}+\Bigl(\sqrt{K-1}\,s\cdot\sqrt{\tfrac{K-1}N}+r\sqrt{\tfrac{N-K}N}\Bigr)\le\sin\theta\cos\omega+\cos\theta\sin\omega=\sin(\omega+\theta).
+\]
+By Lemma~\ref{lem:query}, a query gives $p'\ge\cos\omega-2\sin\theta\sin(\omega+\theta)=\cos(\omega+2\theta)$. Let $\omega_t=\arccos p_t$ after $t$ queries, so $\omega_0=0$. If $\omega_t\le2t\theta$ and $2(t+1)\theta\le\pi$, then $p_{t+1}\ge\cos(\omega_t+2\theta)\ge\cos(2(t+1)\theta)$, so $\omega_{t+1}\le2(t+1)\theta$. Suppose $2T\theta<\arccos(1/\sqrt K)\le\pi/2$. Then by induction $\omega_T\le2T\theta<\arccos(1/\sqrt K)$, so $p_T>1/\sqrt K$. For (a), Lemma~\ref{lem:ends} gives $Kp_T^2=p_T^2+(K-1)s_T^2\le1$ at the end, a contradiction.
+
+For the asymptotic form, note that $\theta=\arcsin(1/\sqrt N)$ is at most $\tan\theta=1/\sqrt{N-1}$. So with $A=\arccos(1/\sqrt K)\le\pi/2$
+\[
+T\ge\frac A2\sqrt{N-1}\ge\frac A2\sqrt N-\frac\pi4\bigl(\sqrt N-\sqrt{N-1}\bigr)\ge\frac A2\sqrt N-1,
+\]
+and $(A/2)\sqrt N=(\pi/4)\sqrt N-(\sqrt N/2)\arcsin(1/\sqrt K)=(\pi/4)\sqrt N-c_0(K)\sqrt b$. The function $\arcsin(y)/(2y)$ increases in $y\in(0,1]$, so $c_0(K)$ decreases in $K$.
+
+For (b), let $x,y$ lie in different blocks and let $q_x,q_y$ be the probabilities of the outcome $k(x)$ on $\psi_x$ and $\psi_y$, so $q_x\ge1-\delta$ and $q_y\le\delta$. The overlap of two pure states is at most the fidelity of the outcome distributions of any measurement, here the two-outcome measurement $\{M_{k(x)},1-M_{k(x)}\}$. Write $q_x=\cos^2a$ and $q_y=\cos^2a'$ with $a,a'\in[0,\pi/2]$, and $\delta=\sin^2\gamma$ with $\gamma<\pi/4$. Then $a\le\gamma$ and $a'\ge\pi/2-\gamma$, so $\pi/2\ge a'-a\ge\pi/2-2\gamma\ge0$ and
+\[
+|\langle\psi_x,\psi_y\rangle|\le\sqrt{q_xq_y}+\sqrt{(1-q_x)(1-q_y)}=\cos(a'-a)\le\sin2\gamma=2\sqrt{\delta(1-\delta)}.
+\]
+Split $p^2=N^{-2}\sum_{x,y}\operatorname{Re}\langle\psi_x,\psi_y\rangle$ into the $Kb^2=N^2/K$ ordered pairs in the same block, each contributing at most $1$, and the $N^2(1-1/K)$ pairs in different blocks, each contributing at most $2\sqrt{\delta(1-\delta)}$. This gives $p_T^2\le1/K+(1-1/K)\,2\sqrt{\delta(1-\delta)}$ at the end, which is less than $1$ since $2\sqrt{\delta(1-\delta)}<1$, and the argument of (a) applies with the arccosine of the square root of this bound in place of $\arccos(1/\sqrt K)$.
+\end{proof}
+
+For $K=N$, part (a) reads $T\ge\pi/(4\theta)-1/2$, the exact lower bound for search with one marked item; exact lower bounds for this problem are discussed in~\cite{exactGrover}.
+
+\section{Reduction to a control problem}\label{sec:reduction}
+
+\begin{definition}\label{def:control}
+Fix $K\ge2$. A path $(p(\tau),s(\tau))$, $\tau\in[0,\tau_1]$, is \emph{admissible} if it is absolutely continuous, satisfies $0\le s\le p$ and $p^2+(K-1)s^2\le1$, with $p^2+(K-1)s^2<1$ (that is, $r>0$) for $\tau>0$, and
+\[
+|p'(\tau)|\le2r(\tau),\qquad|s'(\tau)|\le2r(\tau),\qquad r=\sqrt{1-p^2-(K-1)s^2},
+\]
+for almost every $\tau$. For $0<p_0\le1$ let $V_K(p_0)$ be the infimum of the first times $\tau_1$ at which an admissible path from $(p_0,0)$ reaches the line $s=p$, and put $V_K=V_K(1)$.
+\end{definition}
+
+The global step moves along $s=0$. The path $p=\cos2\tau$, $s=0$ is admissible and reaches $p=p_0$ at time $\arccos(p_0)/2$. Followed by any admissible path from $(p_0,0)$, it shows
+\begin{equation}\label{eq:grover}
+V_K\le\tfrac12\arccos p_0+V_K(p_0).
+\end{equation}
+
+\begin{lemma}[continuum path]\label{lem:path}
+Let $\lambda=b^{-1/2}$ and $\rho^2=1+\lambda+\lambda^2$. For every partial-search algorithm with $T$ queries, exact or not, there is an absolutely continuous path $(P,S)$ on $[0,T/\sqrt N]$ with $P,S\ge0$, $P(0)=1/\rho$, $S(0)=0$, $(P,S)(T/\sqrt N)=(p_T,s_T)/\rho$,
+\[
+P^2+(K-1)S^2\le\rho^{-2}\quad\text{and}\quad|P'|,|S'|\le2\sqrt{1-P^2-(K-1)S^2}\ \text{almost everywhere.}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G(p,s)=g(p,s,\sqrt{1-p^2-(K-1)s^2})$ on the ellipse $p^2+(K-1)s^2\le1$; since $\|\Psi\|=1$, Lemma~\ref{lem:query}~(b) bounds $\sqrt h$ by $G$ at the points before and after each query. The function $G$ is concave: it is linear plus a positive multiple of $\sqrt{1-p^2-(K-1)s^2}$, which is concave. With $r^2=1-p^2-(K-1)s^2$, the Cauchy-Schwarz inequality gives $p+(K-1)s\le\sqrt K\sqrt{1-r^2}$, and $\sqrt{K/N}=\lambda$, so with $v=\sqrt{1-r^2}$
+\[
+G\le\lambda v+r,\qquad(\lambda v+r)^2=\lambda^2v^2+2\lambda vr+r^2\le\lambda^2+\lambda+r^2,
+\]
+because $v\le1$ and $2vr\le v^2+r^2=1$. Hence $G\le\sqrt{\rho^2-p^2-(K-1)s^2}$.
+
+Interpolate $(p_t,s_t)$ linearly between $t$ and $t+1$ and use the time $\tau=t/\sqrt N$. On the step from $t$ to $t+1$, Lemma~\ref{lem:query}~(c) gives $|dp/d\tau|=\sqrt N|p_{t+1}-p_t|\le2\sqrt h$, and the same for $s$. By concavity, $G$ at every point of the segment is at least the smaller of its values at the two ends, which is at least $\sqrt h$. So along the interpolated path $|p'|,|s'|\le2G\le2\sqrt{\rho^2-p^2-(K-1)s^2}$, and the path stays in the convex ellipse. Dividing $p$ and $s$ by $\rho$ gives the path $(P,S)$.
+\end{proof}
+
+\begin{theorem}\label{thm:reduction}
+Let $N=Kb$ and $\lambda=b^{-1/2}$. Every exact partial-search algorithm makes
+\[
+T\ge\sqrt N\,V_K-\frac{\sqrt N}2\sqrt{\lambda+\lambda^2}
+\]
+queries. In particular, if $V_K\ge\pi/4-c/\sqrt K$, then $T\ge(\pi/4)\sqrt N-c\sqrt b-(\sqrt K/2)\,b^{1/4}\sqrt{1+b^{-1/2}}$.
+\end{theorem}
+
+\begin{proof}
+Take the path of Lemma~\ref{lem:path}. It ends on the line $S=P$ by Lemma~\ref{lem:ends}; stop it at the first time $\tau_1\le T/\sqrt N$ at which $S=P$. Up to $\tau_1$ it satisfies $0\le S\le P$, and $1-P^2-(K-1)S^2\ge1-\rho^{-2}>0$ throughout. So it is admissible from $(1/\rho,0)$, and $T/\sqrt N\ge V_K(1/\rho)$. By~\eqref{eq:grover},
+\[
+\frac T{\sqrt N}\ge V_K-\tfrac12\arccos\frac1\rho\ge V_K-\tfrac12\sqrt{\rho^2-1}=V_K-\tfrac12\sqrt{\lambda+\lambda^2},
+\]
+using $\arccos(1/\rho)=\arctan\sqrt{\rho^2-1}\le\sqrt{\rho^2-1}$. Finally $\sqrt N(\pi/4-c/\sqrt K)=(\pi/4)\sqrt N-c\sqrt b$ and $(\sqrt N/2)\sqrt{\lambda+\lambda^2}=(\sqrt K/2)\,b^{1/4}\sqrt{1+b^{-1/2}}$.
+\end{proof}
+
+The factor $\rho$ is the only loss in this reduction. Section~\ref{sec:exact} replaces Lemma~\ref{lem:path} by an exact comparison (Lemma~\ref{lem:step}) and removes it.
+
+\section{The value of the control problem}\label{sec:value}
+
+Put
+\[
+\tG=\frac\pi4-\frac{\cG(K)}{\sqrt K}.
+\]
+This section proves the following theorem.
+
+\begin{theorem}\label{thm:main}
+For every $K\ge2$, $V_K=\tG$. Hence every exact partial-search algorithm with $N=Kb$ items makes
+\[
+T\ge\frac\pi4\sqrt N-\cG(K)\sqrt b-\frac{\sqrt K}2\,b^{1/4}\sqrt{1+b^{-1/2}}
+\]
+queries.
+\end{theorem}
+
+The second statement follows from the first and Theorem~\ref{thm:reduction}.
+
+\subsection{Bipolar coordinates}
+
+Set
+\[
+u=u_0\,(p-s),\quad w=u_0\,(p+s),\quad u_0=\sqrt{\tfrac{K-1}K},\quad c=\frac{K-2}K,\quad m=\sqrt{1-c^2}=\frac{2\sqrt{K-1}}K,
+\]
+and
+\[
+V(u,w)^2=1-c^2-u^2-w^2+2cuw,\qquad f=1/V .
+\]
+A direct computation gives $u^2+w^2-2cuw=4(K-1)K^{-2}\bigl(p^2+(K-1)s^2\bigr)$ and $1-c^2=4(K-1)/K^2$, so
+\[
+V=\frac{2\sqrt{K-1}}K\,r .
+\]
+In the same coordinates $|u'|+|w'|=u_0(|p'-s'|+|p'+s'|)=2u_0\max(|p'|,|s'|)$, so the speed limit $\max(|p'|,|s'|)\le2r$ is exactly
+\begin{equation}\label{eq:speed}
+|u'|+|w'|\le2\sqrt K\,V .
+\end{equation}
+The conditions $s\ge0$, $s\le p$ and $r>0$ read $u\le w$, $u\ge0$ and $V>0$. Let
+\[
+\cD=\{(u,w):0\le u\le w,\ V(u,w)>0\}.
+\]
+The function $V^2$ is a concave quadratic (its Hessian has eigenvalues $-2(1\pm c)<0$), so $\cD$ is convex. The start $(p,s)=(1,0)$ is the point $(u_0,u_0)$, where $V=0$. The wall $u=w$ is the line $s=0$, and the target $s=p$ is the line $u=0$. For a path $\gamma=(u,w)$ in $\cD$ define the cost $\int f(\gamma)\,(|u'|+|w'|)\,d\tau$. By~\eqref{eq:speed}, the time of an admissible path is at least its cost divided by $2\sqrt K$. Figure~\ref{fig:domain} shows $\cD$ for $K=8$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=6cm,y=6cm,font=\small]
+\def\uz{0.93541}
+\def\mm{0.66144}
+\def\ts{0.55902}
+\fill[black!7] (0,0) -- (\uz,\uz)
+  -- plot[domain=0:69.295,samples=80,smooth] ({0.93541*cos(\x)-0.35355*sin(\x)},{0.93541*cos(\x)+0.35355*sin(\x)})
+  -- cycle;
+\draw[black!60,line width=0.5pt] plot[domain=0:69.295,samples=80,smooth] ({0.93541*cos(\x)-0.35355*sin(\x)},{0.93541*cos(\x)+0.35355*sin(\x)});
+\draw[->,line width=0.5pt] (0,0) -- (1.1,0) node[below left] {$u$};
+\draw[->,line width=0.5pt] (0,0) -- (0,1.1) node[below left] {$w$};
+\draw[black!60,line width=0.5pt] (0,0) -- (\uz,\uz);
+\draw[line width=1.6pt,color={rgb,255:red,213;green,94;blue,0}] (0,0) -- (0,\mm);
+\draw[line width=0.5pt] (-0.015,\mm) -- (0.015,\mm);
+\node[left] at (0,\mm) {$m$};
+\node[left] at (0,\ts) {$t^*$};
+\draw[line width=0.5pt] (\uz,-0.015) -- (\uz,0.015);
+\node[below] at (\uz,0) {$u_0$};
+\draw[dashed,black!40,line width=0.4pt] (\uz,0) -- (\uz,\uz);
+\draw[->,line width=1.2pt,color={rgb,255:red,0;green,114;blue,178}] (\uz,\uz) -- (\ts,\ts);
+\draw[->,line width=1.2pt,dash pattern=on 4pt off 2pt,color={rgb,255:red,0;green,114;blue,178}] (\ts,\ts) -- (0.012,\ts);
+\fill (\uz,\uz) circle (0.012);
+\fill (\ts,\ts) circle (0.009);
+\node[right] at (\uz,\uz) {start};
+\node[rotate=45,below] at (0.745,0.745) {global};
+\node[above] at (0.28,\ts) {local};
+\node[rotate=90,above,color={rgb,255:red,213;green,94;blue,0}] at (0,0.33) {target $u=0$};
+\node[anchor=south west] at (0.66,0.99) {$V=0$};
+\node at (0.34,0.47) {$\cD$};
+\node[rotate=45,below] at (0.30,0.30) {wall $u=w$};
+\end{tikzpicture}
+\caption{The domain $\cD$ for $K=8$, where $c=3/4$, $m=0.661$ and $u_0=0.935$. The curved boundary is $V=0$ ($r=0$). The path of~\cite{GR04,JWZK26} is the strategy $\sH(t^*)$ with $t^*=\sqrt{3K-4}/K=0.559$: a global leg along the wall $s=0$ (solid), then a local leg at fixed $w$, that is, at fixed $p+s$ (dashed).}
+\label{fig:domain}
+\end{figure}
+
+\paragraph{Leg costs.} Along a leg with $u$ fixed, $V(u,y)^2=m^2(1-u^2)-(y-cu)^2$, so with $A_u=m\sqrt{1-u^2}$
+\begin{equation}\label{eq:legw}
+\int_{y_1}^{y_2}f(u,y)\,dy=\arcsin\frac{y_2-cu}{A_u}-\arcsin\frac{y_1-cu}{A_u},
+\end{equation}
+and in the same way along a leg with $w$ fixed, with the roles of $u$ and $w$ exchanged. Along the wall, $V(y,y)^2=(1-c^2)-2(1-c)y^2$, and since $2/(1+c)=K/(K-1)$ and $2/\sqrt{2(1-c)}=\sqrt K$,
+\begin{equation}\label{eq:wall}
+2\int_{y_1}^{y_2}f(y,y)\,dy=\sqrt K\Bigl(\arcsin\frac{y_2}{u_0}-\arcsin\frac{y_1}{u_0}\Bigr).
+\end{equation}
+In particular the wall from $(u_0,u_0)$ to $(p_0u_0,p_0u_0)$ costs $\sqrt K\arccos p_0$, which is $2\sqrt K$ times the time $\arccos(p_0)/2$ of the global step in~\eqref{eq:grover}. We also use
+\[
+L(u,w)=\int_0^uf(x,w)\,dx=\arcsin\frac{u-cw}{A_w}+\arcsin\frac{cw}{A_w},
+\]
+which is finite exactly when $V(0,w)^2=m^2-w^2\ge0$, that is, $w\le m$. The point $(0,w)$ of $\cD$ has $V>0$, so $w<m$ there.
+
+\subsection{Two families of strategies}
+
+For $(u,w)\in\cD$ consider the following paths to the target.
+\begin{itemize}
+\item $\sG(w_1)$, for $u\le w_1\le\min(w,m)$: lower $w$ to $w_1$ at fixed $u$, then lower $u$ to $0$ at fixed $w_1$. Its cost is
+\[
+F(u,w,w_1)=\int_{w_1}^wf(u,y)\,dy+L(u,w_1).
+\]
+\item $\sH(t)$, for $0\le t\le\min(u,m)$: lower $w$ to $u$ at fixed $u$, follow the wall from $(u,u)$ down to $(t,t)$, then lower $u$ to $0$ at fixed $w=t$. Its cost is
+\[
+E(u,w,t)=\int_u^wf(u,y)\,dy+\sqrt K\Bigl(\arcsin\frac u{u_0}-\arcsin\frac t{u_0}\Bigr)+L(t,t).
+\]
+\end{itemize}
+In the $(p,s)$ picture, a move along the wall is the global step and a move in $u$ at fixed $w$ is the local step, which lowers $p$ and raises $s$ at equal rates. So $\sH(t)$ started at a wall point is a global phase followed by a local phase, as in~\cite{GR04,JWZK26}. Note that $\sG(u)=\sH(u)$ whenever $u\le m$. All legs stay in $\cD$ apart from the endpoint on the target: along the $w$-legs $V(u,y)\ge V(u,w)>0$ by fact (i) below; along the wall $V(y,y)$ decreases in $y$; and along a $u$-leg at height $w_1$ the concave function $V(\cdot,w_1)^2$ is nonnegative at $x=0$ (since $w_1\le m$) and positive at the other end.
+
+Let $W(u,w)$ be the least cost over both families. The parameter sets are compact and the costs are continuous in the parameter, so the minimum is attained. Clearly $W\ge0$, and $W(0,w)=0$ on the target, by $\sG(w)$. On the wall the family $\sG$ reduces to $\sG(u)=\sH(u)$, so
+\begin{equation}\label{eq:phi}
+W(u,u)=\Phi(u):=\min_{0\le t\le\min(u,m)}\Bigl[\sqrt K\Bigl(\arcsin\frac u{u_0}-\arcsin\frac t{u_0}\Bigr)+L(t,t)\Bigr],\qquad0\le u\le u_0 .
+\end{equation}
+The function $\Phi$ is continuous on $[0,u_0]$, as a minimum of a jointly continuous function over an interval with continuous ends.
+
+\begin{proposition}[continuity]\label{prop:cont}
+The function $W$ is continuous on $\cD$.
+\end{proposition}
+
+\begin{proof}
+The closed forms of $F$ and $E$ are jointly continuous in all arguments on their domains. This includes $w_1=m$ when $c>0$, since $A_m=mc>0$ there; for $K=2$ ($c=0$, $m=1$) every point of $\cD$ has $w<1$, so $w_1=m$ does not occur. Let $W_\sH(u,w)=\min_tE(u,w,t)$ over $t\in[0,\min(u,m)]$, a nonempty interval with continuous ends, so $W_\sH$ is continuous on $\cD$. Let $W_\sG(u,w)=\min_{w_1}F(u,w,w_1)$ over $w_1\in[u,\min(w,m)]$, which is defined and continuous on $\cD_\le=\{(u,w)\in\cD:u\le m\}$, where this interval is nonempty with continuous ends. On $\cD_\le$, $W=\min(W_\sG,W_\sH)$ is continuous, and on $\cD_\ge=\{u\ge m\}\cap\cD$, $W=W_\sH$. On $u=m$ the interval of $\sG$ is the single point $m$ and $\sG(m)=\sH(m)$, so $W_\sG\ge W_\sH$ and both descriptions agree. Both sets are closed in $\cD$, so $W$ is continuous. (The set $\cD_\ge$ is nonempty only for $K>4$: $V(m,m)^2=m^2(2c-1)$, which is positive only for $c>1/2$.)
+\end{proof}
+
+\subsection{Three facts}
+
+Let $x,y\ge0$ and $0\le c<1$.
+
+\begin{itemize}
+\item[(i)] $\partial_wV^2=2(cx-w)<0$ for $0\le x\le w$, $w>0$. So $f(x,\cdot)$ increases on $[x,\infty)$ as long as $V>0$, and $L(u,\cdot)$ increases on $[u,m]$.
+\item[(ii)] With $f_u=(u-cy)/V^3$ and $f_y=(y-cu)/V^3$ at $(u,y)$, the cost $F$ of $\sG(w_1)$ satisfies, for $u\le w_1\le w$,
+\begin{align*}
+\partial_uF-f(u,w)&=(1+c)\int_{w_1}^w\frac{u-y}{V(u,y)^3}\,dy\le0,\\
+\partial_uF+f(u,w)&=2f(u,w_1)+(1-c)\int_{w_1}^w\frac{u+y}{V(u,y)^3}\,dy\ge0,
+\end{align*}
+so $|\partial_uF|\le f(u,w)$.
+\item[(iii)] The cost $E$ of $\sH(t)$ satisfies $|\partial_uE|\le f(u,w)$.
+\end{itemize}
+
+\begin{proof}
+Fact (i) is direct, and $\partial_wL=\int_0^u(w-cx)V^{-3}\,dx>0$. For (ii), differentiation under the integral is allowed because $V(u,y)\ge V(u,w)>0$ on the $w$-leg, and $\partial_uL(u,w_1)=f(u,w_1)$. So $\partial_uF=\int_{w_1}^wf_u(u,y)\,dy+f(u,w_1)$. Also $f(u,w)=f(u,w_1)+\int_{w_1}^wf_y(u,y)\,dy$. Subtracting and adding, with $f_u-f_y=(1+c)(u-y)/V^3$ and $f_u+f_y=(1-c)(u+y)/V^3$, gives the two identities, and the signs follow from $y\ge w_1\ge u$. For (iii), the wall term contributes $2f(u,u)$ by~\eqref{eq:wall} and the $w$-leg contributes $-f(u,u)+\int_u^wf_u(u,y)\,dy$, so $\partial_uE=f(u,u)+\int_u^wf_u(u,y)\,dy$, which is $\partial_uF$ with $w_1=u$. Now (ii) applies.
+\end{proof}
+
+Fact (ii) is an exchange inequality. On $\cD$, $f_w-f_u=(1+c)(w-u)/V^3\ge0$, so a move in $w$ is cheaper before a move in $u$ than after it. Since paths cannot cross the wall, the optimal path from the start first slides along it.
+
+\subsection{The one-step inequality}
+
+For $Y,X$ in $\cD$ write $\int_{[X,Y]}f$ for the integral of $f$ along the segment from $X$ to $Y$ (with respect to length).
+
+\begin{proposition}\label{prop:step}
+Let $Y\in\cD$ and let $e$ be one of $\pm e_u,\pm e_w$. Then $W(Y+he)\le W(Y)+\int_{[Y,Y+he]}f$ for every sufficiently small $h>0$ with $Y+he\in\cD$.
+\end{proposition}
+
+\begin{proof}
+Let $Y=(u,w)$, let $S$ be a strategy that attains $W(Y)$, and let $X=Y+he\in\cD$. The segment $[Y,X]$ lies in $\cD$ by convexity. We give a strategy at $X$ in each case.
+
+Case $X=(u,w+h)$. Prepend the move from $w+h$ down to $w$ at fixed $u$ to $S$. The result is $\sG(w_1)$ or $\sH(t)$ at $X$ with the same parameter, and its cost is exactly $W(Y)+\int_{[Y,X]}f$.
+
+Case $X=(u,w-h)$. If $S=\sH(t)$, or $S=\sG(w_1)$ with $w_1\le w-h$, use the same strategy at $X$; its $w$-leg is shorter, and the cost drops. If $S=\sG(w_1)$ with $w-h<w_1\le w$, use $\sG(w-h)$ at $X$, which is valid since $u\le w-h<w_1\le m$. Its cost is $L(u,w-h)\le L(u,w_1)\le W(Y)$ by (i). In all cases $W(X)\le W(Y)$.
+
+Case $X=(u+h,w)$. If $S=\sG(w_1)$ with $w_1>u$, then for $h\le w_1-u$ the strategy $\sG(w_1)$ is valid at $X$: its $w$-leg has $V(u+h,y)\ge V(u+h,w)>0$ by (i), and its $u$-leg has $V(\cdot,w_1)^2$ concave, nonnegative at $0$ and at least $V(u+h,w)^2>0$ at $u+h$. Its cost is $F(u,w,w_1)+\int_u^{u+h}\partial_uF(x,w,w_1)\,dx\le W(Y)+\int_{[Y,X]}f$ by (ii), applied at the points $(x,w)\in[Y,X]$ with $x\le w_1$. If $S=\sH(t)$, which includes $\sG(u)=\sH(u)$, then $\sH(t)$ is valid at $X$ since $t\le\min(u,m)\le\min(u+h,m)$, and (iii) gives the same bound.
+
+Case $X=(u-h,w)$. If $S=\sG(w_1)$, then $\sG(w_1)$ is valid at $X$ since $w_1\ge u>u-h$, and (ii) gives $W(X)\le W(Y)+\int_{u-h}^u|\partial_uF|\,dx\le W(Y)+\int_{[X,Y]}f$. If $S=\sH(t)$ with $t<u$, then for $h\le u-t$ the strategy $\sH(t)$ is valid at $X$, and (iii) gives the bound. If $S=\sH(u)$, then $S=\sG(u)$ and the first case applies.
+\end{proof}
+
+\subsection{Regularity and the calibration inequality}
+
+\begin{proposition}\label{prop:calib}
+\begin{enumerate}
+\item[\textup{(a)}] For every axis-parallel segment $[X,Y]\subset\cD$, $|W(X)-W(Y)|\le\int_{[X,Y]}f$.
+\item[\textup{(b)}] $W$ is locally Lipschitz on $\cD$.
+\item[\textup{(c)}] For every absolutely continuous path $\gamma:[\tau_a,\tau_b]\to\cD$,
+\[
+W(\gamma(\tau_a))-W(\gamma(\tau_b))\le\int_{\tau_a}^{\tau_b}f(\gamma)\,\bigl(|u'|+|w'|\bigr)\,d\tau .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $X=Y+\ell e$ with $e\in\{\pm e_u,\pm e_w\}$ and put $\phi(x)=W(Y+xe)-\int_0^xf(Y+ye)\,dy$ on $[0,\ell]$. It is continuous by Proposition~\ref{prop:cont}, and by Proposition~\ref{prop:step} at the point $Y+xe$, $\phi(x+h)\le\phi(x)$ for all small $h>0$. A continuous function with this property is nonincreasing. Indeed, if $\phi(\beta)>\phi(\alpha)$ for some $\alpha<\beta$, choose $\mu>0$ with $\phi(\beta)-\phi(\alpha)>\mu(\beta-\alpha)$ and let $x^*$ be the largest $x\in[\alpha,\beta]$ with $\phi(x)-\phi(\alpha)-\mu(x-\alpha)\le0$. Then $x^*<\beta$, and $\phi(x^*+h)-\phi(x^*)>\mu h>0$ for all small $h>0$, a contradiction. So $W(X)\le W(Y)+\int_{[X,Y]}f$. The same argument from $X$ in direction $-e$ gives the reverse inequality.
+
+(b) Let $Y,Z\in\cD$. At least one of the corners $(u_Y,w_Z)$ and $(u_Z,w_Y)$ satisfies $u\le w$: if both failed, then $u_Y>w_Z\ge u_Z>w_Y\ge u_Y$. Through this corner, $Y$ and $Z$ are joined by two axis-parallel segments on which $0\le u\le w$. Fix a compact set $C\subset\cD$ and let $v_0=\min_CV>0$. By uniform continuity there is $r_0>0$ such that $V>v_0/2$ at every point within distance $r_0$ of $C$. If $Y\in C$ and $|Y-Z|<r_0$, the two segments lie within distance $|Y-Z|$ of $Y$, so they lie in $\cD$, and (a) gives $|W(Y)-W(Z)|\le(2/v_0)\,|Y-Z|_1$.
+
+(c) The image of $\gamma$ is compact, so by (b) $W\circ\gamma$ is absolutely continuous. At almost every $\tau$ both $\gamma$ and $W\circ\gamma$ are differentiable. For small $h$, (a) along the two segments of (b) between $\gamma(\tau)$ and $\gamma(\tau+h)$ gives $|W(\gamma(\tau+h))-W(\gamma(\tau))|\le\bigl(\max f\bigr)|\gamma(\tau+h)-\gamma(\tau)|_1$, with the maximum over the box spanned by the two points. Dividing by $h$ and letting $h\to0$, the continuity of $f$ gives $|(W\circ\gamma)'(\tau)|\le f(\gamma(\tau))\,(|u'|+|w'|)$. Integration gives (c).
+\end{proof}
+
+\begin{proposition}[lower bound]\label{prop:lower}
+On $\cD$, $W(u,w)\ge\Phi(u)$, and $V_K\ge\Phi(u_0)/(2\sqrt K)$. More generally, every admissible path that starts at a point $Y\in\cD$ needs time at least $W(Y)/(2\sqrt K)$ to reach $s=p$.
+\end{proposition}
+
+\begin{proof}
+For $\sG(w_1)$ at $(u,w)$, (i) gives $F\ge L(u,w_1)\ge L(u,u)$, which is the cost of $\sH(u)$ at $(u,u)$. For $\sH(t)$, $E(u,w,t)\ge E(u,u,t)$. So $W(u,w)\ge W(u,u)=\Phi(u)$.
+
+Let $\gamma$ be admissible from $Y\in\cD$, stopped at the first time $\tau_1$ at which $s=p$. On $[0,\tau_1]$ it lies in $\cD$, and its endpoint is on the target, where $W=0$. By Proposition~\ref{prop:calib}~(c) and~\eqref{eq:speed}, $W(Y)\le\int f(|u'|+|w'|)\,d\tau\le2\sqrt K\tau_1$.
+
+For a path from $(p,s)=(1,0)$, apply this on $[\mu,\tau_1]$ for small $\mu>0$; the point $\gamma(\mu)$ lies in $\cD$ because $r>0$ for $\tau>0$. Then $\tau_1-\mu\ge W(\gamma(\mu))/(2\sqrt K)\ge\Phi(u(\gamma(\mu)))/(2\sqrt K)$. As $\mu\to0$, $u(\gamma(\mu))\to u_0$, and $\Phi$ is continuous on $[0,u_0]$, so $\tau_1\ge\Phi(u_0)/(2\sqrt K)$.
+\end{proof}
+
+\subsection{The value at the start}
+
+\begin{proposition}\label{prop:grk}
+The value at the start is $\Phi(u_0)=\sqrt K\,\pi/2-2\cG(K)$, so $\Phi(u_0)/(2\sqrt K)=\tG$. The minimum in~\eqref{eq:phi} at $u=u_0$ is attained at $t^*=\sqrt{3K-4}/K$.
+\end{proposition}
+
+\begin{proof}
+Write $t=u_0\sin\chi$ with $\chi\in[0,\pi/2]$ and put $D=1+(K-1)\cos^2\chi$, $\sigma=\sin\chi/\sqrt D$ and $\kappa=(K-2)/2$. Then $1-t^2=D/K$, $A_t=m\sqrt{D/K}$, and a short computation gives $(1-c)t/A_t=\sigma$ and $ct/A_t=\kappa\sigma$. So $L(t,t)=\arcsin\sigma+\arcsin(\kappa\sigma)$ and
+\[
+\Phi(u_0)=\frac{\sqrt K\pi}2-\max_\chi J(\chi),\qquad J(\chi)=\sqrt K\chi-\arcsin\sigma-\arcsin(\kappa\sigma),
+\]
+where $\chi$ ranges over the interval on which $\kappa\sigma\le1$; this condition is $t\le m$. From $\sigma'=K\cos\chi/D^{3/2}$ and $1-\sigma^2=K\cos^2\chi/D$ we get $(\arcsin\sigma)'=\sqrt K/D$, and
+\[
+J'(\chi)=\frac{\sqrt K\cos\chi}D\Bigl[(K-1)\cos\chi-\frac{\kappa\sqrt K}{\sqrt{D-\kappa^2\sin^2\chi}}\Bigr].
+\]
+With $x=\cos^2\chi$ and $K-1+\kappa^2=K^2/4$, the sign of the bracket is the sign of
+\[
+Q(x)=(K-1)^2x\Bigl[(1-\kappa^2)+\frac{K^2}4x\Bigr]-\kappa^2K .
+\]
+On the admissible range the factor $(1-\kappa^2)+(K^2/4)x=D-\kappa^2\sin^2\chi$ is nonnegative, so $Q'(x)=(K-1)^2[(1-\kappa^2)+(K^2/2)x]\ge0$. Hence $Q$ increases in $x$, that is, decreases in $\chi$, and $Q(1)=K[(K-1)^2-\kappa^2]>0$. So $J$ increases up to the zero of $Q$ and decreases after it, and its maximum is at $x^*=(K-2)^2/(K(K-1))$, where one checks $Q(x^*)=0$. This is $\tan\chi^*=\sqrt{3K-4}/(K-2)$, so $\chi^*=2\eta_K/\sqrt K$ by~\eqref{eq:grk}; for $K=2$, $Q>0$ on $(0,1]$ and $\chi^*=\pi/2$. The point is admissible, since $t^{*2}=u_0^2\sin^2\chi^*=(3K-4)/K^2\le m^2=4(K-1)/K^2$.
+
+At $\chi^*$, with $\Delta=(K-1)(K^2-3K+4)$, the identities $\Delta-(3K-4)=K(K-2)^2$ and $4\Delta-(K-2)^2(3K-4)=K^3$ give
+\[
+\sin a_1=\frac{\sqrt{3K-4}}{\sqrt\Delta},\quad\cos a_1=\frac{(K-2)\sqrt K}{\sqrt\Delta},\quad
+\sin a_2=\frac{(K-2)\sqrt{3K-4}}{2\sqrt\Delta},\quad\cos a_2=\frac{K^{3/2}}{2\sqrt\Delta}
+\]
+for $a_1=\arcsin\sigma$ and $a_2=\arcsin(\kappa\sigma)$. Hence
+\[
+\cos(a_1+a_2)=\frac{(K-2)K^2-(K-2)(3K-4)}{2\Delta}=\frac{(K-2)(K^2-3K+4)}{2\Delta}=\frac{K-2}{2(K-1)},
+\]
+which is $\cos2\alpha_K$ by~\eqref{eq:grk},
+and since $a_1+a_2$ and $2\alpha_K$ lie in $[0,\pi]$, $a_1+a_2=2\alpha_K$. So $\max J=\sqrt K\chi^*-2\alpha_K=2\eta_K-2\alpha_K=2\cG(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:lower} and~\ref{prop:grk} give $V_K\ge\tG$. For the upper bound, follow $\sH(t^*)$ from the start: along the wall take $p=\cos2\tau$, $s=0$ as in~\eqref{eq:grover}, and along the last leg $p'=-2r$, $s'=2r$. This path is admissible, it attains equality in~\eqref{eq:speed}, and so its time is its cost divided by $2\sqrt K$, which is $\Phi(u_0)/(2\sqrt K)=\tG$. Hence $V_K=\tG$. The two legs take times $\arccos(t^*/u_0)/2=\pi/4-\eta_K/\sqrt K$ and $L(t^*,t^*)/(2\sqrt K)=\alpha_K/\sqrt K$, which are the numbers of global and local steps of the algorithm of~\cite{GR04,JWZK26} divided by $\sqrt N$.
+\end{proof}
+
+\begin{remark}
+For $K=2$ ($c=0$, $m=1$) the function $W$ is explicit for $w\le1/\sqrt2$: there $W(u,w)=\arcsin\bigl(u/\sqrt{1-w^2}\bigr)$. In particular $\Phi(u)=\arcsin\bigl(u/\sqrt{1-u^2}\bigr)$ on the wall, and $W(u_0,u_0)=\pi/2$ gives $V_2=\pi/(4\sqrt2)=\tG$ for $K=2$.
+\end{remark}
+
+\section{Bounded error}\label{sec:error}
+
+Lemmas~\ref{lem:query} and~\ref{lem:path} do not use exactness. For an algorithm with error, only the end condition changes.
+
+\begin{lemma}[end condition with error]\label{lem:enderr}
+If the algorithm names the block with average error $\delta$, then at the end $u=\sqrt{(K-1)/K}\,(p-s)\le\sqrt\delta$.
+\end{lemma}
+
+\begin{proof}
+Use~\eqref{eq:ps} at the end. Fix an outcome $i$ and put $y_j=\sqrt{M_i}\varphi_j$, $\bar y=\sqrt{M_i}\bar\varphi=K^{-1}\sum_jy_j$, $a_i=\|y_i\|$, $z_i=(K-1)^{-1}\sum_{j\ne i}y_j$ and $\zeta_i=\|z_i\|$. Since $\bar y=(y_i+(K-1)z_i)/K$, convexity of the squared norm over the $j\ne i$ terms gives
+\[
+\sum_j\|y_j-\bar y\|^2\ge\Bigl(\frac{K-1}K\Bigr)^2\|y_i-z_i\|^2+\frac{K-1}{K^2}\|y_i-z_i\|^2=\frac{K-1}K\|y_i-z_i\|^2\ge\frac{K-1}K(a_i-\zeta_i)_+^2 .
+\]
+Summing over $i$ and using $\sum_iM_i=1$ gives $K(K-1)s^2\ge\frac{K-1}K\sum_i(a_i-\zeta_i)_+^2$, so $s\ge\|(a-\zeta)_+\|/K$ for the vectors $a=(a_i)$ and $\zeta=(\zeta_i)$. Also $\|\sqrt{M_i}\bar\varphi\|\le(a_i+(K-1)\zeta_i)/K$, so $p=\bigl(\sum_i\|\sqrt{M_i}\bar\varphi\|^2\bigr)^{1/2}\le\|a+(K-1)\zeta\|/K$. The vector $a+(K-1)\zeta-(a-\zeta)_+$ has entries in $[0,K\zeta_i]$, so the triangle inequality gives $p-s\le\|\zeta\|$. Finally, by convexity, $\zeta_i^2\le(K-1)^{-1}\sum_{j\ne i}\|\sqrt{M_i}\varphi_j\|^2$ and $\|\sqrt{M_i}\varphi_j\|^2\le b^{-1}\sum_{k(x)=j}\langle\psi_x,M_i\psi_x\rangle$. Summing over $i\ne j$ gives the average error $\delta_j$ on block $j$, so $\|\zeta\|^2\le(K-1)^{-1}\sum_j\delta_j=K\delta/(K-1)$. Hence $p-s\le\sqrt{K/(K-1)}\sqrt\delta$, and $u\le\sqrt\delta$.
+\end{proof}
+
+The lemma holds with any workspace and any final measurement. It needs no bound on $\delta$.
+
+\begin{proposition}[terminal value]\label{prop:terminal}
+Let $0<\ut<m$. For every $(\ut,w)\in\cD$ and every $t\in(0,m-\ut]$,
+\[
+W(\ut,w)\le\pi\Biggl[\sqrt{\frac{t+c\ut}{2m\sqrt{1-\ut^2}}}+\sqrt{\frac{\ut}{2m\sqrt{c^2+mt}}}\Biggr].
+\]
+Let $B(\ut)$ be the infimum of the right-hand side over $t$.
+\end{proposition}
+
+\begin{proof}
+For $a,a'\in[-1,1]$, $|\arcsin a-\arcsin a'|\le\pi\sqrt{|a-a'|/2}$. Indeed, the integral of the even convex function $(1-x^2)^{-1/2}$ over a window of length $d$ inside $[-1,1]$ is a convex function of the position of the window, so it is largest at an end of $[-1,1]$, where it equals $\arccos(1-d)$. With $1-d=\cos\phi$, $\arccos(1-d)/\sqrt d=\phi/(\sqrt2\sin(\phi/2))$, which increases in $\phi\in(0,\pi]$ and equals $\pi/\sqrt2$ at $\phi=\pi$.
+
+Use $\sG(w_1)$ with $w_1=\min(w,m-t)$. It is valid, since $\ut\le w_1\le\min(w,m)$. By~\eqref{eq:legw}, both legs are differences of arcsines of numbers in $[-1,1]$. The $w$-leg is present only if $w>m-t$. From $V(\ut,w)^2\ge0$ we get $w\le c\ut+m\sqrt{1-\ut^2}\le c\ut+m$, so $w-w_1\le t+c\ut$, and the arcsine arguments differ by $(w-w_1)/A_{\ut}\le(t+c\ut)/(m\sqrt{1-\ut^2})$. On the $u$-leg the arguments differ by $\ut/A_{w_1}$, and $A_{w_1}^2=m^2(1-w_1^2)\ge m^2(1-(m-t)^2)=m^2(c^2+2mt-t^2)\ge m^2(c^2+mt)$ since $t\le m$. The arcsine bound gives the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:error}
+Let $K\ge2$, $N=Kb$, $m=2\sqrt{K-1}/K$, and let $\delta>0$ with
+\[
+\sqrt\delta<\min\Bigl(m,\sqrt{\tfrac{K-1}{3K}}\Bigr).
+\]
+Every partial-search algorithm with average error at most $\delta$ makes
+\[
+T\ge\frac\pi4\sqrt N-\cG(K)\sqrt b-\eps_K(\delta)\sqrt N-\frac{\sqrt K}2\,b^{1/4}\sqrt{1+b^{-1/2}}
+\]
+queries, where $\eps_K(\delta)=B(\sqrt\delta)/(2\sqrt K)$. For fixed $K\ge3$, $\eps_K(\delta)=O(\delta^{1/4})$, and $\eps_2(\delta)=O(\delta^{1/6})$. For example $\eps_2(10^{-4})\le0.32$, $\eps_2(10^{-8})\le0.07$, $\eps_4(10^{-4})\le0.13$ and $\eps_4(10^{-8})\le0.013$.
+\end{theorem}
+
+\begin{proof}
+Let $\ut=\sqrt\delta$. Take the path of Lemma~\ref{lem:path} in the coordinates $(u,w)$. It starts at $(u_0/\rho,u_0/\rho)$, keeps $u\le w$ (since $S\ge0$) and $V>0$ throughout, and by Lemma~\ref{lem:enderr} ends with $u\le\ut/\rho\le\ut$. Since $\rho^2\le3$, its start has $u_0/\rho\ge u_0/\sqrt3>\ut$. Stop it at the first time $\tau_1$ at which $u=\ut$, at a point $Z$. Up to $\tau_1$ the path lies in $\cD$, so Proposition~\ref{prop:calib}~(c) and~\eqref{eq:speed} give
+\[
+\frac T{\sqrt N}\ge\tau_1\ge\frac{W(u_0/\rho,u_0/\rho)-W(Z)}{2\sqrt K}=\frac{\Phi(u_0/\rho)-W(Z)}{2\sqrt K}.
+\]
+The minimizing $t$ of $\Phi(u_0/\rho)$ is admissible for $\Phi(u_0)$, so by~\eqref{eq:wall} $\Phi(u_0)\le\sqrt K\arccos(1/\rho)+\Phi(u_0/\rho)$. With Proposition~\ref{prop:grk}, $\arccos(1/\rho)\le\sqrt{\lambda+\lambda^2}$ and Proposition~\ref{prop:terminal},
+\[
+\frac T{\sqrt N}\ge\tG-\tfrac12\sqrt{\lambda+\lambda^2}-\frac{B(\ut)}{2\sqrt K},
+\]
+which is the bound after multiplication by $\sqrt N$, as in Theorem~\ref{thm:reduction}.
+
+For the rates, let $K\ge3$, so $c>0$, and take $t=\ut$ in Proposition~\ref{prop:terminal}; both terms are $O(\ut^{1/2})=O(\delta^{1/4})$. For $K=2$, $c=0$ and $m=1$; with $t=\ut^{2/3}$ both terms are $O(\ut^{1/3})=O(\delta^{1/6})$. The numerical values come from evaluating the right-hand side of Proposition~\ref{prop:terminal} on a grid of $t$; each grid value is an upper bound on $B$.
+\end{proof}
+
+For fixed $K$, $\sqrt N=\sqrt K\sqrt b$ and $b^{1/4}=o(\sqrt b)$. So for every error $\delta=\delta(N)\to0$ the saving is at most $\cG(K)\sqrt b+o(\sqrt b)$. The algorithm of~\cite{GR04,JWZK26} saves $\cG(K)\sqrt b+o(\sqrt b)$ with error $o(1)$, so for algorithms whose error tends to zero the optimal saving constant is exactly $\cG(K)$.
+
+\section{One query is one step of the control problem}\label{sec:exact}
+
+Lemma~\ref{lem:path} bounds the speed of $(p,s)$ through the endpoint values of $g$ and loses the factor $\rho$. A single query keeps more structure: it is exactly one piece of a path of the control problem, of duration $\beta/\sqrt K$ with
+\[
+\sin\beta=\sqrt{K/N}
+\]
+($\beta=\pi/2$ for $b=1$). The resulting paths may touch $r=0$, where the weight $1/V$ is unbounded, so the calibration of Section~\ref{sec:value} is first applied with a bounded weight. Let $\bar\cD=\{(u,w):0\le u\le w,\ V(u,w)^2\ge0\}$, the closure of $\cD$, and for $\sigma>0$ put
+\[
+f_\sigma=h_\sigma(V^2),\qquad h_\sigma(x)=\frac1{\sqrt{x+\sigma^2}+\sigma},
+\]
+and
+\[
+\Phi_\sigma(u_0)=\min_{0\le t\le\min(u_0,m)}\Bigl[2\int_t^{u_0}f_\sigma(y,y)\,dy+\int_0^tf_\sigma(x,t)\,dx\Bigr],
+\]
+the least cost of the strategies $\sH(t)$ from the start with weight $f_\sigma$. The range of $t$ is the same as in~\eqref{eq:phi}. Let $W_\sigma$ be the least cost of the strategies $\sG(w_1)$ and $\sH(t)$ with weight $f_\sigma$ in place of $f$.
+
+\begin{lemma}[smoothed weight]\label{lem:smooth}
+Let $\sigma>0$.
+\begin{enumerate}
+\item[\textup{(a)}] $W_\sigma$ is continuous on $\bar\cD$, $W_\sigma\ge0$, $W_\sigma=0$ on $\bar\cD\cap\{u=0\}$ and $W_\sigma(u_0,u_0)=\Phi_\sigma(u_0)$. At every point of $\bar\cD$, $W_\sigma$ is at most the cost with weight $f$ of every valid strategy $\sG(w_1)$.
+\item[\textup{(b)}] Every absolutely continuous path $\gamma:[\tau_a,\tau_b]\to\bar\cD$ with $|u'|+|w'|\le2\sqrt K\,V$ almost everywhere that meets $\{V=0\}$ at finitely many times satisfies
+\[
+\tau_b-\tau_a\ge\frac{W_\sigma(\gamma(\tau_a))-W_\sigma(\gamma(\tau_b))}{2\sqrt K}.
+\]
+\item[\textup{(c)}] With $a=2(1-c)u_0$, $\Phi(u_0)-\Phi_\sigma(u_0)\le(24\sigma/a)\ln(1+1/\sigma)$. In particular $\Phi_\sigma(u_0)\to\Phi(u_0)$ as $\sigma\to0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The strategies and their validity depend only on the sign of $V^2$ along the legs, not on the weight, and the arguments of Section~\ref{sec:value} use the weight only through $f=h(V^2)$ with $h$ positive and decreasing, and through the finiteness and continuity of the leg costs, which here follow from the boundedness of $f_\sigma$ shown next. The function $h_\sigma$ is positive, decreasing and continuously differentiable on $[0,\infty)$, with $|h_\sigma'|\le1/(8\sigma^3)$, and $f_\sigma\le h_\sigma(0)=1/(2\sigma)$, so every leg cost is finite, also at points with $V=0$. Fact (i) uses only that $V^2(x,\cdot)$ decreases on $[x,\infty)$ and that $h_\sigma$ decreases. For (ii) and (iii), differentiation under the integral is allowed because $h_\sigma'$ is bounded and $V^2$ is a polynomial, and
+\[
+\partial_uf_\sigma=2|h_\sigma'(V^2)|\,(u-cy),\qquad\partial_yf_\sigma=2|h_\sigma'(V^2)|\,(y-cu)
+\]
+at $(u,y)$, so the two identities of (ii) hold with $2|h_\sigma'(V^2)|$ in place of $V^{-3}$ and with the same signs. Hence Propositions~\ref{prop:cont}, \ref{prop:step} and~\ref{prop:calib} hold for $W_\sigma$. The costs are integrals of the bounded continuous function $f_\sigma$ with continuous limits, so they are jointly continuous on all of $\bar\cD$, and the pasting argument of Proposition~\ref{prop:cont} gives continuity of $W_\sigma$ on $\bar\cD$. The statements on the target and at the start follow as in Section~\ref{sec:value}, and the last statement holds because $f_\sigma\le f$.
+
+(b) Let $\tau^{(1)}<\dots<\tau^{(n)}$ be the times at which $V(\gamma)=0$. On every compact interval that avoids them, $V(\gamma)$ is bounded below, so $\gamma$ runs in $\cD$ and Proposition~\ref{prop:calib}~(c) for $W_\sigma$ gives $W_\sigma(\gamma(\tau'))-W_\sigma(\gamma(\tau''))\le\int_{\tau'}^{\tau''}f_\sigma(\gamma)(|u'|+|w'|)\,d\tau$. Since $\sqrt{V^2+\sigma^2}+\sigma\ge V$, $f_\sigma\le1/V$, and the integrand is at most $2\sqrt K$ almost everywhere. Letting the intervals grow to the pieces between consecutive contact times, continuity of $W_\sigma$ on $\bar\cD$ gives the inequality on each piece, and adding the pieces gives (b).
+
+(c) Let $t$ attain $\Phi_\sigma(u_0)$. Then $\Phi(u_0)-\Phi_\sigma(u_0)$ is at most the cost of $\sH(t)$ from the start with weight $f-f_\sigma$. Since $\sqrt{V^2+\sigma^2}\le V+\sigma$,
+\[
+f-f_\sigma\le\frac1V-\frac1{V+2\sigma}\le\frac{2\sigma}{V(V+\sigma)},
+\]
+which decreases in $V$. On the wall $V(y,y)^2=2(1-c)(u_0^2-y^2)\ge a(u_0-y)$, and the substitution $v=\sqrt{a(u_0-y)}$ gives
+\[
+2\int_t^{u_0}\frac{2\sigma\,dy}{V(V+\sigma)}\le\frac{8\sigma}a\ln\Bigl(1+\frac{\sqrt{au_0}}\sigma\Bigr)\le\frac{8\sigma}a\ln\Bigl(1+\frac1\sigma\Bigr),
+\]
+since $au_0=1-c^2\le1$. On the local leg at height $t$, $V(x,t)^2=(A_t-|x-ct|)(A_t+|x-ct|)\ge A_t\,d(x)$, where $d(x)=A_t-|x-ct|$ is the distance from $x$ to the nearer root of $V(\cdot,t)^2$. Each value of $d$ occurs at most twice, so the same substitution gives at most $(8\sigma/A_t)\ln(1+A_t/\sigma)$. Since $t\le u_0$, $A_t^2=(1-c^2)(1-t^2)\ge(1-c^2)(1-u_0^2)=((1-c)u_0)^2=(a/2)^2$, and $A_t\le1$, so this leg contributes at most $(16\sigma/a)\ln(1+1/\sigma)$. Adding the two legs gives (c).
+\end{proof}
+
+\begin{lemma}[one query is one step]\label{lem:step}
+Let $X=(p,\sqrt{K-1}\,s,r)$ and $e=\bigl(N^{-1/2},((K-1)/N)^{1/2},(1-K/N)^{1/2}\bigr)$, so $|X|=|e|=1$. A query maps $X$ to $X'$ such that $X$ and $X'$ are joined by an absolutely continuous path of $(p,s,r)$ on the unit sphere with $p,s,r\ge0$ and $|p'|,|s'|\le2r$ almost everywhere, of duration exactly $\beta/\sqrt K$. Unless $p$ and $s$ are constant along it, this path meets $r=0$ at most once in its interior.
+\end{lemma}
+
+\begin{proof}
+Let $h=\|\Pi\Psi\|^2$ and $z_j=\langle\Pi_j\Psi,\Pi_j\Pi\Psi\rangle$ for $j=1,2,3$. By Lemma~\ref{lem:query}~(a), $\|\Pi_j\Pi\Psi\|=e_j\sqrt h$, so $|z_j|\le X_je_j\sqrt h$ by the Cauchy-Schwarz inequality, and $\sum_jz_j=\langle\Psi,\Pi\Psi\rangle=h$. From $\Pi_j\Psi'=\Pi_j\Psi-2\Pi_j\Pi\Psi$,
+\[
+X_j'^2=X_j^2-4\operatorname{Re}z_j+4e_j^2h .
+\]
+If $h=0$, then $\Psi'=\Psi$ and $X'=X$, and the constant path does the job. Let $h>0$. Put $A_j=\operatorname{Re}z_j/(e_j\sqrt h)$, and $A_j=0$ if $e_j=0$; this happens only for $j=3$ and $b=1$, where $\Pi_3=0$ and so $X_3=z_3=0$. Then $|A_j|\le X_j$, and we put $B_j=\sqrt{X_j^2-A_j^2}$. Also $e\cdot A=\sum_j\operatorname{Re}z_j/\sqrt h=\sqrt h$. With the reflection $\mathrm{Ref}(A)=A-2(e\cdot A)e$ in the plane $e^\perp$,
+\[
+(\mathrm{Ref}A)_j^2+B_j^2=A_j^2-4\sqrt h\,e_jA_j+4he_j^2+X_j^2-A_j^2=X_j'^2 .
+\]
+Let $D=\operatorname{diag}(1,1,-1)$ be the reflection in $e_3^\perp$, where $e_3=(0,0,1)$. The product $D\,\mathrm{Ref}$ of two reflections is the rotation about the line $e^\perp\cap e_3^\perp$, which is spanned by $e\times e_3=(e_2,-e_1,0)$, a multiple of $a=(\sqrt{K-1},-1,0)/\sqrt K$, by twice the angle between the two planes. That angle has cosine $e\cdot e_3=\sqrt{1-K/N}$, so it is $\beta$. Hence $D\,\mathrm{Ref}=\mathrm{Rot}_a(\pm2\beta)$ for one of the two signs, and since $D$ does not change moduli, $X_j'=|((\mathrm{Rot}_a(\pm2\beta)A)_j,B_j)|$.
+
+Let $A(t)=\mathrm{Rot}_a(\pm2\beta t)A$ for $t\in[0,1]$, keep $B$ fixed, and put $m_j(t)=\sqrt{A_j(t)^2+B_j^2}$. Then $m(0)=X$, $m(1)=X'$ and $|m(t)|^2=|A|^2+|B|^2=1$. The path $A$ satisfies $A'=\pm2\beta\,a\times A$, and since $a_3=0$, $(a\times A)_1=a_2A_3$ and $(a\times A)_2=-a_1A_3$, with $|a_2|=1/\sqrt K$ and $|a_1|=\sqrt{(K-1)/K}$. Each $m_j$ is Lipschitz with $|m_j'|\le|A_j'|$ almost everywhere, and $|A_3|\le m_3$. So
+\[
+|m_1'|\le\frac{2\beta}{\sqrt K}\,m_3,\qquad\frac{|m_2'|}{\sqrt{K-1}}\le\frac{2\beta}{\sqrt K}\,m_3 .
+\]
+With $p=m_1$, $s=m_2/\sqrt{K-1}$, $r=m_3$ and the time $\tau=\beta t/\sqrt K$, this is $|p'|,|s'|\le2r$, and the duration is $\beta/\sqrt K$.
+
+For the last claim, $r(t)=0$ requires $A_3(t)=0$. By the rotation formula, $A_3(t)=A_3\cos\omega\pm(a\times A)_3\sin\omega$ with $\omega=2\beta t\in[0,2\beta]\subset[0,\pi]$, which has at most one zero in the open interval unless both coefficients vanish. In that case $A_3=0$ and $(a\times A)_3=0$, so $A$ is parallel to $a$, $A'=0$ and the path is constant.
+\end{proof}
+
+The components of $X$ are moduli, so the path keeps $p,s,r\ge0$, but $s\le p$ may fail inside a step; the theorem below stops the path before that can happen. The unitaries of the algorithm act on $H$ alone and do not move $X$.
+
+\begin{theorem}\label{thm:exact}
+Let $K\ge2$ and $N=Kb$ with $b\ge1$. Every exact partial-search algorithm makes
+\[
+T\ge\frac{\sqrt K\,\tau_*(K)}{\arcsin\sqrt{K/N}}\ge\frac\pi4\sqrt N-\cG(K)\sqrt b-\frac\pi4\,\frac K{\sqrt N}
+\]
+queries. If the algorithm has average error at most $\delta$, where $\sqrt\delta<\min(m,u_0)$ with $m=2\sqrt{K-1}/K$ and $u_0=\sqrt{(K-1)/K}$, then
+\[
+T\ge\frac{\sqrt K\,\bigl(\tau_*(K)-\eps_K(\delta)\bigr)}{\arcsin\sqrt{K/N}},
+\]
+with $\eps_K(\delta)=B(\sqrt\delta)/(2\sqrt K)$ as in Theorem~\ref{thm:error}.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:step}, the $T$ queries give a path of $(p,s)$ from $(1,0)$ of duration $T\beta/\sqrt K$ with $|p'|,|s'|\le2r$. Steps along which $(p,s)$ is constant do not move the path; deleting them keeps its endpoints and only shortens it, so we may assume there are none. Then, by Lemma~\ref{lem:step}, the path meets $r=0$ at finitely many times. The same reduction is used in the error part below. By Lemma~\ref{lem:ends} it ends on the line $s=p$; stop it at the first time $\tau_1$ at which $s=p$. Up to $\tau_1$, $0\le s\le p$ and $p^2+(K-1)s^2\le1$, so in the coordinates of Section~\ref{sec:value} the path lies in $\bar\cD$, starts at $(u_0,u_0)$, ends on $u=0$ and satisfies $|u'|+|w'|\le2\sqrt K\,V$ by~\eqref{eq:speed}. Lemma~\ref{lem:smooth}~(a) and~(b) give $T\beta/\sqrt K\ge\tau_1\ge\Phi_\sigma(u_0)/(2\sqrt K)$ for every $\sigma>0$, and Lemma~\ref{lem:smooth}~(c) with $\sigma\to0$ gives $T\beta/\sqrt K\ge\Phi(u_0)/(2\sqrt K)=\tau_*$ by Proposition~\ref{prop:grk}. This is the first inequality. For the second, let $b\ge2$; for $b=1$ its right-hand side is $-\cG(K)<0$. Then $\arcsin x=\arctan\bigl(x/\sqrt{1-x^2}\bigr)\le x/\sqrt{1-x^2}$ with $x=\sqrt{K/N}<1$ gives
+\[
+\frac{\sqrt K\,\tau_*}{\arcsin\sqrt{K/N}}\ge\sqrt N\,\tau_*\sqrt{1-K/N}\ge\sqrt N\,\tau_*\Bigl(1-\frac KN\Bigr)\ge\sqrt N\,\tau_*-\frac\pi4\,\frac K{\sqrt N},
+\]
+using $\tau_*\le\pi/4$, and $\sqrt N\tau_*=(\pi/4)\sqrt N-\cG\sqrt b$.
+
+With error $\delta$, let $\ut=\sqrt\delta$, and take the path with the constant steps deleted as above. By Lemma~\ref{lem:enderr} it ends with $u\le\ut$, and it starts at $u_0>\ut$. Stop it at the first time $\tau_1$ at which $u=\ut$, at a point $Z$. Up to $\tau_1$ the path lies in $\bar\cD$, and Lemma~\ref{lem:smooth} gives $T\beta/\sqrt K\ge(\Phi_\sigma(u_0)-W_\sigma(Z))/(2\sqrt K)$. By Lemma~\ref{lem:smooth}~(a) and the proof of Proposition~\ref{prop:terminal}, which uses only $V(\ut,w)^2\ge0$ and $\ut<m$, $W_\sigma(Z)\le B(\ut)$. Letting $\sigma\to0$ gives the claim.
+\end{proof}
+
+The error term $(\pi/4)K/\sqrt N$ tends to zero as $N$ grows. The first bound of Theorem~\ref{thm:exact} is at least that of Theorem~\ref{thm:main} for every $b$, and its error term $(\pi/4)K/\sqrt N$ is smaller than the term $b^{1/4}$ of Theorem~\ref{thm:main} for $b\ge2$. With error $\delta$, the same chain of inequalities, applied when $\tau_*\ge\eps_K(\delta)$, gives $S\le\cG(K)\sqrt b+\eps_K(\delta)\sqrt N+(\pi/4)K/\sqrt N$. For $K=4$ and $N=10^6$, Theorem~\ref{thm:exact} gives $T\ge615.4$ (rounded down), where Theorem~\ref{thm:main} gives $T\ge593.0$; the exact optimum of the symmetric program is $616$. In terms of the saving $(\pi/4)\sqrt N-T$, every exact algorithm saves at most $170.0$ queries, while the algorithm of~\cite{GR04,JWZK26} saves about $\cG\sqrt b\approx169.9$. Section~\ref{sec:numerics} compares the bound with exact optima at small $N$.
+
+\section{Numerical checks}\label{sec:numerics}
+
+\paragraph{Exact optimum of symmetric algorithms.} An exact algorithm with $T$ queries exists if and only if the standard semidefinite program for the Gram matrices of the states $\psi_x^t$ is feasible with vanishing final Gram entries between different blocks. We use a controlled phase oracle with an extra index that never fires. Averaging a feasible point over $S_b\wr S_K$ and complex conjugation keeps it feasible, so the Gram matrices can be taken with three distinct entries: $1$ on the diagonal, $a$ within a block and $\bar a$ across blocks. Each query term then reduces to one $3\times3$ block and three scalars, the term of the extra index to three further scalars, and the program has a size independent of $N$. Exact partial search with $T$ queries is possible if and only if the least final value $\bar a_T$ is at most $0$. Interpolating the zero of $T\mapsto\min\bar a_T$ linearly gives a fractional query count $T_{\mathrm{frac}}$ and a constant $c_{\mathrm{frac}}=((\pi/4)\sqrt N-T_{\mathrm{frac}})/\sqrt b$. Table~\ref{tab:sdp} shows that these constants agree with $\cG(K)$: in every row $|c_{\mathrm{frac}}-\cG|\sqrt b$ is at most $0.35$ queries. So exact algorithms appear to reach the constant $\cG(K)$, which Theorems~\ref{thm:main} and~\ref{thm:exact} show they cannot exceed. The fractional count $T_{\mathrm{frac}}$ interpolates between consecutive integers and is not a query count. It can lie a fraction of a query below the bound of Theorem~\ref{thm:exact}, which is why $c_{\mathrm{frac}}$ slightly exceeds $\cG(K)$ in some rows; the integer optimum $T^*$ is never below that bound.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rlllr@{}}
+\toprule
+$K$ & $N$ & $T^*$ & $c_{\mathrm{frac}}$ & $\cG(K)$\\
+\midrule
+2 & $10^4$, $10^6$, $4\cdot10^6$ & 56, 556, 1111 & 0.3254, 0.3258, 0.3255 & 0.3253\\
+3 & $10^4-1$, $10^6-1$, $4\cdot10^6-1$ & 60, 591, 1182 & 0.3372, 0.3372, 0.3373 & 0.3371\\
+4 & $10^4$, $10^5$, $10^6$ & 62, 195, 616 & 0.3399, 0.3399, 0.3399 & 0.3398\\
+8 & $10^4$, $10^6$, $4\cdot10^6$ & 67, 665, 1329 & 0.3418, 0.3420, 0.3421 & 0.3419\\
+32 & $9984$, $10^6$, $4\cdot10^6$ & 73, 725, 1450 & 0.3420, 0.3425, 0.3427 & 0.3424\\
+\bottomrule
+\end{tabular}
+\caption{Optimal query count $T^*$ of exact partial search from the symmetry-reduced semidefinite program, and the saving constant $c_{\mathrm{frac}}$ from the fractional zero. Each $N$ is rounded down to a multiple of $K$. The last column gives $\cG(K)$ rounded to four digits.}
+\label{tab:sdp}
+\end{table}
+
+\paragraph{The bounds at finite $N$.} At $N=10^6$ the bound of Theorem~\ref{thm:exact} is $555.3$, $615.4$, $664.5$ and $724.8$ (rounded down) for $K=2,4,8,32$, against the exact optima $556$, $616$, $665$ and $725$; Theorem~\ref{thm:main} gives $536.5$, $593.0$, $637.8$ and $687.1$. Table~\ref{tab:cmp} compares Theorem~\ref{thm:exact} with the exact optimum $T^*$ at smaller $N$; for $b=1$ and $b=2$, $T^*$ comes from the full semidefinite program, and for $b\ge3$ from the reduced one. The bound is at most $T^*$ in every case, and rounded up it equals $T^*$ in $17$ of the $19$ cases. In the other two the optimum is one query higher: for $K=5$, $N=5$, where Theorem~\ref{thm:angle} gives $1.193$ and so $T\ge2$, and for $K=4$, $N=12$, where the bound is exactly $2$ and $T^*=3$. In the full program for $N\le16$, the optimum is also one query above the rounded-up bound for $b=1$ and $11\le K\le16$. In a wider scan of $384$ pairs with $b\ge3$ and $N$ up to $3.2\cdot10^6$, the optimum exceeds the rounded-up bound in six cases, among them $K=4$, $N=12$ and $K=32$, $b=300$, and equals it in all others. For $K=4$, $N=10^4$ and $10^6$ and for $K=8$, $N=10^4$, a dual solution of the reduced program, checked in high-precision arithmetic, certifies that $T^*-1$ queries do not suffice.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrrlr@{\qquad}rrrlr@{}}
+\toprule
+$K$ & $N$ & $b$ & bound & $T^*$ & $K$ & $N$ & $b$ & bound & $T^*$\\
+\midrule
+2 & 2 & 1 & 0.500 & 1 & 2 & 6 & 3 & 1.276 & 2\\
+3 & 3 & 1 & 0.651 & 1 & 4 & 12 & 3 & 2.000 & 3\\
+4 & 4 & 1 & 0.783 & 1 & 5 & 25 & 5 & 3.052 & 4\\
+5 & 5 & 1 & 0.901 & 2 & 2 & 200 & 100 & 7.840 & 8\\
+2 & 4 & 2 & 1.000 & 1 & 4 & 400 & 100 & 12.289 & 13\\
+3 & 6 & 2 & 1.302 & 2 & 8 & 800 & 100 & 18.764 & 19\\
+4 & 8 & 2 & 1.567 & 2 & 3 & 3000 & 1000 & 32.352 & 33\\
+3 & 9 & 3 & 1.662 & 2 & 4 & $10^4$ & 2500 & 61.543 & 62\\
+2 & 20 & 10 & 2.441 & 3 & 8 & $10^4$ & 1250 & 66.443 & 67\\
+ & & & & & 4 & $10^6$ & 250000 & 615.479 & 616\\
+\bottomrule
+\end{tabular}
+\caption{The bound $\sqrt K\tau_*/\arcsin\sqrt{K/N}$ of Theorem~\ref{thm:exact}, rounded down to three decimals, against the optimal query count $T^*$ of exact partial search.}
+\label{tab:cmp}
+\end{table}
+
+\paragraph{Other checks.} Lemma~\ref{lem:query} was checked on random instances with workspace and random projectors $E_x$. The closed forms of the leg costs, facts (ii) and (iii) at random points, and the inequality of Proposition~\ref{prop:step} at numerically minimized $W$ hold for several $K$. The value $\Phi(u_0)/(2\sqrt K)$ agrees with $\tG$ to machine precision, and the maximizer of $J$ with $\chi^*$. An independent lower bound on $V_K$ from an exact linear-programming certificate on a triangulation of $\{0\le s\le p\le1\}$, checked in rational arithmetic, gives $V_4\ge0.612969$, against $\tG=0.61548$ for $K=4$. Lemma~\ref{lem:enderr}, the arcsine inequality and the bound $W\le B$ on the line $u=\ut$, up to the boundary $V=0$, were checked numerically; the supremum of $W$ on that line gives $\eps_K(\delta)\approx0.71\,\delta^{1/4}$ for $K=2$ and $\eps_K(\delta)\approx0.60\,\delta^{1/4}$ for $K=4$. Lemma~\ref{lem:step} was checked on random instances with workspace and phase, bit, controlled and random projector oracles, including $b=1$ and $b=2$; along the path the speed bound is attained. The bounded-error form of Theorem~\ref{thm:exact} lies below the optimum of the bounded-error symmetric program in $36$ tested cases with $K=2,4$ and $\delta$ between $10^{-4}$ and $0.3$.
+
+\section{Formal verification}\label{sec:lean}
+The Lean~4 library \texttt{PartialSearch} (folder \texttt{laif/partial-search-constant/lean} of the repository \url{https://github.com/ssenge/LAIF}) has $208$ theorems and uses only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It builds with Lean v4.36.0-rc1 and Mathlib at revision
+\begin{center}\texttt{d875a8de5222f62cf1c2fafc7984588adadc990a}.\end{center}
+
+\paragraph{Main results.} With $\sin\beta=\sqrt{K/N}$, the library proves the following for every $K\ge2$ and $b\ge1$, for algorithms with any workspace and any unitaries between queries.
+\begin{itemize}
+\item Theorem~\ref{thm:angle}~(a): every exact algorithm makes $T\ge\arccos(1/\sqrt K)/(2\arcsin(1/\sqrt N))$ queries.
+\item Theorem~\ref{thm:exact} for exact algorithms, in the form $T\beta/\sqrt K\ge\tau_*(K)$, with $\tau_*(2)=\pi/(4\sqrt2)$.
+\item Theorem~\ref{thm:exact} with vanishing error: for every $\varepsilon>0$ there is $\delta_0>0$ such that every algorithm with average error at most $\delta_0$ satisfies $T\beta/\sqrt K\ge\tau_*(K)-\varepsilon$.
+\end{itemize}
+For each of them an explicit algorithm meets every hypothesis: one query with $N=K=4$ for Theorem~\ref{thm:angle}, and for Theorem~\ref{thm:exact} an exact algorithm with $K=4$ and quantum search with $K=2$, which attains the bound.
+
+\paragraph{Discrete calibration.} The Lean proof of Theorem~\ref{thm:exact} works with the queries directly and needs neither the smoothed weight nor the limit $\sigma\to0$. Let $W$ be the least cost of the strategies $\sG(w_1)$ and $\sH(t)$. For every query from $X$ to $X'$, Lemma~\ref{lem:step} and a comparison of strategies give
+\[
+W(X)\le W(X')+2\beta .
+\]
+For this, the step of Lemma~\ref{lem:step} is split into short pieces, and each piece is bounded by a staircase of two legs with closed-form costs. Adding these inequalities along the $T$ queries, from $W=2\sqrt K\,\tau_*$ at the start to $W=0$ at the end, gives $2T\beta\ge2\sqrt K\,\tau_*$. With error, Lemma~\ref{lem:enderr} bounds $u$ at the end, and the uniform continuity of $W$ bounds $W$ there.
+
+\paragraph{Modules.}\sloppy
+\begin{itemize}
+\item \texttt{QueryStep}: Lemmas~\ref{lem:query} and~\ref{lem:ends} on any complex inner product space, for a query $\Psi-2E_x\Psi$ with mutually orthogonal projectors; the invariance of $p$, $s$ and $r$ under unitaries on the workspace; and Theorem~\ref{thm:angle}~(a).
+\item \texttt{AngleBound}: the angle step and its telescoped form, the Cauchy-Schwarz bound on $g$, and the end conditions in Gram form, including $p^2\le1/K+(1-1/K)\varepsilon$ and Theorem~\ref{thm:angle}~(b) with $\arccos\sqrt{1/K+(1-1/K)\,2\sqrt{\delta(1-\delta)}}$.
+\item \texttt{ExactStep}: Lemma~\ref{lem:step}: the reflection in $e^\perp$ followed by the sign flip of the third coordinate is the rotation by $2\beta$ about $a$, the identity $(\mathrm{Ref}A)_j^2+B_j^2=X_j'^2$, the speed bound $|p'|,|s'|\le2r$ along the rotation path, and the statement for a query.
+\item \texttt{Trajectory}: the discrete trajectory of an exact algorithm with $T$ queries: $X_0=(1,0,0)$, $|X_t|=1$, $s=p$ at the end, and every step a step of Lemma~\ref{lem:step}, with total duration $T\beta/\sqrt K$.
+\item \texttt{Theorem5}, \texttt{ErrorBound} and \texttt{ErrorInstance}: the two forms of Theorem~\ref{thm:exact} above, the telescoping, and the instances.
+\item \texttt{QueryIneq}, \texttt{Staircase}, \texttt{Segments}, \texttt{Rect}, \texttt{WCont}, \texttt{KTwo}, \texttt{Families} and \texttt{Coords}: the inequality $W(X)\le W(X')+2\beta$ for one query through the staircases; the exchange inequalities between the families of strategies and the inequalities of $W$ along legs; $W$ as the minimum over both families, with $W=2\sqrt K\,\tau_*$ at the start; and the uniform continuity of $W$ for every $K\ge2$.
+\item \texttt{WallValue}, \texttt{Bellman} and \texttt{Legs}: the closed form~\eqref{eq:wall} of the wall cost, the minimum of the cost of $\sH(t)$ from the start at $t^*=\sqrt{3K-4}/K$ with value $2\sqrt K\,\tau_*$ for $K>2$, the steps in $w$, the closed-form leg costs as integrals of $f$, their additivity, and the bound of a leg cost by its length divided by $v_0$ where $V\ge v_0$.
+\item \texttt{ValueFunction} and \texttt{GrkIdentity}: fact (i), the partial derivatives of $f$ and the identities for $f_u\pm f_y$, the closed-form leg costs~\eqref{eq:legw} and $L$, the steps in $u$ of facts (ii) and (iii) for $w_1<m$, the sign and the root of the polynomial $Q$, and the identity $\cos(\arcsin\sigma+\arcsin\kappa\sigma)=(K-2)/(2(K-1))$ at $\tan\chi^*=\sqrt{3K-4}/(K-2)$.
+\item \texttt{SpeedBound} and \texttt{BoundedError}: Lemma~\ref{lem:path} (the concavity of $g$, the bound $g\le\sqrt{\rho^2-p^2-(K-1)s^2}$, the speed bound between two queries and $\arccos(1/\rho)\le\sqrt{\rho^2-1}$), Lemma~\ref{lem:enderr}, stated with abstract Kraus operators, and the arcsine inequality $|\arcsin x-\arcsin y|\le\pi\sqrt{|x-y|/2}$.
+\end{itemize}
+Not formalized: the explicit error term $\eps_K(\delta)$ of Theorems~\ref{thm:error} and~\ref{thm:exact}, that is, the bound $W\le B$ of Proposition~\ref{prop:terminal} and Lemma~\ref{lem:smooth}; and the elementary inequalities that turn $T\beta/\sqrt K\ge\tau_*$ into the forms with $\sqrt N$ and $\sqrt b$ in Theorems~\ref{thm:reduction}, \ref{thm:main} and~\ref{thm:exact}.
+
+\section{Scope}\label{sec:scope}
+
+Theorems~\ref{thm:angle} to~\ref{thm:exact} hold for every algorithm in the query model of Section~\ref{sec:model}: any workspace, any unitaries between queries, intermediate measurements, and phase, bit or controlled oracles. The number of queries is fixed in advance; query counts that depend on the input and fractional-phase queries are not covered.
+
+Theorems~\ref{thm:reduction} and~\ref{thm:main} and the first part of Theorem~\ref{thm:exact} are for exact algorithms. Theorem~\ref{thm:error} and the second part of Theorem~\ref{thm:exact} cover average error $\delta$, with a term $\eps_K(\delta)\sqrt N$ that vanishes only as $\delta\to0$. For a fixed error such as $1/3$ it does not determine the leading constant, and Theorem~\ref{thm:angle}~(b) gives the bound that holds there. The algorithm of~\cite{GR04,JWZK26} reaches the saving $\cG(K)\sqrt b+o(\sqrt b)$ with error $o(1)$; an exact algorithm with the same leading constant is supported by the numbers of Table~\ref{tab:sdp}.
+
+The error term of Theorem~\ref{thm:exact} is at most $(\pi/4)K/\sqrt N$, which tends to zero for fixed $K$; Theorems~\ref{thm:reduction} to~\ref{thm:error} have the term $b^{1/4}$, which is larger for $b\ge2$, and the first bound of Theorem~\ref{thm:exact} is at least that of Theorem~\ref{thm:main} for every $b$. For $b=1$, Theorem~\ref{thm:angle} can give the larger bound. Rounded up, the bound of Theorem~\ref{thm:exact} equals the exact optimum in most tested cases and is one query lower in a few small cases.
+
+\section*{Use of AI}
+
+The results, the proofs, the programs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models (mostly Claude Opus 5.5 by Anthropic, but also OpenAI models) searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims and is responsible for the content. The Lean files and scripts that check parts of the results are in the repository named in the paper.
+
+\begin{thebibliography}{9}
+\bibitem{GR04} L.~K. Grover and J.~Radhakrishnan. Is partial quantum search of a database any easier? arXiv:quant-ph/0407122.
+\bibitem{JWZK26} Y.-B. Jiang, X.-H. Wang, K.~Zhang and V.~Korepin. Asymptotic bounds on quantum partial search algorithm and its applications to parallel search. arXiv:2603.01462, 2026.
+\bibitem{ZCWK26} K.~Zhang, K.-Y. Chen, X.-H. Wang and V.~Korepin. Asymptotic optimality of Grover-Radhakrishnan-Korepin algorithm. arXiv:2604.15886, 2026.
+\bibitem{Gro96} L.~K. Grover. A fast quantum mechanical algorithm for database search. In Proceedings of STOC 1996.
+\bibitem{exactGrover} C. Dohotaru, P. H{\o}yer. Exact quantum lower bound for Grover's problem. arXiv:0810.3647.
+\bibitem{Kor05} V.~Korepin. Optimization of partial search. arXiv:quant-ph/0503238, 2005.
+\end{thebibliography}
+
+\end{document}
