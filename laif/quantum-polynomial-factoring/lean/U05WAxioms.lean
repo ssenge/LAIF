@@ -12,3 +12,5 @@ import U05W_Content
 #print axioms U05W.smallExtraction_asymp
 #print axioms U05W.smallExtraction_content
 #print axioms U05W.depth_needed
+#print axioms U05W.nodeCost_le
+#print axioms U05W.levelCost_le

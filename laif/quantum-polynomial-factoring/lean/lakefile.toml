@@ -212,3 +212,21 @@ name = "U05Q2Axioms"
 
 [[lean_lib]]
 name = "U05Q2_Main"
+
+[[lean_lib]]
+name = "U05ZProvedAxioms"
+
+[[lean_lib]]
+name = "U05Z_Build"
+
+[[lean_lib]]
+name = "U05Z_BuildWf"
+
+[[lean_lib]]
+name = "U05Z_Content"
+
+[[lean_lib]]
+name = "U05Z_Proved"
+
+[[lean_lib]]
+name = "U05Z_Run"

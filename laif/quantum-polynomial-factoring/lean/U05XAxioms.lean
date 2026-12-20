@@ -11,3 +11,4 @@ import U05X_Content
 #print axioms U05X.corollary2_wired
 #print axioms U05X.wired_content
 #print axioms U05X.wired_needs_arith
+#print axioms U05X.callCostFixed_P1
