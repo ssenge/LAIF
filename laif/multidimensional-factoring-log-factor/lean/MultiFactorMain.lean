@@ -137,8 +137,10 @@ theorem char_bound_arith (A : ℝ) (hA : 1 ≤ A) :
 
 
 /-- Zero-free half plane `Re s > 1/2` for the L-functions of all non-principal Dirichlet
-characters (the generalized Riemann hypothesis for Dirichlet L-functions, claimed in [5] and assumed
-here as an open hypothesis, in the form used in Lemma 1; imprimitive characters included). -/
+characters (the generalized Riemann hypothesis for Dirichlet L-functions, proved in Lean in [5] and
+assumed here as a named hypothesis, in the form used in Lemma 1; imprimitive characters included).
+It is the case `χ ≠ 1` of the theorem `LFunction_ne_zero_of_half_lt_re` of [5], which states
+`∀ N χ s, 1/2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0`. -/
 def GRH_Dirichlet : Prop :=
   ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ ≠ 1 →
     ∀ s : ℂ, 1 / 2 < s.re → DirichletCharacter.LFunction χ s ≠ 0
