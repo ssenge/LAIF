@@ -79,3 +79,63 @@ name = "U03Q_Main"
 
 [[lean_lib]]
 name = "UnitriHSPAxioms"
+
+[[lean_lib]]
+name = "U03M1Axioms"
+
+[[lean_lib]]
+name = "U03M1AxiomsMain"
+
+[[lean_lib]]
+name = "U03M1AxiomsMainPrep"
+
+[[lean_lib]]
+name = "U03M1AxiomsPrep"
+
+[[lean_lib]]
+name = "U03M1_Main"
+
+[[lean_lib]]
+name = "U03M1_MainPrep"
+
+[[lean_lib]]
+name = "U03M2Axioms"
+
+[[lean_lib]]
+name = "U03M2_Ctl"
+
+[[lean_lib]]
+name = "U03M2_Gad"
+
+[[lean_lib]]
+name = "U03M2_Lin"
+
+[[lean_lib]]
+name = "U03M2_Main"
+
+[[lean_lib]]
+name = "U03M2_Nonvac"
+
+[[lean_lib]]
+name = "U03M2_Reloc"
+
+[[lean_lib]]
+name = "U03M2_Sub"
+
+[[lean_lib]]
+name = "U03M3Axioms"
+
+[[lean_lib]]
+name = "U03M3_Comp"
+
+[[lean_lib]]
+name = "U03M3_Eq"
+
+[[lean_lib]]
+name = "U03M3_Main"
+
+[[lean_lib]]
+name = "U03M3_Math"
+
+[[lean_lib]]
+name = "U03M3_Reg"
