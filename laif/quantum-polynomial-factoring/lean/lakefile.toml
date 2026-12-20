@@ -266,3 +266,39 @@ name = "U05M3_Defs"
 
 [[lean_lib]]
 name = "U05M3_Main"
+
+[[lean_lib]]
+name = "U05W3Axioms"
+
+[[lean_lib]]
+name = "U05W3_Algebra"
+
+[[lean_lib]]
+name = "U05W3_Link"
+
+[[lean_lib]]
+name = "U05W3_Main"
+
+[[lean_lib]]
+name = "U05W3_Prog"
+
+[[lean_lib]]
+name = "U05W1Axioms"
+
+[[lean_lib]]
+name = "U05W1_Check"
+
+[[lean_lib]]
+name = "U05W1_Count"
+
+[[lean_lib]]
+name = "U05W1_Defs"
+
+[[lean_lib]]
+name = "U05W1_Main"
+
+[[lean_lib]]
+name = "U05W1_Orders"
+
+[[lean_lib]]
+name = "U05W1_Tail"
