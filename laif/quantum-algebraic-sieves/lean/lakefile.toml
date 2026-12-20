@@ -413,3 +413,21 @@ name = "U01ZCAxioms"
 
 [[lean_lib]]
 name = "U01ZC_Amplify"
+
+[[lean_lib]]
+name = "U01M4Axioms"
+
+[[lean_lib]]
+name = "U01M4_Count"
+
+[[lean_lib]]
+name = "U01M4_Main"
+
+[[lean_lib]]
+name = "U01M6Axioms"
+
+[[lean_lib]]
+name = "U01M6_Main"
+
+[[lean_lib]]
+name = "U01M6_Pack5"
