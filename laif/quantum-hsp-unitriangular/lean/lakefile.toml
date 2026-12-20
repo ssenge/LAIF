@@ -76,3 +76,6 @@ name = "U03QAxioms"
 
 [[lean_lib]]
 name = "U03Q_Main"
+
+[[lean_lib]]
+name = "UnitriHSPAxioms"
