@@ -250,3 +250,15 @@ name = "U02C11Axioms"
 
 [[lean_lib]]
 name = "U02C11_Main"
+
+[[lean_lib]]
+name = "U02M2Axioms"
+
+[[lean_lib]]
+name = "U02M2_Arith"
+
+[[lean_lib]]
+name = "U02M2_Growth"
+
+[[lean_lib]]
+name = "U02M2_Main"
