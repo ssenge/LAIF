@@ -19,7 +19,7 @@ statement about `K`. If for every `K` in `𝒦` and every wide Hilbert class fie
 the Riemann hypothesis for `ζ_H` implies `P K`, then `P K` holds for every `K` in `𝒦`. -/
 theorem transfer_grh_hilbert
     (hERH : ERHTotallyReal) (hFE : DedekindFunctionalEquation)
-    (hCFT : ∀ (K : Type) [Field K] [NumberField K], HilbertClassFieldExists K)
+    (hCFT : ∀ (K : Type) [Field K] [NumberField K] [IsTotallyReal K], HilbertClassFieldExists K)
     (cls : (K : Type) → [Field K] → [NumberField K] → Prop)
     (P : (K : Type) → [Field K] → [NumberField K] → Prop)
     (T : ∀ (K : Type) [Field K] [NumberField K] [IsTotallyReal K], cls K →

@@ -36,7 +36,7 @@ def SplitsPrincipally (K : Type) [Field K] [NumberField K] (p : ℕ) : Prop :=
   ∃ t : Finset (FinitePrime K), t.card = Module.finrank ℚ K ∧
     ∀ P ∈ t, primeNorm P = p ∧ Submodule.IsPrincipal P.asIdeal
 
-/-- [9], class field theory, R4. In the wide class field, each principal prime
+/-- Class field theory. In the wide class field, each principal prime
 splits completely with unchanged absolute norm. -/
 def PrincipalSplitting (K : Type) [Field K] [NumberField K] : Prop :=
   ∀ (H : Type) [Field H] [NumberField H] [Algebra K H], IsWideHilbertClassField K H →

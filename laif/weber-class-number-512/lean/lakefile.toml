@@ -3,7 +3,7 @@ name = "Rows"
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "master"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 
 [[lean_lib]]
 name = "Row"
@@ -55,3 +55,9 @@ name = "U13ZAxioms"
 
 [[lean_lib]]
 name = "U13Z_Main"
+
+[[lean_lib]]
+name = "U13Y_Faithful"
+
+[[lean_lib]]
+name = "U13Y_Axioms"
