@@ -69,3 +69,4 @@ import TupE
 #print axioms TupE.grover_range_only
 #print axioms TupE.wedgeVolume_iff
 #print axioms TupE.wedge_range
+#print axioms TupE.not_ach_open_chain
