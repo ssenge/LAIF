@@ -890,3 +890,16 @@ end UnitriHSP
 #print axioms UnitriHSP.marked_content
 #print axioms UnitriHSP.unitriangular_hsp
 #print axioms UnitriHSP.unitriangular_hsp_content
+#print axioms UnitriHSP.lemma2_cyclic
+#print axioms UnitriHSP.lemma2_pair
+#print axioms UnitriHSP.remaining_direction
+#print axioms UnitriHSP.marked_unique
+#print axioms UnitriHSP.line_split
+#print axioms UnitriHSP.conjugate_line
+#print axioms UnitriHSP.restricted_hides
+#print axioms UnitriHSP.undo_hiddenAt
+#print axioms UnitriHSP.output_correct
+#print axioms UnitriHSP.verify_sound
+#print axioms UnitriHSP.verify_complete
+#print axioms UnitriHSP.wrong_output
+#print axioms UnitriHSP.trial_zero
