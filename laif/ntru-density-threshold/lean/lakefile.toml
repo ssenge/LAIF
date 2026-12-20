@@ -65,3 +65,27 @@ name = "U06X_Generic"
 
 [[lean_lib]]
 name = "U06X_Main"
+
+[[lean_lib]]
+name = "U06ZAxioms"
+
+[[lean_lib]]
+name = "U06ZAxiomsT1"
+
+[[lean_lib]]
+name = "U06Z_Bridge"
+
+[[lean_lib]]
+name = "U06Z_Final"
+
+[[lean_lib]]
+name = "U06Z_FinalT1"
+
+[[lean_lib]]
+name = "U06Z_Main"
+
+[[lean_lib]]
+name = "U06Z_Second"
+
+[[lean_lib]]
+name = "U06Z_Trigamma"

@@ -41,6 +41,8 @@ For Γ ~ Gamma(2, 1), E ln Γ = ψ(2) = 1 − γ and Var ln Γ = ψ′(2) = π²
 
 Modules `lean/U06X_Main` and `U06X_Generic`: Theorem 1 (a) and (b) in the form `theorem_one_a` (the probability bound for every ε > 0, from `GammaLogMoments`) and `theorem_one_b` (the limit statement for a key sequence, from `GammaLogMoments` and a key-sequence hypothesis), with the bound GM ≤ ‖(f, g)‖² for even n (`GM_le_pairSq`) and the limit of a bound of order 1/nᵢ (`U06X_Generic`).
 
+Modules `lean/U06Z_Trigamma`, `U06Z_Second`, `U06Z_Bridge`, `U06Z_Main`, `U06Z_Final`, `U06Z_FinalT1` and `U06ZAxioms`, `U06ZAxiomsT1` (standard axioms only): `GammaLogMoments_proved : NtruThreshold.GammaLogMoments`, that is E ln Γ = 1 − γ and Var ln Γ = π²/6 − 1 for the density x e^{−x} on (0, ∞), proved from Mathlib. The first two moments come from the Mellin transform of the Gamma function (`U06Z_Second`, `U06Z_Bridge`: `deriv_Gamma_eq_mellin`, `I1_val`, `I2_val`); the second needs the trigamma function, defined in `U06Z_Trigamma` as `deriv digamma`, with trigamma(1/2) = π²/2 (`trigamma_half`), trigamma(1) = π²/6 (`trigamma_one`) and trigamma(2) = π²/6 − 1 (`trigamma_two`). `U06Z_Final` restates the theorems with no `GammaLogMoments` argument: `ntru_density_threshold_of_proved`, `ntru_nonvacuous_of_proved`, `U06X.theorem_one_a_of_proved` and `U06X.theorem_one_b_of_proved`; `U06Z_FinalT1` gives `ntru_threshold_below_of_proved` and `ntru_threshold_above_of_proved` for the two sides of c*. Instance and failing-case lemmas: `ntru_nonvacuous_of_proved` (the bound on the product space of 2n independent Gaussian coordinates), `first_moment_ne_euler` (the first moment 1 − γ differs from γ) and `second_moment_pos` (the variance value is positive).
+
 
 ## Numerical checks
 
@@ -48,22 +50,20 @@ Modules `lean/U06X_Main` and `U06X_Generic`: Theorem 1 (a) and (b) in the form `
 
 ## Status
 
-Theorem 1: Lean, assuming the log-moments of the Gamma(2, 1) law (`GammaLogMoments`, E ln Γ = 1 − γ and Var ln Γ = π²/6 − 1, the values ψ(2) and ψ′(2) of the digamma and trigamma functions); checked by script. Corollary 2: numerical. The samples use rounded Gaussians, not the exact discrete Gaussian sampler of [2], and do not check the invertibility of f modulo q or the existence of the completion of the key basis.
+Theorem 1: Lean, with the log-moments of the Gamma(2, 1) law proved (`GammaLogMoments_proved`, E ln Γ = 1 − γ and Var ln Γ = π²/6 − 1, the values ψ(2) and ψ′(2) of the digamma and trigamma functions); checked by script. Corollary 2: numerical. The samples use rounded Gaussians, not the exact discrete Gaussian sampler of [2], and do not check the invertibility of f modulo q or the existence of the completion of the key basis.
 
 ## Lean
 
 `lean/` (Lean 4.36.0-rc1, Mathlib revision pinned in `lean/lakefile.toml`; only `propext`, `Classical.choice` and `Quot.sound`, listed in `lean/axioms.txt`). Here `GM n f g` is the n-th root of the product over the n embeddings of |σ_j(f)|² + |σ_j(g)|².
 
-- `ntru_density_threshold` (Theorem 1): for n ≥ 2 a power of two, independent N(0, c² q/(2n)) coefficients of f and g, and every ε > 0, P(|ln(GM/q) − ln(c² e^{1−γ}/2)| ≥ ε) ≤ (π²/3 − 2)/(n ε²). It takes `GammaLogMoments` as hypothesis.
+- `ntru_density_threshold` (Theorem 1): for n ≥ 2 a power of two, independent N(0, c² q/(2n)) coefficients of f and g, and every ε > 0, P(|ln(GM/q) − ln(c² e^{1−γ}/2)| ≥ ε) ≤ (π²/3 − 2)/(n ε²). `ntru_density_threshold_of_proved` states it with no `GammaLogMoments` argument. The statements without that hypothesis are the `_of_proved` forms: `ntru_density_threshold_of_proved`, `ntru_threshold_below_of_proved`, `ntru_threshold_above_of_proved`, `U06X.theorem_one_a_of_proved`, `U06X.theorem_one_b_of_proved` and `ntru_nonvacuous_of_proved`. The forms with the argument `hΓ : GammaLogMoments` (`ntru_density_threshold`, `ntru_nonvacuous`, `theorem_one_a`, `theorem_one_b`, `ntru_threshold_below`, `ntru_threshold_above`, `ntru_fail_prob_below`, `ntru_success_prob_above` and the limit statements `ntru_log_gm_tendsto`, `ntru_limit_one`, `ntru_limit_zero`, `ntru_limit_iff`, `ntru_limit_one_instance`, `ntru_limit_wrong_side`) are the same statements with the two log-moments as an argument; `GammaLogMoments_proved` supplies it in every case.
 - `embedding_parseval`: for even n, the embeddings of the odd roots of x^n + 1 give n/2 times the coefficient inner product (the orthogonality used in the proof), with `embedding_parseval_odd_false` showing that evenness is needed.
 - `chebyshev_step`: Chebyshev's inequality for the average of m independent log-Gamma terms with the stated mean and variance.
 - `threshold_algebra`: c² e^{1−γ}/2 < 1 exactly when c < √(2 e^{γ−1}).
 - Instances: `ntru_hyp_satisfiable` (the probability space with independent N(0, c² q/(2n)) coordinates exists), `ntru_nonvacuous` (the theorem applied to it) and `ntru_bound_content` (the bound is positive and below 1 for ε = 1).
 
-**Assuming:** `GammaLogMoments`.
-
 **Model assumption:** the key model, stated in the hypotheses of Theorem 1 (`hind`, `hlaw`) and of the limit statements (`KeySeqHyp`): the 2n coefficients of f and g are independent N(0, c² q/(2n)). This is a Gaussian key model, not the ternary or discrete Gaussian key distribution of a deployed scheme; instances are `gaussKey_exists` and `ntru_hyp_satisfiable`.
- The Lean statement covers the probability bound of Theorem 1 (`NtruMain`) and, in `NtruLimits`, the limit statements for sequences of Gaussian key models: `ntru_log_gm_tendsto` (the log of GM/q converges in law to the stated limit), `ntru_limit_one`, `ntru_limit_zero` and the equivalence with c < c* (`ntru_limit_iff`), with the instance `ntru_limit_one_instance` and the failure on the wrong side of the threshold (`ntru_limit_wrong_side`). The numerical Corollary 2 and the script are not formalized. That `GammaLogMoments` holds is the classical computation of ψ(2) = 1 − γ and ψ′(2) = π²/6 − 1 and is not machine-checked here.
+ The Lean statement covers the probability bound of Theorem 1 (`NtruMain`) and, in `NtruLimits`, the limit statements for sequences of Gaussian key models: `ntru_log_gm_tendsto` (the log of GM/q converges in law to the stated limit), `ntru_limit_one`, `ntru_limit_zero` and the equivalence with c < c* (`ntru_limit_iff`), with the instance `ntru_limit_one_instance` and the failure on the wrong side of the threshold (`ntru_limit_wrong_side`). The numerical Corollary 2 and the script are not formalized. `GammaLogMoments` (ψ(2) = 1 − γ and ψ′(2) = π²/6 − 1) is a theorem, `GammaLogMoments_proved`. The limit statements of `NtruLimits` still take it as the argument `hΓ`; applying them to `GammaLogMoments_proved` gives them with no hypothesis.
 
 Module `U06T1_Limit`: the threshold constant c* = √(2 e^{γ−1}) of Theorem 1 as a standalone definition with its algebraic characterisation.
 
