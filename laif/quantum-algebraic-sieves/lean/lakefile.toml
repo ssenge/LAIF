@@ -383,3 +383,33 @@ name = "U01Q3Axioms"
 
 [[lean_lib]]
 name = "U01Q3_Main"
+
+[[lean_lib]]
+name = "U01ZAAxioms"
+
+[[lean_lib]]
+name = "U01ZA_Main"
+
+[[lean_lib]]
+name = "U01ZA_Sieve"
+
+[[lean_lib]]
+name = "U01ZBAxioms"
+
+[[lean_lib]]
+name = "U01ZB_Grover"
+
+[[lean_lib]]
+name = "U01ZB_KPath"
+
+[[lean_lib]]
+name = "U01ZB_Main"
+
+[[lean_lib]]
+name = "U01ZB_Rand"
+
+[[lean_lib]]
+name = "U01ZCAxioms"
+
+[[lean_lib]]
+name = "U01ZC_Amplify"
