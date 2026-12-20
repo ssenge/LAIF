@@ -20,3 +20,4 @@ import LegH
 #print axioms LegH.npairs_le
 #print axioms LegH.cost_assembleProg
 #print axioms LegH.cost_rowsProg
+#print axioms LegH.quadTest_correct

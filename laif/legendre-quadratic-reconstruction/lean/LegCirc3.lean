@@ -511,6 +511,8 @@ end Content
 #print axioms circuit_peak
 #print axioms dirGate_nrm
 #print axioms fourierGateN_nrm
+#print axioms oracleFlagGateG_nrm
+#print axioms fcoef_eq
 #print axioms fourier_orthN
 #print axioms circuit_content
 #print axioms fourierGateN_fails_without_primitive

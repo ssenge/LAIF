@@ -342,6 +342,7 @@ theorem restricted_singular_instance :
 end Content
 
 #print axioms embed_injective
+#print axioms hEmbed_injective
 #print axioms mem_range_embed
 #print axioms push_nrm
 #print axioms pushS_nrm

@@ -1024,6 +1024,7 @@ theorem theorem2_cost_side_hyps (C1 : ℝ) (p : ℕ) (hp : 17 ≤ p) :
 #print axioms reflect_eq_shift
 #print axioms agree_card_le
 #print axioms injective_offsets
+#print axioms roundSuccess_ge
 #print axioms label_marginal
 #print axioms qubitState_eq
 #print axioms process_success_eq
