@@ -61,3 +61,12 @@ name = "U13Y_Faithful"
 
 [[lean_lib]]
 name = "U13Y_Axioms"
+
+[[lean_lib]]
+name = "U13M1Axioms"
+
+[[lean_lib]]
+name = "U13M1_Main"
+
+[[lean_lib]]
+name = "U13M1_Pow2"
