@@ -89,3 +89,27 @@ name = "U06Z_Second"
 
 [[lean_lib]]
 name = "U06Z_Trigamma"
+
+[[lean_lib]]
+name = "U06M1Axioms"
+
+[[lean_lib]]
+name = "U06M1_Gamma"
+
+[[lean_lib]]
+name = "U06M1_Main"
+
+[[lean_lib]]
+name = "U06M1_Numerics"
+
+[[lean_lib]]
+name = "U06M2Axioms"
+
+[[lean_lib]]
+name = "U06M2AxiomsT1"
+
+[[lean_lib]]
+name = "U06M2_Limits"
+
+[[lean_lib]]
+name = "U06M2_T1"
