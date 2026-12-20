@@ -15,16 +15,21 @@ namespace U04T1
 open Circ
 
 /-- Circuits for multiplication of two `x`-bit integers with `O(x log x)` gates
-(Harvey and van der Hoeven, Integer multiplication in time O(n log n), Theorem 1.1, in circuit
-form). The product has `2x` bits. -/
+(Harvey and van der Hoeven, Integer multiplication in time O(n log n), Theorem 1.1). Circuit size
+is taken equal to the multitape Turing machine time `O(x log x)`, the convention of the circuit
+compilation in Lemmas 4.1 and 4.2 of the cited reference; this convention is part of the
+hypothesis, and a general conversion of a multitape machine to circuits costs one more
+logarithmic factor. The product has `2x` bits. -/
 def MulCircuitCited : Prop :=
   ∃ c : ℝ, 0 ≤ c ∧ ∀ x : ℕ, 2 ≤ x → ∃ C : Circ (x + x) (x + x),
     (C.size : ℝ) ≤ c * x * Real.logb 2 x ∧
     ∀ a b : Fin x → Bool, bitsToNat (C.eval (Fin.append a b)) = bitsToNat a * bitsToNat b
 
 /-- Circuits for division with remainder of an `x`-bit integer by a positive `x`-bit integer with
-`O(x log x)` gates (Newton division on top of fast multiplication, as used in the same
-reference). -/
+`O(x log x)` gates (Newton division on top of fast multiplication). As for multiplication,
+circuit size is taken equal to the Turing machine time `O(x log x)`, the convention of Lemmas 4.1
+and 4.2 of the cited reference; this convention is part of the hypothesis, and a general
+conversion of a multitape machine to circuits costs one more logarithmic factor. -/
 def ModCircuitCited : Prop :=
   ∃ c : ℝ, 0 ≤ c ∧ ∀ x : ℕ, 2 ≤ x → ∃ C : Circ (x + x) x,
     (C.size : ℝ) ≤ c * x * Real.logb 2 x ∧
