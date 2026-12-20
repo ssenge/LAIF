@@ -20,7 +20,7 @@ concrete `ℤ` instance of `U11N18_NonVac` (`U11N15.latZ`, `U11N18.familyZ16`,
 * `nonvac_smooth_bridge`: instantiates `smooth_of_smoothAt` and `smoothAt_of_smooth` on `bZ16`.
 
 The examples at `N = 2` are components (single fields and earlier structures); none of them is an
-instance of `U11N25.ClosedSolverInst2`, and `SolverAdv` requires `N_slot ≥ 3`.
+instance of `U11N25.ClosedSolverInst2`, and for one sample (`m_exp = 1`) `SolverAdv` requires `N_slot ≥ 3`.
 
 Also proves four explicit failing cases demonstrating that the hypotheses cannot be dropped:
 * `failing_prop209c_shifted_lnF0`: shifting `lnF0` violates both `ExpProp209cEnd` and
@@ -399,7 +399,7 @@ and the scaled integer lattice `bZ16 = (1 / 8) ℤ^16`. -/
 def dataZ16 (u0 : U11G.VS 16) : Data 16 2 where
   E := U11N18.exExpOffset u0
   D := fun _ => slotDataZ16
-  hD_ip := fun _ _ => rfl
+  hD_ip := fun _ _ _ => rfl
   bX := bZ16
   hbX := bZ16_li
   Pair := Unit

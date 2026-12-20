@@ -11,7 +11,7 @@ Assembles the results of `U11N22_SmoothSub`, `U11N22_IpCompat`, and `U11N22_NonV
 
 * `smoothSub_of_solverExp`: proves `U11N19.SmoothSubStmt S m_exp ε_smooth` from
   `SampleCountEq S m_exp` and `SmoothWindowAt S ε_smooth`, discharging `‖S.E.Jμ μ‖ ≤ √2`
-  unconditionally from `S.slotData`, `S.hslotData_ip`, and `S.hslotData_m_le`, and scaling
+  on `[0, hh N]` from `S.slotData`, `S.hslotData_ip`, and `S.hslotData_m_le`, and scaling
   smoothness from `S.σ_lo / 2` to `S.E.σ0 / 2` via `smoothAt_mono`;
 * `smoothSub_of_fact23e`: combines `U11N12.Fact23e` and `Lemma32c` with `BasisSmoothWindow` to
   yield both an accurate discrete Gaussian sampler (`U11M3.Accurate`) and `U11N19.SmoothSubStmt`;
@@ -44,7 +44,7 @@ open scoped ENNReal RealInnerProductSpace
 namespace U11N22
 
 /-- Proves `U11N19.SmoothSubStmt S m_exp ε_smooth` from `SampleCountEq S m_exp` and
-`SmoothWindowAt S ε_smooth`, with `‖S.E.Jμ μ‖ ≤ √2` proved unconditionally from `S.slotData`. -/
+`SmoothWindowAt S ε_smooth`, with `‖S.E.Jμ μ‖ ≤ √2` proved on `[0, hh N]` from `S.slotData`. -/
 theorem smoothSub_of_solverExp {n N : ℕ} (S : U11N19.SolverExp n N)
     {m_exp : ℕ} {ε_smooth : ℝ}
     (hm : SampleCountEq S m_exp) (hsw : SmoothWindowAt S ε_smooth) :

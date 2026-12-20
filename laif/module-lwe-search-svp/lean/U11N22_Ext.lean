@@ -13,7 +13,7 @@ of [1, Sections 20 to 21] carries by construction:
 * the sample count equation `E.m = m_exp`;
 * a basis `bX` of the smoothing sublattice `X_smooth` with orthogonalized norms at most `B1` and
   `√(ln(2.001 / ε) / π) * B1 ≤ σ_lo / 2` (the width window of the discrete Gaussian sampler);
-* the slot adjoint alignment `T_μ e = P_i ū_μ` for every `μ`;
+* the slot adjoint alignment `T_μ e = P_i ū_μ` for every `μ ∈ [0, hh N]`;
 * a noise generator `eCoord` with zero first block whose rotation orbit contains every noise vector
   `(0, r)`, with `E_i` the orthogonal projection onto the `P`-image of that orbit.
 
@@ -60,7 +60,7 @@ structure SolverExp2 (n N : ℕ) extends U11N19.SolverExp n N where
   hX_smooth_basis : X_smooth = Submodule.span ℤ (Set.range bX)
   hbX_gs : ∀ i : Fin rX, ‖InnerProductSpace.gramSchmidt ℝ bX i‖ ≤ B1
   hbX_window : Real.sqrt (Real.log (2.001 / ε_smooth) / Real.pi) * B1 ≤ σ_lo / 2
-  halign : ∀ μ : ℝ, (slotData μ).T E.e = E.Pi (E.ubar μ)
+  halign : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), (slotData μ).T E.e = E.Pi (E.ubar μ)
   eCoord : U11G.ES n N
   heCoord : (WithLp.ofLp eCoord).1 = 0
   hnoiseGen : ∀ r : U11G.RN N, U11M6.toES n N (0, r) ∈ U11V2.coordPart E.R eCoord
@@ -273,7 +273,7 @@ theorem kg_of_ext {n N : ℕ} (S : SolverExp2 n N) : U11N11.I_KG S.E :=
 /-! ## Non-vacuity on the `ℤ` instance with `N = 2` -/
 
 lemma exSolverExp_zero_align : SlotAdjointAlign (U11N19.exSolverExp 0) := by
-  intro μ
+  intro μ _
   change (0 : U11G.VS 16) = ContinuousLinearMap.id ℝ (U11G.VS 16)
     (U11M6.ubarOf (ContinuousLinearMap.id ℝ (U11G.VS 16)) 0 μ)
   simp [U11M6.ubarOf]

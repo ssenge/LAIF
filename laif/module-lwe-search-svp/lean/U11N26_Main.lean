@@ -15,7 +15,7 @@ import U11N25_Main
   consequence `nonvac3_of_geomBuilder3`.
 
 An explicit instance of `ClosedSolverInst2` is not constructed; the experiment examples with
-`N_slot = 2` are components, and `SolverAdv` requires `N_slot ≥ 3`.
+`N_slot = 2` are components, and for one sample (`m_exp = 1`) `SolverAdv` requires `N_slot ≥ 3`.
 -/
 
 noncomputable section

@@ -948,3 +948,6 @@ name = "U11N26Axioms"
 
 [[lean_lib]]
 name = "U11N26_Main"
+
+[[lean_lib]]
+name = "U11N19Axioms"

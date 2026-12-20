@@ -394,7 +394,7 @@ theorem isProbabilityMeasure_noiseLaw_inv {n N : ℕ} {S : Type*} [MeasurableSpa
 Asserts:
 * `E`: the underlying slot experiment in dimension `(n, N)`;
 * `D`, `hD_ip`: a slot datum `D μ : U11H3.SlotData n N` whose inner-product map equals
-  `E.ipm (E.ubar μ)`, so that `D μ` has the same embedding norm as `E.Jμ μ`;
+  `E.ipm (E.ubar μ)` for `μ ∈ [0, hh N]`, so that `D μ` has the same embedding norm as `E.Jμ μ`;
 * `bX`, `hbX`: a linearly independent basis `bX : Fin n → ℝ^n` of the kernel lattice;
 * `Pair`, `ν`, `pa`, `bt`, `χ`: a measurable pair space with base measure `ν`, measurable coset
   and noise projections `(pa, bt)`, and positive noise widths `χ μ j > 0` for `μ ∈ [0, hh N]`;
@@ -409,7 +409,7 @@ Asserts:
 structure Data (n N : ℕ) where
   E : U11M6.Exp n N
   D : ℝ → U11H3.SlotData n N
-  hD_ip : ∀ μ (p : U11G.VS n), (D μ).ip p = E.ipm (E.ubar μ) p
+  hD_ip : ∀ μ ∈ Icc 0 (U11G.hh N), ∀ (p : U11G.VS n), (D μ).ip p = E.ipm (E.ubar μ) p
   bX : Fin n → U11H3.Vn n
   hbX : LinearIndependent ℝ bX
   Pair : Type
@@ -465,7 +465,7 @@ def h3Pt {μ l cb ε' s : ℝ} (hμ : μ ∈ Icc 0 (U11G.hh N)) (hl : 0 ≤ l)
   hb := S.hbX
   cb := cb
   hc := hcb
-  hJ := norm_J_le_of_ip S.E (S.D μ) μ cb (S.hD_ip μ) hJ
+  hJ := norm_J_le_of_ip S.E (S.D μ) μ cb (S.hD_ip μ hμ) hJ
   ε' := ε'
   hε := hε0
   hε3 := hε3
@@ -515,7 +515,7 @@ end Data
 def Data.ofSolver {n N : ℕ} (S : U11N19.SolverExp n N) : Data n N where
   E := S.E
   D := S.slotData
-  hD_ip := S.hslotData_ip
+  hD_ip := fun μ hμ => S.hslotData_ip μ hμ
   bX := S.b_X
   hbX := S.hb_X
   Pair := S.SampleSp
@@ -526,17 +526,17 @@ def Data.ofSolver {n N : ℕ} (S : U11N19.SolverExp n N) : Data n N where
   hpa := S.hpa_meas
   hbt := S.hbt_meas
   χ := S.χ
-  hχ := fun μ _ j => S.hχ_pos μ j
+  hχ := fun μ hμ j => S.hχ_pos μ hμ j
   φ := S.φ_test
   hφ := S.hφ_meas
   hφ0 := fun x => by linarith [(S.hφ_bd x).1]
   hφ1 := fun x => (S.hφ_bd x).2
   K := S.K_exp
   K0 := S.K_noise
-  hP := fun μ _ l _ => S.hP_exp μ l
-  hP0 := fun μ _ => S.hP_noise μ
-  hF_eq := fun μ _ l _ => S.hFLam_acc μ l
-  hF0_eq := fun μ _ => (S.hlnF0_eq μ).trans (congrArg Real.log (S.hF0_acc μ))
+  hP := fun μ hμ l _ => S.hP_exp μ hμ l
+  hP0 := fun μ hμ => S.hP_noise μ hμ
+  hF_eq := fun μ hμ l _ => S.hFLam_acc μ hμ l
+  hF0_eq := fun μ hμ => (S.hlnF0_eq μ hμ).trans (congrArg Real.log (S.hF0_acc μ hμ))
 
 end U11N21
 

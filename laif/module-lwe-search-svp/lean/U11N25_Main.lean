@@ -28,8 +28,8 @@ are derived:
 `1 - ε1` and the output factor is at most the stated bound. The reduction predicate quantifies over
 all instances. The existence of an instance with the explicit parameter choices of `U11N24` enters
 only the existence statement `thm5a_final_nonvac` (through `GeomBuilder2`). No `ClosedSolverInst2` is
-constructed: the experiment examples with `N_slot = 2` are components, and `SolverAdv` requires
-`N_slot ≥ 3`.
+constructed: the experiment examples with `N_slot = 2` are components, and for one sample
+(`m_exp = 1`) `SolverAdv` requires `N_slot ≥ 3`.
 
 ## Remaining named hypotheses
 

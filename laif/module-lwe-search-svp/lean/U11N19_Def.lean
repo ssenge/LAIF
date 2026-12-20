@@ -26,8 +26,8 @@ reduction ([1, Sections 20 to 21]):
   `thm5a_solver_of_facts`: Theorem 5(a) for solver-backed concrete decoder-branch instances;
 * Examples on the `ℤ` lattice (`U11N18.familyZ16`) and `U11N18.exExpOffset`, together
   with failing cases for `GapStmt` and `IpCompatStmt`. The examples at `N = 2` are components: the
-  experiment `exSolverExp` has constant acceptance and does not satisfy `SolverAdv`, which requires
-  `N_slot ≥ 3`.
+  experiment `exSolverExp` has constant acceptance and does not satisfy `SolverAdv`, which for one sample
+  (`m_exp = 1`) requires `N_slot ≥ 3`.
 -/
 
 noncomputable section
@@ -93,7 +93,14 @@ specifies the `U11H3.SlotData`, the `U11H3.expLaw` and `U11H3.noiseLaw` probabil
 the definitional equations linking `E.ipm`, `E.b`, `E.Φ0`, `E.lnF0`, `U11N18.FLam`, and `a_T` to
 the solver test `φ_test`; the fourth group (`σ_lo`, `σ_hi`, `sampErr`, `X_smooth`, `hσ_range`,
 `hX_smooth_le`, `hspanX_eq`) records the discrete Gaussian sampler accuracy window containing
-`E.σ0` and the smoothing-filtration sublattice `X_smooth ≤ E.X` spanning `E.spanX`. -/
+`E.σ0` and the smoothing-filtration sublattice `X_smooth ≤ E.X` spanning `E.spanX`.
+
+Window convention: every field that quantifies over the segment parameter `μ : ℝ` (`hχ_pos`,
+`hχ_active`, `hslotData_ip`, `hslotData_m_le`, `hlnF0_eq`, `hP_exp`, `hP_noise`, `hFLam_acc`,
+`hF0_acc`) holds only for `μ ∈ [0, hh N]`, the segment of the slot model; `hχ_zero` is the single
+value `μ = 0`. Outside this window `slotData μ`, `χ μ`, and the laws are unconstrained. In
+particular the bound `(slotData μ).m j ≤ 1` and the alignment `T_μ e = Π ū_μ`, where
+`Π ū_μ = e^{-μ} Π u0`, are required only on the segment, so `Π u0 ≠ 0` is allowed. -/
 structure SolverExp (n N : ℕ) where
   E : U11M6.Exp n N
   slotOffset : U11G.VS n
@@ -106,15 +113,18 @@ structure SolverExp (n N : ℕ) where
   hδ1 : δ ≤ 1
   activeCoord : Fin N
   χ : ℝ → Fin N → ℝ
-  hχ_pos : ∀ μ j, 0 < χ μ j
+  hχ_pos : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), ∀ j, 0 < χ μ j
   hχ_zero : ∀ j, χ 0 j = α / Real.sqrt 2
-  hχ_active : ∀ μ, χ μ activeCoord = Real.exp μ * (α / Real.sqrt 2)
+  hχ_active : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N),
+    χ μ activeCoord = Real.exp μ * (α / Real.sqrt 2)
   a_T : (Fin N → ℝ) → ℝ
   ha_T_bd : ∀ r, 0 ≤ a_T r ∧ a_T r ≤ 1
   slotData : ℝ → U11H3.SlotData n N
-  hslotData_ip : ∀ μ (p : U11G.VS n), (slotData μ).ip p = E.ipm (E.ubar μ) p
-  hslotData_m_le : ∀ μ j, (slotData μ).m j ≤ 1
-  hlnF0_eq : ∀ μ, E.lnF0 μ = Real.log ((1 + a_T ((slotData μ).rate (χ μ))) / 2)
+  hslotData_ip : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), ∀ (p : U11G.VS n),
+    (slotData μ).ip p = E.ipm (E.ubar μ) p
+  hslotData_m_le : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), ∀ j, (slotData μ).m j ≤ 1
+  hlnF0_eq : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N),
+    E.lnF0 μ = Real.log ((1 + a_T ((slotData μ).rate (χ μ))) / 2)
   SampleSp : Type
   [measSampleSp : MeasurableSpace SampleSp]
   ν_samp : Measure SampleSp
@@ -129,9 +139,9 @@ structure SolverExp (n N : ℕ) where
   hb_eq : ∀ i, E.b i = q_scale⁻¹ • b_X i
   K_exp : ℝ → ℝ → ℝ≥0∞
   K_noise : ℝ → ℝ≥0∞
-  hP_exp : ∀ μ l, IsProbabilityMeasure
+  hP_exp : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), ∀ l, IsProbabilityMeasure
     (U11H3.expLaw ν_samp (K_exp μ l) (slotData μ) (Real.exp l * E.σ0) (χ μ) b_X pa bt)
-  hP_noise : ∀ μ, IsProbabilityMeasure
+  hP_noise : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), IsProbabilityMeasure
     (U11H3.noiseLaw ν_samp (K_noise μ) (slotData μ) (χ μ) bt)
   toSample : U11G.VS n × U11G.RN N → SampleSp
   φ_test : (Fin E.m → SampleSp) → ℝ
@@ -139,10 +149,10 @@ structure SolverExp (n N : ℕ) where
   hφ_bd : ∀ x, 1 / 2 ≤ φ_test x ∧ φ_test x ≤ 1
   hΦ0_eq : ∀ y : Fin E.m → U11G.VS n × U11G.RN N,
     E.Φ0 y = φ_test (fun i => toSample (y i))
-  hFLam_acc : ∀ μ l, U11N18.FLam E μ l =
+  hFLam_acc : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), ∀ l, U11N18.FLam E μ l =
     U11H3.accProb
       (U11H3.expLaw ν_samp (K_exp μ l) (slotData μ) (Real.exp l * E.σ0) (χ μ) b_X pa bt) φ_test
-  hF0_acc : ∀ μ, (1 + a_T ((slotData μ).rate (χ μ))) / 2 =
+  hF0_acc : ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), (1 + a_T ((slotData μ).rate (χ μ))) / 2 =
     U11H3.accProb (U11H3.noiseLaw ν_samp (K_noise μ) (slotData μ) (χ μ) bt) φ_test
   σ_lo : ℝ
   σ_hi : ℝ
@@ -155,6 +165,15 @@ structure SolverExp (n N : ℕ) where
   hspanX_eq : E.spanX = Submodule.span ℝ (X_smooth : Set (U11G.VS n))
 
 attribute [instance] SolverExp.measSampleSp
+
+/-- The left endpoint `0` lies in the experiment window `[0, hh N]` when `0 ≤ hh N`. -/
+theorem mem_win_zero {N : ℕ} (h : 0 ≤ U11G.hh N) : (0 : ℝ) ∈ Set.Icc (0 : ℝ) (U11G.hh N) :=
+  ⟨le_rfl, h⟩
+
+/-- The right endpoint `hh N` lies in the experiment window `[0, hh N]` when `0 ≤ hh N`. -/
+theorem mem_win_hh {N : ℕ} (h : 0 ≤ U11G.hh N) :
+    U11G.hh N ∈ Set.Icc (0 : ℝ) (U11G.hh N) :=
+  ⟨h, le_rfl⟩
 
 /-- Solver distinguishing advantage (Lemma 2(a) and 2(b)) for the pure-noise acceptance function
 `S.a_T`: acceptance is at least `0.9 δ` on `[α / √2, α]^N` and at most `δ / 10` whenever some slot
@@ -625,17 +644,17 @@ def exSolverExp (u0 : U11G.VS 16) : SolverExp 16 2 where
   hδ1 := by norm_num
   activeCoord := 0
   χ := exChi
-  hχ_pos := exChi_pos
+  hχ_pos := fun μ _ => exChi_pos μ
   hχ_zero := fun j => by
     unfold exChi
     split_ifs <;> simp [Real.exp_zero]
-  hχ_active := fun μ => by simp [exChi]
+  hχ_active := fun μ _ => by simp [exChi]
   a_T := fun _ => 1
   ha_T_bd := fun _ => ⟨zero_le_one, le_rfl⟩
   slotData := fun _ => zeroSlotData 16 2
-  hslotData_ip := fun _ _ => rfl
-  hslotData_m_le := fun _ _ => zero_le_one
-  hlnF0_eq := fun _ => by
+  hslotData_ip := fun _ _ _ => rfl
+  hslotData_m_le := fun _ _ _ => zero_le_one
+  hlnF0_eq := fun _ _ => by
     change (0 : ℝ) = Real.log ((1 + 1) / 2)
     rw [show ((1 + 1 : ℝ) / 2) = 1 by norm_num, Real.log_one]
   SampleSp := Unit
@@ -654,13 +673,13 @@ def exSolverExp (u0 : U11G.VS 16) : SolverExp 16 2 where
     (U11H3.expDens (zeroSlotData 16 2) (Real.exp l * (U11N18.exExpOffset u0).σ0)
       (exChi μ) U11M6.exExp.b 0 0)⁻¹
   K_noise := fun μ => (U11H3.noiseDens (zeroSlotData 16 2) (exChi μ) 0)⁻¹
-  hP_exp := fun μ l =>
+  hP_exp := fun μ _ l =>
     isProbabilityMeasure_dirac_withDensity
       (expDens_zero_ne_zero (mul_pos (Real.exp_pos l) (U11N18.exExpOffset u0).hσ0)
         (exChi μ) U11M6.exExp.b)
       (expDens_zero_ne_top (mul_pos (Real.exp_pos l) (U11N18.exExpOffset u0).hσ0)
         (exChi_pos μ) U11M6.exExp.hb)
-  hP_noise := fun μ =>
+  hP_noise := fun μ _ =>
     isProbabilityMeasure_dirac_withDensity
       (noiseDens_zero_ne_zero (n := 16) (exChi μ))
       (noiseDens_zero_ne_top (n := 16) (exChi_pos μ))
@@ -669,7 +688,7 @@ def exSolverExp (u0 : U11G.VS 16) : SolverExp 16 2 where
   hφ_meas := measurable_const
   hφ_bd := fun _ => ⟨by norm_num, le_rfl⟩
   hΦ0_eq := fun _ => rfl
-  hFLam_acc := fun μ l => by
+  hFLam_acc := fun μ _ l => by
     have : IsProbabilityMeasure (U11H3.expLaw (Measure.dirac ())
         (U11H3.expDens (zeroSlotData 16 2) (Real.exp l * (U11N18.exExpOffset u0).σ0)
           (exChi μ) U11M6.exExp.b 0 0)⁻¹
@@ -685,7 +704,7 @@ def exSolverExp (u0 : U11G.VS 16) : SolverExp 16 2 where
     have h1 : ∀ y, (U11N18.exExpOffset u0).Φ0 y = 1 := fun _ => rfl
     simp_rw [h1, one_mul]
     exact div_self (U11N18.FdenLam_pos (U11N18.exExpOffset u0) μ l).ne'
-  hF0_acc := fun μ => by
+  hF0_acc := fun μ _ => by
     have : IsProbabilityMeasure (U11H3.noiseLaw (Measure.dirac ())
         (U11H3.noiseDens (zeroSlotData 16 2) (exChi μ) 0)⁻¹
         (zeroSlotData 16 2) (exChi μ) (fun _ => 0)) :=

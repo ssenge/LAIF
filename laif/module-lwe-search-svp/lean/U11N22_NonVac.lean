@@ -67,7 +67,7 @@ lemma exSolverExp_smoothWindow (u0 : U11G.VS 16) :
 theorem nonvac_smoothSub_Z
     (h23e : U11N12.Fact23e) (h32c : Lemma32c)
     (r : ℝ) (samp : U11M3.Sampler U11N15.latZ) (i : ℕ) (j : Fin 1) (u : Fin 1 → U11G.VS 16) :
-    (∀ μ : ℝ, ‖(U11N19.SF_Z16 r samp i j u).E.Jμ μ‖ ≤ Real.sqrt 2) ∧
+    (∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh 2), ‖(U11N19.SF_Z16 r samp i j u).E.Jμ μ‖ ≤ Real.sqrt 2) ∧
     U11N19.SmoothSubStmt (U11N19.SF_Z16 r samp i j u) 1 U11N18.epsSmNV ∧
     (∃ samp' : U11M3.Sampler U11N15.latZ, ∀ N_calls : ℕ,
       U11M3.Accurate U11N15.latZ samp'
@@ -78,7 +78,7 @@ theorem nonvac_smoothSub_Z
   have h1 := accurate_and_smoothSub_of_fact23e h23e h32c U11N15.latZ
     (U11N19.SF_Z16 r samp i j u) hε0 hε12 latZ_gs_le_one rfl
     (exSolverExp_basisSmoothWindow (u j))
-  exact ⟨Jμ_norm_le_sqrt_two (U11N19.SF_Z16 r samp i j u),
+  exact ⟨Jμ_norm_le_on_Icc (U11N19.SF_Z16 r samp i j u),
     smoothSubStmt_of_smoothWindow (U11N19.SF_Z16 r samp i j u) rfl
       (exSolverExp_smoothWindow (u j)),
     h1.1⟩
@@ -91,7 +91,7 @@ theorem nonvac_ipCompat_Z
     U11N19.IpCompatStmt (U11N19.SF_Z16 r samp i j 0) ∧
     U11N11.I_KG (U11N19.SF_Z16 r samp i j 0).E := by
   have halign : SlotAdjointAlign (U11N19.SF_Z16 r samp i j 0) := by
-    intro μ
+    intro μ _
     change (0 : U11G.VS 16) = ContinuousLinearMap.id ℝ (U11G.VS 16)
       (U11M6.ubarOf (ContinuousLinearMap.id ℝ (U11G.VS 16)) 0 μ)
     simp [U11M6.ubarOf]
@@ -187,7 +187,7 @@ def exSolverExpUnsmooth : U11N19.SolverExp 16 2 :=
   { U11N19.exSolverExp 0 with
     E := exExpUnsmooth
     hu0_slot := (U11N19.exSolverExp 0).hu0_slot
-    hslotData_ip := fun _ _ => rfl
+    hslotData_ip := fun _ _ _ => rfl
     hlnF0_eq := (U11N19.exSolverExp 0).hlnF0_eq
     hb_eq := (U11N19.exSolverExp 0).hb_eq
     hP_exp := (U11N19.exSolverExp 0).hP_exp
@@ -196,8 +196,8 @@ def exSolverExpUnsmooth : U11N19.SolverExp 16 2 :=
     hφ_meas := (U11N19.exSolverExp 0).hφ_meas
     hφ_bd := (U11N19.exSolverExp 0).hφ_bd
     hΦ0_eq := fun _ => rfl
-    hFLam_acc := fun μ l => by
-      have hacc := (U11N19.exSolverExp 0).hFLam_acc μ l
+    hFLam_acc := fun μ hμ l => by
+      have hacc := (U11N19.exSolverExp 0).hFLam_acc μ hμ l
       have h1 : U11N18.FLam exExpUnsmooth μ l = 1 := by
         unfold U11N18.FLam U11N18.FnumLam U11N18.FdenLam
         have hΦ : ∀ y, exExpUnsmooth.Φ0 y = 1 := fun _ => rfl
@@ -342,7 +342,7 @@ theorem failing_ipCompat_nonzero_offset :
     ¬ U11N19.IpCompatStmt (U11N19.exSolverExp e0_16) := by
   constructor
   · intro halign
-    have h0 := halign 0
+    have h0 := halign 0 (U11N19.mem_win_zero (N := 2) (hh_pos_of_pos (N := 2) (by norm_num)).le)
     change (0 : U11G.VS 16) = ContinuousLinearMap.id ℝ (U11G.VS 16)
       (U11M6.ubarOf (ContinuousLinearMap.id ℝ (U11G.VS 16)) e0_16 0) at h0
     simp only [U11M6.ubarOf, neg_zero, Real.exp_zero, sub_self, zero_smul, sub_zero,

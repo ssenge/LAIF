@@ -19,7 +19,7 @@ Instantiates the Algorithm 21.11 constructions of `U11N23_Enc`, `U11N23_Rej`, `U
   with acceptance probability `1 / 2`.
 
 The examples at `N = 2` are components (single fields and earlier structures); none of them is an
-instance of `U11N25.ClosedSolverInst2`, and `SolverAdv` requires `N_slot ≥ 3`.
+instance of `U11N25.ClosedSolverInst2`, and for one sample (`m_exp = 1`) `SolverAdv` requires `N_slot ≥ 3`.
 
 Also proves five explicit failing cases showing that none of the validity conditions can be
 dropped:

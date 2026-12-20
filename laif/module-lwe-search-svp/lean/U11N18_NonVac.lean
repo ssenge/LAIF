@@ -15,7 +15,7 @@ Instantiates the experiment-backed constructions of `U11N18_LamPath`, `U11N18_Ne
   with `prop209a_of_exp`.
 
 The examples at `N = 2` are components (single fields and earlier structures); none of them is an
-instance of `U11N25.ClosedSolverInst2`, and `SolverAdv` requires `N_slot ≥ 3`.
+instance of `U11N25.ClosedSolverInst2`, and for one sample (`m_exp = 1`) `SolverAdv` requires `N_slot ≥ 3`.
 
 Also proves four explicit failing cases demonstrating that none of the remaining named hypotheses
 (`ExpGap`, `ExpProp209cEnd`, `ExpSmoothSub`, `NearMoMValid`) can be dropped:

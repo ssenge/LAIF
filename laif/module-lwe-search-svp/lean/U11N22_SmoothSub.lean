@@ -5,8 +5,8 @@ import U11AD_Lattice
 /-!
 # Operator norm of `J_μ`, smoothness monotonicity, and `SmoothSubStmt`
 
-Proves the unconditional operator-norm bound `‖S.E.Jμ μ‖ ≤ √2` for every `S : U11N19.SolverExp n N`
-from `S.slotData`, `S.hslotData_ip`, and `S.hslotData_m_le`, together with monotonicity of
+Proves the operator-norm bound `‖S.E.Jμ μ‖ ≤ √2` on the slot segment `μ ∈ [0, hh N]` for every
+`S : U11N19.SolverExp n N` from `S.slotData`, `S.hslotData_ip`, and `S.hslotData_m_le`, together with monotonicity of
 `U11H2.SmoothAt` in the scale parameter, the dual-mass criterion (Lemma 3.2(e)), and reductions of
 `U11N19.SmoothSubStmt` to smoothness of `S.X_smooth` at the lower sampler width `S.σ_lo / 2` or
 to a basis bound via Lemma 3.2(c) and Fact 2.3(e).
@@ -74,14 +74,15 @@ theorem slotData_ip_norm_le {n N : ℕ} (D : U11H3.SlotData n N)
   · have hpos : 0 < ‖D.ip w‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)
     nlinarith
 
-/-- Unconditional operator-norm bound on `S.E.Jμ μ` for every `S : U11N19.SolverExp n N` and every
-real `μ`: `‖S.E.Jμ μ‖ ≤ √2`. -/
-theorem Jμ_norm_le_sqrt_two {n N : ℕ} (S : U11N19.SolverExp n N) (μ : ℝ) :
+/-- Operator-norm bound on `S.E.Jμ μ` for every `S : U11N19.SolverExp n N` and every `μ` in the
+slot segment `[0, hh N]`: `‖S.E.Jμ μ‖ ≤ √2`. -/
+theorem Jμ_norm_le_sqrt_two {n N : ℕ} (S : U11N19.SolverExp n N) (μ : ℝ)
+    (hμ : μ ∈ Set.Icc (0 : ℝ) (U11G.hh N)) :
     ‖S.E.Jμ μ‖ ≤ Real.sqrt 2 := by
   refine ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg 2) fun w => ?_
   have hip : ‖S.E.ipm (S.E.ubar μ) w‖ ≤ ‖w‖ := by
-    rw [← S.hslotData_ip μ w]
-    exact slotData_ip_norm_le (S.slotData μ) (S.hslotData_m_le μ) w
+    rw [← S.hslotData_ip μ hμ w]
+    exact slotData_ip_norm_le (S.slotData μ) (S.hslotData_m_le μ hμ) w
   have hsq : ‖S.E.Jμ μ w‖ ^ 2 ≤ (Real.sqrt 2 * ‖w‖) ^ 2 := by
     have hJ : ‖S.E.Jμ μ w‖ ^ 2 = ‖w‖ ^ 2 + ‖S.E.ipm (S.E.ubar μ) w‖ ^ 2 := by
       change ‖U11M6.toES n N (w, -(S.E.ipm (S.E.ubar μ) w))‖ ^ 2 = _
@@ -94,8 +95,8 @@ theorem Jμ_norm_le_sqrt_two {n N : ℕ} (S : U11N19.SolverExp n N) (μ : ℝ) :
 
 /-- Restriction of `Jμ_norm_le_sqrt_two` to the slot segment `[0, hh N]`. -/
 theorem Jμ_norm_le_on_Icc {n N : ℕ} (S : U11N19.SolverExp n N) :
-    ∀ μ ∈ Icc 0 (U11G.hh N), ‖S.E.Jμ μ‖ ≤ Real.sqrt 2 :=
-  fun μ _ => Jμ_norm_le_sqrt_two S μ
+    ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), ‖S.E.Jμ μ‖ ≤ Real.sqrt 2 :=
+  fun μ hμ => Jμ_norm_le_sqrt_two S μ hμ
 
 /-! ## Monotonicity and dual-mass criterion for `U11H2.SmoothAt` -/
 

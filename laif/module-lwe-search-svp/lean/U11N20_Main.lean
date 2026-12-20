@@ -40,6 +40,16 @@ theorem varpiAdv_le_gap {n N : ℕ} (S : U11N19.SolverExp n N) (hA : U11N19.Solv
   have hα := S.hα0
   have hN : (0 : ℝ) < (N : ℝ) := by exact_mod_cast Fin.pos S.activeCoord
   have hs : 0 < Real.sqrt (2 * (N : ℝ)) := Real.sqrt_pos.2 (by linarith)
+  have hN1' : 1 ≤ N := Fin.pos S.activeCoord
+  have hN1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN1'
+  have hs1 : (1 : ℝ) ≤ Real.sqrt (2 * (N : ℝ)) :=
+    calc (1 : ℝ) = Real.sqrt 1 := Real.sqrt_one.symm
+      _ ≤ Real.sqrt (2 * (N : ℝ)) := Real.sqrt_le_sqrt (by linarith)
+  have hhnn : 0 ≤ U11G.hh N := by
+    unfold U11G.hh
+    exact Real.log_nonneg (by linarith)
+  have hm0 := U11N19.mem_win_zero hhnn
+  have hmh := U11N19.mem_win_hh hhnn
   have hq0 : 0 ≤ S.α / Real.sqrt 2 := div_nonneg hα.le h2.le
   have key : S.α / Real.sqrt 2 * Real.sqrt 2 = S.α := by field_simp
   have hsq1 : ∀ x : ℝ, 0 ≤ x → x ≤ 1 →
@@ -50,7 +60,7 @@ theorem varpiAdv_le_gap {n N : ℕ} (S : U11N19.SolverExp n N) (hA : U11N19.Solv
       _ ≤ Real.sqrt (1 + x) := Real.sqrt_le_sqrt (by linarith)
   have ha0 : 0.9 * S.δ ≤ S.a_T ((S.slotData 0).rate (S.χ 0)) := by
     refine hA.1 _ fun j => ?_
-    obtain ⟨hl, hu⟩ := hsq1 _ ((S.slotData 0).hm j) (S.hslotData_m_le 0 j)
+    obtain ⟨hl, hu⟩ := hsq1 _ ((S.slotData 0).hm j) (S.hslotData_m_le 0 hm0 j)
     unfold U11H3.SlotData.rate
     rw [S.hχ_zero j]
     constructor
@@ -64,13 +74,13 @@ theorem varpiAdv_le_gap {n N : ℕ} (S : U11N19.SolverExp n N) (hA : U11N19.Solv
   have ha1 : S.a_T ((S.slotData (U11G.hh N)).rate (S.χ (U11G.hh N))) ≤ S.δ / 10 := by
     refine hA.2 _ ⟨S.activeCoord, ?_⟩
     obtain ⟨hl, _⟩ := hsq1 _ ((S.slotData (U11G.hh N)).hm S.activeCoord)
-      (S.hslotData_m_le (U11G.hh N) S.activeCoord)
+      (S.hslotData_m_le (U11G.hh N) hmh S.activeCoord)
     have h2le : Real.sqrt 2 ≤ 2 := by
       nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
     have hq : S.α / 2 ≤ S.α / Real.sqrt 2 := by
       nlinarith [mul_le_mul_of_nonneg_left h2le hq0]
     unfold U11H3.SlotData.rate
-    rw [S.hχ_active, hexp]
+    rw [S.hχ_active (U11G.hh N) hmh, hexp]
     calc S.α * Real.sqrt (2 * (N : ℝ))
         = 2 * Real.sqrt (2 * (N : ℝ)) * (S.α / 2) := by ring
       _ ≤ 2 * Real.sqrt (2 * (N : ℝ)) * (S.α / Real.sqrt 2) :=
@@ -78,8 +88,8 @@ theorem varpiAdv_le_gap {n N : ℕ} (S : U11N19.SolverExp n N) (hA : U11N19.Solv
       _ ≤ 2 * Real.sqrt (2 * (N : ℝ)) * (S.α / Real.sqrt 2) *
             Real.sqrt (1 + (S.slotData (U11G.hh N)).m S.activeCoord) :=
           le_mul_of_one_le_right (mul_nonneg (by positivity) hq0) hl
-  have e0 := S.hlnF0_eq 0
-  have e1 := S.hlnF0_eq (U11G.hh N)
+  have e0 := S.hlnF0_eq 0 hm0
+  have e1 := S.hlnF0_eq (U11G.hh N) hmh
   have hb1 := S.ha_T_bd ((S.slotData (U11G.hh N)).rate (S.χ (U11G.hh N)))
   have hδ := S.hδ0
   have l0 : Real.log ((1 + 0.9 * S.δ) / 2) ≤ S.E.lnF0 0 := by

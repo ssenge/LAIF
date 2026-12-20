@@ -191,14 +191,26 @@ Holds unconditionally for `N = 2` (`hnoise_of_N_eq_two`) and is impossible for `
 def NoiseSpanCompat {n N : ℕ} (S : U11N19.SolverExp n N) : Prop :=
   ∀ r : U11G.RN N, U11M6.toES n N (0, r) ∈ U11V2.coordPart S.E.R (U11M6.toES n N (0, S.E.e))
 
-/-- Slot adjoint alignment for `S : U11N19.SolverExp n N`: at every path parameter `μ`, the
-adjoint map `(S.slotData μ).T` sends the slot vector `S.E.e` to `S.E.Pi (S.E.ubar μ)`. -/
+/-- Slot adjoint alignment for `S : U11N19.SolverExp n N`: at every path parameter `μ` of the slot
+segment `[0, hh N]`, the adjoint map `(S.slotData μ).T` sends the slot vector `S.E.e` to
+`S.E.Pi (S.E.ubar μ)`. -/
 def SlotAdjointAlign {n N : ℕ} (S : U11N19.SolverExp n N) : Prop :=
-  ∀ μ : ℝ, (S.slotData μ).T S.E.e = S.E.Pi (S.E.ubar μ)
+  ∀ μ ∈ Set.Icc (0 : ℝ) (U11G.hh N), (S.slotData μ).T S.E.e = S.E.Pi (S.E.ubar μ)
+
+/-- The slot length `hh N` is positive for `0 < N`. -/
+theorem hh_pos_of_pos {N : ℕ} (hN : 0 < N) : 0 < U11G.hh N := by
+  unfold U11G.hh
+  apply Real.log_pos
+  have h1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
+  have hs := Real.sq_sqrt (show (0 : ℝ) ≤ 2 * (N : ℝ) by linarith)
+  have hn := Real.sqrt_nonneg (2 * (N : ℝ))
+  have h2 : (1 : ℝ) ≤ Real.sqrt (2 * (N : ℝ)) := by nlinarith
+  linarith
 
 /-- Algebraic identity expressing `(1 - e^{-μ}) ⟪E.ipm (E.Pi E.u0) w, E.e⟫` via the difference
-of the adjoints `(S.slotData 0).T E.e - (S.slotData μ).T E.e`. -/
-theorem scaled_ipm_inner_e_eq {n N : ℕ} (S : U11N19.SolverExp n N) (μ : ℝ) (w : U11G.VS n) :
+of the adjoints `(S.slotData 0).T E.e - (S.slotData μ).T E.e`, for `μ` in the slot segment. -/
+theorem scaled_ipm_inner_e_eq {n N : ℕ} (S : U11N19.SolverExp n N) (μ : ℝ)
+    (hμ : μ ∈ Set.Icc (0 : ℝ) (U11G.hh N)) (w : U11G.VS n) :
     (1 - Real.exp (-μ)) * inner ℝ (S.E.ipm (S.E.Pi S.E.u0) w) S.E.e =
       inner ℝ w ((S.slotData 0).T S.E.e - (S.slotData μ).T S.E.e) := by
   have hubar : S.E.ubar 0 - S.E.ubar μ = (1 - Real.exp (-μ)) • S.E.Pi S.E.u0 := by
@@ -208,13 +220,15 @@ theorem scaled_ipm_inner_e_eq {n N : ℕ} (S : U11N19.SolverExp n N) (μ : ℝ) 
       inner ℝ (S.E.ipm (S.E.ubar 0 - S.E.ubar μ) w) S.E.e := by
     rw [hubar, map_smul, ContinuousLinearMap.smul_apply, real_inner_smul_left]
   rw [h1, map_sub, ContinuousLinearMap.sub_apply, inner_sub_left,
-    ← S.hslotData_ip 0 w, ← S.hslotData_ip μ w,
+    ← S.hslotData_ip 0 (U11N19.mem_win_zero (hμ.1.trans hμ.2)) w, ← S.hslotData_ip μ hμ w,
     (S.slotData 0).hadj w S.E.e, (S.slotData μ).hadj w S.E.e, inner_sub_right]
 
 /-- Exact characterization of the second conjunct of `U11N19.IpCompatStmt S` at any nonzero `μ`:
 `∀ w, ⟪E.ipm (E.Pi E.u0) w, E.e⟫ = ⟪w, E.Pi E.u0⟫` holds if and only if
-`(S.slotData 0).T E.e - (S.slotData μ).T E.e = (1 - e^{-μ}) • E.Pi E.u0`. -/
-theorem ip_inner_e_iff_slotData_diff {n N : ℕ} (S : U11N19.SolverExp n N) {μ : ℝ} (hμ : μ ≠ 0) :
+`(S.slotData 0).T E.e - (S.slotData μ).T E.e = (1 - e^{-μ}) • E.Pi E.u0`, for `μ` in the slot
+segment. -/
+theorem ip_inner_e_iff_slotData_diff {n N : ℕ} (S : U11N19.SolverExp n N) {μ : ℝ} (hμ : μ ≠ 0)
+    (hmem : μ ∈ Set.Icc (0 : ℝ) (U11G.hh N)) :
     (∀ w : U11G.VS n,
       inner ℝ (S.E.ipm (S.E.Pi S.E.u0) w) S.E.e = inner ℝ w (S.E.Pi S.E.u0)) ↔
     (S.slotData 0).T S.E.e - (S.slotData μ).T S.E.e = (1 - Real.exp (-μ)) • S.E.Pi S.E.u0 := by
@@ -227,9 +241,9 @@ theorem ip_inner_e_iff_slotData_diff {n N : ℕ} (S : U11N19.SolverExp n N) {μ 
   · intro hip
     apply ext_inner_left ℝ
     intro w
-    rw [← scaled_ipm_inner_e_eq S μ w, hip w, real_inner_smul_right]
+    rw [← scaled_ipm_inner_e_eq S μ hmem w, hip w, real_inner_smul_right]
   · intro hdiff w
-    have h := scaled_ipm_inner_e_eq S μ w
+    have h := scaled_ipm_inner_e_eq S μ hmem w
     rw [hdiff, real_inner_smul_right] at h
     exact mul_left_cancel₀ hc h
 
@@ -238,13 +252,18 @@ theorem ip_inner_e_of_slotAdjointAlign {n N : ℕ} (S : U11N19.SolverExp n N)
     (halign : SlotAdjointAlign S) :
     ∀ w : U11G.VS n,
       inner ℝ (S.E.ipm (S.E.Pi S.E.u0) w) S.E.e = inner ℝ w (S.E.Pi S.E.u0) := by
-  rw [ip_inner_e_iff_slotData_diff S (μ := 1) one_ne_zero]
-  rw [halign 0, halign 1]
+  have hNpos : 0 < N := by
+    have := S.activeCoord.isLt
+    omega
+  have hpos : 0 < U11G.hh N := hh_pos_of_pos hNpos
+  have hmem : U11G.hh N ∈ Set.Icc (0 : ℝ) (U11G.hh N) := U11N19.mem_win_hh hpos.le
+  rw [ip_inner_e_iff_slotData_diff S (μ := U11G.hh N) hpos.ne' hmem]
+  rw [halign 0 (U11N19.mem_win_zero hpos.le), halign (U11G.hh N) hmem]
   have hPi2 : S.E.Pi (S.E.Pi S.E.u0) = S.E.Pi S.E.u0 := by
     simpa using DFunLike.congr_fun S.E.Pi_idem S.E.u0
   have h0 : S.E.Pi (S.E.ubar 0) = S.E.Pi S.E.u0 := by
     simp [U11M6.Exp.ubar, U11M6.ubarOf]
-  have h1 : S.E.Pi (S.E.ubar 1) = Real.exp (-1) • S.E.Pi S.E.u0 := by
+  have h1 : S.E.Pi (S.E.ubar (U11G.hh N)) = Real.exp (-U11G.hh N) • S.E.Pi S.E.u0 := by
     simp only [U11M6.Exp.ubar, U11M6.ubarOf, map_sub, map_smul, hPi2]
     rw [sub_smul, one_smul, sub_sub_cancel]
   rw [h0, h1, sub_smul, one_smul]
