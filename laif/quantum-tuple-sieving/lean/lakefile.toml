@@ -81,3 +81,9 @@ name = "U09QAxioms"
 
 [[lean_lib]]
 name = "U09Q_Main"
+
+[[lean_lib]]
+name = "U09M1Axioms"
+
+[[lean_lib]]
+name = "U09M1_Main"
