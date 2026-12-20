@@ -1298,3 +1298,6 @@
 'U11N35.expU_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U11N38.geomBuilder3_c32' depends on axioms: [propext, Classical.choice, Quot.sound]
 'U11N38.thm5a_c32_nonvac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11N39.regime_par16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11N39.thmAt_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'U11N39.thm5a_c32_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
