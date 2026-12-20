@@ -230,3 +230,18 @@ name = "U05Z_Proved"
 
 [[lean_lib]]
 name = "U05Z_Run"
+
+[[lean_lib]]
+name = "U05M2Axioms"
+
+[[lean_lib]]
+name = "U05M2_Content"
+
+[[lean_lib]]
+name = "U05M2_Cost"
+
+[[lean_lib]]
+name = "U05M2_Generic"
+
+[[lean_lib]]
+name = "U05M2_Main"
