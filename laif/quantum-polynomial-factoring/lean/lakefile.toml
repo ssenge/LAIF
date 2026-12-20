@@ -245,3 +245,24 @@ name = "U05M2_Generic"
 
 [[lean_lib]]
 name = "U05M2_Main"
+
+[[lean_lib]]
+name = "U05M1Axioms"
+
+[[lean_lib]]
+name = "U05M1_Harm"
+
+[[lean_lib]]
+name = "U05M1_Main"
+
+[[lean_lib]]
+name = "U05M1_Moments"
+
+[[lean_lib]]
+name = "U05M3Axioms"
+
+[[lean_lib]]
+name = "U05M3_Defs"
+
+[[lean_lib]]
+name = "U05M3_Main"
