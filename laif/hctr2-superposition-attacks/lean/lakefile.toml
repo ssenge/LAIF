@@ -166,3 +166,21 @@ name = "U07M2_Main"
 
 [[lean_lib]]
 name = "U07M2_Scheme"
+
+[[lean_lib]]
+name = "U07W1Axioms"
+
+[[lean_lib]]
+name = "U07W1_Content"
+
+[[lean_lib]]
+name = "U07W1_Failing"
+
+[[lean_lib]]
+name = "U07W1_Main"
+
+[[lean_lib]]
+name = "U07W1_Runs"
+
+[[lean_lib]]
+name = "U07W1_Tail"
