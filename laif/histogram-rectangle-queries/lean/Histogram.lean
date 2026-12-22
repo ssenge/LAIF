@@ -1,3 +1,14 @@
 import Histogram.Basic
 import Histogram.Approx
 import Histogram.Weak
+import Histogram.Model
+import Histogram.Safe
+import Histogram.Upper
+import Histogram.Lower
+import Histogram.Exact
+import Histogram.ExactCost
+import Histogram.Valleys
+import Histogram.Few
+import Histogram.FewCost
+import Histogram.Content
+import Histogram.Main

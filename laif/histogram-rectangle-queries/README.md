@@ -10,11 +10,11 @@ together with an interval that attains it. Classically this takes Θ(n) queries 
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | OPT exactly, H distinct heights | O(n) queries | O(√(nH) log n) queries | Claim; Lean for the combinatorial lemmas |
-| Cor 2 | OPT exactly, heights in a known set of H values | O(n) queries | O(√(nH)) queries | Claim |
-| Thm 3 | OPT exactly, V valleys | O(n) queries | O(√(nV) log n + √n log² n) queries | Claim; Lean for the weak records |
-| Thm 4 | OPT within a factor 1 + ε | O(n) queries | O(√(n log n / ε)) queries | Claim; Lean for the threshold grid |
-| | Lower bound, any factor, H = 2 | | Ω(√n) queries | Claim |
+| Thm 1 | OPT exactly, H distinct heights | O(n) queries | O(√(nH) log n) queries | Claim; Lean given the evaluation of one window |
+| Cor 2 | OPT exactly, heights in a known set of H values | O(n) queries | O(√(nH)) queries | Lean, assuming the longest-run search [1] with [4] |
+| Thm 3 | OPT exactly, V valleys | O(n) queries | O(√(nV) log n + √n log² n) queries | Claim; Lean given the evaluation of one window |
+| Thm 4 | OPT within a factor 1 + ε | O(n) queries | O(√(n log n / ε)) queries | Lean, assuming the longest-run search [1] and maximum finding [3] |
+| | Lower bound, any factor, H = 2 | | Ω(√n) queries | Lean, assuming the lower bound for OR |
 
 So a constant number of distinct heights, a constant number of valleys (for example sorted heights), or a constant approximation factor gives Θ̃(√n). A *valley* is a maximal run of equal heights whose two neighbours are both higher, where a missing neighbour counts as higher.
 
@@ -86,7 +86,18 @@ The library `Histogram` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 - `sum_sqrt_le`: R searches with distances of sum S cost Σ √g_i ≤ √(RS).
 - `grid`, `approx`: the threshold step of Theorem 4. For m/(1 + ε)^B ≤ v ≤ m, some b ≤ B has m/(1 + ε)^b ≤ v ≤ (1 + ε) · m/(1 + ε)^b, and then a rectangle of height v and width W ≤ L(t_b) has area at most (1 + ε) t_b L(t_b).
 
-Not formalized: the quantum subroutines and their error reduction, the computation of the best rectangle in a window from the records, the count of runs in Lemma 3, and the counting of queries in Theorems 1, 3 and 4 and Corollary 2.
+- `cor2`: Corollary 2 with cost at most (c₄ + 1)c₁√(nH) on every run, where c₁ and c₄ are the constants of the cited searches.
+- `thm4`: Theorem 4 with cost at most (2c₃ + 3c₁c₄ + 2c₁ + 2)√(n ln n / ε) for 0 < ε ≤ 1 and n ≥ 2.
+- `runsL_le`, `runsR_le`, `valleyCount_pos`: the count of runs in Lemma 3.
+- `thm1`, `thm3`: Theorems 1 and 3 with explicit constants and logarithms, given answers of the window searches that are correct up to an error δ per call. The result is an optimal rectangle within the stated cost, up to error (⌈log₂ n⌉ + 1)(⌊log₂ n⌋ + 1)δ.
+- `lower_bound`: the Ω(√n) lower bound for every factor α ≥ 1, in an explicit unitary query model.
+- `cor2_content`, `thm4_content`, `thm1_content`, `thm3_content`, `lower_content_holds`, `lower_content_wrong`: the hypotheses hold on concrete inputs, and wrong programs fail.
+
+`lean/QueryModel.lean` holds the type of query programs and their cost.
+
+**Assuming.** The cited searches enter through their answer laws and costs, and the lower bound for OR on n bits is a named hypothesis.
+
+**Not formalized:** the unitary implementation of the searches, the computation of the best rectangle in a window from its records, which is part of the assumed answers in `thm1` and `thm3`, and the removal of the factor for error reduction by composition.
 
 ## Scripts
 
@@ -96,7 +107,7 @@ Not formalized: the quantum subroutines and their error reduction, the computati
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check script, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check script, and to draft the text.
 
 ## References
 

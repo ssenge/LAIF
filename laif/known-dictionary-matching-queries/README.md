@@ -6,8 +6,8 @@ Written 12 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Does a pattern of a known dictionary occur in the text? | O(min(√(dn), √(nm))), implied by [1, 5]: search over the patterns with the O(√n) algorithm of [1] for one pattern, or search over blocks of m starts that are read in full | O(√(n (1 + log d))), and an occurrence is found within the same bound | Claim; checked by script |
-| Prop 2 | Lower bound | Ω(√n) for one pattern [1] | Ω(√(nk)) for a dictionary of d = C(m − 1, k) patterns over three letters, 1 ≤ k ≤ (m − 1)/2. So for these dictionaries Theorem 1 is optimal up to the factor √(log(m/k)), and up to a constant for k = Ω(m); for constant d it is optimal by [1, Proposition 2] | Claim |
+| Thm 1 | Does a pattern of a known dictionary occur in the text? | O(min(√(dn), √(nm))), implied by [1, 5]: search over the patterns with the O(√n) algorithm of [1] for one pattern, or search over blocks of m starts that are read in full | O(√(n (1 + log d))), and an occurrence is found within the same bound | Lean, assuming the cited subroutines [2, 3, 4, 5, 9]; checked by script |
+| Prop 2 | Lower bound | Ω(√n) for one pattern [1] | Ω(√(nk)) for a dictionary of d = C(m − 1, k) patterns over three letters, 1 ≤ k ≤ (m − 1)/2. So for these dictionaries Theorem 1 is optimal up to the factor √(log(m/k)), and up to a constant for k = Ω(m); for constant d it is optimal by [1, Proposition 2] | Lean, assuming the adversary bounds [6, 7] |
 
 For a single pattern, Theorem 1 is the O(√n) bound of [1]. For d = 2^{Θ(m)} it is the bound O(√(nm)) of reading blocks, which Proposition 2 shows to be optimal for some dictionaries of that size over three letters. In between, it replaces the factor √d or √m by √(log d). For a fixed dictionary, the language of texts that contain a pattern of D is star-free, so the algorithm of [8] for star-free languages also decides it with Õ(√n) queries, with factors that depend on D.
 
@@ -64,13 +64,23 @@ For k = Θ(m), d = 2^{Θ(m)} and Theorem 1 gives O(√(nm)), which is optimal fo
 
 ## Lean
 
-The converse direction of Lemma 1, from the periods of the text and the pattern and the agreement of the parts to the occurrence, is `occ_of_parts` in `lean/KnownPattern/Dict.lean` of [known-pattern-matching-queries](../known-pattern-matching-queries/), with only the standard axioms. The forward direction uses `left_break` and `run_copied` there.
+The library `DictMatch` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
 
-**Not formalized:** the step from the definitions of λ and ρ to the period of the text on [a, c), the forward direction of Lemma 1, the remark on α* and β*, the oracle identification [2], the searches [3, 4, 5], Lemma 2, the lower bounds [6, 7], and the query counts.
+- `lemma1`: Lemma 1 in both directions, with `period_between` for the step from λ and ρ to the period of the text. `ends_iff_suffix` and `starts_iff_prefix` are the remark on α* and β*.
+- `walk_correct`, `walk_cost`: the trie walk of Lemma 2, with cost 2R + √(Rh) for R = ⌊log₂ k⌋ + 1 in the ideal first-difference model.
+- `theorem1_main`: Theorem 1. For every alphabet with at least two letters there is a program that depends only on the dictionary, m and n, makes at most C√(n(1 + log₂ d)) queries, and returns the start of an occurrence, or reports that there is none, with error at most 1/3. The constant C is explicit in the constants of the cited subroutines and in ⌈log₂ σ⌉ for alphabet size σ.
+- `prop2_lower_bound`, `prop2_dictionary_size`: Proposition 2 with the bound √(nk/6)/36, and d = C(m − 1, k).
+- `content_theorem1`, `content_theorem1_main`, `wrong_program_fails`, `instance_consistent`: the hypotheses hold on concrete inputs, and wrong programs fail.
+
+`lean/KnownPattern/` is the library of [known-pattern-matching-queries](../known-pattern-matching-queries/), and `lean/QueryModel.lean` holds the type of query programs and their cost.
+
+**Assuming.** For Theorem 1: oracle identification and its composition [2, 9], and the searches [3, 4, 5], as laws of the answers with their costs. For Proposition 2: the adversary bound and its composition [7], and the adversary value of the exact-weight function [6].
+
+**Not formalized:** the unitary implementation of these subroutines, and the comparison with the languages of [8].
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
 
 ## References
 

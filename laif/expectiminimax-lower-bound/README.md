@@ -6,7 +6,7 @@ Written 21 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Q_ε(T), lower bound | Ω(max{deg^{m/2}, 1/ε}), and Ω(deg^{(m − m₂)/2}/ε) with m₂ = ⌈log_deg(1/(4ε))⌉ when m₂ ≤ m − 1 [1] | Ω(deg^{m/2}/(2^a ε)) for every m ≥ 1 and deg^{−m}/4 ≤ ε ≤ 1/8, with a = ⌈log_deg(1/(4ε))⌉ ≤ m | Claim; checked by script |
+| Thm 1 | Q_ε(T), lower bound | Ω(max{deg^{m/2}, 1/ε}), and Ω(deg^{(m − m₂)/2}/ε) with m₂ = ⌈log_deg(1/(4ε))⌉ when m₂ ≤ m − 1 [1] | Ω(deg^{m/2}/(2^a ε)) for every m ≥ 1 and deg^{−m}/4 ≤ ε ≤ 1/8, with a = ⌈log_deg(1/(4ε))⌉ ≤ m | Lean, assuming the composition lemma [2, Lemma 6] and the general adversary bound [3, 5]; checked by script |
 
 In particular Q_ε(T) = Ω(deg^{m/2}/ε) for every m ≥ 1 and 1/(4 deg) ≤ ε ≤ 1/8 (where a = 1), and for every ε with deg^{−m}/4 ≤ ε ≤ 1/8 when the depth is constant. Compared with [1]: for a = m, in particular for m = 1, the bound of [1] does not apply, and Theorem 1 is new in this range. Where the bound of [1] applies (a ≤ m − 1), the ratio of Theorem 1 to it is (√deg/2)^a up to constants, so Theorem 1 is larger for deg > 4, of the same order for deg = 4, and for deg ≤ 4 and a ≥ 2 the bound of [1] is the larger one. The upper bound of [1] is O(K^D · deg^{m/2}/ε · D^{4D} · log^{4D}(deg/ε)) for leaf values in [0, 1]. So for constant depth, the product deg^{m/2}/ε is the quantum query complexity up to polylogarithmic factors, and for general depth up to the factors of both bounds that depend on D (K^D D^{4D} log^{4D}(deg/ε) and 2^a ≤ 2^m). The range ε ≥ deg^{−m}/4 is where the root value of a tree with Boolean leaves can carry a gap of order ε.
 
@@ -56,11 +56,15 @@ The library `Expectiminimax` in `lean/` (Lean 4, toolchain and Mathlib revision 
 * `params`: the choice of the parameters. If 1 ≤ 4ε deg^a < deg, then Δ = ⌈4ε deg^a⌉ satisfies 1 ≤ Δ ≤ deg and 4ε ≤ Δ/deg^a ≤ 8ε.
 * `choose_ratio`, `ew_product`: the arithmetic of the weighted bound for the exact-weight function, C(m, Δ)Δ = C(m − 1, Δ − 1)m and N² ≤ 4(N − t)(t + Δ) for t = ⌊(N − Δ)/2⌋.
 
-**Not formalized:** the reduction from an estimate to the partial Boolean function, the adversary bounds of the layer functions and their composition. The composition lemma [2, Lemma 6], the characterization [3, Thm. 1.1] and the positive-weight adversary bound [4, 5] are known results.
+* `lower_bound`: Theorem 1 in the form T ≥ deg^{m/2}/(128 · 2^a ε), for every tree of depth 2m with a chance node at the root and any choice of max and min in the other layers, in an explicit unitary query model.
+* The steps behind it: the reduction from an estimate to the partial Boolean function, the weighted adversary bound for a relation (`adv_of_relation`, proved and not assumed), the bounds of the layer functions and their product.
+* `content_params`, `content_valid`, `content_values`, `content_wrong_epsilon`: the conditions hold for deg = 2, m = 1, ε = 1/8, and an algorithm without queries violates the bound formula at ε = 1/2, so a condition on ε is needed.
+
+**Assuming.** `CompositionLemma` [2, Lemma 6] and `AdversaryLowerBound` [3, Thm. 1.1], [5], both named hypotheses.
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
 
 ## References
 

@@ -2,11 +2,11 @@
 
 Written 22 Nov 2026.
 
-**Setting.** As in [1]: f : F₂ⁿ → {−1, 1} is given by a quantum query oracle, and f has Fourier dimension at most k when the strings with nonzero Fourier coefficient span a subspace of dimension at most k. For 0 ≤ α < 1/2 and 0 < ε < 1/2, a tolerant tester accepts with probability at least 2/3 when f is within distance αε of some function of Fourier dimension at most k, and rejects with probability at least 2/3 when f is at distance at least ε from all of them. Write x = 1 − 2α.
+**Setting.** As in [1]: f : F₂ⁿ → {−1, 1} is given by a quantum query oracle, and f has Fourier dimension at most k when the strings with nonzero Fourier coefficient span a subspace of dimension at most k. For k ≥ 1, 0 ≤ α < 1/2 and 0 < ε < 1/2, a tolerant tester accepts with probability at least 2/3 when f is within distance αε of some function of Fourier dimension at most k, and rejects with probability at least 2/3 when f is at distance at least ε from all of them. Write x = 1 − 2α.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Tolerant testing, quantum queries | O(k/(ε x²) · log(1/(ε x))) [1, Thm 5.1]; O(k/√ε) for standard testing (α = 0) and Ω(k) [1] | O(k(1 + αk)/(x² √ε) · log(e(1 + αk)/x) + k log(k + 1)/√ε) | Claim; tester logic checked by classical simulation (n = 5, k ≤ 2) |
+| Thm 1 | Tolerant testing for k ≥ 1, quantum queries | O(k/(ε x²) · log(1/(ε x))) [1, Thm 5.1]; O(k/√ε) for standard testing (α = 0) and Ω(k) [1] | O(k(1 + αk)/(x² √ε) · log(e(1 + αk)/x) + k log(k + 1)/√ε) | Lean, assuming amplitude estimation and amplitude amplification [2]; tester logic checked by classical simulation (n = 5, k ≤ 2) |
 
 So the square-root saving in ε holds for α ≤ 1/k, where the bound is O(k log(e(k + 1)/x)/(x²√ε)), and O(k log(k + 1)/√ε) for k ≥ 3. Theorem 1 is smaller than the bound of [1, Thm 5.1] when (1 + αk) log(e(1 + αk)/x) + x² log(k + 1) is below about log(1/(εx))/√ε, so when 1 + αk is below about 1/√ε up to logarithmic factors. For every constant α, Theorem 1 has the dependence 1/√ε on ε, at a cost quadratic in k. For constant α and k ≳ 1/√ε the bound of [1] stays the better one, and a bound of order k/√ε for constant α is open, in the sense of the question at the end of Section 5 of [1].
 
@@ -65,11 +65,17 @@ The library `FourierDim` in `lean/` (Lean 4, toolchain and Mathlib revision pinn
 * `no_estimate`, `no_threshold`, `tail_exponent`: the no case, with ŵ > (1 + 2α)ε, τ ≤ (1 − x/4)E[Y] for m x ≥ 16k, and the exponent x²(m − k)/(16Λ).
 * `outside_same`: for W ≤ U, a sample lies outside W + span of the samples in U exactly when it lies outside U, the reduction to the sets J.
 
-**Not formalized:** the size bound |J| ≤ k, the tail and second-moment inequalities, the union bound over J, the query count and the failure sum. Amplitude estimation and amplification, and the facts (Y) and (N) of [1], are taken from the literature.
+* `tolerant_tester`: Theorem 1 for k ≥ 1, 0 ≤ α < 1/2 and 0 < ε < 1/2, with at most 500000(1 + c)(k(1 + αk) ln(e(1 + αk)/x)/(x²√ε) + k ln(k + 1)/√ε) queries on every run, where c is the constant of the search. `cost_small_alpha` is the case α ≤ 1/k.
+* `fact_Y`, `fact_N`: the facts (Y) and (N) of [1].
+* `content_tester`, `content_wrong_tester`, `content_wrong_instance`: the hypotheses hold on concrete functions, and wrong testers fail.
+
+`lean/QueryModel.lean` holds the type of query programs and their cost.
+
+**Assuming.** `AESpec`, amplitude estimation [2, Theorem 12], and `SearchSpec`, a capped run of the exponential search [2, Theorem 3], both as laws of the answers.
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
 
 ## References
 

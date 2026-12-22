@@ -1,0 +1,16 @@
+name = "DictMatch"
+defaultTargets = ["DictMatch"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "DictMatch"
+
+[[lean_lib]]
+name = "KnownPattern"
+
+[[lean_lib]]
+name = "QueryModel"
