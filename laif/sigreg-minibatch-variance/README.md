@@ -42,11 +42,19 @@ The first term, about 0.923/M, comes from the random directions. The second, abo
 (a) B′(1) = √(2π) 3^{−3/2} = 2 D″(1). Hence the expected statistic N D(s) + B(s) has its minimum at s* = 1 − 2/N + O(1/N²): in expectation the minibatch statistic prefers slices with standard deviation about 1 − 1/N.
 (b) The derivative of T(s) at s = 1 is a non-degenerate double-sum statistic, and Var T′(1) = 4Nγ + O(1). Against the curvature N D″(1) + B″(1) = D″(1)(N − 2), the minimizer of T(s) for a single batch therefore deviates from that of the expectation by about (4Nγ)^{1/2}/(N D″(1)) ≈ 1.60/√N in standard deviation, which exceeds the shift 2/N of (a) for every N ≥ 2.
 
-**Proposition 4 (shape directions, to leading order in 1/K).** Let the batch move as z ↦ (I + εΔ)z with Δ symmetric, tr Δ = 0 and ‖Δ‖_F = 1, the directions be drawn uniformly and afresh for each batch, and S′ be the derivative of S at ε = 0. Under the null E S′ = 0 and, to leading order in 1/K,
+**Proposition 4 (shape directions, exact).** Let the batch move as z ↦ (I + εΔ)z with Δ symmetric, tr Δ = 0 and ‖Δ‖_F = 1, the directions be drawn uniformly and afresh for each batch, and S′ be the derivative of S at ε = 0. Let Φ(s, s′, c) be the covariance of the statistics of two slices with variances s, s′ and covariance c, an explicit double sum over the knots or double integral given in the proof of Proposition 6, with partial derivatives Φ_{ss′}, Φ_{sc}, Φ_{cc}, Φ_c taken at (1, 1, r). Put ϱ = 2/(K(K + 2)), P₂(r) = (K r² − 1)/(K − 1), and let E be the mean over r = aᵀa′ for two independent uniform directions. Under the null E S′ = 0 and, for all K ≥ 2 and M, N ≥ 1,
 
-    Var S′ ≈ 4η/(MK) + 32Nγ/(MK(K + 2)) + 32 D″(1)² (K² + N)/K⁴,   with 32 D″(1)² ≈ 1.862.
+    Var S′ = (1/M) [ϱ(4Φ_{ss′} + 4Φ_{sc} + Φ_{cc})(1) + Φ_c(1)/K + 4ϱ B′(1)²]
+             + (1 − 1/M) [4ϱ E(Φ_{ss′} P₂) + 4ϱ E(r Φ_{sc}) + E(Φ_{cc}(1 − r²))/(K(K − 1)) + ϱ E(Φ_{cc} P₂) + E(r Φ_c)/K].
 
-The first two terms come from the random directions and the last from the batch. So the directions dominate the noise of the shape gradient unless M ≳ 1.8 K³/(K² + N), that is, M ≳ 1.8K when N ≤ K². The remainder terms are not bounded; the formula agrees with simulation within 15 % for K = 16 and 32 and M from 1 to 256.
+So the noise of the shape gradient depends on the direction Δ only through ‖Δ‖_F. To leading order
+
+    Var S′ = 4η/(MK) + 32Nγ/(MK(K + 2)) + 32 D″(1)² (K² + N)/K⁴ + R,   with 32 D″(1)² ≈ 1.862,
+    |R| ≤ C [(1/(MK))(1/N + 1/K) + 1/K³ + (N/K⁴)(1/K + 1/M)],
+
+with one constant C for all K, M and N. The first two terms come from the random directions and the third from the batch. So the directions dominate the noise of the shape gradient unless M ≳ 1.8 K³/(K² + N), that is, M ≳ 1.8K when N ≤ K². Both statements hold for any knots and weights as in Proposition 5, with 32 D″(1)² (K² + N) replaced by 8S₂² K² + 32 D″(1)² N and η, γ, D the constants of these weights.
+
+The leading form is 2.42 against the exact 0.69 at K = 2, M = N = 1, and 0.59 against 0.46 at K = 4, M = 3, N = 8. For K = 128 and 1024 it is within 2 % of the exact value at M = 1, 256 and 10⁶ and N = 64 and 4096.
 
 **Proposition 5 (any weight, and the integral computed by quadrature).** Replace the integral by a sum over knots tₗ with weights wₗ > 0 that include the factor e^{−t²/2}, as in the code of [1], and let gₗ = e^{−tₗ²/2}. Under the null the kernel stays degenerate, and for every N:
 (a) E T = Σₗ wₗ(1 − gₗ²), and two slices of one batch with aᵀa′ = r have covariance F(r) = 2(1 − 1/N) C(r) + V(r)/N with
@@ -87,7 +95,17 @@ Taken together, the noise from random directions is removed by integrating them 
 
 **Proposition 3.** (a) From B(s) = √(2π)(1 − (2s + 1)^{−1/2}) and the closed form of D, B′(1) = √(2π) 3^{−3/2} and D″(1) = (3/2)√(2π) 3^{−5/2}, whose ratio is 2. Since D(1) = D′(1) = 0, the minimizer of N D + B satisfies N D″(1)(s − 1) + B′(1) = O((s − 1)²) + O(N(s − 1)²), so s* = 1 − 2/N + O(1/N²). (b) T′(1) = (1/N) Σ_{j,k} G(Xⱼ, X_k) with G(x, y) = ½(x∂₁H + y∂₂H)(x, y). Its projection G₁(x) = E G(x, Y) equals √π e^{−x²/4}(x²/8 − 1/4) up to a constant, computed with E[e^{−(x−Y)²/2}] = 2^{−1/2} e^{−x²/4} and the moments of the normal law. The decomposition of a double-sum statistic into projections [7, Chapter 5] gives Var T′(1) = 4N Var G₁ + O(1), and Var G₁ = γ.
 
-**Proposition 4 (leading order).** On slice m the batch moves by ρ_m x + w with ρ_m = a_mᵀΔa_m and w independent of the slice x. The terms with one direction give 4η E|w|²/M with E|w|² = 1/K + O(1/K²), where η = E[∂₁H(X, Y)²], and 4ρ_m² Var T′(1)/M with E ρ² = 2/(K(K + 2)). For M → ∞ the derivative becomes a double-sum statistic in z with kernel Φ(z, z′) = E_a[∂₁H(aᵀz, aᵀz′) aᵀΔz]. One projection vanishes. The other is D″(1)·2zᵀΔz/(K(K + 2)) + O(K^{−3}), by integration by parts against the normal density and the expansion in orthogonal polynomials of the normal density, and gives 32N D″(1)²/K⁴. The two degenerate parts each give 4(2D″(1))²/K², from the moment formula for products of jointly normal variables with E[∂₁²H] = 0 and E[∂₁∂₂H] = 2D″(1). Terms of order K^{−3} and remainders in 1/N are not bounded.
+**Proposition 4.** *Reduction.* For fixed directions let T_a(ε) be the statistic of the slice aᵀ(I + εΔ)z. Everything is smooth in ε with integrable derivatives, so Cov(S′_a, S′_{a′} | a, a′) = ∂_ε ∂_{ε′} Cov(T_a(ε), T_{a′}(ε′)) = ∂_ε ∂_{ε′} Φ(s, s′, c) at ε = ε′ = 0, where s = |(I + εΔ)a|² = 1 + 2εδ + O(ε²), s′ = 1 + 2ε′δ′ + O(ε′²) and c = aᵀ(I + εΔ)(I + ε′Δ)a′ = r + (ε + ε′)e + εε′b, with δ = aᵀΔa, δ′ = a′ᵀΔa′, e = aᵀΔa′ and b = aᵀΔ²a′. Here Φ stands for the explicit formula of Proposition 6, which is smooth near (1, 1, r) for all |r| ≤ 1 and symmetric in s and s′; for the integral, the weights e^{−t²/2} dominate all derivatives there. The chain rule gives
+
+    4δδ′ Φ_{ss′} + 2(δ + δ′)e Φ_{sc} + e² Φ_{cc} + b Φ_c.
+
+The conditional mean of S′_a is the derivative of N D(s) + B(s), which is 2δB′(1) since D′(1) = 0. Its mean over a is 0, and it contributes 4B′(1)² E δ²/M with E δ² = ϱ.
+
+*Equal directions* (weight 1/M). Here r = 1, e = δ′ = δ and b = |Δa|², with E b = tr Δ²/K = 1/K. This is the first bracket.
+
+*Different directions* (weight 1 − 1/M). Given a, rotations that fix a leave the law of a′ unchanged, so for a function f of r, E[a′a′ᵀ f | a] = αI + βaaᵀ with α = E[f(1 − r²)]/(K − 1) and β = E[f P₂], and E[a′ f | a] = E[r f] a. With tr Δ = 0 and E|Δa|² = 1/K this gives E[δδ′f] = ϱ E[f P₂], E[δe f] = E[δ′e f] = ϱ E[r f], E[e² f] = E[f(1 − r²)]/(K(K − 1)) + ϱ E[f P₂] and E[b f] = E[r f]/K. This is the second bracket.
+
+*Leading form.* All terms of Φ that are unbounded in N are in 4((N − 1)²/N) Γ*, where Γ* has the factors uₗu′ₘ that vanish at s = s′ = 1. So they enter only Φ_{ss′}, with the value 4((N − 1)²/N) Γ(r), and contribute 16((N − 1)²/N) ϱ [γ/M + (1 − 1/M) E(Γ P₂)], where E(Γ P₂) = D″(1)²/(K(K + 2)) + O(K^{−3}) by the proof of Proposition 6. For the other terms, Φ_c(1) = 4η + O(1/N), since the derivative of E[H(X, Y) H(X′, Y′)] in the correlation at r = 1 is 2 E[∂₁H(X, Y)²]; the rest of the first bracket is O(1/K²). By Proposition 5 (b), Φ(1, 1, r) = 2S₂² r² + O(r⁴) for every N, so Φ_{cc} = 4S₂² + O(r²) and Φ_c = 4S₂² r + O(r³), and the third and the fifth term of the second bracket give 4S₂²/K² each, up to O(K^{−3}). The remaining terms are O(K^{−3}): Φ_{sc} = O(r), the part of Φ_{ss′} that is bounded in N is O(r²), and E P₂ = 0. Replacing (N − 1)²/N by N, 1 − 1/M by 1 and K + 2 by K in the third term stays within the bound on R. For the integral S₂ = B′(1) = 2D″(1), so 8S₂² = 32 D″(1)².
 
 **Proposition 5.** Here T = (1/N) Σⱼₖ H(Xⱼ, X_k) with H(x, y) = Σₗ wₗ[(cos tₗx − gₗ)(cos tₗy − gₗ) + sin tₗx sin tₗy], and E cos(tX) = g(t), E sin(tX) = 0 give E H(x, Y) = 0, so the splitting of Propositions 1 and 2 applies. For (X, X′) normal with correlation r, aX ± bX′ is normal with variance a² + b² ± 2abr, so E cos(aX) cos(bX′) = g(a)g(b) cosh(abr) and E sin(aX) sin(bX′) = g(a)g(b) sinh(abr); the mixed terms vanish by symmetry. With cₗ = cos tₗx − gₗ and sₗ = sin tₗx, E[H(X, Y) H(X′, Y′)] = Σₗₘ wₗwₘ[(E cₗ(X)cₘ(X′))² + (E sₗ(X)sₘ(X′))²] gives C(r). Since H(x, x) = Σₗ wₗ(1 + gₗ² − 2gₗ cos tₗx), Cov(H(X, X), H(X′, X′)) = 4 Σₗₘ wₗwₘ gₗgₘ Cov(cos tₗX, cos tₘX′) gives V(r). (b) From cosh u − 1 = u²/2 + O(u⁴) and sinh u = u + O(u³), C(r) = S₂²r² + O(r⁴) and V(r) = 2S₂²r² + O(r⁴), so the terms in N cancel. (c) Every slice is N(0, 1) whatever its direction, so the mean of S given the directions is constant, and Var S is the average over the directions of the conditional covariances. Two different fresh directions have r with the stated density and E r² = 1/K.
 
@@ -117,11 +135,11 @@ Then H(x, y) = h₀ + h(x) + h(y) + H̃(x, y) with h₀ constant, h(x) = Σₗ w
 | Proposition 1 | Null N(0, 1), exact integral with weight e^{−t²/2}, every N | Lean (`integral_cfStat`, `variance_cfStat`); checked numerically | 2026-11-22 |
 | Proposition 2 | Null N(0, I_K), any directions; the expansion in r for uniform directions | Lean for the covariance of two slices and its expansion for \|r\| ≤ 1/2 (`cov_cfStat`, `cov_form_expand`); Claim for Var S; checked numerically | 2026-11-22 |
 | Proposition 3 | Null, the isotropic scale direction; (b) up to O(1) in the variance | (a): Lean for the minimizer in [1 − 4/N, 1] over scales s ≥ 1/2 and N ≥ 8 (`argmin_mem`), Claim for the expansion; (b): Lean for Var T′(1) = 4Nγ + O(1) (`variance_deriv_epT_bound`), Claim for the resulting deviation of the minimizer; checked numerically | 2026-11-22 |
-| Proposition 4 | Null, traceless shape directions, fresh uniform directions per batch, leading order in 1/K | Numerical, with a derivation to leading order | 2026-11-22 |
+| Proposition 4 | Null, traceless shape directions, fresh uniform directions per batch; exact for all K ≥ 2, M, N; the leading form with a remainder bound with an unspecified constant | Claim; checked numerically | leading form 2026-11-22, exact 2026-12-22 |
 | Proposition 5 | Null, any knots and positive weights; (c) for fresh uniform directions | (a), (b): Lean (`integral_quadStat`, `covariance_quadStat`, `quad_expansion`); (c): Claim; checked numerically | 2026-11-24 |
 | Proposition 6 | z ∼ N(0, I + Δ), tr Δ = 0, ‖Δ‖ ≤ 1/2, fresh uniform directions; remainder bound with an unspecified constant | Claim; checked numerically | 2026-11-24, remainder bound 2026-12-22 |
 
-Not covered: embeddings that are not normal, normal embeddings with ‖Δ‖ > 1/2, the value of the constant in Proposition 6, the gradient through a nonlinear encoder, and bounds on the remainders of Proposition 4.
+Not covered: embeddings that are not normal, normal embeddings with ‖Δ‖ > 1/2, the values of the constants in the remainder bounds of Propositions 4 and 6, and the gradient through a nonlinear encoder.
 
 ## Lean
 
@@ -146,6 +164,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts, on one core.
 
 - `quadrature_moments.py`: the formulas of Proposition 5 against the closed forms of Propositions 1 and 2 (a fine grid for the integral, to 10⁻⁹, also at r = 0.37). For both quadratures in use: the r² coefficient 2S₂² at N = 2, 64 and 4096, the mean, the variance of one slice and the covariance of two slices with r = 0.6 at N = 32 (40000 batches, within 6 % and 10 %), the exact average E F(r) at K = 16, 128 and 1024, and Var S for K = 16, M = 8 against part (c) (6000 batches, within 3 %).
 - `alt_variance.py`: Proposition 6 with the quadrature of the code of [1], K = 16 and Δ with eigenvalues ±0.3: the variance of S for M = 4 and 16 and N = 64, 256 and 1024 against the prediction (3000 batches each, ratios between 0.99 and 1.06), G₁ against a finite difference in s, and the spread of δ² against the closed form for ρ (1.207 and 1.206).
+- `prop4_exact.py`: the exact variance of S′ in Proposition 4 against direct simulation in seven cases with K from 2 to 16, M from 1 to 64, N from 1 to 64 and two shapes of Δ (2000 to 200000 batches, all within 1.5 standard errors), and against the leading form.
 - `prop6_bound.py`: the exact covariance of two slices with unequal variances against simulation (60000 batches), the identity for E[δδ′Γ(r)] by sampling, and the remainder of Proposition 6 divided by its bound without the constant, for K from 2 to 256, N from 1 to 10⁶ and two shapes of Δ: at most 0.77 for equal and 0.48 for different directions.
 
 Related work: that SIGReg falls short of its isotropic normal target in practice, with an excess that grows with the batch size, and a regularizer of the marginal laws of the magnitude and the direction of the features instead, are in [8].
