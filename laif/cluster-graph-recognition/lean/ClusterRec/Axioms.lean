@@ -7,3 +7,12 @@ import ClusterRec
 #print axioms ClusterRec.exists_good_vertex
 #print axioms ClusterRec.search_cost
 #print axioms ClusterRec.cluster_lower_bound
+#print axioms ClusterRec.base_success
+#print axioms ClusterRec.base_cost
+#print axioms ClusterRec.cluster_upper_bound
+#print axioms ClusterRec.cluster_theta
+#print axioms ClusterRec.upper_hypotheses_satisfiable
+#print axioms ClusterRec.not_searchSpec_of_never
+#print axioms ClusterRec.not_ampSpec_of_never
+#print axioms ClusterRec.exists_not_cluster
+#print axioms ClusterRec.accept_fails

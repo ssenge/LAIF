@@ -6,8 +6,8 @@ Written 12 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | ε-testing L_REV | O(n^{1/3} log n / ε) quantum queries [1]; classically O(√n log n / ε) [2] and Ω(√n) [3] | O(log n / ε) quantum queries | Claim; checked by script; lemmas in Lean |
-| Thm 2 | ε-testing whether y is a cyclic shift of x (x, y ∈ Σⁿ, no promise on the letters) | | O(log n / ε) quantum queries | Claim; checked by script; lemmas in Lean |
+| Thm 1 | ε-testing L_REV | O(n^{1/3} log n / ε) quantum queries [1]; classically O(√n log n / ε) [2] and Ω(√n) [3] | O(log n / ε) quantum queries | Lean; checked by script |
+| Thm 2 | ε-testing whether y is a cyclic shift of x (x, y ∈ Σⁿ, no promise on the letters) | | O(log n / ε) quantum queries | Lean; checked by script |
 
 The tester reads the two palindromes as one hidden reflection of the cyclic word and finds its axis from coset states, as in the hidden subgroup problem of the dihedral group. When all letters are distinct, deciding whether y is a cyclic shift of x is that hidden subgroup problem and takes logarithmically many quantum queries [4, 5]. Here the letters are arbitrary, for example bits, and the phases of the coset states stay exact; only the distribution of the Fourier samples changes, and it equals the autocorrelation of x.
 
@@ -66,7 +66,12 @@ The library `PalinTest` in `lean/` (Lean 4, Mathlib at the revision pinned in `l
 - `fourier_autocorr`: Σ_v Σ_k Â_v(k) Â_v(−k) ω^{kd} = n · |{a : x_a = x_{a+d}}|, the law of k in Lemma 2.
 - `union_const`, `union_const_shift`, `check_consts`: the constants of the union bounds and of the two tails of the classical check.
 
-Not formalized: the quantum part (state preparation, Fourier transform and measurement statistics, which reduce to the identities above), the Bernstein and Chernoff bounds (classical, used as stated), and the assembly of the algorithm.
+- `two_palindrome_tester`: Theorem 1, with the stated T and m, for every finite alphabet, every n ≥ 1 and every ε > 0. The query bound holds on every run.
+- `cyclic_shift_tester`: Theorem 2 in the same form.
+- `sample_char`, `sample_phase`: Lemma 2. The law of a Fourier sample is computed by the Born rule from the state after one oracle call, the Fourier transform and the measurement of b (`Model.lean`), with E[ω^{kd}] = R(d) and the phase ω^{−kc}; `sum_bornProb` shows that it is a probability law.
+- `content_two_palindrome`, `content_cyclic_shift`: members and ε-far inputs both exist, and no program without queries is a tester.
+
+The Bernstein and Chernoff bounds are proved in `Tail.lean`, and no cited result enters as a hypothesis. `lean/QueryModel.lean` holds the type of query programs and their cost. Lemma 2 is stated conditional on k, the form used in the proofs, and the value register is summed over instead of measured first, which gives the same law.
 
 ## Scripts
 
@@ -78,7 +83,7 @@ Not formalized: the quantum part (state preparation, Fourier transform and measu
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check scripts, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check scripts, and to draft the text.
 
 ## References
 

@@ -6,9 +6,9 @@ Written 12 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Win(Γ) for subtraction games with n stones | O(n^{3/2} log n) quantum queries [1, 3]; classically Θ(n²) [1] | Ω(n^{3/2}) quantum queries | Lean (the embedding and the adversary counts); assuming the adversary bound [2] |
-| Thm 3 | Win(Γ), upper bound | O(n^{3/2} log n) quantum queries [1, 3] | O(n^{3/2}), so Θ(n^{3/2}) with Theorem 1 | Claim |
-| Cor 2 | Is the last vertex in the lexicographically first maximal independent set? Adjacency matrix of a graph on n + 1 vertices | | Θ(n^{3/2}) quantum queries | Lean (as Thm 1, and the identity with the losing positions) |
+| Thm 1 | Win(Γ) for subtraction games with n stones | O(n^{3/2} log n) quantum queries [1, 3]; classically Θ(n²) [1] | Ω(n^{3/2}) quantum queries | Lean |
+| Thm 3 | Win(Γ), upper bound | O(n^{3/2} log n) quantum queries [1, 3] | O(n^{3/2}), so Θ(n^{3/2}) with Theorem 1 | Lean, assuming the step from a filtered γ₂ solution to an algorithm [5] |
+| Cor 2 | Is the last vertex in the lexicographically first maximal independent set? Adjacency matrix of a graph on n + 1 vertices | | Θ(n^{3/2}) quantum queries | Lean; the upper bound as in Thm 3 |
 
 The upper bound of [1] computes the positions in increasing order, each with a search for a losing position among its moves. Theorem 1 shows that this is optimal up to the factor log n, and Theorem 3 removes that factor.
 
@@ -57,7 +57,15 @@ The library `GameLB` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean
 - `win_weight`, with `row_toMat` and `par_toMat`: on the inputs with at most one 1 per row, read as a matrix, the top position of the game of Lemma 1 wins iff the number of nonempty rows is odd, which is the function used in Theorem 1.
 - `weight_add`, `card_adds`, `card_removes`, `bit_add`, `add_inj`, `add_remove`, `remove_inj`: the counts of the relation in the proof of Theorem 1. Adding a 1 to an empty row raises the number of nonempty rows by one; an input with w nonempty rows has (k − w)s related inputs and arises from w inputs; and a related input differs exactly in the added entry (`bit_add`), and distinct related inputs add distinct entries (`add_inj`, and `add_remove`, `remove_inj` for the other side), so for each entry at most one related input differs there.
 
-Not formalized: the adversary bound [2], which is used as stated, the simulation of a query to Γ_x by a query to x, the step from k and s to n in Theorem 1, the upper bound of [1], and Theorem 3.
+- `theorem1_unconditional`: Theorem 1 with the explicit bound n√n/2100, in the unitary query model of `Model.lean`. The relation is placed on the games themselves, so related games differ in one move. The adversary bound [2] is proved for this model with the constant 1/36 (`adversaryBound`).
+- `corollary2_lower_unconditional`, `corollary2_upper`, `corollary2`: Corollary 2, for adjacency matrices of graphs.
+- `solves_winVec`, `theorem3`, `theorem3_top`: Theorem 3 for all positions at once. A solution of the filtered γ₂ program of cost Σ_j √j ≤ n√n is written down explicitly, so [4] and [6] are not needed.
+- `win_theta`: Theorems 1 and 3 together.
+- `conversion_one`, `conversion_graph_one`, `computes_one`, `no_query_fails`: the hypothesis of Theorem 3 holds in the smallest cases, a one-query algorithm is correct for n = 1, and no algorithm without queries is correct.
+
+**Assuming** (Theorem 3 and the upper bound of Corollary 2): `StateConversionAt`, the theorem of [5] that a solution of cost W gives a bounded-error algorithm with O(W + 1) queries.
+
+Not formalized: the upper bound of [1] and the remark on games on directed acyclic graphs.
 
 ## Scripts
 
@@ -65,7 +73,7 @@ Not formalized: the adversary bound [2], which is used as stated, the simulation
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check script, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check script, and to draft the text.
 
 ## References
 

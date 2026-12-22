@@ -6,7 +6,7 @@ Written 11 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Is G a cluster graph? | Ω(n) quantum; Õ(n^{4/3}) and about n^{9/7} suggested by the general algorithms for patterns on three vertices [1, 2], not stated for induced patterns; Θ(n²) classically | Θ(n), with one-sided error | Combinatorics, the arithmetic of the query count and the lower bound in Lean; the quantum search primitives of [3, 4] are a claim |
+| Thm 1 | Is G a cluster graph? | Ω(n) quantum; Õ(n^{4/3}) and about n^{9/7} suggested by the general algorithms for patterns on three vertices [1, 2], not stated for induced patterns; Θ(n²) classically | Θ(n), with one-sided error | Lean, assuming the search lemma [3], amplitude amplification [4] and the lower bound for OR |
 
 A rejection comes with an induced path on three vertices, found and checked by the algorithm, and a cluster graph is always accepted. By complementing every query, the same bound holds for complete multipartite graphs.
 
@@ -36,7 +36,7 @@ The algorithm applies amplitude amplification [4] to the event that xz is an edg
 
 **Theorem 1.** Recognizing cluster graphs takes Θ(n) quantum queries, with one-sided error.
 
-*Proof.* A rejection always comes with a checked induced path, so cluster graphs are accepted. Suppose G is not a cluster graph, and let x be a vertex as in Lemma 3. A search over N items with t ≥ 1 marked ones and a number of iterations drawn uniformly below m finds a marked item with probability at least 1/4 when m ≥ 1/sin 2θ, where sin² θ = t/N [3, Lemma 2]. For 1 ≤ t ≤ N − 1, sin 2θ = 2√(t(N − t))/N ≥ 2√(N − 1)/N, so m = ⌈√n⌉ suffices, and for t = N every outcome is marked. The outcome is uniform over the marked items. So the base procedure picks this x with probability 1/n, an unequal neighbour z with probability at least 1/8, and then w with probability at least 1/4. Its success probability is at least 1/(32n), and it costs at most 3⌈√n⌉ + 1 ≤ 3√n + 4 queries. Amplitude amplification with an unknown success probability uses O(√n) applications [4], so O(n) queries in total.
+*Proof.* A rejection always comes with a checked induced path, so cluster graphs are accepted. Suppose G is not a cluster graph, and let x be a vertex as in Lemma 3. A search over N items with t ≥ 1 marked ones and a number of iterations drawn uniformly below m finds a marked item with probability at least 1/4 when m ≥ 1/sin 2θ, where sin² θ = t/N [3, Lemma 2]. For 1 ≤ t ≤ N − 1, sin 2θ = 2√(t(N − t))/N ≥ 2√(N − 1)/N, so m = ⌈√n⌉ + 1 suffices, and for t = N every outcome is marked. The outcome is uniform over the marked items. So the base procedure picks this x with probability 1/n, an unequal neighbour z with probability at least 1/8, and then w with probability at least 1/4. Its success probability is at least 1/(32n), and it costs at most 3⌈√n⌉ + 1 ≤ 3√n + 4 queries. Amplitude amplification with an unknown success probability uses O(√n) applications [4], so O(n) queries in total.
 
 For the lower bound, an algorithm for cluster graphs tells the complete graph from the complete graph minus any one of Θ(n²) edges, so it computes OR on Θ(n²) bits, which needs Ω(n) queries. ∎
 
@@ -48,10 +48,14 @@ For the lower bound, an algorithm for cluster graphs tells the complete graph fr
 - `Cost.lean`: the arithmetic of the query count, √(cn) (3√n + 4) ≤ 7√c · n (`search_cost`).
 - `Query.lean`: the query model and the reduction from OR of [threshold-graph-recognition-queries](../threshold-graph-recognition-queries/), restated.
 - `LowerBound.lean`: the Ω(n) lower bound (`cluster_lower_bound`).
+- `Algorithm.lean`, `Upper.lean`: the algorithm of Section 2 as a query program. The base procedure succeeds with probability at least 1/(32n) (`base_success`) and costs at most 3⌈√n⌉ + 1 queries (`base_cost`). For n ≥ 3 the algorithm always accepts cluster graphs, rejects every other graph with probability at least 2/3, reports only induced paths, and makes at most 79cn queries, where c is the constant of amplitude amplification (`cluster_upper_bound`). `cluster_theta` joins this with the lower bound.
+- `UpperContent.lean`: laws that satisfy both search hypotheses exist for every graph (`upper_hypotheses_satisfiable`), laws that never find anything violate them, and the program that always accepts fails.
 
-**Assuming.** `ORLowerBound`, the Ω(√N) lower bound for OR on N bits, is a named hypothesis in `Query.lean`.
+`lean/QueryModel.lean` holds the type of query programs and their cost.
 
-**Not formalized:** the search lemma of [3] and amplitude amplification [4], and the probability estimate of the base procedure built on them.
+**Assuming.** `ORLowerBound`, the Ω(√N) lower bound for OR on N bits; `SearchSpec`, the success probability of a search with a random number of iterations [3, Lemma 2]; and `AmpSpec`, amplitude amplification with a lower bound on the success probability [4, Theorem 3]. All three are named hypotheses.
+
+**Not formalized:** the unitary implementation of the two search primitives, which enter through their output laws, and the remark on complete multipartite graphs.
 
 ## Scripts
 
@@ -59,7 +63,7 @@ For the lower bound, an algorithm for cluster graphs tells the complete graph fr
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check script, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the Lean files and the check script, and to draft the text.
 
 ## References
 
