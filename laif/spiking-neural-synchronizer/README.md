@@ -10,9 +10,9 @@ already the network with a single NOT gate needs L gates.
 
 | Result | Previous best bound | Here | Status |
 |---|---|---|---|
-| Neurons for NOT, and so for every synchronizer, with fixed latencies up to L | Ω(log L) [1]; Ω(L) if latencies may change in every round [2] | at least L (Corollaries 1 and 3) | Lean |
-| Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Lean |
-| Timer with delay between t and O(L t) | O(L log t) neurons [1] | Θ(min(t, L) + log t) neurons (Corollary 2) | Lean |
+| Neurons for NOT, and so for every synchronizer, with fixed latencies up to L | Ω(log L) [1]; Ω(L) if latencies may change in every round [2] | at least L (Corollaries 1 and 3) | Proof.Lean.main |
+| Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Proof.Lean.main |
+| Timer with delay between t and O(L t) | O(L log t) neurons [1] | Θ(min(t, L) + log t) neurons (Corollary 2) | Proof.Lean.main |
 
 To our knowledge the three bounds are new.
 
