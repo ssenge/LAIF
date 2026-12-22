@@ -238,3 +238,15 @@ name = "U03W5_Red"
 
 [[lean_lib]]
 name = "U03W5_Slp"
+
+[[lean_lib]]
+name = "U03V1Axioms"
+
+[[lean_lib]]
+name = "U03V1_Main"
+
+[[lean_lib]]
+name = "U03V1_Nonvac"
+
+[[lean_lib]]
+name = "U03V1_Num"
