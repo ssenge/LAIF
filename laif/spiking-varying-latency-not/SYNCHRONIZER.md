@@ -24,6 +24,8 @@ The circuit has S gates, all of them NOR gates of any fan-in, in d ≥ 1 layers;
 
 *neurons, among them u_1, ..., u_n, and for all latencies there are rounds 0 = B_0 < B_1 < B_2 < ... with B_{p+1} − B_p ≤ L(8(d + 1)L² + 10L), such that u_v fires in one of the rounds B_p, ..., B_{p+1} − 1 if and only if v fires in round p of N.*
 
+Here B_p for p ≥ 1 is the round in which the spike on the ring of N' reaches the position E + 3L (see below) for the p-th time. This is the start of the modules that write the new states, and not the start of a turn of the ring.
+
 A NOR gate without inputs is the constant 1. Every threshold gate and every Boolean gate has such circuits.
 
 ## Construction
