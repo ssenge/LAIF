@@ -14,6 +14,7 @@ import CdsBcastMsg
 import CdsBcast
 import CdsBcastFull
 import CdsTheorem5
+import CdsPlanar
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -244,3 +245,22 @@ import CdsTheorem5
 #print axioms CdsTheorem5.cds_theorem5_two
 #print axioms CdsTheorem5.bitsF_le
 #print axioms CdsTheorem5.cds_theorem5_nonvacuous
+#print axioms CdsPlanar.isMinor_refl
+#print axioms CdsPlanar.reachable_mono
+#print axioms CdsPlanar.isMinor_trans
+#print axioms CdsPlanar.card_le_of_isMinor
+#print axioms CdsPlanar.planarG_of_isMinor
+#print axioms CdsPlanar.planarG_of_card_lt
+#print axioms CdsPlanar.not_planarG_top_five
+#print axioms CdsPlanar.clusterGraph_isMinor
+#print axioms CdsPlanar.girthEdgeBound_cluster
+#print axioms CdsPlanar.isDom_of_isTotalDom
+#print axioms CdsPlanar.three_le_succ
+#print axioms CdsPlanar.cds_theorem1_planar
+#print axioms CdsPlanar.cds_theorem2_planar
+#print axioms CdsPlanar.cds_corollary3_planar
+#print axioms CdsPlanar.cds_corollary4_planar
+#print axioms CdsPlanar.cds_theorem5_twelve_planar
+#print axioms CdsPlanar.cds_theorem5_two_planar
+#print axioms CdsPlanar.planar_connected_two
+#print axioms CdsPlanar.cds_planar_nonvacuous

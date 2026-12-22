@@ -1,6 +1,6 @@
 # Connected dominating sets of planar networks in a constant number of rounds
 
-Posted 11 Dec 2026. Status: Claim, with the proofs below, numerical checks of the connection step in [sim](sim/), and a Lean proof of the connection step and its rounds in the message model, assuming Euler's edge bound for the cluster graph and, for the ratios of Theorems 1, 2 and 5 and Corollaries 3 and 4, the algorithms of [1] and, for Theorem 5, the order of [2], in [lean](lean/).
+Posted 11 Dec 2026. Status: Claim, with the proofs below, numerical checks of the connection step in [sim](sim/), and a Lean proof of the connection step and its rounds in the message model, assuming Euler's edge bound for planar graphs and, for the ratios of Theorems 1, 2 and 5 and Corollaries 3 and 4, the algorithms of [1] and, for Theorem 5, the order of [2], in [lean](lean/).
 
 ## Result
 
@@ -144,13 +144,20 @@ The modules from [`lean/CdsCongest.lean`](lean/CdsCongest.lean) to [`lean/CdsThe
 - `bitsF_le`: if 1 ≤ L ≤ n and R + 1 ≤ n^c, the messages of this algorithm have at most max(B₀, B₂) + (c + 6)(log₂ n + 1) + 7 bits, with the logarithm rounded down, where B₀ and B₂ are the message sizes of the two given algorithms.
 - Non-vacuity. `cds_theorem5_nonvacuous` meets the hypotheses of both bounds for the class consisting of the edge on two vertices, with ε = 1, L = 25, d = 2, equal ranks, and the algorithm in which every vertex outputs true.
 
+[`lean/CdsPlanar.lean`](lean/CdsPlanar.lean) states the results for connected planar networks.
+
+- `PlanarG G`: neither K₅ nor K₃,₃ is a minor of G, which is planarity by Wagner's theorem; a minor is given by disjoint connected branch sets (`IsMinor`). `isMinor_trans` and `planarG_of_isMinor`: a minor of a planar graph is planar. `clusterGraph_isMinor`: the cluster graph H is a minor of G, with the cells as branch sets.
+- `EulerGirth`: Euler's edge bound for planar graphs, that is `GirthEdgeBound H g` for every finite planar graph H and every g ≥ 3. This classical theorem is a hypothesis of the next item. `girthEdgeBound_cluster` derives from it the bound for the cluster graph of every dominating set of a planar graph.
+- `cds_theorem1_planar`, `cds_theorem2_planar`, `cds_corollary3_planar`, `cds_corollary4_planar`, `cds_theorem5_twelve_planar` and `cds_theorem5_two_planar`: the bounds above for all connected planar graphs on a vertex set V with at least two vertices (on a single vertex there is no total dominating set, so there only the statement for Theorem 2 has content). The hypotheses are `EulerGirth` and the cited algorithms of [1] and, for Theorem 5, [2] on connected planar graphs.
+- Non-vacuity. `cds_planar_nonvacuous` meets the hypotheses on the deterministic algorithms for total domination and on the order, for ε = 1, L = 25 and d = 2, on the networks with two vertices, where the single edge is the only connected planar graph (`planar_connected_two`), `cds_theorems_nonvacuous` and `cds_corollary3_nonvacuous` cover those of Theorem 2 and Corollary 3 there, and `not_planarG_top_five` shows that K₅ is not planar.
+
 ## Scope
 
 - The factors 6 and 7 come from [1]. The connection step works on every total dominating set, with |S| < (2 + 4/(L − 1)) |T|, and on every dominating set, with |S| ≤ (3 + 4/(L − 1)) |D|.
 - For Theorems 1 and 2 and Corollaries 3 and 4 the rounds are counted in LOCAL, where the cycles of step 3 are collected with messages of unbounded size. Theorem 5 is stated in broadcast CONGEST with a known bound N as above; its function f comes from the bound d(3L) of [2, Theorem 3], which is not explicit.
 - Corollary 4 and the second bound of Theorem 5 assume a common polynomial bound on the identifiers, as [1, Theorem D (ii)].
 - The guarantee of Corollary 3 holds in expectation, as the one of [1, Theorem D (i)].
-- Not formalized: that H is planar, as a minor of G, and Euler's edge bound for planar graphs of girth g, which together enter `connection_total` and `connection_dom` as the hypothesis `GirthEdgeBound`; that the cells of step 1 with the identifier tie-break meet the hypotheses on `ctr` (immediate from their definition; the algorithms in Lean choose the centres by a fixed choice function (`ctrL_spec`); the realizing edges are chosen in the same way for LOCAL (`realE_isRealizing`) and by the identifiers for Theorem 5 (`rpK_isRealizing`)); that r₀ is constant or O(log* n), that r₂ is O(f(ε) log n), that d is bounded by a function of L, that R is polynomial in n and that the given algorithms use messages of O(log n) bits, which come from [1] and [2], so that the total of O(f(ε) log n) rounds follows in the text; the round counts of all results without knowledge of the vertex set; and the results of [1] and [2].
+- Not formalized: Euler's edge bound for planar graphs of girth g (`EulerGirth`); that the cells of step 1 with the identifier tie-break meet the hypotheses on `ctr` (immediate from their definition; the algorithms in Lean choose the centres by a fixed choice function (`ctrL_spec`); the realizing edges are chosen in the same way for LOCAL (`realE_isRealizing`) and by the identifiers for Theorem 5 (`rpK_isRealizing`)); that r₀ is constant or O(log* n), that r₂ is O(f(ε) log n), that d is bounded by a function of L, that R is polynomial in n and that the given algorithms use messages of O(log n) bits, which come from [1] and [2], so that the total of O(f(ε) log n) rounds follows in the text; the round counts of all results without knowledge of the vertex set; and the results of [1] and [2].
 
 ## References
 

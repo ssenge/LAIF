@@ -10,7 +10,7 @@ rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 name = "CdsCount"
 roots = ["CdsCount", "CdsConnect", "LocalGather", "CdsLocal", "CdsCompose", "CdsRatio",
   "CongestTools", "CongestCode", "CdsCongest", "CdsTables", "CdsTabRec", "CdsBcastCore", "CdsBcastMsg",
-  "CdsBcast", "CdsBcastFull", "CdsTheorem5"]
+  "CdsBcast", "CdsBcastFull", "CdsTheorem5", "CdsPlanar"]
 
 [[lean_lib]]
 name = "Cslib"
