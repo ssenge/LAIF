@@ -1,0 +1,5 @@
+'NeuralSynchronizer.fires_early_or_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeuralSynchronizer.timer_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeuralSynchronizer.not_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeuralSynchronizer.chain_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeuralSynchronizer.not_example' depends on axioms: [propext, Classical.choice, Quot.sound]
