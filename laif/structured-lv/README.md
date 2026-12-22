@@ -9,8 +9,10 @@
 | Theorem 1 | A community of $n$ species, each with any number of age or stage classes, in which density acts on the log growth rates through a matrix $A$ and equally on all classes of a species. The environment is arbitrary (seasons, noise, harvest pulses) and interactions may be delayed. If $A$ is Volterra-Lyapunov stable, every bounded solution has the long-run mean abundances $\bar x$ given by the linear complementarity problem $x\ge0$, $\gamma+Ax\le0$, $x_i(\gamma+Ax)_i=0$, where $\gamma_i$ is the growth rate of species $i$ without density dependence. Species $i$ has the long-run growth rate $(\gamma+A\bar x)_i$ | Claim (written proof below); simulations |
 | Corollary | All species have positive mean abundance if and only if $-A^{-1}\gamma>0$, a simplicial cone in $\gamma$. Proportional culling plans with the same $\gamma$ give the same mean weighted abundances of all species, whatever the season and the age classes | Claim |
 
-Previous result: for species without classes, white noise and Volterra-Lyapunov stable $A$, the same complementarity problem gives the long-run means [1]. The case of a constant environment is classical [2]. The proof here works along each
-single solution, so it needs no Markov property and no nondegenerate noise.
+Previous result: for species without classes, white noise and Volterra-Lyapunov stable $A$, the same complementarity problem gives the long-run means [1]. The case of a constant environment is classical [2]. Conditions on the averages of the growth rates that imply
+persistence of all species are known for nonautonomous Lotka-Volterra systems without classes [5, 6], and algebraic criteria for permanence that do not depend on the size and distribution of the delays are known for
+Kolmogorov systems with periodic or autonomous Lotka-Volterra subsystems [7]. Theorem 1 gives the values of the long-run means and the set of surviving species, also when some species die out, and includes classes within the species. The proof works along each
+single solution, so it needs no Markov property and no nondegenerate noise. Permanence, as in [5, 7], is a stronger form of coexistence than positive means and is not claimed.
 
 ## Setting
 
@@ -77,6 +79,9 @@ The scripts test which species are excluded, the growth rates of the excluded sp
 2. Y. Takeuchi, N. Adachi. The existence of globally stable equilibria of ecosystems of the generalized Volterra type. *Journal of Mathematical Biology*, 1980.
 3. J. Hofbauer, S. Sorin, Y. Viossat. Time average replicator and best-reply dynamics. *Mathematics of Operations Research*, 2009. The link between time averages and best-reply dynamics in games, related to the averages used above.
 4. G. Roth, S. J. Schreiber. Persistence in fluctuating environments for interacting structured populations. *Journal of Mathematical Biology*, 2013. General persistence theory for structured populations.
+5. S. Ahmad, A. C. Lazer. Average growth and total permanence in a competitive Lotka-Volterra system. *Annali di Matematica Pura ed Applicata*, 2005.
+6. J. Li, J. Yan. Partial permanence and extinction in an N-species nonautonomous Lotka-Volterra competitive system. *Computers & Mathematics with Applications*, 2008.
+7. Z. Hou. Permanence criteria for Kolmogorov systems with delays. *Proceedings of the Royal Society of Edinburgh: Section A Mathematics*, 2014.
 
 ## Use of AI
 
