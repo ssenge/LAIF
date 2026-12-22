@@ -1,3 +1,4 @@
+import SigregVar.Shape
 import SigregVar.Assemble
 import SigregVar.Directions
 import SigregVar.ScaleGrad
@@ -201,3 +202,15 @@ import SigregVar.DoubleSum
 #print axioms SigregVar.argmin_expand_content
 #print axioms SigregVar.inner_density
 #print axioms SigregVar.inner_density_needs_two
+#print axioms SigregVar.Shape.Phi_formula
+#print axioms SigregVar.Shape.Phi_formula_content
+#print axioms SigregVar.Shape.deriv_cov
+#print axioms SigregVar.Shape.deriv_cov_content
+#print axioms SigregVar.Shape.sphere_averages
+#print axioms SigregVar.Shape.sphere_averages_content
+#print axioms SigregVar.Shape.var_shape_exact
+#print axioms SigregVar.Shape.var_shape_exact_content
+#print axioms SigregVar.Shape.D2_eq
+#print axioms SigregVar.Shape.eta_eq
+#print axioms SigregVar.Shape.var_shape_leading
+#print axioms SigregVar.Shape.var_shape_leading_content

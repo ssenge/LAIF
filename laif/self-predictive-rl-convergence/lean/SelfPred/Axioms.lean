@@ -1,3 +1,4 @@
+import SelfPred.Generic2
 import SelfPred.Generic
 import SelfPred.GlobalMax
 import SelfPred.Limit
@@ -72,3 +73,15 @@ import SelfPred.Inertia
 #print axioms SelfPred.Q_nonsing_needs_rank
 #print axioms SelfPred.unstable_hyps
 #print axioms SelfPred.unstable_start
+#print axioms SelfPred.cor4_ae_iff
+#print axioms SelfPred.cor4_psd
+#print axioms SelfPred.cor4_wrong_sign
+#print axioms SelfPred.cor4_wrong_open
+#print axioms SelfPred.wrong_sign_exists
+#print axioms SelfPred.no_wrong_sign_of_rank_eq
+#print axioms SelfPred.invariant_start_stays
+#print axioms SelfPred.flow_unique
+#print axioms SelfPred.cor4_psd_content
+#print axioms SelfPred.cor4_wrong_content
+#print axioms SelfPred.wrong_sign_needs_rank
+#print axioms SelfPred.invariant_start_content

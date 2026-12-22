@@ -1,3 +1,5 @@
+import NcConv.EmaConv
+import NcConv.Rest
 import NcConv.NullSet
 import NcConv.IsoConv
 import NcConv.Scalar
@@ -118,3 +120,27 @@ import NcConv.Ema
 #print axioms NcConv.NullSet.isolated_square
 #print axioms NcConv.NullSet.sphere_nonvacuous
 #print axioms NcConv.NullSet.orbit_jac_nonvacuous
+#print axioms NcConv.Rest.basin_S2_open
+#print axioms NcConv.Rest.thm2_full
+#print axioms NcConv.Rest.thm2_nonvacuous
+#print axioms NcConv.Rest.thm7_full
+#print axioms NcConv.Rest.thm7_nonvacuous
+#print axioms NcConv.Rest.colspace_const
+#print axioms NcConv.Rest.colspace_const_sg
+#print axioms NcConv.Rest.colspace_const_ema
+#print axioms NcConv.Rest.colspace_nonvacuous
+#print axioms NcConv.Rest.orbit_dim
+#print axioms NcConv.Rest.orbit_dim_sg
+#print axioms NcConv.Rest.orbit_dim_nonvacuous
+#print axioms NcConv.ema_bounded
+#print axioms NcConv.ema_converges
+#print axioms NcConv.ema_converges_balanced
+#print axioms NcConv.ema_planar
+#print axioms NcConv.ema_exists
+#print axioms NcConv.prop5
+#print axioms NcConv.prop5_mono
+#print axioms NcConv.phi_eq
+#print axioms NcConv.exists_sqrtP
+#print axioms NcConv.ema_converges_nonvacuous
+#print axioms NcConv.ema_planar_nonvacuous
+#print axioms NcConv.prop5_nonvacuous

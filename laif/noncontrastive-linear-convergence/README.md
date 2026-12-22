@@ -51,7 +51,8 @@ becomes symmetric, and describes the structure of the equilibrium sets.
 
 For both flows, B'ᵀB + BᵀB' − A'Aᵀ − AA'ᵀ = −2λ(BᵀB − AAᵀ), since the terms with R cancel (C enters only through R).
 Hence D(t) = e^{−2λt} D(0), and {D = 0} is invariant. On it, the range of Bᵀ equals the range of BᵀB = AAᵀ, which is the
-column space of A, so A' = −BᵀR − λA has its columns in that space and the space does not move.
+column space of A, and A' = −BᵀR − λA has its columns in that space. For a fixed vector v put y = Aᵀv. Then |Bv| = |y|, so |y'| ≤ c|y| on every
+bounded time interval, and y vanishes at all times or at none. So the orthogonal complement of the column space, and with it the space, does not move.
 
 ### Theorem 2
 
@@ -215,9 +216,12 @@ The folder [`lean/`](lean/) holds the library `NcConv` (Lean 4.36.0-rc1, Mathlib
 - `NcConv/IsoConv.lean`: Theorem 6 and the convergence in Theorem 7. For Σ = ρI and symmetric Σ_yx every solution is bounded (`bounded_iso`) and ‖B − Bᵀ‖ ≤ (‖B₀ − B₀ᵀ‖ + ct)e^{−λt} from every start (`sym_decay_full`). For Σ_yx = τI, τ > 0 and Δ ≠ 0 every solution converges to an equilibrium with B positive semidefinite, eigenvalues in {0, r₁, r₂} and AAᵀ = B² (`converges_iso`). `iso_nonvacuous_skew` and `iso_nonvacuous_nonzero` give a non-symmetric solution and one with a nonzero limit.
 - `NcConv/NullSet.lean`: the null sets and Proposition 4. The Jacobian at a point of S₁ has the eigenvalue r₁√Δ > 0 (`jac_positive_S1`); at a point of S₂ its eigenvalues are 0 or negative, and its kernel is the tangent space of S₂ (`jac_negative_S2`). The starts that converge to S₁ form a Lebesgue null set (`null_S1`), and so do, for isotropic data and any m, the starts whose limit has the predictor eigenvalue r₁ (`null_iso_r1`). The orthogonal group maps solutions to solutions (`orbit_sol`), the orbit directions lie in the kernel of the Jacobian (`orbit_jac`), and for m < n no equilibrium with A ≠ 0 is isolated (`orbit_not_isolated_sg`, `orbit_not_isolated_ema`). `null_S1_nonvacuous` shows that the null set is not empty.
 
+- `NcConv/Rest.lean`: for m = 1 the basin of S₂ is open (`basin_S2_open`), and `thm2_full` states Theorem 2 as a whole. `thm7_full` states Theorem 7 as a whole, for both signs of τ. The column space of A is constant on {D = 0} for every m and both flows (`colspace_const`). The orbit directions at an equilibrium span a space of dimension at least k(2n − k − 1)/2, k = rank A, in the kernel of the Jacobian, for both flows (`orbit_dim`, `orbit_dim_sg`). `thm2_nonvacuous`, `thm7_nonvacuous`, `colspace_nonvacuous` and `orbit_dim_nonvacuous` give examples.
+- `NcConv/EmaConv.lean`: the convergence in Proposition 3 and Proposition 5. For m = 1, ρ, λ, κ > 0 and τ ≠ 0 the moving-average flow has a solution from every start (`ema_exists`), every solution is bounded (`ema_bounded`), and it converges to the origin or to a point (r e, sign(τ) r e eᵀ, r e) with ρr² − |τ|r + λ = 0 (`ema_converges`), also for Δ = 0. The proof uses the function ρr³/3 + λr + τp²/2 − τrp, which decreases along the planar system, in place of limit sets (`ema_planar`). The derivative of Φ in Proposition 5 is the stated sum of squares (`prop5`), nonnegative for τ ≥ 0, and for τ > 0 zero only at a symmetric orthogonal polar factor (`prop5_mono`).
+
 Assuming: for the null sets, that the starts of a C¹ flow that converge to an equilibrium with an unstable eigenvalue form a null set (`CenterStableNull`, from the center-stable manifold theorem [5]). It is a `Prop` that these theorems take as a hypothesis; all other theorems have no such hypothesis.
 
-Not formalized: the constant column space in Theorem 1 for m ≥ 2, the open basin of S₂ in Theorem 2, Theorem 7 for τ < 0, the orbit dimension and the normally attracting form in Proposition 4, and Propositions 3 and 5.
+Not formalized: the open basin of S₂ and the null set of S₁ for the moving-average flow in Proposition 3, and the normally attracting form in Proposition 4.
 
 ## Simulations
 

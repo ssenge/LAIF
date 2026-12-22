@@ -1,3 +1,4 @@
+import SelfPred.Generic2
 import SelfPred.Generic
 import SelfPred.GlobalMax
 import SelfPred.Algebra
