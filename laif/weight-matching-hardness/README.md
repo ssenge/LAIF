@@ -31,10 +31,15 @@ NP-hardness of the weight-matching objective, strong and without a polynomial-ti
 - `WMInstance`, `F`, `sqDist`: two networks with two hidden layers and natural-number weights, the inner product after permuting the hidden units, and the squared distance. `sqDist_add_two_F` shows that sqDist + 2F is the sum of the squared weights, so minimising the distance is maximising F.
 - `toWM`: the reduction from a balanced biclique instance. `toWM_iff` shows that the instance reaches its threshold 2n + k² exactly when the graph has a K_{k,k}, for every k (k > n gives a no-instance on both sides).
 - `size_toWM`: the size of the image is at most 10 (size + 1)².
-- `PolyReduction`, `PolyReduction.comp`, `weightMatching_hard`: maps that preserve the answer and have a polynomial size bound compose. These definitions do not ask that the map is computable, so `weightMatching_hard` is bookkeeping for composition and not a formal NP-hardness theorem. The content of the reduction is in `toWM_iff` and `size_toWM`, where the map `toWM` is an explicit formula.
 - Examples: a yes-instance and a no-instance of the biclique problem map to instances that reach and do not reach the threshold, and the threshold is attained with equality.
 
-Not formalized: the polynomial running time of the reduction and with it the NP-hardness statement, membership in NP, the classical NP-completeness of the balanced biclique problem [2], and the statement about alternating best responses, which is checked by script.
+`lean/WeightMatching/Alternating.lean`:
+
+- `Step`, `exists_step`, `Step.mono`: one exact best response for either hidden layer, its existence in every state, and the fact that the objective never decreases.
+- `alternating_value`: on the family above (`gap n k`, k ≤ n) every state reached from the identity by exact best responses, in any order of the layers and with any choice among the maximisers, has F = 2n + k.
+- `gap_optimum`: for 2k ≤ n the maximum of F on the same instance is 2n + k². `gap_strict` shows that the two values differ for k ≥ 2, and an example with n = 4, k = 2 gives a state whose value is not 2n + k.
+
+Not formalized: the polynomial running time of the reduction and with it the NP-hardness statement, membership in NP, and the classical NP-completeness of the balanced biclique problem [2].
 
 ## Script
 

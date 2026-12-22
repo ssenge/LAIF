@@ -7,7 +7,7 @@ Instances of the weight-matching decision problem are two multilayer perceptrons
 of width `n`, with natural-number weights, and a threshold `t`. The objective `F` is the inner product of the
 weight vectors after permuting the hidden units of the second network, and `sqDist` is the squared Euclidean distance.
 The reduction maps a balanced biclique instance to such an instance and is correct for every `k`, with an explicit
-polynomial bound on the instance size. Hardness for an abstract problem class transfers along the reduction.
+polynomial bound on the instance size.
 -/
 
 open Finset
@@ -170,52 +170,6 @@ theorem size_toWM (J : BBCInstance) : (toWM J).size ≤ 10 * (J.size + 1) ^ 2 :=
   have h3 : J.k ≤ s := Nat.le_add_left _ _
   have h4 : J.k * J.k ≤ s * s := Nat.mul_le_mul h3 h3
   nlinarith [Nat.zero_le s]
-
-/-! ### Polynomial reductions with a size bound, and transfer of hardness -/
-
-/-- A many-one reduction `f` between decision problems with a polynomial bound on the size of the image. The
-Turing-machine running time of `f` is not modelled; `f` is an explicit closed formula. -/
-structure PolyReduction {α β : Type} (P : α → Prop) (Q : β → Prop) (sa : α → ℕ) (sb : β → ℕ) where
-  f : α → β
-  correct : ∀ a, P a ↔ Q (f a)
-  size_poly : ∃ c e : ℕ, ∀ a, sb (f a) ≤ c * (sa a + 1) ^ e
-
-/-- The reduction of this file. -/
-def bbcToWM : PolyReduction BBCInstance.Holds WMInstance.Holds BBCInstance.size WMInstance.size where
-  f := toWM
-  correct J := (toWM_iff J).symm
-  size_poly := ⟨10, 2, size_toWM⟩
-
-/-- Polynomial reductions compose. -/
-def PolyReduction.comp {α β γ : Type} {P : α → Prop} {Q : β → Prop} {R : γ → Prop} {sa : α → ℕ} {sb : β → ℕ}
-    {sc : γ → ℕ} (r₁ : PolyReduction P Q sa sb) (r₂ : PolyReduction Q R sb sc) : PolyReduction P R sa sc where
-  f := r₂.f ∘ r₁.f
-  correct a := (r₁.correct a).trans (r₂.correct (r₁.f a))
-  size_poly := by
-    obtain ⟨c₁, e₁, h₁⟩ := r₁.size_poly
-    obtain ⟨c₂, e₂, h₂⟩ := r₂.size_poly
-    refine ⟨c₂ * (c₁ + 1) ^ e₂, e₁ * e₂, fun a => ?_⟩
-    have hx : 1 ≤ (sa a + 1) ^ e₁ := Nat.one_le_pow _ _ (Nat.succ_pos _)
-    calc sc (r₂.f (r₁.f a)) ≤ c₂ * (sb (r₁.f a) + 1) ^ e₂ := h₂ _
-      _ ≤ c₂ * ((c₁ + 1) * (sa a + 1) ^ e₁) ^ e₂ := by
-          apply Nat.mul_le_mul_left
-          apply Nat.pow_le_pow_left
-          have := h₁ a
-          nlinarith
-      _ = c₂ * (c₁ + 1) ^ e₂ * (sa a + 1) ^ (e₁ * e₂) := by rw [mul_pow, ← pow_mul]; ring
-
-/-- Hardness for a problem class `C` (a predicate on decision problems, for instance NP): every problem of the class
-reduces to `Q` by a polynomial reduction with a size bound. -/
-def Hard (C : ∀ {α : Type}, (α → Prop) → Prop) {β : Type} (Q : β → Prop) (sb : β → ℕ) : Prop :=
-  ∀ (α : Type) (L : α → Prop) (sa : α → ℕ), C L → Nonempty (PolyReduction L Q sa sb)
-
-/-- **Hardness transfer.** If every problem of the class `C` reduces to the balanced biclique problem (the classical
-result for NP, taken as a hypothesis), then every problem of `C` reduces to weight matching with two hidden layers. -/
-theorem weightMatching_hard (C : ∀ {α : Type}, (α → Prop) → Prop)
-    (hBBC : Hard C BBCInstance.Holds BBCInstance.size) : Hard C WMInstance.Holds WMInstance.size :=
-  fun α L sa hL => by
-    obtain ⟨r⟩ := hBBC α L sa hL
-    exact ⟨r.comp bbcToWM⟩
 
 /-! ### Non-vacuity -/
 
