@@ -8,7 +8,7 @@ Sections 1 to 9 treat 3-set agreement among five processes. Section 10 chains th
 
 A scan returns both components atomically. An update replaces one component without reading memory. Both components are initially empty.
 
-Validity requires every output to be an input. Agreement permits at most three distinct outputs in an execution. Obstruction-freedom requires every undecided process running alone from a reachable configuration eventually to decide. Anonymity means that processes with identical inputs and identical observations behave identically.
+Validity requires every output to be an input. In Sections 1 to 9, agreement permits at most three distinct outputs in an execution. Obstruction-freedom requires every undecided process running alone from a reachable configuration eventually to decide. Anonymity means that processes with identical inputs and identical observations behave identically.
 
 We may assume that processes alternate scans and updates, start with a scan and decide only after a scan, inserting an ignored initial scan when necessary. Consecutive scans can be simulated locally using the same view. Between consecutive updates, and before a decision following an update, insert an ignored scan. These transformations preserve correctness and solo termination.
 
@@ -36,7 +36,7 @@ The pigeonhole principle proves the claim. Fix such a homogeneous family $D$ of 
 
 Unless otherwise specified, all processes first scan empty. Any number of advanced processes can be prepared successively, since each overwrites $R_1$ before scanning again and $R_2$ remains empty.
 
-After these preparations a fresh process $A(a)$ can run alone and decide $a$. Two independently pending updates to different components then erase its entire execution. Nobody else has seen $a$.
+After these preparations a fresh process $A(a)$ can run alone and decide $a$. Two independently pending updates to different components then erase its entire execution. Nobody else has seen $a$, and no other participant has input $a$.
 
 ## 2. Univalence
 
@@ -125,7 +125,7 @@ Five challengers for one anchor are enough for the rest of the proof.
 
 Write memory in challenger-component, anchor-component order. Denote the independently prepared updates by $U_i,V_c$. Thus $(U_i,V_c)$ is univalent for $i$.
 
-All remaining executions use exactly $A,C,I,J,K$, with distinct inputs unless a duplicate is explicitly specified. Prepare all advanced writers first, run $A\to a$, and install $U_i,V_c$ as required. The output $a$ remains hidden.
+All remaining executions in Sections 5 to 9 use exactly $A,C,I,J,K$, with distinct inputs unless a duplicate is explicitly specified. Prepare all advanced writers first, run $A\to a$, and install $U_i,V_c$ as required. The output $a$ remains hidden.
 
 ## 5. The first crossing
 
@@ -167,7 +167,7 @@ If neither win is destroyed, execute $C\to i,\ K\to k,\ L_j,Y_i,\ J\to j$. The o
 
 Finally, if $L_j$ is a later update than $U_j$, preparing $J$ last before $L_j$ permits the additional anchor decision $j$ in the first comparison. Three histories force genuine univalence, so $s_j(Y_i)=s_j(Y_k)$. This common value lies in $\lbrace i,j\rbrace \cap\lbrace k,j\rbrace =\lbrace j\rbrace$, so $j$ retains.
 
-Delete the exceptional retaining reader. At least four challengers remain. ∎
+Delete the exceptional retaining reader, if there is one. At least four challengers remain. ∎
 
 ## 6. Mixed configurations
 
@@ -197,7 +197,7 @@ Fix one remaining challenger $k$. Prepare all three $Y$'s with $K$ last. Memory 
 
 **Proof.** If $I$ decides without replacing $U_k$, it decides $i$ by Lemma 6. Execute $Y_j$. The survivors $C,J,K$ have seen neither $a$ nor $i$. But $J$ solos to $j$ and $K$ executes $Y_k$ and solos to $k$, contradicting Lemma U.
 
-Suppose instead $K\to k$ leaves $U_k$ intact. This run of $K$ comes first in every execution of the rest of this proof. Prepare $J$ before $Z_j$. Execute $C\to j,\ Z_j,Y_i$. Lemma 7 excludes $k$ from the writers' outputs. Since $a,k,j$ have occurred, both must decide $j$.
+Suppose instead $K\to k$ leaves $U_k$ intact. This run of $K$ comes first in every execution of the rest of this proof. Prepare $J$ before $Z_j$. Execute $C\to j,\ Z_j,Y_i$. Lemma 7 excludes $k$ from the writers' outputs. Since $a,k,j$ have occurred, each of them must decide $j$ when it runs alone.
 
 If $I$ prepares another anchor-component update $B_i$ before $Z_i$, prepare $J$ before $Z_j$ and $I$ before $B_i$ in either order. The anchor decides $i$ or $j$. After the identical cover $Z_j,B_i$, Lemma 7 excludes $k$. The history with anchor decision $i$ forces the solo outputs of both writers to be $i$, and the other history forces both to be $j$, although the states of the two writers and the memory are the same. Thus $Z_i$ is the next update of $I$ after $Y_i$.
 
@@ -223,7 +223,7 @@ B_i=Y_i,\qquad
 
 Prepare $I$ before $B_i$, then $J,K$ before $Z_j,Z_k$ in either order. Let $C$ decide $j$ or $k$. Execute $Z_j,B_i$.
 
-Lemma V equates all survivor outputs modulo $j\sim k$. Lemma 7 puts the two writers' outputs in $\lbrace i,j\rbrace$. Indeed, replay only $I,J$ from the common start, without the later preparation of $K$ and the solo run of $C$. Each preparation begins by overwriting the anchor component, and the final cover overwrites both components before either writer scans again, so the states of both writers and the final memory are the same. Executing pending $Z_k$ gives $q_i$. Thus $q_i\in\lbrace i,j,k\rbrace$. Varying $j$ gives $q_i\in\lbrace i,k\rbrace$.
+Lemma V equates all survivor outputs modulo $j\sim k$. Lemma 7 puts the two writers' outputs in $\lbrace i,j\rbrace$. Indeed, replay only $I,J$ from the common start, without the later preparation of $K$ and the solo run of $C$. Each preparation that contains an update begins by overwriting the anchor component, and the final cover overwrites both components before either writer scans again, so the states of both writers and the final memory are the same. Executing pending $Z_k$ gives $q_i$. Thus $q_i\in\lbrace i,j,k\rbrace$. Varying $j$ gives $q_i\in\lbrace i,k\rbrace$.
 
 If $B_i$ is a later update than $Y_i$, prepare $I$ last before $B_i$, permitting the third anchor decision $i$. Genuine univalence and variation of $j$ force $q_i=i$.
 
@@ -239,7 +239,7 @@ The survivors $C,I,K$ have seen neither $a$ nor $j$. Lemma U forces $i$ even aft
 
 If both wins persist, $C\to k,\ J\to j,\ B_i,Z_k,\ I\to i$ gives four outputs.
 
-Delete the exceptional reader. At least two values besides $k$ remain. Now $q_i=k$, so the first comparison forces both writers at $(Z_j,Y_i)$ to decide $j$. ∎
+Delete the exceptional reader, if there is one. At least two values besides $k$ remain. Now $q_i=k$, so the first comparison forces both writers at $(Z_j,Y_i)$ to decide $j$. ∎
 
 ## 9. Contradiction
 
@@ -323,7 +323,7 @@ Lemma U is unchanged. Whenever one output is hidden from three undecided survivo
 
 For Lemma V omit $a$ altogether. If identical survivors and memory are reachable after decision $b$ or decision $d$, two distinct continuation outputs must be exactly $\lbrace b,d\rbrace$. Lemma U applies after identifying them. Three distinct possible prior decisions give genuine univalence.
 
-**Lemma 2.** The revised statement is that every covered execution of two processes outputs at most one value. If a pair produces two values, independently prepare another pair on disjoint inputs $d,e$ at the outset. Execute the first pair's cover and continuation, then execute $X_d,E_e$. Memory becomes $(X_d,E_e)$, and the second pair's first solo decision belongs to $\lbrace d,e\rbrace$. This gives three values in a covered four-process execution.
+**Lemma 2.** The revised statement is that every covered execution of two processes with inputs in the chosen subset outputs at most one value. If a pair produces two values, independently prepare another pair on disjoint inputs $d,e$ at the outset. Execute the first pair's cover and continuation, then execute $X_d,E_e$. Memory becomes $(X_d,E_e)$, and the second pair's first solo decision belongs to $\lbrace d,e\rbrace$. This gives three values in a covered four-process execution.
 
 **Lemma 3.** Choose only $b,c$ outside $\lbrace d,e\rbrace$, distinct from each other. Begin with $X_b,E_c$. An own-input decision followed by $X_d,E_e$ hides that decision from three survivors. Otherwise the change at $W$ follows from the covered-pair version of Lemma 2. The two histories ending in $X_d,E_e$ have prior decisions $b,c$. The revised Lemma V suffices since target-only outputs belong to $\lbrace d,e\rbrace$.
 
@@ -371,7 +371,7 @@ No scan intervenes. Every later block has remained stationary since its independ
 
 Write $n=1+4q+r$, with $0\le r<4$. Use one initial solo writer and $q$ four-process blocks. For $r=2$ append a covered pair with one solo decision. For $r=3$ append a three-process block. Leave any unused process idle.
 
-Choose each block from inputs unused by earlier blocks. At most $n$ inputs are removed, leaving at least $N$ available at every choice.
+Choose each block from inputs that are used neither by the initial solo writer nor by earlier blocks. At most $n$ inputs are removed, leaving at least $N$ available at every choice.
 
 The number of distinct outputs is at least
 

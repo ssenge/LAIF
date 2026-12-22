@@ -22,13 +22,13 @@ For 1 ≤ k < n, the general lower bound of [1, Corollary 33] is ⌊(n − 1)/k�
 
 Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2 registers are enough for n = k + 1, and 3 registers are enough for n = k + 2. Hence, for input sets as large as in the theorems, the exact number is 3 for n = 4, k = 2, and for anonymous processes also for n = 5, k = 3. In [1, Section 6] it is conjectured that n − k + 1 is the right number for all n and k, which would put the threshold for 3 registers at n = k + 2.
 
-**Corollary (with [1, Section 5]).** The bound of Theorem 1 also holds for protocols with nondeterministic solo termination, which include randomized wait-free protocols, since each of them can be turned into an obstruction-free protocol with the same registers [1].
+**Corollary (with [1, Section 5]).** The bound of Theorem 1 also holds for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. The bound carries over since each of them can be turned into an obstruction-free protocol with the same registers [1].
 
 **Limits.** Both theorems exclude 2 registers and say nothing beyond 3 registers. The proofs use the size of the input sets, and smaller input sets are not covered.
 
 ## Model
 
-The two registers are replaced by a snapshot object with two components R1 and R2, on which a process can update one component or scan both at once. This only makes protocols more powerful, since a read is a scan whose other entry is ignored. As in [1], every process alternates scans and updates, starts with a scan and outputs only after a scan. Write p(x) for process p with input x. The components are empty at the start.
+The two registers are replaced by a snapshot object with two components R1 and R2, on which a process can update one component or scan both at once. This only makes protocols more powerful, since a read is a scan whose other entry is ignored. As in [1], we may assume that every process alternates scans and updates, starts with a scan and outputs only after a scan. Write p(x) for process p with input x. The components are empty at the start.
 
 A process that runs alone from the start outputs its own input, since it cannot distinguish the execution from one in which all inputs are equal to its own. More generally, if all that some processes have done and seen could also happen in an execution in which all inputs are in a set S, then their outputs are in S by validity.
 
@@ -56,7 +56,7 @@ Let z(b) be ready on R1 and q(e) be ready on R2, with b ≠ e. Whatever the memo
 - If Y = b, take a third process u(e) that is ready on R1. Running alone, it first overwrites the value of z. From then on it sees only values that come from input e, so it outputs e.
 - If Y = e, take a third process v(b) that is ready on R2. Running alone, it first overwrites the value of q. From then on it sees only values that come from input b, so it outputs b.
 
-In both cases z and the third process have different solo outputs. By Lemma U there is a continuation of z, q and the third process with two different outputs. We stop at the second one. Both outputs are in {b, e}. What z(b) and q(e) have done so far is a fixed part of their solo runs, so their states, their pending updates and Y are known in advance. The third process, its input and its preparation can therefore be chosen before the execution starts, and a process that is not chosen stays free for later use.
+In both cases z and the third process have different solo outputs. By Lemma U there is a continuation of z, q and the third process with two different outputs. We stop as soon as the second value is output. Both outputs are in {b, e}. What z(b) and q(e) have done before these two updates is a fixed part of their solo runs, so their states, their pending updates and Y are known in advance. The third process, its input and its preparation can therefore be chosen before the execution starts, and a process that is not chosen stays free for later use.
 
 In the same way, two processes ready on R1 and R2 with the same input b give a block with one output: both do their updates, and one of them runs alone and outputs b.
 
@@ -68,12 +68,12 @@ Let i be the number of immediate processes. If all processes are immediate, they
 
 As long as each side has at least two unused processes, take z, u from side R1 and q, v from side R2, all ready after their first scan. Form a block from z, q and one of u, v as above. The other one stays unused. Let g be the number of these *mixed* blocks. Each of them starts with at least four unused processes and uses three, so at least one process is left.
 
-Now one side has at most one unused process. For the rest of the construction, call the side with more unused processes R1 and the other one R2, and break a tie arbitrarily. So side R1 has at least one unused process and side R2 has at most one. Let d be the number of unused one-sided processes on side R1.
+Now one side has at most one unused process. For the rest of the construction, call the side with more unused processes R1 and the other one R2, together with their components, and break a tie arbitrarily. The mixed blocks chosen so far stay as they are. So side R1 has at least one unused process and side R2 has at most one. Let d be the number of unused one-sided processes on side R1.
 
 - If d > 0, reserve these d processes for solo runs, and let h = d.
 - If d = 0, reserve one crossing process of side R1 for a solo run, and let h = 1.
 
-Let r be the number of processes that are left. All of them are crossing processes of side R1, except for at most one process of side R2. Form ⌊r/3⌋ blocks with three processes, and one block with two processes if the remainder is 2. If the remainder is 1, one process stays idle. In each block z is a process of side R1 that is ready after its first scan. The process q is the process of side R2, if it is still unused, and otherwise a crossing process of side R1 that will be made ready on R2. If there is an unused process of side R2, it is used in the first of these blocks if r ≥ 2, and it stays idle if r = 1. In each block with three processes, the third process is a crossing process of side R1. It is ready on R1 after its first scan, and it can be made ready on R2, so it can play the role of u or of v.
+Let r be the number of processes that are left. All of them are crossing processes of side R1, except for at most one process of side R2. Form ⌊r/3⌋ blocks with three processes, and one block with two processes if the remainder is 2. If the remainder is 1, one process stays idle after its first scan. In each block z is a process of side R1 that is ready after its first scan. The process q is the process of side R2, if it is still unused, and otherwise a crossing process of side R1 that will be made ready on R2. If there is an unused process of side R2, it is used in the first of these blocks if r ≥ 2, and it stays idle if r = 1. In each block with three processes, the third process is a crossing process of side R1. It is ready on R1 after its first scan, and it can be made ready on R2, so it can play the role of u or of v.
 
 ### The execution
 
@@ -84,7 +84,7 @@ Let r be the number of processes that are left. All of them are crossing process
 
 ### The count
 
-The number of processes is n = i + 3g + h + r. The outputs of different parts are different, since their inputs are. Their number is
+If not all processes are immediate, their number is n = i + 3g + h + r. The outputs of different parts are different, since their inputs are. Their number is
 
 i + 2g + h + ⌊2r/3⌋ = ⌊(2n + i + h)/3⌋ ≥ ⌊(2n + 1)/3⌋,
 
