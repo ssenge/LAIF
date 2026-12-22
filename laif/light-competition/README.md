@@ -19,7 +19,7 @@ carries a parameter $\theta$, with variation vanishing as $\theta \to \infty$. T
 with simulations in support. First, the infinite diversity of the strict hierarchy is structurally unstable under
 any $\theta < \infty$. Second, small variation still supports large numbers of coexisting species. Theorem 1
 proves the first for growth factors with analytic log-density and analytic trade-offs, and Theorem 3 the second for growth laws
-without atoms that concentrate at one, in the annual model. For two species, [1] states that with growth variation no two strategies can coexist unless they are
+without atoms that converge to one together with their $\gamma$-th moment, in the annual model. For two species, [1] states that with growth variation no two strategies can coexist unless they are
 dissimilar by a finite amount, since an evolutionarily stable strategy emerges, and that the regions of
 coexistence in its invasion plots never touch the diagonal. Theorem 4 shows that pairs of arbitrarily similar
 species coexist near that strategy, one on each side of it, for every amount of lognormal variation in the model
