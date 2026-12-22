@@ -287,3 +287,32 @@ name = "U02W4_Iterate"
 [[lean_lib]]
 name = "U02W4_Main"
 
+[[lean_lib]]
+name = "U02W2Axioms"
+
+[[lean_lib]]
+name = "U02W2_Lower"
+
+[[lean_lib]]
+name = "U02W2_Main"
+
+[[lean_lib]]
+name = "U02W2_Model"
+
+[[lean_lib]]
+name = "U02W2_Pad"
+
+[[lean_lib]]
+name = "U02W3Axioms"
+
+[[lean_lib]]
+name = "U02W3_Gates"
+
+[[lean_lib]]
+name = "U02W3_Main"
+
+[[lean_lib]]
+name = "U02W3_Qft"
+
+[[lean_lib]]
+name = "U02W3_Qpe"
