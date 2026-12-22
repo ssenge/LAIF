@@ -50,6 +50,19 @@ By Jensen's inequality L = ½ E(Σ h_p)² ≥ ½ (Σ E h_p)² ≥ 0.0173 Σ_λ²
 
 **Theorem 3.** Let h = ⌊M/2⌋ and e = ⌊(m−M)/h⌋ ≥ 2. In W the types 1, ..., h have e + 1 neurons of mass 1/(e+1) each and all other types have one neuron of mass 1. In W' the types h+1, ..., 2h have e + 1 neurons of mass 1/(e+1) and all other types have one. The remaining z = m − M − eh < h rows are zero in both networks. A permutation has at most M pairs of equal type, since every type has one neuron in at least one of the networks, and at most 2z pairs with a zero neuron. So at least m − M − 2z = eh − z > (e−1)h pairs have different types and positive masses, each with min(r_p, s_p) ≥ 1/(e+1). Hence S ≥ h(e−1)/(e+1) ≥ h/3 ≥ M/9, and B ≥ 0.0043 M²/(81 d) ≥ 0.0002 L₀ by Theorem 1.
 
+## Lean
+
+All three theorems are proved in Lean (`lean/`, library `PermBarrier`) with the standard axioms only (`lean/axioms.txt`) and without further hypotheses. The constants differ from those above and are stated here.
+
+- `PermBarrier/Defs.lean`: the uniform distribution on the sphere, the networks, the loss, the barrier as a supremum over the segment, and the assignment cost. A `Student` is a weight matrix of the form described in the Setting section, given by the type and the mass of each neuron. A zero neuron has mass 0.
+- `loss_student`, `loss_nonneg`: every `Student` has loss 0 and no weight matrix has a smaller loss, so these are global minima.
+- `barrier_bounds`: Theorem 1 with the constants 1/1000 and 1, for any two students and every permutation.
+- `exists_large_barrier`: Theorem 3 with c' = 1/100000. `loss_zero_pos` shows that the loss of the zero network is positive, so the bound has content.
+- `expected_barrier_rate` (`PermBarrier/Rate.lean`): Theorem 2 with unspecified absolute constants, for m = M + N. The distribution is given explicitly: M neurons cover all types, the types of the other N are independent and uniform, and the masses of each type are independent standard exponential variables divided by their sum. `integrable_minBarrier` shows that the expectation is that of an integrable function.
+- `cost_lower`, `exists_perm_cost_le`: the two bounds on S. `ExpLemmas.lean` and `Counts.lean` contain the moment bounds for the masses and for the numbers of neurons per type.
+
+Not formalized: that every global minimum has the form of a `Student` ([1], Lemma 2), the sharper constants of Theorems 1 and 3, and the statement that the assignment problem is solvable in polynomial time.
+
 ## Script
 
 `sim/barrier_rate.py` (numpy and scipy, fixed seed, asserts, closed form of the loss): Theorem 1 for 450 sampled pairs of minima with M ∈ {4, 8, 16} and m/M between 2 and 32, for the best permutation of the assignment problem and for a random one; the two bounds on S; the averages of S m/M² and of the relative barrier times (m/M)²; and the family of Theorem 3. The supremum over λ is taken on a grid of 11 points that contains λ = 1/2.
@@ -58,7 +71,8 @@ By Jensen's inequality L = ½ E(Σ h_p)² ≥ ½ (Σ E h_p)² ≥ 0.0173 Σ_λ²
 
 - The input distribution, the orthonormal teacher directions and the output weights fixed to 1 are those of [1]. The distribution of the minima in Theorem 2 is Assumption 3 of [1]; it is not derived from a training algorithm.
 - The constants of Theorem 2 are explicit in the proof and far from sharp.
-- That the matrices above are all global minima is Lemma 2 of [1]. The proofs use only that they are global minima.
+- That there are no other global minima is Lemma 2 of [1]. The proofs use only that the matrices above are global minima.
+- The Lean library uses Lean v4.36.0-rc1 and the Mathlib revision d875a8de5222f62cf1c2fafc7984588adadc990a (`lean/lake-manifest.json`).
 
 ## References
 
