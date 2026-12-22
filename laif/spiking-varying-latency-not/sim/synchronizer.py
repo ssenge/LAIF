@@ -61,21 +61,22 @@ def lats(L):
     yield 'per edge and block', lambda u, v, t: 1 + hash((u, v, t // L, salt)) % L
     yield 'spread', lambda u, v, t: 1 + (t + hash((u, v, salt))) % L
 
-random.seed(int(sys.argv[1])); end = time.time() + float(sys.argv[2]); runs = 0; flips = 0
-while time.time() < end:
-    L = random.choice([1, 2, 2, 3, 3, 4]); n = random.randint(1, 4); d = random.randint(1, 3); layers = []
-    for i in range(d):
-        src = [('u', v) for v in range(n)] + [('y', a, g) for a in range(i) for g in range(len(layers[a]))]
-        layers.append([random.sample(src, random.randint(0 if i == 0 else 1, min(3, len(src)))) for _ in range(random.randint(1, 4))])
-    gates = [('y', i, g) for i in range(d) for g in range(len(layers[i]))]
-    h = [random.choice(gates) for _ in range(n)]
-    init = [random.random() < .5 for _ in range(n)]
-    want = [init]
-    for _ in range(4): want.append(step_sync(want[-1], layers, h))
-    flips += sum(a != b for a, b in zip(want, want[1:]))
-    for name, f in lats(L):
-        got = simulate(L, n, layers, h, init, f, 4)
-        for p in range(5): assert got[p] == {v for v in range(n) if want[p][v]}, (name, L, layers, h, init, p, got[p], want[p])
-        runs += 1
-        if time.time() > end + 20: break
-print(runs, 'runs, all phases right;', flips, 'phase changes in the simulated networks')
+if __name__ == '__main__':
+    random.seed(int(sys.argv[1])); end = time.time() + float(sys.argv[2]); runs = 0; flips = 0
+    while time.time() < end:
+        L = random.choice([1, 2, 2, 3, 3, 4]); n = random.randint(1, 4); d = random.randint(1, 3); layers = []
+        for i in range(d):
+            src = [('u', v) for v in range(n)] + [('y', a, g) for a in range(i) for g in range(len(layers[a]))]
+            layers.append([random.sample(src, random.randint(0 if i == 0 else 1, min(3, len(src)))) for _ in range(random.randint(1, 4))])
+        gates = [('y', i, g) for i in range(d) for g in range(len(layers[i]))]
+        h = [random.choice(gates) for _ in range(n)]
+        init = [random.random() < .5 for _ in range(n)]
+        want = [init]
+        for _ in range(4): want.append(step_sync(want[-1], layers, h))
+        flips += sum(a != b for a, b in zip(want, want[1:]))
+        for name, f in lats(L):
+            got = simulate(L, n, layers, h, init, f, 4)
+            for p in range(5): assert got[p] == {v for v in range(n) if want[p][v]}, (name, L, layers, h, init, p, got[p], want[p])
+            runs += 1
+            if time.time() > end + 20: break
+    print(runs, 'runs, all phases right;', flips, 'phase changes in the simulated networks')

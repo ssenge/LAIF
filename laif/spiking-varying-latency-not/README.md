@@ -10,7 +10,7 @@ neurons, and Ω(L) neurons are necessary [1]. The quadratic size is optimal up t
 |---|---|---|---|
 | Neurons for NOT when latencies up to L may change in every round | Ω(L); O(L²) [1] | more than L(L − 18)/256 (Theorem 1) and at most 5L² + L + 5 (Theorem 3), so Θ(L²) | Proof.paper |
 | Neurons of a synchronizer in this model | Ω(L) [1] | more than L(L − 18)/256, already for a network with one gate (Corollary 2) | Proof.paper |
-| Synchronizer for n threshold gates with m edges, in-degree at most Δ and weights of β bits | Õ(L⁴ · poly(Δ) · n) neurons, Õ(L⁵ log Δ) rounds per simulated round [1] | O(L² log(Δβ) + L (m + n)(β + log Δ)) neurons, O(L³ log(Δβ)) rounds per simulated round ([SYNCHRONIZER.md](SYNCHRONIZER.md)) | Proof.paper |
+| Synchronizer for n threshold gates with m edges, in-degree at most Δ and weights of β bits | Õ(L⁴ · poly(Δ) · n) neurons, Õ(L⁵ log Δ) rounds per simulated round [1] | O(L² + L n + L log(Δβ) + (m + n)(β + log Δ)) neurons, O(L³ + L² log(Δβ)) rounds per simulated round ([SYNCHRONIZER.md](SYNCHRONIZER.md)) | Proof.paper |
 
 To our knowledge the lower bounds and the synchronizer are new.
 
