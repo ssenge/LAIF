@@ -7,13 +7,17 @@
 A community of $S$ species is linearized at an equilibrium. In the classical one-stage model with self-regulation $-1$ and random interactions of variance $K^2/S$, it is stable for complexity $K<1$ and unstable for $K>1$ [2]. In [1] each species has $L$ life stages with their own
 interactions. For two stages, full competition between the stages of a species, and correlation $\rho$ of the interactions across stages, the limit $K<2/\sqrt{1+3\rho}$ was derived there for infinitely fast maturation and reproduction, and finite rates were treated numerically.
 
+Earlier results on the random matrices: for a deterministic matrix plus a matrix with independent, identically distributed entries, a general formula for the eigenvalue density and its support is derived in [4], and eigenvalues outside the support are studied in [5]. For $\rho=0$ the matrix $J$ is of this form up to the zero diagonal blocks, so the formula $K_c=g^{-1/2}$ in
+Theorem 2 (ii) and Theorem 2 (iv) are implied by [4]. Eigenvalues outside the limiting spectrum of polynomials in several independent matrices and deterministic matrices are studied in [6], independent entries with a variance profile and a diagonal deformation in [7], and a conjectural method for the spectral boundary of block matrices is given in [8]. The stability of
+communities with several patches coupled by dispersal, a related block structure, is studied in [9, 10]. The contributions here are the limit for correlated interactions across stages with a proof of both directions, the sharp bound over all life cycles, the explicit 2×2 form, and rates that depend on the interactions.
+
 | Result | Statement | Status |
 |---|---|---|
 | Theorem 1 | The exact critical complexity $K_c$ for any number of stages, any stable life cycles with bounded rates (different for each species) and Gaussian interactions with any nondegenerate covariance across stages | Claim |
 | Theorem 2 (i) | For equal correlation $\rho$ and competition $c$ between the stages, $K_c\le(1+(L-1)c)/\sqrt{1+(L^2-1)\rho}$ for every life cycle, and this is sharp. For $L=2$, $c=1$ it is the limit of [1] for equal maturation and reproduction rates tending to infinity, so no life cycle in this setting is more stable. Fast life cycles with unequal rates stay below the bound | Claim |
 | Theorem 2 (ii) | For $\rho\ge0$ and nonnegative off-diagonal entries of the life cycle matrices, $K_c^{-2}$ is the largest eigenvalue of an explicit 2×2 matrix | Claim |
 | Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Claim |
-| Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$ | Claim |
+| Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$. Implied by [4] | Claim |
 | Theorem 3 | Two stages, equal correlation $\rho\in(-1/3,1)$, $0\le c\le1$, rates that are functions of the row sums of the interactions with at most linear growth and $\kappa$ bounded below, which includes the rule used in [1] for $\Delta>0$: the limit is given by the same 2×2 matrix with the law of the rates that the row sums induce. The dependence adds a term of rank 1, which never causes the instability first | Claim |
 
 The rate $\Delta$ is measured in units of the self-regulation within a stage.
@@ -97,7 +101,7 @@ Let the entries of each block have variance $K^2/S$ and pairwise correlation $\r
 
 $$\begin{pmatrix}(1-\rho)g&(1-\rho)L/q^2\\ \rho w&\rho L^2/q^2\end{pmatrix},\qquad g=\frac1S\sum_i|D_i^{-1}|_F^2,\quad w=\frac1S\sum_i|\mathbf 1^TD_i^{-1}|^2 .$$
 
-  For $\rho=0$ this is $K_c=g^{-1/2}$.
+  For $\rho=0$ this is $K_c=g^{-1/2}$, as implied by [4].
 - (iii) Let $L=2$, $D_i=\begin{pmatrix}-1-\varphi_i&\varphi_i-c\\ \gamma_i-c&-1-\gamma_i\end{pmatrix}$ with reproduction rate $\varphi_i>0$, maturation rate $\gamma_i>0$ and $0\le c\le1$. For every $\rho$ the maximum of $r$ is at $z=0$, and $K_c^{-2}$ is the largest eigenvalue of the matrix in (ii) with $g=(1+m)/q^2+\overline{\kappa^{-2}}$,
   $w=2(1+m)/q^2$, where $\kappa_i=\varphi_i+\gamma_i+1-c$, $m$ is the mean of $((\varphi_i-\gamma_i)/\kappa_i)^2$ and the bar is the mean over the species.
 - (iv) For $L=2$, $c=1$, $\rho=0$, $\varphi_i=\gamma_i=\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$.
@@ -195,3 +199,10 @@ $\rho=-1/(L^2-1)$ are covered only by part (a) of Theorem 1. Not formalized: all
 1. G. Garmire, J. P. O'Dwyer. Heterogeneity among and competition between life stages together extend the stability boundary of complex ecological communities. arXiv:2610.23557.
 2. R. M. May. Will a large complex system be stable? Nature 238, 413-414, 1972.
 3. J. Alt, L. Erdős, T. Krüger, Y. Nemish. Location of the spectrum of Kronecker random matrices. Annales de l'Institut Henri Poincaré, Probabilités et Statistiques, 2019. doi:10.1214/18-aihp894, arXiv:1706.08343.
+4. Y. Ahmadian, F. Fumarola, K. D. Miller. Properties of networks with partially structured and partially random connectivity. Physical Review E, 2015. doi:10.1103/physreve.91.012820.
+5. C. Bordenave, M. Capitaine. Outlier eigenvalues for deformed i.i.d. random matrices. Communications on Pure and Applied Mathematics, 2016. doi:10.1002/cpa.21629.
+6. S. T. Belinschi, C. Bordenave, M. Capitaine, G. Cébron. Outlier eigenvalues for non-Hermitian polynomials in independent i.i.d. matrices and deterministic matrices. Electronic Journal of Probability, 2021. doi:10.1214/21-ejp666.
+7. J. Alt, T. Krüger. Spectrum occupies pseudospectrum for random matrices with diagonal deformation and variance profile. arXiv:2404.17573.
+8. P. Bousseyroux. R-transforms for non-Hermitian block random matrices: a spherical integral approach. arXiv:2609.31730.
+9. D. Gravel, F. Massol, M. A. Leibold. Stability and complexity in model meta-ecosystems. Nature Communications, 2016. doi:10.1038/ncomms12457.
+10. J. W. Baron, T. Galla. Dispersal-induced instability in complex ecosystems. Nature Communications, 2020. doi:10.1038/s41467-020-19824-4.
