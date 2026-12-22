@@ -1,6 +1,6 @@
 # Dispersal-induced growth in seasonal patch models: growth-rate bounds, long and fast limits
 
-Written 30 Nov 2026.
+Written 30 Nov 2026, updated 22 Dec 2026.
 
 **Setting.** A population lives in n patches. The year has K seasons of relative lengths σ_k, and in season k
 patch i has growth rate r_{k,i} and individuals migrate at rate m along a migration generator L_k (Metzler, zero
@@ -22,7 +22,7 @@ seasons.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2; the upper limit of Λ stated as open in [3] | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: the itinerary count of Corollary A (no two consecutive favourable seasons give at most n(a + b)/2). Claim: the analytic step from itineraries to Λ. Numerical: random systems with 2 to 4 patches and seasons |
+| Thm A | Upper bound on the growth rate for all m and T | Conjectured for system (38) of [1]: Λ(m, T) ≤ (a + b)/2; the upper limit of Λ stated as open in [3] | Λ(m, T) ≤ μ(U) for all m, T > 0, with μ(U) the max-plus cycle mean of the season reachability matrices. For system (38), Λ(m, T) ≤ (a + b)/2, so growth occurs there iff a + b > 0 | Lean: Λ(m, T) ≤ μ(U), and for system (38) μ(U) = (a + b)/2 and Λ(m, T) ≤ (a + b)/2. Claim: the growth criterion a + b > 0, which uses Theorem B. Numerical: random systems with 2 to 4 patches and seasons |
 | Thm B | Growth rate for a long period, any migration graph | Limits under a stability hypothesis on the Perron vectors of the frozen seasons [1, Theorem 7]; conjectured values for systems (39) and (41) | lim_{T→∞} Λ(m, T) = μ(V), the max-plus cycle mean of matrices built from the principal eigenvalues of the strongly connected classes in each season, with error O(log T/T). For (39) the limit is max((a + b − m)/2, b), so the conjectured value (a + b − m)/2 holds exactly for m ≤ a − b. For (41) it is max(a − m, b), as conjectured for m ≥ a − b | Claim (written proof). Numerical: closed forms and random systems at T = 10^6 |
 | Thm C | Growth rate for fast migration | Limits under a simple-eigenvalue hypothesis [1, Theorem 12]; conjectured value b for (39) and (41) | For one-way migration out of a set of patches, lim_{m→∞} Λ(m, T) = (1/T) log ρ(Π_k diag(e^{σ_k T r_k}) Q_k) with explicit stochastic matrices Q_k. For (39) and (41) the limit is b for every T | Claim (written proof). Numerical: random one-way systems at m = 10^8 |
 | Thm D | Critical dispersal rate for a long period: how small can migration be and still cause growth | Growth for m ≥ e^{−αT} along a circuit with positive growth index [6]; its growth bound gives α = G_c/J_c per closed itinerary; the asymptotics of the critical curve near the origin stated as open in [1] | With m = e^{−κT}, Λ(m, T) = μ(V^κ) + O(log T/T) uniformly, with V^κ the season matrices of Theorem A minus κ per migration step. The critical rate satisfies m_c = e^{−(κ* + o(1))T}, with κ* the largest growth per migration step over closed itineraries. κ* = (a_1 + a_2)/4 for system (37) of [1], (a + b)/3 for (38) and (39), a/3 for (41) | Claim (written proof). Numerical: random systems at T = 10^4, and −log(m_c)/T against κ* |
@@ -37,7 +37,7 @@ seasons.
 **Notation.** For a matrix W over the max-plus semiring (entries in ℝ ∪ {−∞}, sum = max, product = +), μ(W) is
 its maximal cycle mean. In season k write i ⇝ j if j can be reached from i in the migration graph.
 
-**Theorem A (Claim).** Put U_k(j, i) = σ_k max{ r_{k,l} : i ⇝ l ⇝ j } (−∞ if i does not reach j) and
+**Theorem A (Lean).** Put U_k(j, i) = σ_k max{ r_{k,l} : i ⇝ l ⇝ j } (−∞ if i does not reach j) and
 U = U_K ⊗ ··· ⊗ U_1. Then Λ(m, T) ≤ μ(U) for all m > 0 and T > 0.
 
 *Proof sketch.* By the Lie-Trotter formula, entry (j, i) of exp(s(R_k + m L_k)) is at most e^{s U_k(j,i)/σ_k} times
@@ -82,15 +82,16 @@ radius 1. ∎
 **Theorem D (Claim).** Let V^κ_k(j, i) = max_l [σ_k r_{k,l} − κ (d_k(i, l) + d_k(l, j))], with d_k the number of
 migration steps in season k, and μ(κ) the max-plus cycle mean of V^κ = V^κ_K ⊗ ··· ⊗ V^κ_1. For m = e^{−κT} ≤ 1/T,
 |Λ(m, T) − μ(κ)| ≤ C (1 + log T)/T, uniformly in κ. The function μ is convex, piecewise linear and nonincreasing.
-If every patch is a sink on average and μ(0) > 0, μ has a unique zero κ*, and every zero m_c(T) ≤ 1/T of Λ(·, T)
-satisfies (1/T) log m_c(T) → −κ*. Here
+If every patch is a sink on average and μ(0) > 0, μ has a unique zero κ*, and there is m_0 > 0 such that every
+zero m_c(T) ≤ m_0 of Λ(·, T) satisfies (1/T) log m_c(T) → −κ*. Here
 
 κ* = max { G_c / J_c : c a closed itinerary with J_c ≥ 1 migration steps and total growth G_c }.
 
 *Proof sketch.* In the Dyson series of exp(s(R + mL)), a lineage path with J migration steps carries the factor
 m^J = e^{−κJT}, and the integral over the jump times is e^{T(σ r* + o(1))} for the best rate r* on the path. The
 best path uses at most 2n − 2 steps, which gives matching bounds for each season, and the rest is as in
-Theorem B. ∎
+Theorem B. For 1/T ≤ m ≤ 1 one term of the series gives Λ(m, T) ≥ μ(0) − md − C (1 + log T)/T, with d the largest
+|L_k(l, l)|. So Λ > 0 for 1/T ≤ m ≤ m_0 and large T, if m_0 ≤ 1 and m_0 d ≤ μ(0)/2. ∎
 
 The lower bound on the growth of [6] along a circuit with positive growth index already gives growth for
 m ≥ e^{−(G_c/J_c − o(1))T} for each closed itinerary c. Theorem D adds the matching decay side, so the exponent is
@@ -200,6 +201,7 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   reducible migration graphs.
 - `sim/proof_small_m.py`: Theorem D and Proposition 2. It asserts the scaling limit on random systems, the
   closed forms of κ*, the critical rates at T = 10^4 and the large-m curve of system (37).
+- `sim/check_middle_range.py`: the lower bound for 1/T ≤ m ≤ 1 in Theorem D, on 40 random networks.
 - `sim/proof_mstar.py`: Theorem E. It asserts the 1/T correction, T_c (m − m*) against the constants for
   Figs. 3 and 5 and the system of Proposition 23 of [1], the corner law and the prefactor at the origin.
 - `sim/proof_stoch.py`: Theorem F. It compares Λ^T from long simulations with γ on random reducible systems
@@ -212,7 +214,20 @@ largest change of the rates (comparison of Metzler systems), which is below the 
 
 ## Lean
 
-`lean/DispersalGrowth/Itinerary.lean`, built against Mathlib, standard axioms only (`lean/axioms.txt`):
+Built against Mathlib, standard axioms only (`lean/axioms.txt`).
+
+`lean/DispersalGrowth/TheoremA.lean`:
+- `growthRate_le_cycleMean`: Theorem A, Λ(m, T) ≤ μ(U) for all m, T > 0, any number of patches and seasons and any migration graphs. Λ is
+  defined through the spectral radius of the product of the season exponentials, and μ(U) as the largest mean weight per period of a closed itinerary.
+- `cycleMean_38`, `growthRate_38_le`: for system (38) with b ≤ a, μ(U) = (a + b)/2 and Λ(m, T) ≤ (a + b)/2.
+- `rho_monodromy_pos`, `cycleMean_set`: the spectral radius is positive, and the supremum in μ(U) is over a nonempty bounded set.
+- Non-vacuity: system (38) meets the hypotheses, and for a = 1, b = −1 the bound is 0, below the largest rate.
+
+`lean/DispersalGrowth/ExpBound.lean`:
+- `exp_nonneg_of_metzler`, `exp_pos_iff_reach`, `exp_col_sum`: sign, support and column sums of the exponential of a Metzler matrix.
+- `exp_entry_le`: entry (j, i) of exp(s(R + mL)) is at most e^{su} times that of exp(smL), if u bounds the rates on all routes from i to j.
+
+`lean/DispersalGrowth/Itinerary.lean`:
 - `card_le_half`: positions on a cycle with no two consecutive elements fill at most half of it.
 - `cycle_sum_le`: with b ≤ a, a closed itinerary with no two consecutive favourable steps has total rate at most
   n(a + b)/2.
@@ -227,7 +242,7 @@ largest change of the rates (comparison of Metzler systems), which is below the 
   ℓ(a + 2b)/3 + J(2(a − b)/9 − κ), the combinatorial core of κ* = a/3 in Theorem D.
 - Non-vacuity: the itinerary without jumps and the one that jumps at every step meet the hypotheses.
 
-Not formalized: Lemma A1, the passage from itineraries to Λ and from itinerary values to κ*, Theorems B to G, and Propositions 1 and 2.
+Not formalized: the limit (a + b)/2 for T → ∞ in Corollary A and the growth criterion, the passage from itinerary values to κ*, Theorems B to G, and Propositions 1 and 2.
 
 ## Use of AI
 

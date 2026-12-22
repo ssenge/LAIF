@@ -1,2 +1,4 @@
 import DispersalGrowth.Itinerary
 import DispersalGrowth.Cycle
+import DispersalGrowth.ExpBound
+import DispersalGrowth.TheoremA

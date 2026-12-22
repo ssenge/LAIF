@@ -8,3 +8,6 @@ rev = "master"
 
 [[lean_lib]]
 name = "DispersalGrowth"
+
+[[lean_lib]]
+name = "DispersalGrowthAxioms"
