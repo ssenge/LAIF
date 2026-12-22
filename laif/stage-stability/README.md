@@ -14,6 +14,7 @@ interactions. For two stages, full competition between the stages of a species, 
 | Theorem 2 (ii) | For $\rho\ge0$ and nonnegative off-diagonal entries of the life cycle matrices, $K_c^{-2}$ is the largest eigenvalue of an explicit 2×2 matrix | Claim |
 | Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Claim |
 | Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$ | Claim |
+| Theorem 3 | Two stages, rates that are functions of the row sums of the interactions, as in the rule used in [1]: the limit is given by the same 2×2 matrix with the law of the rates that the row sums induce. The dependence adds a term of rank 1, which never causes the instability first | Claim |
 
 The rate $\Delta$ is measured in units of the self-regulation within a stage.
 
@@ -116,15 +117,77 @@ $$E\cdot\frac1S\sum_i\begin{pmatrix}|z+q|^{-2}&|y_i|^2|z+q|^{-2}|z+\kappa_i|^{-2
 
 a product of nonnegative matrices whose entries are largest at $z=0$. Evaluating at 0 gives $g$ and $w$. (iv) Insert $m=0$, $\kappa=2\Delta$, $q=2$: $K_c^{-2}=\tfrac14+\tfrac1{4\Delta^2}$. ∎
 
+## Theorem 3: rates that depend on the interactions
+
+Let $L=2$, equal correlation $\rho\in(-1/3,1)$, $0\le c\le1$, $q=1+c$. Let $\xi_i=\sum_{j\ne i}X_{ij}\mathbf 1\in\mathbb R^2$ be the row sums of species $i$, and let its rates be functions of them, $\varphi_i=\varphi(\xi_i)$, $\gamma_i=\gamma(\xi_i)$, with $\varphi,\gamma\ge0$ measurable, $\varphi+\gamma\le C(1+|\xi|)$ and
+$\kappa=\varphi+\gamma+1-c\ge\kappa_0>0$. The matrices $D_i$ are those of Theorem 2 (iii). The rule used for the numerical results in [1] is $c=1$, $\varphi=\max(0,q-\xi^1)+\Delta$, $\gamma=\max(0,q-\xi^2)+\Delta$, and satisfies this for $\Delta>0$.
+
+Let $\xi=(s+d,s-d)$ with independent centred Gaussian $s,d$, $\mathrm{Var}\,s=K^2(1+3\rho)$, $\mathrm{Var}\,d=K^2(1-\rho)$, put $m=\mathbb E[((\varphi-\gamma)/\kappa)^2]$, $a=\mathbb E[\kappa^{-2}]$, and let $r_K$ be the largest eigenvalue of
+
+$$K^2\begin{pmatrix}1+3\rho&1-\rho\\1-\rho&1-\rho\end{pmatrix}\begin{pmatrix}1/q^2&m/q^2\\0&a\end{pmatrix}.$$
+
+If $r_K<1$, there is $c'>0$ such that, with probability tending to 1, all eigenvalues of $J$ have real part $<-c'$. If $r_K>1$, there is $c'>0$ such that, with probability tending to 1, some eigenvalue has real part $>c'$.
+
+So the stability limit is the one for rates independent of the interactions, with the law that the row sums give them. Here $m$ and $a$ depend on $K$, and $K_c$ is where $r_K$ crosses 1; in all computed cases $r_K$ increases with $K$. For the rule of [1] and $\rho=0$:
+
+| $\Delta$ | 0.01 | 0.1 | 0.5 | 1 | 3 | $\infty$ |
+|---|---|---|---|---|---|---|
+| $K_c$ | 0.71 | 1.12 | 1.55 | 1.72 | 1.89 | 2 |
+
+For small $\Delta$ the limit is below the one-stage value 1. The rare species with both row sums above $q$ then carry much of $a$ (at $\Delta=0.05$, $\rho=0$ near $K_c$: 0.5 % of the species, 65 % of $a$), so $S$ must be large compared with the inverse of their fraction before the limit applies.
+
+### Proof
+
+**1. Decomposition.** $\mathbb E[X_{ij}\mid X_{ij}\mathbf 1=\zeta]=\zeta\mathbf 1^T/2$. Let $Y$ be a copy of $X$ independent of the $\xi_i$ and $\eta_i=\sum_jY_{ij}\mathbf 1$. Then $Y_{ij}+(\xi_i-\eta_i)\mathbf 1^T/(2(S-1))$, $i\ne j$, together with the $\xi_i$, has the law of $X$ together with its row sums. So $J=J_0+E+\delta$, where $J_0=\mathrm{diag}(D(\xi_i))+Y$ with $Y$
+independent of all $D(\xi_i)$, $E=(\xi-\eta)\mathbf 1^T/(2(S-1))$ has rank 1, and $\delta$ is block diagonal of norm $O(\sqrt{\log S}/S)$.
+
+**2. The matrix $J_0$.** With $e=(1,1)$, $f=(1,-1)$: $G(z)e=e/(z+q)$ and $G(z)f=f/(z+\kappa)+(\gamma-\varphi)e/((z+q)(z+\kappa))$. Since $|\gamma-\varphi|\le\kappa$, $|G_i(z)|\le C/(1+|z|)$ uniformly in $i$, $S$ and $\mathrm{Re}\,z\ge-c'$ for small $c'$, although the $D_i$ are unbounded. $z-J_0$ is invertible if and only if $Z-1$ is, with
+
+$$Z=\begin{pmatrix}0&G(z)\\Y&0\end{pmatrix},$$
+
+a Kronecker random matrix with bounded expectation. Its covariance map at the point 1 has the nonzero spectrum of $T_z$. The proof of Theorem 1(a), with $A_i=\begin{pmatrix}-1&G_i\\0&-1\end{pmatrix}$ and the pseudospectral form of the cited theorem [3, Lemma 6.1], bounds $(Z-1)^{-1}$. With a finite net in $z$, $|G(z)-G(z')|\le C|z-z'|$ and
+$|G(z)Y|<\frac12$ for $|z|$ large, one gets: if $r_K<1$, then with probability tending to 1, $|(z-J_0)^{-1}|\le C$ for all $\mathrm{Re}\,z\ge-c'$. Averages over the species converge to expectations by the law of large numbers, and $r(z)\le r(0)=r_K$ on $\mathrm{Re}\,z\ge0$ as in Theorem 2 (iii).
+
+**3. The term of rank 1.** Let $r_K<1$. Up to the effect of $\delta$, which tends to 0, $\det(z-J)=\det(z-J_0)(1-\sigma(z))$ with $\sigma(z)=\frac1{2(S-1)}\mathbf 1^T(z-J_0)^{-1}(\xi-\eta)$.
+
+- For $u,v\in\{\mathbf 1,\xi\}/\sqrt S$, which are independent of $Y$, $u^T(z-J_0)^{-1}v-u^TG(z)v\to0$ in probability, locally uniformly in $\mathrm{Re}\,z\ge-c'$: for large $\mathrm{Re}\,z$ by the series $\sum_ku^T(GY)^kGv$, in which each term with $k\ge1$ has second moment $O(1/S)$ and the tail is at most $C2^{-k}$, and in the whole region by the bound of
+  part 2 and Vitali's theorem along almost surely convergent subsequences.
+- Since $\eta=Y\mathbf 1$ and $D\mathbf 1=-q\mathbf 1$, $\frac1{2S}\mathbf 1^T(z-J_0)^{-1}\eta=(z+q)\frac1{2S}\mathbf 1^T(z-J_0)^{-1}\mathbf 1-1\to0$.
+- So $\sigma(z)\to h(z)=\frac12\mathbb E[\mathbf 1^TG(z)\xi]=\frac1{z+q}\mathbb E\big[\frac{d(\gamma-\varphi)}{z+\kappa}\big]$, uniformly in $\mathrm{Re}\,z\ge-c'$, as both sides are $O(1/|z|)$.
+- For $\mathrm{Re}\,z\ge0$, by the Cauchy-Schwarz inequality, $|h(z)|^2\le\mathrm{Var}(d)\,m/q^2=K^2(1-\rho)m/q^2$. This is at most the $(2,2)$ entry $K^2(1-\rho)(m/q^2+a)$ of the nonnegative matrix that defines $r_K$, and a diagonal entry of a nonnegative matrix is at most its spectral radius. So $|h(z)|^2<r_K<1$.
+
+By continuity $1-\sigma(z)\ne0$ on $\mathrm{Re}\,z\ge-c''$ with probability tending to 1, which proves the first claim.
+
+**4. Instability.** Let $r_K>1$, and choose $c$, $z^*$ with $\mathrm{Re}\,z^*>c>0$ and $r(z^*)>1$. Put $M(z)=1-G(z)X'=G(z)(z-J)$ with $X'=J-\mathrm{diag}(D_i)$, and $\ell_S(z)=\frac1n\log|\det M(z)|$. Here $|M(z)|\le C$ with probability tending to 1.
+
+*Lower bound at $z^*$.* For $R>0$ let $D_i^R=D_i$ if $|\xi_i|\le R$ and $D_i^R=-qI$ otherwise, and $M^R=1-G^R(z^*)Y$. For large $R$, steps 2 and 3 of the proof of Theorem 1(b) apply to $\mathrm{diag}(D_i^R)+Y$ and give $\frac1n\log|\det M^R|\ge c_2-o(1)$, where $c_2>0$ does not depend on $R$, because step 2 uses only bounds on $G_i$. So the
+regularized quantity $\frac1{2n}\log\det(M^RM^{R*}+\eta^2)$ is at least $c_2-o(1)$. Passing to $M$ changes a matrix of rank at most $C\delta_Rn+1$, where $\delta_R\to0$ is the fraction of species with $|\xi_i|>R$, plus a term of vanishing norm, so $\frac1{2n}\log\det(MM^*+\eta^2)\ge c_2-C\delta_R\log(1/\eta)-o(1)$ for small $\eta$. By the estimate of small singular values below,
+$\ell_S(z^*)$ is smaller than this by at most $C\eta+o(1)$. Choosing first $\eta$ small and then $R$ large gives $\ell_S(z^*)\ge c_2/2$ with probability tending to 1.
+
+*Small singular values of $M=M(z^*)$.* Condition on all $\xi_i$. Then $D_i$ is fixed, and row $(i,a)$ of $J$, given the other rows, is Gaussian on the coordinates of the species $j\ne i$ with covariance at least $(c/S)(I-w'w'^T)$, where $w'$ is the constant unit vector on these coordinates.
+
+- Let $t_1\ge\dots\ge t_n$ be the singular values of $M$. For $k\ge\log^2n$ let $M_*$ and $(z-J)_*$ consist of the rows of about $(n-k/2)/2$ species. As $(z-J)_*^+G_*^{-1}$ is a right inverse of $M_*$, $\sum_jt_j(M_*)^{-2}\le\sum_i|z-D_i|^2(\mathrm{dist}_{i1}^{-2}+\mathrm{dist}_{i2}^{-2})$, with $\mathrm{dist}_{ia}$ the distance of row $(i,a)$ of $z-J$ to the span of the
+  other rows of $(z-J)_*$. As in Theorem 1(b), $\mathrm{dist}_{ia}\ge c\sqrt{k/S}$ except with probability $2e^{-ck}$, and $\sum_i|z-D_i|^2\le CS$ by the law of large numbers. So the sum is at most $Cn^2/k$, and interlacing gives $t_{n-k}\ge ck/n$ for all $k\ge\log^2n$.
+- Let $\nu$ be a unit vector orthogonal to all rows of $z-J$ except $(i,a)$, and write $\nu_{-i}=\alpha w'+\beta$ with $\beta\perp w'$. Let $V=(X_{ji})_{j\ne i}$, and let $u_0$ have the blocks $(\xi_j-(q+z)\mathbf 1)/\sqrt{2(S-1)}$, $j\ne i$. The rows of the other species give $\alpha u_0+Vb=-(J-z)_{-i,-i}\,\beta$ with $b=\nu_i-\alpha\mathbf 1/\sqrt{2(S-1)}$. Given the
+  $\xi_j$, $|u_0|$ is bounded above and below, and the part of $V$ orthogonal to $u_0$ has smallest singular value at least $c$ except with probability $e^{-cS}$. So the left side has norm at least $c(|\alpha|+|b|)$, while $|J-z|\le C\sqrt{\log S}$. As $|\nu|=1$, $|\beta|\ge c/\sqrt{\log S}$. So the distance of row $(i,a)$ to the span of the others is below $t$ with
+  probability at most $Ct\sqrt{S\log S}+e^{-cS}$, and as before $t_n\ge n^{-5}$ with probability tending to 1.
+
+Hence $\frac1n\sum_k\log(1+\eta^2/t_k^2)\le C\eta+o(1)$.
+
+*Conclusion.* For $|z|>C'$, $|G(z)X'|<\frac12$, and the same comparison without regularization gives $\ell_S(z)\to0$. On the event that $J$ has no eigenvalue in $\mathrm{Re}\,z>c$, $\ell_S$ is harmonic there and locally bounded above. If the probability of this event did not tend to 0, the argument of step 4 of Theorem 1(b) would give a realization and a subsequence with
+$\ell_S\to0$ locally uniformly in $\mathrm{Re}\,z>c$, in contradiction to $\ell_S(z^*)\ge c_2/2$. ∎
+
 ## Simulations
 
 - `sim/logdet.py`: $\frac1n\log|\det(J-z)|$ of sampled matrices against $U_0$ from the Dyson formula, two and three stages, general covariance, 12 cases, difference below 0.02; $U_0>U^0$ exactly in the cases with $r(z)>1$.
 - `sim/stages.py`: the matrix in (ii), the upper bound (i) and the maximum at 0 on 150 random life cycles with 2 to 5 stages; the approach to the bound for equal-rate cycles.
 - `sim/threshold.py`: rightmost eigenvalue of sampled communities with $n=240$, negative at $0.8K_c$ and positive at $1.25K_c$ in 8 settings.
+- `sim/rule.py`: $K_c$ of Theorem 3 for 50 parameter sets of the rule in [1], also with $c=0.3$; $|h(0)|\le0.65$ at $K_c$ in all of them. Sampled communities with $S=120$: rightmost real part negative at $0.85K_c$ and positive at $1.2K_c$ in 6 settings with $\Delta\ge0.5$.
+- `sim/small_rates.py`: $\Delta=0.05$, $\rho=0$. At $1.2K_c$ the mean rightmost real part is $-0.07$ for $S=120$ and $0.11$ for $S=1000$.
 
 ## Scope
 
-The equilibrium with all species present is prescribed, as in [1], and stability is local. The rates of a species are fixed and do not depend on its random interactions; the rule used for the numerical results in [1] sets them from the row sums of the interactions and is not covered. The degenerate correlations $\rho=1$ and
+The equilibrium with all species present is prescribed, as in [1], and stability is local. Theorems 1 and 2 are for rates that do not depend on the random interactions, Theorem 3 for two stages with rates given by the row sums. All interactions are present (connectance 1), and $\Delta=0$ in the rule of [1] is not covered. All statements are limits for $S\to\infty$; for small rates they need large $S$, see Theorem 3. The degenerate correlations $\rho=1$ and
 $\rho=-1/(L^2-1)$ are covered only by part (a) of Theorem 1. Not formalized: all statements.
 
 ## References
