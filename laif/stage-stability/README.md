@@ -9,9 +9,10 @@ interactions. For two stages, full competition between the stages of a species, 
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem 1 | The exact critical complexity $K_c$ for any number of stages, any stable life cycles with bounded rates (different for each species) and any nondegenerate covariance of the interactions across stages | Claim |
-| Theorem 2 (i) | For equal correlation $\rho$ and competition $c$ between the stages, $K_c\le(1+(L-1)c)/\sqrt{1+(L^2-1)\rho}$ for every life cycle, and this is sharp. For $L=2$, $c=1$ it is the limit of [1] for fast life cycles, which is therefore the most stable case | Claim |
-| Theorem 2 (ii), (iii) | $K_c$ as the largest eigenvalue of an explicit 2×2 matrix | Claim |
+| Theorem 1 | The exact critical complexity $K_c$ for any number of stages, any stable life cycles with bounded rates (different for each species) and Gaussian interactions with any nondegenerate covariance across stages | Claim |
+| Theorem 2 (i) | For equal correlation $\rho$ and competition $c$ between the stages, $K_c\le(1+(L-1)c)/\sqrt{1+(L^2-1)\rho}$ for every life cycle, and this is sharp. For $L=2$, $c=1$ it is the limit of [1] for equal maturation and reproduction rates tending to infinity, so no life cycle in this setting is more stable. Fast life cycles with unequal rates stay below the bound | Claim |
+| Theorem 2 (ii) | For $\rho\ge0$ and nonnegative off-diagonal entries of the life cycle matrices, $K_c^{-2}$ is the largest eigenvalue of an explicit 2×2 matrix | Claim |
+| Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Claim |
 | Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$ | Claim |
 
 The rate $\Delta$ is measured in units of the self-regulation within a stage.
@@ -23,7 +24,7 @@ $(K^2/S)\Sigma_1$, where $\Sigma_1$ is a fixed positive definite $L^2\times L^2$
 
 $$T_z(P)=\frac1S\sum_iG_i(z)\,\Sigma(P)\,G_i(z)^*,\qquad r(z)=\text{spectral radius of }T_z .$$
 
-$r$ is proportional to $K^2$, continuous on $\mathrm{Re}\,z\ge0$ uniformly in $S$, and tends to 0 at infinity. $\Sigma_1(P)\ge c_1\mathrm{tr}(P)I$ for $P\ge0$, so $T_z$ and $T_z^*$ have positive definite Perron eigenvectors, bounded above and below uniformly in $S$ for $z$ in a compact set.
+$r$ is proportional to $K^2$, continuous on $\mathrm{Re}\,z\ge-d/2$ uniformly in $S$, and tends to 0 at infinity. $\Sigma_1(P)\ge c_1\mathrm{tr}(P)I$ for $P\ge0$, so $T_z$ and $T_z^*$ have positive definite Perron eigenvectors, bounded above and below uniformly in $S$ for $z$ in a compact set.
 
 ## Theorem 1
 
@@ -32,7 +33,7 @@ Let $r_S=\max_{\mathrm{Re}z\ge0}r(z)$; the maximum is attained on the imaginary 
 - (a) If $r_S\le1-\varepsilon$ for all $S$, there is $c>0$ such that, with probability tending to 1, all eigenvalues of $J$ have real part $<-c$.
 - (b) If $r_S\ge1+\varepsilon$ for all $S$, there is $c>0$ such that, with probability tending to 1, some eigenvalue of $J$ has real part $>c$.
 
-The critical complexity is therefore $K_c=K/\sqrt{r_S}$, which does not depend on $K$. Part (a) also holds for positive semidefinite $\Sigma_1$, and for non-Gaussian entries $X_{ij}=\sum_\nu\beta_\nu y^\nu_{ij}$ with the same covariance, where the $y^\nu_{ij}$ are independent over $(\nu,i,j)$, centred, of variance
+The critical complexity is therefore $K_c=K_c(S)=K/\sqrt{r_S}$, which depends on the life cycles $D_1,\dots,D_S$ and on $\Sigma_1$ but not on $K$. Part (a) also holds for positive semidefinite $\Sigma_1$, and for non-Gaussian entries $X_{ij}=\sum_\nu\beta_\nu y^\nu_{ij}$ with the same covariance, where the $y^\nu_{ij}$ are independent over $(\nu,i,j)$, centred, of variance
 $1/S$, with $\mathbb E|\sqrt S\,y^\nu_{ij}|^p\le C_p$ for every $p$.
 
 *Attained on the imaginary axis.* With $\Sigma_1(P)=\sum_\nu\beta_\nu P\beta_\nu^T$, $a_m(z)=\mathrm{tr}\,T_z^m(I)$ is a mean of sums of $|W(z)|_F^2$ with $W$ holomorphic, so $\log a_m$ is subharmonic. As $a_{2m}\le a_m^2$, $a_m^{1/m}$ decreases to $r(z)$ along $m=2^k$. So $r$ is subharmonic, and it tends to 0 at infinity.
@@ -43,7 +44,7 @@ $J$ is a Kronecker random matrix in the sense of [3, Definition 2.1]: $L^2$ inde
 in $\mathrm{Re}\,\zeta\ge-c$, $|\zeta|\le C$, where $m^\zeta$ solves the Hermitized Dyson equation of [3]; larger $|\zeta|$ are excluded by $|J|\le C$.
 
 By continuity there are $c,\delta>0$ with $r(\zeta)\le1-\delta$ for $\mathrm{Re}\,\zeta\ge-c$. Put $A_i=D_i-\zeta$. At spectral parameter 0 the equation has the solution $m_i^0$ with zero diagonal blocks and off-diagonal blocks $A_i^{-*}$, $A_i^{-1}$, because the self-energy $\mathcal S$ sees only the diagonal blocks. The linearization
-$1-m^0\mathcal S[\cdot]m^0$ is block triangular; its diagonal part consists of $1-T_\zeta$ and a map with the spectrum of its adjoint, up to the missing term $k=i$, which has size $O(1/S)$. So its inverse is bounded uniformly, and the implicit function theorem gives an analytic solution near 0, uniformly in $S$. At $i\eta$ its
+$1-m^0\mathcal S[\cdot]m^0$ is block triangular; its diagonal part consists of $1-T_\zeta$ and a map with the spectrum of its adjoint, up to the missing term $k=i$, which has size $O(1/S)$. Here $(1-T_\zeta)^{-1}$ is bounded uniformly, since $T_\zeta$ is a bounded operator on a space of fixed dimension $L^2$ with spectral radius at most $1-\delta$. So the inverse of the linearization is bounded uniformly, and the implicit function theorem gives an analytic solution near 0, uniformly in $S$. At $i\eta$ its
 diagonal part is $i\eta\sum_k(m^0\mathcal S\,m^0)^k[(m^0)^2]+O(\eta^2)$, where the sum is at least $(m^0)^2\ge c'$, since the map is positive with spectral radius below 1. So the imaginary part is positive, by uniqueness [3, Lemma 2.2] this is the solution, and $\mathrm{Im}\,m(i\eta)\le C\eta$. ∎
 
 ### Proof of (b)
@@ -58,17 +59,18 @@ $$P=\eta+\Sigma(\bar v),\quad Q=\eta+\Sigma^*(\bar u),\quad u_i=(P+A_iQ^{-1}A_i^
 
 $$2L\,U_{\eta,S}(z)=\frac1S\sum_i\log\det\begin{pmatrix}P&A_i\\-A_i^*&Q\end{pmatrix}-\mathrm{tr}\big(\bar u\,\Sigma(\bar v)\big).$$
 
-These are the diagonal blocks of the Dyson solution at $i\eta$. The right side is stationary in $\bar u,\bar v$, and the system is nondegenerate: its linearization in $(\bar u,-\bar v)$ is $1-N$ with a positive map $N$ and $N(\bar u,\bar v)=(\bar u,\bar v)-\eta\cdot(\text{positive definite})$, so $N$ has spectral radius below 1. Hence
+This is the Dyson equation at $i\eta$ of $J-z$ with independent diagonal blocks $X_{ii}$ of the same law added, and $u_i,v_i$ are the imaginary parts of the diagonal blocks of its solution, which exists and is unique by [3, Lemma 2.2]. The right side is stationary in $\bar u,\bar v$, and the system is nondegenerate: its linearization in $(\bar u,-\bar v)$ is $1-N$ with a positive map $N$ and $N(\bar u,\bar v)=(\bar u,\bar v)-\eta\cdot(\text{positive definite})$, so $N$ has spectral radius below 1. Hence
 
 $$\partial_\eta(2LU_{\eta,S})=\mathrm{tr}\,\bar u+\mathrm{tr}\,\bar v,\qquad\partial_{K^2}(2LU_{\eta,S})=\mathrm{tr}\big(\bar u\,\Sigma_1(\bar v)\big)\ge0,\qquad \mathrm{tr}\,\bar u=\mathrm{tr}\,\bar v .$$
 
-By the global law [3, Theorem 2.7], applied to $\log(x^2+\eta^2)$ cut off outside the bounded spectrum, $\frac1{2n}\log\det((J-z)(J-z)^*+\eta^2)-U_{\eta,S}(z)\to0$ in probability; the $\eta$-derivatives agree and both sides are $\log\eta+o(1)$ for $\eta\to\infty$. For fixed $\eta$ the missing term $k=i$ changes the solution by $O(1/S)$.
-$U_{\eta,S}$ decreases as $\eta\downarrow0$; let $U_{0,S}$ be the limit. From $u_i\le P^{-1}$ and $P\ge c_1K^2\mathrm{tr}(\bar v)I$ one gets $\mathrm{tr}\,\bar v\le C$, so $0\le U_{\eta,S}-U_{0,S}\le C\eta$.
+The added blocks have norm $o(1)$ with probability tending to 1, so they change $\frac1{2n}\log\det((J-z)(J-z)^*+\eta^2)$ by $o(1)$ for fixed $\eta$. For the enlarged matrix the global law [3, Theorem 2.7], applied to $\frac12\log(x^2+\eta^2)$ cut off outside the bounded spectrum, gives the
+limit $\int\frac12\log(x^2+\eta^2)\rho_S(dx)$ with the self-consistent density $\rho_S$. Its $\eta$-derivative is that of $U_{\eta,S}$, and both are $\log\eta+o(1)$ for $\eta\to\infty$. So $\frac1{2n}\log\det((J-z)(J-z)^*+\eta^2)-U_{\eta,S}(z)\to0$ in probability, also for points $z$ that vary with $S$ in a compact set.
+$U_{\eta,S}$ decreases as $\eta\downarrow0$; let $U_{0,S}$ be the limit. From $u_i\le P^{-1}$ and $P\ge c_1K^2\mathrm{tr}(\bar v)I$ and $\mathrm{tr}\,\bar u=\mathrm{tr}\,\bar v$, which follows from $\mathrm{tr}(Pu_i)=\mathrm{tr}(Qv_i)$, one gets $\mathrm{tr}\,\bar v\le\sqrt{L/c_1}/K$, so $0\le U_{\eta,S}-U_{0,S}\le C\eta$.
 
 **Step 2, comparison with $U^0_S$.** The identity $v_i=A_i^{-1}(P-Pu_iP)A_i^{-*}$ holds.
 
 - *If $r(z)<1$, then $U_{0,S}(z)=U^0_S(z)$.* The identity gives $\bar v\le T_z(\bar v)+C\eta$, so $\bar v\le C'\eta$ since $(1-T_z)^{-1}$ is a positive map. So the $K^2$-derivative is $O(\eta^2)$, also for all smaller $K$, and at $K=0$, $\eta\to0$ the value is $U^0_S$.
-- *If $r(z)\ge1+\varepsilon/2$, then $U_{0,S}(z)\ge U^0_S(z)+c_2$ with $c_2>0$ independent of $S$.* Let $K$ vary over the interval where $r(z)\ge1+\varepsilon/4$. There $\mathrm{tr}\,\bar v\ge c_3>0$ for small $\eta$: otherwise $P,Q\to0$ along a sequence, $P^{1/2}u_iP^{1/2}\le C|P||Q|\to0$, so $\bar v\ge(1-o(1))T_z(\bar v)$, and pairing with
+- *If $r(z)\ge1+\varepsilon/2$, then $U_{0,S}(z)\ge U^0_S(z)+c_2$ with $c_2>0$ independent of $S$.* Integrate the derivative in $K'^2$ from 0 to $K^2$; $r$ is proportional to $K'^2$. The final interval, on which $r\ge1+\varepsilon/4$ for the complexity $K'$, has length at least $K^2(\varepsilon/4)/(1+\varepsilon/2)$. There $\mathrm{tr}\,\bar v\ge c_3>0$ for small $\eta$: otherwise $P,Q\to0$ along a sequence, $P^{1/2}u_iP^{1/2}\le C|P||Q|\to0$, so $\bar v\ge(1-o(1))T_z(\bar v)$, and pairing with
   the positive definite Perron eigenvector $W$ of $T_z^*$ gives $\mathrm{tr}(W\bar v)\ge(1-o(1))(1+\varepsilon/4)\mathrm{tr}(W\bar v)$, which is impossible for $\bar v>0$. So the $K^2$-derivative is at least $c_1(\mathrm{tr}\,\bar v)^2\ge c_1c_3^2$ on this interval, and it is nonnegative elsewhere.
 
 **Step 3, small singular values.** For $z$ in a compact set, possibly depending on $S$, $h_S(z)-U_{0,S}(z)\to0$ in probability. By step 1 it is enough that $\frac1n\sum_k\log(1+\eta^2/s_k^2)\to0$ for $S\to\infty$ and then $\eta\to0$, with $s_1\ge\dots\ge s_n$ the singular values of $J-z$. Given all other rows, row $(i,a)$ is a fixed vector plus a
@@ -77,17 +79,17 @@ real Gaussian vector on the coordinates of the species $j\ne i$ with covariance 
 - Its distance to a subspace of codimension $k\ge k_0$ spanned by other rows is at least $c\sqrt{k/S}$ except with probability $2e^{-ck}$, by Gaussian concentration, since at least $k-L$ dimensions of the projection act on the free coordinates. The inverse second moment identity for the first $n-\lceil k/2\rceil$ rows and interlacing give
   $s_{n-k}\ge ck/n$ for all $k\ge\log^2n$, with probability tending to 1.
 - Let $\nu$ be a unit vector orthogonal to all rows except $(i,a)$. For $k\ne i$, $X_{ki}\nu_i=-((J-z)_{k,-i}\,\nu_{-i})$. The stacked blocks $(X_{ki})_{k\ne i}$ have smallest singular value at least $c$ with probability $1-e^{-cS}$ and $|J-z|\le C$, so $|\nu_{-i}|\ge c'$. The real or the imaginary part of $\nu_{-i}$ has at least half of
-  this mass, so the distance of row $(i,a)$ to the span of the others is below $t$ with probability at most $Ct\sqrt S+e^{-cS}$. A union over the rows with $t=n^{-7/2}$ gives $s_n\ge n^{-4}$ with probability tending to 1.
+  this mass, so the distance of row $(i,a)$ to the span of the others is below $t$ with probability at most $Ct\sqrt S+e^{-cS}$. As $s_n$ is at least $n^{-1/2}$ times the smallest of these distances, a union over the rows with $t=n^{-7/2}$ gives $s_n\ge n^{-4}$ with probability tending to 1.
 
 The terms with $k\ge\log^2n$ contribute at most $\int_0^1\log(1+C\eta^2/x^2)dx=O(\eta)$ and the others $O(\log^3n/n)$.
 
-**Step 4, contradiction.** Suppose $P(\Omega_S)$ does not tend to 0. Pass to a subsequence with $P(\Omega_S\cap\{|J|\le C\})\ge p>0$, $z_S\to z^*$, and $U^0_S\to U^0$ locally uniformly in $H=\{\mathrm{Re}\,z>c\}$; $U^0$ is harmonic there because all $D_i$ are stable. By steps 2 and 3 and a further subsequence, almost surely
+**Step 4, contradiction.** Realize all $J$ on one probability space. Suppose $P(\Omega_S)$ does not tend to 0. Pass to a subsequence with $P(\Omega_S\cap\{|J|\le C\})\ge p>0$, $z_S\to z^*$, and $U^0_S\to U^0$ locally uniformly in $H=\{\mathrm{Re}\,z>c\}$; $U^0$ is harmonic there because all $D_i$ are stable. By steps 2 and 3 and a further subsequence, almost surely
 $h_S(z)\to U^0(z)$ for all $z$ in a countable dense subset of $H\cap\{|z|>C'\}$, where $r<1$, and $\liminf(h_S(z_S)-U^0_S(z_S))\ge c_2$. With positive probability $\Omega_S\cap\{|J|\le C\}$ occurs for infinitely many $S$; take such a realization and these $S$. Then the $h_S$ are harmonic in $H$ and locally bounded above, and they converge at some
 points, so by Harnack's inequality a subsequence converges locally uniformly in $H$ to a harmonic function. It equals $U^0$ for $|z|>C'$, hence in all of $H$. So $h_S(z_S)-U^0_S(z_S)\to0$, a contradiction. ∎
 
 ## Theorem 2
 
-Let the entries of each block have variance $K^2/S$ and pairwise correlation $\rho\in(-1/(L^2-1),1)$, and let $D_i\mathbf 1=-q\mathbf 1$ with $q=1+(L-1)c$, $c\ge0$. This is the setting of [1]: all equilibrium abundances are scaled to 1, self-regulation is $-1$ within a stage and $-c$ between the stages of a species.
+Let the entries of each block have variance $K^2/S$ and pairwise correlation $\rho\in(-1/(L^2-1),1)$, and let $D_i\mathbf 1=-q\mathbf 1$ with $q=1+(L-1)c$, $c\ge0$. For $c=1$ and rates fixed in advance this is the interaction model of [1]: all equilibrium abundances are scaled to 1, self-regulation is $-1$ within a stage and $-c$ between the stages of a species.
 
 - (i) $K_c\le q/\sqrt{1+(L^2-1)\rho}$ for all life cycles. The bound is sharp: for the cycle through the stages in order at equal rates $k$, $D_i=-(1-c)I-c\mathbf 1\mathbf 1^T+k(\Pi-I)$ with the cyclic shift $\Pi$, $K_c$ tends to it as $k\to\infty$.
 - (ii) If $\rho\ge0$ and the off-diagonal entries of all $D_i$ are nonnegative, the maximum of $r$ is at $z=0$ and $K_c^{-2}$ is the largest eigenvalue of
