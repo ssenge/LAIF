@@ -1,10 +1,15 @@
-name = "WeightSpaceLean"
-defaultTargets = ["WeightMatching"]
+name = "WeightSpaceNP"
+defaultTargets = ["WeightMatching", "WMNP"]
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-rev = "master"
+name = "pequalnp"
+git = "https://github.com/ssenge/pequalnp-proofs"
+rev = "0d287d33b0d349aa4f05180b066760715a7776ba"
+subDir = "lean"
 
 [[lean_lib]]
 name = "WeightMatching"
+globs = ["WeightMatching.+"]
+
+[[lean_lib]]
+name = "WMNP"
