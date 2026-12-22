@@ -1,13 +1,13 @@
 # Multiplicative noise raises the growth rate when rare in stage-structured populations
 
-8 Dec 2026
+8 December 2026, updated 22 December 2026
 
 ## Result
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem 1 | Stage-structured population with primitive mean projection matrix $\bar B$ and projection matrices $B_t = \bar B \circ e^{sZ_t}$ (entrywise), with bounded noise $Z_t$ that is independent and identically distributed in time and has $\mathbb E Z_t = 0$ on the log scale. The stochastic growth rate $\gamma(s)$ satisfies $\gamma(s) \ge \log \rho(\bar B)$ for every $s$. Either the noise is the same on every positive entry of $\bar B$, and then $\gamma(s) = \log \rho(\bar B)$ for all $s$, or $\gamma(s) > \log \rho(\bar B)$ for every $s \ne 0$. Near $s = 0$, $\gamma(s) = \log\rho(\bar B) + \tfrac{s^2}{2}\,\mathbb E[\mathrm{Var}_w Z] + O(s^3)$ | Claim, assuming the analyticity of the Lyapunov exponent and its second-order expansion [2, 3]; Lean for the last step of part 3 and the variance identity; numerical checks. Convexity in $s$ is a case of [4] |
-| Corollary 2 | Stochastic LPA (larva, pupa, adult) model of [1] under the hypotheses of its Theorem 5.2, with log-mean-zero noise on larval recruitment, larval survival and adult recruitment and survival that is independent and identically distributed in time: unless the three noise terms are almost surely equal, the critical birth rate for persistence is strictly below its deterministic value $\mu_a/(1 - \mu_l)$. This is the case of noise independent in time of a conjecture of [1], which was supported there by a small-noise expansion | Claim, as Theorem 1 |
+| Theorem 1 | Stage-structured population with primitive mean projection matrix $\bar B$ and projection matrices $B_t = \bar B \circ e^{sZ_t}$ (entrywise), with bounded noise $Z_t$ that is independent and identically distributed in time and has $\mathbb E Z_t = 0$ on the log scale. The stochastic growth rate $\gamma(s)$ satisfies $\gamma(s) \ge \log \rho(\bar B)$ for every $s$. Either the noise is the same on every positive entry of $\bar B$, and then $\gamma(s) = \log \rho(\bar B)$ for all $s$, or $\gamma(s) > \log \rho(\bar B)$ for every $s \ne 0$. For $\lvert s\rvert \le 1$, $\gamma(s) = \log\rho(\bar B) + \tfrac{s^2}{2}\,\mathbb E[\mathrm{Var}_w Z] + O(\lvert s\rvert^3)$ | Claim (written proof below); Lean for the variance identity; numerical checks. The second-order term is that of [1, (15)]; part 1 also follows from the convexity in [4] |
+| Corollary 2 | Stochastic LPA (larva, pupa, adult) model of [1] with bounded log-mean-zero noise $s\xi^l, s\xi^p, s\xi^a$ that is independent and identically distributed in time: the growth rate when rare vanishes at exactly one birth rate $b_c(s)$. Unless the three terms are almost surely equal, $b_c(s) < b_0 = \mu_a/(1 - \mu_l)$ for every $s \ne 0$, and $b_c(s)/b_0 = 1 - \frac{s^2}{2(1 + 2\mu_a)}\big(\mu_a\mathbb E(\xi^l - \xi^p)^2 + \mathbb E(\xi^l - \xi^a)^2 + \mathbb E(\xi^p - \xi^a)^2\big) + O(\lvert s\rvert^3)$. Under the hypotheses of [1, Theorem 5.2], $b_c(s)$ is the critical birth rate for persistence; this is the case of noise independent in time of a conjecture of [1] | Claim (written proof below); simulations of $b_c(s)$ for four noise types |
 
 ## Setting
 
@@ -35,47 +35,54 @@ Write $w_{ij} = v_i \bar b_{ij} u_j/\lambda$, a probability on the positive entr
 3. If $Z_t$ is not almost surely constant on the positive entries of $\bar B$, then $\gamma(s) > \log\lambda$ for every
    $s \ne 0$. Otherwise $B_t = e^{s\zeta_t}\bar B$ and $\gamma(s) = \log\lambda$.
 
-Proof. For a fixed realization, every entry of the product $B_t(s)\cdots B_1(s)$ is a sum over stage paths of
-$c\,e^{sS}$, where $c > 0$ is a product of entries of $\bar B$ and $S$ is the sum of the noise along the path. So
-$F_t(s) = \log \mathbf 1^\top B_t(s)\cdots B_1(s)x_0$ is a log-sum-exp of linear functions of $s$, hence convex. Then
-$\varphi_t(s) = \mathbb E F_t(s)/t$ is convex, and $\gamma = \lim_t \varphi_t$ is convex. Convexity of the growth rate
-of random nonnegative matrix products in such parameters was shown in [4].
+Proof. Put $E = \{(i,j) : \bar b_{ij} > 0\}$, let $\lvert Z\rvert \le M$, $x_0 = \mathbf 1$, $x_{t+1} = B_t(s)x_t$, $a_t = v^\top x_t$ and
+$q_t(i,j) = v_i\bar b_{ij}x_{t,j}/(\lambda a_t)$. Since $v^\top\bar B = \lambda v^\top$, $q_t$ is a probability on $E$, and
 
-At $s = 0$ the path weights do not depend on the noise, so $\varphi_t'(0)$ is a fixed linear combination of the
-$\mathbb E Z_{\tau,ij} = 0$, and $\varphi_t'(0) = 0$. A convex function lies above its tangent, so
-$\varphi_t(s) \ge \varphi_t(0) = \frac1t \log \mathbf 1^\top\bar B^t x_0$, and part 1 follows as $t \to \infty$.
+$$\log a_{t+1} = \log\lambda + \log a_t + \log\sum_E q_t(i,j)\,e^{sZ_{t,ij}}.$$
 
-$\varphi_t''(0) = \frac1t\,\mathbb E\,\mathrm{Var}_\pi(S)$, the variance of the path sum under the path law $\pi$ at $s = 0$.
-Independence in time and mean zero remove all products of noise at different times, so
-$\varphi_t''(0) = \frac1t\sum_\tau \mathbb E\big[\mathrm{Var}_{\pi_\tau} Z_\tau\big]$, with $\pi_\tau$ the law of the entry
-used at step $\tau$. By primitivity $\pi_\tau \to w$ away from the two ends. Products of $k$ consecutive matrices
-are positive for some $k$, and they map the positive cone strictly into itself, uniformly in the noise. So $\gamma$
-is real-analytic in $s$ [2], as a locally uniform limit of the analytic $\varphi_t$ on a complex neighbourhood, and
-$\gamma''(0) = \lim_t \varphi_t''(0) = \mathbb E[\mathrm{Var}_w Z]$. This is part 2 (the same value as the classical
-small-noise approximation [3]).
+*Expected gain.* Let $g_s(q) = \mathbb E\log\sum_E q_{ij}e^{sZ_{ij}}$. By Jensen's inequality the logarithm is at least
+$s\sum q_{ij}Z_{ij}$, which has mean zero, so $g_s(q) \ge 0$. If $Z$ is not almost surely constant on $E$ and $s \ne 0$, the
+inequality is strict for every $q$ that is positive on $E$, and by continuity and compactness $g_s(q) \ge \kappa > 0$ for all $q$ with
+$q \ge c > 0$ on $E$. Taylor's formula with third derivative at most $(2M)^3$ gives
+$\lvert g_s(q) - \tfrac{s^2}{2}\mathbb E\mathrm{Var}_q Z\rvert \le \tfrac43M^3\lvert s\rvert^3$.
 
-Since $w_{ij} > 0$ exactly on the positive entries, $\mathbb E[\mathrm{Var}_w Z] = 0$ only if $Z_t$ is constant there.
-Otherwise $\gamma''(0) > 0$, so $\gamma(s) \ge \gamma(0) + cs^2$ for $|s| \le \delta$ and some $c, \delta > 0$. A
-convex function with this property lies strictly above $\gamma(0)$ at every $s \ne 0$. This is part 3.
+*The state.* Let $\bar B^k > 0$. Comparing $B_t(s)$ with $e^{\pm\lvert s\rvert M}\bar B$ over $k$ steps gives a constant $c > 0$ with
+$q_t \ge c$ on $E$ for all $t \ge k$ and all realizations. In the norm $\sum_i v_i\lvert y_i\rvert$ the matrix $(\bar B/\lambda)^k$ contracts the
+vectors with $v^\top d = 0$ by a factor $1 - \eta$, and one noisy step differs from one step of $\bar B$ by $O(\lvert s\rvert)$. So
+$\lvert q_t - w\rvert \le C(\lvert s\rvert + r^t)$ for $\lvert s\rvert \le 1$ with some $r < 1$.
 
-Corollary 2 follows under the hypotheses of Theorem 5.2 of [1] (positive cannibalism coefficients, bounded noise, $(1 - \mu_a)e^{\xi^a_t} \le 1 - \delta$), which make the sign of $\gamma$ decide between persistence and extinction. The birth rate $b$ multiplies one entry, $\gamma$ is strictly increasing in $b$ [1], and
-$\gamma = 0$ at $b = \mu_a/(1 - \mu_l)$ without noise. Unless $\xi^l = \xi^p = \xi^a$, Theorem 1 gives $\gamma > 0$
-there, so $b_{\mathrm{crit}} < \mu_a/(1 - \mu_l)$. The perfectly correlated case of [1] with unequal amplitudes, such as $\xi^l = 2\xi^p = 2\xi^a$, is covered as well.
+*Conclusion.* $q_t$ depends on $Z_0, \dots, Z_{t-1}$ only and is independent of $Z_t$, so
+$\mathbb E\log a_t = \log a_0 + t\log\lambda + \sum_{\tau<t}\mathbb E\,g_s(q_\tau)$. The limit $\gamma(s)$ exists by Fekete's lemma, and
+the three bounds on $g_s$ give the three parts. If $Z = \zeta$ on $E$, then $g_s(q) = s\,\mathbb E\zeta = 0$. $\square$
 
-Scope: bounded noise, independent and identically distributed in time. Part 1 holds for any stationary noise
-with mean zero, since it uses only convexity and $\varphi_t'(0) = 0$. Independence in time is needed for parts 2
-and 3. Take $\alpha_t, \beta_t$ independent, bounded, with mean zero, and set $\xi^a_t = \alpha_t - \alpha_{t-1}$,
-$\xi^p_t = \alpha_t - \beta_{t-1}$, $\xi^l_t = \beta_t - \alpha_{t-1}$. This noise is stationary with mean zero and the
-three terms are not perfectly correlated, but the products telescope to $D_t \bar B^t D_0^{-1}$ with diagonal $D_t$,
-so $\gamma = \log\lambda$ and the critical birth rate keeps its deterministic value. For stationary noise the
-conjecture of [1] therefore needs a condition beyond imperfect correlation.
+## Corollary 2
+
+*One critical birth rate.* The products are sums over life-cycle paths with a factor $b^j$ for $j$ births, so $\gamma$ is convex and
+nondecreasing in $\log b$. It is at least $\log\rho(\bar B(b))$, which tends to infinity, and it is negative for small $b$, since at
+$b = 0$ only the adult loop remains, with growth rate $\log(1 - \mu_a)$. So it has exactly one zero, where it changes sign.
+
+*The decrease.* At $b_0$ the dominant eigenvalue is one, and Theorem 1 gives $\gamma > 0$ unless the terms are equal. The weights $w$ at
+$b_0$ are $\mu_a/(1 + 2\mu_a)$ on births, the same on the step from larvae to pupae, and $1/(1 + 2\mu_a)$ on the two entries that carry $\xi^a$. The
+derivative of $\log\rho$ in $\log b$ is the weight of the births. The expansion of Theorem 1 is uniform for $b$ near $b_0$, and solving
+$\gamma = 0$ for $b$ gives the formula.
+
+*Persistence.* Under the hypotheses of [1, Theorem 5.2] (positive cannibalism coefficients, bounded noise,
+$(1 - \mu_a)e^{s\xi^a_t} \le 1 - \delta$) the sign of $\gamma$ decides between extinction and persistence. Terms that are perfectly correlated with
+unequal amplitudes, such as $\xi^l = 2\xi^p = 2\xi^a$, are covered as well.
+
+*Noise that is correlated in time.* Part 1 of Theorem 1 holds for stationary noise with mean zero, by Jensen's inequality on the path sums. The strict
+inequality needs more. Take $\alpha_t, \beta_t$ mutually independent, bounded, with mean zero, the $\alpha_t$ identically distributed and the $\beta_t$
+identically distributed, and set $\xi^a_t = \alpha_t - \alpha_{t-1}$, $\xi^p_t = \alpha_t - \beta_{t-1}$, $\xi^l_t = \beta_t - \alpha_{t-1}$. This noise is
+stationary and ergodic with mean zero and the three terms are not perfectly correlated, but the products telescope to $D_{t-1}\bar B^tD_{-1}^{-1}$ with diagonal
+$D_t$, so $\gamma = \log\lambda$ and the critical birth rate keeps its deterministic value. This suggests that for stationary noise the conjecture of [1] needs a
+condition beyond imperfect correlation.
 
 ## Lean
 
 `lean/NoiseGrowth/Basic.lean`, Lean 4 with Mathlib:
 
 - `lt_of_convex_of_quadratic`: a convex function on $\mathbb R$ with $\varphi(s) \ge \varphi(0) + cs^2$ for
-  $|s| \le \delta$ satisfies $\varphi(s) > \varphi(0)$ for every $s \ne 0$ (last step of part 3);
+  $|s| \le \delta$ satisfies $\varphi(s) > \varphi(0)$ for every $s \ne 0$ (a second route to part 3, by convexity);
 - `weighted_variance_eq`, `weighted_variance_nonneg_and_eq_zero`: with weights summing to one,
   $\sum w z^2 - (\sum w z)^2 = \sum w (z - m)^2 \ge 0$, and it vanishes only if $z$ is constant on the entries of
   positive weight;
@@ -83,8 +90,7 @@ conjecture of [1] therefore needs a condition beyond imperfect correlation.
 
 `axioms.txt`: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: the convexity of the log-sum-exp path sums, the Lyapunov exponent and its analyticity, the
-second-order formula, and Corollary 2.
+Not formalized: the one-step identity, the bounds on the state, the limit $\gamma$, the second-order formula, and Corollary 2.
 
 ## Scripts
 
@@ -94,16 +100,20 @@ rate positive, convex on the grid $s = 0, 0.1, 0.2, 0.3$, and within 15 % of the
 $s = 0.1$); five random four-stage matrices with Gaussian noise at $s = 0.5$ (growth rate above $\log\lambda$, close
 to the second-order value).
 
+`sim/critical_birth.py <folder> <noise type>` (asserts): the zero $b_c(s)$ of the simulated growth rate at $\mu_a = 0.5$, $\mu_l = 0.2$, for noise on births
+only, on adults only, on all three stages independently, and equal noise, $s = 0.1, \dots, 0.6$. At $s = 0.1$ it agrees with the formula of Corollary 2 to
+within $2 \cdot 10^{-4}$. The weighted noise sum, which has mean zero, is subtracted to reduce the variance.
+
 ## References
 
 [1] G. Roth, S. J. Schreiber, Persistence in fluctuating environments for interacting structured populations,
 J. Math. Biol. 69 (2014) 1267–1317. arXiv:1304.1862.
-[2] D. Ruelle, Analyticity properties of the characteristic exponents of random matrix products, Adv. Math. 32
+[2] (background: the exponent is analytic in the parameters) D. Ruelle, Analyticity properties of the characteristic exponents of random matrix products, Adv. Math. 32
 (1979).
-[3] S. Tuljapurkar, Population Dynamics in Variable Environments, Springer, 1990.
+[3] (background: small-noise approximations) S. Tuljapurkar, Population Dynamics in Variable Environments, Springer, 1990.
 [4] J. E. Cohen, Convexity properties of products of random nonnegative matrices, Proc. Natl. Acad. Sci. USA 77
 (1980) 3749–3752.
 
 ## Use of AI
 
-The proofs, scripts and Lean files were developed with Claude Opus 5.5.
+The proofs, scripts and Lean files were developed with Claude Opus 5.5 and Claude Opus 5.6.
