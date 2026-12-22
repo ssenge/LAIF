@@ -4,11 +4,11 @@
 
 In the asynchronous spiking model of [1] every spike needs between 1 and L rounds to arrive, and an adversary picks this latency anew for
 every edge and every round. The NOT gate is the building block of the synchronizer of [1]. It can be built with O(L²)
-neurons, and Ω(L) neurons are necessary [1]. The quadratic construction is optimal up to a constant factor.
+neurons, and Ω(L) neurons are necessary [1]. The quadratic size is optimal up to a constant factor: more than L(L − 18)/256 neurons are necessary, and 5L² + L + 5 are enough.
 
 | Result | Previous best bound | Here | Status |
 |---|---|---|---|
-| Neurons for NOT when latencies up to L may change in every round | Ω(L); O(L²) [1] | more than L(L − 18)/256 (Theorem 1), so Θ(L²) with the construction of [1] | Proof.paper |
+| Neurons for NOT when latencies up to L may change in every round | Ω(L); O(L²) [1] | more than L(L − 18)/256 (Theorem 1) and at most 5L² + L + 5 (Theorem 3), so Θ(L²) | Proof.paper |
 | Neurons of a synchronizer in this model | Ω(L) [1] | more than L(L − 18)/256, already for a network with one gate (Corollary 2) | Proof.paper |
 
 To our knowledge both lower bounds are new.
@@ -87,8 +87,6 @@ So the excitatory weight that arrives at u ∉ F in round t = iL + r is below b(
 
 Hence z ∉ F never fires when x = 0, and the network does not compute NOT. ∎
 
-With the network of O(L²) neurons for NOT from [1, Lemma 14] this gives Θ(L²).
-
 ## Corollary 2 (synchronizers)
 
 *For this model, a synchronizer in the sense of [1, Definition 9] uses more than L(L − 18)/256 neurons for some network with one gate.*
@@ -96,12 +94,41 @@ With the network of O(L²) neurons for NOT from [1, Lemma 14] this gives Θ(L²)
 **Proof.** Let N have a starter with an edge of weight 1 to the gate z, an inhibitory input x with an edge of weight −1 to z, and b(z) = 1, where the starter fires in round 0 only. In the synchronous model z fires in round 1 if x = 0, and never if x = 1.
 In a network with a similar execution, z fires in the first phase if x = 0 and in no phase if x = 1, for all latencies. So this network computes NOT, and Theorem 1 applies. ∎
 
+## Theorem 3 (construction)
+
+*For every L ≥ 1 there is a network with 5L² + L + 5 neurons besides x that computes NOT, for every way in which the input fires when it is on.*
+
+**Network.** All thresholds are 1, except b(z) = L + 1.
+
+- A chain c_0, ..., c_{5L²} with edges c_i → c_{i+1} of weight 1. The starter is c_0; no other neuron fires in round 0, except x if it is on.
+- Neurons v_0, ..., v_L, each with a self-loop of weight 1, an edge c_{5Lj} → v_j of weight 1, and an edge v_j → z of weight 1.
+- A memory neuron m with a self-loop of weight 1 and an edge x → m of weight 1; a neuron r with an edge m → r of weight 1.
+- Edges r → v_j of weight −2. Only r is inhibitory.
+
+**Times.** The neuron c_0 has no incoming edges, so it fires only in round 0. By induction every c_i fires exactly once, in a round T_i, and T_i + 1 ≤ T_{i+1} ≤ T_i + L. The spike of c_{5Lj} arrives at v_j in a round P_j with
+T_{5Lj} + 1 ≤ P_j ≤ T_{5Lj} + L. For j < k this gives P_k ≥ T_{5Lj} + 5L + 1 > P_j + 4L.
+
+**Input off.** Neither m nor r ever fires, so v_j fires in all rounds from P_j on. Let Q be the largest P_j. The N = L² spikes that v_j sends in the rounds Q, ..., Q + N − 1 arrive at z in the rounds Q + 1, ..., Q + N + L − 1.
+If z never fired, at most L spikes would arrive in each of these N + L − 1 rounds. So (L + 1)L² ≤ L(L² + L − 1) = (L + 1)L² − L, a contradiction.
+
+**Input on.** The spike that x sends in round 0 reaches m by round L, so m fires in all rounds from L on.
+
+*Inhibition arrives often.* For every p ≥ 1 a spike of r arrives at v_j in one of the rounds p + 1, ..., p + 3L − 1. Put s = max(p, L) ≤ p + L − 1. The spike that m sends in round s makes r fire in a round s' with s < s' ≤ s + L, and the spike of r from
+round s' arrives at v_j in a round between s' + 1 and s' + L ≤ p + 3L − 1.
+
+*A round with inhibition stops v_j.* At most one spike of c_{5Lj} and one spike of v_j itself arrive at v_j in one round. Together with a spike of r the weight is at most 0, so v_j does not fire. A neuron v_j that does not fire in round t can fire in round t + 1 only if t + 1 = P_j.
+So v_j fires only in rounds of P_j, ..., P_j + 3L − 2.
+
+*z stays silent.* Spikes of v_j arrive at z only in the rounds P_j + 1, ..., P_j + 4L − 2. These ranges are disjoint for different j. The spikes of one v_j that arrive in one round were sent in L different rounds at most. So z receives at most L < b(z) spikes in every round. ∎
+
+The gap between Theorem 1 and Theorem 3 is a constant factor. A construction with O(L²) neurons was given in [1, Lemma 14].
+
 ## Scope
 
 - The bound counts all neurons except x, also the output and the starter. It holds for real weights and does not depend on the number of rounds the network uses.
 - The constant 1/256 is not optimized. The bound is positive for L > 18.
 - The latencies have to change over time: for latencies that are fixed, a NOT gate with Θ(L) neurons exists ([spiking-neural-synchronizer](../spiking-neural-synchronizer/)).
-- The theorem is for threshold gates. The upper bound O(L²) is the one of [1].
+- The theorems are for threshold gates. The count 5L² + L + 5 leaves out x, as in Theorem 1.
 
 Not formalized: all statements are written proofs.
 
@@ -109,6 +136,9 @@ Not formalized: all statements are written proofs.
 
 `sim/two_schedules.py <seed> <networks>` draws random networks with L ∈ {64, 81, 100, 128} and at most L(L − 18)/256 neurons, builds F with the planned times and both latency functions, and runs the model with exact integers. For x = 1 every neuron of F
 fires in its planned round, and for x = 0 no neuron outside F fires.
+
+`sim/not_network.py` runs the network of Theorem 3 for L = 1, ..., 7 with seven latency functions, among them random ones and ones that bunch the spikes, and with an input that fires once, always or at random. The output fires if x is off. If x is on, z
+never receives more than L spikes in one round.
 
 ## References
 
