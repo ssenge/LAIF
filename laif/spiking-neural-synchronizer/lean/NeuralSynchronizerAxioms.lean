@@ -7,3 +7,8 @@ import NeuralSynchronizer
 #print axioms NeuralSynchronizer.not_example
 #print axioms NeuralSynchronizer.synchronizer
 #print axioms NeuralSynchronizer.blink_synchronized
+#print axioms NeuralSynchronizer.synchronizer_inputs
+#print axioms NeuralSynchronizer.follows_start
+#print axioms NeuralSynchronizer.follows_always
+#print axioms NeuralSynchronizer.timer_log_bound
+#print axioms NeuralSynchronizer.timer_upper_bound

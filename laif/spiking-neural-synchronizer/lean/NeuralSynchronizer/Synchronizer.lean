@@ -3,9 +3,9 @@ import NeuralSynchronizer.LowerBound
 /-!
 # A synchronizer with `4 n + 16 L + 2` neurons
 
-`synchronizer`: for every network with `n` neurons and every `L ≥ 1` there is a network with `4 n + 16 L + 2` neurons that
+`synchronizer_inputs`: for every network with `n` neurons, some of which may be inputs, and every `L ≥ 1` there is a network with `4 n + 16 L + 2` neurons that
 simulates it for all latencies in `{1, ..., L}`. Its execution splits into phases of at most `16 L ^ 2` rounds, and a neuron fires in
-phase `p` if and only if it fires in round `p` of the given network when all latencies are `1`.
+phase `p` if and only if it fires in round `p` of the given network when all latencies are `1`. `synchronizer` is the case without inputs.
 
 One spike travels around a ring of `16 L` gates. Four taps on the ring make every neuron compute (`0`), clear its old value (`4 L`),
 copy the new value from the store (`8 L`), and clear the store (`12 L`).
@@ -17,6 +17,79 @@ namespace NeuralSynchronizer
 
 open Finset Classical
 
+/-- `FiresE w b S I e l τ v`: neuron `v` fires in round `τ`, in a network with inputs. An input `v` (`I v`) fires in the rounds given by
+`e`, and every other neuron follows the rule of `Fires`. -/
+def FiresE {V : Type*} [Fintype V] (w : V → V → ℝ) (b : V → ℝ) (S : Finset V) (I : V → Prop) (e : ℕ → V → Prop)
+    (l : V → V → ℕ) : ℕ → V → Prop
+  | 0, v => if I v then e 0 v else v ∈ S
+  | τ + 1, v => if I v then e (τ + 1) v else b v ≤ ∑ u, if h : 1 ≤ lat l u v ∧ lat l u v ≤ τ + 1 then
+      (if FiresE w b S I e l (τ + 1 - lat l u v) u then w u v else 0) else 0
+termination_by τ => τ
+decreasing_by omega
+
+section FiresE
+
+variable {W : Type*} [Fintype W] (w : W → W → ℝ) (b : W → ℝ) (S : Finset W) (I : W → Prop) (e : ℕ → W → Prop)
+  (l : W → W → ℕ)
+
+theorem firesE_input {v : W} (hv : I v) (τ : ℕ) : FiresE w b S I e l τ v ↔ e τ v := by
+  cases τ <;> rw [FiresE, if_pos hv]
+
+theorem firesE_zero {v : W} (hv : ¬ I v) : FiresE w b S I e l 0 v ↔ v ∈ S := by
+  rw [FiresE, if_neg hv]
+
+theorem firesE_succ {v : W} (hv : ¬ I v) (τ : ℕ) : FiresE w b S I e l (τ + 1) v ↔
+    b v ≤ ∑ u, if 1 ≤ lat l u v ∧ lat l u v ≤ τ + 1 ∧ FiresE w b S I e l (τ + 1 - lat l u v) u then w u v else 0 := by
+  rw [FiresE, if_neg hv]
+  have : ∀ u, (if h : 1 ≤ lat l u v ∧ lat l u v ≤ τ + 1 then
+      (if FiresE w b S I e l (τ + 1 - lat l u v) u then w u v else 0) else 0) =
+      if 1 ≤ lat l u v ∧ lat l u v ≤ τ + 1 ∧ FiresE w b S I e l (τ + 1 - lat l u v) u then w u v else 0 := by
+    intro u
+    by_cases h : 1 ≤ lat l u v ∧ lat l u v ≤ τ + 1
+    · by_cases h' : FiresE w b S I e l (τ + 1 - lat l u v) u <;> simp [h, h']
+    · rw [dif_neg h, if_neg (fun h' => h ⟨h'.1, h'.2.1⟩)]
+  rw [Finset.sum_congr rfl (fun u _ => this u)]
+
+/-- Without inputs `FiresE` is `Fires`. -/
+theorem firesE_none (hI : ∀ v, ¬ I v) : ∀ τ v, FiresE w b S I e l τ v ↔ Fires w b S l τ v := by
+  intro τ
+  induction τ using Nat.strong_induction_on with
+  | _ τ ih =>
+    intro v
+    cases τ with
+    | zero => rw [firesE_zero _ _ _ _ _ _ (hI v), fires_zero]
+    | succ τ =>
+      rw [firesE_succ _ _ _ _ _ _ (hI v), fires_succ, pot]
+      have : ∀ u, (1 ≤ lat l u v ∧ lat l u v ≤ τ + 1 ∧ FiresE w b S I e l (τ + 1 - lat l u v) u) ↔
+          (1 ≤ lat l u v ∧ lat l u v ≤ τ + 1 ∧ Fires w b S l (τ + 1 - lat l u v) u) := fun u =>
+        ⟨fun h => ⟨h.1, h.2.1, (ih _ (by omega) u).1 h.2.2⟩, fun h => ⟨h.1, h.2.1, (ih _ (by omega) u).2 h.2.2⟩⟩
+      rw [Finset.sum_congr rfl (fun u _ => if_congr (this u) rfl rfl)]
+
+end FiresE
+
+/-- How an input with value `x p` in round `p` may fire in phase `p` of the synchronizer, which begins in round `A p`. If `x p` holds, it
+fires in one or more of the first `L + 1` rounds of the phase. It may also fire later in the phase if `x (p + 1)` holds as well. If
+`x p` does not hold, it is silent in the whole phase. -/
+def Follows (A : ℕ → ℕ) (L : ℕ) (x e : ℕ → Prop) (p : ℕ) : Prop :=
+  (x p → ∃ σ, A p ≤ σ ∧ σ ≤ A p + L ∧ e σ) ∧
+    ∀ σ, A p ≤ σ → σ < A (p + 1) → e σ → x p ∧ (σ ≤ A p + L ∨ x (p + 1))
+
+/-- An input that is constantly on may fire in every round. -/
+theorem follows_always (A : ℕ → ℕ) (L p : ℕ) : Follows A L (fun _ => True) (fun _ => True) p :=
+  ⟨fun _ => ⟨A p, le_rfl, Nat.le_add_right _ _, trivial⟩, fun _ _ _ _ => ⟨trivial, Or.inr trivial⟩⟩
+
+/-- An input may fire once, in the first round of each phase in which its value is on. -/
+theorem follows_start {A : ℕ → ℕ} (hA : ∀ p, A p < A (p + 1)) (L : ℕ) (x : ℕ → Prop) (p : ℕ) :
+    Follows A L x (fun σ => ∃ q, σ = A q ∧ x q) p := by
+  have hm : StrictMono A := strictMono_nat_of_lt_succ hA
+  refine ⟨fun h => ⟨A p, le_rfl, Nat.le_add_right _ _, p, rfl, h⟩, ?_⟩
+  rintro σ h1 h2 ⟨q, rfl, hq⟩
+  have h3 := hm.le_iff_le.1 h1
+  have h4 := hm.lt_iff_lt.1 h2
+  have h5 : q = p := by omega
+  subst h5
+  exact ⟨hq, Or.inl (Nat.le_add_right _ _)⟩
+
 /-- Neurons of the synchronizer: four for each neuron, a ring, and two inhibitors. -/
 inductive Node (V : Type*) (L : ℕ)
   | gate (v : V)
@@ -27,12 +100,18 @@ inductive Node (V : Type*) (L : ℕ)
   | clrA
   | clrC
 
-/-- A network: weights, thresholds, neurons that fire in round `0`, and the inhibitory neurons. -/
+/-- A network: weights, thresholds, neurons that fire in round `0`, the inhibitory neurons, and the inputs. -/
 structure Net (V : Type*) where
   w : V → V → ℝ
   b : V → ℝ
   S : Finset V
   inh : V → Prop
+  /-- The input neurons. -/
+  I : V → Prop
+  /-- The rounds in which an input fires in the network with all latencies `1`. -/
+  x : ℕ → V → Prop
+  /-- The rounds in which an input fires in the synchronizer. -/
+  e : ℕ → V → Prop
 
 universe u
 
@@ -126,9 +205,31 @@ def inhP : Node V L → Prop
   | .clrC => True
   | _ => False
 
+/-- Inputs of the synchronizer: the inputs of the network. -/
+def inP (N : Net V) (y : Node V L) : Prop := ∃ v, N.I v ∧ Node.gate v = y
+
+/-- Rounds in which the inputs of the synchronizer fire. -/
+def inE (N : Net V) (τ : ℕ) (y : Node V L) : Prop := ∃ v, N.e τ v ∧ Node.gate v = y
+
 /-- Firing in the synchronizer. -/
 def F (N : Net V) (l : Node V L → Node V L → ℕ) (τ : ℕ) (x : Node V L) : Prop :=
-  Fires (wt N) (thr N) (univ.filter (startP N)) l τ x
+  FiresE (wt N) (thr N) (univ.filter (startP N)) (inP N) (inE N) l τ x
+
+theorem inP_gate (N : Net V) (v : V) : inP N (Node.gate v : Node V L) ↔ N.I v := by
+  constructor
+  · rintro ⟨u, hu, h⟩
+    injection h with h
+    exact h ▸ hu
+  · exact fun h => ⟨v, h, rfl⟩
+
+theorem F_input {N : Net V} (l : Node V L → Node V L → ℕ) {v : V} (hv : N.I v) (τ : ℕ) :
+    F N l τ (.gate v) ↔ N.e τ v := by
+  rw [F, firesE_input _ _ _ _ _ _ ((inP_gate N v).2 hv)]
+  constructor
+  · rintro ⟨u, hu, h⟩
+    injection h with h
+    exact h ▸ hu
+  · exact fun h => ⟨v, h, rfl⟩
 
 /-- A spike of `x` reaches `y` in round `τ`. -/
 def Arr (N : Net V) (l : Node V L → Node V L → ℕ) (τ : ℕ) (x y : Node V L) : Prop :=
@@ -148,17 +249,16 @@ theorem lat_le {W : Type*} {l : W → W → ℕ} (hL : 0 < L) (h2 : ∀ x y, l x
   · exact hL
   · exact h2 x y
 
-theorem F_zero (x : Node V L) : F N l 0 x ↔ startP N x := by
-  rw [F, fires_zero, mem_filter]
+theorem F_zero (x : Node V L) (hx : ¬ inP N x) : F N l 0 x ↔ startP N x := by
+  rw [F, firesE_zero _ _ _ _ _ _ hx, mem_filter]
   exact ⟨fun h => h.2, fun h => ⟨mem_univ _, h⟩⟩
 
-theorem F_succ (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (y : Node V L) :
+theorem F_succ (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (y : Node V L) (hy : ¬ inP N y) :
     F N l (τ + 1) y ↔ thr N y ≤ ∑ x, if Arr N l (τ + 1) x y then wt N x y else 0 := by
-  rw [F, fires_succ]
-  have e : pot (wt N) (thr N) (univ.filter (startP N)) l τ y =
-      ∑ x, if Arr N l (τ + 1) x y then wt N x y else 0 := by
-    rw [pot]
-    exact Finset.sum_congr rfl (fun x _ => if_congr
+  rw [F, firesE_succ _ _ _ _ _ _ hy]
+  have e : (∑ u, if 1 ≤ lat l u y ∧ lat l u y ≤ τ + 1 ∧ FiresE (wt N) (thr N) (univ.filter (startP N)) (inP N) (inE N) l
+      (τ + 1 - lat l u y) u then wt N u y else 0) = ∑ x, if Arr N l (τ + 1) x y then wt N x y else 0 :=
+    Finset.sum_congr rfl (fun x _ => if_congr
       ⟨fun h => ⟨h.2.1, h.2.2⟩, fun h => ⟨lat_pos h1 x y, h.1, h.2⟩⟩ rfl rfl)
   rw [e]
 
@@ -208,32 +308,32 @@ theorem ring_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ k : ℕ) :
   have hk' : (k + 1) % (16 * L) < 16 * L := Nat.mod_lt _ (by omega)
   change F N l (τ + 1) (.ring ⟨(k + 1) % (16 * L), hk'⟩) ↔
     Arr N l (τ + 1) (.ring ⟨k % (16 * L), hk⟩) (.ring ⟨(k + 1) % (16 * L), hk'⟩)
-  rw [F_succ h1, sum_node]
+  rw [F_succ h1 _ _ (by simp [inP]), sum_node]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero, e]
   rw [sum_fin (fun i => Arr N l (τ + 1) (.ring i) _) _ hk, one_le_ite]
 
 theorem clrA_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) :
     F N l (τ + 1) .clrA ↔ Arr N l (τ + 1) (rg hL (4 * L)) .clrA := by
-  rw [F_succ h1, sum_node, rg_lt hL (by omega : 4 * L < 16 * L)]
+  rw [F_succ h1 _ _ (by simp [inP]), sum_node, rg_lt hL (by omega : 4 * L < 16 * L)]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero]
   rw [sum_fin (fun i => Arr N l (τ + 1) (.ring i) _) _ (by omega), one_le_ite]
 
 theorem clrC_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) :
     F N l (τ + 1) .clrC ↔ Arr N l (τ + 1) (rg hL (12 * L)) .clrC := by
-  rw [F_succ h1, sum_node, rg_lt hL (by omega : 12 * L < 16 * L)]
+  rw [F_succ h1 _ _ (by simp [inP]), sum_node, rg_lt hL (by omega : 12 * L < 16 * L)]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero]
   rw [sum_fin (fun i => Arr N l (τ + 1) (.ring i) _) _ (by omega), one_le_ite]
 
 theorem neg_rule (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) :
     F N l (τ + 1) (.neg v) ↔ Arr N l (τ + 1) (.val v) (.neg v) := by
-  rw [F_succ h1, sum_node]
+  rw [F_succ h1 _ _ (by simp [inP]), sum_node]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero]
   rw [sum_one (fun a => Arr N l (τ + 1) (.val a) _), one_le_ite]
 
 theorem store_rule (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) :
     F N l (τ + 1) (.store v) ↔ (1 : ℝ) ≤ (if Arr N l (τ + 1) (.gate v) (.store v) then 1 else 0) +
       ((if F N l τ (.store v) then 1 else 0) + (if Arr N l (τ + 1) .clrC (.store v) then -2 else 0)) := by
-  rw [F_succ h1, sum_node]
+  rw [F_succ h1 _ _ (by simp [inP]), sum_node]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero]
   rw [sum_one (fun a => Arr N l (τ + 1) (.gate a) _), sum_one (fun a => Arr N l (τ + 1) (.store a) _)]
   simp only [arr_self]
@@ -242,7 +342,7 @@ theorem val_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) :
     F N l (τ + 1) (.val v) ↔ (2 : ℝ) ≤ (if Arr N l (τ + 1) (.store v) (.val v) then 1 else 0) +
       ((if F N l τ (.val v) then 2 else 0) + ((if Arr N l (τ + 1) (rg hL (8 * L)) (.val v) then 1 else 0) +
         (if Arr N l (τ + 1) .clrA (.val v) then -4 else 0))) := by
-  rw [F_succ h1, sum_node, rg_lt hL (by omega : 8 * L < 16 * L)]
+  rw [F_succ h1 _ _ (by simp [inP]), sum_node, rg_lt hL (by omega : 8 * L < 16 * L)]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero]
   rw [sum_one (fun a => Arr N l (τ + 1) (.store a) _), sum_one (fun a => Arr N l (τ + 1) (.val a) _),
     sum_fin (fun i => Arr N l (τ + 1) (.ring i) _) _ (by omega)]
@@ -251,11 +351,11 @@ theorem val_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) :
 /-- The gate that represents `u`: `neg u` if `u` is inhibitory, `val u` otherwise. -/
 def rp (N : Net V) (u : V) : Node V L := if N.inh u then .neg u else .val u
 
-theorem gate_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) :
+theorem gate_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) (hi : ¬ N.I v) :
     F N l (τ + 1) (.gate v) ↔ N.b v + big N v ≤
       (∑ u, if Arr N l (τ + 1) (rp N u) (.gate v) then N.w u v else 0) +
         (if Arr N l (τ + 1) (rg hL 0) (.gate v) then big N v else 0) := by
-  rw [F_succ h1, sum_node, rg_lt hL (by omega : 0 < 16 * L)]
+  rw [F_succ h1 _ _ (fun h => hi ((inP_gate N v).1 h)), sum_node, rg_lt hL (by omega : 0 < 16 * L)]
   simp only [wt, thr, ite_self, Finset.sum_const_zero, zero_add, add_zero]
   rw [sum_fin (fun i => Arr N l (τ + 1) (.ring i) _) _ (by omega), ← add_assoc, ← Finset.sum_add_distrib]
   have e : ∀ u, ((if Arr N l (τ + 1) (.val u) (.gate v) then (if N.inh u then 0 else N.w u v) else 0) +
@@ -265,9 +365,16 @@ theorem gate_rule (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (τ : ℕ) (v : V) :
     by_cases h : N.inh u <;> simp [rp, h]
   rw [Finset.sum_congr rfl (fun u _ => e u)]
 
-theorem store_keep (h1 : ∀ x y, 1 ≤ l x y) {τ : ℕ} {v : V} (hg : ¬ Arr N l (τ + 1) (.gate v) (.store v))
-    (hc : ¬ Arr N l (τ + 1) .clrC (.store v)) : F N l (τ + 1) (.store v) ↔ F N l τ (.store v) := by
-  rw [store_rule h1, if_neg hg, if_neg hc, zero_add, add_zero, one_le_ite]
+theorem store_on (h1 : ∀ x y, 1 ≤ l x y) {τ : ℕ} {v : V} (hc : ¬ Arr N l (τ + 1) .clrC (.store v))
+    (h : F N l τ (.store v)) : F N l (τ + 1) (.store v) := by
+  rw [store_rule h1, if_pos h, if_neg hc]
+  split_ifs <;> norm_num
+
+theorem store_sub (h1 : ∀ x y, 1 ≤ l x y) {τ : ℕ} {v : V} (hg : ¬ Arr N l (τ + 1) (.gate v) (.store v))
+    (h : F N l (τ + 1) (.store v)) : F N l τ (.store v) := by
+  by_contra hn
+  rw [store_rule h1, if_neg hg, if_neg hn] at h
+  split_ifs at h <;> norm_num at h
 
 theorem store_set (h1 : ∀ x y, 1 ≤ l x y) {τ : ℕ} {v : V} (hg : Arr N l (τ + 1) (.gate v) (.store v))
     (hc : ¬ Arr N l (τ + 1) .clrC (.store v)) : F N l (τ + 1) (.store v) := by
@@ -316,17 +423,17 @@ theorem sum_lt_big (P : V → Prop) (v : V) : (∑ u, if P u then N.w u v else 0
   linarith
 
 theorem gate_needs (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (hb : ∀ v, 0 ≤ N.b v) {τ : ℕ} {v : V}
-    (h : F N l (τ + 1) (.gate v)) : Arr N l (τ + 1) (rg hL 0) (.gate v) := by
+    (hi : ¬ N.I v) (h : F N l (τ + 1) (.gate v)) : Arr N l (τ + 1) (rg hL 0) (.gate v) := by
   by_contra hn
-  rw [gate_rule hL h1, if_neg hn, add_zero] at h
+  rw [gate_rule hL h1 _ _ hi, if_neg hn, add_zero] at h
   have h3 := sum_lt_big (N := N) (fun u => Arr N l (τ + 1) (rp N u) (.gate v)) v
   have h4 := hb v
   linarith
 
-theorem gate_comp (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) {τ : ℕ} {v : V}
+theorem gate_comp (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) {τ : ℕ} {v : V} (hi : ¬ N.I v)
     (h : Arr N l (τ + 1) (rg hL 0) (.gate v)) :
     F N l (τ + 1) (.gate v) ↔ N.b v ≤ ∑ u, if Arr N l (τ + 1) (rp N u) (.gate v) then N.w u v else 0 := by
-  rw [gate_rule hL h1, if_pos h, add_le_add_iff_right]
+  rw [gate_rule hL h1 _ _ hi, if_pos h, add_le_add_iff_right]
 
 /-! ### The spike on the ring -/
 
@@ -359,7 +466,7 @@ theorem ring_fires (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (h2 : ∀ x y, l x y
     intro j
     cases τ with
     | zero =>
-      rw [F_zero]
+      rw [F_zero _ (by simp [inP, rg])]
       have e1 : 1 % (16 * L) = 1 := Nat.mod_eq_of_lt (by omega)
       constructor
       · intro h
@@ -458,7 +565,7 @@ theorem arr_clrA (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (h2 : ∀ x y, l x y �
     intro σ
     cases σ with
     | zero =>
-      rw [F_zero]
+      rw [F_zero _ (by simp [inP])]
       exact ⟨fun h => h.elim, fun ⟨q, h⟩ => by omega⟩
     | succ σ => rw [clrA_rule hL h1, arr_tap hL h1 h2 (by omega) (by omega)]
   rw [Arr, key]
@@ -475,7 +582,7 @@ theorem arr_clrC (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (h2 : ∀ x y, l x y �
     intro σ
     cases σ with
     | zero =>
-      rw [F_zero]
+      rw [F_zero _ (by simp [inP])]
       exact ⟨fun h => h.elim, fun ⟨q, h⟩ => by omega⟩
     | succ σ => rw [clrC_rule hL h1, arr_tap hL h1 h2 (by omega) (by omega)]
   rw [Arr, key]
@@ -496,11 +603,11 @@ theorem off_le (hL : 0 < L) (h2 : ∀ x y, l x y ≤ L) (p : ℕ) (v : V) : off 
   · exact lat_le hL h2 _ _
 
 theorem gate_times (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (h2 : ∀ x y, l x y ≤ L) (hb : ∀ v, 0 ≤ N.b v) {τ : ℕ} {v : V}
-    (h : F N l τ (.gate v)) : ∃ q, τ = tap hL l 0 q + off hL l q v := by
+    (hi : ¬ N.I v) (h : F N l τ (.gate v)) : ∃ q, τ = tap hL l 0 q + off hL l q v := by
   cases τ with
   | zero => exact ⟨0, by simp [tap, off, tm]⟩
   | succ τ =>
-    obtain ⟨h3, h4⟩ := gate_needs hL h1 hb h
+    obtain ⟨h3, h4⟩ := gate_needs hL h1 hb hi h
     obtain ⟨q, hq, h5⟩ := (tap_fires hL h1 h2 (by omega) _).1 h4
     have hq0 : q ≠ 0 := by
       rintro rfl
@@ -519,15 +626,20 @@ theorem const_on {f : ℕ → Prop} {a c : ℕ} (h : a ≤ c) (hf : ∀ τ, a �
 /-! ### One phase -/
 
 /-- The given network, with all latencies `1`. -/
-def X (N : Net V) (p : ℕ) (v : V) : Prop := Fires N.w N.b N.S (fun _ _ => 1) p v
+def X (N : Net V) (p : ℕ) (v : V) : Prop := FiresE N.w N.b N.S N.I N.x (fun _ _ => 1) p v
 
-theorem X_succ (p : ℕ) (v : V) : X N (p + 1) v ↔ N.b v ≤ ∑ u, if X N p u then N.w u v else 0 := by
-  rw [X, fires_succ]
-  have e : pot N.w N.b N.S (fun _ _ => 1) p v = ∑ u, if X N p u then N.w u v else 0 := by
-    rw [pot]
+theorem X_succ (p : ℕ) {v : V} (hi : ¬ N.I v) : X N (p + 1) v ↔ N.b v ≤ ∑ u, if X N p u then N.w u v else 0 := by
+  rw [X, firesE_succ _ _ _ _ _ _ hi]
+  have e : (∑ u, if 1 ≤ lat (fun _ _ => 1) u v ∧ lat (fun _ _ => 1) u v ≤ p + 1 ∧
+      FiresE N.w N.b N.S N.I N.x (fun _ _ => 1) (p + 1 - lat (fun _ _ => 1) u v) u then N.w u v else 0) =
+      ∑ u, if X N p u then N.w u v else 0 := by
     refine Finset.sum_congr rfl (fun u _ => if_congr ?_ rfl rfl)
     simp [lat, X]
   rw [e]
+
+/-- In phase `p` the neuron `v` shows its state in the given network. -/
+def Good (N : Net V) (hL : 0 < L) (l : Node V L → Node V L → ℕ) (p : ℕ) (v : V) : Prop :=
+  Follows (tap hL l 0) L (fun q => X N q v) (fun σ => F N l σ (.gate v)) p
 
 section Phase
 
@@ -535,24 +647,31 @@ variable (hL : 0 < L) (h1 : ∀ x y, 1 ≤ l x y) (h2 : ∀ x y, l x y ≤ L) (h
 
 include h1 h2 hb
 
-/-- In phase `p` a spike of `v` can reach its store in one round only. -/
-theorem arr_gate_unique {p τ : ℕ} {v : V} (h3 : tap hL l 0 p < τ) (h4 : τ ≤ tap hL l 0 (p + 1))
-    (h : Arr N l τ (.gate v) (.store v)) :
-    τ = tap hL l 0 p + off hL l p v + lat l (.gate v) (.store v) := by
+/-- A spike of `v` that reaches its store in phase `p` comes from phase `p` or from the end of the phase before. -/
+theorem arr_gate {p τ : ℕ} {v : V} (hG : Good N hL l p v) (hG' : ∀ q, q + 1 = p → Good N hL l q v)
+    (h3 : tap hL l 0 p < τ) (h4 : τ ≤ tap hL l 0 (p + 1)) (h : Arr N l τ (.gate v) (.store v)) :
+    X N p v ∧ (τ ≤ tap hL l 0 p + 2 * L ∨ X N (p + 1) v) := by
   obtain ⟨h5, h6⟩ := h
-  obtain ⟨q, hq⟩ := gate_times hL h1 h2 hb h6
-  have a1 := off_le hL h2 q v
   have a2 := lat_le hL h2 (.gate v) (.store v)
   have a3 := lat_pos h1 (.gate v) (.store v)
-  rcases lt_trichotomy q p with h7 | h7 | h7
-  · have a4 := tap_mono hL h1 h2 (show q + 1 ≤ p from h7)
-    have a5 := sched hL h1 h2 q
-    omega
-  · subst h7
-    omega
-  · have a4 := tap_mono hL h1 h2 (show p + 1 ≤ q from h7)
-    omega
+  rcases Nat.lt_or_ge (τ - lat l (.gate v) (.store v)) (tap hL l 0 p) with h7 | h7
+  · cases p with
+    | zero =>
+      have e : tap hL l 0 0 = 0 := by simp [tap, tm]
+      omega
+    | succ q =>
+      have a4 := sched hL h1 h2 q
+      obtain ⟨_, h8⟩ := (hG' q rfl).2 _ (by omega) h7 h6
+      rcases h8 with h8 | h8
+      · omega
+      · exact ⟨h8, Or.inl (by omega)⟩
+  · obtain ⟨h8, h9⟩ := hG.2 _ h7 (by omega) h6
+    refine ⟨h8, ?_⟩
+    rcases h9 with h9 | h9
+    · exact Or.inl (by omega)
+    · exact Or.inr h9
 
+omit hb in
 theorem arr_clrC_unique {p τ : ℕ} {v : V} (h3 : tap hL l 0 p < τ) (h4 : τ ≤ tap hL l 0 (p + 1))
     (h : Arr N l τ .clrC (.store v)) :
     τ = tap hL l (12 * L) p + (lat l (rg hL (12 * L)) .clrC + lat l .clrC (.store v)) := by
@@ -569,12 +688,11 @@ theorem arr_clrC_unique {p τ : ℕ} {v : V} (h3 : tap hL l 0 p < τ) (h4 : τ �
   · have a4 := tap_mono hL h1 h2 (show p + 1 ≤ q from h7)
     omega
 
-/-- The store holds the new value from the arrival of the spike of `v` to the arrival of the clearing spike. -/
-theorem store_phase {p : ℕ} {v : V} (hg : F N l (tap hL l 0 p + off hL l p v) (.gate v) ↔ X N p v)
-    (hm : ¬ F N l (tap hL l 0 p) (.store v)) :
+/-- The store holds the new value in the middle of the phase. If it is on when the next phase begins, the next value is on. -/
+theorem store_phase {p : ℕ} {v : V} (hG : Good N hL l p v) (hG' : ∀ q, q + 1 = p → Good N hL l q v)
+    (hm : F N l (tap hL l 0 p) (.store v) → X N p v) :
     (∀ τ, tap hL l 0 p + 2 * L ≤ τ → τ ≤ tap hL l (12 * L) p → (F N l τ (.store v) ↔ X N p v)) ∧
-      ¬ F N l (tap hL l 0 (p + 1)) (.store v) := by
-  have a1 := off_le hL h2 p v
+      (F N l (tap hL l 0 (p + 1)) (.store v) → X N (p + 1) v) := by
   have a2 := lat_le hL h2 (.gate v) (.store v)
   have a3 := lat_pos h1 (.gate v) (.store v)
   have a4 := lat_le hL h2 (rg hL (12 * L)) .clrC
@@ -582,47 +700,50 @@ theorem store_phase {p : ℕ} {v : V} (hg : F N l (tap hL l 0 p + off hL l p v) 
   have a6 := lat_pos h1 .clrC (.store v)
   have a7 := sched hL h1 h2 p
   have a8 := lat_pos h1 (rg hL (12 * L)) .clrC
-  have ug := fun τ => arr_gate_unique (N := N) hL h1 h2 hb (p := p) (τ := τ) (v := v)
-  have uc := fun τ => arr_clrC_unique (N := N) hL h1 h2 hb (p := p) (τ := τ) (v := v)
+  have ug := fun τ => arr_gate (N := N) hL h1 h2 hb (τ := τ) hG hG'
+  have uc := fun τ => arr_clrC_unique (N := N) hL h1 h2 (p := p) (τ := τ) (v := v)
   have hr : Arr N l (tap hL l (12 * L) p + (lat l (rg hL (12 * L)) .clrC + lat l .clrC (.store v))) .clrC (.store v) :=
     (arr_clrC hL h1 h2 _ _).2 ⟨p, rfl⟩
-  have he : Arr N l (tap hL l 0 p + off hL l p v + lat l (.gate v) (.store v)) (.gate v) (.store v) ↔ X N p v := by
-    rw [Arr, Nat.add_sub_cancel, hg]
-    exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
-  obtain ⟨e, hedef⟩ : ∃ e, e + 1 = tap hL l 0 p + off hL l p v + lat l (.gate v) (.store v) :=
-    ⟨tap hL l 0 p + off hL l p v + lat l (.gate v) (.store v) - 1, by omega⟩
-  obtain ⟨r, hrdef⟩ : ∃ r, r + 1 = tap hL l (12 * L) p + (lat l (rg hL (12 * L)) .clrC + lat l .clrC (.store v)) :=
-    ⟨tap hL l (12 * L) p + (lat l (rg hL (12 * L)) .clrC + lat l .clrC (.store v)) - 1, by omega⟩
-  rw [← hedef] at he
-  rw [← hrdef] at hr
-  have s1 : ¬ F N l e (.store v) := by
-    rw [const_on (f := fun τ => F N l τ (.store v)) (show tap hL l 0 p ≤ e by omega)]
-    · exact hm
-    · intro τ h3 h4
-      exact store_keep h1 (fun h => by have := ug _ (by omega) (by omega) h; omega)
-        (fun h => by have := uc _ (by omega) (by omega) h; omega)
-  have nc : ¬ Arr N l (e + 1) .clrC (.store v) := fun h => by
-    have := uc _ (by omega) (by omega) h
-    omega
-  have s2 : F N l (e + 1) (.store v) ↔ X N p v := by
+  constructor
+  · intro τ h3 h4
     by_cases hx : X N p v
-    · exact ⟨fun _ => hx, fun _ => store_set h1 (he.2 hx) nc⟩
-    · rw [store_keep h1 (fun h => hx (he.1 h)) nc]
-      exact ⟨fun h => absurd h s1, fun h => absurd h hx⟩
-  have s3 : ∀ τ, e + 1 ≤ τ → τ ≤ r → (F N l τ (.store v) ↔ X N p v) := by
-    intro τ h3 h4
-    rw [const_on (f := fun τ => F N l τ (.store v)) h3]
-    · exact s2
-    · intro σ h5 h6
-      exact store_keep h1 (fun h => by have := ug _ (by omega) (by omega) h; omega)
-        (fun h => by have := uc _ (by omega) (by omega) h; omega)
-  refine ⟨fun τ h3 h4 => s3 τ (by omega) (by omega), ?_⟩
-  rw [const_on (f := fun τ => F N l τ (.store v)) (show r + 1 ≤ tap hL l 0 (p + 1) by omega)]
-  · exact store_clear h1 (fun h => by have := ug _ (by omega) (by omega) h; omega) hr
-  · intro σ h5 h6
-    exact store_keep h1 (fun h => by have := ug _ (by omega) (by omega) h; omega)
-      (fun h => by have := uc _ (by omega) (by omega) h; omega)
+    · obtain ⟨σ, h5, h6, h7⟩ := hG.1 hx
+      have h8 : Arr N l (σ + lat l (.gate v) (.store v)) (.gate v) (.store v) :=
+        ⟨Nat.le_add_left _ _, by rw [Nat.add_sub_cancel]; exact h7⟩
+      obtain ⟨a, ha⟩ : ∃ a, a + 1 = σ + lat l (.gate v) (.store v) := ⟨σ + lat l (.gate v) (.store v) - 1, by omega⟩
+      rw [← ha] at h8
+      have key : ∀ ρ, a + 1 ≤ ρ → ρ ≤ tap hL l (12 * L) p → F N l ρ (.store v) := by
+        intro ρ h9
+        induction ρ, h9 using Nat.le_induction with
+        | base => exact fun h10 => store_set h1 h8 (fun h => by have := uc _ (by omega) (by omega) h; omega)
+        | succ ρ h9 ih =>
+          exact fun h10 => store_on h1 (fun h => by have := uc _ (by omega) (by omega) h; omega) (ih (by omega))
+      exact ⟨fun _ => hx, fun _ => key τ (by omega) h4⟩
+    · have key : ∀ ρ, tap hL l 0 p ≤ ρ → ρ ≤ tap hL l (12 * L) p → ¬ F N l ρ (.store v) := by
+        intro ρ h9
+        induction ρ, h9 using Nat.le_induction with
+        | base => exact fun _ h => hx (hm h)
+        | succ ρ h9 ih =>
+          exact fun h10 h => ih (by omega) (store_sub h1 (fun h' => hx (ug _ (by omega) (by omega) h').1) h)
+      exact ⟨fun h => absurd h (key τ (by omega) h4), fun h => absurd h hx⟩
+  · intro hend
+    by_contra hx
+    obtain ⟨r, hrdef⟩ : ∃ r, r + 1 = tap hL l (12 * L) p + (lat l (rg hL (12 * L)) .clrC + lat l .clrC (.store v)) :=
+      ⟨tap hL l (12 * L) p + (lat l (rg hL (12 * L)) .clrC + lat l .clrC (.store v)) - 1, by omega⟩
+    rw [← hrdef] at hr
+    have ng : ∀ ρ, r ≤ ρ → ρ + 1 ≤ tap hL l 0 (p + 1) → ¬ Arr N l (ρ + 1) (.gate v) (.store v) := by
+      intro ρ h3 h4 h
+      rcases (ug _ (by omega) h4 h).2 with h5 | h5
+      · omega
+      · exact hx h5
+    have key : ∀ ρ, r + 1 ≤ ρ → ρ ≤ tap hL l 0 (p + 1) → ¬ F N l ρ (.store v) := by
+      intro ρ h9
+      induction ρ, h9 using Nat.le_induction with
+      | base => exact fun h10 => store_clear h1 (ng r le_rfl h10) hr
+      | succ ρ h9 ih => exact fun h10 h => ih (by omega) (store_sub h1 (ng ρ (by omega) h10) h)
+    exact key _ (by omega) le_rfl hend
 
+omit hb in
 /-- The value gate takes the new value after tap `8 L` and holds it until tap `4 L` of the next phase. -/
 theorem val_phase {p : ℕ} {v : V}
     (hs : ∀ τ, tap hL l 0 p + 2 * L ≤ τ → τ ≤ tap hL l (12 * L) p → (F N l τ (.store v) ↔ X N p v)) :
@@ -698,58 +819,101 @@ theorem val_phase {p : ℕ} {v : V}
     exact val_keep hL h1 (fun h => by have := up _ (by omega) (by omega) h; omega)
       (fun h => by have := ua _ (by omega) (by omega) h; omega)
 
-/-- In every phase each neuron computes its state in the given network, and all stores are empty when the phase begins. -/
-theorem phase_inv (p : ℕ) :
-    (∀ v, F N l (tap hL l 0 p + off hL l p v) (.gate v) ↔ X N p v) ∧ ∀ v, ¬ F N l (tap hL l 0 p) (.store v) := by
+/-- A neuron that is not an input fires at most once in each phase. -/
+theorem good_of_state {p : ℕ} {v : V} (hi : ¬ N.I v)
+    (h : F N l (tap hL l 0 p + off hL l p v) (.gate v) ↔ X N p v) : Good N hL l p v := by
+  have a1 := off_le hL h2 p v
+  refine ⟨fun hx => ⟨_, by omega, by omega, h.2 hx⟩, ?_⟩
+  intro σ h3 h4 h5
+  obtain ⟨q, hq⟩ := gate_times (N := N) hL h1 h2 hb hi h5
+  have a2 := off_le hL h2 q v
+  have a3 := sched hL h1 h2 q
+  have hqp : q = p := by
+    rcases lt_trichotomy q p with h7 | h7 | h7
+    · have := tap_mono hL h1 h2 (show q + 1 ≤ p from h7)
+      omega
+    · exact h7
+    · have := tap_mono hL h1 h2 (show p + 1 ≤ q from h7)
+      omega
+  subst hqp
+  subst hq
+  exact ⟨h.1 h5, Or.inl (by omega)⟩
+
+omit hb in
+/-- One phase: the state of all neurons is computed from the state in the phase before. -/
+theorem gate_step {p : ℕ} (hval : ∀ v τ, tap hL l (8 * L) p + L ≤ τ → τ ≤ tap hL l (4 * L) (p + 1) + 1 →
+    (F N l τ (.val v) ↔ X N p v)) {v : V} (hi : ¬ N.I v) :
+    F N l (tap hL l 0 (p + 1) + off hL l (p + 1) v) (.gate v) ↔ X N (p + 1) v := by
+  have a1 := lat_pos h1 (rg hL 0) (.gate v)
+  have a2 := lat_le hL h2 (rg hL 0) (.gate v)
+  have a7 := sched hL h1 h2 p
+  have a8 := sched hL h1 h2 (p + 1)
+  rw [off, if_neg (Nat.succ_ne_zero p)]
+  obtain ⟨τ, hτ⟩ : ∃ τ, τ + 1 = tap hL l 0 (p + 1) + lat l (rg hL 0) (.gate v) :=
+    ⟨tap hL l 0 (p + 1) + lat l (rg hL 0) (.gate v) - 1, by omega⟩
+  have hq : 1 ≤ 16 * L * (p + 1) + 0 := by
+    have : 16 * L * (p + 1) = 16 * L * p + 16 * L := Nat.mul_succ _ _
+    omega
+  have h0 : Arr N l (τ + 1) (rg hL 0) (.gate v) :=
+    ⟨by omega, (tap_fires hL h1 h2 (by omega) _).2 ⟨p + 1, hq, by omega⟩⟩
+  rw [← hτ, gate_comp hL h1 hi h0, X_succ _ hi]
+  have e : ∀ u, Arr N l (τ + 1) (rp N u) (.gate v) ↔ X N p u := by
+    intro u
+    have b1 := lat_pos h1 (rp N u) (.gate v)
+    have b2 := lat_le hL h2 (rp N u) (.gate v)
+    have key : ∀ σ, tap hL l (8 * L) p + 2 * L ≤ σ → σ ≤ tap hL l (4 * L) (p + 1) + 1 →
+        (F N l σ (rp N u) ↔ X N p u) := by
+      intro σ h3 h4
+      by_cases hn : N.inh u
+      · rw [rp, if_pos hn]
+        have c1 := lat_pos h1 (.val u) (.neg u)
+        have c2 := lat_le hL h2 (.val u) (.neg u)
+        cases σ with
+        | zero => omega
+        | succ σ =>
+          rw [neg_rule h1, Arr, hval u _ (by omega) (by omega)]
+          exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
+      · rw [rp, if_neg hn]
+        exact hval u σ (by omega) h4
+    rw [Arr, key _ (by omega) (by omega)]
+    exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
+  rw [Finset.sum_congr rfl (fun u _ => if_congr (e u) rfl rfl)]
+
+/-- In every phase each neuron shows its state in the given network, if the inputs do. -/
+theorem phase_inv (hin : ∀ v, N.I v → ∀ p, Follows (tap hL l 0) L (fun q => N.x q v) (fun σ => N.e σ v) p) (p : ℕ) :
+    (∀ q ≤ p, ∀ v, Good N hL l q v) ∧ ∀ v, F N l (tap hL l 0 p) (.store v) → X N p v := by
+  have hinp : ∀ v, N.I v → ∀ q, Good N hL l q v := by
+    intro v hv q
+    have e1 : (fun q => X N q v) = fun q => N.x q v := funext fun q => propext (firesE_input _ _ _ _ _ _ hv q)
+    have e2 : (fun σ => F N l σ (.gate v)) = fun σ => N.e σ v := funext fun σ => propext (F_input l hv σ)
+    unfold Good
+    rw [e1, e2]
+    exact hin v hv q
   induction p with
   | zero =>
     have e : tap hL l 0 0 = 0 := by simp [tap, tm]
     constructor
+    · intro q hq v
+      obtain rfl : q = 0 := by omega
+      by_cases hi : N.I v
+      · exact hinp v hi 0
+      · apply good_of_state hL h1 h2 hb hi
+        rw [e, off, if_pos rfl, F_zero _ (fun h => hi ((inP_gate N v).1 h)), X, firesE_zero _ _ _ _ _ _ hi]
+        exact Iff.rfl
     · intro v
-      rw [e, off, if_pos rfl, F_zero, X, fires_zero]
-      exact Iff.rfl
-    · intro v
-      rw [e, F_zero]
-      exact fun h => h
+      rw [e, F_zero _ (by simp [inP])]
+      exact fun h => h.elim
   | succ p ih =>
-    have hst := fun v => store_phase hL h1 h2 hb (ih.1 v) (ih.2 v)
-    have hval := fun v => val_phase hL h1 h2 hb (hst v).1
+    have hst := fun v => store_phase hL h1 h2 hb (ih.1 p le_rfl v) (fun q hq => ih.1 q (by omega) v) (ih.2 v)
+    have hval := fun v => val_phase hL h1 h2 (hst v).1
     refine ⟨?_, fun v => (hst v).2⟩
-    intro v
-    have a1 := lat_pos h1 (rg hL 0) (.gate v)
-    have a2 := lat_le hL h2 (rg hL 0) (.gate v)
-    have a7 := sched hL h1 h2 p
-    have a8 := sched hL h1 h2 (p + 1)
-    rw [off, if_neg (Nat.succ_ne_zero p)]
-    obtain ⟨τ, hτ⟩ : ∃ τ, τ + 1 = tap hL l 0 (p + 1) + lat l (rg hL 0) (.gate v) :=
-      ⟨tap hL l 0 (p + 1) + lat l (rg hL 0) (.gate v) - 1, by omega⟩
-    have hq : 1 ≤ 16 * L * (p + 1) + 0 := by
-      have : 16 * L * (p + 1) = 16 * L * p + 16 * L := Nat.mul_succ _ _
-      omega
-    have h0 : Arr N l (τ + 1) (rg hL 0) (.gate v) :=
-      ⟨by omega, (tap_fires hL h1 h2 (by omega) _).2 ⟨p + 1, hq, by omega⟩⟩
-    rw [← hτ, gate_comp hL h1 h0, X_succ]
-    have e : ∀ u, Arr N l (τ + 1) (rp N u) (.gate v) ↔ X N p u := by
-      intro u
-      have b1 := lat_pos h1 (rp N u) (.gate v)
-      have b2 := lat_le hL h2 (rp N u) (.gate v)
-      have key : ∀ σ, tap hL l (8 * L) p + 2 * L ≤ σ → σ ≤ tap hL l (4 * L) (p + 1) + 1 →
-          (F N l σ (rp N u) ↔ X N p u) := by
-        intro σ h3 h4
-        by_cases hi : N.inh u
-        · rw [rp, if_pos hi]
-          have c1 := lat_pos h1 (.val u) (.neg u)
-          have c2 := lat_le hL h2 (.val u) (.neg u)
-          cases σ with
-          | zero => omega
-          | succ σ =>
-            rw [neg_rule h1, Arr, hval u _ (by omega) (by omega)]
-            exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
-        · rw [rp, if_neg hi]
-          exact hval u σ (by omega) h4
-      rw [Arr, key _ (by omega) (by omega)]
-      exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
-    rw [Finset.sum_congr rfl (fun u _ => if_congr (e u) rfl rfl)]
+    intro q hq v
+    rcases Nat.lt_or_ge q (p + 1) with h3 | h3
+    · exact ih.1 q (by omega) v
+    · obtain rfl : q = p + 1 := by omega
+      by_cases hi : N.I v
+      · exact hinp v hi _
+      · exact good_of_state hL h1 h2 hb hi (gate_step hL h1 h2 hval hi)
 
 end Phase
 
@@ -775,61 +939,106 @@ theorem signed_wt (h : Signed N.w N.inh) : Signed (wt N : Node V L → Node V L 
     all_goals cases y <;> simp only [wt] <;> try exact le_rfl
     all_goals split_ifs with hi <;> first | exact le_rfl | exact zero_le_one | exact zero_le_two | exact hbig _ | exact (h _ _).2 hi
 
+theorem card_start (hL : 1 ≤ L) (N : Net V) : (univ.filter (startP N : Node V L → Prop)).card = N.S.card + 1 := by
+  have e : univ.filter (startP N : Node V L → Prop) =
+      insert (.ring ⟨1, by omega⟩) (N.S.map ⟨Node.gate, fun a c h => by injection h⟩) := by
+    ext y
+    rw [mem_filter, mem_insert, mem_map]
+    cases y with
+    | gate v =>
+      constructor
+      · exact fun h => Or.inr ⟨v, h.2, rfl⟩
+      · rintro (h | ⟨u, hu, h⟩)
+        · cases h
+        · have h' : (Node.gate u : Node V L) = Node.gate v := h
+          injection h' with h'
+          exact ⟨mem_univ _, h' ▸ hu⟩
+    | ring i =>
+      constructor
+      · exact fun h => Or.inl (congrArg Node.ring (Fin.ext h.2))
+      · rintro (h | ⟨u, _, h⟩)
+        · injection h with h
+          exact ⟨mem_univ _, congrArg Fin.val h⟩
+        · cases h
+    | _ =>
+      constructor
+      · exact fun h => h.2.elim
+      · rintro (h | ⟨u, _, h⟩) <;> cases h
+  rw [e, card_insert_of_notMem (by simp), card_map]
+
 /-- **Synchronizer.** For every network with nonnegative thresholds and every `L ≥ 1` there is a network with `4 n + 16 L + 2`
 neurons that contains the given neurons. For all latencies in `{1, ..., L}` there are phases, beginning in the rounds
-`A 0 = 0 < A 1 < ...` and at most `16 L ^ 2` rounds long, such that `v` fires in phase `p` if and only if it fires in round `p` of the
-given network with all latencies `1`. It fires only in the first `L + 1` rounds of a phase. If every given neuron is excitatory or
-inhibitory, so is every neuron of the new network. -/
-theorem synchronizer {V : Type u} [Fintype V] (w : V → V → ℝ) (b : V → ℝ) (S : Finset V) (hb : ∀ v, 0 ≤ b v)
-    (inh : V → Prop) {L : ℕ} (hL : 1 ≤ L) :
+`A 0 = 0 < A 1 < ...`, at least `16 L - 1` and at most `16 L ^ 2` rounds long, such that the following holds for all values `x` of the inputs and
+all rounds `e` in which the inputs fire according to `Follows`. A neuron `v` fires in phase `p` if and only if it fires in round `p` of the given
+network with all latencies `1`, and if `v` is not an input, it fires only in the first `L + 1` rounds of a phase. If every given neuron is excitatory
+or inhibitory, so is every neuron of the new network. -/
+theorem synchronizer_inputs {V : Type u} [Fintype V] (w : V → V → ℝ) (b : V → ℝ) (S : Finset V) (hb : ∀ v, 0 ≤ b v)
+    (inh I : V → Prop) {L : ℕ} (hL : 1 ≤ L) :
     ∃ (V' : Type u) (_ : Fintype V') (w' : V' → V' → ℝ) (b' : V' → ℝ) (S' : Finset V') (inh' : V' → Prop) (g : V ↪ V'),
-      Fintype.card V' = 4 * Fintype.card V + 16 * L + 2 ∧ (∀ x, 0 ≤ b' x) ∧ (Signed w inh → Signed w' inh') ∧
+      Fintype.card V' = 4 * Fintype.card V + 16 * L + 2 ∧ S'.card = S.card + 1 ∧ (∀ x, 0 ≤ b' x) ∧
+      (Signed w inh → Signed w' inh') ∧
       ∀ l : V' → V' → ℕ, (∀ x y, 1 ≤ l x y ∧ l x y ≤ L) →
-        ∃ A : ℕ → ℕ, A 0 = 0 ∧ (∀ p, A p < A (p + 1) ∧ A (p + 1) ≤ A p + 16 * L ^ 2) ∧
-          (∀ τ v, Fires w' b' S' l τ (g v) → ∃ p, A p ≤ τ ∧ τ ≤ A p + L) ∧
-          ∀ p v, (∃ τ, A p ≤ τ ∧ τ < A (p + 1) ∧ Fires w' b' S' l τ (g v)) ↔ Fires w b S (fun _ _ => 1) p v := by
-  let N : Net V := ⟨w, b, S, inh⟩
-  refine ⟨Node V L, inferInstance, wt N, thr N, univ.filter (startP N), inhP, ⟨Node.gate, fun a c h => by injection h⟩,
-    card_node, ?_, fun h => signed_wt (N := N) h, ?_⟩
+        ∃ A : ℕ → ℕ, A 0 = 0 ∧ (∀ p, A p + 16 * L ≤ A (p + 1) + 1 ∧ A (p + 1) ≤ A p + 16 * L ^ 2) ∧
+          ∀ x e : ℕ → V → Prop, (∀ v, I v → ∀ p, Follows A L (fun q => x q v) (fun σ => e σ v) p) →
+            (∀ τ v, ¬ I v → FiresE w' b' S' (fun y => ∃ v, I v ∧ g v = y) (fun τ y => ∃ v, e τ v ∧ g v = y) l τ (g v) →
+              ∃ p, A p ≤ τ ∧ τ ≤ A p + L) ∧
+            ∀ p v, (∃ τ, A p ≤ τ ∧ τ < A (p + 1) ∧
+              FiresE w' b' S' (fun y => ∃ v, I v ∧ g v = y) (fun τ y => ∃ v, e τ v ∧ g v = y) l τ (g v)) ↔
+                FiresE w b S I x (fun _ _ => 1) p v := by
+  let N₀ : Net V := ⟨w, b, S, inh, I, fun _ _ => False, fun _ _ => False⟩
+  refine ⟨Node V L, inferInstance, wt N₀, thr N₀, univ.filter (startP N₀), inhP,
+    ⟨Node.gate, fun a c h => by injection h⟩, card_node, card_start hL N₀, ?_, fun h => signed_wt (N := N₀) h, ?_⟩
   · intro x
     cases x <;> simp only [thr] <;> try norm_num
     rename_i v
-    have h3 : 0 ≤ ∑ u, |N.w u v| := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-    have h4 : 0 ≤ N.b v := hb v
+    have h3 : 0 ≤ ∑ u, |N₀.w u v| := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
+    have h4 : 0 ≤ N₀.b v := hb v
     unfold big
     linarith
   · intro l hl
     have h1 := fun x y => (hl x y).1
     have h2 := fun x y => (hl x y).2
-    have hb' : ∀ v, 0 ≤ N.b v := hb
-    refine ⟨tap hL l 0, by simp [tap, tm], fun p => ?_, ?_, ?_⟩
+    refine ⟨tap hL l 0, by simp [tap, tm], fun p => ?_, fun x e hin => ?_⟩
     · have := sched hL h1 h2 p
       exact ⟨by omega, this.2.2.2.2⟩
-    · intro τ v h
-      obtain ⟨q, hq⟩ := gate_times (N := N) hL h1 h2 hb' h
-      have := off_le hL h2 q v
-      exact ⟨q, by omega, by omega⟩
-    · intro p v
-      have hp := (phase_inv (N := N) hL h1 h2 hb' p).1 v
+    · let N : Net V := ⟨w, b, S, inh, I, x, e⟩
+      have hb' : ∀ v, 0 ≤ N.b v := hb
       constructor
-      · rintro ⟨τ, h3, h4, h⟩
-        obtain ⟨q, hq⟩ := gate_times (N := N) hL h1 h2 hb' h
-        have a1 := off_le hL h2 q v
-        have a2 := sched hL h1 h2 q
-        have hqp : q = p := by
-          rcases lt_trichotomy q p with h7 | h7 | h7
-          · have := tap_mono hL h1 h2 (show q + 1 ≤ p from h7)
-            omega
-          · exact h7
-          · have := tap_mono hL h1 h2 (show p + 1 ≤ q from h7)
-            omega
-        subst hqp
-        rw [hq] at h
-        exact hp.1 h
-      · intro h
-        have a1 := off_le hL h2 p v
+      · intro τ v hi h
+        obtain ⟨q, hq⟩ := gate_times (N := N) hL h1 h2 hb' hi h
+        have := off_le hL h2 q v
+        exact ⟨q, by omega, by omega⟩
+      · intro p v
+        have hG : Good N hL l p v := (phase_inv (N := N) hL h1 h2 hb' hin p).1 p le_rfl v
         have a2 := sched hL h1 h2 p
-        exact ⟨_, by omega, by omega, hp.2 h⟩
+        constructor
+        · rintro ⟨τ, h3, h4, h⟩
+          exact (hG.2 τ h3 h4 h).1
+        · intro h
+          obtain ⟨σ, h3, h4, h5⟩ := hG.1 h
+          exact ⟨σ, h3, by omega, h5⟩
+
+/-- **Synchronizer, without inputs.** -/
+theorem synchronizer {V : Type u} [Fintype V] (w : V → V → ℝ) (b : V → ℝ) (S : Finset V) (hb : ∀ v, 0 ≤ b v)
+    (inh : V → Prop) {L : ℕ} (hL : 1 ≤ L) :
+    ∃ (V' : Type u) (_ : Fintype V') (w' : V' → V' → ℝ) (b' : V' → ℝ) (S' : Finset V') (inh' : V' → Prop) (g : V ↪ V'),
+      Fintype.card V' = 4 * Fintype.card V + 16 * L + 2 ∧ S'.card = S.card + 1 ∧ (∀ x, 0 ≤ b' x) ∧
+      (Signed w inh → Signed w' inh') ∧
+      ∀ l : V' → V' → ℕ, (∀ x y, 1 ≤ l x y ∧ l x y ≤ L) →
+        ∃ A : ℕ → ℕ, A 0 = 0 ∧ (∀ p, A p + 16 * L ≤ A (p + 1) + 1 ∧ A (p + 1) ≤ A p + 16 * L ^ 2) ∧
+          (∀ τ v, Fires w' b' S' l τ (g v) → ∃ p, A p ≤ τ ∧ τ ≤ A p + L) ∧
+          ∀ p v, (∃ τ, A p ≤ τ ∧ τ < A (p + 1) ∧ Fires w' b' S' l τ (g v)) ↔ Fires w b S (fun _ _ => 1) p v := by
+  obtain ⟨V', i, w', b', S', inh', g, hc, hs, hb', hsg, h⟩ := synchronizer_inputs w b S hb inh (fun _ => False) hL
+  refine ⟨V', i, w', b', S', inh', g, hc, hs, hb', hsg, fun l hl => ?_⟩
+  obtain ⟨A, h0, hA, hx⟩ := h l hl
+  obtain ⟨h3, h4⟩ := hx (fun _ _ => False) (fun _ _ => False) (fun _ hv => hv.elim)
+  have e : ∀ τ y, FiresE w' b' S' (fun y => ∃ v, False ∧ g v = y) (fun _ y => ∃ v, False ∧ g v = y) l τ y ↔
+      Fires w' b' S' l τ y := firesE_none _ _ _ _ _ _ (fun _ ⟨_, hv, _⟩ => hv)
+  have e' : ∀ p v, FiresE w b S (fun _ => False) (fun _ _ => False) (fun _ _ => 1) p v ↔
+      Fires w b S (fun _ _ => 1) p v := firesE_none _ _ _ _ _ _ (fun _ hv => hv)
+  refine ⟨A, h0, hA, fun τ v hf => h3 τ v (fun hv => hv) ((e τ (g v)).2 hf), fun p v => ?_⟩
+  rw [← e', ← h4]
+  exact exists_congr fun τ => and_congr_right fun _ => and_congr_right fun _ => (e τ (g v)).symm
 
 /-! ### An instance: two neurons that fire in turn -/
 
@@ -850,9 +1059,9 @@ theorem blink (p : ℕ) (v : Bool) :
 theorem blink_synchronized {L : ℕ} (hL : 1 ≤ L) :
     ∃ (V' : Type) (_ : Fintype V') (w' : V' → V' → ℝ) (b' : V' → ℝ) (S' : Finset V') (y : V'),
       Fintype.card V' = 16 * L + 10 ∧ ∀ l : V' → V' → ℕ, (∀ x y, 1 ≤ l x y ∧ l x y ≤ L) →
-        ∃ A : ℕ → ℕ, A 0 = 0 ∧ (∀ p, A p < A (p + 1) ∧ A (p + 1) ≤ A p + 16 * L ^ 2) ∧
+        ∃ A : ℕ → ℕ, A 0 = 0 ∧ (∀ p, A p + 16 * L ≤ A (p + 1) + 1 ∧ A (p + 1) ≤ A p + 16 * L ^ 2) ∧
           ∀ p, (∃ τ, A p ≤ τ ∧ τ < A (p + 1) ∧ Fires w' b' S' l τ y) ↔ Even p := by
-  obtain ⟨V', i, w', b', S', _, g, hc, _, _, h⟩ :=
+  obtain ⟨V', i, w', b', S', _, g, hc, _, _, _, h⟩ :=
     synchronizer blinkW (fun _ => 1) {true} (fun _ => zero_le_one) (fun _ => False) hL
   refine ⟨V', i, w', b', S', g true, by rw [hc, Fintype.card_bool]; omega, fun l hl => ?_⟩
   obtain ⟨A, h0, hA, _, hp⟩ := h l hl

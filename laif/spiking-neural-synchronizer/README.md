@@ -11,8 +11,8 @@ already the network with a single NOT gate needs L gates.
 | Result | Previous best bound | Here | Status |
 |---|---|---|---|
 | Neurons for NOT, and so for every synchronizer, with fixed latencies up to L | Ω(log L) [1]; Ω(L) if latencies may change in every round [2] | at least L (Theorem 1, Corollary 1) | Lean |
-| Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Lean for networks without inputs; Proof.paper with inputs |
-| Timer with delay between t and O(L t) | O(L log t) neurons [1] | Θ(min(t, L) + log t) neurons (Corollary 2) | Proof.paper; Lean: n ≥ min(t, L) |
+| Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Lean |
+| Timer with delay between t and O(L t) | O(L log t) neurons [1] | Θ(min(t, L) + log t) neurons (Corollary 2) | Lean |
 
 To our knowledge the three bounds are new.
 
@@ -101,13 +101,13 @@ long, and a neuron v of N fires in phase p of N' if and only if it fires in roun
   Here rep(u) = s_u if u is excitatory and rep(u) = s'_u if u is inhibitory.
 - *Start.* In round 0 the gate c_1 fires, and those neurons v that fire in round 0 of N.
 
-An input neuron v of N has the gates m_v, s_v and s'_v, but v itself has no gate rule; in phase p it fires, according to its input in round p, in one or more of the first L + 1 rounds of the phase.
-An input that has the same value in all rounds may also fire in every round or never.
+An input neuron v of N has the gates m_v, s_v and s'_v, but v itself has no gate rule. If its value in round p is on, it fires in one or more of the first L + 1 rounds of phase p. It may also fire
+later in the phase if its value in round p + 1 is on as well. If its value in round p is off, it is silent in the whole phase p. So an input that is constantly on may fire in every round.
 
 **Proof.** The spike on the ring moves forward by one gate in at least 1 and at most L rounds. So it needs at least 4L and at most 4L² rounds from one tap to
 the next (at least 4L − 1 from the start to P_1). Phase p ≥ 1 begins in the round in which P_0 fires for the p-th time, and phase 0 begins in round 0. A phase lasts at most 16L² rounds.
 
-Inputs that fire in every round are treated at the end. For all other neurons v we show by induction on p that (i) v fires in phase p if and only if it fires in round p of N, and only in the first L + 1 rounds of the phase, and
+Inputs that fire later than in the first L + 1 rounds of a phase are treated at the end. For all other neurons v we show by induction on p that (i) v fires in phase p if and only if it fires in round p of N, and only in the first L + 1 rounds of the phase, and
 (ii) at the start of phase p ≥ 1 all m_v are silent and are seen as silent by s_v, and rep(v) has been seen by all gates, constantly for at least L rounds, as
 firing if v fired in round p − 1 of N and as silent otherwise; this stays so until P_1 fires in phase p. Phase 0 satisfies (i) by the choice of the
 start and the convention for inputs, and at its start all gates m_v, s_v, s'_v are silent.
@@ -128,39 +128,51 @@ Let p ≥ 0 and let T_0 be the first round of phase p.
 
 The network has 16L ring gates, two inhibitors and at most four gates for each neuron of N.
 
-For an input v that fires in every round, the spike of R_C silences m_v for one round, and m_v fires again in the next round, long before the next spike of P_2. So s_v is set in every phase, and rep(v) behaves as in (ii). ∎
+Let v be an input that also fires after the first L + 1 rounds of phase p. Then its value is on in the rounds p and p + 1 of N. Its late spikes reach m_v in phase p or in the first L rounds of phase p + 1. Before the
+spike of R_C they change nothing, since m_v fires already. After it, m_v may fire again and may still fire when phase p + 1 begins. This does no harm: m_v has to fire in phase p + 1 anyway, and s_v does not react to m_v
+before the next spike of P_2. ∎
 
 ## Corollary 2 (timers)
 
 A *timer* with parameter t is a network with one start neuron whose output gate first fires in round t or later, and in round O(L t) at the latest, for all latencies in {1, ..., L}.
 
-*The smallest number of gates of a timer is Θ(min(t, L) + log t).*
+*A timer with parameter t ≥ 1 has n gates with n ≥ min(t, L) and t < 2^(n+1). There is one with at most 17 min(t, L) + 8⌈log₂ t⌉ gates, whose output first fires in round 33 L t at the latest. So the smallest number of
+gates is Θ(min(t, L) + log t).*
 
 **Proof.** *Lower bound.* Let the timer have n gates. If n + 1 ≤ L, then Theorem 1 gives latencies for which the output fires in a round ≤ n, so t ≤ n. Hence n ≥ min(t, L). If all latencies are 1, the
-firing pattern of the n gates and the start neuron in a round determines the next one. As the output fires, no pattern repeats before it does, so t ≤ 2^{n+1}.
+firing pattern of the n gates and the start neuron in a round determines the next one. As the output fires, the patterns up to its first spike are all different, so t < 2^(n+1).
 
-*Upper bound.* If t ≤ L, a chain of t gates fires after at least t and at most L t rounds. Let t > L and r = ⌈t/L⌉ ≤ 2t/L. The synchronous timer of [1] has O(log r) gates, an input x and an output y. If x fires only in
-round 0, then y fires exactly in the rounds 1, ..., r. Add an inhibitory gate i and an excitatory gate d, both with threshold 1 and an edge of weight 1 from y, an excitatory gate d' with threshold 1 and an edge of weight 1 from d, and an output gate o with
-threshold 1, weight 1 from d' and weight −1 from i. Then d and i fire in the rounds 2, ..., r + 1 and d' in the rounds 3, ..., r + 2, so o fires only in round r + 3. Apply Theorem 2 to this network. The gate c_1 of the ring
-need not be a start neuron: an edge of weight 1 from x to c_2 has the same effect, so x is the only start neuron; it fires in round 0 and never again. The result has O(L + log r) gates, and o first fires in phase r + 3. This phase begins in round
-16L(r + 3) − 1 ≥ t or later, and ends by round 16L²(r + 4) ≤ 96 L t. ∎
+*Upper bound.* If t ≤ L, a chain of t gates fires after at least t and at most L t rounds. Let t > L, and let k be the smallest number with t ≤ L 2^k. Then k ≥ 1, L 2^(k−1) < t and k ≤ ⌈log₂ t⌉.
+
+We first build a synchronous counter with 2k gates. For 0 ≤ j < k there are an excitatory gate p_j with threshold 2^j − 1 and an inhibitory gate q_j with threshold 2^(j+1) − 1. For i ≤ j there are edges of weight 2^i
+from p_i to p_j and q_j, and edges of weight −2^i from q_i to p_j and q_j. No gate fires in round 0. We claim that in every round τ and for every j < k
+
+    Σ_{i ≤ j} 2^i ([p_i fires] − [q_i fires]) = τ mod 2^(j+1).
+
+This holds for τ = 0. If it holds for τ and m = τ mod 2^(j+1), then in round τ + 1 the gate p_j fires if and only if m + 1 ≥ 2^j, and q_j fires if and only if m + 1 = 2^(j+1). So [p_j fires] − [q_j fires] is 1 if
+2^j ≤ m + 1 < 2^(j+1) and 0 otherwise. This is the bit of τ + 1 with value 2^j, and the claim holds for τ + 1. So q_{k−1} fires for the first time in round 2^k.
+
+Apply Theorem 2 to the counter, with output q_{k−1}. The only start neuron is c_1, and there are 8k + 16L + 1 ≤ 17 min(t, L) + 8⌈log₂ t⌉ further gates. The output first fires in phase 2^k, in one of its first L + 1 rounds.
+Every phase has at least 16L − 1 rounds, so this is in round (16L − 1) 2^k ≥ t or later, and in round 16L² 2^k + L ≤ 33 L t at the latest. ∎
 
 ## Lean
 
-`lean/NeuralSynchronizer` (Lean 4 with Mathlib) checks both lower bounds and the synchronizer, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
+`lean/NeuralSynchronizer` (Lean 4 with Mathlib) checks both theorems and both corollaries, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
 
 - `fires_early_or_never`: Theorem 1, for all real weights, without the sign constraint on the outgoing edges of a neuron.
 - `not_lower_bound`: Corollary 1.
-- `timer_lower_bound`: the bound n ≥ min(t, L) of Corollary 2.
+- `timer_lower_bound`, `timer_log_bound`: the bounds n ≥ min(t, L) and t < 2^(n+1) of Corollary 2.
+- `timer_upper_bound`: the timer of Corollary 2 with its constants; `counter_out` is the counter with two gates per bit.
 - `chain_attains`: the chain of n gates is a timer with parameter n, so the hypotheses of `timer_lower_bound` can be met and its bound is attained.
 - `not_example`: one gate computes NOT for L = 1, so the hypotheses of `not_lower_bound` can be met. For larger L no instance is constructed in Lean.
-- `synchronizer`: Theorem 2 for networks without input neurons, for all real weights and thresholds b(v) ≥ 0. The network has exactly 4n + 16L + 2 neurons, since the
-  gate s'_v is there for every v. It is fixed before the latencies, each phase has at most 16L² rounds, v fires only in the first L + 1 rounds of a phase, and
-  the new network keeps the sign constraint if N satisfies it.
+- `synchronizer_inputs`: Theorem 2, for all real weights and thresholds b(v) ≥ 0. The network has exactly 4n + 16L + 2 neurons, since the
+  gate s'_v is there for every v. It is fixed before the latencies, and a phase has at least 16L − 1 and at most 16L² rounds. The new network keeps the sign constraint if N satisfies it.
+- `Follows` is the rule for inputs stated above. `follows_start` and `follows_always` show that it can be met: an input may fire once at the start of each phase in which it is on, and an input that is always on may fire in every round.
+- `synchronizer`: the case without inputs.
 - `blink_synchronized`: for two neurons that fire in turn, the synchronizer has 16L + 10 neurons, and one of them fires in the even phases only, for all latencies. So the
   hypotheses of `synchronizer` can be met, and its conclusion tells phases with a spike from phases without one.
 
-Not formalized: input neurons in Theorem 2, the bound t ≤ 2^(n+1), and the upper bound of Corollary 2.
+The step from Corollary 1 to synchronizers, in the paragraph after its proof, is not formalized.
 
 ## Scope
 
