@@ -94,7 +94,18 @@ Hence z ∉ F never fires when x = 0, and the network does not compute NOT. ∎
 *For this model, a synchronizer in the sense of [1, Definition 9] uses more than L(L − 18)/256 neurons for some network with one gate.*
 
 **Proof.** Let N have a starter with an edge of weight 1 to the gate z, an inhibitory input x with an edge of weight −1 to z, and b(z) = 1, where the starter fires in round 0 only. In the synchronous model z fires in round 1 if x = 0, and never if x = 1.
-In a network with a similar execution, z fires in the first phase if x = 0 and in no phase if x = 1, for all latencies. So this network computes NOT, and Theorem 1 applies. ∎
+In a network with a similar execution, z fires in the first phase if x = 0 and in no phase if x = 1, for all latencies. The states of N in round 0 are given to this network by one neuron each, so its two starts differ only in the neuron of x. If this neuron only fires as an input, Theorem 1 applies, and otherwise the version below. ∎
+
+**Inputs with incoming edges.** In a synchronizer the state of x in round 0 may be held by a neuron that has incoming edges, for example a self-loop. We call this neuron x as well. In round 0 it fires if and only if the input is on, and the states of all other neurons in round 0 are the same in both cases. In later rounds x follows the rule of the model like every other neuron.
+*If an output z ≠ x fires in some round when the input is off, and in no round when it is on, for all latencies, then the network has more than L(L − 18)/256 neurons, x included.*
+
+**Proof.** The proof of Theorem 1 changes as follows. Now n counts all neurons.
+
+- *x is inhibitory.* Leave x out of F as before. With the input on, spikes of x follow the rule for inhibitory spikes, so all u ∈ F fire in round t_u. With the input off, x may fire, but its spikes only lower the weight that arrives at other neurons. So no u ∉ F with u ≠ x fires.
+- *x is excitatory.* Treat x like the other neurons in the construction of F, where it does not count as a neuron that fires in round 0: put t_x = 1 if b(x) ≤ 0, and otherwise x may be added by (A) or (B). With the input off, the proof holds for all u ∉ F, now also for u = x, and x sends spikes only if it is in F. With the input on, x also fires in round 0.
+  The spikes that it sends then are excitatory, so they do not lower any weight, and they follow the rule for excitatory spikes. The step for b(x) ≤ 0 and t_x = 1 holds, since no inhibitory spike arrives in round 1 and the self-loop of x is not negative. The remark on negative self-loops concerns inhibitory neurons only, and these are different from x.
+
+In both cases z ∉ F follows from the case of the input that is on, and then z does not fire when the input is off. ∎
 
 ## Theorem 3 (construction)
 
