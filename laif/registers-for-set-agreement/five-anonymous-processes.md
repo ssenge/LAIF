@@ -64,7 +64,7 @@ The same argument applies after every decision-free prefix. A step by one proces
 
 **Lemma V.** Suppose the same configuration of three undecided survivors, with identical states and identical memory, is reachable after a hidden output $a$ and a further output $b$, and also after hidden $a$ and a further output $d$, where $a,b,d$ are distinct. All survivor outputs coincide modulo identifying $b,d$. With three distinct possible further outputs, all different from $a$, genuine univalence holds.
 
-**Proof.** Two distinct outputs in one continuation by the survivors must be exactly $\lbrace b,d\rbrace $. Otherwise one history gives four outputs. Apply Lemma U after identifying $b,d$. With three possible further outputs no pair of distinct survivor outputs is possible. ∎
+**Proof.** Two distinct outputs in one continuation by the survivors must be exactly $\lbrace b,d\rbrace$. Otherwise one history gives four outputs. Apply Lemma U after identifying $b,d$. With three possible further outputs no pair of distinct survivor outputs is possible. ∎
 
 ## 3. Independently prepared pairs
 
@@ -72,7 +72,7 @@ Write $X_b$ for the first update of a fresh writer and $E_e$ for the pending fir
 
 **Lemma 2.** Two processes starting from empty memory cannot produce distinct outputs on inputs from $D$.
 
-**Proof.** Suppose they produce $a,d$. Give the remaining processes $P,Q,T$ inputs $b,e,x$ from $D\setminus\lbrace a,d\rbrace $. Prepare $Q$ advanced and $T$ either fresh or advanced.
+**Proof.** Suppose they produce $a,d$. Give the remaining processes $P,Q,T$ inputs $b,e,x$ from $D\setminus\lbrace a,d\rbrace$. Prepare $Q$ advanced and $T$ either fresh or advanced.
 
 Replay the two-process execution, moving only the scans before its first update to the time before these preparations. Its first update erases the preparation records. Execute $X_b,E_e$, leaving $(X_b,E_e)$.
 
@@ -84,7 +84,7 @@ But when $b=e$, $P$ must output $b$, by comparison with an execution having only
 
 **Lemma 3.** Every independently prepared pair $(X_d,E_e)$ is univalent for its two unscanned writers.
 
-**Proof.** Choose distinct auxiliary inputs $a,b,c$ outside $\lbrace d,e\rbrace $. Prepare both advanced writers. Execute
+**Proof.** Choose distinct auxiliary inputs $a,b,c$ outside $\lbrace d,e\rbrace$. Prepare both advanced writers. Execute
 
 ```math
 A\to a,\qquad X_b,E_c.
@@ -107,7 +107,7 @@ Immediately before $W$, compare the executions
 
 Both leave $(X_d,E_e)$. The blind update leaves $B$ in identical states. The target writers have seen only themselves.
 
-Lemma V identifies $b,c$. Target-only outputs belong to $\lbrace d,e\rbrace $, by comparison with their independent preparation from empty memory. They therefore genuinely coincide. ∎
+Lemma V identifies $b,c$. Target-only outputs belong to $\lbrace d,e\rbrace$, by comparison with their independent preparation from empty memory. They therefore genuinely coincide. ∎
 
 ## 4. Fixing the anchor and challengers
 
@@ -149,7 +149,7 @@ Prepare $J$ immediately before $L_j$, then $I,K$ before $Y_i,Y_k$ in either orde
 
 The identical survivors have memory $(L_j,Y_i)$, with $Y_k$ pending. Lemma V equates $s_j(Y_i)$ and $s_j(Y_k)$ modulo $i\sim k$.
 
-Give $K$ input $j$. By anonymity its pending $Y_j$ over $L_j$ restores its uninterrupted solo execution, giving $j$. Hence $s_j(Y_i)\in\lbrace i,j\rbrace $. The preceding comparison shows that each reader $j$ either always retains $j$ or always adopts $i$.
+Give $K$ input $j$. By anonymity its pending $Y_j$ over $L_j$ restores its uninterrupted solo execution, giving $j$. Hence $s_j(Y_i)\in\lbrace i,j\rbrace$. The preceding comparison shows that each reader $j$ either always retains $j$ or always adopts $i$.
 
 Suppose two readers $j,k$ retain. Prepare them before $L_j,L_k$, then prepare $I$ before $Y_i$. Run $C$ from $(L_i,V_c)$ toward $i$.
 
@@ -163,7 +163,7 @@ The survivors $C,I,J$ have seen neither $a$ nor $k$. Lemma U forces $j$, even af
 
 If neither win is destroyed, execute $C\to i,\ K\to k,\ L_j,Y_i,\ J\to j$. The outputs are $a,i,k,j$.
 
-Finally, if $L_j$ is a later update than $U_j$, preparing $J$ last before $L_j$ permits the additional anchor decision $j$ in the first comparison. Three histories force genuine univalence, so $s_j(Y_i)=s_j(Y_k)$. This common value lies in $\lbrace i,j\rbrace \cap\lbrace k,j\rbrace =\lbrace j\rbrace $, so $j$ retains.
+Finally, if $L_j$ is a later update than $U_j$, preparing $J$ last before $L_j$ permits the additional anchor decision $j$ in the first comparison. Three histories force genuine univalence, so $s_j(Y_i)=s_j(Y_k)$. This common value lies in $\lbrace i,j\rbrace \cap\lbrace k,j\rbrace =\lbrace j\rbrace$, so $j$ retains.
 
 Delete the exceptional retaining reader. At least four challengers remain. ∎
 
@@ -177,7 +177,7 @@ The survivors $C,I,K$ have seen neither $a$ nor $j$. Lemma 5 gives $K$'s solo ou
 
 **Lemma 7.** With $Y_i,Y_j$ independently pending against $U_k$, every continuation by $I,J$ beginning with either update outputs only $i,j$.
 
-**Proof.** Prepare $I,J$ in either order. Let $C$ decide the last preparer's input, then execute $U_k,Y_i$. Lemmas V and 6 restrict all outputs to $\lbrace i,j\rbrace $. Interchange $i,j$ for the other order. The local state of inactive $K$ is immaterial. ∎
+**Proof.** Prepare $I,J$ in either order. Let $C$ decide the last preparer's input, then execute $U_k,Y_i$. Lemmas V and 6 restrict all outputs to $\lbrace i,j\rbrace$. Interchange $i,j$ for the other order. The local state of inactive $K$ is immaterial. ∎
 
 **Lemma 8.** The anchor running from $(U_k,V_c)$ must reach an update $W_k$ replacing $U_k$.
 
@@ -191,7 +191,7 @@ Lemma V gives genuine univalence. Yet $I$ solos to $i$, and $J$ overwrites $Y_i$
 
 Fix one remaining challenger $k$. Prepare all three $Y$'s with $K$ last. Memory is $(U_k,V_c)$. From here on this is the common start: $K$ has executed $U_k$ and scanned $(U_k,V_c)$ once, and every later preparation of $K$ begins with its pending update $Y_k$.
 
-**Lemma 9.** From the common start, each challenger $x\in\lbrace i,j,k\rbrace $ running alone must reach a challenger-component update $Z_x$ after executing $Y_x$ and before deciding.
+**Lemma 9.** From the common start, each challenger $x\in\lbrace i,j,k\rbrace$ running alone must reach a challenger-component update $Z_x$ after executing $Y_x$ and before deciding.
 
 **Proof.** If $I$ decides without replacing $U_k$, it decides $i$ by Lemma 6. Execute $Y_j$. The survivors $C,J,K$ have seen neither $a$ nor $i$. But $J$ solos to $j$ and $K$ executes $Y_k$ and solos to $k$, contradicting Lemma U.
 
@@ -221,7 +221,7 @@ B_i=Y_i,\qquad
 
 Prepare $I$ before $B_i$, then $J,K$ before $Z_j,Z_k$ in either order. Let $C$ decide $j$ or $k$. Execute $Z_j,B_i$.
 
-Lemma V equates all survivor outputs modulo $j\sim k$. Lemma 7 puts the two writers' outputs in $\lbrace i,j\rbrace $. Indeed, replay only $I,J$ from the common start, without the later preparation of $K$ and the solo run of $C$. Each preparation begins by overwriting the anchor component, and the final cover overwrites both components before either writer scans again, so the states of both writers and the final memory are the same. Executing pending $Z_k$ gives $q_i$. Thus $q_i\in\lbrace i,j,k\rbrace $. Varying $j$ gives $q_i\in\lbrace i,k\rbrace $.
+Lemma V equates all survivor outputs modulo $j\sim k$. Lemma 7 puts the two writers' outputs in $\lbrace i,j\rbrace$. Indeed, replay only $I,J$ from the common start, without the later preparation of $K$ and the solo run of $C$. Each preparation begins by overwriting the anchor component, and the final cover overwrites both components before either writer scans again, so the states of both writers and the final memory are the same. Executing pending $Z_k$ gives $q_i$. Thus $q_i\in\lbrace i,j,k\rbrace$. Varying $j$ gives $q_i\in\lbrace i,k\rbrace$.
 
 If $B_i$ is a later update than $Y_i$, prepare $I$ last before $B_i$, permitting the third anchor decision $i$. Genuine univalence and variation of $j$ force $q_i=i$.
 
