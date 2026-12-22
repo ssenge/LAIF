@@ -70,3 +70,81 @@ name = "U13M1_Main"
 
 [[lean_lib]]
 name = "U13M1_Pow2"
+
+[[lean_lib]]
+name = "U13W1Axioms"
+
+[[lean_lib]]
+name = "U13W1_Cert0"
+
+[[lean_lib]]
+name = "U13W1_Cert1"
+
+[[lean_lib]]
+name = "U13W1_Cert2"
+
+[[lean_lib]]
+name = "U13W1_Cert3"
+
+[[lean_lib]]
+name = "U13W1_Cert32"
+
+[[lean_lib]]
+name = "U13W1_Cert4"
+
+[[lean_lib]]
+name = "U13W1_Cert5"
+
+[[lean_lib]]
+name = "U13W1_Cert6"
+
+[[lean_lib]]
+name = "U13W1_Cert7"
+
+[[lean_lib]]
+name = "U13W1_Cert8"
+
+[[lean_lib]]
+name = "U13W1_Cert9"
+
+[[lean_lib]]
+name = "U13W1_CertBad"
+
+[[lean_lib]]
+name = "U13W1_Core"
+
+[[lean_lib]]
+name = "U13W1_Data"
+
+[[lean_lib]]
+name = "U13W1_Det"
+
+[[lean_lib]]
+name = "U13W1_Elem"
+
+[[lean_lib]]
+name = "U13W1_Gal"
+
+[[lean_lib]]
+name = "U13W1_Main"
+
+[[lean_lib]]
+name = "U13W1_Norm"
+
+[[lean_lib]]
+name = "U13W1_Poly"
+
+[[lean_lib]]
+name = "U13W1_Split"
+
+[[lean_lib]]
+name = "U13W1_Vec"
+
+[[lean_lib]]
+name = "U13W2Axioms"
+
+[[lean_lib]]
+name = "U13W2_Grh"
+
+[[lean_lib]]
+name = "U13W2_Main"
