@@ -1,3 +1,4 @@
+import SelfPred.Generic
 import SelfPred.GlobalMax
 import SelfPred.Limit
 import SelfPred.Turn
@@ -62,3 +63,12 @@ import SelfPred.Inertia
 #print axioms SelfPred.F_eq_max_content
 #print axioms SelfPred.psd_content
 #print axioms SelfPred.open_signs_content
+#print axioms SelfPred.Q_nonsing_ae
+#print axioms SelfPred.unstable_eigenvalue
+#print axioms SelfPred.ae_limit_form_i
+#print axioms SelfPred.finrank_tang_eq
+#print axioms SelfPred.centerStable_dim_needed
+#print axioms SelfPred.generic_hyps
+#print axioms SelfPred.Q_nonsing_needs_rank
+#print axioms SelfPred.unstable_hyps
+#print axioms SelfPred.unstable_start

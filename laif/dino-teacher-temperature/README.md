@@ -296,16 +296,54 @@ matrices A_s (the student form) and A_t (the teacher form):
 - `teacher_form_symm`: for symmetric J_t this gives A_t[U, V] = A_t[V, U].
 - `teacher_symm_nonvacuous`: the conditional-mean hypothesis holds on a one-point space with z = z′, ρ = 1.
 
-`lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/DinoTemp/Linearize.lean` checks the linearization, the threshold for any K ≥ 2 and the centering statement, for
+views with finite second moments on any probability space:
 
-Not formalized (Claim): the linearization and the Gaussian integration by parts; the
-monotonicity of φ (a hypothesis of `psi_scale_le`), the limits of ψ, the existence of r* and the strict decrease of
-the radius (`radial_neg` is the non-strict algebraic step); the log-concavity of ψ(eˣ) (Prékopa); the convergence of
-the Rayleigh flow and of the asymptotically autonomous radial equation; the EMA local stability for K = 2; for any K, the identification of A_s and A_t as the second-derivative forms of the
-flow, and the exact count of unstable eigenvalues (Lean gives the dichotomy:
-stable for H ≤ 0, unstable otherwise); the centering
-statement; the gradient-flow identity, the cumulant expansion and its remainder, the boundedness and convergence of
-the flow, and the values c_K.
+- `softmax_deriv`, `grad_formula`: the derivative of the softmax and the gradient
+  (1/τ_s) E[(softmax(Wz/τ_s) − q) zᵀ] of the cross-entropy.
+- `head_linearization`: at every uniform head the head flow has the derivative U ↦ (1/(Kτ_s)) P U (R/τ_t − Σ/τ_s).
+- `uniform_unstable_iff`, `uniform_stable_iff`: for Σ positive definite, R symmetric and
+  ρ₁ = sup_v vᵀRv/vᵀΣv, this derivative has a positive eigenvalue on centred heads iff τ_t < ρ₁τ_s, and only negative ones
+  iff τ_t > ρ₁τ_s.
+- `mean_direction_unstable`, `centred_teacher_threshold`: the instability of the mean direction without centering, and
+  the boundary ρ̃₁τ_s with a centred teacher.
+- `pencil_le_of_nonneg`, `pencil_le_fails`: ρ̃₁ ≤ ρ₁ for ρ₁ ≥ 0, and an example with ρ₁ < 0 where it fails.
+- `threshold_instance`, `grad_instance`, `centering_instance`: the hypotheses hold in explicit examples.
+
+`lean/DinoTemp/TwoProto.lean` checks the global dynamics for two prototypes, written in w:
+
+- `stein_views`, `flow_closed_form`: Gaussian integration by parts for both views and the closed form of the flow.
+- `phi_strictAntiOn`, `psi_strictMono`, `tendsto_psi_div`, `tendsto_psi_atTop`: φ decreases, ψ increases, ψ(b)/b → 1/4 at
+  0 and ψ → 1/√(2π) at infinity.
+- `ratio_strictAnti`: ψ(κb)/ψ(b) is strictly decreasing for κ > 1. The proof uses a two-point correlation inequality in
+  place of the convolution argument above.
+- `fixed_point_unique`, `no_fixed_point`: for ρ₁ < 1 the root r* exists and is unique iff τ_t < ρ₁τ_s.
+- `collapse`: for ρ₁ < 1 and τ_t ≥ ρ₁τ_s every solution converges to 0.
+- `converge_nonzero`: for τ_t < ρ₁τ_s and a simple top eigenvalue ρ₁ < 1, every solution with w(0)·e₁ ≠ 0 converges to
+  r* e₁ or −r* e₁, according to the sign of w(0)·e₁.
+- `no_root_at_one`, `views_nonvacuous`, `flow_nonvacuous`, `collapse_nonvacuous`: ρ₁ < 1 is needed, and the hypotheses
+  hold in examples.
+
+`lean/DinoTemp/GradFlow.lean` checks the hysteresis statement for Gaussian views with R = ρI, d ≥ 1:
+
+- `F_grad`, `flow_is_gradient`: F_τ is continuously differentiable and the head flow is (1/τ_s)∇Φ.
+- `Phi_mono`, `Phi_coercive`: Φ does not decrease along solutions, and Φ → −∞ as ‖PW‖ → ∞ for ρ < 1.
+- `spike_fourth`: the fourth-order expansion of F_τ along the spike, with the coefficient (K − 1)(K² − 6K + 6)/K⁴ and a
+  remainder of order six.
+- `hysteresis`: for K ≥ 5 and 0 < ρ < 1 there is ε > 0 such that for every τ_t in (ρτ_s, ρτ_s + ε) some head W₀ has
+  Φ(W₀) > Φ(0), and every solution from W₀ keeps a positive distance from all uniform heads. `no_collapse` gives the
+  same for every start with Φ(W₀) > Φ(0).
+- `hysteresis_nonvacuous`: for K = 5 and ρ = 4/5 such solutions exist throughout the window.
+
+`lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`. The only
+assumed classical theorem is `DampedInstability`, used in `ema_unstable`. The convergence statements are about given
+solutions; global existence of solutions is not formalized.
+
+Not formalized (Claim): the reduction of the K = 2 head flow to w; the EMA local stability of r* e₁ for K = 2; for any K,
+the identification of A_s and A_t as the second-derivative forms of the flow and the exact count of unstable
+eigenvalues (Lean gives the dichotomy: stable for H ≤ 0, unstable otherwise); the coexistence of stable states for every
+EMA rate; the expansion of F_τ beyond the spike, the bifurcation type for K ≤ 4 and the values c_K; the invariant set for a
+general R; the convergence to critical points; the condition for equality ρ̃₁ = ρ₁.
 
 ## References
 

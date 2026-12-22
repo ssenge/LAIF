@@ -1,3 +1,4 @@
+import SigregVar.Assemble
 import SigregVar.Directions
 import SigregVar.ScaleGrad
 import SigregVar.QuadKernel

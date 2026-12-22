@@ -1,3 +1,4 @@
+import SigregVar.Assemble
 import SigregVar.Directions
 import SigregVar.ScaleGrad
 import SigregVar.QuadKernel
@@ -190,3 +191,13 @@ import SigregVar.DoubleSum
 #print axioms SigregVar.cosh_rest
 #print axioms SigregVar.fH_sin
 #print axioms SigregVar.var_S_bound_content
+#print axioms SigregVar.gauss_expand_all
+#print axioms SigregVar.var_S_gauss
+#print axioms SigregVar.var_S_quad
+#print axioms SigregVar.argmin_expand
+#print axioms SigregVar.gauss_expand_content
+#print axioms SigregVar.var_S_gauss_content
+#print axioms SigregVar.var_S_quad_content
+#print axioms SigregVar.argmin_expand_content
+#print axioms SigregVar.inner_density
+#print axioms SigregVar.inner_density_needs_two
