@@ -223,3 +223,27 @@ name = "U04W1_Sem"
 
 [[lean_lib]]
 name = "U04W1_Wires"
+
+[[lean_lib]]
+name = "U04V1Axioms"
+
+[[lean_lib]]
+name = "U04V1_Conv"
+
+[[lean_lib]]
+name = "U04V1_Main"
+
+[[lean_lib]]
+name = "U04V1_Product"
+
+[[lean_lib]]
+name = "U04V2Axioms"
+
+[[lean_lib]]
+name = "U04V2_Gate"
+
+[[lean_lib]]
+name = "U04V2_Had"
+
+[[lean_lib]]
+name = "U04V2_Main"
