@@ -14,7 +14,7 @@ interactions. For two stages, full competition between the stages of a species, 
 | Theorem 2 (ii) | For $\rho\ge0$ and nonnegative off-diagonal entries of the life cycle matrices, $K_c^{-2}$ is the largest eigenvalue of an explicit 2×2 matrix | Claim |
 | Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Claim |
 | Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$ | Claim |
-| Theorem 3 | Two stages, rates that are functions of the row sums of the interactions, as in the rule used in [1]: the limit is given by the same 2×2 matrix with the law of the rates that the row sums induce. The dependence adds a term of rank 1, which never causes the instability first | Claim |
+| Theorem 3 | Two stages, equal correlation $\rho\in(-1/3,1)$, $0\le c\le1$, rates that are functions of the row sums of the interactions with at most linear growth and $\kappa$ bounded below, which includes the rule used in [1] for $\Delta>0$: the limit is given by the same 2×2 matrix with the law of the rates that the row sums induce. The dependence adds a term of rank 1, which never causes the instability first | Claim |
 
 The rate $\Delta$ is measured in units of the self-regulation within a stage.
 
@@ -145,7 +145,7 @@ independent of all $D(\xi_i)$, $E=(\xi-\eta)\mathbf 1^T/(2(S-1))$ has rank 1, an
 
 $$Z=\begin{pmatrix}0&G(z)\\Y&0\end{pmatrix},$$
 
-a Kronecker random matrix with bounded expectation. Its covariance map at the point 1 has the nonzero spectrum of $T_z$. The proof of Theorem 1(a), with $A_i=\begin{pmatrix}-1&G_i\\0&-1\end{pmatrix}$ and the pseudospectral form of the cited theorem [3, Lemma 6.1], bounds $(Z-1)^{-1}$. With a finite net in $z$, $|G(z)-G(z')|\le C|z-z'|$ and
+a Kronecker random matrix with bounded expectation, conditionally on the $\xi_i$. Its covariance map at the point 1 has the nonzero spectrum of $T_z$. The proof of Theorem 1(a), with $A_i=\begin{pmatrix}-1&G_i\\0&-1\end{pmatrix}$ and the pseudospectral form of the cited theorem [3, Lemma 6.1], bounds $(Z-1)^{-1}$. With a finite net in $z$, $|G(z)-G(z')|\le C|z-z'|$ and
 $|G(z)Y|<\frac12$ for $|z|$ large, one gets: if $r_K<1$, then with probability tending to 1, $|(z-J_0)^{-1}|\le C$ for all $\mathrm{Re}\,z\ge-c'$. Averages over the species converge to expectations by the law of large numbers, and $r(z)\le r(0)=r_K$ on $\mathrm{Re}\,z\ge0$ as in Theorem 2 (iii).
 
 **3. The term of rank 1.** Let $r_K<1$. Up to the effect of $\delta$, which tends to 0, $\det(z-J)=\det(z-J_0)(1-\sigma(z))$ with $\sigma(z)=\frac1{2(S-1)}\mathbf 1^T(z-J_0)^{-1}(\xi-\eta)$.
@@ -160,7 +160,7 @@ By continuity $1-\sigma(z)\ne0$ on $\mathrm{Re}\,z\ge-c''$ with probability tend
 
 **4. Instability.** Let $r_K>1$, and choose $c$, $z^*$ with $\mathrm{Re}\,z^*>c>0$ and $r(z^*)>1$. Put $M(z)=1-G(z)X'=G(z)(z-J)$ with $X'=J-\mathrm{diag}(D_i)$, and $\ell_S(z)=\frac1n\log|\det M(z)|$. Here $|M(z)|\le C$ with probability tending to 1.
 
-*Lower bound at $z^*$.* For $R>0$ let $D_i^R=D_i$ if $|\xi_i|\le R$ and $D_i^R=-qI$ otherwise, and $M^R=1-G^R(z^*)Y$. For large $R$, steps 2 and 3 of the proof of Theorem 1(b) apply to $\mathrm{diag}(D_i^R)+Y$ and give $\frac1n\log|\det M^R|\ge c_2-o(1)$, where $c_2>0$ does not depend on $R$, because step 2 uses only bounds on $G_i$. So the
+*Lower bound at $z^*$.* For $R>0$ let $D_i^R=D_i$ if $|\xi_i|\le R$ and $D_i^R=-qI$ otherwise, and $M^R=1-G^R(z^*)Y$. For large $R$, steps 1 to 3 of the proof of Theorem 1(b) apply to $\mathrm{diag}(D_i^R)+Y$ and give $\frac1n\log|\det M^R|\ge c_2-o(1)$, where $c_2>0$ does not depend on $R$: step 2 uses only $|G_i^R(z^*)|\le C$ and, in the pairing, a nonzero positive semidefinite eigenvector $W$ of $T_{z^*}^*$, for which $\mathrm{tr}(W\bar v)>0$ since $\bar v>0$. So the
 regularized quantity $\frac1{2n}\log\det(M^RM^{R*}+\eta^2)$ is at least $c_2-o(1)$. Passing to $M$ changes a matrix of rank at most $C\delta_Rn+1$, where $\delta_R\to0$ is the fraction of species with $|\xi_i|>R$, plus a term of vanishing norm, so $\frac1{2n}\log\det(MM^*+\eta^2)\ge c_2-C\delta_R\log(1/\eta)-o(1)$ for small $\eta$. By the estimate of small singular values below,
 $\ell_S(z^*)$ is smaller than this by at most $C\eta+o(1)$. Choosing first $\eta$ small and then $R$ large gives $\ell_S(z^*)\ge c_2/2$ with probability tending to 1.
 
@@ -170,11 +170,11 @@ $\ell_S(z^*)$ is smaller than this by at most $C\eta+o(1)$. Choosing first $\eta
   other rows of $(z-J)_*$. As in Theorem 1(b), $\mathrm{dist}_{ia}\ge c\sqrt{k/S}$ except with probability $2e^{-ck}$, and $\sum_i|z-D_i|^2\le CS$ by the law of large numbers. So the sum is at most $Cn^2/k$, and interlacing gives $t_{n-k}\ge ck/n$ for all $k\ge\log^2n$.
 - Let $\nu$ be a unit vector orthogonal to all rows of $z-J$ except $(i,a)$, and write $\nu_{-i}=\alpha w'+\beta$ with $\beta\perp w'$. Let $V=(X_{ji})_{j\ne i}$, and let $u_0$ have the blocks $(\xi_j-(q+z)\mathbf 1)/\sqrt{2(S-1)}$, $j\ne i$. The rows of the other species give $\alpha u_0+Vb=-(J-z)_{-i,-i}\,\beta$ with $b=\nu_i-\alpha\mathbf 1/\sqrt{2(S-1)}$. Given the
   $\xi_j$, $|u_0|$ is bounded above and below, and the part of $V$ orthogonal to $u_0$ has smallest singular value at least $c$ except with probability $e^{-cS}$. So the left side has norm at least $c(|\alpha|+|b|)$, while $|J-z|\le C\sqrt{\log S}$. As $|\nu|=1$, $|\beta|\ge c/\sqrt{\log S}$. So the distance of row $(i,a)$ to the span of the others is below $t$ with
-  probability at most $Ct\sqrt{S\log S}+e^{-cS}$, and as before $t_n\ge n^{-5}$ with probability tending to 1.
+  probability at most $Ct\sqrt{S\log S}+e^{-cS}$, so as before the smallest singular value of $z-J$ is at least $n^{-4}$ and $t_n\ge n^{-4}/\max_i|z-D_i|\ge n^{-5}$, with probability tending to 1.
 
 Hence $\frac1n\sum_k\log(1+\eta^2/t_k^2)\le C\eta+o(1)$.
 
-*Conclusion.* For $|z|>C'$, $|G(z)X'|<\frac12$, and the same comparison without regularization gives $\ell_S(z)\to0$. On the event that $J$ has no eigenvalue in $\mathrm{Re}\,z>c$, $\ell_S$ is harmonic there and locally bounded above. If the probability of this event did not tend to 0, the argument of step 4 of Theorem 1(b) would give a realization and a subsequence with
+*Conclusion.* For $|z|>C'$, $|G(z)X'|<\frac12$, and with $M^R(z)=1-G^R(z)Y$, steps 1 to 3 of Theorem 1(b) give $\frac1n\log|\det M^R(z)|\to0$, since $r<1$ there. The singular values of $M$ and $M^R$ lie in $[\frac12,\frac32]$ and the two differ by a matrix of rank at most $C\delta_Rn+1$ plus a small norm, so $\limsup|\ell_S(z)|\le C\,\mathbb P(|\xi|>R)$. Letting $R\to\infty$ gives $\ell_S(z)\to0$. On the event that $J$ has no eigenvalue in $\mathrm{Re}\,z>c$, $\ell_S$ is harmonic there and locally bounded above. If the probability of this event did not tend to 0, the argument of step 4 of Theorem 1(b) would give a realization and a subsequence with
 $\ell_S\to0$ locally uniformly in $\mathrm{Re}\,z>c$, in contradiction to $\ell_S(z^*)\ge c_2/2$. ∎
 
 ## Simulations
@@ -187,7 +187,7 @@ $\ell_S\to0$ locally uniformly in $\mathrm{Re}\,z>c$, in contradiction to $\ell_
 
 ## Scope
 
-The equilibrium with all species present is prescribed, as in [1], and stability is local. Theorems 1 and 2 are for rates that do not depend on the random interactions, Theorem 3 for two stages with rates given by the row sums. All interactions are present (connectance 1), and $\Delta=0$ in the rule of [1] is not covered. All statements are limits for $S\to\infty$; for small rates they need large $S$, see Theorem 3. The degenerate correlations $\rho=1$ and
+The equilibrium with all species present is prescribed, as in [1], and stability is local. Theorems 1 and 2 are for rates that do not depend on the random interactions, Theorem 3 for two stages with equal correlation, $0\le c\le1$ and rates given by the row sums. All interactions are present (connectance 1), and $\Delta=0$ in the rule of [1] is not covered. All statements are limits for $S\to\infty$; for small rates they need large $S$, see Theorem 3. The degenerate correlations $\rho=1$ and
 $\rho=-1/(L^2-1)$ are covered only by part (a) of Theorem 1. Not formalized: all statements.
 
 ## References
