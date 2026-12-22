@@ -1,3 +1,4 @@
+import SelfPred.GlobalMax
 import SelfPred.Limit
 import SelfPred.Turn
 import SelfPred.Interlace
@@ -50,3 +51,14 @@ import SelfPred.Inertia
 #print axioms SelfPred.local_max_hyps
 #print axioms SelfPred.local_max_not_global
 #print axioms SelfPred.limit_hyps
+#print axioms SelfPred.f_le_max
+#print axioms SelfPred.F_eq_max_iff
+#print axioms SelfPred.card_pos_isTop_eq
+#print axioms SelfPred.lt_max_of_wrong_sign
+#print axioms SelfPred.psd_p_eq_k
+#print axioms SelfPred.open_signs
+#print axioms SelfPred.wrong_sign_open_nonempty
+#print axioms SelfPred.f_le_max_content
+#print axioms SelfPred.F_eq_max_content
+#print axioms SelfPred.psd_content
+#print axioms SelfPred.open_signs_content

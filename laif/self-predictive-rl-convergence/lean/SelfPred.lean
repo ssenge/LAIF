@@ -1,3 +1,4 @@
+import SelfPred.GlobalMax
 import SelfPred.Algebra
 import SelfPred.Flow
 import SelfPred.Limit

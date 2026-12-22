@@ -1,3 +1,5 @@
+import FinIdent.PenaltyExp
+import FinIdent.Hermite
 import FinIdent.Score
 import FinIdent.Penalty
 import FinIdent.Minimax
@@ -33,3 +35,37 @@ import FinIdent.Attain
 #print axioms FinIdent.sqrt_remainder_tendsto
 #print axioms FinIdent.regular_shift
 #print axioms FinIdent.attain_nonvacuous
+#print axioms FinIdent.gaussian_stein
+#print axioms FinIdent.hermite_orthogonal
+#print axioms FinIdent.hermite_noise_kernel
+#print axioms FinIdent.hermiteN_pair
+#print axioms FinIdent.exists_expand
+#print axioms FinIdent.gauss_inner
+#print axioms FinIdent.gauss_inner_degPart
+#print axioms FinIdent.loss_hermite
+#print axioms FinIdent.hasDerivAt_eval
+#print axioms FinIdent.fisher_pure
+#print axioms FinIdent.fisher_polynomial
+#print axioms FinIdent.fisher_degree
+#print axioms FinIdent.fisher_v2
+#print axioms FinIdent.fisher_u
+#print axioms FinIdent.fisher_nonvacuous
+#print axioms FinIdent.not_preserving_const
+#print axioms FinIdent.loss_nonvacuous
+#print axioms FinIdent.gauss_div
+#print axioms FinIdent.stein_gamma
+#print axioms FinIdent.cov_zero
+#print axioms FinIdent.integral_gfun_view
+#print axioms FinIdent.flow_map_eq
+#print axioms FinIdent.law_invariant
+#print axioms FinIdent.iota_formula
+#print axioms FinIdent.product_remainder
+#print axioms FinIdent.integral_abs_remS_le
+#print axioms FinIdent.grad_expansion
+#print axioms FinIdent.integral_rres
+#print axioms FinIdent.var_zeta
+#print axioms FinIdent.Rres_ae_zero_iff
+#print axioms FinIdent.penalized_variance
+#print axioms FinIdent.fisher_pos
+#print axioms FinIdent.flow_nonvacuous
+#print axioms FinIdent.penalized_variance_nonvacuous

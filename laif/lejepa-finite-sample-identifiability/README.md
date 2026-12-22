@@ -35,10 +35,11 @@ sample complexity as a function of ρ.
   quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
   λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
-Status: the algebra of Theorems 1 and 2, the bound, sample size, attainment step and mixed-degree inequality of
-Theorem 3, and the variance identity of Theorem 4: Lean (section Lean), with the classical asymptotic results as
-hypotheses. The Hermite decomposition of Theorem 2 and the penalty expansion of Theorem 4: Claim, checked
-numerically (section Simulations). The scope is stated in section Scope.
+Status: the algebra of Theorem 1, Theorem 2 for polynomial fields, the bound, sample size, attainment step and
+mixed-degree inequality of Theorem 3, and the penalty expansion and the variance identity of Theorem 4: Lean (section
+Lean), with the classical asymptotic results as hypotheses. The flow and density facts of Theorem 1 and the linear
+form of the penalized estimator in Theorem 4: Claim, checked numerically (section Simulations). The scope is stated
+in section Scope.
 
 ## Setting
 
@@ -297,16 +298,44 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 - `sqrt_remainder_tendsto`: a remainder of size Bε_n² with ε_n ≤ M/√n vanishes after scaling by √n.
 - `attain_nonvacuous`: an explicit 1 + 1 feature instance of the eigen-equation and the identity.
 
+`lean/FinIdent/Hermite.lean` proves the Hermite decomposition of Theorem 2, for polynomial fields in N variables:
+
+- `hermite_orthogonal`, `hermite_noise_kernel`, `hermiteN_pair`: the Hermite polynomials are orthogonal under the normal
+  law, and E[He_a(z) He_b(z′)] = ρ^{|a|} a! if a = b and 0 otherwise.
+- `loss_hermite`: E[|h(z) − h(z′)|² − (1 − ρ)(|h(z)|² + |h(z′)|²)] = 2 Σ_k (ρ − ρᵏ) E_k(h), with E_k the energy of h in
+  degree k.
+- `fisher_polynomial`, `fisher_pure`, `fisher_degree`: for polynomial fields with div v = z · v, the bilinear form
+  E[s_v s_w] = (ρ/(2(1 − ρ²))) · 4 Σ_k (ρ − ρᵏ)⟨v_k, w_k⟩, and I_v = 2ρ²(1 − ρ^{k−1})‖v‖²/(1 − ρ²) for degree k. The proof
+  integrates by parts and does not differentiate under the integral.
+- `fisher_v2`, `fisher_u`: ‖v₂‖² = 3 and I = 6ρ²/(1 + ρ); ‖u‖² = 16 and I = 32ρ². The hypotheses hold for u
+  (`fisher_nonvacuous`), and a constant field violates them (`not_preserving_const`).
+
+`lean/FinIdent/PenaltyExp.lean` proves the expansion behind Theorem 4, for continuously differentiable fields with
+div v = x · v that grow at most polynomially together with their derivative, and a finite weight measure with a finite
+second moment:
+
+- `law_invariant`: a T_θ(x) has the law N(0, a²I) for every θ, so the population penalty and E_θ[r(x) + r(x′)] do not
+  depend on θ (for a global, twice continuously differentiable flow).
+- `iota_formula`, `integral_abs_remS_le`, `grad_expansion`: for every n, the θ-gradient of L̂ + λŜ at (a, 0) is the sample
+  mean of ζ = a²g + R_λ plus a remainder whose expected absolute value is at most C/n.
+- `cov_zero`, `var_zeta`: g and the score are orthogonal to r(x) + r(x′) for every square integrable r, and
+  E ζ² = a⁴c²I_v + E R_λ² with E ζ = 0.
+- `penalized_variance`: for an estimator that is asymptotically linear with influence −ζ/(a²c I_v) (the hypothesis
+  `AsymptoticVariance`), the asymptotic variance is 1/I_v + Var R_λ/(a⁴c²I_v²), with equality to 1/I_v iff r = 0 almost
+  everywhere.
+- `flow_nonvacuous`, `penalized_variance_nonvacuous`: the field u and its flow, and v₂ with a point mass as weight, meet the
+  hypotheses, and for v₂ the variance is strictly larger than 1/I_v.
+
 `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Not formalized
 
-The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)), the
-Hermite decomposition of E ℓ̃ and the identity E[g_v s_w] = ∂θ E_θ[g_v] in Theorem 2, the examples v₂ and u; for Theorem 3, the classical inputs of the attainment step (Â − A and Ŝ − I of order n^{−1/2}
+The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)); Theorem 2 for fields that are not polynomial; for Theorem 3, the classical inputs of the attainment step (Â − A and Ŝ − I of order n^{−1/2}
 in probability, the eigenvalue and eigenspace perturbation bounds, the central limit theorem, Slutsky's lemma and
 Le Cam's third lemma, all taken as hypotheses) and the first-order relation between the encoder error and the
-parameter estimate; for Theorem 4, the expansion of the penalty gradient (the formula for ι and the O_P(1/n) remainder) and the
-moments behind `v2_ratio`.
+parameter estimate; for Theorem 4, the step from the gradient expansion to the linear form of the estimator
+(consistency of (â, θ̂), the block diagonal Hessian with the value a*²c I_v in θ, and that the fitted scale â has no
+first-order effect on θ̂) and the moments behind `v2_ratio`.
 
 ## References
 
