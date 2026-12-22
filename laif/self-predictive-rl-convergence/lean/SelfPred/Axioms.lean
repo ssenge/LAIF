@@ -1,6 +1,7 @@
 import SelfPred.Limit
 import SelfPred.Turn
 import SelfPred.Interlace
+import SelfPred.Inertia
 
 #print axioms SelfPred.Qm_transpose
 #print axioms SelfPred.Gm_transpose
@@ -38,3 +39,14 @@ import SelfPred.Interlace
 #print axioms SelfPred.exT_eig
 #print axioms SelfPred.exQ_eig
 #print axioms SelfPred.f_le_of_signs_content
+#print axioms SelfPred.eigenvalues₀_dist_le
+#print axioms SelfPred.tendsto_eigenvalues₀
+#print axioms SelfPred.tendsto_eigenvalues
+#print axioms SelfPred.limit_signs
+#print axioms SelfPred.limit_counts
+#print axioms SelfPred.attains_F
+#print axioms SelfPred.diagonal_sortedEig_signs
+#print axioms SelfPred.local_max
+#print axioms SelfPred.local_max_hyps
+#print axioms SelfPred.local_max_not_global
+#print axioms SelfPred.limit_hyps
