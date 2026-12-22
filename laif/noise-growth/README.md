@@ -6,8 +6,8 @@
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem 1 | Stage-structured population with primitive mean projection matrix $\bar B$ and projection matrices $B_t = \bar B \circ e^{sZ_t}$ (entrywise), with bounded noise $Z_t$ that is independent and identically distributed in time and has $\mathbb E Z_t = 0$ on the log scale. The stochastic growth rate $\gamma(s)$ satisfies $\gamma(s) \ge \log \rho(\bar B)$ for every $s$. Either the noise is the same on every positive entry of $\bar B$, and then $\gamma(s) = \log \rho(\bar B)$ for all $s$, or $\gamma(s) > \log \rho(\bar B)$ for every $s \ne 0$. For $\lvert s\rvert \le 1$, $\gamma(s) = \log\rho(\bar B) + \tfrac{s^2}{2}\,\mathbb E[\mathrm{Var}_w Z] + O(\lvert s\rvert^3)$ | Claim (written proof below); Lean for the variance identity; numerical checks. The second-order term is that of [1, (15)]; part 1 also follows from the convexity in [4] |
-| Corollary 2 | Stochastic LPA (larva, pupa, adult) model of [1] with bounded log-mean-zero noise $s\xi^l, s\xi^p, s\xi^a$ that is independent and identically distributed in time: the growth rate when rare vanishes at exactly one birth rate $b_c(s)$. Unless the three terms are almost surely equal, $b_c(s) < b_0 = \mu_a/(1 - \mu_l)$ for every $s \ne 0$, and $b_c(s)/b_0 = 1 - \frac{s^2}{2(1 + 2\mu_a)}\big(\mu_a\mathbb E(\xi^l - \xi^p)^2 + \mathbb E(\xi^l - \xi^a)^2 + \mathbb E(\xi^p - \xi^a)^2\big) + O(\lvert s\rvert^3)$. Under the hypotheses of [1, Theorem 5.2], $b_c(s)$ is the critical birth rate for persistence; this is the case of noise independent in time of a conjecture of [1] | Claim (written proof below); simulations of $b_c(s)$ for four noise types |
+| Theorem 1 | Stage-structured population with primitive mean projection matrix $\bar B$ and projection matrices $B_t = \bar B \circ e^{sZ_t}$ (entrywise), with bounded noise $Z_t$ that is independent and identically distributed in time and has $\mathbb E Z_t = 0$ on the log scale. The stochastic growth rate $\gamma(s)$ satisfies $\gamma(s) \ge \log \rho(\bar B)$ for every $s$. Either the noise is the same on every positive entry of $\bar B$, and then $\gamma(s) = \log \rho(\bar B)$ for all $s$, or $\gamma(s) > \log \rho(\bar B)$ for every $s \ne 0$. For $\lvert s\rvert \le 1$, $\gamma(s) = \log\rho(\bar B) + \tfrac{s^2}{2}\,\mathbb E[\mathrm{Var}_w Z] + O(\lvert s\rvert^3)$ | Lean (all three parts); written proof below; numerical checks. The second-order term is that of [1, (15)]; part 1 also follows from the convexity in [4] |
+| Corollary 2 | Stochastic LPA (larva, pupa, adult) model of [1] with bounded log-mean-zero noise $s\xi^l, s\xi^p, s\xi^a$ that is independent and identically distributed in time: the growth rate when rare vanishes at exactly one birth rate $b_c(s)$. Unless the three terms are almost surely equal, $b_c(s) < b_0 = \mu_a/(1 - \mu_l)$ for every $s \ne 0$, and $b_c(s)/b_0 = 1 - \frac{s^2}{2(1 + 2\mu_a)}\big(\mu_a\mathbb E(\xi^l - \xi^p)^2 + \mathbb E(\xi^l - \xi^a)^2 + \mathbb E(\xi^p - \xi^a)^2\big) + O(\lvert s\rvert^3)$. Under the hypotheses of [1, Theorem 5.2], $b_c(s)$ is the critical birth rate for persistence; this is the case of noise independent in time of a conjecture of [1] | Lean: growth when rare is positive for all birth rates above some $b_1 < b_0$ unless the terms are equal, and zero at $b_0$ if they are. Claim (written proof below): uniqueness of $b_c(s)$, its expansion, and persistence. Simulations of $b_c(s)$ for four noise types |
 
 ## Setting
 
@@ -79,18 +79,26 @@ condition beyond imperfect correlation.
 
 ## Lean
 
-`lean/NoiseGrowth/Basic.lean`, Lean 4 with Mathlib:
+`lean/NoiseGrowth/`, Lean 4 with Mathlib:
 
-- `lt_of_convex_of_quadratic`: a convex function on $\mathbb R$ with $\varphi(s) \ge \varphi(0) + cs^2$ for
-  $|s| \le \delta$ satisfies $\varphi(s) > \varphi(0)$ for every $s \ne 0$ (a second route to part 3, by convexity);
-- `weighted_variance_eq`, `weighted_variance_nonneg_and_eq_zero`: with weights summing to one,
-  $\sum w z^2 - (\sum w z)^2 = \sum w (z - m)^2 \ge 0$, and it vanishes only if $z$ is constant on the entries of
-  positive weight;
-- non-vacuity: `lt_of_convex_of_quadratic_nonvacuous` ($\varphi(s) = s^2$) and `weighted_variance_pos_example`.
+- `Defs.lean`: the noisy projection matrices, the population vector, the noise hypotheses (`IsNoise`) and the average
+  growth $\frac1t\mathbb E\log\sum_i x_{t,i}$ (`growthAvg`).
+- `Step.lean`, `Cone.lean`, `Contraction.lean`, `Expansion.lean`: the expected gain of one step, the one-step identity and the lower
+  bound on the state, the contraction towards the stationary weights, and the existence of the limit.
+- `Main.lean`: `growth_main` (the limit $\gamma(s)$ exists, $\gamma(s) \ge \log\lambda$, equality for noise that is the same on
+  all positive entries, strict inequality for every $s \ne 0$ otherwise) and `growth_second_order` (the expansion in part 2). Together these are
+  Theorem 1. The matrix enters with a positive eigenvalue $\lambda$ and positive eigenvectors.
+- `LPA.lean`: `lpa_critical_lt` (unless the three noise terms are almost surely equal, the growth rate when rare is positive for all birth rates
+  above some $b_1 < \mu_a/(1 - \mu_l)$) and `lpa_common_noise` (with one common noise term it is zero at $\mu_a/(1 - \mu_l)$).
+- `Basic.lean`: a second route to part 3 by convexity (`lt_of_convex_of_quadratic`) and the variance identity (`weighted_variance_eq`,
+  `weighted_variance_nonneg_and_eq_zero`).
+- Non-vacuity: the `_nonvacuous` theorems apply the main theorems to independent fair coins, among them the LPA matrix with
+  $\mu_l = \mu_a = 1/2$.
 
 `axioms.txt`: only `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: the one-step identity, the bounds on the state, the limit $\gamma$, the second-order formula, and Corollary 2.
+Not formalized: in Corollary 2, that the zero $b_c(s)$ is unique, its expansion in $s$, and the link to persistence through [1, Theorem 5.2]; the
+example of noise that is correlated in time. In `growth_second_order` the constant may depend on the noise distribution.
 
 ## Scripts
 
