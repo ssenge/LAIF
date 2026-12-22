@@ -1,3 +1,4 @@
+import SelfPred.Lojasiewicz
 import SelfPred.Generic2
 import SelfPred.Generic
 import SelfPred.GlobalMax
@@ -85,3 +86,19 @@ import SelfPred.Inertia
 #print axioms SelfPred.cor4_wrong_content
 #print axioms SelfPred.wrong_sign_needs_rank
 #print axioms SelfPred.invariant_start_content
+#print axioms SelfPred.linearODEGlobal
+#print axioms SelfPred.gradient_flow_tendsto
+#print axioms SelfPred.gradient_gAmb
+#print axioms SelfPred.analytic_gAmb
+#print axioms SelfPred.lojasiewicz_limit_of_flow
+#print axioms SelfPred.limit_of_flow'
+#print axioms SelfPred.limit_signs'
+#print axioms SelfPred.limit_counts'
+#print axioms SelfPred.ae_limit_form_i'
+#print axioms SelfPred.cor4_ae_iff'
+#print axioms SelfPred.cor4_psd'
+#print axioms SelfPred.cor4_wrong_sign'
+#print axioms SelfPred.loj_content
+#print axioms SelfPred.loj_limit_content
+#print axioms SelfPred.gradientInequality_const
+#print axioms SelfPred.gradientInequality_dim_zero
