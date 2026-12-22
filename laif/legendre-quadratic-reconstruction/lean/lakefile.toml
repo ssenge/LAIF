@@ -179,3 +179,18 @@ name = "U08M3Axioms"
 
 [[lean_lib]]
 name = "U08M3_Main"
+
+[[lean_lib]]
+name = "U08W2Axioms"
+
+[[lean_lib]]
+name = "U08W2_Arith"
+
+[[lean_lib]]
+name = "U08W2_Main"
+
+[[lean_lib]]
+name = "U08W2_Model"
+
+[[lean_lib]]
+name = "U08W2_Ts"
