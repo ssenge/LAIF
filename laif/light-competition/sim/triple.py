@@ -18,7 +18,7 @@ assert np.all(m > 0) and np.max(abs(lam(u, u, m) - 1)) < 1e-12
 S = total(0.4, np.array(u), m, 0)
 print(f"singular top species x* = {xs:.8f}, masses {m.round(5)}, s_xx + s_yy = {S:+.5f}")
 assert S > 0
-for eps in tau*np.array([0.1, 0.05, 0.02, 0.01]):
+for eps in tau*np.array([0.3, 0.1, 0.05, 0.02, 0.01]):
     uu = [xs + eps, xs - eps] + U[1:]
     sol = fsolve(lambda mm: lam(uu, uu, mm) - 1, [m[0]/2, m[0]/2, m[1], m[2]], xtol=1e-14)
     N = sol*np.exp(np.array(uu)); Sm = lambda N: N*lam(uu, uu, N*np.exp(-np.array(uu)))

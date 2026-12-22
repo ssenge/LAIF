@@ -1,6 +1,6 @@
 # Competition for light with variable individual growth: finitely many coexisting species
 
-1 December 2026
+1 December 2026, updated 22 December 2026
 
 ## Setting
 
@@ -17,8 +17,9 @@ Without growth variation ($\omega \equiv 1$, the strict height hierarchy) the mo
 number of coexisting species, and in the limit of a rich species pool a continuum of them. In [1] the growth factor
 carries a parameter $\theta$, with variation vanishing as $\theta \to \infty$. Two conjectures are stated there,
 with simulations in support. First, the infinite diversity of the strict hierarchy is structurally unstable under
-any $\theta < \infty$. Second, small variation still supports large numbers of coexisting species. Theorems 1 to 3
-prove both. For two species, [1] states that with growth variation no two strategies can coexist unless they are
+any $\theta < \infty$. Second, small variation still supports large numbers of coexisting species. Theorem 1
+proves the first for growth factors with analytic log-density and analytic trade-offs, and Theorem 3 the second for growth laws
+without atoms that concentrate at one, in the annual model. For two species, [1] states that with growth variation no two strategies can coexist unless they are
 dissimilar by a finite amount, since an evolutionarily stable strategy emerges, and that the regions of
 coexistence in its invasion plots never touch the diagonal. Theorem 4 shows that pairs of arbitrarily similar
 species coexist near that strategy, one on each side of it, for every amount of lognormal variation in the model
@@ -36,10 +37,11 @@ uniform bound, the two-species statement of [1] hints at a possible gap.
 | Lemma 1 | Per-capita growth $\lambda(u) = F\,K(u)\,J(u)$ with $J(u) = \mathbb E\big[\omega^\gamma \min\{1/B(e^{u}\omega^\delta),\,T^\gamma\}\big]$, where $B(\rho)$ is the crown coefficient of all plants taller than rank $\rho$ | Claim, checked against an individual-based simulation |
 | Theorem 1 | If $\log\omega$ has a density that extends analytically to a strip (lognormal, or gamma of any shape $\theta$) and $K$ is real-analytic with $K \to 0$ at the tall end of the trade-off, then every equilibrium has finitely many species in every compact trait range | Claim; Lean for the analytic core |
 | Theorem 2 | Lognormal growth factor, $\log\omega \sim N(0,\sigma^2)$, and power trade-off $k = c\,r^{-1/a}$: every equilibrium, stable or not and from any species pool in a fixed trait range, has at most $\dfrac{e^2R^2}{2\delta^2\sigma^2} + \dfrac{eR}{a} + 1.1$ species, where $R$ is given below | Claim; Lean for the arithmetic step |
-| Theorem 3 | For every $n$ there is $\sigma_n > 0$ such that for $\sigma < \sigma_n$ some $n$ species coexist at a locally stable equilibrium, within any trait range that admits $n$ species under the strict hierarchy | Claim |
+| Theorem 3 | Annual model, growth factors $\omega_\nu$ without atoms, $\omega_\nu \to 1$ in probability and $\mathbb E[\omega_\nu^\gamma] \to 1$ (lognormal with $\sigma \to 0$, gamma of mean one with shape $\to \infty$): $n$ species with a positive equilibrium under the strict hierarchy, whose tallest species closes the canopy within the season, coexist at a locally stable equilibrium for all large $\nu$. For continuous strictly decreasing $K$ such sets exist for every $n$, in every trait interval around a trait with $FKT^\gamma = 1$ | Claim; Lean for the diagonal entries of the Jacobian |
 | Theorem 4 | Lognormal growth factor, any $C^3$ trade-off: at every singular strategy $x^*$ of a monomorphic resident with a closed canopy, $s_{xx} + s_{yy} = \frac{2}{\delta^2\sigma^2}D(M) > 0$, where $D$ depends only on the canopy load $M$. Hence for every small $\varepsilon > 0$ the species $x^* \pm \varepsilon$ invade each other and coexist at a positive equilibrium. For the power trade-off a singular strategy exists for every $\sigma > 0$ | Claim; Lean for $G > 0$ (the sign of $D$) given the properties of the normal law; numerical for gamma growth factors |
-| Theorem 5 | Communities of any size, lognormal growth factor: at every singular point of a species $k$ in an equilibrium community (canopy closed, linearized equilibrium conditions invertible), $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other, and the community with species $k$ replaced by them has a positive equilibrium, for every small $\varepsilon > 0$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim, assuming classical theorems on total positivity [5]; numerical checks of every sign step; Lean for the mutual-invasion and intermediate value steps given the expansion and the equilibrium family; stability of the split community is numerical |
-| Theorem 6 | Forest model of [1] with the growth factor added (patches reset by disturbance, one cohort per patch as in [1], seed set proportional to crown area while in the canopy, survival factors common to all species) with periodic or random disturbance, $\mathbb E[\tau^{\gamma+1}] < \infty$: per-capita growth is $F\,K(u)\int q(s - u)\,\Phi(B(e^s))\,ds$ with a nonincreasing bounded light response $\Phi$. Theorem 1, the bound of Theorem 2 (with $T^\gamma$ replaced by $\Phi(0)$) and Theorem 5 with its coexistence part hold for every such $\Phi$, under the hypotheses of Theorem 5 and a canopy that closes before disturbance | Claim; numerical checks for periodic and exponential disturbance |
+| Theorem 5 | Communities of any size, lognormal growth factor, $C^2$ trade-off: at every singular point of a species $k$ in an equilibrium community with closed canopy, $s_{xx} + s_{yy} > 0$. Hence at every singular point the types $x_k \pm \varepsilon$ invade each other, and the community with species $k$ replaced by them has a positive equilibrium, for every small $\varepsilon > 0$. In one example under the power trade-off, a three-species community splits this way into four species at a stable equilibrium | Claim; numerical checks of every sign step; Lean for the mutual-invasion and intermediate value steps given an expansion with cubic remainder and the equilibrium family; stability of the split community is numerical |
+| Theorem 6 | Forest model of [1] with the growth factor added (patches reset by disturbance, one cohort per patch as in [1], no tree deaths between disturbances except by leaving the canopy, seed set proportional to crown area while in the canopy, seed and juvenile survival common to all species), $\mathbb E[\tau^{\gamma+1}] < \infty$: per-capita growth is $F\,K(u)\int q(s - u)\,\Phi(B(e^s))\,ds$ with a nonincreasing bounded light response $\Phi$. Theorem 1 and the bound of Theorem 2 (with $T^\gamma$ replaced by $\Phi(0)$) hold for every such $\Phi$. Theorems 5 and 7 hold for periodic and for exponentially distributed disturbance, with a canopy that closes before the disturbance | Claim; numerical checks for periodic and exponential disturbance |
+| Theorem 7 | Lognormal growth factor: a given finite set of traits has at most one vector of positive densities at which the community is an equilibrium with closed canopy, and the linearized equilibrium conditions are invertible there | Claim; $\det A > 0$ in 35 random communities of up to five species |
 
 Together: for every amount of growth variation the number of coexisting species is finite and bounded uniformly over
 species pools in a fixed trait range, and the bound grows without limit as the variation vanishes. Finitely many does
@@ -74,15 +76,22 @@ does not depend on the equilibrium, and depends on the pool only through its low
 
 ### Theorem 3
 
-Under the strict hierarchy, $n$ species that satisfy the sequential invasion conditions of [1] have a positive
-equilibrium. Taller species do not feel shorter ones, so the Jacobian of the annual map is triangular. Its
-diagonal entries are $x/((1+x)\log(1+x)) \in (0,1)$ for $j \ge 2$, where $x = N_jk_j/A_{j-1}$ and $A_{j-1}$ is the
-crown coefficient of the taller species, and $1/(1+\log y) \in (0,1)$ for the tallest species, where
-$y = N_1k_1T^\gamma > 1$. The equilibrium is therefore hyperbolic and stable. As $\sigma \to 0$, the annual map converges
-in $C^1$ near this equilibrium: ranking by $\omega$ within a species reproduces the split-cohort logarithm of the
-strict hierarchy, and rank overlap between species decays like $e^{-d^2/(4\delta^2\sigma^2)}$ in the trait gap $d$.
-A hyperbolic stable fixed point persists under $C^1$-small perturbations. With small enough steps in $k$, the
-invasion conditions admit arbitrarily many species in a bounded trait range.
+Let $A_j$ be the crown coefficient of the $j$ tallest species. Under the strict hierarchy the Jacobian of the annual map is
+triangular, since taller species do not feel shorter ones. Its diagonal entries are $z/((1+z)\log(1+z)) \in (0,1)$ for
+$j \ge 2$, where $z = N_jk_j/A_{j-1}$, and $1/(1+\log y) \in (0,1)$ for the tallest species, where $y = N_1k_1T^\gamma > 1$.
+The equilibrium is therefore hyperbolic and stable, and it persists under $C^1$-small perturbations.
+
+The assumptions give $\mathbb E|\omega_\nu^\gamma - 1| \to 0$. The crown mass above a plant of species $j$ with factor
+$\omega$ then converges in $L^1$ to $A_{j-1} + m_j(1 - U)$, where $m_j = N_jk_j$: taller species contribute their full
+crown mass and shorter species nothing, because the ranks of different species overlap with vanishing probability, and within
+the species the share of plants with a larger factor is $1 - U$ with $U$ uniform on $[0,1]$, because the law has no atoms. The
+crown mass is linear in the densities, and the light response is bounded and Lipschitz with a single kink, which the limit
+meets with small probability. So the annual map and its first derivatives converge uniformly near the equilibrium to those
+of the strict hierarchy.
+
+Existence: start with a trait just below the one with $FKT^\gamma = 1$, and choose the next traits with
+$FK(x_j) = (1 + \eta)A_{j-1}$. For small $\eta$ all $n$ traits lie in the given interval, and each step has exactly one
+positive density.
 
 ### Theorem 4
 
@@ -148,17 +157,17 @@ changes.
    $f'(x_k) < 0$ and $s_{xx} + s_{yy} > 0$.
 
 For one species this recovers the sign of Theorem 4 by a different route. The pair $x_k \pm \varepsilon$ then invades
-each other with growth rates $\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3)$, as in Theorem 4.
+each other with growth rates $\varepsilon^2(s_{xx} + s_{yy}) + o(\varepsilon^2)$.
 
 Coexistence of the split community. Replace species $k$ by types $a$ at $x_k - \varepsilon$ and $b$ at
 $x_k + \varepsilon$ with crown masses $pM$ and $(1 - p)M$, $p \in [0, 1]$, and keep the other residents. Consider the
 $n$ equations "every other resident has growth one" and $p\log\lambda_a + (1 - p)\log\lambda_b = 0$, in the unknowns
 $M$ and the other masses. At $\varepsilon = 0$ they do not depend on $p$ and are the equilibrium conditions of the
-original community, whose linearization is invertible. The implicit function theorem, applied uniformly on the compact
+original community, whose linearization is invertible by Theorem 7. The implicit function theorem, applied uniformly on the compact
 interval $p \in [0, 1]$, gives $\varepsilon_0 > 0$ and a solution continuous in $p$ for all $0 < \varepsilon < \varepsilon_0$.
 Let $\Delta(p) = \log\lambda_a - \log\lambda_b$ along it. At $p = 0$ the solution is the original community with species
 $k$ moved to $x_k + \varepsilon$, so $\Delta(0)$ is the invasion growth of $x_k - \varepsilon$ into it, which is
-$\varepsilon^2(s_{xx} + s_{yy}) + O(\varepsilon^3) > 0$. Likewise $\Delta(1) < 0$. The intermediate value theorem gives
+$\varepsilon^2(s_{xx} + s_{yy}) + o(\varepsilon^2) > 0$. Likewise $\Delta(1) < 0$. The intermediate value theorem gives
 $p^* \in (0, 1)$ with $\Delta(p^*) = 0$. There both types have growth one, and all $n + 1$ masses are positive.
 
 Numerically, the value is positive in each of 269 random communities (2 to 6 species,
@@ -166,14 +175,15 @@ $\sigma \in \{0.1, 0.2, 0.4, 0.8\}$, trade-off fitted to the community), and the
 all 233 of them whose linear system is well conditioned. The value is tiny when the light environment of species
 $k$ is set almost entirely by the others. Under $k = e^{-u}$ with $\sigma = 0.4$ and $F = 4$, the tallest species of
 the community $\{x, 0.2, -1.0\}$ is singular at $x^* = 1.27083$, where $s_{xx} + s_{yy} = 0.913$. Splitting it into
-$x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.1$ down to $0.01$. So at every singular point of a community with lognormal
+$x^* \pm \varepsilon$ gives four species at a stable equilibrium for $\varepsilon/\tau = 0.3$ down to $0.01$. So at every singular point of a community with lognormal
 growth, two arbitrarily similar types invade each other, and in this example the split gives a stable community of
 four species.
 
 ### Theorem 6
 
 In the forest model of [1], disturbance kills all trees of a patch and the surviving seeds and juveniles germinate
-together. As in [1], seeds arriving before the canopy first closes are ignored, so each patch holds one cohort. Heights keep their order, a plant of rank $\rho$ is in the canopy until
+together. As in [1], each patch holds one cohort. We assume that no tree dies between disturbances except by leaving the
+canopy: with age-dependent mortality $S(t)$ the crown area above a rank would be $S(t)t^\gamma B$. Heights keep their order, a plant of rank $\rho$ is in the canopy until
 $B(\rho)\,t^\gamma$ reaches one, and while in the canopy it sets seed at a rate proportional to its crown area
 $k(\omega t)^\gamma$. If the patch is disturbed at age $\tau$, the plant sets
 $f k\omega^\gamma \min\{\tau, B(\rho)^{-1/\gamma}\}^{\gamma + 1}/(\gamma + 1)$ seeds. Averaging over the patch lifetime,
@@ -196,9 +206,23 @@ The proofs above use only these properties of the light response:
   differentiable. In step 2 the weight $\Phi'(B) \le 0$ again cannot add sign changes. Equality of all counts forces
   $h$ to be nonzero on every sign interval of $B'$, so step 3 is unchanged.
 
-Hence, with lognormal growth variation under periodic or random disturbance, every singular point of an
-equilibrium community whose canopy closes before disturbance and whose linearized equilibrium conditions are
-invertible admits pairs of arbitrarily similar types that invade each other and coexist.
+The twice differentiable growth rates and $\Phi' < 0$ beyond the closing point hold for periodic disturbance and for
+exponentially distributed $\tau$. Hence, with lognormal growth variation under these disturbances, every singular point of an
+equilibrium community whose canopy closes before the disturbance admits pairs of arbitrarily similar types that invade each
+other and have a joint equilibrium with the other species.
+
+### Theorem 7
+
+Let $m \ne \tilde m$ be two vectors of crown masses for the same traits $x_1 < \dots < x_n$, both at equilibrium, with
+profiles $B$, $\tilde B$ and light environments $\Phi(B)$, $\Phi(\tilde B)$. Every species has growth one in both, so
+$w = \Phi(B) - \Phi(\tilde B)$ satisfies $\int q(s - x_i)\,w(s)\,ds = 0$ for $i = 1, \dots, n$. The difference
+$B - \tilde B = \sum_i (m_i - \tilde m_i)\,G(\cdot - x_i)$ has derivative $-\sum_i (m_i - \tilde m_i)\,q(\cdot - x_i)$, which for a
+Gaussian $q$ is a positive function times a sum of $n$ exponentials and has at most $n - 1$ sign changes. Hence
+$B - \tilde B$, and $w$ because $\Phi$ is nonincreasing, have at most $n - 1$ sign changes. The integral
+$\int q(s - y)\,w(s)\,ds$ is a positive function of $y$ times a Laplace transform, so it has at most $n - 1$ zeros unless
+$w = 0$. It has $n$ zeros, so $w = 0$, and where the canopy is closed $\Phi$ is strictly decreasing, which gives
+$B = \tilde B$ there and $m = \tilde m$. The same argument with $w = \Phi'(B)\sum_i d_i\,G(\cdot - x_i)$ shows that
+$A_{ij} = -\int q(s - x_i)\,\Phi'(B(s))\,G(s - x_j)\,ds$ is invertible.
 
 ## Scripts
 
@@ -233,6 +257,12 @@ age-structured forest dynamics is not checked).
 (relative difference below $2 \cdot 10^{-3}$), $G > 0$ on a grid in $[-8, 100]$ at 60 digits, and the convexity
 certificate on $[-1, 0]$.
 
+`sim/check_invertible.py` (asserts, 30-digit arithmetic): $\det A > 0$ in 35 random communities of one to five species, and
+$f'(x_k) < 0$ for each of their 114 species.
+
+`sim/figure_data.py` (asserts): the closed form of Theorem 4 against finite differences ($1.47877$ against $1.47870$), equal
+masses from 59 random starts for a three-species community, and the region of mutual invasion near the singular trait. It writes its data to the folder given as argument.
+
 ## Lean
 
 `lean/LightCompetition/Finite.lean`, Lean 4 with Mathlib:
@@ -263,7 +293,7 @@ certificate on $[-1, 0]$.
 Not formalized: Lemma 1, the analyticity of $J$, Jensen's formula and the growth estimate in Theorem 2, and the
 perturbation argument of Theorem 3, the reduction of $s_{xx} + s_{yy}$ to $G$, the properties of the normal law used in
 Theorem 4 (convexity of the hazard, the tail limits), the Taylor expansion and the implicit function theorem
-that give the hypotheses of `split_coexists`, the total positivity argument of Theorem 5, and Theorem 6.
+that give the hypotheses of `split_coexists`, the sign-change argument of Theorem 5, and Theorems 6 and 7.
 
 ## Related work
 
@@ -291,4 +321,4 @@ growth and branching of the evolutionary tree. Evolutionary Ecology, 1998.
 
 ## Use of AI
 
-The proofs, scripts and Lean files were developed with Claude Opus 5.5.
+The proofs, scripts and Lean files were developed with Claude Opus 5.5 and Claude Opus 5.6.
