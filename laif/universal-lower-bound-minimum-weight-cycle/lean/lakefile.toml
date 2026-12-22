@@ -8,4 +8,10 @@ rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
 
 [[lean_lib]]
 name = "CycleGadget"
-roots = ["CycleGadget"]
+roots = ["CycleGadget", "CongestTools", "LocalGather", "MWCUniversal", "MWCShortcutQuality"]
+
+[[lean_lib]]
+name = "Cslib"
+
+[[lean_lib]]
+name = "Axioms"

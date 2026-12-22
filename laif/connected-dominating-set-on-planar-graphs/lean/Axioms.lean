@@ -4,6 +4,16 @@ import LocalGather
 import CdsLocal
 import CdsCompose
 import CdsRatio
+import CongestTools
+import CongestCode
+import CdsCongest
+import CdsTables
+import CdsTabRec
+import CdsBcastCore
+import CdsBcastMsg
+import CdsBcast
+import CdsBcastFull
+import CdsTheorem5
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -96,3 +106,141 @@ import CdsRatio
 #print axioms CdsRatio.gammaT_le_gammaC
 #print axioms CdsRatio.cds_corollary4
 #print axioms CdsRatio.cds_corollary3_gammaC
+#print axioms CongestTools.seq_run_pre
+#print axioms CongestTools.seq_run
+#print axioms CongestTools.seq_out
+#print axioms CongestTools.seq_broadcast
+#print axioms CongestTools.pad_run
+#print axioms CongestTools.pad_broadcast
+#print axioms CongestTools.join_piece
+#print axioms CongestTools.split_step
+#print axioms CongestTools.inv_zero
+#print axioms CongestTools.inv_succ
+#print axioms CongestTools.inv_block
+#print axioms CongestTools.inv_all
+#print axioms CongestTools.split_run
+#print axioms CongestTools.split_out
+#print axioms CongestTools.split_broadcast
+#print axioms CongestCode.dec_enc
+#print axioms CongestCode.nbits_le
+#print axioms CongestCode.piece_join
+#print axioms CongestCode.TAlg.toBits_run
+#print axioms CongestCode.TAlg.toBits_broadcast
+#print axioms CongestCode.carry_run
+#print axioms CongestCode.carry_broadcast
+#print axioms CongestCode.keep_run
+#print axioms CongestCode.keep_broadcast
+#print axioms CdsCongest.crossing_swap
+#print axioms CdsCongest.cost_swap
+#print axioms CdsCongest.tri_swap
+#print axioms CdsCongest.key5_swap
+#print axioms CdsCongest.lex_fst_le
+#print axioms CdsCongest.lex_fst_le'
+#print axioms CdsCongest.cost_le_of_key5_le
+#print axioms CdsCongest.crossing_hv
+#print axioms CdsCongest.mem_realSet_of_crossing
+#print axioms CdsCongest.crossing_of_mem_realSet
+#print axioms CdsCongest.mem_realSet_of_eq
+#print axioms CdsCongest.minCost_le_cost
+#print axioms CdsCongest.keyOf_eq_of_sym2
+#print axioms CdsCongest.keyV_le_tri
+#print axioms CdsCongest.minCost_mem
+#print axioms CdsCongest.cost_eq_of_isReal
+#print axioms CdsCongest.tri_eq_of_isReal
+#print axioms CdsCongest.keyV_inj
+#print axioms CdsCongest.cwalk_proj
+#print axioms CdsCongest.realK_spec
+#print axioms CdsCongest.realK_comm
+#print axioms CdsCongest.orientK_spec
+#print axioms CdsCongest.cwalk_lift
+#print axioms CdsCongest.key5_lt_of_tri_lt
+#print axioms CdsCongest.split_cycle
+#print axioms CdsCongest.delC_iff
+#print axioms CdsCongest.rpK_isRealizing
+#print axioms CdsCongest.key5_eq_ends
+#print axioms CdsCongest.sC_eq_connSet
+#print axioms CdsTables.flip_flip
+#print axioms CdsTables.valid_of_step
+#print axioms CdsTables.step_crossing
+#print axioms CdsTables.step_rev
+#print axioms CdsTables.sw_append
+#print axioms CdsTables.cedges_append
+#print axioms CdsTables.sw_split
+#print axioms CdsTables.sw_last
+#print axioms CdsTables.valid_of_sw
+#print axioms CdsTables.sw_rev
+#print axioms CdsTables.cwalk_of_sw
+#print axioms CdsTables.sw_of_cwalk
+#print axioms CdsTables.delS_iff_delC
+#print axioms CdsTables.pot_le
+#print axioms CdsTables.length_le_aux
+#print axioms CdsTables.length_le_of_sw
+#print axioms CdsTabRec.bot_lt_key
+#print axioms CdsTabRec.key_lt_key
+#print axioms CdsTabRec.bot_lt_top
+#print axioms CdsTabRec.tab_lt_iff
+#print axioms CdsTabRec.tab_lt_key_iff
+#print axioms CdsTabRec.tab_lt_top_iff
+#print axioms CdsTabRec.length_le_of_sw_C
+#print axioms CdsTabRec.delF_iff_delC
+#print axioms CdsTabRec.walk_of_sw
+#print axioms CdsTabRec.reach_of_tab_lt_top
+#print axioms CdsTabRec.cedges_length_le
+#print axioms CdsTabRec.tab_eq_top_of_lt
+#print axioms CdsBcastCore.tab_succ
+#print axioms CdsBcastCore.tab_zero
+#print axioms CdsBcastCore.step_congr
+#print axioms CdsBcastCore.steps_congr
+#print axioms CdsBcastCore.stepVal_congr
+#print axioms CdsBcastCore.body_congr
+#print axioms CdsBcastCore.body_top
+#print axioms CdsBcastCore.ite_rank
+#print axioms CdsBcastCore.key5_eq_keyD
+#print axioms CdsBcastCore.cost_le
+#print axioms CdsBcastCore.tab_val
+#print axioms CdsBcastMsg.valOf_codeOf
+#print axioms CdsBcastMsg.code_exists
+#print axioms CdsBcastMsg.mem_encT
+#print axioms CdsBcastMsg.exists_encT
+#print axioms CdsBcastMsg.decT_encT
+#print axioms CdsBcastMsg.rkT_encT
+#print axioms CdsBcast.infoOf_infoMsg
+#print axioms CdsBcast.ents_tabMsg
+#print axioms CdsBcast.alg_broadcast
+#print axioms CdsBcast.mem_Tg
+#print axioms CdsBcast.cvOf_eq
+#print axioms CdsBcast.agree_of_known
+#print axioms CdsBcast.send_one
+#print axioms CdsBcast.send_tab
+#print axioms CdsBcast.step_mid
+#print axioms CdsBcast.send_ctab
+#print axioms CdsBcast.step_I2
+#print axioms CdsBcast.step_I3
+#print axioms CdsBcast.run_one
+#print axioms CdsBcast.step_one
+#print axioms CdsBcast.known_two
+#print axioms CdsBcast.exists_of_body_ne_top
+#print axioms CdsBcast.rt_lt_top
+#print axioms CdsBcast.rt_code
+#print axioms CdsBcast.recvRk_spec
+#print axioms CdsBcast.inv_step
+#print axioms CdsBcast.inv_zero
+#print axioms CdsBcast.inv_all
+#print axioms CdsBcast.fin_relay
+#print axioms CdsBcast.key5_local
+#print axioms CdsBcast.alg_out
+#print axioms CdsBcast.wreach_mono
+#print axioms CdsBcast.keys_card
+#print axioms CdsBcast.hKey_of
+#print axioms CdsBcastFull.le_bits₀
+#print axioms CdsBcastFull.le_bits₂
+#print axioms CdsBcastFull.le_bitsS
+#print axioms CdsBcastFull.full_broadcast
+#print axioms CdsBcastFull.full_out
+#print axioms CdsBcastFull.cds_bcast_total
+#print axioms CdsBcastFull.cds_bcast_dom
+#print axioms CdsBcastFull.card_slot
+#print axioms CdsTheorem5.cds_theorem5_twelve
+#print axioms CdsTheorem5.cds_theorem5_two
+#print axioms CdsTheorem5.bitsF_le
+#print axioms CdsTheorem5.cds_theorem5_nonvacuous
