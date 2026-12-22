@@ -194,3 +194,39 @@ name = "U08W2_Model"
 
 [[lean_lib]]
 name = "U08W2_Ts"
+
+[[lean_lib]]
+name = "U08W1Axioms"
+
+[[lean_lib]]
+name = "U08W1_Content"
+
+[[lean_lib]]
+name = "U08W1_Hyp"
+
+[[lean_lib]]
+name = "U08W1_Linear"
+
+[[lean_lib]]
+name = "U08W1_Main"
+
+[[lean_lib]]
+name = "U08W1_Povm"
+
+[[lean_lib]]
+name = "U08W1_QModel"
+
+[[lean_lib]]
+name = "U08W1_Unitary"
+
+[[lean_lib]]
+name = "U08V2Axioms"
+
+[[lean_lib]]
+name = "U08V2_Arith"
+
+[[lean_lib]]
+name = "U08V2_Compile"
+
+[[lean_lib]]
+name = "U08V2_Main"
