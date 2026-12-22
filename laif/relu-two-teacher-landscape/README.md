@@ -30,11 +30,11 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Idea of the proofs
 
-Write R = f* − f_W and let F(t) = E[R(x) 1{u·x > 0} x] for the unit vector u at angle t in the teacher plane. The gradient flow is w_i' = F(t_i), where t_i is the angle of w_i. The derivative of F is q(t) u'(t)/π (for d = 2), with
+Take d = 2 and standard Gaussian input; the other cases differ by a constant factor. Write R = f* − f_W and let F(t) = E[R(x) 1{u·x > 0} x] for the unit vector u at angle t in the teacher plane. The gradient flow of a nonzero row is w_i' = F(t_i), where t_i is the angle of w_i. The derivative of F is q(t) u'(t)/π, with the sum over the nonzero rows in
 
 q(t) = |cos t| + |sin t| − Σ_i |w_i| |sin(t − t_i)|.
 
-On the circle of lines, q'' + q is a sum of point masses, positive at the two teacher lines and negative at the row lines. At a critical point F vanishes at each row, so the integral of q u' between two neighbouring rows is zero. This forces q to vanish there or to change sign at least twice, which needs a teacher line in between. Since there are only two teacher lines, few configurations remain, and projections onto sinusoids exclude them.
+On the circle of lines, q'' + q is a sum of point masses, with a positive contribution from each of the two teacher lines and a negative one from each row line. At a critical point F vanishes at each nonzero row. If two neighbouring rows are less than π apart and no row line lies between them, the integral of q u' between them is zero. This forces q to vanish there or to change sign at least twice, and the second case needs a teacher line in between. Neighbouring lines whose rows point to opposite sides give a similar equation with the vector e₁ + e₂ − Σ w_i in place of zero. Since there are only two teacher lines, few configurations remain, and projections onto sinusoids exclude them.
 
 If some row is zero there is a short argument. The condition at the zero row gives E[R f*] ≤ 0, the conditions at the other rows give E[R f_W] = 0, and together E R² ≤ 0.
 
@@ -42,7 +42,7 @@ For Theorem B the flow has finite length by the gradient inequality for analytic
 
 ## Script
 
-`sim/landscape.py` (numpy and scipy, fixed seeds, asserts): the closed form of the loss and of the gradient against numerical integration; roots of the gradient from 1200 random starts for m = 2 to 5, where every root with all rows nonzero is a global minimum or one of the three families above; the negative second derivatives for m = 2, 3, 5; and the flow out of the collapsed saddle for m = 2, 3, 5, 8, 16, which reaches a relative loss below 10⁻⁶ in all 20 runs with a loss that never increases.
+`sim/landscape.py` (numpy and scipy, fixed seeds, asserts): the closed form of the loss against numerical integration, and the closed form of the gradient against difference quotients of the loss; roots of the gradient from 1200 random starts for m = 2 to 5, where every root found (residual below 10⁻¹⁰, all rows longer than 10⁻³) is a global minimum or one of the three families above; the negative second derivatives for m = 2, 3, 5; and the flow out of the collapsed saddle for m = 2, 3, 5, 8, 16, which reaches a relative loss below 10⁻⁶ in all 20 runs with no increase of the relative loss above 10⁻⁹ between time steps.
 
 ## Scope and limits
 
