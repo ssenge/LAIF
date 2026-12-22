@@ -139,3 +139,102 @@ name = "U03M3_Math"
 
 [[lean_lib]]
 name = "U03M3_Reg"
+
+[[lean_lib]]
+name = "U03W1Axioms"
+
+[[lean_lib]]
+name = "U03W1_Inv"
+
+[[lean_lib]]
+name = "U03W1_Iter"
+
+[[lean_lib]]
+name = "U03W1_Main"
+
+[[lean_lib]]
+name = "U03W1_Nonvac"
+
+[[lean_lib]]
+name = "U03W1_Refl"
+
+[[lean_lib]]
+name = "U03W2Axioms"
+
+[[lean_lib]]
+name = "U03W2_Amp"
+
+[[lean_lib]]
+name = "U03W2_Main"
+
+[[lean_lib]]
+name = "U03W2_Nonvac"
+
+[[lean_lib]]
+name = "U03W2_Num"
+
+[[lean_lib]]
+name = "U03W3Axioms"
+
+[[lean_lib]]
+name = "U03W3P_A"
+
+[[lean_lib]]
+name = "U03W3P_B"
+
+[[lean_lib]]
+name = "U03W3P_C"
+
+[[lean_lib]]
+name = "U03W3P_D"
+
+[[lean_lib]]
+name = "U03W3P_E"
+
+[[lean_lib]]
+name = "U03W3P_F"
+
+[[lean_lib]]
+name = "U03W3_Block"
+
+[[lean_lib]]
+name = "U03W3_Cls"
+
+[[lean_lib]]
+name = "U03W3_Eval"
+
+[[lean_lib]]
+name = "U03W3_Group"
+
+[[lean_lib]]
+name = "U03W3_Main"
+
+[[lean_lib]]
+name = "U03W3_Nonvac"
+
+[[lean_lib]]
+name = "U03W3_Norm"
+
+[[lean_lib]]
+name = "U03W3_Prep"
+
+[[lean_lib]]
+name = "U03W3_Tail"
+
+[[lean_lib]]
+name = "U03W5Axioms"
+
+[[lean_lib]]
+name = "U03W5_Add"
+
+[[lean_lib]]
+name = "U03W5_Main"
+
+[[lean_lib]]
+name = "U03W5_Mul"
+
+[[lean_lib]]
+name = "U03W5_Red"
+
+[[lean_lib]]
+name = "U03W5_Slp"
