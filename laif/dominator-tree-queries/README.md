@@ -8,9 +8,9 @@ Query models. Matrix: a query (u, v) returns whether uv is an edge. Array: out-l
 
 | | Problem | Matrix, quantum | Array, quantum | Classical, matrix | Status |
 |---|---|---|---|---|---|
-| Thm 1 | Depth-first search, strongly connected components (known, see below) | O(n^{3/2}) | O(√(nm) log n) | Θ(n²) | Correctness and search counts in Lean; query count is a claim |
-| Thm 2 | Dominator tree | Θ(n^{3/2}) | O(√(nm) log n) | Θ(n²) | Correctness in Lean; lower bound in Lean, assuming DHHM Thm 23; query count is a claim |
-| Thm 3 | Bridges of a flow graph, strong bridges, strong articulation points | Θ(n^{3/2}) | O(√(nm) log n) | Θ(n²) | Reductions and gadgets in Lean; lower bounds assuming DHHM Thm 23 and classical connectivity; query count is a claim |
+| Thm 1 | Depth-first search, strongly connected components (known, see below) | O(n^{3/2}) | O(√(nm) log n) | Θ(n²) | Depth-first search: Lean, assuming quantum search. Components: correctness and search counts in Lean; query count is a claim |
+| Thm 2 | Dominator tree | Θ(n^{3/2}) | O(√(nm) log n) | Θ(n²) | Lean, assuming quantum search, minimum finding and DHHM Thm 23 |
+| Thm 3 | Bridges of a flow graph, strong bridges, strong articulation points | Θ(n^{3/2}) | O(√(nm) log n) | Θ(n²) | Lean for the bridges of a flow graph, assuming quantum search and minimum finding, and for all lower bounds, assuming DHHM Thm 23 and classical connectivity; the query count for strong bridges and strong articulation points is a claim |
 
 The lower bounds are unconditional. Upper and lower bounds match in the matrix model. The explicit algorithm below has an extra log n, and the log-free bound comes from Section 2's remark. In the array model a random scan order should give O(√(nm log n)) through Beigi and Taghavi's Theorem 4(ii); In the array model a matching lower bound is open: DHHM's Ω(√(nm)) for strong connectivity (Theorem 22) is for out-lists only, and having in-lists as well may make the problem easier. Classical array cost is O(m) by Lengauer-Tarjan and is not separately bounded below here.
 
@@ -96,7 +96,7 @@ For bridges of a flow graph: the gadget above does not work, since v₀ → a_v 
 
 ## 8. Formal verification
 
-`lean/` builds with `lake build` (Lean 4 v4.36.0-rc1, Mathlib `d875a8de`), with no `sorry` and no `axiom` declaration. `lake env lean Dominators/Axioms.lean` prints the axioms of 77 theorems: only `propext`, `Classical.choice` and `Quot.sound`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
+`lean/` builds with `lake build` (Lean 4 v4.36.0-rc1, Mathlib `d875a8de`), with no `sorry` and no `axiom` declaration. `lake env lean Dominators/Axioms.lean` and `Dominators/AxiomsUpper.lean` print the axioms of the theorems below: only `propext`, `Classical.choice` and `Quot.sound`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
 
 | Part | Theorems |
 |---|---|
@@ -107,11 +107,12 @@ For bridges of a flow graph: the gadget above does not work, since v₀ → a_v 
 | Semidominators to dominators, proved and not assumed | `IsDfsTree.sdom_formula`, `IsDfsTree.sdom_key`, `IsDfsTree.idom_iff_nca`, `sdomTable_spec`, `nca_spec`, `idomOfTree_spec`, `dominators_correct`, `dominators_none_iff` |
 | Cost sums | `lemma1_cauchy`, `lemma1_array`, `lemma1_matrix`, `sum_sqrt_inDeg_le`, `expected_search_sum`, `vertex_cost_le`, `partition_sum_le`, `partition_matrix_sum`, `union_error_le`, `runCharge_total`, `dfs_charge_array`, `dfs_charge_matrix`, `dominator_charge_total`, `minFind_calls_le`, `minFind_charge_le` |
 | Gadgets | `sink_bridge_iff`, `sink_connected_iff`, `sb_bridge_iff`, `sb_strongConn`, `sb_isolated`, `sb_no_change`, `sb_connected_iff`, `sb_edge_always_bridge`, `sap_iff`, `sap_b_alone`, `sap_a_alone`, `sap_count_conn`, `sap_count_not`, `or_idom_no_edge`, `or_idom_edge`, `or_of_output` |
+| Query programs | `lemma1_array_program`, `lemma1_matrix_program` (depth-first search), `theorem2_array`, `theorem2_matrix` (dominator tree), `theorem3_bridges_array`, `theorem3_bridges_matrix`: correct output within the stated number of queries with probability at least 2/3, with the failures of the searches included |
 | Lower bounds | `dominators_lower_bound`, `bridges_lower_bound`, `strongBridges_lower_bound`, `saps_lower_bound`, `classical_bridges_lower_bound`, `classical_strongBridges_lower_bound`, `classical_saps_lower_bound`, `or_lower_bound`, `classical_dominators_lower_bound` |
 
-**Assuming.** Named hypotheses in `lean/Dominators/Model.lean`: `DHHM_Thm23` for the four quantum lower bounds, `ClassicalConnectivity` for three classical ones, `BBHT` for `bbht_budget`, `DurrHoyer` for `durrHoyer_total`. The algorithm theorems assume only that the search and minimum-finding parameters meet exact specs, and enough fuel. `or_lower_bound` and `classical_dominators_lower_bound` assume nothing.
+**Assuming.** For the query programs, `SearchSpec`, `SearchSpecQ` and `MinSpec`: the laws of the answers and costs of quantum search and minimum finding. Named hypotheses in `lean/Dominators/Model.lean`: `DHHM_Thm23` for the four quantum lower bounds, `ClassicalConnectivity` for three classical ones, `BBHT` for `bbht_budget`, `DurrHoyer` for `durrHoyer_total`. The algorithm theorems assume only that the search and minimum-finding parameters meet exact specs, and enough fuel. `or_lower_bound` and `classical_dominators_lower_bound` assume nothing.
 
-**Not formalized.** Quantum subroutines are not composed under classical control into one query algorithm, and the charge theorems bound sums of real numbers, so the overall upper bounds are claims. Search failure inside the depth-first search, past the arithmetic of `union_error_le`. Kosaraju's cost past its search count. Theorem 3 and the bridge test as code. The Lin-Lin remark, the Beigi-Taghavi remark, the array-model lower-bound discussion, and Sections 5 and 6. The idom step follows Georgiadis, Tarjan and Werneck, not Lengauer and Tarjan's link-eval forest.
+**Not formalized.** The step from the amplitude statements `BBHT` and `DurrHoyer` to the laws of the answers. The query count of Kosaraju's algorithm past its search count, and with it the query programs for strong components, strong bridges and strong articulation points. The Lin-Lin remark, the Beigi-Taghavi remark, the array-model lower-bound discussion, and Sections 5 and 6. The idom step follows Georgiadis, Tarjan and Werneck, not Lengauer and Tarjan's link-eval forest.
 
 ## References
 
@@ -124,4 +125,4 @@ For bridges of a flow graph: the gadget above does not work, since v₀ → a_v 
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the simulation scripts and the Lean formalization, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the simulation scripts and the Lean formalization, and to draft the text.

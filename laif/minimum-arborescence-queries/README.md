@@ -4,8 +4,8 @@ Written 4 Nov 2026.
 
 | | Problem | Quantum queries | Classical | Status |
 |---|---|---|---|---|
-| Thm 1 | Minimum arborescence | O(√(nm) log³ n), O(n^{3/2} log³ n) in the matrix model | Θ(m), Θ(n²) | Correctness and certificate in Lean; query sum in Lean, assuming DHHM Theorem 6; the error bound is a claim |
-| Thm 2 | Lower bounds | Ω(√(nm)), Ω(n^{3/2}) | as above | Reductions in Lean; the bounds they reduce to are cited |
+| Thm 1 | Minimum arborescence | O(√(nm) log³ n), O(n^{3/2} log³ n) in the matrix model | Θ(m), Θ(n²) | Lean, assuming DHHM Theorem 6 |
+| Thm 2 | Lower bounds | Ω(√(nm)), Ω(n^{3/2}) | as above | Lean, assuming DHHM Theorems 23 and 24 and the bounds for OR and for reading n − 1 bits |
 | Remark | Fewer logs, by another route | O(√(nm) log² n √(1 + log(m/n))) | | Claim |
 
 This is a minor result, see "Prior work" below.
@@ -139,7 +139,7 @@ These runs are weaker than they look. In `scaling.log` the family `chain` has 0 
 
 ## 8. Formal verification
 
-`lean/` builds with `lake build` (Lean 4 v4.36.0-rc1, Mathlib `d875a8de`), with no `sorry` and no `axiom` declaration. `lake env lean Arborescence/Axioms.lean` prints the axioms of 36 theorems: only `propext`, `Classical.choice` and `Quot.sound`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
+`lean/` builds with `lake build` (Lean 4 v4.36.0-rc1, Mathlib `d875a8de`), with no `sorry` and no `axiom` declaration. `lake env lean Arborescence/Axioms.lean` and `Arborescence/AxiomsQuery.lean` print the axioms of all theorems below: only `propext`, `Classical.choice` and `Quot.sound`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
 
 | Part | Theorems |
 |---|---|
@@ -147,11 +147,13 @@ These runs are weaker than they look. In `scaling.log` the family `chain` has 0 
 | Lemma 1 | `IsTopK.min_of_type` |
 | Lemmas 3 to 5 | `lemma3a`, `lemma3b`, `lemma3c`, `lemma4a`, `lemma4b`, `lemma4c`, `lemma4d`, `lemma4e`, `sum_wt_le`, `lemma5_cs`, `lemma5` |
 | The algorithm | `solve_correct`, `solve_some`, `solve_none`, `solve_reach`, `solve_run`, `solve_sum_K`, `solve_sum_N`, `solve_cost`, `solve_queries`, `exactTopK_correct` |
+| Theorem 1 | `thm1_array`, `thm1_matrix`: the algorithm as a query program, stopped at the budget 48c₀√(nm)L³ with L = ⌊log₂ n⌋ + 1 (48c₀n^{3/2}L³ in the matrix model), outputs a minimum arborescence, or the report that none exists, with probability at least 2/3. `solveM_replay`, `solveM_accounting` |
+| Theorem 2 | `thm2_matrix`, `thm2_array`, `thm2_classical_matrix`, `thm2_classical_array`, `thm2_hidden_quantum`, `thm2_hidden_classical` |
 | Reductions for the lower bounds | `exists_arb_iff_connected`, `isMinArb_to_isMST`, `isMST_to_isMinArb`, `or_iff_cost_lt`, `hidden_reveals` |
 
-**Assuming.** `DHHMTheorem6` for `solve_queries`, and `Oracle.Correct`, `Oracle.Structural` on the list oracle, with `vs` a duplicate-free list.
+**Assuming.** `TopKSpec`, the error of a TopK call, and its cost c₀k√(KN) for Theorem 1 (DHHM Theorem 6 with its Remark 1). `DHHMThm23`, `DHHMThm24`, `RandOR`, `QLearnBits` and `RandLearn` for Theorem 2. `DHHMTheorem6` for `solve_queries`, and `Oracle.Correct`, `Oracle.Structural` on the list oracle, with `vs` a duplicate-free list.
 
-**Not formalized.** TopK error and the union bound, which account for one log of the log³. The read-all branch. Restricting the algorithm to its queries: the cost is a charge on the trace. DHHM's Theorems 23 and 24 and the OR bound themselves, of which only the reductions are in Lean. The Fischer-Oshman route and the decision-tree remark.
+**Not formalized.** The cited results themselves. In the matrix model, dropping the missing edges from the answer of TopK. The Fischer-Oshman route and the decision-tree remark. The lists of known positions in the array lower bounds are fixed by the family and are not part of the queries.
 
 ## References
 
@@ -164,4 +166,4 @@ These runs are weaker than they look. In `scaling.log` the family `chain` has 0 
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the simulation scripts and the Lean formalization, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the simulation scripts and the Lean formalization, and to draft the text.

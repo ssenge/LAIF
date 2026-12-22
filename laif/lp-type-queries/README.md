@@ -12,9 +12,9 @@ Examples, with the conditions that make them LP-type: smallest enclosing ball in
 
 | | Problem | Quantum queries | Classical queries | Status |
 |---|---|---|---|---|
-| Thm 1 | LP-type, combinatorial dimension δ | O(δ²√n log n + δ√n log^{3/2} n), capped at n, plus O(δ log n) solver calls on O(δ² + log n) constraints | n | Failure probability and expected cost in Lean, assuming Grover search and the sample sizes; the rest is a claim |
-| Cor 2 | Exact smallest enclosing ball in R^d | as Thm 1 with δ = d + 1, Ω(√(nd)) | Θ(n) | Claim |
-| Cor 3 | Exact LP, with a row query returning the whole row | as Thm 1 with δ = d, Ω(√(nd)) | Θ(n) | Claim |
+| Thm 1 | LP-type, combinatorial dimension δ | O(δ²√n log n + δ√n log^{3/2} n), capped at n, plus O(δ log n) solver calls on O(δ² + log n) constraints | n | Query bound in Lean, assuming Grover search; the count of solver calls is a claim |
+| Cor 2 | Exact smallest enclosing ball in R^d | as Thm 1 with δ = d + 1, Ω(√(nd)) | Θ(n) | Lean, assuming Grover search and the lower bounds for a parity of ORs; the lower bound for d ≥ 2 |
+| Cor 3 | Exact LP, with a row query returning the whole row | as Thm 1 with δ = d, Ω(√(nd)) | Θ(n) | Lean, under the same assumptions |
 
 Queries only. Each oracle call still runs t violation tests, so gate counts keep that factor.
 
@@ -73,7 +73,7 @@ For cost: W₀ is exact, and by a Chernoff bound on the sum, which is a sum of i
 
 The Chernoff step above is argued here and not in Lean.
 
-**Lower bounds.** Take d groups of n/d points, each point at 0, or at e_j if marked, in group j. If k groups have a marked point, then r² is 0 for k = 0, 1/4 for k = 1, and 1 − 1/k for k ≥ 2, so the radius computes the parity of the OR of each group. By adversary composition that needs Ω(√(nd)) queries, and Ω(n) randomized. For d = 1 this is plain OR.
+**Lower bounds.** Take d groups of n/d points, each point at 0, or at e_j if marked, in group j. If k groups have a marked point, then r² is 0 for k = 0, 1/4 for k = 1, and 1 − 1/k for k ≥ 2, so the radius computes the parity of the OR of each group. By adversary composition that needs Ω(√(nd)) queries, and Ω(n) randomized. For d = 1 add one fixed point at 0; the radius is then positive exactly if some point is marked, and this is plain OR. For Corollary 3 take the box [−1, 1]^d and rows that read 0 ≤ 0, or y_j ≥ 1 if marked, in group j; the lexicographic minimum then shows which groups have a marked row.
 
 ## 4. Practical reading
 
@@ -94,7 +94,7 @@ The Chernoff step above is argued here and not in Lean.
 
 ## 7. Formal verification
 
-`lean/` builds with `lake build` (Lean 4 v4.36.0-rc1, Mathlib `d875a8de`), with no `sorry` and no `axiom` declaration. `lake env lean LPType/Axioms.lean` prints the axioms of 54 theorems: only `propext`, `Classical.choice` and `Quot.sound`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
+`lean/` builds with `lake build` (Lean 4 v4.36.0-rc1, Mathlib `d875a8de`), with no `sorry` and no `axiom` declaration. `lake env lean LPType/Axioms.lean` prints the axioms of the theorems below: only `propext`, `Classical.choice` and `Quot.sound`. Its output is in [`lean/axioms.txt`](lean/axioms.txt).
 
 | Part | Theorems |
 |---|---|
@@ -104,11 +104,15 @@ The Chernoff step above is argued here and not in Lean.
 | Failure probability | `prob_notStopped_mul_le`, `markov_arith`, `failure_prob_le` (n^{−1.3}), `failure_prob_le_sharp` (n^{−4.3}) |
 | An instance | `maxProblem`, `maxProblem_combDim`, `maxProblem_failure_prob` |
 | Query counts | `queryCount_le`, `findAll_expected_cost_le`, `expected_queries_le`, `expected_queries_le_log` |
+| Theorem 1 | `theorem1`, `theorem1_of_grover`: the algorithm as a query program outputs a basis with probability at least 2/3 and makes at most min(n, ⌈2800(κ + 1)(δ²√n ln n + δ√n ln^{3/2} n)⌉) queries on every run, where κ is the constant of the searches |
+| Corollary 2 | `ballProblem`, `ballProblem_combDim`, `cor2_upper`, `cor2_quantum_lower`, `cor2_randomized_lower`, `classical_upper` |
+| Corollary 3 | `lpProblem`, `lp_pull_combDim`, `cor3_upper`, `cor3_quantum_lower`, `cor3_randomized_lower` |
+| Content of the statements | `content_theorem1`, `content_theorem1_wrong`, `content_cor2`, `content_cor3`, `content_cor2_quantum`, `content_cor3_quantum`, `ball_value_one` |
 | Conditioned sampling, not used by Theorem 1 | `conditioned_step`, `failure_prob_le_redraw` |
 
-**Assuming.** `GroverFindAll` and `GroverFindOne` in `lean/LPType/Model.lean`, on an explicit query model. `expected_queries_le` also assumes the mean sample sizes over the whole run, `hR` and `hS`, which Section 3 argues by a Chernoff bound.
+**Assuming.** `GroverFindAll` and `GroverFindOne` in `lean/LPType/Model.lean`, on an explicit query model. `QuantumParityOrBound` and `RandomizedParityOrBound` for the lower bounds. `expected_queries_le`, which Theorem 1 does not use, also assumes the mean sample sizes `hR` and `hS`.
 
-**Not formalized.** The Chernoff bound on the estimates, and with it the worst-case query count after truncation. Search errors: sampling and "no violator" are exact in the Lean process. The new random function per draw is modelled only as independence. Solver call counts, the cap at n, the lower bounds, Corollaries 2 and 3, and the ball as an LP-type problem.
+**Not formalized.** The number of solver calls and the sizes of the constraint sets, and the lower bound of Corollary 2 for d = 1. The new random function per draw is modelled as independence.
 
 ## References
 
@@ -123,4 +127,4 @@ The Chernoff step above is argued here and not in Lean.
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the simulation scripts and the Lean formalization, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the simulation scripts and the Lean formalization, and to draft the text.

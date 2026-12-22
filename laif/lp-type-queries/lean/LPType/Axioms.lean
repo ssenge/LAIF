@@ -1,3 +1,4 @@
+import LPType.Content
 import LPType
 
 /-! Prints the axioms of the main theorems. Run with `lake env lean LPType/Axioms.lean`. -/
@@ -65,3 +66,31 @@ import LPType
 #print axioms LPType.queryCount_le
 #print axioms LPType.Problem.expected_queries_le
 #print axioms LPType.Problem.expected_queries_le_log
+
+#print axioms LPType.theorem1
+#print axioms LPType.theorem1_of_grover
+#print axioms LPType.theorem1Prog_costLE
+#print axioms LPType.search_specs
+#print axioms LPType.cor2_upper
+#print axioms LPType.cor3_upper
+#print axioms LPType.classical_upper
+#print axioms LPType.ballProblem
+#print axioms LPType.ballProblem_combDim
+#print axioms LPType.lpProblem
+#print axioms LPType.lp_pull_combDim
+#print axioms LPType.cor2_quantum_lower
+#print axioms LPType.cor2_randomized_lower
+#print axioms LPType.cor3_quantum_lower
+#print axioms LPType.cor3_randomized_lower
+#print axioms LPType.ball_value
+#print axioms LPType.ball_value_one
+#print axioms LPType.lp_value
+#print axioms LPType.prodExp_htSum_tails
+#print axioms LPType.content_specs
+#print axioms LPType.content_theorem1
+#print axioms LPType.content_theorem1_wrong
+#print axioms LPType.content_cor2
+#print axioms LPType.content_cor3
+#print axioms LPType.content_cor2_quantum
+#print axioms LPType.content_randomized
+#print axioms LPType.content_cor3_quantum

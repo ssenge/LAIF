@@ -6,8 +6,8 @@ Written 12 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | Does a known pattern with k wildcards occur in the text? | O(√((n − m + 1) f)) by a search over the starts with a search for a mismatch at each [2, 4]; Õ(√(nk)) for k ≥ 1, implied by [8] (deciding pattern matching with k mismatches) after replacing every wildcard of P by a letter that is not in Σ | O(√((k + 1) m (1 + (n − m)/ℓ))) for every pattern over every finite alphabet, with no logarithmic factors. This is O(√(n (k + 1))) when ℓ ≥ m/c for a constant c, and O((k + 1) √n) for every pattern with m ≥ 2k. An occurrence is found within the same bound | Claim; checked by script; the candidate lemmas in Lean |
-| Cor 2 | Constant number of wildcards | Õ(√n), implied by [8] | Θ(√n) for every constant k, in the worst case over patterns with k wildcards | Claim |
+| Thm 1 | Does a known pattern with k wildcards occur in the text? | O(√((n − m + 1) f)) by a search over the starts with a search for a mismatch at each [2, 4]; Õ(√(nk)) for k ≥ 1, implied by [8] (deciding pattern matching with k mismatches) after replacing every wildcard of P by a letter that is not in Σ | O(√((k + 1) m (1 + (n − m)/ℓ))) for every pattern over every finite alphabet, with no logarithmic factors. This is O(√(n (k + 1))) when ℓ ≥ m/c for a constant c, and O((k + 1) √n) for every pattern with m ≥ 2k. An occurrence is found within the same bound | Lean, assuming the cited searches and oracle identification [2, 4, 6, 7]; checked by script |
+| Cor 2 | Constant number of wildcards | Õ(√n), implied by [8] | Θ(√n) for every constant k, in the worst case over patterns with k wildcards | Lean, assuming the same and the lower bound for search |
 
 For k = 0 Theorem 1 is the Θ(√n) bound of [1]. With the letter that is not in Σ, a start is an occurrence of P iff the copy of P there has at most k mismatches, so [8] decides the problem with Õ(√(nk)) queries, also when the pattern is given by queries. Theorem 1 removes the logarithmic factors of this bound for patterns with a constant number of wildcards, and for patterns with a run of fixed letters of length Ω(m). For patterns made of many short runs, the bound of [8] is smaller.
 
@@ -54,19 +54,23 @@ The m − k fixed letters form at most k + 1 runs, so ℓ ≥ (m − k)/(k + 1).
 
 ## Lean
 
-`lean/KnownPattern/Wild.lean` of [known-pattern-matching-queries](../known-pattern-matching-queries/), with only the standard axioms:
+The library `WildQuery` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
 
-- `same_class`: two windows of the run that both equal M are at a distance that the least period q of M divides (Lemma 1).
-- `left_fixed_unique` and `left_exposed_card`: at most k + 1 consistent starts of one class modulo q reach the break λ with a wildcard or a fixed letter different from W(λ) there (Lemma 2, left side).
-- `occ_iff_outside`: if the text equals W on the region, an occurrence is a consistent start whose fixed letters outside the region match.
+- `block_class`: Lemma 1. `left_card`, `right_card`, `adm_card`: both sides of Lemma 2, with at most 2(k + 1) candidates.
+- `block_safe`, `block_cost`: the block decision is correct when the answers of the subroutines are, and its cost bound holds on every run.
+- `thm1`: Theorem 1 with cost at most 100C²√((k + 1)m(1 + (n − m)/ℓ)) on every run, where C is the constant of the cited subroutines, and error at most 6/50. The output is the start of an occurrence. `thm1_const` and `thm1_dense` are the two special cases.
+- `cor2`: Corollary 2, with the upper bound 200C²(k + 1)√n and the lower bound from search among n − k bits.
+- `ideal_oracles`, `instance_thm1`, `instance_cor2`, `wrong_alg_fails`, `no_zero_query`: the hypotheses hold on concrete inputs, and wrong programs fail.
 
-The module uses `period_gcd` of `lean/KnownPattern/Basic.lean` there.
+`lean/KnownPattern/` is the library of [known-pattern-matching-queries](../known-pattern-matching-queries/), and `lean/QueryModel.lean` holds the type of query programs and their cost.
 
-**Not formalized:** the right side of Lemma 2 (the mirror image of the left side), the step from consistency to the equality of the window with M in Lemma 1, the side conditions 2(δ' − δ) ≤ L and λ + (t' − t) < ρ, which follow from ℓ ≥ 4w, the step from the definitions of λ and ρ to x = W on the region, the oracle identification [6], the searches [2, 4, 7], and the query counts.
+**Assuming.** `Spec1` and `SearchSpec`, the cited searches [2, 4, 7] and oracle identification [6] with error at most 1/50 per call, and `OrLB`, the lower bound for search [1, Proposition 2].
+
+**Not formalized:** the unitary implementation of these subroutines.
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts and the Lean files, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts and the Lean files, and to draft the text.
 
 ## References
 

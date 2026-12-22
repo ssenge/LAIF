@@ -6,8 +6,8 @@ Written 21 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | f(t), upper bound | O(√(n log^{2t−1} n)) for every constant t [1]; √n · exp(O(log² t + log t · log log n)) [2]; both independent of W | O(√(nt) · log(W+2) · log^{3/2}(n+1) · log(n log(W+2))) | Claim; Lemmas 1 and 4 and the run cost in Lean; checked by script |
-| Thm 2 | f(t), lower bound | Ω(√n) | Ω(√(nt)) for 1 ≤ t ≤ n/4, already for W = 1, implied by [4] | Claim; encoding checked by script |
+| Thm 1 | f(t), upper bound | O(√(n log^{2t−1} n)) for every constant t [1]; √n · exp(O(log² t + log t · log log n)) [2]; both independent of W | O(√(nt) · log(W+2) · log^{3/2}(n+1) · log(n log(W+2))) | Claim; Lemmas 1, 2 and 4 and the run cost in Lean; checked by script |
+| Thm 2 | f(t), lower bound | Ω(√n) | Ω(√(nt)) for 1 ≤ t ≤ n/4, already for W = 1, implied by [4] | Lean, assuming the threshold bound [4]; encoding checked by script |
 
 So for prices of polynomial size, log W = O(log n), and 1 ≤ t ≤ n/4, the quantum query complexity of f(t) is Θ̃(√(nt)), polynomial in the number of transactions. The bounds of [1] and [2] are stated for exactly t transactions. They apply to f(t) as well: f(t) is the largest of the values for exactly 0, …, t transactions, which for [2] are entries of one matrix product and for [1] come from t + 1 runs.
 
@@ -75,11 +75,16 @@ The library `Stock` in `lean/` (Lean 4, toolchain and Mathlib revision pinned in
 * `recover`: Lemma 4, with concavity and monotonicity of f taken as hypotheses.
 * `sum_sqrt_le`: Σ √ℓ_i ≤ √(m Σ ℓ_i), the cost bound of one run.
 
-**Not formalized:** Lemma 2, the concavity of f (Lemma 3), the quantum algorithm and its query count beyond the run cost bound, and Theorem 2.
+* `lemma2`: Lemma 2. The zigzag value with fee λ is the maximum of f(k) − kλ, attained at the number of legs of the zigzag.
+* `lower_bound`: Theorem 2, in an explicit unitary query model, with `fval_eq` for the value of the encoding.
+
+**Assuming.** `BBCMW`, the threshold lower bound [4], for `lower_bound`.
+
+**Not formalized:** the concavity of f (Lemma 3), and the quantum algorithm and its query count beyond the run cost bound.
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
+Claude Opus 5.5 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check proofs, to write the check scripts, and to draft the text.
 
 ## References
 
