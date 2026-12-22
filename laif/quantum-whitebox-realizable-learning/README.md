@@ -6,8 +6,8 @@ Written 13 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | realizable learning with U, U† of any class closed under intersections (or, by Remark 3, under unions), VC dimension d (intervals, axis-parallel boxes, conjunctions, k-CNF, linear subspaces, thresholds) | O((d + log(1/δ)) log⁹(1/ε)/√ε) [1] | O(d log(1/δ)/√ε), by a proper learner | Claim; simulated; spanning, essential-point, Grover-trial, time, cost-integral and confidence steps in Lean |
-| Cor 2 | the same, every sufficiently small constant δ | Ω(d/√ε) [1] | Θ(d/√ε) | Claim |
+| Thm 1 | realizable learning with U, U† of any class closed under intersections (or, by Remark 3, under unions), VC dimension d (intervals, axis-parallel boxes, conjunctions, k-CNF, linear subspaces, thresholds) | O((d + log(1/δ)) log⁹(1/ε)/√ε) [1] | O(d log(1/δ)/√ε), by a proper learner | Lean for finite domains, with the law of an amplification trial [4] as the cost model; simulated |
+| Cor 2 | the same, every sufficiently small constant δ | Ω(d/√ε) [1] | Θ(d/√ε) | Claim; upper bound in Lean as for Thm 1, lower bound of [1] |
 | Thm 4 | realizable learning with U, U† of every class of VC dimension d | O((d + log(1/δ)) log⁹(1/ε)/√ε) [1] | O((d + log(log(2/ε)/δ)) log^{5/4}(2/ε)/√ε), by boosting by majority with amplified filtering | Claim; simulated; potential, skipping and sum steps in Lean |
 | Thm 5 | multi-class realizable learning with U, U†, k ≥ 2 labels, Natarajan dimension d_N (stated open in [7]) | Ω(d_N/ε) and Õ(d_N log k/ε) with examples or copies [6] | O(L^{3/2} (d_N L + log(L log(2L/ε)/δ)) log^{5/4}(2L/ε)/√ε) with L = ⌈log₂ k⌉ | Claim; simulated counting steps; digit and VC-arithmetic steps in Lean |
 | Thm 6 | the same, d_N ≥ 2, every sufficiently small constant δ | | Ω(d_N/√ε) | Lean, assuming the binary bound of [1, Theorem 6.3] |
@@ -50,7 +50,7 @@ E Σ_{t: e_t ≥ ε} 1/e_t = E T_ε ≤ 6d/ε,  E Σ_{t: e_t ≥ ε} e_t^{−1/2
 
 *Cost.* Within one hypothesis the budgets double, so its cost is at most a constant times √W_t, and E[cost_t | e_t] = O(e_t^{−1/2}). By Lemma 4 the hypotheses with error at least ε cost O(d/√ε) in expectation. For the hypotheses with error below ε, the success bound 4B²e gives E[min(W_t, m) | past] ≥ 1/(16ε), so by Wald's identity their expected number J satisfies E J = O(mε) = O(d), while their total virtual time is at most (2 + 2²)m. By the Cauchy-Schwarz inequality their cost is O(√(E J · m)) = O(d/√ε). A run that exceeds ten times the bound on its expected cost is stopped and counted as failed.
 
-*Confidence.* Make L = O(log(2/δ)) independent runs and output cl(S₁ ∪ ... ∪ S_L), the closure of all positive points seen. It lies in C, contains the output of every run and lies in c, so its error is at most the smallest error of the runs, and it fails only if every run fails. ∎
+*Confidence.* Make L = O(log(2/δ)) independent runs and output cl(S₁ ∪ ... ∪ S_L), the closure of all positive points seen. It lies in C, contains the output of every run and lies in c, so its error is at most the smallest error of the runs, and it fails only if every run fails. The runs can also be chained, each one starting from the points of the previous one: the bounds for one run hold from every set of positive points, so L chained runs fail with probability at most 10^{−L}. ∎
 
 **Corollary 2.** For every class closed under intersections with VC dimension d ≥ 2 and every sufficiently small constant δ, the query complexity of realizable learning with U and U† is Θ(d/√ε): the upper bound is Theorem 1 and the lower bound is [1, Section 6].
 
@@ -99,6 +99,17 @@ So the quadratic advantage of [1] carries over to k labels, with factors polylog
 
 ## Lean
 
+Theorem 1 is proved in Lean for a finite domain X, with the randomized amplification trial of Section 2 as the cost model: a trial with budget B makes 2B calls, succeeds with probability (1/B) Σ_{t<B} sin²((2t + 1)θ) for sin²θ = e, and on success returns a point of c \ h drawn from D restricted to c \ h. This law is built into the definition of a run. The files are `GroverTrial.lean`, `Chain.lean` and `Run.lean` in `lean/WhiteboxPAC`.
+
+- `closure_learner`: for C closed under nonempty intersections, VC dimension at most d with d ≥ 1, and 0 < ε ≤ 1, let a run stop before its virtual time passes m ≥ 2280 d/ε or its number of calls passes cap ≥ 50400 d/√ε. Then L chained runs, started from any set of positive points, end with error at least ε with probability at most 10^{−L}.
+- `calls_le`: a run never makes more than cap calls. So L = ⌈log₁₀(1/δ)⌉ runs with cap = ⌈50400 d/√ε⌉ make O(d log(2/δ)/√ε) calls.
+- `reach_sub`: every point kept by a run lies in c, so by `cl_mem` the output is a member of C (the learner is proper).
+- `fail_le`: from any state, the failure probability of a run is at most the sum of the expected virtual time divided by m and the expected number of calls divided by cap, both counted while the error is at least ε and bounded by explicit potentials. This replaces the separate treatment of the hypotheses with error below ε in Section 3.
+- `loo`: the expected error after n independent points from any state is at most d/(n + 1) (Lemma 2).
+- `chain_time`, `ch_step`, `chain_sqrt`: the bound 6d/s of Lemma 3, the stream identity of Lemma 4 and the bound 60 d/√ε on the sum of e_t^{−1/2}, in terms of the chain of hypotheses.
+- `trialProb_eq`, `trial_quarter`, `trial_le`, `trial_zero`: the closed form 1/2 − sin(4Bθ)/(4B sin 2θ), the lower bound 1/4, the upper bound 4B² sin²θ, and success probability 0 at error 0.
+- Non-vacuity: `closure_learner_content` gives a class, a target and a distribution that satisfy the hypotheses and for which the failure value without runs is 1. `chain_time_content` shows that the chain value is at least 1 while the error is at least s.
+
 `lean/WhiteboxPAC/Steps.lean` checks the combinatorial and arithmetic steps:
 
 - `shattered_of_minimal`: in a class closed under nonempty intersections, a set with no smaller spanning subset is shattered.
@@ -126,7 +137,7 @@ So the quadratic advantage of [1] carries over to k labels, with factors polylog
 
 `lean/axioms.txt` lists the axioms of every theorem; all are standard.
 
-Not formalized: boosting by majority beyond the potential step, amplitude estimation and the ε-net theorem [9] in Theorem 4, the binomial peak bound (checked numerically for n ≤ 10⁵), the counting bound of [5], the probabilistic statements (exchangeability in Lemma 2, the restart argument of Lemma 3, the stream-time identity of Lemma 4, Wald's identity and the Markov and Cauchy-Schwarz steps), the success probability formula of randomized trials [4], and the lower bound of [1], which Theorem 6 takes as the hypothesis `CubeLowerBound`.
+Not formalized: for Theorem 1, countably infinite domains and the circuit that implements an amplification trial with the stated law [4]; Corollary 2 and Remark 3 as statements; boosting by majority beyond the potential step, amplitude estimation and the ε-net theorem [9] in Theorem 4; the binomial peak bound (checked numerically for n ≤ 10⁵); the counting bound of [5]; and the lower bound of [1], which Theorem 6 takes as the hypothesis `CubeLowerBound`.
 
 ## Use of AI
 

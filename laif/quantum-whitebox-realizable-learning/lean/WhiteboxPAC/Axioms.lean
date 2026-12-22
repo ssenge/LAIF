@@ -1,4 +1,5 @@
 import WhiteboxPAC.Steps
+import WhiteboxPAC.Run
 import WhiteboxPAC.Boost
 import WhiteboxPAC.LowerBoundContent
 
@@ -14,6 +15,20 @@ import WhiteboxPAC.LowerBoundContent
 #print axioms WhiteboxPAC.cost_content
 #print axioms WhiteboxPAC.union_closure
 #print axioms WhiteboxPAC.union_content
+#print axioms GroverTrial.trialProb_eq
+#print axioms GroverTrial.trial_quarter
+#print axioms GroverTrial.trial_le
+#print axioms GroverTrial.trial_zero
+#print axioms WhiteboxChain.loo
+#print axioms WhiteboxChain.ch_step
+#print axioms WhiteboxChain.chain_time
+#print axioms WhiteboxChain.chain_time_content
+#print axioms WhiteboxRun.chain_sqrt
+#print axioms WhiteboxRun.calls_le
+#print axioms WhiteboxRun.reach_sub
+#print axioms WhiteboxRun.fail_le
+#print axioms WhiteboxRun.closure_learner
+#print axioms WhiteboxRun.closure_learner_content
 #print axioms WhiteboxPAC.Boost.potential_step
 #print axioms WhiteboxPAC.Boost.potential_skip
 #print axioms WhiteboxPAC.Boost.potential_content
