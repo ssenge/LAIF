@@ -6,8 +6,8 @@
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem 1 | A community of $n$ species, each with any number of age or stage classes, in which density acts on the log growth rates through a matrix $A$ and equally on all classes of a species. The environment is arbitrary (seasons, noise, harvest pulses) and interactions may be delayed. If $A$ is Volterra-Lyapunov stable, every bounded solution has the long-run mean abundances $\bar x$ given by the linear complementarity problem $x\ge0$, $\gamma+Ax\le0$, $x_i(\gamma+Ax)_i=0$, where $\gamma_i$ is the growth rate of species $i$ without density dependence. Species $i$ has the long-run growth rate $(\gamma+A\bar x)_i$ | Claim (written proof below); simulations |
-| Corollary | All species have positive mean abundance if and only if $-A^{-1}\gamma>0$, a simplicial cone in $\gamma$. Proportional culling plans with the same $\gamma$ give the same mean weighted abundances of all species, whatever the season and the age classes | Claim |
+| Theorem 1 | A community of $n$ species, each with any number of age or stage classes, in which density acts on the log growth rates through a matrix $A$ and equally on all classes of a species. The environment is arbitrary (seasons, noise, harvest pulses) and interactions may be delayed. If $A$ is Volterra-Lyapunov stable, every bounded solution has the long-run mean abundances $\bar x$ given by the linear complementarity problem $x\ge0$, $\gamma+Ax\le0$, $x_i(\gamma+Ax)_i=0$, where $\gamma_i$ is the growth rate of species $i$ without density dependence. Species $i$ has the long-run growth rate $(\gamma+A\bar x)_i$ | Discrete time: Lean. Continuous time and pulses: Claim (written proof below); simulations |
+| Corollary | All species have positive mean abundance if and only if $-A^{-1}\gamma>0$, a simplicial cone in $\gamma$. Proportional culling plans with the same $\gamma$ give the same mean weighted abundances of all species, whatever the season and the age classes | The equivalence: Lean. Culling plans: Claim |
 
 Previous result: for species without classes, white noise and Volterra-Lyapunov stable $A$, the same complementarity problem gives the long-run means [1]. The case of a constant environment is classical [2]. Conditions on the averages of the growth rates that imply
 persistence of all species are known for nonautonomous Lotka-Volterra systems without classes [5, 6], and algebraic criteria for permanence that do not depend on the size and distribution of the delays are known for
@@ -64,7 +64,16 @@ If all $\bar x_i>0$ then $\gamma+A\bar x=0$, so $\bar x=-A^{-1}\gamma$. Converse
 
 Density must act equally on all classes of a species, through sums that are linear in the weighted densities. Mechanisms such as the storage effect or nonlinear averaging are absent in this class of models. The statement concerns time averages and long-run growth rates, not lower bounds on densities. With delays or in discrete time, boundedness is an assumption.
 
-Not formalized: all of the above.
+## Lean
+
+`lean/StructuredLV/`, Lean 4 with Mathlib, only the standard axioms (`lean/axioms.txt`):
+
+- `Basic.lean`: Volterra-Lyapunov stability `IsVL` (the form $\sum_i\theta_iz_i(Az)_i<0$ for $z\ne0$, equivalent to (H1) in finite dimension) and the complementarity problem `IsLCP`.
+- `Limit.lean`: `lcp_unique` (the complementarity problem has at most one solution) and `limit_rigid` (a rescaled limit of the cumulative abundances is linear in time, with slope the solution). The argument is a variant of the proof above with a different Lyapunov function.
+- `Main.lean`: `mean_abundance` (one density per species, given the growth identity) and `structured_community`, which is Theorem 1 in discrete time: any number of species and classes, nonnegative matrices $L_i(t)$ that may change arbitrarily with time, delays up to $h$, growth rates as in (H2), bounded densities as in (H3).
+  A solution of the complementarity problem is part of the hypotheses. `coexistence_iff` is the equivalence in the corollary. `structured_community_nonvacuous` gives a species with two classes that meets all hypotheses, and a two-species complementarity problem in which one species is excluded.
+
+Not formalized: continuous time with delay measures and pulses, the existence of a solution of the complementarity problem (classical for P-matrices), and the remarks on harvest and the initial state.
 
 ## Scripts
 

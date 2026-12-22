@@ -1,0 +1,6 @@
+'StructuredLV.lcp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuredLV.limit_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuredLV.mean_abundance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuredLV.structured_community' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuredLV.coexistence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StructuredLV.structured_community_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

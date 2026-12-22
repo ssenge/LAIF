@@ -1,0 +1,13 @@
+name = "structuredlv"
+defaultTargets = ["StructuredLV"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "StructuredLV"
+
+[[lean_lib]]
+name = "StructuredLVAxioms"
