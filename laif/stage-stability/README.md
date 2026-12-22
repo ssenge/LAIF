@@ -19,7 +19,7 @@ communities with several patches coupled by dispersal, a related block structure
 | Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Claim |
 | Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$. Implied by [4] | Claim |
 | Theorem 3 | Two stages, equal correlation $\rho\in(-1/3,1)$, $0\le c\le1$, rates that are functions of the row sums of the interactions with at most linear growth and $\kappa$ bounded below, which includes the rule used in [1] for $\Delta>0$: the limit is given by the same 2×2 matrix with the law of the rates that the row sums induce. The dependence adds a term of rank 1, which never causes the instability first | Claim |
-| Theorem 4 | Any number of stages, equal correlation, bounded rates that are functions of the row sums: the limit is given by the same formula or by the term of rank 1, whichever comes first. For $L\ge4$ there are life cycles for which the term of rank 1 comes first: the community is unstable, and with rates independent of the interactions of the own species, with the same law, it is stable | Claim |
+| Theorem 4 | Any number of stages, equal correlation, bounded rates that are functions of the row sums: stable if $r_K<1$, with the law of the rates that the row sums induce, and the term of rank 1 satisfies $h(z)\ne1$ for $\mathrm{Re}\,z\ge0$; unstable if $r_K>1$ or $h(z)=1$ for some $\mathrm{Re}\,z>0$. For $L\ge4$ and $\rho=0$ there are such rates and values of $K$ for which the community is unstable through the term of rank 1, while with rates from an independent copy of the row sums it is stable | Claim |
 
 The rate $\Delta$ is measured in units of the self-regulation within a stage.
 
@@ -196,8 +196,8 @@ $$T_z(P)=\mathbb E[G(z)\Sigma(P)G(z)^*],\qquad r_K=\max_{\mathrm{Re}z\ge0}\text{
 
 By Theorem 3 the second case of (b) does not occur for $L=2$, $0\le c\le1$ and nonnegative rates.
 
-**Meaning of the rates in (c).** Row $a$ describes the relative deviation of stage $a$ from its equilibrium abundance $N_a$. If the flux through the cycle is balanced, $\tau_aN_a$ is the same for all stages, then $\tau_a$ is the rate at which individuals leave stage $a$, and $N_a$ is proportional to the time spent there. In this reading $X$ and $c$ act on relative deviations, and the per capita growth or loss term of stage $a$ apart from the
-interactions is $q-\xi^a$, of either sign. The cycle in (c) then describes species whose individuals stay longest in the stage that gains most from the other species. If all stages have the same equilibrium abundance instead, as in [1], $\tau_a$ is the rate of the transition into stage $a$, and the growth or loss terms take the values that the equilibrium requires.
+**Meaning of the rates in (c).** Take Lotka-Volterra growth and, for each species, $\dot N_a=N_ag_a(N)+\tau_{a-1}N_{a-1}-\tau_aN_a$. Row $a$ of the linearization is the equation for the relative deviation of stage $a$ from its equilibrium abundance $N_a$. If the flux through the cycle is balanced, $\tau_aN_a$ is the same for all stages, $\tau_a$ is the rate at which individuals leave stage $a$, and $N_a$ is proportional to the time spent there.
+In this reading $X$, the self-regulation $-1$ and the competition $-c$ act on relative deviations, and the per capita growth or loss rate of stage $a$ apart from self-regulation, competition and interactions is $q-\xi^a$, of either sign. The cycle in (c) then describes species whose individuals stay longest in the stage that gains most from the other species. If all stages have the same equilibrium abundance instead, as in [1], $\tau_a$ is the rate of the transition into stage $a$, and the growth or loss terms take the values that the equilibrium requires.
 
 ### Proof
 
@@ -205,12 +205,12 @@ interactions is $q-\xi^a$, of either sign. The cycle in (c) then describes speci
 with probability tending to 1, by the pseudospectral form [3, Lemma 6.1] of the theorem used for Theorem 1. As in part 3 of the proof of Theorem 3, $\det(z-J)=\det(z-J_0)(1-\sigma(z))$ up to the effect of $\delta$. The part of $\sigma$ with $\eta$ vanishes in the limit, since $\mathbf 1^T(z-J_0)^{-1}Y\mathbf 1=(z+q)\mathbf 1^T(z-J_0)^{-1}\mathbf 1-LS$, and $\sigma\to h$ uniformly on $\mathrm{Re}\,z\ge-c'$. There $h$ is analytic and
 $h(z)=O(1/|z|)$, so $|1-h|$ is bounded below on $\mathrm{Re}\,z\ge-c''$ for some $c''>0$.
 
-*(b).* Let $r_K>1$. Part 4 of the proof of Theorem 3 needs one point $z_*$ with spectral radius above 1 and applies with these changes. Row $(i,a)$ of $X$, given $\xi_i$ and all other rows, has covariance at least $(c_0/S)(I-ww^T)$ with a unit vector $w$, and the $L$ rows of a species cost at most $L$ further dimensions in the count of small singular values. Since $\mathcal D$ is bounded, no truncation is needed.
+*(b).* Let $r_K>1$. Part 4 of the proof of Theorem 3 needs one point $z_*$ with spectral radius above 1 and applies with these changes. The unit vector $w'$ has entries $(L(S-1))^{-1/2}$, the blocks of $u_0$ are $(\xi_j-(q+z)\mathbf 1)/\sqrt{L(S-1)}$, $V$ has $L$ columns and $b=\nu_i-\alpha\mathbf 1/\sqrt{L(S-1)}$. Row $(i,a)$ of $X$, given $\xi_i$ and all other rows, has covariance at least $(c_0/S)(I-ww^T)$ with a unit vector $w$, and the $L$ rows of a species cost at most $L$ further dimensions in the count of small singular values. Since $\mathcal D$ is bounded, no truncation is needed.
 
 Let $r_K<1$ and $h(z_0)=1$. Since $h\to0$ at infinity, $h$ is not constant and $z_0$ is an isolated zero of $1-h$. By the uniform convergence $\sigma\to h$ and Rouché's theorem on a small circle around $z_0$, $1-\sigma$ has a zero inside with probability tending to 1; it is an eigenvalue of $J$. For rates $\mathcal D(\xi_i')$, Theorem 1 (a) applies given the rates.
 
 *(c).* $A\mathbf 1=0$ and $\pi^TA=0$ with $\pi_a$ proportional to $1/\tau_a$, so $\pi_a=M/(M+L-1)$ at the largest entry of $\xi$ and $1/(M+L-1)$ elsewhere. With respect to $\mathrm{span}\,\mathbf 1\oplus\ker\pi^T$ the matrix $\mathcal D$ is block upper triangular, since $\mathbf 1\mathbf 1^T$ maps into $\mathrm{span}\,\mathbf 1$. Its diagonal blocks are $-q$ and $-(1-c)+RA_2$, where $A_2$ is the restriction of $A$ to $\ker\pi^T$, whose eigenvalues have
-negative real part. $A$ takes $L$ values, so $\sup_{\mathrm{Re}z\ge0}|(z-RA_2)^{-1}|\le C/R$, the assumptions hold for large $R$, and $G(z)\to\mathbf 1\pi^T/(z+q)$ uniformly on $\mathrm{Re}\,z\ge0$ as $R\to\infty$. Hence $r_K\to K^2L\,\mathbb E|\pi|^2/q^2$ and $h(z)\to\mathbb E[\pi\cdot\xi]/(z+q)$, where $\mathbb E[\pi\cdot\xi]=K\sqrt L\,e_L(M-1)/(M+L-1)$. For $M\to\infty$, $\mathbb E|\pi|^2\to1$ and
+negative real part. $A$ takes $L$ values, so $\sup_{\mathrm{Re}z\ge0}|(z+1-c-RA_2)^{-1}|\le C/R$ for large $R$, the assumptions hold for large $R$, and $G(z)\to\mathbf 1\pi^T/(z+q)$ uniformly on $\mathrm{Re}\,z\ge0$ as $R\to\infty$. Hence $r_K\to K^2L\,\mathbb E|\pi|^2/q^2$ and $h(z)\to\mathbb E[\pi\cdot\xi]/(z+q)$, where $\mathbb E[\pi\cdot\xi]=K\sqrt L\,e_L(M-1)/(M+L-1)$. For $M\to\infty$, $\mathbb E|\pi|^2\to1$ and
 $\mathbb E[\pi\cdot\xi]\to K\sqrt L\,e_L$. ∎
 
 ### Which cycles
@@ -238,7 +238,7 @@ Simulated example (`sim/outlier.py`): $c=1$, $\rho=0$, rate $R\,e^{-tZ_a}$ in ro
 - `sim/small_rates.py`: $\Delta=0.05$, $\rho=0$. At $1.2K_c$ the mean rightmost real part is $-0.07$ for $S=120$ and $0.11$ for $S=1000$.
 - `sim/outlier.py`: the example after Theorem 4.
 - `sim/adaptive.py`: the largest ratios for infinitely fast cycles in Theorem 4.
-- `sim/lstages.py`: the rule of [1] carried over to cycles with 2 to 8 stages, threshold $r_K=1$ and the largest $|h|$ on the imaginary axis.
+- `sim/lstages.py`: the rule of [1] carried over to cycles with 2, 3, 5 and 8 stages, threshold $r_K=1$ and the largest $|h|$ on the imaginary axis.
 
 ## Scope
 
