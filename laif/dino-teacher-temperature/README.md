@@ -31,9 +31,10 @@ from a constraint on the teacher distribution in [5].
   ρ₁ ≤ 1.
 - **Global dynamics for two prototypes.** For jointly Gaussian whitened views with ρ₁ < 1 and K = 2, the head flow is exactly
   ẇ = (2/τ_s)[(1/τ_t)φ(2|w|/τ_t) R w − (1/τ_s)φ(2|w|/τ_s) w], with φ(b) = E σ′(bG). If τ_t ≥ ρ₁ τ_s, every
-  trajectory converges to the uniform state. If τ_t < ρ₁ τ_s and ρ₁ > ρ₂, there is a unique non-collapsed fixed
-  point ±r* e₁, with r* the unique root of ρ₁ ψ(2r/τ_t) = ψ(2r/τ_s), ψ(b) = bφ(b), and every trajectory with
-  w(0)·e₁ ≠ 0 converges to it. The head uses only the most invariant direction e₁, even when several canonical
+  trajectory converges to the uniform state. If τ_t < ρ₁ τ_s and ρ₁ > ρ₂, the fixed
+  points on the axis e₁ other than 0 are ±r* e₁, with r* the unique root of ρ₁ ψ(2r/τ_t) = ψ(2r/τ_s), ψ(b) = bφ(b), and every trajectory with
+  w(0)·e₁ ≠ 0 converges to r* e₁ or −r* e₁, according to the sign of w(0)·e₁. Each further correlation ρ_j > τ_t/τ_s gives
+  another pair of fixed points on the axis e_j, which attracts no such trajectory. The head uses only the most invariant direction e₁, even when several canonical
   correlations exceed τ_t/τ_s (here τ_t/τ_s = ρ₁ = 1 is excluded). With an EMA teacher the fixed points are the same, and r* e₁ is locally stable for
   every EMA rate.
 - **Centering.** For features z = m + ξ with Cov ξ = I and E ξ′ξᵀ = R, without centering the mean direction
@@ -335,7 +336,7 @@ views with finite second moments on any probability space:
   same for every start with Φ(W₀) > Φ(0).
 - `hysteresis_nonvacuous`: for K = 5 and ρ = 4/5 such solutions exist throughout the window.
 
-`lean/axioms.txt` lists the axioms of every theorem: only `propext`, `Classical.choice` and `Quot.sound`. The only
+`lean/axioms.txt` lists the axioms of the main theorems: only `propext`, `Classical.choice` and `Quot.sound`. The only
 assumed classical theorem is `DampedInstability`, used in `ema_unstable`. The convergence statements are about given
 solutions; global existence of solutions is not formalized.
 
@@ -343,7 +344,9 @@ Not formalized (Claim): the reduction of the K = 2 head flow to w; the EMA local
 the identification of A_s and A_t as the second-derivative forms of the flow and the exact count of unstable
 eigenvalues (Lean gives the dichotomy: stable for H ≤ 0, unstable otherwise); the coexistence of stable states for every
 EMA rate; the expansion of F_τ beyond the spike, the bifurcation type for K ≤ 4 and the values c_K; the invariant set for a
-general R; the convergence to critical points; the condition for equality ρ̃₁ = ρ₁.
+general R; the convergence to critical points; the condition for equality ρ̃₁ = ρ₁
+and the reversed inequality for ρ₁ < 0; that the condition for the mean direction holds for every τ_t < τ_s once |m| is large;
+and, for the hysteresis, that a near-uniform start collapses (Lean gives the linear stability of the uniform state).
 
 ## References
 

@@ -35,7 +35,7 @@ sample complexity as a function of ρ.
   quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
   λ = 10⁵ (ρ = 0.5); the alignment loss alone, with the scale held fixed, would give 4/3.
 
-Status: the algebra of Theorem 1, Theorem 2 for polynomial fields, the bound, sample size, attainment step and
+Status: the algebra of Theorem 1, Theorem 2 for polynomial fields, the bound from the parameter to the encoder, sample size, attainment step and
 mixed-degree inequality of Theorem 3, and the penalty expansion and the variance identity of Theorem 4: Lean (section
 Lean), with the classical asymptotic results as hypotheses. The flow and density facts of Theorem 1 and the linear
 form of the penalized estimator in Theorem 4: Claim, checked numerically (section Simulations). The scope is stated
@@ -265,14 +265,16 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
   the hypothesis `ScoreIdentity`, [2, Section 7.2]), then ∫ s R = 0.
 - `penalized_avar`: for an estimator that is asymptotically linear with influence −(a²c s + R)/(a²c I) (classical
   M-estimation, the hypothesis `AsymptoticVariance`, [2, Theorem 5.21]) and ∫ s R = 0, the asymptotic variance is
-  1/I + ∫R²/(a⁴c²I²), with I = ∫ s².
+  1/I + ∫R²/(a⁴c²I²), with I = ∫ s². Lean computes the second moment of the influence function; that this is the
+  asymptotic variance is the cited theorem.
 - `penalized_avar_ge`, `penalized_avar_eq_iff`: it is at least 1/I, with equality iff R = 0 almost everywhere.
 - `v2_ratio`: (24(1 − ρ)²(1 + ρ) + 4(1 − ρ)²(2 + 2ρ))/(24(1 − ρ)²(1 + ρ)) = 4/3, the value for v₂ without the penalty
   term.
 - `penalized_nonvacuous`: on a one-point space s = 1, R = 0 satisfy the hypotheses, and R = s violates the
   orthogonality hypothesis.
 
-`lean/FinIdent/Minimax.lean` checks the steps of Theorem 3 that follow from the classical asymptotics:
+`lean/FinIdent/Minimax.lean` checks the steps of Theorem 3 that follow from the classical asymptotics. The minimax theorem
+itself is not stated in Lean: the hypothesis `MinimaxBound` is the inequality it gives for the risk.
 
 - `component_lower_bound`, `component_sq`: if the parameter risk is at least 1/(n I) (the local asymptotic minimax
   theorem, the hypothesis `MinimaxBound`, [2, Theorem 8.11]), the component of the encoder error along v, which is
@@ -312,10 +314,10 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
 
 `lean/FinIdent/PenaltyExp.lean` proves the expansion behind Theorem 4, for continuously differentiable fields with
 div v = x · v that grow at most polynomially together with their derivative, and a finite weight measure with a finite
-second moment:
+second moment. All statements about the flow T_θ assume that it is global and twice continuously differentiable:
 
 - `law_invariant`: a T_θ(x) has the law N(0, a²I) for every θ, so the population penalty and E_θ[r(x) + r(x′)] do not
-  depend on θ (for a global, twice continuously differentiable flow).
+  depend on θ.
 - `iota_formula`, `integral_abs_remS_le`, `grad_expansion`: for every n, the θ-gradient of L̂ + λŜ at (a, 0) is the sample
   mean of ζ = a²g + R_λ plus a remainder whose expected absolute value is at most C/n.
 - `cov_zero`, `var_zeta`: g and the score are orthogonal to r(x) + r(x′) for every square integrable r, and
@@ -330,7 +332,7 @@ second moment:
 
 ## Not formalized
 
-The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)); Theorem 2 for fields that are not polynomial; for Theorem 3, the classical inputs of the attainment step (Â − A and Ŝ − I of order n^{−1/2}
+The flow and density facts that enter Theorem 1 (T_θ⁻¹x = x − θv(x) + O(θ²), log det DT_θ⁻¹ = −θ div v + O(θ²)); Theorem 2 for fields that are not polynomial; for Theorem 3, the local asymptotic minimax theorem, the classical inputs of the attainment step (Â − A and Ŝ − I of order n^{−1/2}
 in probability, the eigenvalue and eigenspace perturbation bounds, the central limit theorem, Slutsky's lemma and
 Le Cam's third lemma, all taken as hypotheses) and the first-order relation between the encoder error and the
 parameter estimate; for Theorem 4, the step from the gradient expansion to the linear form of the estimator
