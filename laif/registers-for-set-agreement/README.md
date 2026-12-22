@@ -1,14 +1,18 @@
 # Two registers for set agreement: how many processes are too many
 
-Posted 22 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md).
+Posted 22 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md).
 
 ## Result
 
 In k-set agreement, n processes start with one input each. Every output must be the input of some process, and at most k different values may be output. The processes are asynchronous and communicate through shared multi-writer registers of unbounded size. A protocol is obstruction-free if, from every reachable configuration, every undecided process that runs alone eventually outputs a value.
 
-**Theorem 1.** Let k ≥ 1 and n ≥ k + 1 + ⌈k/2⌉, and let the input set have at least (n − 1) · 5^n + 1 values, possibly infinitely many. Every deterministic obstruction-free protocol for k-set agreement among n processes uses at least 3 registers.
+**Theorem 1.** Let k ≥ 1 and n ≥ k + 1 + ⌈k/2⌉, and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes uses at least 3 registers.
 
 **Theorem 2.** Let k ≥ 1 and n ≥ k + 1 + ⌈k/3⌉, and let the input set have at least 5 · (4^26 + n) values, possibly infinitely many. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 3 registers. Anonymous means that the processes have no identifiers and run the same code.
+
+**Theorem 3.** Let k ≥ 1 and 3n ≥ 4k + 333, and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes uses at least 3 registers.
+
+Theorem 3 is stronger than Theorem 1 for k = 663 and for all k ≥ 665. The processes may have identifiers in both.
 
 For 1 ≤ k < n, the general lower bound of [1, Corollary 33] is ⌊(n − 1)/k⌋ + 1 registers. It gives at least 3 registers exactly when n ≥ 2k + 1.
 
@@ -20,17 +24,17 @@ For 1 ≤ k < n, the general lower bound of [1, Corollary 33] is ⌊(n − 1)/k�
 | 6 | 13 | 10 | 9 | 8 |
 | 12 | 25 | 19 | 17 | 14 |
 
-Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2 registers are enough for n = k + 1, and 3 registers are enough for n = k + 2. Hence, for input sets as large as in the theorems, the exact number is 3 for n = 4, k = 2, and for anonymous processes also for n = 5, k = 3. In [1, Section 6] it is conjectured that n − k + 1 is the right number for all n and k, which would put the threshold for 3 registers at n = k + 2.
+Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2 registers are enough for n = k + 1, and 3 registers are enough for n = k + 2. Hence, for input sets as large as in the theorems, the exact number is 3 for n = 4, k = 2 (with at least 4 input values), and for anonymous processes also for n = 5, k = 3. In [1, Section 6] it is conjectured that n − k + 1 is the right number for all n and k, which would put the threshold for 3 registers at n = k + 2.
 
-**Corollary (with [1, Section 5]).** The bound of Theorem 1 also holds for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. The bound carries over since each of them can be turned into an obstruction-free protocol with the same registers [1].
+**Corollary (with [1, Section 5]).** The bounds of Theorems 1 and 3 also hold for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. By [1, Section 5], each such protocol can be turned into a deterministic obstruction-free protocol for the same task with the same number of registers.
 
-**Limits.** Both theorems exclude 2 registers and say nothing beyond 3 registers. The proofs use the size of the input sets, and smaller input sets are not covered.
+**Limits.** The theorems exclude 2 registers and say nothing beyond 3 registers. Theorems 1 and 3 need as many input values as processes. If n is larger than the smallest number of processes allowed by the theorem, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorem 2 needs much larger ones.
 
 ## Model
 
 The two registers are replaced by a snapshot object with two components R1 and R2, on which a process can update one component or scan both at once. This only makes protocols more powerful, since a read is a scan whose other entry is ignored. As in [1], we may assume that every process alternates scans and updates, starts with a scan and outputs only after a scan. Write p(x) for process p with input x. The components are empty at the start.
 
-A process that runs alone from the start outputs its own input, since it cannot distinguish the execution from one in which all inputs are equal to its own. More generally, if all that some processes have done and seen could also happen in an execution in which all inputs are in a set S, then their outputs are in S by validity.
+A process that runs alone from the start outputs its own input, since it cannot distinguish the execution from one in which all inputs are equal to its own. More generally, if some processes, with the same own inputs, could do and see the same in an execution in which all inputs are in a set S, then their outputs are in S by validity.
 
 **Lemma U.** Let H be a reachable configuration and p, q, t three processes without output. Suppose that in every continuation from H in which only p, q and t move, at most one value is output during that continuation. Then there is a value v such that every output in every such continuation is v. In particular, p, q and t have the same solo output from H.
 
@@ -42,7 +46,7 @@ Suppose a protocol for n processes with two components satisfies validity and ob
 
 ### Types
 
-For each process and input, one of five things happens when the process runs alone from the start: it outputs at its first scan, or its first update goes to R1 or to R2, and in each case it does or does not update the other component later. For all n processes together there are at most 5^n patterns. By the pigeonhole principle, n of the inputs have the same pattern. We use only these n inputs, so the type depends only on the process.
+Give the n processes pairwise different inputs, and keep these inputs fixed for the whole proof. When a process runs alone from the start with its input, it outputs at its first scan, or its first update goes to R1 or to R2, and in each case it does or does not update the other component later.
 
 - A process is *immediate* if it outputs at its first scan.
 - Otherwise its *side* is the component of its first update. It is *crossing* if its solo run also updates the other component, and *one-sided* if not.
@@ -51,16 +55,16 @@ In the execution below, all processes first scan the empty memory. A process is 
 
 ### A block: three processes, two outputs
 
-Let z(b) be ready on R1 and q(e) be ready on R2, with b ≠ e. Whatever the memory is, let both do their updates, one directly after the other. Now the memory holds only a value of z and a value of q, and nobody in this block has seen anything from outside the block. Let Y be the solo output of z from here. It is b or e.
+Let z(b) be ready on R1 and q(e) be ready on R2. Whatever the memory is, let both do their updates, one directly after the other. Now the memory holds only a value of z and a value of q, and nobody in this block has seen anything from outside the block. Let Y be the solo output of z from here. It is b or e.
 
-- If Y = b, take a third process u(e) that is ready on R1. Running alone, it first overwrites the value of z. From then on it sees only values that come from input e, so it outputs e.
-- If Y = e, take a third process v(b) that is ready on R2. Running alone, it first overwrites the value of q. From then on it sees only values that come from input b, so it outputs b.
+- If Y = b, take a third process u(d) that is ready on R1. Running alone, it first overwrites the value of z. From then on it sees only values that come from the inputs e and d, so it outputs e or d.
+- If Y = e, take a third process v(d) that is ready on R2. Running alone, it first overwrites the value of q. From then on it sees only values that come from the inputs b and d, so it outputs b or d.
 
-In both cases z and the third process have different solo outputs. By Lemma U there is a continuation of z, q and the third process with two different outputs. We stop as soon as the second value is output. Both outputs are in {b, e}. What z(b) and q(e) have done before these two updates is a fixed part of their solo runs, so their states, their pending updates and Y are known in advance. The third process, its input and its preparation can therefore be chosen before the execution starts, and a process that is not chosen stays free for later use.
+In both cases z and the third process have different solo outputs. By Lemma U there is a continuation of z, q and the third process with two different outputs. We stop as soon as the second value is output. Both outputs are in {b, e, d}. What z(b) and q(e) have done before these two updates is a fixed part of their solo runs, so their states, their pending updates and Y are known in advance. The third process and its preparation can therefore be chosen before the execution starts, and a process that is not chosen stays free for later use.
 
-In the same way, two processes ready on R1 and R2 with the same input b give a block with one output: both do their updates, and one of them runs alone and outputs b.
+In the same way, two processes ready on R1 and R2 give a block with one output: both do their updates, and one of them runs alone and outputs one of their two inputs.
 
-Different blocks get disjoint sets of inputs, and every process outside the blocks gets an input of its own that is in none of these sets. A block with three processes needs two inputs, and a block with two processes needs one, so n inputs are enough.
+All inputs are different, so blocks without a common process have no common output, and none of their outputs is the input of a process outside the block.
 
 ### Choosing the blocks
 
@@ -90,11 +94,11 @@ i + 2g + h + ⌊2r/3⌋ = ⌊(2n + i + h)/3⌋ ≥ ⌊(2n + 1)/3⌋,
 
 since h ≥ 1. If all processes are immediate, there are n outputs. ∎
 
-**The smallest case.** For n = 4 and k = 2 the construction gives at least 3 different outputs, for example with one solo run and one block with three processes.
+**The smallest case with k ≥ 2.** For n = 4 and k = 2 the construction gives at least 3 different outputs, for example with one solo run and one block with three processes.
 
 ## Not covered
 
-- Lower bounds of 4 or more registers, the range k + 2 ≤ n < k + 1 + ⌈k/2⌉ (for anonymous processes n < k + 1 + ⌈k/3⌉), and small input sets.
+- New lower bounds of 4 or more registers, the values of n from k + 2 up to the bounds of the theorems, and input sets smaller than described above.
 - There is no Lean formalization.
 
 ## References
