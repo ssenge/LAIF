@@ -302,3 +302,42 @@ name = "U05W1_Orders"
 
 [[lean_lib]]
 name = "U05W1_Tail"
+
+[[lean_lib]]
+name = "U05W2Axioms"
+
+[[lean_lib]]
+name = "U05W2_Bits"
+
+[[lean_lib]]
+name = "U05W2_Defs"
+
+[[lean_lib]]
+name = "U05W2_Main"
+
+[[lean_lib]]
+name = "U05W2_NonVac"
+
+[[lean_lib]]
+name = "U05V1Axioms"
+
+[[lean_lib]]
+name = "U05V1_Main"
+
+[[lean_lib]]
+name = "U05V1_NonVac"
+
+[[lean_lib]]
+name = "U05V1_Stage"
+
+[[lean_lib]]
+name = "U05V2Axioms"
+
+[[lean_lib]]
+name = "U05V2_Chain"
+
+[[lean_lib]]
+name = "U05V2_Full"
+
+[[lean_lib]]
+name = "U05V2_Main"
