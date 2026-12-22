@@ -22,13 +22,13 @@ Suppose a protocol for n = 4, k = 2 with two components R1 and R2 exists. Write 
 
 ## Step 1: a hidden output
 
-Consider a configuration in which u(a) has only scanned the empty memory, every component that is not empty is overwritten by the first update of u, no other process has input a, two other processes are about to update R1 and R2, and nobody has seen a value of u. Let u run alone. It sees only its own values, as in its solo run from the start, so it outputs a. Then let the two other processes do their updates. These overwrite both components, so the memory and the states of the other three processes are as if u had not moved after its first scan.
+Consider a configuration in which u(a) has only scanned the empty memory, u is about to update a component that contains the only entry in memory, if there is one, no other process has input a, two other processes are about to update R1 and R2, and nobody has seen a value of u. Let u run alone. It sees only its own values, as in its solo run from the start, so it outputs a. Then let the two other processes do their updates. These overwrite both components, so the memory and the states of the other three processes are as if u had not moved after its first scan.
 
-The other three processes therefore never output a: to them, the execution is the same as one in which u has a different input. Since at most two values may be output, **from here on the other three processes output at most one value** in every continuation.
+The other three processes therefore never output a: they cannot distinguish the execution from one in which u has a different input and does no update, and validity applies there. Since at most two values may be output, **from here on the other three processes output at most one value** in every continuation.
 
 ## Step 2: the output of a third process is fixed by a pair
 
-Let H be a reachable configuration and p, q, t three processes without output, where p is about to scan. Suppose that every execution from H in which only p, q and t move outputs at most one value.
+Let H be a reachable configuration and p, q, t three processes without output, where p is about to scan. Suppose that in every continuation from H in which only p, q and t move, at most one value is output during that continuation.
 
 The simulation of [1, Section 4], with a covering simulator for the ordered pair (p, q) and a direct simulator for t, lets two simulators simulate three processes on two components. The covering simulator gets the smaller identifier. The simulation is stated in [1] from initial configurations. To start it at H, the simulated memory gets the contents of H and the simulated processes get their states in H. A process that is about to update gets an additional scan first, whose result is ignored and which is removed when the simulated execution is read off. The induction that yields the simulated execution and the argument for termination only use that the simulated configurations are reachable, and that solo runs end. The two simulators then form a wait-free protocol from registers, and their outputs always agree by the assumption on H.
 
@@ -42,7 +42,7 @@ When the covering simulator runs alone, each of its block updates is atomic and 
 
 For each process and input, consider the component of its first update, and whether its solo run from the empty memory ever updates the other component. For the four processes together there are at most 4^4 = 256 patterns. By the pigeonhole principle, among 769 inputs there are four with the same pattern. All inputs below are from such a set, on which both properties depend only on the process, and at most four distinct inputs are used at a time. Let f(p) be the component of the first update of p.
 
-All processes do their first scan before any update. A process is *fresh* after this scan. A process is only advanced while the component other than f(p) is empty. It is *advanced* if it ran alone from a fresh state, updated only the component f(p), and is now about to update the other component for the first time. Its first update overwrites f(p), so it has seen no value except its own.
+In all executions below, every process does its first scan before any update. A process is *fresh* from this scan until its first update. A process is only advanced while the component other than f(p) is empty. It is *advanced* if it ran alone from a fresh state, updated only the component f(p), and is now about to update the other component for the first time. It stays advanced until it does this update, even if another process updates that component in the meantime. Its first update overwrites f(p), so it has seen no value except its own.
 
 ## Step 4: f = R1 for at least three processes
 
@@ -57,7 +57,7 @@ By symmetry between R1 and R2, this covers every case except two processes with 
 
 **First history.** After q is ready, u(a) runs alone and outputs a. Then z(b) and q(e) do their updates, and J is reached with w fresh. By Step 1, z, q and w output at most one value from here. By Step 2, w running alone outputs Y(J).
 
-This output is e. To see this, replace z(b) by z(e) and call the result J′. By validity every output of an execution from J′ in which only z and q move is e, so Y(J′) = e, and w running alone outputs e from J′. The first step of w overwrites R1, the only component in which J and J′ differ, and z does not move. So w outputs e from J as well, and Y(J) = e.
+This output is e. To see this, replace z(b) by z(e) and call the result J′. An execution from J′ in which only z and q move looks to them like one in which all inputs are e, so by validity every output is e. Hence Y(J′) = e, and w running alone outputs e from J′. The first step of w overwrites R1, the only component in which J and J′ may differ, and z does not move. So w outputs e from J as well, and Y(J) = e.
 
 **Second history.** After q is ready, w(b) runs alone until it is advanced. Then u(a) runs alone, overwrites R1, sees only its own values and outputs a. Then z(b) and q(e) do their updates. The memory and the states of z and q are the same as in J, so the covering simulator for (z, q) has the same solo output Y(J) = e. By Step 1, z, q and w output at most one value from here, so by Step 2 w running alone outputs e.
 
