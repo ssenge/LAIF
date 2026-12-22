@@ -67,6 +67,11 @@ The pulse of k_1 switches off all w_j by round T(H) + 2L, and their last spikes 
 
 If x_i is off, z_i fires in turn i. If x_i is on, z_i fires in no turn. ∎
 
+## Remarks
+
+- The threshold q = RL + 1 of the outputs fits the bound RL in the proof. For R = 2 and L = 2, 3, 4 it cannot be lowered: `sim/pool_threshold.py` gives latencies for which RL spikes reach an output with its input on in one round.
+- The pulse of k_2 gives every turn the same start, which keeps the invariant short. It is not claimed to be necessary.
+
 ## Time
 
 All outputs that have to fire do so within n turns, that is, within O(nRL³) rounds.
