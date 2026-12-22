@@ -15,6 +15,7 @@ import CdsBcast
 import CdsBcastFull
 import CdsTheorem5
 import CdsPlanar
+import CdsUniform
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -264,3 +265,38 @@ import CdsPlanar
 #print axioms CdsPlanar.cds_theorem5_two_planar
 #print axioms CdsPlanar.planar_connected_two
 #print axioms CdsPlanar.cds_planar_nonvacuous
+#print axioms CdsUniform.rkey_recOf
+#print axioms CdsUniform.ctrM_fix
+#print axioms CdsUniform.ctrM_spec
+#print axioms CdsUniform.ctrM_mem
+#print axioms CdsUniform.near_succ
+#print axioms CdsUniform.near_mono
+#print axioms CdsUniform.near_adj
+#print axioms CdsUniform.ctrM_near
+#print axioms CdsUniform.near_cell
+#print axioms CdsUniform.near_of_cwalk
+#print axioms CdsUniform.rwalk_of_cwalk
+#print axioms CdsUniform.cwalk_of_rwalk
+#print axioms CdsUniform.rdel_iff
+#print axioms CdsUniform.run_phase1
+#print axioms CdsUniform.conn_step2
+#print axioms CdsUniform.conn_step3
+#print axioms CdsUniform.mem_outU
+#print axioms CdsUniform.bitB_out
+#print axioms CdsUniform.run_phase2
+#print axioms CdsUniform.run_phase3
+#print axioms CdsUniform.outU_conn
+#print axioms CdsUniform.conn_total
+#print axioms CdsUniform.conn_dom
+#print axioms CdsUniform.coef_nonneg
+#print axioms CdsUniform.three_le_of_twelve
+#print axioms CdsUniform.cds_theorem1_uniform
+#print axioms CdsUniform.cds_theorem2_uniform
+#print axioms CdsUniform.cds_corollary4_uniform
+#print axioms CdsUniform.cds_corollary3_uniform
+#print axioms CdsUniform.twoNets_planar
+#print axioms CdsUniform.outU_allTrueU
+#print axioms CdsUniform.two_le_card_of_isTotalDom
+#print axioms CdsUniform.uniform_nonvacuous
+#print axioms CdsUniform.uniform_nonvacuous_random
+#print axioms CdsUniform.out_zero
