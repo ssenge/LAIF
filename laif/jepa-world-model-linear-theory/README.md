@@ -39,11 +39,13 @@ So the action response of an encoder is bounded by its prediction loss. If in ad
     |B̃ᵀv|² / ((1 + M_ε)(1 − vᵀÃv)) → |B̃ᵀv|² / (2(1 − vᵀÃv))   (ε → 0)
 
 of the action variance, for every ε > 0. A readout of the difference z_{t+1} − z_t does the same.
-(c) For static modes and decoupled scalar modes with (αᵢ, bᵢ², qᵢ), αᵢ² + bᵢ² + qᵢ = 1, where bᵢ² is the share of the variance of mode i due to its action, the infimum of L + λL_inv keeps mode i at full scale only when
+(c) Let K = 1. For static modes and decoupled scalar modes with (αᵢ, bᵢ², qᵢ), αᵢ² + bᵢ² + qᵢ = 1 and 0 ≤ αᵢ < 1, where bᵢ² is the share of the variance of mode i due to its action, the infimum of L + λL_inv keeps mode i at full scale only when
 
     λ > λᵢ = 2(1 + αᵢ) qᵢ/bᵢ²,
 
-and below λᵢ it is approached by latents whose action response tends to 0.
+and below λᵢ it is approached by latents whose action response tends to 0. For negative αᵢ this can fail: with the modes (−3/5, 11/25, 1/5) and
+(−24/25, 71/2500, 1/20) and λ = 1/2, the latent with squared weights 25/169 and 144/169 on them has cost 0.337 (without the common constant λ(m − 1)), below 0.356, the least cost of a single
+mode at full scale or on a static latent. For K > 1 the thresholds compare the two costs of one mode, and that no mixture is better is checked only numerically.
 
 **Theorem 4 (the action-covariance term).** For a horizon H ≥ 1 let
 
@@ -134,7 +136,7 @@ With the weight 0.03, or 0.1 falling to 0, the variant keeps the gain under the 
 |---|---|---|---|
 | Theorem 1 | Linear world with normal noise, white normal actions independent of the state, injective linear observation, linear encoder with EΣEᵀ = I, any predictor of z_{t+1} from (z_t, a_t) | In whitened coordinates, Lean: the identity for linear predictors (`loss_eq`, `predErr_min`), the lower bound with its equality case (`loss_ge_smallest`, assuming the extremal property of the trace [13]), the loss of coordinate latents for decoupled modes (`decoupled_min`) and the condition for zero loss (`loss_zero_iff`); the rest: Claim; checked numerically | 2026-11-24 |
 | Theorem 2 | As Theorem 1, with Q ⪰ σ²BBᵀ | In whitened coordinates, Lean: the bound (`response_le`, with `whiten_noise`), and G = 0 and MMᵀ = I at zero loss (`response_zero_of_loss_zero`, `minimizer_orthogonal`); the rest: Claim; checked numerically | 2026-11-24 |
-| Theorem 3 | As Theorem 1; (b) for K = 1 and a static direction; (c) for static and decoupled scalar modes | In whitened coordinates, Lean: (a) for linear readouts (`inv_loss`), the action response and the explained share with its limit in (b) (`static_dir`, `share_formula`), the comparison of the two costs in (c) (`lambda_threshold`); the rest: Claim; checked numerically | 2026-11-24 |
+| Theorem 3 | As Theorem 1; (b) for K = 1 and a static direction; (c) for K = 1, static and decoupled scalar modes with 0 ≤ αᵢ < 1 | In whitened coordinates, Lean: (a) for linear readouts (`inv_loss`), the action response and the explained share with its limit in (b) (`static_dir`, `share_formula`), the comparison of the two costs in (c) (`lambda_threshold`); the rest: Claim; checked numerically | 2026-11-24 |
 | Theorem 4 | As Theorem 1; (d) for the world of Theorem 3(c) | In whitened coordinates, Lean: the trace identity and 0 ⪯ W̃_H ⪯ I (`cov_action`, `W_le_one`), the maximum in (b) (`T_max`, assuming the extremal property of the trace [13]), (c) (`reach_ellipsoid`), the tilted latent and the threshold of one scalar mode in (d) (`T_static`, `mu_threshold`); the rest: Claim; checked numerically | 2026-11-24 |
 | Theorem 5 | (a) any differentiable encoder, population or batch covariances; (b) the world of Theorem 3(c); (c) as Theorem 1, the formula for one scalar mode | Lean: (a) (`zero_grad_blind_matrix`), one column turned towards one mode in (b) (`rotation_objective`), the scalar objective f in (c) (`unsquared_not_min`); the rest: Claim; checked numerically | 2026-11-24 |
 | Pixel test | The world above, K = 4, 3 seeds, 3000 steps; not the architecture or the tasks of [1] | Numerical only | 2026-11-25 |

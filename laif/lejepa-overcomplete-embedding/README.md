@@ -73,9 +73,10 @@ linear, their output is N(0, I_M), and so they are also optimal under exact SIGR
 identifiable from every optimal encoder if and only if its N coordinates are among the M most persistent ones. A
 nuisance coordinate with ρ > ρ_z^{1/2} contributes its quadratic Hermite feature before the latent does.
 
-**Corollary 6 (no nuisance).** For d = N < M, the M largest eigenvalues include products ρᵢρⱼ of degree 2, and the
-whitened optimum fills the M − N surplus coordinates with quadratic Hermite features of z. For equal ρ its loss is at
-most 2N(1 − ρ) + 2(M − N)(1 − ρ²), of order 1 − ρ, and z is read out exactly by a linear map. These encoders are not
+**Corollary 6 (no nuisance).** For d = N < M, the M largest eigenvalues include products of degree 2 or more, and the
+whitened optimum fills surplus coordinates with Hermite features of z of these degrees. For equal ρ and
+M ≤ N + N(N + 1)/2, quadratic features suffice and the smallest loss is 2N(1 − ρ) + 2(M − N)(1 − ρ²), of order 1 − ρ,
+and z is read out exactly by a linear map. These encoders are not
 normal, so exact SIGReg excludes them.
 
 **Theorem 7 (linear readout under exact SIGReg).** Let d = N < M and h(z) ∼ N(0, I_M). No linear map A has
@@ -156,7 +157,7 @@ R → ∞ that limit tends to N(0, I_2). Each g_{K,R} is slope-bounded, so L ≤
 | Proposition 3 | Locally slope-bounded encoders, M > N | Lean (`not_map_eq`) | 2026-11-21 |
 | Theorem 4 | Output law with a density and E‖X‖² = M | Lean for the inequality (`kl_lower`, `kl_lower_gauss`), assuming the data processing inequality and the entropy bound of [4] | 2026-11-21 |
 | Theorem 5 | Encoders with E h = 0 and E hhᵀ = I_M (exact SIGReg included); normal worlds with nuisance coordinates | Claim; checked numerically | 2026-12-10 |
-| Corollary 6 | No nuisance, M > N | Claim; checked numerically | 2026-12-10 |
+| Corollary 6 | No nuisance, M > N; the formula for equal ρ and M ≤ N + N(N + 1)/2 | Claim; checked numerically | 2026-12-10 |
 | Theorem 7 | Exact SIGReg, no nuisance, M > N | Claim; the order in δ reached numerically for N = 1, M = 2 | 2026-12-10 |
 | Theorem 8 | Any world with maximal correlation ρ_max < 1, finite second moments; D the SIGReg statistic for the weight e^{−t²/2} | Lean for the inequality with any finite direction set of second moment I/M, the correlation bound per coordinate as hypothesis; the uniform average over the sphere and uniqueness: Claim; checked numerically | 2026-12-11 |
 | Proposition 9 | Normal world, encoders s U z | Claim; checked numerically | 2026-12-11 |
