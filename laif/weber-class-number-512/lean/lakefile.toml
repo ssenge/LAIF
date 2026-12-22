@@ -148,3 +148,18 @@ name = "U13W2_Grh"
 
 [[lean_lib]]
 name = "U13W2_Main"
+
+[[lean_lib]]
+name = "U13V1Axioms"
+
+[[lean_lib]]
+name = "U13V1_Main"
+
+[[lean_lib]]
+name = "U13V1_Poitou"
+
+[[lean_lib]]
+name = "U13V1_Refute"
+
+[[lean_lib]]
+name = "U13V1_Schwartz"
