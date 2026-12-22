@@ -26,7 +26,7 @@ from a constraint on the teacher distribution in [5].
 
   the largest eigenvalue of the normalized cross-view moment (the top canonical correlation of the two views when
   no negative eigenvalue is larger in modulus, as for augmentations that keep views positively correlated), for any
-  number K of prototypes. For whitened features the same
+  number K ≥ 2 of prototypes. For whitened features the same
   holds with an EMA teacher of any rate. Without sharpening (τ_t = τ_s) the uniform state is never unstable, since
   ρ₁ ≤ 1.
 - **Global dynamics for two prototypes.** For jointly Gaussian whitened views with ρ₁ < 1 and K = 2, the head flow is exactly
@@ -39,8 +39,9 @@ from a constraint on the teacher distribution in [5].
 - **Centering.** For features z = m + ξ with Cov ξ = I and E ξ′ξᵀ = R, without centering the mean direction
   m̂ = m/|m| is unstable as soon as (m̂ᵀRm̂ + |m|²)/(1 + |m|²) > τ_t/τ_s, which for every τ_t < τ_s holds once |m| is
   large enough: one prototype takes all inputs. Centering the teacher logits removes the |m|² term from the teacher
-  side, and the boundary becomes τ_t < ρ̃₁τ_s with ρ̃₁ = λ_max((I + mmᵀ)^{−1/2} R (I + mmᵀ)^{−1/2}) ≤ ρ₁ (equality iff
-  m ⊥ e₁). If the student input is centred as well, the boundary is τ_t < ρ₁τ_s.
+  side, and the boundary becomes τ_t < ρ̃₁τ_s with ρ̃₁ = λ_max((I + mmᵀ)^{−1/2} R (I + mmᵀ)^{−1/2}). If ρ₁ ≥ 0
+  then ρ̃₁ ≤ ρ₁, and for ρ₁ > 0 equality holds iff m is orthogonal to some top eigenvector of R (for ρ₁ < 0 the
+  inequality is reversed). If the student input is centred as well, the boundary is τ_t < ρ₁τ_s.
 - **Real features.** For a randomly initialized ResNet-18 (seed 0, d = 512) on 4000 CIFAR-10 images with DINO-type
   augmentations, the in-sample estimate of ρ₁ is 0.772, so
   τ_t* = 0.0772 at τ_s = 0.1. A free linear head with K = 2 or K = 16 trained by the centred DINO loss on these frozen
@@ -163,7 +164,9 @@ rotation orbit W ↦ WQ.
 **Centering.** With z = m + ξ, Cov ξ = I and E ξ′ξᵀ = R, the second moments are I + mmᵀ and R + mmᵀ. Without
 centering the linearization is Ẇ = (1/(K τ_s)) P W ((R + mmᵀ)/τ_t − (I + mmᵀ)/τ_s), whose quadratic form in the
 direction m has the extra term |m|²(1/τ_t − 1/τ_s) > 0. With c the mean teacher logit, the teacher sees W̄ξ′, and the
-matrix becomes R/τ_t − (I + mmᵀ)/τ_s, whose top generalized eigenvalue gives ρ̃₁. With centred student inputs the
+matrix becomes R/τ_t − (I + mmᵀ)/τ_s, whose top generalized eigenvalue gives ρ̃₁. Since
+vᵀRv/(|v|² + (m·v)²) ≤ vᵀRv/|v|² whenever vᵀRv ≥ 0, ρ₁ ≥ 0 gives ρ̃₁ ≤ ρ₁, and for ρ₁ > 0 equality needs a maximizer v with
+m·v = 0 and Rv = ρ₁v. With centred student inputs the
 student term is I/τ_s and the boundary is ρ₁.
 
 **Gradient flow.** For R = ρI and Gaussian views, E[z | z′] = ρz′. With p_τ(x) = softmax(Wx/τ) the update of row k

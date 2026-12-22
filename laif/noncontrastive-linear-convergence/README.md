@@ -32,7 +32,7 @@ becomes symmetric, and describes the structure of the equilibrium sets.
   of S₂ are open, and S₂ exists exactly when Δ > 0.
 - **Proposition 3 (EMA, m = 1).** The same holds for the EMA flow, with C → A in the limit.
 - **Proposition 4 (any m).** No nonzero equilibrium of either flow is isolated: each lies on an orbit of equilibria of
-  dimension at least m(2n − m − 1)/2, and every direction along the orbit is a zero eigenvector of the Jacobian. This hints at a possible gap in the
+  dimension at least k(2n − k − 1)/2 with k = rank A ≥ 1 (m(2n − m − 1)/2 if A has rank m), and every direction along the orbit is a zero eigenvector of the Jacobian. This hints at a possible gap in the
   asymptotic stability of Proposition 4.10 of [1]. Its conclusion holds in the form of a normally attracting set of
   equilibria: when the other eigenvalues have negative real part, every solution that starts near such an
   equilibrium stays near it and converges to an equilibrium close to it.
@@ -141,9 +141,9 @@ union of C¹ submanifolds of codimension one.
 
 ### Proposition 4
 
-The flows are equivariant under the orthogonal group: (A, B, C) ↦ (QA, QBQᵀ, QC) maps solutions to solutions. If A has
-rank m, the orbit of an equilibrium has dimension at least dim O(n) − dim O(n − m) = m(2n − m − 1)/2, which equals the
-dimension of the varieties {U√S : UᵀU = I} of [1]. The tangent vectors (KA, KB − BK, KC), with K skew-symmetric, lie in
+The flows are equivariant under the orthogonal group: (A, B, C) ↦ (QA, QBQᵀ, QC) maps solutions to solutions. At a
+nonzero equilibrium A ≠ 0, since A = 0 forces B = 0 and C = 0. If A has rank k, the orbit has dimension at least
+dim O(n) − dim O(n − k) = k(2n − k − 1)/2, which for k = m equals the dimension of the varieties {U√S : UᵀU = I} of [1]. The tangent vectors (KA, KB − BK, KC), with K skew-symmetric, lie in
 the kernel of the Jacobian. They give a skew-symmetric M = DAᵀ − BᵀE, the case with eigenvalue 0 in the proof of
 Proposition 4.10 of [1] (with P = AAᵀ = BᵀB, M = KP + PK − BᵀKB). Nearby equilibria on the orbit do not
 converge to each other, so asymptotic stability holds for the set of equilibria and not for a single point. The
