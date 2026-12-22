@@ -89,4 +89,4 @@ Not formalized: Theorem 3 (iii) and the statements of Corollary 4 about almost e
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check the proofs, to write the simulation scripts, and to draft the text.
+Claude Opus 5.5, Claude Opus 5.6 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check the proofs, to write the simulation scripts, and to draft the text.

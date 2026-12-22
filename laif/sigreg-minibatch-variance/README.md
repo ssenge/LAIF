@@ -58,11 +58,16 @@ The first two terms come from the random directions and the last from the batch.
 
 For the two quadratures in use, 17 points on [−5, 5] and 17 points on [0, 3] with doubled weights, the constants C(1), V(1) and 2S₂² agree with those of the integral to within 7·10⁻⁴, and the mean is 1.0594 and 1.0525. At N = 32 the exact average E F(r) is 10.6 % above 2S₂²/K at K = 16, 1.3 % at K = 128 and 0.2 % at K = 1024.
 
-**Proposition 6 (near the null, to leading order in Δ).** Let z ∼ N(0, I + Δ) with tr Δ = 0, let the M directions be drawn uniformly and afresh for each batch, and let δ_m = a_mᵀΔa_m, so that slice m is N(0, 1 + δ_m). For any weight or quadrature as in Proposition 5, with D(s) = Σₗ wₗ(e^{−stₗ²/2} − gₗ)² and B(s) = Σₗ wₗ(1 − e^{−stₗ²}),
+**Proposition 6 (near the null).** Let z ∼ N(0, I + Δ) with tr Δ = 0 and operator norm ‖Δ‖ ≤ 1/2, let the M directions be drawn uniformly and afresh for each batch, and let δ_m = a_mᵀΔa_m, so that slice m is N(0, 1 + δ_m). For any weight or quadrature as in Proposition 5, with D(s) = Σₗ wₗ(e^{−stₗ²/2} − gₗ)² and B(s) = Σₗ wₗ(1 − e^{−stₗ²}),
 
-    Var S ≈ (1/M) Var[N D(1 + δ) + B(1 + δ)] + E[(1/M²) Σ_{m,m′} F(r_{mm′})] + 4N E[(1/M²) Σ_{m,m′} δ_m δ_{m′} Γ(r_{mm′})],
+    Var S = (1/M) Var[N D(1 + δ) + B(1 + δ)] + E[(1/M²) Σ_{m,m′} F(r_{mm′})] + 4N E[(1/M²) Σ_{m,m′} δ_m δ_{m′} Γ(r_{mm′})] + R,
+    |R| ≤ C [‖Δ‖²_F/K² + (1/M + K^{−1/2}) N ‖Δ‖³_F/K³]   for all K ≥ 2 and M, N ≥ 1,
 
-where F is the null covariance of Proposition 5 and Γ(r) = (1/4) Σₗₘ wₗwₘ tₗ²tₘ² gₗ²gₘ² (cosh(tₗtₘr) − 1) is the covariance at correlation r of the first projection G₁(x) = −(1/2) Σₗ wₗtₗ²gₗ(cos tₗx − gₗ). The first term comes from the directions moving the mean, the second is the null part, and the third grows linearly in N; to leading order in 1/K it is 4N[Γ(1) E δ²/M + (1 − 1/M)(D″(1)²/2) E(δδ′r²)] with E δ² = 2‖Δ‖²_F/(K(K + 2)) and E(δδ′r²) = 4‖Δ‖²_F/(K(K + 2))². For the integral, Γ(1) = γ.
+where C depends only on the knots and weights, F is the null covariance of Proposition 5 and Γ(r) = (1/4) Σₗₘ wₗwₘ tₗ²tₘ² gₗ²gₘ² (cosh(tₗtₘr) − 1) is the covariance at correlation r of the first projection G₁(x) = −(1/2) Σₗ wₗtₗ²gₗ(cos tₗx − gₗ). The first term comes from the directions moving the mean, the second is the null part, and the third grows linearly in N. For two independent uniform directions, exactly,
+
+    E[δδ′ Γ(r)] = (2‖Δ‖²_F/(K(K + 2))) E[Γ(r)(K r² − 1)/(K − 1)],
+
+so to leading order in 1/K the third term is 4N[Γ(1) E δ²/M + (1 − 1/M)(D″(1)²/2) E(δδ′r²)] with E δ² = 2‖Δ‖²_F/(K(K + 2)) and E(δδ′r²) = 4‖Δ‖²_F/(K(K + 2))². For the integral, Γ(1) = γ, and the bound on R holds as well. For fixed K and M, as N grows, the formula therefore gives the part of the ‖Δ‖²_F coefficient of Var S that grows with N; the part that does not depend on N is not determined.
 
 For large N the first term is N² D″(1)² Var(δ²)/(4M). The expected excess N D″(1) E δ²/2 of one batch therefore has a relative spread of at least ρ/√M from the directions alone, for every N, with
 
@@ -86,7 +91,24 @@ Taken together, the noise from random directions is removed by integrating them 
 
 **Proposition 5.** Here T = (1/N) Σⱼₖ H(Xⱼ, X_k) with H(x, y) = Σₗ wₗ[(cos tₗx − gₗ)(cos tₗy − gₗ) + sin tₗx sin tₗy], and E cos(tX) = g(t), E sin(tX) = 0 give E H(x, Y) = 0, so the splitting of Propositions 1 and 2 applies. For (X, X′) normal with correlation r, aX ± bX′ is normal with variance a² + b² ± 2abr, so E cos(aX) cos(bX′) = g(a)g(b) cosh(abr) and E sin(aX) sin(bX′) = g(a)g(b) sinh(abr); the mixed terms vanish by symmetry. With cₗ = cos tₗx − gₗ and sₗ = sin tₗx, E[H(X, Y) H(X′, Y′)] = Σₗₘ wₗwₘ[(E cₗ(X)cₘ(X′))² + (E sₗ(X)sₘ(X′))²] gives C(r). Since H(x, x) = Σₗ wₗ(1 + gₗ² − 2gₗ cos tₗx), Cov(H(X, X), H(X′, X′)) = 4 Σₗₘ wₗwₘ gₗgₘ Cov(cos tₗX, cos tₘX′) gives V(r). (b) From cosh u − 1 = u²/2 + O(u⁴) and sinh u = u + O(u³), C(r) = S₂²r² + O(r⁴) and V(r) = 2S₂²r² + O(r⁴), so the terms in N cancel. (c) Every slice is N(0, 1) whatever its direction, so the mean of S given the directions is constant, and Var S is the average over the directions of the conditional covariances. Two different fresh directions have r with the stated density and E r² = 1/K.
 
-**Proposition 6.** Given the directions, slice m is N(0, s_m), and E[S | directions] = (1/M) Σ_m [N D(s_m) + B(s_m)], which gives the first term through Var S = E Var(S | directions) + Var E(S | directions). Given the directions, the kernel H is no longer degenerate: its first projection under N(0, 1 + δ) is h₁(x) = E H(x, √(1 + δ) Y) = δ G₁(x) + O(δ²), with G₁ the derivative in s at s = 1, and the decomposition of the statistic into its projections adds 4N Σ_{m,m′} Cov(h₁^m, h₁^{m′})/M² to the null covariances of Proposition 5, whose own change is of order Δ without a factor N. For a correlated normal pair the cosine identity of Proposition 5 gives Γ, and Γ(r) = (D″(1)²/2) r² + O(r⁴) since D″(1) = (1/2) Σₗ wₗtₗ⁴gₗ². The moments of δ follow from a = g/|g| with g standard normal and independent of |g|: the cumulants of gᵀΔg are 2^{n−1}(n − 1)! tr Δⁿ, so E(gᵀΔg)² = 2 tr Δ² and E(gᵀΔg)⁴ = 12 (tr Δ²)² + 48 tr Δ⁴, while E|g|⁴ = K(K + 2) and E|g|⁸ = K(K + 2)(K + 4)(K + 6). For E(δδ′r²), E[(a′ᵀΔa′)(a′ᵀa)²] = 2 aᵀΔa/(K(K + 2)) for a uniform a′.
+**Proposition 6.** *Split.* Given the directions, slice m is N(0, 1 + δ_m), and E[S | directions] = (1/M) Σ_m [N D(1 + δ_m) + B(1 + δ_m)]. With Var S = Var E(S | directions) + E Var(S | directions) and independent directions this gives the first term exactly.
+
+*Covariance of two slices.* Let X = aᵀz and X′ = a′ᵀz have variances s = 1 + δ and s′ = 1 + δ′ and covariance c = r + e with e = aᵀΔa′ (for a = a′: r = 1 and e = δ). Put qₗ = e^{−stₗ²/2}, uₗ = qₗ − gₗ, likewise q′ₗ and u′ₗ with s′, and
+
+    Pₗₘ = Cov(cos tₗX, cos tₘX′) = qₗq′ₘ(cosh(tₗtₘc) − 1),   Qₗₘ = E[sin tₗX sin tₘX′] = qₗq′ₘ sinh(tₗtₘc).
+
+Then H(x, y) = h₀ + h(x) + h(y) + H̃(x, y) with h₀ constant, h(x) = Σₗ wₗuₗ(cos tₗx − qₗ) and H̃(x, y) = Σₗ wₗ[(cos tₗx − qₗ)(cos tₗy − qₗ) + sin tₗx sin tₗy], which has mean 0 in each argument. Counting the index pairs that coincide gives, exactly,
+
+    Cov(T, T′) = 2(1 − 1/N) C* + V*/N + 4((N − 1)²/N) Γ* − 4(1 − 1/N) Σₗₘ wₗwₘ (gₗu′ₘ + uₗgₘ) Pₗₘ,
+    C* = Σₗₘ wₗwₘ (Pₗₘ² + Qₗₘ²),   V* = 4 Σₗₘ wₗwₘgₗgₘ Pₗₘ,   Γ* = Cov(h(X), h′(X′)) = Σₗₘ wₗwₘuₗu′ₘ Pₗₘ.
+
+*Expansion.* Move (s, s′, c) on the straight line from (1, 1, r). Every point on it is again the covariance of a normal pair, so qₗq′ₘ e^{|tₗtₘc|} ≤ 1 there, and the first two derivatives of P and Q are at most polynomials in the knots, which are summable against the weights (integrable against e^{−t²/2} for the integral). Write (N − 1)²/N = N − 2 + 1/N. The part of Cov(T, T′) without the factor N is F(r), plus terms linear in δ, δ′ and e with coefficients that depend on r and N only, plus at most C(δ² + δ′² + e²). The linear terms have mean 0: for fixed a, the mean of a function of aᵀa′ over a′ does not depend on a and E δ = 0; and E[a′ f(aᵀa′) | a] is a multiple of a, so E[e f(r)] is a multiple of E aᵀΔa = 0. For the part with the factor N, uₗ = −(tₗ²/2)gₗδ + O(δ²) gives
+
+    |Γ* − δδ′Γ(r)| ≤ C |δδ′| [|e|(|r| + |e|) + (|δ| + |δ′|)(r² + e²)].
+
+*Moments.* A homogeneous polynomial of bounded degree in a uniform direction a = g/|g|, with g standard normal and independent of |g|, has L^p norm at most a constant times its L² norm, with a constant that does not depend on K, since this holds for g and E|g|^q ≥ K^{q/2} for q ≥ 2. Hence in every L^p the variables δ and e are at most C‖Δ‖_F/K, and r is at most C K^{−1/2}, where ‖Δ‖_F/K ≤ K^{−1/2}/2 by ‖Δ‖ ≤ 1/2. For two different directions the remainders are therefore at most C‖Δ‖²_F/K² and C N(‖Δ‖_F/K)³K^{−1/2}. For the M pairs with a = a′, of total weight 1/M, they are at most C‖Δ‖²_F/K² and C N(‖Δ‖_F/K)³. This is the bound on R.
+
+*The third term.* Since tr Δ = 0, a ↦ aᵀΔa is a spherical harmonic of degree 2, so E[δ Γ(r) | a′] = δ′ E[Γ(r)(K r² − 1)/(K − 1)], and E δ² = 2‖Δ‖²_F/(K(K + 2)). Here E[r²(K r² − 1)/(K − 1)] = 2/(K(K + 2)), and the higher powers of r contribute O(K^{−3}). With Γ(r) = (D″(1)²/2) r² + O(r⁴), since D″(1) = (1/2) Σₗ wₗtₗ⁴gₗ², the leading form follows with an error of order N‖Δ‖²_F/K⁵. The moments of δ follow from a = g/|g| with g standard normal and independent of |g|: the cumulants of gᵀΔg are 2^{n−1}(n − 1)! tr Δⁿ, so E(gᵀΔg)² = 2 tr Δ² and E(gᵀΔg)⁴ = 12 (tr Δ²)² + 48 tr Δ⁴, while E|g|⁴ = K(K + 2) and E|g|⁸ = K(K + 2)(K + 4)(K + 6). For E(δδ′r²), E[(a′ᵀΔa′)(a′ᵀa)²] = 2 aᵀΔa/(K(K + 2)) for a uniform a′.
 
 ## Scope and status
 
@@ -97,9 +119,9 @@ Taken together, the noise from random directions is removed by integrating them 
 | Proposition 3 | Null, the isotropic scale direction; (b) up to O(1) in the variance | (a): Lean for the minimizer in [1 − 4/N, 1] over scales s ≥ 1/2 and N ≥ 8 (`argmin_mem`), Claim for the expansion; (b): Lean for Var T′(1) = 4Nγ + O(1) (`variance_deriv_epT_bound`), Claim for the resulting deviation of the minimizer; checked numerically | 2026-11-22 |
 | Proposition 4 | Null, traceless shape directions, fresh uniform directions per batch, leading order in 1/K | Numerical, with a derivation to leading order | 2026-11-22 |
 | Proposition 5 | Null, any knots and positive weights; (c) for fresh uniform directions | (a), (b): Lean (`integral_quadStat`, `covariance_quadStat`, `quad_expansion`); (c): Claim; checked numerically | 2026-11-24 |
-| Proposition 6 | z ∼ N(0, I + Δ), tr Δ = 0, fresh uniform directions; leading order in Δ, and in 1/K for the linear term | Numerical, with a derivation to leading order; the moments of δ exact | 2026-11-24 |
+| Proposition 6 | z ∼ N(0, I + Δ), tr Δ = 0, ‖Δ‖ ≤ 1/2, fresh uniform directions; remainder bound with an unspecified constant | Claim; checked numerically | 2026-11-24, remainder bound 2026-12-22 |
 
-Not covered: embeddings that are not normal, normal embeddings beyond the leading order in Δ of Proposition 6, the gradient through a nonlinear encoder, and bounds on the remainders of Proposition 4.
+Not covered: embeddings that are not normal, normal embeddings with ‖Δ‖ > 1/2, the value of the constant in Proposition 6, the gradient through a nonlinear encoder, and bounds on the remainders of Proposition 4.
 
 ## Lean
 
@@ -124,6 +146,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts, on one core.
 
 - `quadrature_moments.py`: the formulas of Proposition 5 against the closed forms of Propositions 1 and 2 (a fine grid for the integral, to 10⁻⁹, also at r = 0.37). For both quadratures in use: the r² coefficient 2S₂² at N = 2, 64 and 4096, the mean, the variance of one slice and the covariance of two slices with r = 0.6 at N = 32 (40000 batches, within 6 % and 10 %), the exact average E F(r) at K = 16, 128 and 1024, and Var S for K = 16, M = 8 against part (c) (6000 batches, within 3 %).
 - `alt_variance.py`: Proposition 6 with the quadrature of the code of [1], K = 16 and Δ with eigenvalues ±0.3: the variance of S for M = 4 and 16 and N = 64, 256 and 1024 against the prediction (3000 batches each, ratios between 0.99 and 1.06), G₁ against a finite difference in s, and the spread of δ² against the closed form for ρ (1.207 and 1.206).
+- `prop6_bound.py`: the exact covariance of two slices with unequal variances against simulation (60000 batches), the identity for E[δδ′Γ(r)] by sampling, and the remainder of Proposition 6 divided by its bound without the constant, for K from 2 to 256, N from 1 to 10⁶ and two shapes of Δ: at most 0.77 for equal and 0.48 for different directions.
 
 Related work: that SIGReg falls short of its isotropic normal target in practice, with an excess that grows with the batch size, and a regularizer of the marginal laws of the magnitude and the direction of the features instead, are in [8].
 
@@ -140,4 +163,4 @@ Related work: that SIGReg falls short of its isotropic normal target in practice
 
 ## Use of AI
 
-Claude Opus 5.5 (Anthropic) was used throughout this research: to explore approaches, to develop and check the derivations, to write the simulation scripts, and to draft the text.
+Claude Opus 5.5, Claude Opus 5.6 and Claude Sonnet (Anthropic) were used throughout this research: to explore approaches, to develop and check the derivations, to write the simulation scripts, and to draft the text.
