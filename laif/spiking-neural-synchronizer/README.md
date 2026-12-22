@@ -33,7 +33,7 @@ threshold gates.
 
 ## Theorem 1 (n gates cannot wait longer than n rounds)
 
-*Take a network with a set S of start neurons, n further gates, and an output gate y ∉ S, and let L ≥ n + 1. Either y never fires,
+*Take a network with a set S of start neurons, and n further gates, one of which is the output gate y, and let L ≥ n + 1. Either y never fires,
 whatever the latencies are, or there are latencies in {1, ..., n + 1} for which y fires in one of the rounds 1, ..., n.*
 
 **Proof.** Write w⁺ = max(w, 0). Define sets of neurons in layers: F_0 = S, and F_{k+1} consists of F_k and all gates v with
@@ -101,34 +101,34 @@ long, and a neuron v of N fires in phase p of N' if and only if it fires in roun
   Here rep(u) = s_u if u is excitatory and rep(u) = s'_u if u is inhibitory.
 - *Start.* In round 0 the gate c_1 fires, and those neurons v that fire in round 0 of N.
 
-An input neuron of N has no gate rule of its own; in phase p it fires, according to its input in round p, in one or more of the first L + 1 rounds of the phase.
+An input neuron v of N has the gates m_v, s_v and s'_v, but v itself has no gate rule; in phase p it fires, according to its input in round p, in one or more of the first L + 1 rounds of the phase.
 An input that has the same value in all rounds may also fire in every round or never.
 
 **Proof.** The spike on the ring moves forward by one gate in at least 1 and at most L rounds. So it needs at least 4L and at most 4L² rounds from one tap to
 the next (at least 4L − 1 from the start to P_1). Phase p ≥ 1 begins in the round in which P_0 fires for the p-th time, and phase 0 begins in round 0. A phase lasts at most 16L² rounds.
 
-We show by induction on p that (i) v fires in phase p if and only if it fires in round p of N, and only in the first L + 1 rounds of the phase, and
+Inputs that fire in every round are treated at the end. For all other neurons v we show by induction on p that (i) v fires in phase p if and only if it fires in round p of N, and only in the first L + 1 rounds of the phase, and
 (ii) at the start of phase p ≥ 1 all m_v are silent and are seen as silent by s_v, and rep(v) has been seen by all gates, constantly for at least L rounds, as
 firing if v fired in round p − 1 of N and as silent otherwise; this stays so until P_1 fires in phase p. Phase 0 satisfies (i) by the choice of the
-start, and at its start all gates m_v, s_v, s'_v are silent.
+start and the convention for inputs, and at its start all gates m_v, s_v, s'_v are silent.
 
 Let p ≥ 0 and let T_0 be the first round of phase p.
 
 1. *Compute, p ≥ 1.* Without the spike of P_0 the potential of v is at most W(v) − 1 < b(v) + W(v), so v is silent. The spike of P_0 reaches v in one of the rounds
    T_0 + 1, ..., T_0 + L. In this round the potential is W(v) plus the potential of v in round p of N, by (ii). So (i) holds for p.
-2. *Store.* The spike of v reaches m_v by round T_0 + 2L, and m_v then fires in every round because of its self-loop. The gate s_v sees this from round
+2. *Store.* The spike of v reaches m_v by round T_0 + 2L, and m_v then fires in every round until the spike of R_C arrives, because of its self-loop. The gate s_v sees this from round
    T_0 + 3L at the latest. If v does not fire, m_v stays silent.
-3. *Clear the old values.* P_1 fires in round T_1 ≥ T_0 + 4L (or 4L − 1 if p = 0). The spike of R_A reaches s_v by round T_1 + 2L, when the potential of s_v is at most
+3. *Clear the old values.* P_1 fires in round T_1 ≥ T_0 + 4L (or 4L − 1 if p = 0). The spike of R_A reaches s_v by round T_1 + 2L, when the spike of P_2 has not been sent yet and the potential of s_v is at most
    2 + 1 − 4 < 2. So s_v becomes silent. It stays silent, because m_v alone contributes 1 < 2. All gates see rep(v) as silent from round T_1 + 4L at the latest.
 4. *Copy.* P_2 fires in round T_2 ≥ T_1 + 4L. Its spike reaches s_v in one of the rounds T_2 + 1, ..., T_2 + L. The gate s_v is silent then, and its potential is 1 + 1 = 2 if m_v fires and 1
    otherwise. So s_v starts to fire if and only if v fired in phase p, and its self-loop keeps it firing. All gates see the new value of rep(v) constantly from
    round T_2 + 3L on.
-5. *Clear the store.* P_3 fires in round T_3 ≥ T_2 + 4L, so after step 4. The spike of R_C reaches m_v by round T_3 + 2L. The potential of m_v is then at most 1 − 2 < 1, so m_v becomes silent, and s_v sees
+5. *Clear the store.* P_3 fires in round T_3 ≥ T_2 + 4L, so after step 4. The spike of R_C reaches m_v by round T_3 + 2L. No spike of v arrives in that round, so the potential of m_v is at most 1 − 2 < 1, so m_v becomes silent, and s_v sees
    this by round T_3 + 3L. The next phase begins in round T_3 + 4L or later, and no gate s_v changes before the next spike of P_1. This is (ii) for p + 1.
 
 The network has 16L ring gates, two inhibitors and at most four gates for each neuron of N.
 
-For an input v that fires in every round, the spike of R_C silences m_v for one round, and m_v fires again in the next round, long before the next spike of P_2. So s_v is set in every phase, as required. ∎
+For an input v that fires in every round, the spike of R_C silences m_v for one round, and m_v fires again in the next round, long before the next spike of P_2. So s_v is set in every phase, and rep(v) behaves as in (ii). ∎
 
 ## Corollary 2 (timers)
 
@@ -140,9 +140,9 @@ A *timer* with parameter t is a network with one start neuron whose output gate 
 firing pattern of the n gates and the start neuron in a round determines the next one. As the output fires, no pattern repeats before it does, so t ≤ 2^{n+1}.
 
 *Upper bound.* If t ≤ L, a chain of t gates fires after at least t and at most L t rounds. Let t > L and r = ⌈t/L⌉ ≤ 2t/L. The synchronous timer of [1] has O(log r) gates, an input x and an output y. If x fires only in
-round 0, then y fires exactly in the rounds 1, ..., r. Add an inhibitory gate i and an excitatory gate d with threshold 1 and input y, an excitatory gate d' with threshold 1 and input d, and an output gate o with
+round 0, then y fires exactly in the rounds 1, ..., r. Add an inhibitory gate i and an excitatory gate d, both with threshold 1 and an edge of weight 1 from y, an excitatory gate d' with threshold 1 and an edge of weight 1 from d, and an output gate o with
 threshold 1, weight 1 from d' and weight −1 from i. Then d and i fire in the rounds 2, ..., r + 1 and d' in the rounds 3, ..., r + 2, so o fires only in round r + 3. Apply Theorem 2 to this network. The gate c_1 of the ring
-need not be a start neuron: an edge of weight 1 from x to c_2 has the same effect, so x is the only start neuron. The result has O(L + log r) gates, and o first fires in phase r + 3. This phase begins in round
+need not be a start neuron: an edge of weight 1 from x to c_2 has the same effect, so x is the only start neuron; it fires in round 0 and never again. The result has O(L + log r) gates, and o first fires in phase r + 3. This phase begins in round
 16L(r + 3) − 1 ≥ t or later, and ends by round 16L²(r + 4) ≤ 96 L t. ∎
 
 ## Lean
