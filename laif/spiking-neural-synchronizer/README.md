@@ -11,7 +11,7 @@ already the network with a single NOT gate needs L gates.
 | Result | Previous best bound | Here | Status |
 |---|---|---|---|
 | Neurons for NOT, and so for every synchronizer, with fixed latencies up to L | Ω(log L) [1]; Ω(L) if latencies may change in every round [2] | at least L (Theorem 1, Corollary 1) | Lean |
-| Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Proof.paper |
+| Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Lean for networks without inputs; Proof.paper with inputs |
 | Timer with delay between t and O(L t) | O(L log t) neurons [1] | Θ(min(t, L) + log t) neurons (Corollary 2) | Proof.paper; Lean: n ≥ min(t, L) |
 
 To our knowledge the three bounds are new.
@@ -147,15 +147,20 @@ need not be a start neuron: an edge of weight 1 from x to c_2 has the same effec
 
 ## Lean
 
-`lean/NeuralSynchronizer` (Lean 4 with Mathlib) checks the lower bounds, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
+`lean/NeuralSynchronizer` (Lean 4 with Mathlib) checks both lower bounds and the synchronizer, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
 
 - `fires_early_or_never`: Theorem 1, for all real weights, without the sign constraint on the outgoing edges of a neuron.
 - `not_lower_bound`: Corollary 1.
 - `timer_lower_bound`: the bound n ≥ min(t, L) of Corollary 2.
 - `chain_attains`: the chain of n gates is a timer with parameter n, so the hypotheses of `timer_lower_bound` can be met and its bound is attained.
 - `not_example`: one gate computes NOT for L = 1, so the hypotheses of `not_lower_bound` can be met. For larger L no instance is constructed in Lean.
+- `synchronizer`: Theorem 2 for networks without input neurons, for all real weights and thresholds b(v) ≥ 0. The network has exactly 4n + 16L + 2 neurons, since the
+  gate s'_v is there for every v. It is fixed before the latencies, each phase has at most 16L² rounds, v fires only in the first L + 1 rounds of a phase, and
+  the new network keeps the sign constraint if N satisfies it.
+- `blink_synchronized`: for two neurons that fire in turn, the synchronizer has 16L + 10 neurons, and one of them fires in the even phases only, for all latencies. So the
+  hypotheses of `synchronizer` can be met, and its conclusion tells phases with a spike from phases without one.
 
-Not formalized: Theorem 2, the bound t ≤ 2^(n+1), and the upper bound of Corollary 2.
+Not formalized: input neurons in Theorem 2, the bound t ≤ 2^(n+1), and the upper bound of Corollary 2.
 
 ## Scope
 

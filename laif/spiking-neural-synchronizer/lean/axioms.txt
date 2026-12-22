@@ -3,3 +3,5 @@
 'NeuralSynchronizer.not_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NeuralSynchronizer.chain_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NeuralSynchronizer.not_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeuralSynchronizer.synchronizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NeuralSynchronizer.blink_synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
