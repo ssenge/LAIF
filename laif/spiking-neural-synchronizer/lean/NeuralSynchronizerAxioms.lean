@@ -12,3 +12,6 @@ import NeuralSynchronizer
 #print axioms NeuralSynchronizer.follows_always
 #print axioms NeuralSynchronizer.timer_log_bound
 #print axioms NeuralSynchronizer.timer_upper_bound
+#print axioms NeuralSynchronizer.exists_simulates
+#print axioms NeuralSynchronizer.every_synchronizer
+#print axioms NeuralSynchronizer.not_simulated

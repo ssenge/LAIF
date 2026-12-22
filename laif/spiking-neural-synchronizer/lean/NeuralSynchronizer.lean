@@ -2,3 +2,4 @@ import NeuralSynchronizer.LowerBound
 import NeuralSynchronizer.Examples
 import NeuralSynchronizer.Synchronizer
 import NeuralSynchronizer.Timer
+import NeuralSynchronizer.EverySynchronizer

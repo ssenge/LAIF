@@ -10,7 +10,7 @@ already the network with a single NOT gate needs L gates.
 
 | Result | Previous best bound | Here | Status |
 |---|---|---|---|
-| Neurons for NOT, and so for every synchronizer, with fixed latencies up to L | Ω(log L) [1]; Ω(L) if latencies may change in every round [2] | at least L (Theorem 1, Corollary 1) | Lean |
+| Neurons for NOT, and so for every synchronizer, with fixed latencies up to L | Ω(log L) [1]; Ω(L) if latencies may change in every round [2] | at least L (Corollaries 1 and 3) | Lean |
 | Synchronizer for a network of n neurons | O(n + L log L) neurons, O(L³) rounds per simulated round [1] | at most 4n + 16L + 2 neurons, at most 16L² rounds per simulated round (Theorem 2) | Lean |
 | Timer with delay between t and O(L t) | O(L log t) neurons [1] | Θ(min(t, L) + log t) neurons (Corollary 2) | Lean |
 
@@ -31,7 +31,7 @@ task if it is correct for every choice of the latencies. The designer knows L.
 Randomized networks are covered in the sense of [1]: the random bits of each simulated neuron are fixed first, and the lower bound is for
 threshold gates.
 
-## Theorem 1 (n gates cannot wait longer than n rounds)
+## Theorem 1 (n gates cannot wait longer than n rounds if L > n)
 
 *Take a network with a set S of start neurons, and n further gates, one of which is the output gate y, and let L ≥ n + 1. Either y never fires,
 whatever the latencies are, or there are latencies in {1, ..., n + 1} for which y fires in one of the rounds 1, ..., n.*
@@ -77,8 +77,7 @@ behave in rounds 0, ..., n as if x were silent, and y fires in round r. This con
 
 The proof only uses that no spike of x arrives before round n + 1. So it also covers an input that fires in some rounds of each phase only.
 
-A synchronizer has to simulate the synchronous network with one gate z with threshold 0 and one inhibitory input x. In this network z fires in every
-round if x is silent and never if x fires. So the simulating network satisfies the assumption of Corollary 1, and it has at least L gates.
+Corollary 3 below applies this to synchronizers.
 
 ## Theorem 2 (a synchronizer with 4n + 16L + 2 neurons)
 
@@ -155,24 +154,38 @@ This holds for τ = 0. If it holds for τ and m = τ mod 2^(j+1), then in round 
 Apply Theorem 2 to the counter, with output q_{k−1}. The only start neuron is c_1, and there are 8k + 16L + 1 ≤ 17 min(t, L) + 8⌈log₂ t⌉ further gates. The output first fires in phase 2^k, in one of its first L + 1 rounds.
 Every phase has at least 16L − 1 rounds, so this is in round (16L − 1) 2^k ≥ t or later, and in round 16L² 2^k + L ≤ 33 L t at the latest. ∎
 
+## Corollary 3 (every synchronizer needs L gates)
+
+Let N' be a network that contains the neurons of N. It *simulates* N for latencies up to L if for all latencies in {1, ..., L} and all values of the inputs there are phases 0, 1, 2, ..., which begin in rounds
+0 = A_0 < A_1 < ..., such that a neuron of N fires in phase p of N' if and only if it fires in round p of N, whenever the inputs follow the rule stated before the proof of Theorem 2. The phases may have any length. A synchronizer
+gives, for every network N, a network that simulates N.
+
+*Let N consist of an input x and one gate z with threshold 0 and weight −1 from x, without start neurons. Every network that simulates N for latencies up to L has at least L gates, not counting its start neurons and x.*
+
+**Proof.** Let x be silent. Then z fires in every round ≥ 1 of N, so it fires in phase 1 of N', which begins in round 1 or later. Now let x be always on. It may then fire in every round of N'. Since z never fires in N, it never fires in N'.
+Moreover, z is not a start neuron of N', since it does not fire in round 0 of N. So N' satisfies the assumption of Corollary 1. ∎
+
 ## Lean
 
-`lean/NeuralSynchronizer` (Lean 4 with Mathlib) checks both theorems and both corollaries, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
+`lean/NeuralSynchronizer` (Lean 4 with Mathlib) checks all theorems and corollaries, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
 
 - `fires_early_or_never`: Theorem 1, for all real weights, without the sign constraint on the outgoing edges of a neuron.
 - `not_lower_bound`: Corollary 1.
 - `timer_lower_bound`, `timer_log_bound`: the bounds n ≥ min(t, L) and t < 2^(n+1) of Corollary 2.
 - `timer_upper_bound`: the timer of Corollary 2 with its constants; `counter_out` is the counter with two gates per bit.
 - `chain_attains`: the chain of n gates is a timer with parameter n, so the hypotheses of `timer_lower_bound` can be met and its bound is attained.
-- `not_example`: one gate computes NOT for L = 1, so the hypotheses of `not_lower_bound` can be met. For larger L no instance is constructed in Lean.
+- `not_example`: one gate computes NOT for L = 1, so the hypotheses of `not_lower_bound` can be met. For all L ≥ 1 see `not_simulated`.
 - `synchronizer_inputs`: Theorem 2, for all real weights and thresholds b(v) ≥ 0. The network has exactly 4n + 16L + 2 neurons, since the
-  gate s'_v is there for every v. It is fixed before the latencies, and a phase has at least 16L − 1 and at most 16L² rounds. The new network keeps the sign constraint if N satisfies it.
+  gate s'_v is there for every v. The sign of an inhibitory neuron v is carried by s'_v, and v itself is excitatory in N'. It is fixed before the latencies, and a phase has at least 16L − 1 and at most 16L² rounds. The new network keeps the sign constraint if N satisfies it.
 - `Follows` is the rule for inputs stated above. `follows_start` and `follows_always` show that it can be met: an input may fire once at the start of each phase in which it is on, and an input that is always on may fire in every round.
 - `synchronizer`: the case without inputs.
 - `blink_synchronized`: for two neurons that fire in turn, the synchronizer has 16L + 10 neurons, and one of them fires in the even phases only, for all latencies. So the
   hypotheses of `synchronizer` can be met, and its conclusion tells phases with a spike from phases without one.
 
-The step from Corollary 1 to synchronizers, in the paragraph after its proof, is not formalized.
+- `every_synchronizer`: Corollary 3, with the definition `Simulates`. The phases may depend on the latencies and on the values of the inputs.
+- `exists_simulates`, `not_simulated`: the network of Theorem 2 simulates N in this sense. So for every L ≥ 1 the hypotheses of `every_synchronizer` can be met, by a network with 16L + 10 neurons.
+
+Not formalized: the remark on networks with random gates in the section on the model.
 
 ## Scope
 
