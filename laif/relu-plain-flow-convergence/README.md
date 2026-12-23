@@ -4,10 +4,12 @@ Written 23 Dec 2026.
 
 A two-layer student is trained on a teacher with k orthonormal neurons in R^d, with Gaussian inputs and the population squared loss. For a student with absolute-value units and random Gaussian initial rows, unmodified gradient flow converges to an exact fit with high probability once the width is at least d^(O(1)) · exp(k^(O(1))). For every fixed k, and more generally for k up to a small power of log d, this width is polynomial in d. In the limit of infinite width the flow converges for all k ≤ d. The same holds for ReLU students with a learned linear term that starts at the best linear fit of the teacher.
 
-| Global convergence from random initialization, square loss | Training | Width | Range of k |
-|---|---|---|---|
-| Previous best bound [1] | gradient flow with weight decay and a modified step size in one short stage, polynomially many samples | polynomial in d | log² d < k / log² k and k log² k < log³ d |
-| Here | unmodified gradient flow, population loss | d^(O(1)) · exp(k^(O(1))) | every 1 ≤ k ≤ d |
+| Convergence to zero loss, k orthonormal teacher neurons, square loss | Start | Training | Width | Range of k |
+|---|---|---|---|---|
+| Previous best bound, k = 1 [5] | random | gradient descent, population loss, ReLU | every m ≥ 2 | k = 1 |
+| Previous best bound, constant k [4] | small Gaussian, assuming that every student neuron already has a constant correlation with exactly one teacher neuron | gradient descent, population loss, ReLU | constant | constant k |
+| Previous best bound, growing k [1] | random | gradient flow with weight decay and a modified step size in one short stage, polynomially many samples | polynomial in d | log² d < k / log² k and k log² k < log³ d |
+| Here | random | unmodified gradient flow, population loss, absolute value or ReLU with a learned linear term | d^(O(1)) · exp(k^(O(1))) | every 1 ≤ k ≤ d |
 
 ## Setting
 
@@ -23,6 +25,16 @@ In the ReLU model the student is b·x + Σ_i ‖z_i‖ σ(z_i·x), the teacher i
 
 The proofs are in [PROOF.md](PROOF.md). The central identity compares the total mass S = Σ ‖z_i‖² with the potential h₀ at a teacher direction. For a distribution of rows with the symmetry of the teacher, and with E the normalized loss and S′ the time derivative, −h₀ = 2E/k + S′/(4k). Rows near a teacher direction therefore gain mass at a rate controlled by the loss, and since the total mass is bounded, the loss has to become small.
 
+## Relation to earlier theorems
+
+**Constant k [4, Theorem 2].** Gradient descent on the population loss of a ReLU student without a linear term converges at rate T^(−3) for orthogonal teachers of equal norm. The theorem assumes three conditions at the start: each student neuron has an angle to its closest teacher neuron that is smaller than π/2 by a constant and is nearly orthogonal to all others, every teacher neuron has between m/(3k) and 3m/k students closest to it, and the initial variance is sufficiently small. Independent Gaussian rows in high dimension are nearly orthogonal to all teacher neurons [4, Lemma 2], so the first condition is a separate assumption there. Theorem II starts from independent Gaussian rows and needs none of the three conditions. In return it needs a width that grows with d, and its rate is 1/t² instead of T^(−3).
+
+**One teacher neuron [5].** For k = 1, randomly initialized gradient descent converges at rate T^(−3), with a matching lower bound. The content of Theorem II for fixed k is therefore the case k ≥ 2.
+
+**Growing k [1, Theorem 3.1].** The theorem covers |x| and a class of smooth even activations in the range of k shown in the table, with d³ ≤ m ≤ poly(d) and about d^(3+c) samples. It also describes the order in which the parts of the teacher are learned. The lower limit on k excludes every fixed k. In its range of k, its width is polynomial in d, which is smaller than the width in Theorem II.
+
+New here, to our knowledge, are convergence from a random start for every fixed k ≥ 2 at a width polynomial in d, convergence for every k ≤ d at a finite width, and both for the unmodified flow.
+
 ## Numerical illustration
 
 [`sim/check_global.py`](sim/check_global.py) checks the kernel, the gradient formulas and the central identity numerically. It also follows a ReLU student with k = 2, d = 4 and m = 200 from a Gaussian start by small Euler steps:
@@ -37,7 +49,7 @@ The proofs are in [PROOF.md](PROOF.md). The central identity compares the total 
 - The training is continuous-time gradient flow on the population loss. The result in [1] covers finite samples.
 - The teacher rows are orthonormal with equal weights.
 - For ReLU students the linear term has to start at the best linear fit. Other starting values are not covered.
-- For a constant number of teacher and student ReLU neurons, gradient descent from a suitable small initialization after weak recovery converges at rate t^(−3) [4]. For k = d, truncated gradient descent reaches a small loss at polynomial width [2].
+- For k = d, truncated gradient descent reaches a small loss at polynomial width [2], which is smaller than the width here.
 - The proofs are written out in full and are not formalized in Lean.
 
 ## References
@@ -46,3 +58,4 @@ The proofs are in [PROOF.md](PROOF.md). The central identity compares the total 
 2. Y. Li, T. Ma, H. R. Zhang. Learning Over-Parametrized Two-Layer Neural Networks beyond NTK. COLT 2020, PMLR 125, 2613-2682.
 3. M. Zhou, R. Ge, C. Jin. A Local Convergence Theory for Mildly Over-Parameterized Two-Layer Neural Network. COLT 2021, PMLR 134. arXiv:2102.02410.
 4. Z. Zhu, F. Liu, V. Cevher. How Gradient Descent Balances Features: A Dynamical Analysis For Two-Layer Neural Networks. ICLR 2025.
+5. W. Xu, S. S. Du. Over-Parameterization Exponentially Slows Down Gradient Descent for Learning a Single Neuron. COLT 2023. arXiv:2302.10034.
