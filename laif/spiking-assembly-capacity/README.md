@@ -1,16 +1,16 @@
-# One assembly captures all stimuli: the capacity of a brain area without normalization
+# How many assemblies can a brain area store? One without normalization, n/k with it
 
 23 December 2026
 
 In the assembly model of [1] a brain area with n neurons learns a stimulus: the k neurons with the largest input fire in every step, connections between neurons that fire one after the other become stronger by a factor 1 + β, and after some steps one fixed set of k neurons fires, the *assembly* of the stimulus. How many assemblies a brain area can hold is asked in [1] (Section 6, question 7, in terms of overlaps). In [2] up to n/(2k) assemblies of a sequence are stored, with weights that are normalized after each round, and simulations there store more than n/k. A normalization or a slow fading of the weights (*homeostasis*) is part of the model in [1, 2, 3]. It is noted in [1] that the system is severely limited without it, since it cannot erase information, and in [3] that it interferes only minimally with the phenomena studied there.
 
-So the model without any normalization is not the one that [1, 2, 3] have in mind. This page makes precise what goes wrong in it, and how a normalization changes the fate of a second stimulus. Without normalization, and if the stimuli are shown long enough, all of them end in the assembly of the first one as soon as k is a little larger than √n. The size k ≈ √n is the one suggested in [1].
+So the model without any normalization is not the one that [1, 2, 3] have in mind. This page makes precise what goes wrong in it, and it shows that a normalization of all weights lets the area store the largest possible number of disjoint assemblies, up to a factor 1 + o(1). Without normalization, and if the stimuli are shown long enough, all of them end in the assembly of the first one as soon as k is a little larger than √n. The size k ≈ √n is the one suggested in [1].
 
 | Second and later stimuli, shown for T ≥ C(ln n)/β steps | Previous best bound | Here |
 |---|---|---|
 | No normalization, √(3n ln n) ≤ k ≤ n^{1−c} | none stated | all stimuli up to number n end in the assembly of the first one, so there is one assembly (Theorem 1) |
 | No normalization, any k from n^c to n^{1−c} | none stated | the second stimulus ends in the assembly of the first one with probability at least 1 − (1 − k/n)^k − o(1), which is about 1 − e^{−k²/n} (Theorem 1) |
-| All weights that arrive at a neuron are normalized after the first stimulus | none stated for this question | no neuron of the first assembly fires for the second stimulus (Theorem 2) |
+| All weights that arrive at a neuron are normalized after each stimulus, any k from n^c to n^{1−c} | none stated for separate stimuli | (1 − o(1))n/k stimuli get pairwise disjoint assemblies, and each is recalled exactly by its stimulus or by half of its neurons (Theorem 3) |
 
 To our knowledge these statements are new.
 
@@ -32,13 +32,19 @@ This is the range in which a single stimulus leads to one fixed set, by Theorem 
 
 **Theorem 2.** *There is a constant C such that the following holds for T ≥ C(ln n)/β. After the first stimulus let all weights of the edges that arrive at a neuron of the area, from all stimuli and from the area, be multiplied by a common factor for this neuron such that their sum is what it was at the start. Then whp no neuron of A^{(1)} fires while the second stimulus is shown.*
 
+**Theorem 3.** *There are constants C, c > 0 such that the following holds for T ≥ C(ln n)/β and m = ⌊(1 − n^{−c})n/k⌋ stimuli, if after each stimulus all weights of the edges that arrive at a neuron are normalized as in Theorem 2. Whp for every stimulus a the set A_t^{(a)} is the same for all t with ln n ≤ t ≤ T, and the final sets A^{(1)}, ..., A^{(m)} are pairwise disjoint. After all m stimuli each of them can be recalled exactly, while the weights are kept fixed:*
+*(a) if only the neurons of stimulus a fire, the k neurons with the largest input are A^{(a)};*
+*(b) if any set of at least k/2 neurons of A^{(a)} fires, without a stimulus, then A^{(a)} fires two steps later, and in all steps after that.*
+
+There are at most n/k pairwise disjoint sets of k neurons. So the number of stimuli in Theorem 3 is optimal up to a factor 1 + o(1), if the sets are to be disjoint.
+
 Status: Proof.paper, with simulations. Not formalized in Lean.
 
 ## Idea
 
 While a stimulus is shown for a long time, the edges inside its assembly A become stronger in every step, up to weights that are larger than any sum of ordinary weights. A new stimulus first selects a random set of k neurons. If this set contains a single neuron i of A, the strong edges from i bring about pk neurons of A to fire in the next step, and these bring all others. A random set of k neurons meets A with probability about 1 − e^{−k²/n}. A normalization of all weights after the first stimulus makes the neurons of A deaf to the second one, because their weight is concentrated on the edges from the old stimulus and from A.
 
-## Three facts
+## Three facts for Theorems 1 and 2
 
 Let A = A^{(1)}, L = ⌈ln n⌉ and q = ⌈3(ln n)/p⌉.
 
@@ -77,6 +83,53 @@ For a neuron j ∉ A all weights after the first stimulus are at most (1 + β)^L
 
 Suppose that no neuron of A has fired up to time t for the second stimulus. Then the edges to neurons of A have not become stronger, and the input of j ∈ A at time t + 1 comes from at most 2k edges with weights below 1/(8k). So it is less than 1/4, and at least k neurons outside of A have a larger input. So no neuron of A fires at time t + 1. ∎
 
+## Proof of Theorem 3
+
+**Notation.** Let L = ⌈ln n⌉. Before stimulus a let V_a be the set of neurons that are in no final set yet, n_a = |V_a|, r_a = n_a/k, λ_a = √(2 ln r_a) and s = √(p(1 − p)k). Then n_a ≥ n − mk ≥ n^{1−c} and r_a ≥ n^{c_0−c}. Since ln r_a ≤ ln(n/k), we have βpk ≥ (√2 − 1)(1 + δ)λ_as, and βpk is at most a constant times λ_as. A neuron of V_a that fired before is called *used*, and D_a is the set of the used neurons of V_a. A neuron of V_a \ D_a is *new*. All constants c, c', c'', ... are positive. They are chosen in this order: first ε ≤ 1/8 with 4ε < g/2 for g = (√2 − 1)δ, and an exponent c_2 with 2c_2 < ε²; then c' = c_0c_2/8; then c_5 < min(c'/4, c_0/4); then ε_2, small compared with c_5; and last the constant c of the theorem, small compared with all others.
+
+*What is known about the edges.* During the process we look at the edges out of a neuron only after it has fired. There is one more source of information: the common factor of a neuron j depends on S_j, the number of all edges that arrive at j. For a neuron that never fired the factor is 1. We therefore reveal all numbers S_j at the start. Given these numbers and the history, the edges to different neurons j are still independent, and for each j the edges that have not been looked at form a uniformly random subset, of a known size, of the R possible edges from neurons that never fired and from stimuli that were not shown. Here R ≥ n^{1−c}/2. Let p_j be the density of this subset.
+
+*Claim.* Whp |p_j − p| ≤ n^{c_5}/√R for all j and at all times, as long as j satisfies (H2) below. Indeed, for a fixed list of the stimuli and times at which j fires, all sets are determined by the randomness other than the edges to j, except for the effect of S_j, which acts only through the firing of j. So the set of the possible edges is fixed, and Chernoff's inequality gives the bound with probability at least 1 − 2e^{−cn^{2c_5}}. By (H2) there are at most e^{Cn^{c_5}ln n} lists.
+
+So the number of edges from k given new sources to j has a hypergeometric distribution whose mean differs from pk by at most kn^{c_5}/√R ≤ λ_as n^{−c''}, since k ≤ n^{1−c_0}, c_5 < c_0/4 and c is small. The Chernoff bounds of the binomial distribution with parameters k and p_j hold for it, by Hoeffding's comparison of the exponential moments, and the lower bounds for its tails have the same exponents as before, since k/R → 0. If two such numbers for the same j come from disjoint sets of sources, the value of one shifts the mean of the other by a factor 1 + O(k/R) only, which is covered by the same error. Below we speak of independent binomial numbers with parameter p and mean this, with an error of λ_as n^{−c''} in the mean. We also use Lemma 1 of [4], for a finite number of constants ε and with λ_a in place of λ, which changes its constants only. It holds whp for all sets O of at most c_1k neurons at once: all but C|O|(|O|/k + (ln n)/√(pk)) neurons j satisfy |e(O, j) − p|O|| ≤ ελ_as, where e(O, j) is the number of edges from O to j. The other j are called *exceptional* for O.
+
+**Induction hypothesis before stimulus a.**
+- (H1) The final sets A^{(b)}, b < a, are disjoint. For j ∈ A^{(b)} all weights of edges from all other stimuli and from neurons outside of A^{(b)} are at most n^{−3}.
+- (H2) Every neuron of V_a fired in at most n^{c_5} of the earlier stimuli, and for each of these at most L times. For each b < a at most kn^{−4c'} neurons fired that are not in A^{(b)}.
+
+By (H2) |D_a| ≤ mkn^{−4c'} ≤ n^{1−4c'}. Also r_a ≥ n^{c_0/2}, so r_a^{−2c_2} ≤ n^{−8c'}.
+
+*Consequences for the weights.* By (H1) no neuron of an earlier final set fires during stimulus a, as in the proof of Theorem 2: the inputs of these neurons are at most 2k(1 + o(1))n^{−3}, and more than k neurons of V_a have an input of at least 1/2. For j ∈ V_a the weight of an edge at the start of stimulus a is c_j(1 + β)^{f}, where f ≤ Ln^{c_5} is the number of times at which both ends fired one after the other, and c_j ≤ 1 is the product of the normalization factors. The boosts of the edges to j add at most 2kLn^{c_5} · 2β to the sum of the weights, which is at least pn/2. So 1 − c_j ≤ Cβkn^{c_5}L/n. Therefore the input of j at any time of stimulus a differs from the one with the old boosts and factors removed by at most
+
+ 2k(1 − c_j) + 4βLn^{c_5}|A_t ∩ D_a| ≤ λ_as n^{−c''}, if |A_t ∩ D_a| ≤ kn^{−c'}. (1)
+
+Here we use βk = O(λ_as), k ≤ n^{1−c_0}, c_5 < c'/4 and c_5 < c_0/2. Edges from earlier stimuli do not matter, since these are silent.
+
+**One stimulus.** We follow the proof of Theorem 1 of [4] with V_a in place of the whole area. Let X_j be the number of edges from stimulus a to j ∈ V_a and x_j = (X_j − pk)/(λ_as). We assume Lemma 1 of [4] and the other statements about the whole graph once for all stimuli. The probabilities of all further statements below are at least 1 − e^{−n^{c''}} for each stimulus, so that the sum over all stimuli is harmless.
+
+- *Time 1.* A_1 consists of the k neurons with the largest c_jX_j. By (1) and Chernoff's inequality all of them have x_j ≥ 1 − ε. There is a θ such that at least k neurons j ∈ V_a have X_j ≥ θ and at most 2k have X_j ≥ θ − 2λ_as n^{−c''}, because a change of the bound by this amount changes the tail probability by a factor 1 + o(1). So all neurons of A_1 have X_j ≥ θ − 2λ_as n^{−c''}. The numbers X_j are new. So |A_1 ∩ D_a| ≤ 4k|D_a|/n_a + n^{c''} ≤ kn^{−3c'} for small c. The set A_1 \ D_a consists of new neurons, so the numbers Y_j of the edges from it to all neurons j are independent binomial numbers in the sense above, independent of the X_j.
+- *Time 2.* By Lemma 1 of [4] all but C|O|(|O|/k + (ln n)/√(pk)) ≤ kn^{−5c'} neurons j are not exceptional for O = A_1 ∩ D_a, since √(pk) is larger than n^{3c'}. For the others the input at time 2 is X_j + Y_j + p|A_1 ∩ D_a| with an error of at most ελ_as + o(λ_as), and with βX_j added for j ∈ A_1. As in [4], and now with Chernoff's inequality for independent events, all but kr_a^{−2c_2} ≤ kn^{−8c'} of these j ∈ A_1 have an input of at least 2pk + (√2 + g/2)λ_as, where g = (√2 − 1)δ, and at most kr_a^{−2c_2} neurons outside of A_1 have an input of more than 2pk + (√2 + g/4)λ_as. So |A_2 \ A_1| ≤ 4kn^{−5c'}.
+- *Later times.* The comparison of the inputs at the times t and t + 1 in [4] uses Lemma 1 for the sets A_t \ A_{t−1} and A_{t−1} \ A_t and the boosts of this stimulus. The old boosts and factors change each input by o(λ_as) by (1), since |A_t ∩ D_a| ≤ |A_1 ∩ D_a| + 8kn^{−5c'} ≤ kn^{−c'}. So (3) of [4] holds, the numbers of new members decrease at least by the factor 1/ln n in each step, and the set is constant from some time t ≤ L on. In all, at most 16kn^{−5c'} ≤ kn^{−4c'} neurons fire that are not in the final set, and each of them at most L times.
+
+This gives the statement on the constant sets and the second part of (H2) for a.
+
+**(H1) for a + 1.** The new final set is a subset of V_a. Each j ∈ A^{(a)} fired at the times L, ..., T. So the edges from stimulus a to j have a weight of at least (1 + β)^{T−L}/2 before the normalization, and there is at least one. The sum of the weights at the start is at most n + mk ≤ 2n. So the common factor is at most 4n(1 + β)^{−(T−L)}, and all edges from the other stimuli and from neurons outside of A^{(a)}, whose weights were at most 2, have weights of at most n^{−3} for T ≥ C(ln n)/β. The neurons of A^{(b)}, b < a, did not fire. So their weights stay as they are.
+
+**(H2) for a + 1: no neuron is used too often.** Fix a neuron j. We follow j until it is in a final set. Let 𝓗 be the history before stimulus a, together with all edges to j from neurons that fired before. We bound the probability that j fires during stimulus a. Consider the process in which j is never allowed to fire during stimulus a. It agrees with the true one until j fires for the first time, and its sets A_t do not depend on X_j and on the edges to j that are not in 𝓗.
+
+- If j fires at time 1, then x_j ≥ 1 − ε_2.
+- Let j fire at time t + 1 ≥ 2 for the first time during stimulus a. Its input is at least 2pk + (√2 − ε_2)λ_as, because at least 3k neurons of V_a have such an input: at time 2 the expected number of neurons i with X_i + Y_i + p|A_1 ∩ D_a| ≥ 2pk + (√2 − ε_2/2)λ_as is at least kr_a^{ε_2/2} for small ε_2, and at later times A_t differs from A_1 by at most 8kn^{−5c'} neurons, so by Lemma 1 for A_1 \ A_t, A_t \ A_1 and A_1 ∩ D_a (with a constant below ε_2/10) the input of all but o(k) of them changes by at most ε_2λ_as/2. This input is X_j + e(A_t \ D_a, j) + e(A_t ∩ D_a, j), up to an error of o(λ_as) by (1). The neurons of A_t \ D_a did not fire before stimulus a, so the edges from them to j are not in 𝓗. If |e(A_t ∩ D_a, j) − p|A_t ∩ D_a|| ≤ ε_2λ_as, then X_j + e(A_t \ D_a, j) is a binomial number that has to exceed its mean by (√2 − 3ε_2)λ_as.
+
+In both cases the probability is at most r_a^{−1+Cε_2}, and there are at most L times t. After time L the set is constant. (The estimates for one stimulus hold for the process without j in the same way.) So, if Lemma 1 holds and outside of an event of probability e^{−n^{c''}} for the other statements, j fires for stimulus a with probability at most Lr_a^{−1+Cε_2} given 𝓗, as long as the condition on A_t ∩ D_a holds. The sum over all a ≤ m is at most (n/k) · L · (n^{1−c}/k)^{−1+Cε_2} ≤ n^{c_5/2}, if ε_2 and c are small compared with c_5. So by Chernoff's inequality, for indicators that are dominated by independent ones, j fires for at most n^{c_5} stimuli with probability at least 1 − e^{−n^{c''}}.
+
+*The condition on O = A_t ∩ D_a.* Here the edges from O to j may be known. We use another argument. Call the list of all pairs (stimulus, time) at which j fires the *pattern* of j. For a fixed pattern all sets A_t^{(b)} \ {j} are determined by the randomness other than the edges to j, since these edges act only through the firing of j. So for a fixed pattern O is a fixed set, and by Bernstein's inequality |e(O, j) − p|O|| > ε_2λ_as has probability at most exp(−n^{c'/2}), since |O| ≤ kn^{−c'}. There are at most (m2^L)^{n^{c_5}} patterns with at most n^{c_5} stimuli and firing times up to L, and at most n^2 choices of the stimulus and the time. As c_5 < c'/4, the sum of all these probabilities is still at most e^{−n^{c'/3}}. ∎
+
+**Recall.** The weights are not changed during the recall. After all m stimuli let j ∈ A^{(a)}. All edges from stimulus a to j were made stronger each time j fired, so they have a common weight W_j, and every other edge to j has a weight of at most (1 + β)^{Ln^{c_5}}W_j = (1 + o(1))W_j. The edges from A^{(a)} to j were made stronger at least T − L − 1 times, so their weights are at least (1 + β)^{−L−1}W_j ≥ W_j/2. By (H1) the other edges have a sum of at most 1/n. The sum of all weights is at least pn/2 and there are at most 2k edges from stimulus a and from A^{(a)}. So W_j ≥ pn/(5k).
+
+(a) By Chernoff's inequality at least pk/2 edges from stimulus a arrive at j. So its input is at least p²n/10. A neuron in no final set has weights of at most 2, so its input is at most 2k = o(n). A neuron of another final set has an input of at most kn^{−3}. So the k neurons with the largest input are those of A^{(a)}.
+
+(b) Let H ⊂ A^{(a)} fire, |H| ≥ k/2. For all sets H of at least k/2 neurons at once, all but C(ln n)/p neurons j have at least p|H|/2 edges from H, by Chernoff's inequality and a union bound as in (F3). For these j ∈ A^{(a)} the input is at least (pk/4) · pn/(10k) = p²n/40, and all neurons outside of A^{(a)} have an input of at most 2k. So in the next step all but C(ln n)/p of the neurons of A^{(a)} fire. By (F2), which holds for A^{(a)} in the same way since most neurons of A_1^{(a)} were new, each j ∈ A^{(a)} has at least pk/3 edges from A^{(a)}, so at least pk/4 from those that fire. The input of such a j is therefore at least (pk/4) · pn/(10k) = p²n/40 again. The input of a neuron outside of A^{(a)} is at most 2k plus the part from the at most C(ln n)/p neurons outside of A^{(a)} that have fired. No weight is larger than Cn/k, since the sum of all weights is at most 2n and at least pk/2 edges have the weight W_j. So this part is at most C(n/k) ln n = o(n). So all of A^{(a)} fires after two steps, and then in all later steps. ∎
+
 ## Simulations
 
 `sim/capacity.py` shows 12 stimuli to an area with n = 2000 neurons and p = 1/2, with one random order for ties for each stimulus. The table shows how many of the 11 later final sets are equal to the first one, the mean overlap with the first one, and the number of neurons that are in some final set, in units of k. "Area" means that only the weights from inside the area are normalized.
@@ -106,14 +159,26 @@ For the bound in Theorem 1 (b), two stimuli were shown without normalization in 
 
 The observed fractions are larger, since a neuron of A can also join after the first step.
 
-Run: `python sim/capacity.py`
+With the normalization of all weights, stimuli were shown up to three times the number n/k (p = 1/2, T = 60, one run each):
+
+| n | k | β | Stimuli | Largest overlap of two sets | Neurons in no set | Recall by the stimulus | Completion from half |
+|---|---|---|---|---|---|---|---|
+| 1500 | 75 | 0.3 | 20 = n/k | 0 | 0 | 1.00 | 1.00 |
+| 1500 | 30 | 0.5 | 50 = n/k | 0 | 0 | 1.00 | 1.00 |
+| 1500 | 75 | 0.3 | 60 = 3n/k | k | 0 | 1.00 | 1.00 |
+| 1500 | 30 | 0.5 | 150 = 3n/k | 0.67k | 0 | 0.80 | 0.99 |
+
+The weights are kept fixed during the recall. In both cases the first n/k final sets divide the area completely, each neuron is in exactly one of them. The same happened in 13 of 13 further runs with n/k stimuli, for (n, k) = (600, 30), (1000, 50), (1000, 20) and (1200, 200). After that every new stimulus has to use neurons that already belong to an assembly, and some new sets are equal to old ones.
+
+Run: `python sim/capacity.py` and `python sim/normalized.py`
 
 ## Scope
 
-- T has to be at least a constant times (ln n)/β, which is of order √(k ln n). For shorter presentations neither theorem applies.
-- The weights can grow without a bound, and the proof uses weights of more than 2k. If they are capped at a constant, the capture of a set that shares only a few neurons with the first assembly is not covered.
+- T has to be at least a constant times (ln n)/β, which is of order √(k ln n). For shorter presentations none of the theorems applies.
+- The weights can grow without a bound. The proof of Theorem 1 uses weights of more than 2k, and in Theorem 3 the strong weights are of order n/k. If the weights are capped at a constant, the theorems do not apply.
 - The stimuli have no neurons in common. The probability p and the constants c_0, δ, B are fixed while n grows.
-- Theorem 2 is about the first two stimuli and one normalization between them. A slow fading of the weights, as in [1], is not treated. It does not give the number of assemblies that can be stored with normalization.
+- Theorem 3 is about disjoint assemblies and long presentations. How many assemblies can be stored if they may overlap is not answered. In [2] simulations go beyond n/k. A slow fading of the weights, as in [1], is not treated.
+- The result of [2] is about sequences, in which one assembly brings about the next one, and short presentations. So it is not directly comparable with Theorem 3.
 
 ## References
 
