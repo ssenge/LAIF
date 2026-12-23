@@ -6,6 +6,8 @@
 
 A community of $S$ species follows $\dot x_i=x_i\big(1-x_i+K(Gx)_i\big)$, where $G$ has independent $N(0,1/S)$ entries and $K$ is the interaction strength. An equilibrium $x\ge0$ is *uninvadable* if $1-x_i+K(Gx)_i\le0$ for every absent species, which means $x=(1+KGx)_+$.
 
+The theorems describe the limit $S\to\infty$. Communities of realistic size can behave differently: for $K=1.2$ and $1.35$, 26 to 37 % of the simulated communities with 4 to 12 species have no uninvadable equilibrium or several (table of `sim/count.py` below), and for $K=1.35$ the iteration found none in 40 % of the samples with 400 species.
+
 Known before: for $K<1/\sqrt2$ there is, almost surely for all large $S$, exactly one uninvadable equilibrium, and the dynamics converge to it from every positive start [3, 13], because the symmetric part of $I-KG$ is then positive definite. In that range the truncated Gaussian law of the abundances is proved, also for elliptic matrices and unequal growth rates [5]; related models are treated in [4, 6, 7]. For fixed $K>1/\sqrt2$ the equilibrium, the law of the abundances and the proportion of vanishing species are listed as open questions in the preprint of the review [3, Table 1], and convergence of the proportion of survivors is called open in [4] for symmetric matrices. The value $\sqrt2$ and the law come from calculations in statistical physics [1, 2], and the number of equilibria beyond the transition was computed there with the replicated Kac-Rice method [11, 12]. The results here are proofs up to $\sqrt2$.
 
 | Result | Statement | Status |
