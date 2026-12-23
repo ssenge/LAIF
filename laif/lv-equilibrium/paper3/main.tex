@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\allowdisplaybreaks
+\emergencystretch=1em
+
+\title{A sharp threshold for the equilibrium\\ of large random Lotka-Volterra communities}
+\author{Sebastian Senge\\Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the Lotka-Volterra dynamics of $S$ species with self-regulation of strength 1 and centred Gaussian interactions of variance $K^2/S$, in which the two effects within a pair of species have correlation $\gamma\in(-1,1)$. For nonnegative growth rates that do not depend on the interactions and whose empirical law stays in a compact set without the point mass at 0, and for $K<\sqrt2/(1+\gamma)$, it is known that, with high probability for large $S$, there is exactly one equilibrium that no absent species can invade. We prove two results for every fixed $\gamma\in(-1,1)$ and $K>\sqrt2/(1+\gamma)$, each with a probability of failure that is exponentially small in $S$.
+
+First, for the same growth rates no such equilibrium exists, and no solution that starts with all species present converges. So $\sqrt2/(1+\gamma)$ is a sharp threshold, and it does not depend on the growth rates.
+
+Second, for all growth rates there are starts with all species present whose total abundance becomes infinite in finite time. There is also a set that contains at least a fixed share of the species, such that for nonnegative growth rates the total abundance of every community that consists of exactly these species becomes infinite in finite time. The starts and the set in the second result depend on the interactions.
+\end{abstract}
+
+\section{Introduction}
+
+We study the Lotka-Volterra system
+\begin{equation}\label{eq:lv}
+ \dot x_i=x_i\bigl(r_i-x_i+K(Gx)_i\bigr),\qquad i=1,\dots,S,
+\end{equation}
+with a centred Gaussian matrix $G$ with
+\begin{equation}\label{eq:G}
+ \operatorname{Var}G_{ij}=\tfrac1S\ (i\ne j),\qquad\operatorname{Cov}(G_{ij},G_{ji})=\tfrac\gamma S\ (i\ne j),\qquad\operatorname{Var}G_{ii}=\tfrac{1+\gamma}S,
+\end{equation}
+and all other pairs of entries independent. Models of this kind describe communities with many species whose interactions are not known in detail \cite{bunin,galla,review}. Let $q=1+\gamma$. An equilibrium $x^*\ge0$ is \emph{uninvadable} if $r_i-x_i^*+K(Gx^*)_i\le0$ for all absent species $i$. Equivalently, $x^*=(r+KGx^*)_+$, where $s_+=\max(s,0)$ in each coordinate.
+
+Calculations in statistical physics predict one equilibrium of this kind for $K<\sqrt2/q$ and a phase of unbounded growth beyond this value \cite{bunin,galla,lsr}. For models that also have a mean interaction the typical number of equilibria in the phase with many equilibria was calculated in \cite{ros}. On the side of proofs, for $K<1/\sqrt{2q}$ the symmetric part of $I-KG$ is positive definite with high probability, so there is exactly one uninvadable equilibrium, and it attracts all positive starts \cite{review,clenet}. In this range the law of the abundances is known, also for unequal growth rates \cite{elliptic}. It is noted there that the existence of a stable equilibrium is not granted between $1/\sqrt{2q}$ and $\sqrt2/q$, while the limit equations for the law have exactly one solution for all $K<\sqrt2/q$. The whole range $K<\sqrt2/q$ is treated in \cite{one}: for nonnegative growth rates as in Theorem \ref{thm:sharp} below, with probability at least $1-Ce^{-cS}$, there is exactly one uninvadable equilibrium. This result is cited here and not proved again. In the present paper we prove what happens for $K>\sqrt2/q$. For bounded solutions without migration in the phase without a stable equilibrium, dynamical mean field theory predicts ageing: the correlation time grows in proportion to the elapsed time \cite{aging1,aging2}. Theorem \ref{thm:sharp} shows that no solution with all species present converges there, and makes no statement on correlation times.
+
+We write $\Phi$ and $\varphi$ for the distribution function and the density of $N(0,1)$, $\one$ for the vector with all entries 1, $|\cdot|$ for the Euclidean norm and for the number of elements of a set, $\|\cdot\|$ for the operator norm, and $G_{JJ}$ for the block of $G$ with rows and columns in $J$. Throughout, $C,c>0$ are constants that depend on $\gamma$ and $K$ only and may change from line to line, unless more dependences are stated. An event is \emph{exponentially likely} (e.l.) if its probability is at least $1-Ce^{-cS}$ for all $S$.
+
+Let $\delta_0$ be the point mass at 0. The empirical law of $r\in[0,\infty)^S$ is $\nu_S=S^{-1}\sum_i\delta_{r_i}$. We measure closeness of laws on $[0,\infty)$ by weak convergence together with convergence of second moments.
+
+\begin{theorem}\label{thm:sharp}
+Let $\gamma\in(-1,1)$ and $K>\sqrt2/(1+\gamma)$. Let $\cK$ be a compact set of laws on $[0,\infty)$ with $\delta_0\notin\cK$. There are $C,c>0$ that depend only on $\gamma,K,\cK$ such that for all $S\ge1$ and all deterministic $r\in[0,\infty)^S$ with $\nu_S\in\cK$, with probability at least $1-Ce^{-cS}$, there is no uninvadable equilibrium and no solution of \eqref{eq:lv} with $x(0)\in(0,\infty)^S$ converges.
+\end{theorem}
+
+Equal growth rates $r_i=1$ are the case $\cK=\{\delta_1\}$. Growth rates equal to 0 and unbounded growth rates are allowed. For $K<\sqrt2/(1+\gamma)$ and the same growth rates there is exactly one uninvadable equilibrium, with probability at least $1-Ce^{-cS}$ \cite[Theorem 1]{one}. So $\sqrt2/(1+\gamma)$ is a sharp threshold, and it is the same for all these growth rates (Figure \ref{fig:threshold}). To our knowledge this was not proved before for any $\gamma$. We do not treat $K=\sqrt2/(1+\gamma)$.
+
+\begin{corollary}\label{cor:mean}
+In the setting of Theorem \ref{thm:sharp} there are $\eta_0,C,c>0$ that depend only on $\gamma,K,\cK$ such that the theorem holds with $G+D$ in place of $G$ for all deterministic $S\times S$ matrices $D$ with $\sum_{i,j}D_{ij}^2\le\eta_0$. In particular it holds if all entries of $KG$, including the diagonal, have the mean $-m/S$ with a fixed $m\in\R$, $m^2\le K^2\eta_0$.
+\end{corollary}
+
+\begin{theorem}\label{thm:explosion}
+Let $\gamma\in(-1,1)$ and $K>\sqrt2/(1+\gamma)$. It is e.l.\ that for all $r\in\R^S$ there are starts $x(0)\in(0,\infty)^S$ whose solutions of \eqref{eq:lv} cease to exist in finite time. The starts can be chosen such that, in addition, there are $T^*<\infty$, $\lambda>0$ and a vector $y\ge0$ with $\sum_iy_i=1$ and $(T^*-t)\,x(t)\to y/\lambda$ as $t\uparrow T^*$.
+\end{theorem}
+
+\begin{theorem}\label{thm:sub}
+Let $\gamma\in(-1,1)$ and $K>\sqrt2/(1+\gamma)$. There are $\mu,c_1>0$ that depend on $\gamma,K$ only such that it is e.l.\ that there are a set $J'$ of at least $c_1S$ species and weights $w_i>0$ $(i\in J')$ with $\sum_{i\in J'}w_i=1$ and the following property. For all $r\in[0,\infty)^S$, every solution of \eqref{eq:lv} with $x_i(0)>0$ for $i\in J'$ and $x_i(0)=0$ for $i\notin J'$ ceases to exist at the latest at the time $(S/\mu)\prod_{i\in J'}x_i(0)^{-w_i}$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.7cm},width=7.3cm,height=5.6cm,axis lines=left,legend style={draw=none,font=\scriptsize,fill=none},legend cell align=left]
+\nextgroupplot[xmin=-0.8,xmax=1,ymin=0,ymax=5,xlabel={correlation $\gamma$},ylabel={interaction strength $K$},title={\textbf{a}},title style={at={(0,1)},anchor=south east}]
+\addplot[very thick,domain=-0.72:0.999,samples=120,color={rgb,255:red,0;green,114;blue,178}] {sqrt(2)/(1+x)};
+\addplot[thick,dashed,domain=-0.8:0.999,samples=120,color={rgb,255:red,213;green,94;blue,0}] {1/sqrt(2*(1+x))};
+\node[align=center] at (axis cs:0.38,3.2) {no uninvadable equilibrium\\(Theorem \ref{thm:sharp})};
+\node[align=center] at (axis cs:-0.57,1.72) {exactly\\one};
+\nextgroupplot[xmin=0.55,xmax=1.45,ymin=0,ymax=1.05,xlabel={$K(1+\gamma)/\sqrt2$},ylabel={share with positive value},title={\textbf{b}},title style={at={(0,1)},anchor=south east},legend pos=north west]
+\addplot[mark=o,mark size=1.6pt,dashed,mark options={solid},color={rgb,255:red,213;green,94;blue,0}] table[x=f,y=a50,col sep=comma] {nash.csv};
+\addlegendentry{$S=50$}
+\addplot[mark=*,mark size=1.6pt,color={rgb,255:red,0;green,114;blue,178}] table[x=f,y=a200,col sep=comma] {nash.csv};
+\addlegendentry{$S=200$}
+\addplot[thin,gray,densely dotted] coordinates {(1,0) (1,1.02)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{\textbf{a}: The threshold $K=\sqrt2/(1+\gamma)$ (solid). Below it there is exactly one uninvadable equilibrium with high probability \cite{one}, above it none, also for unequal growth rates. Below the dashed curve $K=1/\sqrt{2(1+\gamma)}$ this follows from positive definiteness. \textbf{b}: Equal growth rates. One Nash point of $KG-I$ (Section \ref{sec:nash}) was computed for each of 300 matrices per point, 100 for each $\gamma\in\{-0.5,0,0.5\}$. Shown is the share of Nash points with positive value among these 300. By Proposition \ref{prop:value} it tends to 1 above the threshold.}
+\label{fig:threshold}
+\end{figure}
+
+The set of starts in Theorem \ref{thm:explosion} contains an injectively immersed manifold of dimension at least $S-|J|+1$, where $J$ is the support of $y$. These starts depend on $G$. We do not show that this set contains an open set, and we make no statement about solutions from starts that do not depend on $G$.
+
+\paragraph{Idea of the proof.} We bound the expected number of solutions of $x=(tr+KGx)_+$, up to scaling, in which $t$ is at least a small multiple of $r\cdot x/S$. The first-moment formula contains the expected modulus of a determinant. As in \cite{one} it is bounded through the total mass of an explicit density, and the sum over the possible sets of survivors is compared with a product probability measure on sets. Above the threshold the resulting exponent is negative except at one point, where $|x|/\sqrt S$ is infinite and half of the species survive. There it is 0. The condition on $t$ keeps the solutions away from this point, with a gain in the exponent that is linear in the small multiple. A small shift of $G$ in the direction $rr\T$ changes $t$ by an amount proportional to $r\cdot x$. It removes the condition and leads to $t\ge0$, at a cost that is quadratic in the shift.
+
+For Theorems \ref{thm:explosion} and \ref{thm:sub} let $M=KG-I$. A symmetric Nash equilibrium of the game with payoff matrix $M$ is a vector $y\ge0$ with $\sum y_i=1$ and $(My)_i\le\lambda$ for all $i$, with equality on the support of $y$. At least one such vector exists for every matrix. If $\lambda>0$, the community can grow along $y$: for equal growth rates $r_i=r_0$ the vector $x=\theta y$ solves \eqref{eq:lv} if $\dot\theta=\theta(r_0+\lambda\theta)$. The bound above, for equal rates, shows that with high probability all symmetric Nash equilibria have positive value.
+
+\section{Nash points}\label{sec:nash}
+
+Let $\Delta=\{y\in[0,\infty)^S:\sum_iy_i=1\}$ and $M=KG-I$. We call $y\in\Delta$ a \emph{Nash point} with \emph{value} $\lambda$ if $\lambda=y\cdot My$ and $(My)_i\le\lambda$ for all $i$. Then $(My)_i=\lambda$ for all $i\in J=\supp y$, because $\lambda$ is the mean of $(My)_i$ with weights $y_i$. A Nash point exists for every matrix $M$ \cite{nash}. Indeed, the continuous map
+\[y\mapsto\frac{y+(My-(y\cdot My)\one)_+}{1+\sum_j((My)_j-y\cdot My)_+}\]
+of $\Delta$ into itself has a fixed point by Brouwer's theorem. There is $i$ with $y_i>0$ and $(My)_i\le y\cdot My$, and the fixed point equation for this $i$ shows that the sum in the denominator is 0.
+
+\begin{proposition}\label{prop:value}
+Let $\gamma\in(-1,1)$ and $K>\sqrt2/(1+\gamma)$. There is $\mu=\mu(\gamma,K)>0$ such that it is e.l.\ that every Nash point of $KG-I$ has value $\lambda\ge\mu/S$.
+\end{proposition}
+
+This is proved in Section \ref{sec:shift}. We first derive Theorems \ref{thm:explosion} and \ref{thm:sub}.
+
+\begin{proof}[Proof of Theorem \ref{thm:explosion}]
+Work on the event of Proposition \ref{prop:value}. Let $y^*$ be a Nash point, $J$ its support and $\lambda>0$ its value. Almost surely $(My^*)_j<\lambda$ for all $j\notin J$. To see this, fix $J$. Almost surely $M_{JJ}$ is invertible, so $y^*_J$ is determined by $G_{JJ}$ as the multiple of $M_{JJ}^{-1}\one$ with sum 1. Given $G_{JJ}$, the numbers $(G_{jJ}y_J^*)_{j\notin J}$ are nondegenerate Gaussian variables, so none of them is equal to $\lambda/K$ almost surely.
+
+Let $r\in\R^S$. For a solution of \eqref{eq:lv} in $(0,\infty)^S$ let $\theta=\sum_ix_i$, $y=x/\theta$, $u=1/\theta$, $Q=y\cdot My$, $\bar r=r\cdot y$, and let $\tau$ be the time with $\dd\tau=\theta\dd t$. Then
+\begin{equation}\label{eq:rescaled}
+ \frac{\dd y_i}{\dd\tau}=y_i\bigl((My)_i-Q+u(r_i-\bar r)\bigr),\qquad\frac{\dd u}{\dd\tau}=-u(Q+u\bar r).
+\end{equation}
+This is a polynomial system on $\{\sum_iy_i=1\}\times\R$, which is invariant, and $(y^*,0)$ is a rest point. The tangent space at $(y^*,0)$ is $\{(\eta,u):\sum_i\eta_i=0\}$. The set $\{y_j=0\ (j\notin J),\,u=0\}$ is invariant, so the linearization maps its tangent space into itself and acts on the quotient, which has the coordinates $((\eta_j)_{j\notin J},u)$. There it is
+\[\frac{\dd\eta_j}{\dd\tau}=\bigl((My^*)_j-\lambda\bigr)\eta_j\quad(j\notin J),\qquad\frac{\dd u}{\dd\tau}=-\lambda u .\]
+All these coefficients are negative. So the span $E^+$ of the generalized eigenvectors for eigenvalues with negative real part projects onto the whole quotient, whatever the other eigenvalues are, and has dimension at least $S-|J|+1$. The stable manifold theorem for a rest point that need not be hyperbolic \cite{teschl} gives a smooth manifold that is tangent to $E^+$ at $(y^*,0)$ and consists of points whose solutions converge to $(y^*,0)$ at an exponential rate. It projects onto a neighbourhood of 0 in the coordinates $((y_j)_{j\notin J},u)$. So it contains points with $u>0$ and $y_j>0$ for all $j\notin J$, as close to $(y^*,0)$ as we like, and there $y_J$ is close to $y_J^*$ and hence positive. Such a point gives a start $x(0)=y/u\in(0,\infty)^S$. Along its solution $Q\to\lambda$ exponentially fast, so $u(\tau)=e^{-\lambda\tau+O(1)}$. The time $T^*=\int_0^\infty u\dd\tau$ is finite, and $\theta=1/u\to\infty$. Finally, $\dd u/\dd t=-(Q+u\bar r)\to-\lambda$, so $u\sim\lambda(T^*-t)$ and $(T^*-t)x=(T^*-t)y/u\to y^*/\lambda$. The flow of \eqref{eq:lv} carries the manifold along, which gives an injectively immersed manifold of such starts. The Nash point and the event do not depend on $r$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+There is $c_1>0$ such that it is e.l.\ that $\|G_{JJ}\|\le1/(2K)$ for all $J$ with $|J|\le c_1S$.
+\end{lemma}
+
+\begin{proof}
+There are $p_0,q_0$ with $p_0^2+q_0^2=1$ and $2p_0q_0=\gamma$, and $G$ has the law of $p_0X+q_0X\T$, where $X$ has independent $N(0,1/S)$ entries. So $\|G_{JJ}\|\le\sqrt2\|X_{JJ}\|$. For $|J|\le\delta S$ we have $\E\|X_{JJ}\|\le2\sqrt\delta$, and $\Pb(\|X_{JJ}\|>2\sqrt\delta+s)\le e^{-s^2S/2}$ by Gaussian concentration. The number of these $J$ is at most $e^{H(\delta)S}$ for $\delta\le\frac12$, where $H(\alpha)=-\alpha\log\alpha-(1-\alpha)\log(1-\alpha)$. Take $s^2=4H(\delta)$ and $\delta$ small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:sub}]
+The matrix $G\T$ has the law of $G$. So it is e.l.\ that $M\T$ has a Nash point $w$ with value $\lambda\ge\mu/S$. Let $J'=\supp w$. For a solution supported on $J'$ let $\theta=\sum_ix_i$ and $L=\sum_{i\in J'}w_i\log x_i$. As $(M\T w)_i=\lambda$ on $J'$,
+\[\dot L=w\cdot r+w\cdot Mx=w\cdot r+(M\T w)\cdot x=w\cdot r+\lambda\theta\ge\lambda\theta .\]
+By Jensen's inequality $L\le\log\sum_iw_ix_i\le\log\theta$. So $\dot L\ge\lambda e^L$, that is, $(e^{-L})^{\cdot}\le-\lambda$, and the solution ends at the latest at the time $e^{-L(0)}/\lambda$. It remains to bound $|J'|$ from below. We have $w\cdot KGw=|w|^2+w\cdot M\T w=|w|^2+\lambda>|w|^2$, so $\|G_{J'J'}\|>1/K$, and Lemma \ref{lem:small} gives $|J'|>c_1S$.
+\end{proof}
+
+\section{A shift of the interactions}\label{sec:shift}
+
+Let $\cK$ be as in Theorem \ref{thm:sharp}, and let $r\in[0,\infty)^S$ have its empirical law $\nu=\nu_S$ in $\cK$. We write $\E_\nu$ for the expectation over a variable $\rho$ with law $\nu$. By compactness and $\delta_0\notin\cK$ there are $\underline m,\overline m,\underline\rho>0$ with $\underline m\le\E_\nu\rho^2\le\overline m$ and $\E_\nu\rho\ge\underline\rho$ for all $\nu\in\cK$. In particular $|r|^2\le\overline mS$. From here on $C,c$ depend on $\gamma,K,\cK$, and on further parameters only where this is said.
+
+For $\delta\in\R$ let $\mathcal A_\delta$ be the event that there are $x\in[0,\infty)^S$, $x\ne0$, and $t\in\R$ with
+\begin{equation}\label{eq:A}
+ x=(tr+KGx)_+,\qquad t\ge\frac{\delta\,r\cdot x}S .
+\end{equation}
+
+\begin{proposition}\label{prop:negative}
+There are $c_2,h_0>0$ that depend on $\gamma,K,\cK$ only such that $\Pb(\mathcal A_{Kh})\le C_he^{-c_2hS}$ for $0<h\le h_0$, where $C_h$ depends on $\gamma,K,\cK,h$.
+\end{proposition}
+
+Sections \ref{sec:support} to \ref{sec:end} contain the proof. The proposition says that a solution with $t\ge0$ becomes exponentially unlikely if $t$ has to be a little larger. A change of measure removes this margin.
+
+\begin{lemma}\label{lem:shift}
+For $h>0$ and $\delta\in\R$ we have $\Pb(\mathcal A_\delta)\le\Pb(\mathcal A_{\delta+Kh})^{1/2}\exp\bigl(h^2\overline m^2S/(2q)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $G'=G+\frac hS rr\T$. As $KGx=KG'x-\frac{Kh}S(r\cdot x)r$, the pair $(x,t)$ satisfies \eqref{eq:A} for $G$ and $\delta+Kh$ if and only if $(x,t-\frac{Kh}Sr\cdot x)$ satisfies it for $G'$ and $\delta$. So $\Pb(\mathcal A_{\delta+Kh})=\Pb_h(\mathcal A_\delta)$, where $\Pb_h$ is the law of $G'$. For a symmetric matrix $V$ we have $\operatorname{Cov}(G_{ij},\sum_{kl}V_{kl}G_{kl})=\frac qSV_{ij}$ for all $i,j$. So by the Cameron-Martin formula
+\[\int\Bigl(\frac{\dd\Pb_0}{\dd\Pb_h}\Bigr)^2\dd\Pb_h=\exp\Bigl(\frac Sq\cdot\frac{h^2|r|^4}{S^2}\Bigr)\le\exp\Bigl(\frac{h^2\overline m^2S}q\Bigr),\]
+and the claim follows from the Cauchy-Schwarz inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:sharp}]
+Let $x=(r+KGx)_+$ with $x\in[0,\infty)^S$. As $r\ge0$ and $r\ne0$, $x\ne0$. So $\mathcal A_0$ occurs, with $t=1$. By Lemma \ref{lem:shift} and Proposition \ref{prop:negative}
+\[\Pb(\mathcal A_0)\le C_h^{1/2}\exp\Bigl(-S\Bigl(\frac{c_2h}2-\frac{h^2\overline m^2}{2q}\Bigr)\Bigr),\]
+which is at most $Ce^{-cS}$ for $h=\min(h_0,c_2q/(2\overline m^2))$. This is the first claim.
+
+Suppose that a solution with $x(0)\in(0,\infty)^S$ converges to $x^\infty$. Then it exists for all times, and $x^\infty$ is an equilibrium. If $r_i-x_i^\infty+K(Gx^\infty)_i>0$ for some $i$, then $x_i^\infty=0$, but $x_i$ is positive and increasing for large times, a contradiction. So $x^\infty$ is an uninvadable equilibrium, and there is none.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:value}]
+Let $r=\one$ and $\cK=\{\delta_1\}$, so $\overline m=1$. Let $y$ be a Nash point of $KG-I$ with value $\lambda<\mu/S$. On its support $y_i=-\lambda+K(Gy)_i$, and off its support $-\lambda+K(Gy)_i\le0$. So $y=(-\lambda\one+KGy)_+$, and as $\one\cdot y=1$, $\mathcal A_{-\mu}$ occurs with $t=-\lambda$. Let $\mu=Kh$. Lemma \ref{lem:shift} with $2h$ in place of $h$ and Proposition \ref{prop:negative} give
+\[\Pb(\mathcal A_{-Kh})\le\Pb(\mathcal A_{Kh})^{1/2}e^{2h^2S/q}\le C_h^{1/2}\exp\Bigl(-S\Bigl(\frac{c_2h}2-\frac{2h^2}q\Bigr)\Bigr).\]
+Take $h=\min(h_0,c_2q/8)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:mean}]
+The matrix $G$ consists of independent pairs $(G_{ij},G_{ji})$ and independent diagonal entries, and the smallest eigenvalue of its covariance is at least $(1-|\gamma|)/S$. So the law $\Pb^D$ of $G+D$ satisfies $\int(\dd\Pb^D/\dd\Pb_0)^2\dd\Pb_0\le\exp(S\sum_{ij}D_{ij}^2/(1-|\gamma|))$, and
+\[\Pb^D(\mathcal A_0)\le\Pb_0(\mathcal A_0)^{1/2}\exp\Bigl(\frac{S\eta_0}{2(1-|\gamma|)}\Bigr).\]
+For small $\eta_0$ this is at most $Ce^{-cS}$. The rest of the proof of Theorem \ref{thm:sharp} does not use the law of $G$.
+\end{proof}
+
+\section{One set of survivors}\label{sec:support}
+
+Let $0<h\le1$, let $\mathcal A_{Kh}$ occur with $x,t$, and let $A$ be the support of $x$, $k=|A|\ge1$. Put $M_A=I-KG_{AA}$. Then $M_Ax_A=tr_A$, and almost surely $\det M_A\ne0$ for all $A$. So $tr_A\ne0$, hence $r\cdot x=r_A\cdot x_A>0$ and $t\ge Kh\,r\cdot x/S>0$. We divide $x$ by $t$ and get
+\begin{equation}\label{eq:one}
+ x_A=M_A^{-1}r_A>0,\qquad r_i+K(Gx)_i\le0\ (i\notin A),\qquad r\cdot x\le\frac S{Kh}.
+\end{equation}
+Given $G_{AA}$, the numbers $K(Gx)_i$, $i\notin A$, are independent $N(0,K^2|x|^2/S)$ variables. For $k=1$ the second condition has a conditional probability of at most $2^{-(S-1)}$, so these sets contribute at most $S2^{-(S-1)}$. From now on $k\ge2$ and $r_A\ne0$. The letters $a,b,s,u,\theta,\lambda,\tau$ get a new meaning here. Let $\alpha=k/S$, $\beta=K^2\alpha$ and
+\begin{equation}\label{eq:param}
+ m=\frac{|r_A|^2}S,\quad u=\frac{\sqrt S}{K|x|},\quad a=\frac{x_A\cdot r_A}{|x|^2},\quad s=\frac{|r_A|}{|x|}=K\sqrt m\,u,\quad\tau=\sqrt{s^2-a^2},\quad b=\frac au .
+\end{equation}
+Here $0<m\le\overline m$, $a>0$ and $0<b\le K\sqrt m$. As $r\cdot x=a|x|^2=aS/(K^2u^2)$, the last condition in \eqref{eq:one} is
+\begin{equation}\label{eq:margin}
+ hb\le Ku .
+\end{equation}
+
+\paragraph{What is used from \cite{one}.} For $\alpha\in[0,1]$, $a\in\R$, $\tau>0$ let
+\begin{equation}\label{eq:g}
+ g_\alpha(a,\tau)=\frac\alpha2\log\frac{\tau^2}{a^2+\tau^2}-\frac1{2K^2}\Bigl[\frac{(1-a)^2}q+\tau^2\Bigr],\qquad\mathcal G(\alpha)=\sup_{a\in\R,\,\tau>0}g_\alpha(a,\tau),
+\end{equation}
+and for $y\ge\sqrt\beta$, with $a(y)=y-\beta/y$, let
+\begin{equation}\label{eq:omega}
+ \omega(y)=-\beta\log y^2+\beta\log\beta-\beta+\frac{\beta^2}{y^2}-\frac{(1-a(y))^2}q,\qquad \omega'(y)=-\frac{2(1+\beta/y^2)}{qy}\,\psi_\beta(y),
+\end{equation}
+where $\psi_\beta(y)=y^2-y+\gamma\beta$. The paper \cite{one} is about $K<\sqrt2/q$, but the following facts and their proofs there do not use this assumption. They hold for all $K>0$.
+\begin{enumerate}
+\item[(F1)] \cite[Lemma 5]{one} The pair $(a,\tau)$ in \eqref{eq:param} has a density $f_k$ on $\R\times(0,\infty)$ that depends on $k,S,\gamma,K$ only. Given $(a,\tau)$, the direction of the component of $x_A$ orthogonal to $r_A$ is uniform on the unit sphere of $r_A^\perp$.
+\item[(F2)] \cite[Lemma 6]{one} $\mathcal G$ is finite, nonincreasing and continuous on $[0,1]$, $\mathcal G(0)=0$ and $\mathcal G(\alpha)\ge-\frac1{2K^2q}$. If $0<\beta<q^{-2}$, then $2K^2\mathcal G(\alpha)=\max_{y\ge\sqrt\beta}\omega(y)$.
+\item[(F3)] \cite[Lemma 7]{one} For each $\varepsilon>0$ there is $C_\varepsilon$ such that for $2\le k\le S$, $a\in\R$, $\tau>0$, with $s^2=a^2+\tau^2$ and $\alpha'=(k-2)/S$,
+\[f_k(a,\tau)\le C_\varepsilon\frac{1+\tau}s\,e^{S[g_{\alpha'}(a,\tau)-\mathcal G(\alpha')+\varepsilon]}\le C_\varepsilon\frac{(1+\tau)s}{\tau^2}\,e^{S[g_\alpha(a,\tau)-\mathcal G(\alpha)+\varepsilon]}.\]
+\end{enumerate}
+
+By (F1) the probability that $A$ satisfies \eqref{eq:one} is
+\begin{equation}\label{eq:pi}
+ \pi_A=\iint f_k(a,\tau)\prod_{i\notin A}\Phi(-r_iu)\,\Pi_A(a,\tau)\dd a\dd\tau,\qquad\Pi_A(a,\tau)=\Pb_\zeta\bigl(a\hat r+\tau\zeta>0\bigr),
+\end{equation}
+where the integral is over $a,\tau>0$ with \eqref{eq:margin}, $\hat r=r_A/|r_A|$, $\zeta$ is uniform on the unit sphere of $\hat r^\perp$, and the inequality is meant for each coordinate. In \eqref{eq:pi} the numbers $u,b$ are functions of $(a,\tau)$ and $A$, by \eqref{eq:param}. For $\theta>0$ and $\lambda\in\R$ let
+\[L(\theta,\lambda)=\int_0^\infty\frac{e^{-\theta v^2/2+\lambda v}}{\sqrt{2\pi}}\dd v=\theta^{-1/2}e^{\lambda^2/(2\theta)}\Phi(\lambda/\sqrt\theta).\]
+
+\begin{lemma}\label{lem:pos}
+For $\theta_0\ge1$, $\lambda_0,\varepsilon>0$ there is $C$ such that for all $\theta\in[\theta_0^{-1},\theta_0]$, $\lambda\ge-\lambda_0$, all $A$ as above and $a,\tau>0$
+\[\Pi_A(a,\tau)\le C\Bigl(\frac\tau s\Bigr)^{-(k-1)}\Bigl(\frac\beta e\Bigr)^{k/2}\exp\Bigl(S\Bigl[\frac\theta{2K^2}-\frac{\lambda b}{K^2}+\varepsilon\Bigr]\Bigr)\prod_{i\in A}L(\theta,\lambda r_i).\]
+\end{lemma}
+
+\begin{proof}
+Let $H(y)=\prod_{i\in A}(2\pi)^{-1/2}e^{-\theta y_i^2/2+\lambda r_iy_i}$, so $\int_{y>0}H=\prod_{i\in A}L(\theta,\lambda r_i)$. Write $y=t_1\hat r+t_2\zeta$, $\dd y=t_2^{k-2}\dd t_1\dd t_2\dd\zeta$, where the unit sphere of $\hat r^\perp$ has the total mass $\sigma_k=2\pi^{(k-1)/2}/\Gamma((k-1)/2)$. Then $H=(2\pi)^{-k/2}\exp(-\frac\theta2(t_1^2+t_2^2)+\lambda\sqrt{mS}\,t_1)$. Let $R_1=\sqrt S\,a/(sK)$ and $R_2=\sqrt S\,\tau/(sK)$, so $R_1^2+R_2^2=S/K^2$ and $\sqrt{mS}\,R_1=Sb/K^2$ by \eqref{eq:param}. For $\delta\in(0,1]$ consider $t_1\in[R_1,R_1+\delta\sqrt S]$ and $t_2\in[R_2/(1+\delta),R_2]$. As $\hat r\ge0$, the event $\{t_1\hat r+t_2\zeta>0\}$ grows when $t_2/t_1$ decreases, so in this window its probability is at least $\Pi_A(a,\tau)$. Also $|y|\le\sqrt S(\frac1K+\delta)$, and $\lambda\sqrt{mS}\,t_1\ge\lambda Sb/K^2-\lambda_0\sqrt{\overline m}\,\delta S$. Hence $\prod_{i\in A}L(\theta,\lambda r_i)$ is at least
+\[\Pi_A\,\frac{\sigma_k}{(2\pi)^{k/2}}\,\delta\sqrt S\,\frac{\delta R_2}{1+\delta}\Bigl(\frac{R_2}{1+\delta}\Bigr)^{k-2}\exp\Bigl(S\Bigl[-\frac\theta2\Bigl(\frac1K+\delta\Bigr)^2+\frac{\lambda b}{K^2}-\lambda_0\sqrt{\overline m}\,\delta\Bigr]\Bigr).\]
+By Stirling's formula $\sigma_k(2\pi)^{-k/2}S^{k/2}\ge c(e/\alpha)^{k/2}$. Solve for $\Pi_A$ and take $\delta$ small.
+\end{proof}
+
+\paragraph{The exponent.} The parameters are $p=(\theta,\lambda,z)\in(0,\infty)\times\R\times(0,\infty)$. For $\sigma,u\ge0$ let $X_p(u,\sigma)=z\,L(\theta,\lambda\sigma)e^{-\sigma^2u^2/2}$. For $\mathbf q=(\nu,\alpha,u,b)$ with $\nu\in\cK$, $\alpha\in[0,1]$, $u,b\ge0$, and with $a=bu$, $\beta=K^2\alpha$ and $0\log0=0$, let
+\begin{equation}\label{eq:E}
+\begin{aligned}
+ \mathcal E_p(\mathbf q)={}&\E_\nu\log\bigl(\Phi(-\rho u)+X_p(u,\rho)\bigr)-\alpha\log z+\frac\alpha2\log\frac\beta e\\
+ &+\frac\theta{2K^2}-\frac{\lambda b}{K^2}+\frac1{2K^2}\Bigl[a^2-\frac{(1-a)^2}q\Bigr]-\mathcal G(\alpha).
+\end{aligned}
+\end{equation}
+For $(p,u)$ in a compact set the logarithm in the expectation is at most $C(1+\rho^2)$ in modulus, and $\rho^2$ is uniformly integrable along convergent sequences in $\cK$. So $\mathcal E_p(\mathbf q)$ is jointly continuous in $(p,\mathbf q)$. Let each $i\le S$ belong to a random set independently with probability $X_p(u,r_i)/(\Phi(-r_iu)+X_p(u,r_i))$, and let $P_{p,u}(A)$ be the probability that this set is $A$.
+
+\begin{lemma}\label{lem:product}
+Let $\theta_0,\lambda_0,\varepsilon$ be as in Lemma \ref{lem:pos}. There is $C$ such that for $\theta\in[\theta_0^{-1},\theta_0]$, $\lambda\ge-\lambda_0$, $z>0$, all $A$ as above and $a,\tau>0$, with $\mathbf q=(\nu_S,k/S,u,b)$ from \eqref{eq:param},
+\begin{equation}\label{eq:prod}
+ f_k(a,\tau)\prod_{i\notin A}\Phi(-r_iu)\,\Pi_A(a,\tau)\le C\,\frac{1+\tau}\tau\,e^{S[\mathcal E_p(\mathbf q)+2\varepsilon]}P_{p,u}(A).
+\end{equation}
+For $p$ in a compact set and $U>0$ there is $D$ with $P_{p,u}(A)\le e^{DS|u-u'|}P_{p,u'}(A)$ for $u,u'\in[0,U]$ and all $A$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:param}, $S\tau^2/K^2=\sum_{i\in A}r_i^2u^2-Sa^2/K^2$. So
+\[e^{Sg_\alpha(a,\tau)}=\Bigl(\frac\tau s\Bigr)^k\exp\Bigl(\frac S{2K^2}\Bigl[a^2-\frac{(1-a)^2}q\Bigr]\Bigr)\prod_{i\in A}e^{-r_i^2u^2/2}.\]
+Insert this in the second bound of (F3), multiply by Lemma \ref{lem:pos}, and use
+\[P_{p,u}(A)=z^k\prod_{i\in A}L(\theta,\lambda r_i)e^{-r_i^2u^2/2}\prod_{i\notin A}\Phi(-r_iu)\;\exp\bigl(-S\,\E_{\nu_S}\log(\Phi(-\rho u)+X_p(u,\rho))\bigr).\]
+The powers of $\tau$ and $s$ combine to $(1+\tau)/\tau$. For the second claim let $\varrho_i=X_p(u,r_i)/\Phi(-r_iu)$. The logarithms of the probabilities of $i\in A$ and of $i\notin A$ have $u$-derivatives of modulus at most $|\partial_u\log\varrho_i|=|-r_i^2u+r_i\varphi(r_iu)/\Phi(-r_iu)|$. As $\varphi(v)/\Phi(-v)\le1+v$ for $v\ge0$, this is at most $C(U)(1+r_i^2)$. Sum over $i$.
+\end{proof}
+
+\section{The sign of the exponent}\label{sec:ineq}
+
+Let $P_\nu(u)=\E_\nu\Phi(\rho u)\ge\frac12$, $\beta_0=K^2/2$ and $b_\nu=K\,\E_\nu\rho/\sqrt\pi$. As $K>\sqrt2/q$, $\sqrt{\beta_0}>1/q>\frac12$. The function $\nu\mapsto b_\nu$ is continuous, and $b_\nu\ge\underline b:=K\underline\rho/\sqrt\pi>0$.
+
+\begin{lemma}\label{lem:exponent}
+Let $K>\sqrt2/q$.
+\begin{enumerate}
+\item[(i)] If $\mathbf q=(\nu,\alpha,u,b)\ne(\nu,\frac12,0,b_\nu)$ with $\nu\in\cK$, $\alpha\in[0,1]$, $u,b\ge0$, there is $p$ with $\mathcal E_p(\mathbf q)<0$.
+\item[(ii)] There are $c_4>0$ and an open set $\mathcal V$ that contains $(\nu,\frac12,0,b_\nu)$ for all $\nu\in\cK$, such that for each $\mathbf q\in\mathcal V$ some $p$ satisfies $\mathcal E_p(\mathbf q)\le-c_4bu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Case $\alpha=0$.} Then $\beta=0$ and $\mathcal G(0)=0$. If $a=bu>0$, take $\theta=a^2$ and $\lambda=au$. The terms of \eqref{eq:E} after the first line add up to $-(1-a)^2/(2K^2q)\le0$. If $a=0$, take $\theta=\frac1{2q}$ and $\lambda=0$. Then they add up to $-\frac1{4K^2q}$. As $z\to0$, the first line tends to $\E_\nu\log\Phi(-\rho u)\le-\log2$.
+
+\emph{Case $\alpha>0$.} Let $y\ge\sqrt\beta$ be the positive root of $y(y-a)=\beta$, so $a=y-\beta/y$. For $p=(y^2,yu,yz')$ we have $X_p(u,\sigma)=z'\Phi(\sigma u)$ and $\theta-2\lambda b+a^2=(y-a)^2=\beta^2/y^2$. So
+\begin{equation}\label{eq:JW}
+\begin{gathered}
+ \mathcal E_p(\mathbf q)=J(z')+\frac W{2K^2},\qquad W=\omega(y)-2K^2\mathcal G(\alpha),\\
+ J(z')=\E_\nu\log\bigl(\Phi(-\rho u)+z'\Phi(\rho u)\bigr)-\alpha\log z',\qquad J(1)=0,\quad J'(1)=P_\nu(u)-\alpha .
+\end{gathered}
+\end{equation}
+So if $W<0$, or if $W\le0$ and $\alpha\ne P_\nu(u)$, some $z'$ at or near 1 gives $\mathcal E_p(\mathbf q)<0$.
+
+\emph{Case $0<\beta<q^{-2}$.} By (F2) $W\le0$. As $K^2>2/q^2$, $\alpha=\beta/K^2<\frac12\le P_\nu(u)$, and we are done.
+
+\emph{Case $\beta\ge q^{-2}$.} By (F2) $W\le\omega(y)+\frac1q$. We have $\psi_\beta(\sqrt\beta)=\sqrt\beta(q\sqrt\beta-1)\ge0$, and $\psi_\beta'>0$ on $[\sqrt\beta,\infty)$ because $\sqrt\beta\ge\frac1q>\frac12$. So by \eqref{eq:omega} $\omega$ is strictly decreasing on $[\sqrt\beta,\infty)$, from the value $\omega(\sqrt\beta)=-\frac1q$. Hence $W\le0$, with equality only if $y=\sqrt\beta$, that is, $a=0$. This leaves the case $a=0$, $\alpha=P_\nu(u)$, in which $u=0$ or $b=0$.
+
+If $u>0$, then $b=0$. At $p=(\beta,\sqrt\beta\,u,\sqrt\beta)$ we have $\mathcal E_p(\mathbf q)\le0$ by \eqref{eq:JW}. As $b=0$, the parameter $\lambda$ occurs only in $L(\theta,\lambda\rho)$, which is strictly increasing in $\lambda$ for $\rho>0$. As $\nu\ne\delta_0$, a small decrease of $\lambda$ gives a negative value.
+
+If $u=0$, then $\alpha=\frac12$ and $\beta=\beta_0$. Let $p=(\beta_0,\lambda,\sqrt{\beta_0})$. At $\lambda=0$ we have $\mathcal E_p(\mathbf q)\le0$ by \eqref{eq:JW}, and $\Phi(0)+X_p(0,\rho)=1$. As $\partial_\lambda L(\beta_0,\lambda\rho)=\rho/(\sqrt{2\pi}\beta_0)$ at $\lambda=0$,
+\[\partial_\lambda\mathcal E_p(\mathbf q)\big|_{\lambda=0}=\frac{\E_\nu\rho}{\sqrt{2\pi\beta_0}}-\frac b{K^2}=\frac{b_\nu-b}{K^2}.\]
+If $b\ne b_\nu$, a small $\lambda$ of the right sign gives a negative value.
+
+(ii) Let $\mathcal V$ be a small neighbourhood of the compact set of the points $(\nu,\frac12,0,b_\nu)$. There $\beta$ is close to $\beta_0>q^{-2}$, and $a\le1$. Take $p=(y^2,yu,y)$ as in \eqref{eq:JW} with $z'=1$. Then $\mathcal E_p(\mathbf q)\le(\omega(y)+\frac1q)/(2K^2)$. As a function of $a$ we have $\dd\omega/\dd a=-2\psi_\beta(y)/(qy)$, since $\dd a/\dd y=1+\beta/y^2$. Here $\psi_\beta(y)\ge\sqrt\beta(q\sqrt\beta-1)\ge c$ and $y\le C$. So $\omega(y)+\frac1q\le-ca=-cbu$.
+\end{proof}
+
+At the point $(\nu,\frac12,0,b_\nu)$ the exponent is not negative for any $p$: $\mathcal E_p$ is convex in $(\theta,\lambda,\log z)$, and it has the critical value 0 at $(\beta_0,0,\sqrt{\beta_0})$. The margin \eqref{eq:margin} excludes this point, and by (ii) the exponent is then at most of the order $-h$.
+
+\section{Proof of Proposition \ref{prop:negative}}\label{sec:end}
+
+\emph{Large $u$.} Let $\gamma_+=\max(\gamma,0)$, and let $\mathbf q=(\nu,\alpha,u,b)$ with $a=bu\le K\sqrt{\E_\nu\rho^2}\,u$. For $p=(2,u,1)$ we use $L(2,u\sigma)\le e^{u^2\sigma^2/4}$ and $\Phi(-v)\le\frac12e^{-v^2/2}$ for $v\ge0$. So the expectation in \eqref{eq:E} is at most $\log\frac32-\frac14u^2\E_\nu\rho^2$. Moreover $a^2-\frac{(1-a)^2}q\le\frac{\gamma_+a^2}{1+\gamma_+}+\frac{2a}q$. The other terms are bounded above. So
+\[\mathcal E_{(2,u,1)}(\mathbf q)\le C+Cu-2c_0u^2,\qquad c_0=\frac{(1-\gamma_+)\underline m}{8(1+\gamma_+)},\]
+and there is $U\ge1$ with $\mathcal E_{(2,u,1)}(\mathbf q)\le-3-c_0u^2$ for $u\ge U$.
+
+\emph{Bounded $u$.} Let $\mathcal Q=\cK\times[0,1]\times[0,U]\times[0,K\sqrt{\overline m}]$, which is compact, and let $\mathcal Q_h$ be the closed set of all $\mathbf q\in\mathcal Q$ with $hb\le Ku$. We claim that there are $c_5,h_0>0$ with
+\begin{equation}\label{eq:gain}
+ \inf_p\mathcal E_p(\mathbf q)\le-c_5h\qquad\text{for all }\mathbf q\in\mathcal Q_h,\ 0<h\le h_0 .
+\end{equation}
+Let $\mathcal V'$ be the set of all $\mathbf q\in\mathcal V$ with $b>\underline b/2$. It is open and contains all points $(\nu,\frac12,0,b_\nu)$. For $\mathbf q\in\mathcal V'\cap\mathcal Q_h$ the infimum is at most $-c_4bu\le-c_4b^2h/K\le-c_4\underline b^2h/(4K)$. On the compact set $\mathcal Q\setminus\mathcal V'$ it is at most a negative constant, by Lemma \ref{lem:exponent}(i) and continuity. This proves \eqref{eq:gain} for small $h_0\le1$.
+
+\emph{The sum over $A$.} Fix $h\le h_0$ and let $\varepsilon=c_5h/32$, where we may take $c_5\le1$. By \eqref{eq:gain}, continuity and compactness there are finitely many open sets $Q_j$ that cover $\mathcal Q_h$, parameters $p_j$ and numbers $u_j\in[0,U]$ such that for $\mathbf q\in Q_j\cap\mathcal Q_h$ we have $\mathcal E_{p_j}(\mathbf q)\le-c_5h/2$ and $D|u-u_j|\le c_5h/16$, with $D$ from Lemma \ref{lem:product} for $p_j$. The number of these sets depends on $h$. Let $C_1=1+\frac1{2K^2q}$ and $\tau_{\min}=e^{-(C_1+2)S}$. We split the integral \eqref{eq:pi} into three parts.
+
+\emph{Part $\tau\le\tau_{\min}$.} By (F3), first bound with $\varepsilon=1$, and (F2), $f_k\le Ce^{C_1S}\frac{1+\tau}s\exp(-\frac{(1-a)^2}{2K^2q})$. Integration over $a$ gives a factor $C(1+\log(1/\tau))$. Over at most $2^S$ sets the contribution is at most $CS2^Se^{C_1S}\tau_{\min}\le Ce^{-S}$.
+
+\emph{Part $\tau>\tau_{\min}$, $u\ge U$.} By \eqref{eq:prod} with $p=(2,u,1)$ and $P_{p,u}(A)\le1$ the integrand is at most $C\frac{1+\tau}\tau e^{-2S-c_0Su^2}$, and $u^2\ge(a^2+\tau^2)/(K^2\overline m)$. The integral is at most $CSe^{-2S}$, and the sum over $A$ is at most $Ce^{-S}$.
+
+\emph{Part $\tau>\tau_{\min}$, $u<U$.} Here $a,\tau\le K\sqrt{\overline m}\,U$, and $\mathbf q=(\nu_S,k/S,u,b)\in\mathcal Q_h$ by \eqref{eq:margin}. Fix $(a,\tau)$ and $j$, and sum over the sets $A$ with $\mathbf q\in Q_j$. By Lemma \ref{lem:product} and $\sum_AP_{p_j,u_j}(A)=1$ the sum of the integrands is at most
+\[C_h\frac{1+\tau}\tau\exp\Bigl(S\Bigl[-\frac{c_5h}2+2\varepsilon+\frac{c_5h}{16}\Bigr]\Bigr)\le C_h\frac{1+\tau}\tau e^{-c_5hS/4}.\]
+Integration over $a$ and $\tau$ gives a factor of at most $CS$.
+
+Together $\Pb(\mathcal A_{Kh})\le S2^{-(S-1)}+Ce^{-S}+C_hSe^{-c_5hS/4}$, which proves Proposition \ref{prop:negative} with $c_2=c_5/8$.\qed
+
+\section{Scope}
+
+The theorems hold for fixed $\gamma\in(-1,1)$ and $K>\sqrt2/(1+\gamma)$ and are about large $S$. The constants $C,c,\mu,c_1$ come partly from compactness. They are not explicit, and we do not claim that they are uniform as $K\downarrow\sqrt2/(1+\gamma)$, as $|\gamma|\to1$ or as $\cK$ approaches $\delta_0$. The case $K=\sqrt2/(1+\gamma)$ is not covered.
+
+In Theorem \ref{thm:sharp} the growth rates are nonnegative and must not depend on $G$. For each $G$ and each $x\in(0,\infty)^S$ with $x-KGx\ge0$ the rates $r=x-KGx$ have the equilibrium $x$. Growth rates of both signs are covered in Theorem \ref{thm:explosion} only.
+
+Corollary \ref{cor:mean} allows a mean interaction $-m/S$ with small $|m|$. In Theorems \ref{thm:explosion} and \ref{thm:sub}, if all entries of $KG$, including the diagonal, have the mean $-m/S$, each value $\lambda$ becomes $\lambda-m/S$. So these theorems hold for $m<\mu$, with $\mu-m$ in place of $\mu$ in Theorem \ref{thm:sub}. For each $G$ all values are negative if $m$ is large enough, depending on $G$ and $S$, and then a Nash point $y$ with value $\lambda<0$ gives the uninvadable equilibrium $y/|\lambda|$ for $r=\one$, for every $K$.
+
+The starts in Theorems \ref{thm:explosion} and \ref{thm:sub} depend on the interactions. The theorems do not say that solutions from starts that are chosen independently of the interactions cease to exist in finite time, or that an open set of starts with all species present has this property.
+
+The uniqueness below the threshold and the facts (F1) to (F3) are cited from \cite{one}. The other external results are the stable manifold theorem, Brouwer's theorem, Gaussian concentration and the Cameron-Martin formula. The proofs in this paper are not formalized in a proof assistant, and no step uses a computer. The simulations in Figure \ref{fig:threshold}b (script \texttt{nash\_threshold.py} \cite{one}) are not used in the proofs.
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{one} S. Senge, Exactly one uninvadable equilibrium in large random Lotka-Volterra communities, preprint (2026), \url{https://github.com/ssenge/LAIF}, folder \texttt{laif/lv-equilibrium/paper}; scripts: folder \texttt{laif/lv-equilibrium/sim}.
+\bibitem{bunin} G. Bunin, Ecological communities with Lotka-Volterra dynamics, Physical Review E 95 (2017) 042414.
+\bibitem{galla} T. Galla, Dynamically evolved community size and stability of random Lotka-Volterra ecosystems, Europhysics Letters 123 (2018) 48004.
+\bibitem{review} I. Akjouj, M. Barbier, M. Clenet, W. Hachem, M. Maïda, F. Massol, J. Najim, V. C. Tran, Complex systems in ecology: a guided tour with large Lotka-Volterra models and random matrices, Proceedings of the Royal Society A (2024). Preprint arXiv:2212.06136.
+\bibitem{lsr} T. Louis-Sarrola, V. Ros, Fragile vs robust multiple equilibria phases in generalized Lotka-Volterra model with non-reciprocal interactions, SciPost Physics 21 (2026) 014. doi:10.21468/scipostphys.21.1.014.
+\bibitem{ros} V. Ros, F. de Roy, G. Biroli, G. Bunin, A. M. Turner, Generalized Lotka-Volterra equations with random, nonreciprocal interactions: the typical number of equilibria, Physical Review Letters (2023). doi:10.1103/physrevlett.130.257401.
+\bibitem{clenet} M. Clenet, H. Ferchichi, J. Najim, Equilibrium in a large Lotka-Volterra system with pairwise correlated interactions, Stochastic Processes and their Applications (2022). doi:10.1016/j.spa.2022.08.004.
+\bibitem{nash} J. Nash, Non-cooperative games, Annals of Mathematics 54 (1951) 286--295.
+\bibitem{teschl} G. Teschl, Ordinary differential equations and dynamical systems, Graduate Studies in Mathematics 140, American Mathematical Society (2012).
+\bibitem{elliptic} M.-Y. Gueddari, W. Hachem, J. Najim, Elliptic approximate message passing and an application to theoretical ecology, Random Matrices: Theory and Applications (2025). doi:10.1142/s2010326325500182. Preprint arXiv:2402.08271.
+\bibitem{aging1} T. Arnoulx de Pirey, G. Bunin, Aging by near-extinctions in many-variable interacting populations, Physical Review Letters 130 (2023) 098401. doi:10.1103/physrevlett.130.098401.
+\bibitem{aging2} T. Arnoulx de Pirey, G. Bunin, Many-species ecological fluctuations as a jump process from the brink of extinction, Physical Review X 14 (2024) 011037. doi:10.1103/physrevx.14.011037.
+\end{thebibliography}
+\end{document}

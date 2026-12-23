@@ -2,7 +2,7 @@
 
 23 Dec 2026
 
-**Papers:** [Exactly one uninvadable equilibrium in large random Lotka-Volterra communities](paper/main.pdf), with its source in [`paper/`](paper/), and [Convergence and growth in large random Lotka-Volterra communities](paper2/main.pdf), with its source and figure data in [`paper2/`](paper2/).
+**Papers:** [Exactly one uninvadable equilibrium in large random Lotka-Volterra communities](paper/main.pdf), with its source in [`paper/`](paper/), [Convergence and growth in large random Lotka-Volterra communities](paper2/main.pdf), with its source and figure data in [`paper2/`](paper2/), and [A sharp threshold for the equilibrium of large random Lotka-Volterra communities](paper3/main.pdf), with its source and figure data in [`paper3/`](paper3/).
 
 ## Result
 
