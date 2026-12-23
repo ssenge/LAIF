@@ -1,0 +1,664 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\Nm}{N_-}
+\newcommand{\smin}{s_{\min}}
+\allowdisplaybreaks
+\emergencystretch=1em
+
+\title{Exactly one uninvadable equilibrium\\ in large random Lotka-Volterra communities}
+\author{Sebastian Senge\\Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider Lotka-Volterra communities of $S$ species with Gaussian random interactions of strength $K$, in which the two effects within
+a pair of species have correlation $\gamma$. An equilibrium is uninvadable if no absent species can grow when rare.
+
+For every $\gamma\in(-1,1)$ and every $K<\sqrt2/(1+\gamma)$, a community has exactly one uninvadable equilibrium with a probability that
+tends to 1 exponentially fast in $S$.
+
+This holds for equal and for unequal nonnegative growth rates whose empirical law stays in a compact set (for weak convergence with second moments) that does not contain the point mass at 0. The range of $K$ does not depend on the growth rates.
+
+It holds at the same time for exponentially many vectors of growth rates that are fixed in advance.
+
+The abundances have the truncated Gaussian law predicted by the cavity method, and the equilibrium is locally stable, again up to an exponentially small probability.
+
+The value $\sqrt2/(1+\gamma)$ is the end of the phase with a unique equilibrium in calculations of statistical physics. To our knowledge, existence and uniqueness
+were proved before only for $K<1/\sqrt{2(1+\gamma)}$. The proof combines a degree argument with an exact first-moment
+formula for the equilibria with a negative Jacobian determinant. The determinant in this formula is bounded through the total mass of an explicit probability density.
+\end{abstract}
+
+\section{Introduction}
+
+Which species persist in a large community, and does the answer depend on the order in which they arrived? In the Lotka-Volterra model the
+second question asks whether there is more than one \emph{uninvadable} equilibrium: a state in which the present species are in balance and
+every absent species would decline if it were introduced in small numbers. For a community with many species the
+interactions are not known in detail, and a common approach takes them as random \cite{bunin,galla,review}.
+
+We study
+\begin{equation}\label{eq:lv}
+ \dot x_i=x_i\bigl(r_i-x_i+K(Gx)_i\bigr),\qquad i=1,\dots,S,
+\end{equation}
+with growth rates $r_i\ge0$ and a centred Gaussian matrix $G$ with
+\begin{equation}\label{eq:G}
+ \operatorname{Var}G_{ij}=\tfrac1S,\quad \operatorname{Cov}(G_{ij},G_{ji})=\tfrac\gamma S\ (i\ne j),\quad
+ \operatorname{Var}G_{ii}=\tfrac{1+\gamma}S,
+\end{equation}
+and all other pairs of entries independent. The number $K>0$ is the interaction strength. For $\gamma>0$ the two effects within a pair of species tend to have
+the same sign, and for $\gamma<0$ opposite signs, as between predator and prey. An
+equilibrium $x\ge0$ is uninvadable if $r_i-x_i+K(Gx)_i\le0$ whenever $x_i=0$. Equivalently,
+\begin{equation}\label{eq:fix}
+ x=(r+KGx)_+ ,
+\end{equation}
+where $(\cdot)_+$ is the positive part of each coordinate.
+
+Calculations with the cavity method and with generating functionals \cite{bunin,galla} predict a phase with a unique equilibrium for $K<\sqrt2/(1+\gamma)$,
+with a truncated Gaussian law of the abundances (a Gaussian variable with its negative part set to 0). Beyond it the number of equilibria was computed with the replicated Kac-Rice method
+\cite{ros1,ros2}, for every correlation in \cite{lsr}, where the range $K<\sqrt2/(1+\gamma)$ is described as the phase with one stable uninvadable equilibrium to which the dynamics converge, from cavity and replica calculations and numerics. To our knowledge, proofs have covered a smaller range, see Figure \ref{fig:range}. If $K<1/\sqrt{2(1+\gamma)}$, the symmetric part of $I-KG$ is positive definite with high probability for large $S$. Then
+\eqref{eq:fix} has exactly one solution and the dynamics converge to it from every positive start \cite{review,clenet}. In this range the
+law of the abundances was proved by approximate message passing \cite{sym,elliptic}, with extensions to sparse and
+block-structured matrices \cite{sparse,block}. The questions whether the equilibrium is unique, whether it is locally or globally stable, and what the share and the statistics of the surviving species are, are asked in the preprint of \cite{review}, Section 3.1.3. For independent Gaussian entries, equal growth rates and fixed $K>1/\sqrt2$ its Table 1 lists the equilibrium, the law of the abundances and the proportion of vanishing species as open questions. The results below treat the part $K<\sqrt2$ of this range. For elliptic matrices it is noted in \cite{elliptic} that the existence of a stable equilibrium is not granted beyond the range $K<1/\sqrt{2(1+\gamma)}$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.2cm,xmin=-0.9,xmax=1,ymin=0,ymax=5,domain=-0.9:1,samples=120,
+ xlabel={correlation $\gamma$},ylabel={interaction strength $K$},axis lines=left,font=\small,
+ legend style={draw=none,font=\small,at={(0.98,0.95)},anchor=north east},legend cell align=left]
+\addplot[very thick,color={rgb,255:red,0;green,114;blue,178},restrict y to domain=0:5.2] {sqrt(2)/(1+x)};
+\addlegendentry{$\sqrt2/(1+\gamma)$: Theorem \ref{thm:main}}
+\addplot[very thick,dashed,color={rgb,255:red,213;green,94;blue,0}] {1/sqrt(2*(1+x))};
+\addlegendentry{$1/\sqrt{2(1+\gamma)}$: known before}
+\end{axis}
+\end{tikzpicture}
+\caption{For $K$ below the solid curve, a large community has exactly one uninvadable equilibrium with high probability. Below the dashed curve
+this was known, together with convergence of the dynamics from every positive start.}
+\label{fig:range}
+\end{figure}
+
+\paragraph{Results.} Let $\delta_0$ be the point mass at 0. We measure closeness of laws on $[0,\infty)$ by weak convergence together with convergence of second
+moments. The empirical law of $r\in[0,\infty)^S$ is $\nu_S=S^{-1}\sum_i\delta_{r_i}$.
+
+\begin{theorem}\label{thm:main}
+Let $\gamma\in(-1,1)$ and $0<K<\sqrt2/(1+\gamma)$. Let $\cK$ be a compact set of laws on $[0,\infty)$ with $\delta_0\notin\cK$. There are $C,c>0$ that depend
+only on $\gamma,K,\cK$ such that for all $S\ge1$ and all deterministic $r\in[0,\infty)^S$ with $\nu_S\in\cK$, equation \eqref{eq:fix} has exactly one
+solution with probability at least $1-Ce^{-cS}$.
+\end{theorem}
+
+Equal growth rates $r_i=1$ are the case $\cK=\{\delta_1\}$. Growth rates equal to 0 and unbounded growth rates are allowed. The union bound gives the following.
+
+\begin{corollary}\label{cor:many}
+In the setting of Theorem \ref{thm:main}, let $\mathcal R$ be a set of at most $e^{cS/2}$ vectors $r$ with $\nu_S\in\cK$ that does not depend on $G$. With probability at least
+$1-Ce^{-cS/2}$, equation \eqref{eq:fix} has exactly one solution for every $r\in\mathcal R$.
+\end{corollary}
+
+Suppose that culling lowers growth rates but keeps them nonnegative, and consider at most $e^{cS/2}$ culling plans that are fixed in advance and whose growth rates have empirical laws in $\cK$. By Corollary \ref{cor:many}, with high probability each plan has exactly one uninvadable outcome.
+
+The next theorem gives the law of the abundances. Let $F_\nu(u)=\E(g+\rho u)_+^2$ and $P_\nu(u)=\E\Phi(\rho u)$, where $\rho$ has law $\nu$, $g$ is an independent standard normal variable and $\Phi$ is its distribution function. By Lemma \ref{lem:cavity} the equation
+\[\frac{\sqrt{F_\nu(u)}}{F_\nu(u)+\gamma P_\nu(u)}=K\]
+has exactly one solution $u_*=u_*(\nu)>0$. Put $\sigma_*=1/(u_*K\sqrt{F_\nu(u_*)})$. Let $W_2$ be the Wasserstein distance of order 2, which metrizes weak convergence with second moments.
+
+\begin{theorem}\label{thm:law}
+In the setting of Theorem \ref{thm:main}, for each $\varepsilon>0$ there are $C,c>0$ that depend only on $\gamma,K,\cK,\varepsilon$ such that with probability at least $1-Ce^{-cS}$ every solution $x$ of \eqref{eq:fix} satisfies
+\[W_2\Bigl(\frac1S\sum_{i=1}^S\delta_{(r_i,x_i)},\ \operatorname{law}\bigl(\rho,\sigma_*(g+\rho u_*)_+\bigr)\Bigr)\le\varepsilon,\qquad\Bigl|\frac{\#\{i:x_i>0\}}S-P_\nu(u_*)\Bigr|\le\varepsilon,\qquad\nu=\nu_S.\]
+\end{theorem}
+
+\begin{theorem}\label{thm:stab}
+In the setting of Theorem \ref{thm:main} there are $C,c,\kappa_2>0$ that depend only on $\gamma,K,\cK$ such that with probability at least $1-Ce^{-cS}$ all eigenvalues of the linearization of \eqref{eq:lv} at the unique solution $x$ of \eqref{eq:fix} have negative real part. Moreover, with $A$ the support of $x$, the smallest singular value of
+$I+\lambda\operatorname{diag}(x_A)^{-1}-KG_{AA}$ is at least $\kappa_2$ for all $\lambda\in\mathbb C$ with $\operatorname{Re}\lambda\ge0$.
+\end{theorem}
+
+Theorem \ref{thm:law} agrees with the cavity calculation \cite{bunin,galla}. Theorem \ref{thm:stab} shows the return to equilibrium after small disturbances. It gives no spectral gap that is uniform in $S$, since the smallest abundances can tend to 0, and no size of the basin of attraction.
+
+\paragraph{Idea of the proof.} The map $x\mapsto x-(r+KGx)_+$ has degree 1 unless the homogeneous equation $x=(tKGx)_+$ has a nonzero solution for some $t\in[0,1]$. A symmetry under sign changes shows that this is exponentially unlikely, exactly because the interaction block of a typical half of the species has no real eigenvalue in $[1/K,\infty)$. So the
+number of solutions is $1+2\Nm$, where $\Nm$ counts the solutions with a negative determinant. We show that $\E\Nm$ is
+exponentially small. The first-moment formula contains the expected modulus of a determinant, conditioned on an atypical event. We do not compute its asymptotics. For
+a fixed vector $b$, two parameters of $(I-KG)^{-1}b$ have an explicit joint density that contains the same determinant. As its total mass is 1,
+this bounds the determinant at the right exponential rate. The sum over the possible sets of
+survivors is compared with a product probability measure on sets. The resulting exponent is negative except at one point, the solution of the cavity
+equations. Near this point a negative determinant costs another exponential factor.
+Theorem \ref{thm:law} follows from the same formula with an additional tilt by a test function. For Theorem \ref{thm:stab} the interaction matrix is conditioned on the equilibrium, and the resulting matrix is compared with an operator on a Fock space, which has an explicit factorization.
+
+\paragraph{Conventions.} $\gamma,K,\cK$ are fixed. $C,c>0$ depend only on them and on parameters that are named. They may change from line to line and never depend on
+$S,k,r$ or on sets of species. It suffices to treat $S\ge S_0(\gamma,K,\cK)$. An event is \emph{exponentially likely} (e.l.) if its complement has probability at most $Ce^{-cS}$.
+$\varphi,\Phi$ are the standard normal density and distribution function, $g$ is a standard normal variable, and $\rho$ has law $\nu$ and is independent of $g$; $\E_\nu$ is the
+corresponding expectation. An \emph{elliptic matrix} $G_k$ of size $k\le S$ has the covariances \eqref{eq:G}, with variance scale $1/S$. We write $\alpha=k/S$, $\beta=K^2\alpha$,
+$\gamma_+=\max(\gamma,0)$ and $0\log0=0$. $G_{AB}$ is the block with rows in $A$ and columns in $B$, and $M_A=I-KG_{AA}$.
+
+\section{Elliptic matrices and the density of \texorpdfstring{$M^{-1}b$}{the inverse}}\label{sec:density}
+
+Choose real $p_0,q_0$ with $p_0^2+q_0^2=1$, $2p_0q_0=\gamma$. If $\Gamma$ has independent $N(0,1/S)$ entries, $p_0\Gamma+q_0\Gamma\T$ is elliptic, and $|p_0|+|q_0|\le\sqrt2$. So
+$\|G_k\|\le5$ is e.l.\ uniformly in $k\le S$. For vectors $v,w,v',w'$,
+\[\E(w\T G_kv)(w'^{\mathsf T}G_kv')=\tfrac1S\bigl[(v\cdot v')(w\cdot w')+\gamma(w\cdot v')(v\cdot w')\bigr],\]
+which is invariant under rotations. Hence $OG_kO\T$ has the law of $G_k$ for each orthogonal $O$. As $|\gamma|<1$, $G_k$ has a positive density.
+
+Let $M=I-KG_k$ and $b\in\R^k\setminus\{0\}$. For $x\ne0$, $\omega=x/|x|$, the vector $Mx$ is Gaussian with mean $x$ and covariance $(K^2|x|^2/S)(I+\gamma\omega\omega\T)$, whose
+determinant is $(K^2|x|^2/S)^k(1+\gamma)$. For $x=M^{-1}b$ put
+\begin{equation}\label{eq:atau}
+ a=\frac{\langle x,b\rangle}{|x|^2},\qquad \tau\ge0,\quad a^2+\tau^2=\frac{|b|^2}{|x|^2},\qquad s=\sqrt{a^2+\tau^2}=\frac{|b|}{|x|}.
+\end{equation}
+For $k\ge2$ let
+\begin{equation}\label{eq:Mt}
+ \widetilde M=\begin{pmatrix}a&v\T\\ \tau e_1&M'\end{pmatrix},\quad v=\gamma\tau e_1+K\sqrt{1-\gamma^2}\,h,\quad M'=I-KG_{k-1},
+\end{equation}
+with $e_1=(1,0,\dots,0)\T\in\R^{k-1}$, $h\sim N(0,I/S)$ independent of $G_{k-1}$, and $\Psi_k(a,\tau)=\E|\det\widetilde M|$, $\Psi_k^-(a,\tau)=\E|\det\widetilde M|1\{\det\widetilde M<0\}$.
+
+\begin{lemma}\label{lem:density}
+Let $k\ge2$ and $\sigma_k=2\pi^{(k-1)/2}/\Gamma((k-1)/2)$. The pair $(a,\tau)$ of $x=M^{-1}b$ has on $\R\times(0,\infty)$ the density
+\begin{equation}\label{eq:fk}
+ f_k(a,\tau)=\frac{\sigma_k}{\sqrt{1+\gamma}}\Bigl(\frac S{2\pi K^2}\Bigr)^{k/2}\frac{\tau^{k-2}}{s^{k}}
+ \exp\Bigl(-\frac S{2K^2}\Bigl[\frac{(1-a)^2}{1+\gamma}+\tau^2\Bigr]\Bigr)\Psi_k(a,\tau),
+\end{equation}
+and on the event $\{\det M<0\}$ the density $f_k^-$, the same expression with $\Psi_k^-$. Neither depends on $b$, and $\iint f_k=1$. Given $(a,\tau)$ and the sign of $\det M$, the direction of the component
+of $x$ orthogonal to $b$ is uniform on the unit sphere of $b^\perp$.
+\end{lemma}
+
+\begin{proof}
+Almost surely $\det M\ne0$ and $x_1\ne0$. Let $m_j$ be the columns of $M$. The map $(x;m_2,\dots,m_k)\mapsto(m_1,\dots,m_k)$ with $m_1=(b-\sum_{j\ge2}x_jm_j)/x_1$ has $\partial m_1/\partial x_j=-m_j/x_1$ for all $j$, so its Jacobian is
+$|\det M||x_1|^{-k}$. For fixed $x$ the map $M\mapsto(Mx,m_2,\dots,m_k)$ has Jacobian $|x_1|^k$. Hence, with $p_{Mx}$ the density of $Mx$, for measurable $F\ge0$
+\[\E F(M,M^{-1}b)=\int_{\R^k}p_{Mx}(b)\,\E\bigl[F(M,x)|\det M|\,\big|\,Mx=b\bigr]\dd x.\]
+Fix $x$. Let $O$ be orthogonal with first column $\omega$ and second column a unit vector orthogonal to $\omega$ such that $b/|x|=a\omega+\tau Oe_2$. In $\widetilde G=O\T GO$ the first column is independent of the lower right block, and $\widetilde G_{1j}=\gamma\widetilde G_{j1}+\sqrt{1-\gamma^2}\,h_j$ for $j\ge2$ with
+$h_j\sim N(0,1/S)$ independent of everything else. The condition $Mx=b$ fixes the first column of $O\T MO$ as $(a,\tau,0,\dots,0)\T$. So, as $h$ and $-h$ have the same law, $O\T MO$ has the law of $\widetilde M$ given $Mx=b$. Its determinant depends on $(a,\tau)$ only.
+
+Write $x=|x|(\cos\phi\,b/|b|+\sin\phi\,\zeta)$ with $\zeta$ in the unit sphere of $b^\perp$, of total mass $\sigma_k$. Then $a=s\cos\phi$, $\tau=s\sin\phi$, $|x|=|b|/s$, and $\dd x=|b|^k\tau^{k-2}s^{-2k}\dd a\dd\tau\dd\zeta$. The exponent of $p_{Mx}(b)$ follows from
+$(b-x)\T(I-\frac\gamma{1+\gamma}\omega\omega\T)(b-x)/|x|^2=\frac{(1-a)^2}{1+\gamma}+\tau^2$. The powers of $|b|$ cancel. Nothing depends on $\zeta$.
+\end{proof}
+
+For $\alpha\in[0,1]$, $a\in\R$, $\tau>0$ let
+\begin{equation}\label{eq:g}
+ g_\alpha(a,\tau)=\frac\alpha2\log\frac{\tau^2}{a^2+\tau^2}-\frac1{2K^2}\Bigl[\frac{(1-a)^2}{1+\gamma}+\tau^2\Bigr],\qquad \cG(\alpha)=\sup_{a\in\R,\tau>0}g_\alpha(a,\tau).
+\end{equation}
+
+\begin{lemma}\label{lem:G}
+\begin{enumerate}
+\item[(i)] $\cG$ is finite, convex, nonincreasing and continuous on $[0,1]$, $\cG(0)=0$ and $\cG(\alpha)\ge-\frac1{2K^2(1+\gamma)}$.
+\item[(ii)] Let $0<\beta=K^2\alpha<(1+\gamma)^{-2}$. The polynomial $\psi_\beta(y)=y^2-y+\gamma\beta$ has exactly one root $z=z(\beta)$ in $(\sqrt\beta,\infty)$, and $\psi_\beta<0$ on $[\sqrt\beta,z)$. With
+\[a_0=z-\beta/z,\qquad \tau_0^2=\beta-\beta^2/z^2,\]
+one has $a_0\in(0,1)$, $a_0^2+\tau_0^2=a_0z$, and $(a_0,\tau_0)$ is the unique maximizer of $g_\alpha$.
+\item[(iii)] For $0<\beta_1<(1+\gamma)^{-2}$, $\cG(\alpha)+\frac1{2K^2(1+\gamma)}$ is bounded below by a positive constant for $K^2\alpha\le\beta_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $g_\alpha\le0$ is affine and nonincreasing in $\alpha$. The points $(\varepsilon^2,\varepsilon)$, $\varepsilon\to0$, give the lower bound, and $(1,\varepsilon)$ gives $\cG(0)=0$. A supremum of affine functions is convex and lower semicontinuous, and a finite convex function on a closed interval is upper semicontinuous.
+
+(ii) $\psi_\beta(\sqrt\beta)=\sqrt\beta(\sqrt\beta(1+\gamma)-1)<0$, which gives the root. From $z-z^2=\gamma\beta$ we get $1-a_0=(1+\gamma)\beta/z$ and $1+\gamma a_0=(1+\gamma)z$. So $a_0\in(0,1)$, $\tau_0^2=a_0\beta/z=a_0(1-a_0)/(1+\gamma)>0$ and $a_0^2+\tau_0^2=a_0z$.
+For $y\ge\sqrt\beta$ and $a(y)=y-\beta/y$ put
+\begin{equation}\label{eq:omega}
+ \omega(y)=-\beta\log y^2+\beta\log\beta-\beta+\frac{\beta^2}{y^2}-\frac{(1-a(y))^2}{1+\gamma}.
+\end{equation}
+As $a'=1+\beta/y^2$,
+\begin{equation}\label{eq:omegap}
+ \omega'(y)=a'\Bigl(-\frac{2\beta}y+\frac{2(1-a)}{1+\gamma}\Bigr)=-\frac{2a'}{(1+\gamma)y}\psi_\beta(y).
+\end{equation}
+So $\omega$ is strictly increasing on $[\sqrt\beta,z]$ and strictly decreasing on $[z,\infty)$. As $\tau_0^2/(a_0^2+\tau_0^2)=\beta/z^2$, we have $2K^2g_\alpha(a_0,\tau_0)=\omega(z)>\omega(\sqrt\beta)=-1/(1+\gamma)$.
+Now $g_\alpha\to-\infty$ as $|a|+\tau\to\infty$ and as $\tau\to0$ with $a$ bounded away from 0, and $\limsup g_\alpha\le-\frac1{2K^2(1+\gamma)}$ as $(a,\tau)\to(0,0)$. So the supremum is attained. At a maximizer $a>0$, because $g_\alpha(a,\tau)<g_\alpha(-a,\tau)$ for $a<0$ and
+$g_\alpha(0,\tau)<-\frac1{2K^2(1+\gamma)}$. The critical equations are $\beta a^2=\tau^2(a^2+\tau^2)$ and $\frac{1-a}{1+\gamma}=\frac{\beta a}{a^2+\tau^2}=\frac{\tau^2}a$. They give $a<1$ and $(1-a)(1+\gamma a)=\beta(1+\gamma)^2$. The left side is strictly decreasing on $(0,1)$, so there is one solution, and $a_0$ solves it.
+
+(iii) By (ii) and $\cG(0)=0$ the function is positive on the compact set $K^2\alpha\le\beta_1$, and it is continuous.
+\end{proof}
+
+\begin{lemma}\label{lem:bound}
+For each $\varepsilon>0$ there is $C_\varepsilon$ such that for $S\ge1$, $2\le k\le S$, $a\in\R$, $\tau>0$, with $\alpha'=(k-2)/S$ and $\alpha=k/S$,
+\begin{equation}\label{eq:bound}
+ f_k(a,\tau)\le C_\varepsilon\frac{1+\tau}s\,e^{S[g_{\alpha'}(a,\tau)-\cG(\alpha')+\varepsilon]}\le C_\varepsilon\frac{(1+\tau)s}{\tau^2}\,e^{S[g_\alpha(a,\tau)-\cG(\alpha)+\varepsilon]}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:fk}, $f_k=A_ks^{-2}\Psi_ke^{Sg_{\alpha'}}$ with $A_k$ independent of $(a,\tau)$. Let $n=k-1$, let $\chi\in\R^n$ be the vector of cofactors of the first row $R_1$ of $M'$, and let $\mu=\E|\chi|$. Expansion along the first column gives
+\[\det\widetilde M=a\,R_1\cdot\chi-\gamma\tau^2\chi_1-\tau K\sqrt{1-\gamma^2}\,(h\cdot\chi).\]
+
+\emph{Lower bound.} Given $G_{k-1}$ this is Gaussian with standard deviation $\tau K\sqrt{1-\gamma^2}|\chi|S^{-1/2}$. So $\Psi_k\ge c\,\tau S^{-1/2}\mu$.
+
+\emph{Upper bound.} We show $\Psi_k(a,\tau)\le Cs(1+\tau)\mu$. A net argument gives $\Pb(\|G_{k-1}\|>t)\le2e^{-t^2S/32}$ for $t\ge12$. Also $|R_1|\le1+K\|G_{k-1}\|$ and, by Hadamard's inequality, $|\chi|\le(1+K\|G_{k-1}\|)^{n-1}$. For $L\ge\max(12,64K)$, splitting at $\|G_{k-1}\|=L$ and using $(1+Kt)^n\le e^{SKt}$, we get
+$\E|R_1\cdot\chi|\le(1+KL)\mu+3e^{-SL^2/64}$. With $|a|,\tau\le s$ and $\E|h\cdot\chi|\le\mu$,
+\begin{equation}\label{eq:raw}
+ \Psi_k\le s(1+\tau)\bigl[B\mu+3e^{-SL^2/64}\bigr],\qquad B=2+KL+K.
+\end{equation}
+As $f_k$ has mass 1 and $e^{Sg_{\alpha'}}\le\exp(-\frac1{2K^2}[\frac{(1-a)^2}{1+\gamma}+\tau^2])$, this gives $1\le A_kI_0[B\mu+3e^{-SL^2/64}]$ with $I_0=\iint(1+\tau)s^{-1}\exp(-\frac1{2K^2}[\frac{(1-a)^2}{1+\gamma}+\tau^2])\dd a\dd\tau<\infty$. Moreover $A_k\le e^{C_2S}$ by Stirling's formula and $(S/k)^{k/2}\le e^{S/(2\mathrm e)}$. So for a fixed large $L=L(\gamma,K)$ the second term in the bracket
+contributes at most $1/2$. Then $A_kI_0B\mu\ge\frac12\ge3A_kI_0e^{-SL^2/64}$, so $3e^{-SL^2/64}\le B\mu$, and \eqref{eq:raw} gives the claim.
+
+\emph{Conclusion.} For $\alpha_0\in[0,1]$ pick a point $(a_1,\tau_1)$ with $g_{\alpha_0}(a_1,\tau_1)>\cG(\alpha_0)-\varepsilon/4$. By continuity $g_{\alpha'}\ge\cG(\alpha')-\varepsilon/2$ on a closed disc $D\subset\{\tau>0\}$ around it, for all $\alpha'$ near $\alpha_0$. Finitely many such discs serve all $\alpha'\in[0,1]$. So
+\[1\ge\int_Df_k\ge c_\varepsilon A_kS^{-1/2}\mu\,e^{S[\cG(\alpha')-\varepsilon/2]},\]
+that is $A_k\mu\le C_\varepsilon S^{1/2}e^{-S[\cG(\alpha')-\varepsilon/2]}$. Together with the upper bound for $\Psi_k$ this is the first inequality of \eqref{eq:bound}. For the second, $Sg_{\alpha'}=Sg_\alpha+\log(s^2/\tau^2)$ and $\cG(\alpha')\ge\cG(\alpha)$.
+\end{proof}
+
+\section{Subcritical blocks and the homogeneous equation}\label{sec:hom}
+
+\begin{lemma}\label{lem:smin}
+Let $0<\beta_1<(1+\gamma)^{-2}$. There is $\kappa>0$ such that, uniformly in $1\le k\le S$ with $K^2k/S\le\beta_1$, it is e.l.\ that $\smin(I-tKG_k)\ge\kappa$ for all $t\in[0,1]$. On this event $\det(I-KG_k)>0$ and $G_k$ has no real eigenvalue in $[1/K,\infty)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Fixed vector, $t=1$.} We claim that $\Pb(|M^{-1}b|\ge L|b|)\le Ce^{-cS}$ for some $L$, uniformly in $b\ne0$ and $k$. For $k=1$ this is a Gaussian tail bound. Let $k\ge2$. The event means $s\le1/L$. There $|a|\le1/L$ and $g_{\alpha'}\le-(1-1/L)^2/(2K^2(1+\gamma))$. By Lemma \ref{lem:G}(iii), for $L$ large
+$g_{\alpha'}-\cG(\alpha')\le-3c$ there. Lemma \ref{lem:bound} with $\varepsilon=c$ and the integrability of $1/s$ in the plane give the claim.
+
+\emph{Norm, $t=1$.} Let $b$ be uniform on the unit sphere, independent of $G$. If $\|M^{-1}\|\ge L/\eta$, there is a unit vector $w$ with $|M^{-1}y|\ge\|M^{-1}\||w\cdot y|$ for all $y$, so $|w\cdot b|\ge\eta$ implies $|M^{-1}b|\ge L$. For $\eta\le1/\sqrt2$, $\Pb(|w\cdot b|\ge\eta)\ge c'e^{-4\eta^2k}$.
+Hence $\Pb(\|M^{-1}\|\ge L/\eta)\le Ce^{4\eta^2S-cS}$, and a small $\eta$ gives $\smin(M)\ge\eta/L$ e.l.
+
+\emph{All $t$.} The two steps apply with $tK$ in place of $K$, because $(tK)^2k/S\le\beta_1$. On $\{\|G_k\|\le5\}$ a bound at $t$ extends to a neighbourhood of $t$, and for $t\le1/(10K)$ it is trivial. Finitely many $t$ suffice. The determinant has no zero in $t\in[0,1]$ and is 1 at $t=0$. A real eigenvalue $\lambda\ge1/K$ would give the zero $t=1/(\lambda K)$.
+\end{proof}
+
+\begin{lemma}\label{lem:quad}
+Let $0<\alpha_1<\alpha_2$, $K^2\alpha_2<(1+\gamma)^{-2}$ and $\varepsilon_1>0$. Uniformly in $k$ with $k/S\in[\alpha_1,\alpha_2]$ and for each fixed unit vector $b$ it is e.l.\ that $|\langle b,(I-KG_k)^{-1}b\rangle-1/z(K^2k/S)|\le\varepsilon_1$.
+\end{lemma}
+
+\begin{proof}
+We may take $S$ large, so $k\ge2$. By \eqref{eq:atau}, $\langle b,M^{-1}b\rangle=a/(a^2+\tau^2)$, which is $1/z$ at $(a_0,\tau_0)$. By Lemma \ref{lem:G} and compactness, $g_{\alpha'}-\cG(\alpha')\le-2c$ outside a small neighbourhood of the maximizer, uniformly in $\alpha'\in[\alpha_1/2,\alpha_2]$. There
+\[S(g_{\alpha'}-\cG(\alpha'))\le-2c(S-1)+C-\tfrac1{2K^2}\bigl[\tfrac{(1-a)^2}{1+\gamma}+\tau^2\bigr].\]
+Lemma \ref{lem:bound} with $\varepsilon=c$ bounds the probability of the complement by $Ce^{-cS}$. The functions $a_0,\tau_0,z$ are continuous in $\alpha$, and $|k/S-\alpha'|\le2/S$.
+\end{proof}
+
+\begin{lemma}\label{lem:hom}
+Let $\cH$ be the event that $x=(tKGx)_+$ has a solution $x\ne0$ for some $t\in[0,1]$. Then $\Pb(\cH)\le Ce^{-cS}$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be such a solution with support $A$, $|A|=k\ge1$. Then $t>0$, $G_{AA}x_A=x_A/(tK)$ with $x_A>0$, and $G_{A^cA}x_A\le0$. Almost surely the eigenvalues of $G_{AA}$ are simple. Let $v_1,\dots,v_n$ be eigenvectors for its real eigenvalues in $[1/K,\infty)$, $n=n_{\mathrm{ev}}(G_{AA})$ in number. The block $G_{A^cA}$ is independent of $G_{AA}$ and has
+independent entries, because an entry $G_{ij}$ is correlated only with $G_{ji}$. So $\Pb(G_{A^cA}v\le0)=2^{-(S-k)}$ for fixed $v\ne0$, and $A$ occurs with probability at most $2^{-(S-k)}\E\#\{j:v_j>0\text{ or }-v_j>0\}$. For a diagonal sign matrix $D$, $DG_{AA}D$ has the law of $G_{AA}$, the same eigenvalues, and the eigenvectors $Dv_j$.
+For each $j$ at most 2 of the $2^k$ matrices $D$ make $Dv_j$ or $-Dv_j$ positive. Averaging over $D$ gives
+\[\Pb(\cH)\le2\cdot2^{-S}\sum_{k=1}^S\binom Sk\E\,n_{\mathrm{ev}}(G_k).\]
+As $K^2/2<(1+\gamma)^{-2}$, there is $\delta>0$ with $K^2(1/2+\delta)<(1+\gamma)^{-2}$. For $k\le(1/2+\delta)S$ Lemma \ref{lem:smin} gives $\E n_{\mathrm{ev}}(G_k)\le kCe^{-cS}$. For larger $k$ use $n_{\mathrm{ev}}\le S$ and Hoeffding's bound $2^{-S}\sum_{k>(1/2+\delta)S}\binom Sk\le e^{-2\delta^2S}$.
+\end{proof}
+
+\begin{lemma}\label{lem:degree}
+Off $\cH$ and a null set, the number $N$ of solutions of \eqref{eq:fix} is finite and $N=1+2\Nm$, where $\Nm$ is the number of solutions with $\det M_A<0$, $A$ the support.
+\end{lemma}
+
+\begin{proof}
+Let $F_t(x)=x-(r+tKGx)_+$ on $\R^S$. Off $\cH$ the zeros of all $F_t$, $t\in[0,1]$, lie in one ball: otherwise there are $t_n\to t$ and zeros $x^{(n)}$ of $F_{t_n}$ with $|x^{(n)}|\to\infty$, and a limit $v$ of $x^{(n)}/|x^{(n)}|$ satisfies $v=(tKGv)_+$, $|v|=1$. By homotopy invariance the Brouwer degree of $F_1$ on a large ball is that of $F_0(x)=x-r$, which is 1.
+Almost surely $\det M_A\ne0$ for all $A\neq\emptyset$. A solution with support $A$ satisfies $M_Ax_A=r_A$, and $A\ne\emptyset$ since $r\ne0$. So each $A$ supports at most one solution, and $r_A\ne0$. Given $G_{AA}$, for $i\notin A$ the variable $r_i+K\sum_{j\in A}G_{ij}x_j$ is a nondegenerate Gaussian, so it is almost surely not 0. Hence at each
+solution $F_1$ is affine nearby, and its Jacobian determinant is $\det M_A\ne0$. The degree is $(N-\Nm)-\Nm=1$.
+\end{proof}
+
+So $\Pb(N\ne1)\le\Pb(\cH)+\E\Nm$, and it remains to bound $\E\Nm$.
+
+\section{The first moment}\label{sec:first}
+
+Fix $A$ with $|A|=k$ and $r_A\ne0$. For $k=1$ a solution has $M_A>0$, so let $k\ge2$, $x=M_A^{-1}r_A$, and define $(a,\tau,s)$ by \eqref{eq:atau} with $b=r_A$. Put
+\begin{equation}\label{eq:mu}
+ m=|r_A|^2/S,\quad u=\frac{\sqrt S}{K|x|},\qquad\text{so that } s=K\sqrt m\,u,\quad \tau^2=K^2mu^2-a^2,\quad 0\le|a|\le K\sqrt m\,u.
+\end{equation}
+Given $G_{AA}$, the sums $\sum_{j\in A}G_{ij}x_j$, $i\notin A$, are independent $N(0,|x|^2/S)$ variables. So all $i\notin A$ satisfy $r_i+K\sum_jG_{ij}x_j\le0$ with conditional probability $\prod_{i\notin A}\Phi(-r_iu)$. If $x>0$ then $a>0$. By Lemma \ref{lem:density} the probability that $A$ supports a solution
+with $\det M_A<0$ is
+\begin{equation}\label{eq:pi}
+ \pi_A^-=\iint_{a>0,\tau>0}f_k^-(a,\tau)\prod_{i\notin A}\Phi(-r_iu)\,\Pi_A(a,\tau)\dd a\dd\tau,\qquad \Pi_A(a,\tau)=\Pb_\zeta\bigl(a\hat b+\tau\zeta>0\bigr),
+\end{equation}
+where $\hat b=r_A/|r_A|$, $\zeta$ is uniform on the unit sphere of $\hat b^\perp$ and the inequality is meant for each coordinate. For $\theta>0$, $\lambda\in\R$ let
+\[L(\theta,\lambda)=\int_0^\infty\frac{e^{-\theta v^2/2+\lambda v}}{\sqrt{2\pi}}\dd v=\theta^{-1/2}e^{\lambda^2/(2\theta)}\Phi(\lambda/\sqrt\theta).\]
+
+\begin{lemma}\label{lem:pos}
+For $\theta,\ell,\varepsilon>0$ there is $C=C(\theta,\varepsilon)$ such that for all $A$ as above and $a,\tau>0$
+\[\Pi_A(a,\tau)\le C\Bigl(\frac\tau s\Bigr)^{-(k-1)}\Bigl(\frac\beta e\Bigr)^{k/2}\exp\Bigl(S\Bigl[\frac\theta{2K^2}-\frac{\ell a}{K^2}+\varepsilon\Bigr]\Bigr)\prod_{i\in A}L(\theta,u\ell r_i).\]
+\end{lemma}
+
+\begin{proof}
+Let $H(y)=\prod_{i\in A}(2\pi)^{-1/2}e^{-\theta y_i^2/2+u\ell r_iy_i}$, so $\int_{y>0}H=\prod_{i\in A}L(\theta,u\ell r_i)$. Write $y=t_1\hat b+t_2\zeta$, $\dd y=t_2^{k-2}\dd t_1\dd t_2\dd\zeta$. Then
+$H=(2\pi)^{-k/2}\exp(-\theta(t_1^2+t_2^2)/2+u\ell\sqrt{mS}t_1)$. Let $R_1=\sqrt Sa/(sK)$, $R_2=\sqrt S\tau/(sK)$, so $R_1^2+R_2^2=S/K^2$. For $\delta\in(0,1]$ consider $t_1\in[R_1,R_1+\delta\sqrt S]$ and $t_2\in[R_2/(1+\delta),R_2]$. As $\hat b\ge0$, the event
+$\{t_1\hat b+t_2\zeta>0\}$ grows when $t_2/t_1$ decreases, so on this window its probability is at least $\Pi_A(a,\tau)$. Also $|y|\le\sqrt S(1/K+\delta)$ and $u\ell\sqrt{mS}t_1\ge S\ell a/K^2$ by \eqref{eq:mu}. Hence
+\[\prod_{i\in A}L(\theta,u\ell r_i)\ge\Pi_A\,\frac{\sigma_k}{(2\pi)^{k/2}}\,\delta\sqrt S\,\frac{\delta R_2}{1+\delta}\Bigl(\frac{R_2}{1+\delta}\Bigr)^{k-2}\exp\Bigl(S\Bigl[-\frac\theta2\Bigl(\frac1K+\delta\Bigr)^2+\frac{\ell a}{K^2}\Bigr]\Bigr).\]
+By Stirling's formula $\sigma_k(2\pi)^{-k/2}S^{k/2}\ge c(e/\alpha)^{k/2}$. Solving for $\Pi_A$ and choosing $\delta$ small, depending on $\theta$ and $\varepsilon$, gives the claim.
+\end{proof}
+
+\paragraph{The exponent.} The parameters are $p=(\theta,\ell,z,w)\in(0,\infty)^3\times\R$. For $\sigma,u\ge0$ let
+\[X_p(u,\sigma)=z\,e^{w\sigma^2}L(\theta,u\ell\sigma)e^{-\sigma^2u^2/2},\qquad \Lambda_p(\nu,u)=\E_\nu\log\bigl(\Phi(-\rho u)+X_p(u,\rho)\bigr),\]
+and for $\mathbf q=(\nu,\alpha,u,a,m)$ with $\nu\in\cK$, $\alpha\in[0,1]$, $u,a,m\ge0$ let
+\begin{equation}\label{eq:E}
+ \cE_p(\mathbf q)=\Lambda_p(\nu,u)-\alpha\log z-wm+\frac\alpha2\log\frac\beta e+\frac\theta{2K^2}-\frac{\ell a}{K^2}+\frac1{2K^2}\Bigl[a^2-\frac{(1-a)^2}{1+\gamma}\Bigr]-\cG(\alpha).
+\end{equation}
+The logarithm in $\Lambda_p$ is bounded by $C(1+\rho^2)$, uniformly for $(p,u)$ in compact sets. As convergence in $\cK$ includes second moments, $\rho^2$ is uniformly integrable along convergent sequences. So $\cE_p(\mathbf q)$ is jointly continuous. The same argument gives the continuity in $\nu$ of all expectations below. In particular there are $0<\underline m\le\overline m$
+with $\underline m\le\E_\nu\rho^2\le\overline m$ on $\cK$.
+
+Let each $i\le S$ belong to a random set independently with probability $X_p(u,r_i)/(\Phi(-r_iu)+X_p(u,r_i))$. The probability of the set $A$ is
+\begin{equation}\label{eq:P}
+ P_{p,u}(A)=z^{|A|}e^{w|r_A|^2}\prod_{i\in A}L(\theta,u\ell r_i)e^{-r_i^2u^2/2}\prod_{i\notin A}\Phi(-r_iu)\;e^{-S\Lambda_p(\nu_S,u)}.
+\end{equation}
+
+\begin{lemma}\label{lem:product}
+For $p$ and $\varepsilon>0$ there is $C=C(p,\varepsilon)$ such that for all $S$, $r$ with $\nu_S\in\cK$, $A$ with $|A|=k\ge2$, $r_A\ne0$, and $a,\tau>0$, with $\mathbf q=(\nu_S,k/S,u,a,m)$ from \eqref{eq:mu},
+\begin{equation}\label{eq:prod}
+ f_k(a,\tau)\prod_{i\notin A}\Phi(-r_iu)\,\Pi_A(a,\tau)\le C\,\frac{1+\tau}\tau\,e^{S[\cE_p(\mathbf q)+2\varepsilon]}P_{p,u}(A).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:mu}, $S\tau^2/(2K^2)=\frac12\sum_{i\in A}r_i^2u^2-Sa^2/(2K^2)$. So
+\[e^{Sg_\alpha}=\Bigl(\frac\tau s\Bigr)^k\exp\Bigl(\frac S{2K^2}\Bigl[a^2-\frac{(1-a)^2}{1+\gamma}\Bigr]\Bigr)\prod_{i\in A}e^{-r_i^2u^2/2}.\]
+Insert this in the second bound of \eqref{eq:bound}, multiply by Lemma \ref{lem:pos}, and use \eqref{eq:P}. The powers of $\tau$ and $s$ combine to $(1+\tau)/\tau$.
+\end{proof}
+
+The point of \eqref{eq:prod} is that the sum over $A$ of the right side is controlled by a probability measure if $u$ is fixed. For given $(a,\tau)$, however, $u$ depends on $A$ through $m$. The next lemma allows us to freeze it.
+
+\begin{lemma}\label{lem:freeze}
+For each $p$ and $U$ there is $D$ with $P_{p,u}(A)\le e^{DS|u-u'|}P_{p,u'}(A)$ for all $u,u'\in[0,U]$, all $S$, $A$ and $r$ with $\nu_S\in\cK$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho_i=X_p(u,r_i)/\Phi(-r_iu)$. The logarithms of the probabilities of $i\in A$ and of $i\notin A$ have $u$-derivatives of modulus at most $|\partial_u\log\varrho_i|$. With $\lambda=u\ell r_i/\sqrt\theta$ and $\bar v_i=(\lambda+\varphi(\lambda)/\Phi(\lambda))/\sqrt\theta$,
+$\partial_u\log\varrho_i=\ell r_i\bar v_i-r_i^2u+r_i\varphi(r_iu)/\Phi(-r_iu)$. As $\varphi(t)/\Phi(-t)\le1+t$ for $t\ge0$, this is at most $C(p,U)(1+r_i^2)$ in modulus. Sum over $i$ and use $\sum r_i^2\le\overline mS$.
+\end{proof}
+
+\section{The exponent is negative except at the cavity point}\label{sec:exponent}
+
+Let $f_1(\sigma)=\E(g+\sigma)_+=\sigma\Phi(\sigma)+\varphi(\sigma)$ and $F(\sigma)=\E(g+\sigma)_+^2=\Phi(\sigma)+\sigma f_1(\sigma)$, so $F'=2f_1$. For $\nu\in\cK$ put
+\begin{equation}\label{eq:F}
+ F_\nu(u)=\E_\nu F(\rho u),\quad P_\nu(u)=\E_\nu\Phi(\rho u),\qquad F_\nu-P_\nu=u\E_\nu[\rho f_1(\rho u)]=\tfrac u2F_\nu'(u).
+\end{equation}
+
+\begin{lemma}\label{lem:cavity}
+The function $\kappa_\nu=\sqrt{F_\nu}/(F_\nu+\gamma P_\nu)$ is strictly decreasing on $[0,\infty)$, with $\kappa_\nu(0)=\sqrt2/(1+\gamma)$ and $\kappa_\nu(\infty)=0$. So there is exactly one $u_*=u_*(\nu)>0$ with $\kappa_\nu(u_*)=K$. It is continuous in $\nu\in\cK$, with values in a compact subset of $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Write $F,P$ for $F_\nu,P_\nu$. As $F\ge P>0$, the denominator is positive, and $F(0)=P(0)=1/2$. The sign of $(\log\kappa_\nu)'$ is that of $-[FF'+\gamma(2FP'-F'P)]$. Now
+\[FF'+(2FP'-F'P)=F'(F-P)+2FP'>0,\qquad FF'-(2FP'-F'P)=F(F'-2P')+F'P>0,\]
+since $P'=\E_\nu[\rho\varphi(\rho u)]>0$ and $F'-2P'=2\E_\nu[\rho^2u\Phi(\rho u)]\ge0$. So $|2FP'-F'P|<FF'$, and $\kappa_\nu'<0$. Also $\kappa_\nu\le1/((1-|\gamma|)\sqrt{F_\nu})$ and $F_\nu(u)\ge\underline mu^2/2$, which gives the limit and an upper bound for $u_*$. Joint continuity of $\kappa_\nu(u)$ and uniqueness give the continuity of $u_*$.
+\end{proof}
+
+For $\nu\in\cK$ and $u_*=u_*(\nu)$ let
+\begin{equation}\label{eq:star}
+ \alpha_*=P_\nu(u_*),\quad\beta_*=K^2\alpha_*,\quad z_*=K\sqrt{F_\nu(u_*)},\quad a_*=z_*-\beta_*/z_*,\quad m_*=\E_\nu[\rho^2\Phi(\rho u_*)],
+\end{equation}
+and $\mathbf q_*(\nu)=(\nu,\alpha_*,u_*,a_*,m_*)$, the \emph{cavity point}.
+
+\begin{lemma}\label{lem:star}
+One has $\beta_*<(1+\gamma)^{-2}$, $z_*=z(\beta_*)$, $a_*=a_0(\beta_*)\in(0,1)$ and $\alpha_*\ge1/2$. The number $b_0(\nu)=a_*-\gamma_+K^2m_*u_*^2/z_*$ is positive. By continuity $\max_{\cK}\beta_*<(1+\gamma)^{-2}$ and $\overline b=\min_{\cK}b_0>0$.
+\end{lemma}
+
+\begin{proof}
+The equation $K(F_\nu+\gamma P_\nu)=\sqrt{F_\nu}$ at $u_*$ gives $z_*^2-z_*+\gamma\beta_*=0$, and $z_*^2=K^2F_\nu>K^2P_\nu=\beta_*$. If $\sqrt{\beta_*}\ge1/(1+\gamma)>1/2$, then $\psi_{\beta_*}(\sqrt{\beta_*})\ge0$ and $\psi_{\beta_*}'>0$ on $[\sqrt{\beta_*},\infty)$, so there is no root in $(\sqrt{\beta_*},\infty)$, a contradiction. Lemma \ref{lem:G}(ii) gives the next two claims, and $\alpha_*\ge1/2$ as $\rho\ge0$.
+For all $\gamma$, \eqref{eq:F} gives $a_*z_*=z_*^2-\beta_*=K^2u_*\E_\nu[\rho f_1(\rho u_*)]>K^2u_*^2\E_\nu[\rho^2\Phi(\rho u_*)]=K^2m_*u_*^2$, because $f_1(\sigma)>\sigma\Phi(\sigma)$ and $\nu\ne\delta_0$. As $\gamma_+<1$, $b_0>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:exponent}
+\begin{enumerate}
+\item[(i)] If $\mathbf q=(\nu,\alpha,u,a,m)\ne\mathbf q_*(\nu)$ with $\nu\in\cK$, $\alpha\in[0,1]$, $u,a,m\ge0$, there is $p$ with $\cE_p(\mathbf q)<0$. At $\mathbf q=\mathbf q_*(\nu)$, $\cE_p(\mathbf q)\le0$ for $p=(z_*^2,z_*,z_*,0)$.
+\item[(ii)] There are $C_0,c_0>0$ with $\cE_{(2,1,1,0)}(\mathbf q)\le C_0+C_0u-c_0u^2$ whenever $\nu\in\cK$, $\alpha\in[0,1]$, $u\ge0$, $0\le m\le\E_\nu\rho^2$ and $0\le a\le K\sqrt m\,u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) \emph{Case $\alpha=0$.} Then $\cG(0)=0$, and for $w=0$
+\[\cE_p(\mathbf q)=\Lambda_p(\nu,u)+\tfrac1{2K^2}\bigl[\theta-2\ell a+a^2-\tfrac{(1-a)^2}{1+\gamma}\bigr].\]
+For $a>0$ take $\theta=a^2$, $\ell=a$, for $a=0$ take $\theta=\ell^2=\frac1{2(1+\gamma)}$. The bracket is at most 0. As $z\to0$, $\Lambda_p\to\E_\nu\log\Phi(-\rho u)\le-\log2$.
+
+\emph{Case $\alpha>0$.} Let $y\ge\sqrt\beta$ be the positive root of $y(y-a)=\beta$, so $a=y-\beta/y$. For $p=(y^2,y,yz',0)$ we have $X_p(u,\sigma)=z'\Phi(u\sigma)$, and
+\begin{gather}
+ \cE_p(\mathbf q)=J(z')+\frac W{2K^2},\qquad J(z')=\E_\nu\log\bigl(\Phi(-\rho u)+z'\Phi(\rho u)\bigr)-\alpha\log z',\label{eq:JW}\\
+ W=\omega(y)-2K^2\cG(\alpha),\notag
+\end{gather}
+with $\omega$ from \eqref{eq:omega}. Here $J(1)=0$ and $J'(1)=P_\nu(u)-\alpha$. So if $W<0$, or if $W\le0$ and $\alpha\ne P_\nu(u)$, some $z'$ at or near 1 gives $\cE_p(\mathbf q)<0$.
+
+\emph{Case $0<\beta<(1+\gamma)^{-2}$.} By the proof of Lemma \ref{lem:G}, $2K^2\cG(\alpha)=\omega(z(\beta))$, and $W\le0$ with equality only for $y=z(\beta)$. This leaves $y=z(\beta)$, $\alpha=P_\nu(u)$. There take $p=(y^2,y,y,0)$. Then $\Phi(-\rho u)+X_p(u,\rho)=1$, $\cE_p(\mathbf q)=0$, and
+\[\partial_\theta\cE_p(\mathbf q)=\frac12\Bigl(\frac1{K^2}-\frac{F_\nu(u)}{y^2}\Bigr).\]
+If $y^2\ne K^2F_\nu(u)$, a small change of $\theta$ gives a negative value. If $y^2=K^2F_\nu(u)$, then $y=y^2+\gamma\beta=K^2(F_\nu(u)+\gamma P_\nu(u))$, so $\kappa_\nu(u)=K$. Hence $u=u_*$, $\alpha=\alpha_*$, $y=z_*$ and $a=a_*$. Now $\partial_w\cE_p(\mathbf q)=m_*-m$ at $w=0$. If $m\ne m_*$, a small change of $w$ gives a negative value, and if $m=m_*$ then $\mathbf q=\mathbf q_*(\nu)$.
+
+\emph{Case $\beta\ge(1+\gamma)^{-2}$.} As $K^2<2/(1+\gamma)^2$, $\alpha>1/2$. By Lemma \ref{lem:G}(i), $W\le\omega(y)+\frac1{1+\gamma}$. Here $\psi_\beta(\sqrt\beta)\ge0$ and $\psi_\beta'>0$ on $[\sqrt\beta,\infty)$, so by \eqref{eq:omegap} $\omega$ is strictly decreasing there, and $\omega(\sqrt\beta)=-\frac1{1+\gamma}$. So $W\le0$, with
+equality only for $a=0$. This leaves $a=0$, $\alpha=P_\nu(u)$. As $P_\nu(0)=1/2<\alpha$, $u>0$. At $p=(y^2,y,y,0)$ we have $\cE_p(\mathbf q)\le0$ and $\partial_\ell\cE_p(\mathbf q)=\frac uy\E_\nu[\rho f_1(\rho u)]>0$. So a small decrease of $\ell$ gives a negative value.
+
+(ii) As $L(2,u\sigma)\le e^{u^2\sigma^2/4}$ and $\Phi(-t)\le\frac12e^{-t^2/2}$, $\Lambda_p(\nu,u)\le\log\frac32-\frac14u^2\E_\nu\rho^2$. Moreover $a^2-\frac{(1-a)^2}{1+\gamma}\le\frac{\gamma_+a^2}{1+\gamma_+}+\frac{2a}{1+\gamma}$ and $a^2\le K^2u^2\E_\nu\rho^2$. The other terms are bounded above. So
+$\cE\le C+Cu-\frac{1-\gamma_+}{4(1+\gamma_+)}u^2\E_\nu\rho^2$, and $\E_\nu\rho^2\ge\underline m$.
+\end{proof}
+
+\section{A negative determinant near the cavity point}\label{sec:sign}
+
+\begin{lemma}\label{lem:sign}
+There are $d_0,c_3>0$ and $C$ with $f_k^-(a,\tau)\le Ce^{-c_3S}f_k(a,\tau)$ for all $S$, $2\le k\le S$, $\nu\in\cK$, $a\in\R$, $\tau>0$ with
+$|k/S-\alpha_*(\nu)|\le d_0$, $|a-a_*(\nu)|\le d_0$ and $\tau^2\le K^2m_*(\nu)u_*(\nu)^2+d_0$.
+\end{lemma}
+
+\begin{proof}
+We may take $S$ large, and $f_k^-/f_k=\Psi_k^-/\Psi_k$. Let $\beta'=K^2(k-1)/S$. For $d_0$ small, Lemmas \ref{lem:smin} and \ref{lem:quad} apply to $M'$ in \eqref{eq:Mt}, uniformly in the stated range, and by Lemma \ref{lem:star} and continuity of $z(\cdot)$
+\begin{equation}\label{eq:schur}
+ a-\gamma\tau^2/z(\beta')\ge\tfrac34\overline b.
+\end{equation}
+
+\emph{The sign.} $\det\widetilde M=B\det M'$ with $B=a-\gamma\tau^2e_1\T M'^{-1}e_1-\tau K\sqrt{1-\gamma^2}\,h\T M'^{-1}e_1$. It is e.l.\ that $\smin(M')\ge\kappa$, $\det M'>0$, and by Lemma \ref{lem:quad} the second term differs from $\gamma\tau^2/z(\beta')$ by at most $\overline b/8$. Given $M'$ with $\smin(M')\ge\kappa$, $h\T M'^{-1}e_1$ is a centred Gaussian of variance at most $1/(\kappa^2S)$, so e.l.\ the third term is at most
+$\overline b/8$ in modulus. So it is e.l.\ that $B\ge\overline b/2$ and $\det\widetilde M>0$. The inverse of $\widetilde M$ is built from $B^{-1}$, $M'^{-1}$, $\tau e_1$ and $v$. It is e.l.\ that $|h|\le2$, so $v$ is bounded. Hence there are $\Lambda_0,c_3>0$ such that the event $\mathcal B=\{\det\widetilde M>0,\ \|\widetilde M^{-1}\|\le\Lambda_0\}$ has $\Pb(\mathcal B^c)\le Ce^{-4c_3S}$.
+
+\emph{The size.} For $\delta>0$ let $Q_\delta=\frac12\log\det(\widetilde M\widetilde M\T+\delta^2I)=\frac12\sum_i\log(s_i^2+\delta^2)$, with $s_i$ the singular values of $\widetilde M$. Its gradient in $\widetilde M$ has Hilbert-Schmidt norm at most $\sqrt k/(2\delta)$, and $\widetilde M$ is an affine function of a standard Gaussian vector with Lipschitz constant at most $\sqrt2K/\sqrt S$. So
+$Q_\delta$ is $K/\delta$-Lipschitz in this vector, and Gaussian concentration gives $\E e^{2Q_\delta}\le C_\delta e^{2\E Q_\delta}$ and $\Pb(Q_\delta<\E Q_\delta-C_\delta)\le1/4$. As $|\det\widetilde M|\le e^{Q_\delta}$, the Cauchy-Schwarz inequality gives $\Psi_k^-\le C_\delta e^{\E Q_\delta-2c_3S}$. On $\mathcal B$,
+$e^{Q_\delta}\le|\det\widetilde M|e^{S\delta^2\Lambda_0^2/2}$. For large $S$, with probability at least $1/2$ both $\mathcal B$ and $Q_\delta\ge\E Q_\delta-C_\delta$ hold, so $\Psi_k\ge\frac12\exp(\E Q_\delta-C_\delta-S\delta^2\Lambda_0^2/2)$. Choose $\delta$ with $\delta^2\Lambda_0^2=2c_3$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{Theorem \ref{thm:main}}{the uniqueness theorem}}\label{sec:proof}
+
+By Lemmas \ref{lem:hom} and \ref{lem:degree} it remains to show $\E\Nm=\sum_A\pi_A^-\le Ce^{-cS}$, with $\pi_A^-$ from \eqref{eq:pi}, the sum over $|A|\ge2$, $r_A\ne0$.
+
+\emph{Constants.} Take $d_0,c_3$ from Lemma \ref{lem:sign}. By Lemma \ref{lem:exponent}(ii) there is $U\ge1$ with $\cE_{(2,1,1,0)}(\mathbf q)\le-3-c_0u^2/2$ for $u\ge U$ and $\mathbf q$ as there. The set
+$\cQ=\cK\times[0,1]\times[0,U]\times[0,K\sqrt{\overline m}\,U]\times[0,\overline m]$ is compact. To each $\bar{\mathbf q}\in\cQ$ we attach a parameter $p$ and a neighbourhood $Q$, on which $|u-\bar u|$ is small in terms of the constant $D$ of Lemma \ref{lem:freeze}.
+\begin{itemize}
+\item Type I: $\bar{\mathbf q}$ is not a cavity point. By Lemma \ref{lem:exponent}(i) and continuity there are $p$, $\eta>0$, $Q$ with $\cE_p\le-\eta$ and $D|u-\bar u|\le\eta/4$ on $Q$.
+\item Type II: $\bar{\mathbf q}=\mathbf q_*(\bar\nu)$. Take $p=(z_*^2,z_*,z_*,0)$ and $Q$ such that on $Q$ both $\cE_p$ and $D|u-\bar u|$ are at most $c_3/8$, and $|\alpha-\alpha_*(\nu)|\le d_0$, $|a-a_*(\nu)|\le d_0$, $K^2mu^2\le K^2m_*(\nu)u_*(\nu)^2+d_0$.
+\end{itemize}
+Finitely many $(Q_j,p_j,u_j)$ cover $\cQ$, with $u_j$ the $u$-coordinate of the centre. Let $\eta_0$ be the smallest $\eta$ of type I and $\varepsilon=\min(\eta_0,c_3,1)/8$. One constant $C$ serves in \eqref{eq:prod} for this $\varepsilon$ and the finitely many $p$ in use. Let $C_1=1+\frac1{2K^2(1+\gamma)}$ and $\tau_{\min}=e^{-(C_1+2)S}$.
+
+\emph{Region $\tau\le\tau_{\min}$.} By \eqref{eq:bound}, first bound, with $\varepsilon=1$, $f_k\le Ce^{C_1S}(1+\tau)s^{-1}\exp(-\frac{(1-a)^2}{2K^2(1+\gamma)})$. Integrating over $a$ gives a factor $C(1+\log(1/\tau))$. Over at most $2^S$ sets the contribution is at most $CS2^Se^{C_1S}\tau_{\min}\le Ce^{-S}$.
+
+\emph{Region $\tau>\tau_{\min}$, $u\ge U$.} By \eqref{eq:prod} with $p=(2,1,1,0)$ and $P_{p,u}(A)\le1$ the integrand is at most $C\frac{1+\tau}\tau e^{-2S-Sc_0u^2/2}$, and $u^2\ge(a^2+\tau^2)/(K^2\overline m)$. The integral is at most $CSe^{-2S}$, and the sum over $A$ at most $Ce^{-S}$.
+
+\emph{Region $\tau>\tau_{\min}$, $u<U$.} Here $\mathbf q=(\nu_S,k/S,u,a,m)\in\cQ$. Fix $(a,\tau)$ and $j$, and sum over the sets $A$ with $\mathbf q\in Q_j$. By Lemma \ref{lem:freeze}
+\[\sum_AP_{p_j,u}(A)\le e^{SD\max|u-u_j|}\sum_AP_{p_j,u_j}(A)\le e^{SD\max|u-u_j|}.\]
+For type I, $f_k^-\le f_k$ and \eqref{eq:prod} bound the sum of the integrands by $C\frac{1+\tau}\tau e^{S(-\eta+2\varepsilon+\eta/4)}\le C\frac{1+\tau}\tau e^{-\eta S/2}$. For type II, $\tau^2\le s^2=K^2mu^2$, so Lemma \ref{lem:sign} applies with $\nu=\nu_S$ and gives the bound
+$C\frac{1+\tau}\tau e^{S(-c_3+c_3/4+2\varepsilon)}\le C\frac{1+\tau}\tau e^{-c_3S/2}$. Integration over the bounded range of $a$ and $\tau>\tau_{\min}$ costs a factor $CS$. So the contribution is at most $CSe^{-\min(\eta_0,c_3)S/2}$. With Lemmas \ref{lem:hom} and \ref{lem:degree} this proves Theorem \ref{thm:main}. \qed
+
+\section{The law of the abundances}\label{sec:law}
+
+We prove Theorem \ref{thm:law}. The expected number of all solutions with support $A$, $|A|=k\ge2$, $r_A\ne0$, and with a property of $(a,\tau,\zeta)$, is given by \eqref{eq:pi} with $f_k$ in place of $f_k^-$ and with the
+property added to the event in $\Pi_A$. Supports with $r_A=0$ do not occur almost surely. The expected number of solutions with $|A|=1$ is at most $S2^{-(S-1)}$. They have $\tau=0$ and are included in Lemma \ref{lem:local}(i). For $\mathbf q=(\nu,\alpha,u,a,m)$ let $d_*(\mathbf q)$ be the Euclidean distance of $(\alpha,u,a,m)$ from $(\alpha_*,u_*,a_*,m_*)(\nu)$. Let $U,\tau_{\min},\cQ$ be as in Section \ref{sec:proof}, with $U>1+\max_{\cK}u_*$.
+
+\begin{lemma}\label{lem:local}
+\begin{enumerate}
+\item[(i)] For each $\varrho>0$ the expected number of solutions with $\tau\le\tau_{\min}$ or $u\ge U$ or $d_*(\mathbf q)\ge\varrho$ is at most $C_\varrho e^{-c_\varrho S}$.
+\item[(ii)] For each $\eta>0$ there is $\varrho>0$ such that the expected number of solutions with $\tau>\tau_{\min}$, $u\le U$, $d_*(\mathbf q)<\varrho$ is at most $C_\eta e^{\eta S}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The first two regions are treated in Section \ref{sec:proof}, where only $f_k^-\le f_k$ was used. The set $\{\mathbf q\in\cQ:d_*(\mathbf q)\ge\varrho\}$ is compact and contains no cavity point, so the argument for type I applies to it.
+(ii) The set of cavity points is compact. By Lemma \ref{lem:exponent}(i) and continuity it has a finite cover by open sets on which $\cE_p\le\eta/4$ and $D|u-\bar u|\le\eta/4$, with $p=(z_*^2,z_*,z_*,0)$ at the centre. The cover contains $\{d_*<\varrho\}$ for some $\varrho>0$. Now use \eqref{eq:prod} with $2\varepsilon=\eta/4$ and Lemma \ref{lem:freeze} as in Section \ref{sec:proof}.
+\end{proof}
+
+\paragraph{A tilt by a test function.} Let $\mathcal L$ be the set of continuous $h:[0,\infty)^2\to[-1,1]$ with $|h(\sigma,v)-h(\sigma,v')|\le|v-v'|$. For a solution $x$ let $y=ux$, so $|y|=\sqrt S/K$. For $h\in\mathcal L$ let $\overline h(\nu)=\E_\nu h(\rho,(g+\rho u_*)_+/z_*)$, which is continuous on $\cK$.
+
+\begin{lemma}\label{lem:tilt}
+For $h\in\mathcal L$ and $\varepsilon'\in(0,1]$ the expected number of solutions with $|S^{-1}\sum_ih(r_i,ux_i)-\overline h(\nu_S)|\ge\varepsilon'$ is at most $Ce^{-cS}$, with $C,c$ depending on $h,\varepsilon'$.
+\end{lemma}
+
+\begin{proof}
+As $-h\in\mathcal L$, it suffices to treat the event $S^{-1}\sum_ih(r_i,ux_i)\ge\varsigma$ with $\varsigma=\overline h(\nu_S)+\varepsilon'$. Let $t\in[0,1]$ and
+\begin{gather*}
+ L^t(\theta,\lambda;\sigma)=\int_0^\infty\frac{e^{-\theta v^2/2+\lambda v+th(\sigma,v)}}{\sqrt{2\pi}}\dd v,\qquad X^t_p(u,\sigma)=zL^t(\theta,u\ell\sigma;\sigma)e^{-\sigma^2u^2/2},\\
+ \Lambda^t_p(\nu,u)=\E_\nu\log\bigl(\Phi(-\rho u)e^{th(\rho,0)}+X^t_p(u,\rho)\bigr),
+\end{gather*}
+for $p=(\theta,\ell,z,0)$, and let $\cE^t_p$ be \eqref{eq:E} with $\Lambda^t_p$ in place of $\Lambda_p$.
+
+\emph{Positivity.} Let $\Pi_A^\varsigma(a,\tau)$ be the probability in \eqref{eq:pi} with the event $\sum_ih(r_i,y_i)\ge\varsigma S$ added. In the notation of the proof of Lemma \ref{lem:pos}, $y_A=R_1\hat b+R_2\zeta$. In that proof multiply $H$ by $\exp(t\sum_{i\in A}h(r_i,y_i'))$, where now $y'$ is the integration variable.
+On the window $|y'-y_A|\le\delta(1+1/K)\sqrt S$. By the Lipschitz condition and the Cauchy-Schwarz inequality $\sum_{i\in A}h(r_i,y'_i)\ge\varsigma S-\sum_{i\notin A}h(r_i,0)-\delta(1+1/K)S$. This gives, for small $\delta$,
+\[\Pi_A^\varsigma\le C\Bigl(\frac\tau s\Bigr)^{-(k-1)}\Bigl(\frac\beta e\Bigr)^{k/2}\exp\Bigl(S\Bigl[\frac\theta{2K^2}-\frac{\ell a}{K^2}-t\varsigma+\varepsilon\Bigr]\Bigr)\prod_{i\in A}L^t(\theta,u\ell r_i;r_i)\prod_{i\notin A}e^{th(r_i,0)}.\]
+As in Lemma \ref{lem:product}, the integrand for the event is at most $C\frac{1+\tau}\tau e^{S[\cE^t_p(\mathbf q)-t\varsigma+2\varepsilon]}P^t_{p,u}(A)$ with a product probability measure $P^t_{p,u}$ on sets. As $e^{-1}\le e^{th}\le e$, Lemma \ref{lem:freeze} and the continuity of the exponent in $\mathbf q$ hold for these quantities as well, with other constants.
+
+\emph{The exponent at the cavity point.} Let $p=(z_*^2,z_*,z_*,0)$ at $\nu$. Completing the square, $X^t_p(u_*,\sigma)=\E[e^{th(\sigma,Y_\sigma)};g+\sigma u_*>0]$ with $Y_\sigma=(g+\sigma u_*)_+/z_*$. So the logarithm in $\Lambda^t_p(\nu,u_*)$ is $\log\E e^{th(\sigma,Y_\sigma)}$ at $\sigma=\rho$. It is 0 at $t=0$, has derivative
+$\E h(\sigma,Y_\sigma)$ there, and its second derivative is a variance of a variable with values in $[-1,1]$, hence at most 1. With Lemma \ref{lem:exponent}(i),
+\[\cE^t_p(\mathbf q_*(\nu))\le t\,\overline h(\nu)+t^2/2 .\]
+For $t=\varepsilon'$ the exponent $\cE^t_p(\mathbf q)-t(\overline h(\nu)+\varepsilon')$ is at most $-\varepsilon'^2/2$ at the cavity point, and at most $-\varepsilon'^2/4$ in a neighbourhood, which we shrink so that $D|u-\bar u|\le\varepsilon'^2/16$ on it. Take $2\varepsilon=\varepsilon'^2/16$. Finitely many such neighbourhoods cover the set of cavity points, and they contain $\{d_*<\varrho\}$ for some $\varrho>0$. Now sum over $A$ as in Section \ref{sec:proof}. The remaining solutions are counted in Lemma \ref{lem:local}(i).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:law}]
+Let $\hat\mu^S=S^{-1}\sum_i\delta_{(r_i,ux_i)}$ and let $\hat\mu_\nu$ be the law of $(\rho,(g+\rho u_*)_+/z_*)$. The second coordinates have the same second moment, $u^2|x|^2/S=1/K^2=F_\nu(u_*)/z_*^2$. We claim that for each $\varepsilon_0>0$ there are $h_1,\dots,h_n\in\mathcal L$ and $\varepsilon'>0$ such that $W_2(\mu,\hat\mu_\nu)\le\varepsilon_0$
+for every $\nu\in\cK$ and every law $\mu$ on $[0,\infty)^2$ with first marginal $\nu$, $\int v^2\dd\mu=1/K^2$ and $|\int h_j\dd\mu-\overline h_j(\nu)|\le\varepsilon'$ for $j\le n$. Otherwise take a countable family $h_j$ of 1-Lipschitz functions with values in $[-1,1]$ that determines laws, and a sequence of counterexamples $(\nu_n,\mu_n)$ with $n$ test functions and $\varepsilon'=1/n$. Along a subsequence $\nu_n\to\nu$. By tightness $\mu_n\to\hat\mu_\nu$ weakly, and the second moments converge. So $W_2(\mu_n,\hat\mu_\nu)\to0$, and the same holds for $\hat\mu_{\nu_n}$, a contradiction.
+
+By Markov's inequality and Lemmas \ref{lem:local}(i) and \ref{lem:tilt}, with probability at least $1-Ce^{-cS}$ every solution satisfies $d_*(\mathbf q)<\varrho$ and $W_2(\hat\mu^S,\hat\mu_{\nu_S})\le\varepsilon_0$. The laws in the theorem are the images under $(\sigma,v)\mapsto(\sigma,v/u)$ and $(\sigma,v)\mapsto(\sigma,v/u_*)$, so their distance is at most
+$\max(1,1/u)\varepsilon_0+|1/u-1/u_*|/K$. As $u_*$ is bounded below on $\cK$, this is at most $\varepsilon$ for small $\varepsilon_0,\varrho$.
+\end{proof}
+
+\section{Local stability}\label{sec:stab}
+
+We prove Theorem \ref{thm:stab}. Let $x$ be the solution and $A$ its support. By the proof of Lemma \ref{lem:degree}, almost surely $r_i+K(Gx)_i<0$ for $i\notin A$. The linearization of \eqref{eq:lv} at $x$ is block triangular, with these numbers and the eigenvalues of $-\operatorname{diag}(x_A)M_A$ as eigenvalues. If $\lambda$ is an eigenvalue of the latter with
+eigenvector $w$, then $(\lambda\operatorname{diag}(x_A)^{-1}+M_A)w=0$. So the second statement of the theorem implies the first.
+
+\paragraph{The conditioned matrix.} Fix $k\ge2$, $x\in(0,\infty)^k$ and $b\ne0$, define $(a,\tau)$ by \eqref{eq:atau}, let $\omega=x/|x|$, $\Pi=I-\omega\omega\T$, and let $\bar e\perp\omega$ be a unit vector with $b/|x|=a\omega+\tau\bar e$. By \eqref{eq:Mt}, given $Mx=b$ the matrix $M=I-KG_k$ has the law of
+\begin{equation}\label{eq:cond}
+ A_0-KX,\qquad A_0=\Pi+a\omega\omega\T+\tau\bar e\omega\T+\gamma\tau\omega\bar e\T,\qquad X=\Pi G^\circ\Pi+\sqrt{1-\gamma^2}\,\omega h\T\Pi,
+\end{equation}
+with $G^\circ$ elliptic of size $k$ and $h\sim N(0,I_k/S)$ independent. $X$ is a linear function of a standard Gaussian vector, with Lipschitz constant at most $\sqrt{2/S}$ in the Hilbert-Schmidt norm. From $\E G^\circ_{ij}G^\circ_{lm}=S^{-1}(\delta_{il}\delta_{jm}+\gamma\delta_{im}\delta_{jl})$ we get for complex $k\times k$ matrices $Q$
+\begin{equation}\label{eq:cov}
+ \begin{aligned}
+ &\E[XQX]=\frac\gamma S\operatorname{tr}(\Pi Q)\Pi+R_Q,\qquad\|R_Q\|\le\frac{2\|Q\|}S,\\
+ &\max\bigl(\|\E[X^*QX]\|,\|\E[XQX^*]\|\bigr)\le\frac{\operatorname{tr}Q+2\|Q\|}S\quad\text{for }Q\ge0.
+ \end{aligned}
+\end{equation}
+
+For $0<\beta<(1+\gamma)^{-2}$ let $\zeta_0(\beta)=z(\beta)$ if $\gamma\ge0$ and $\zeta_0(\beta)=1$ if $\gamma<0$. From $z=1-\gamma\beta/z$ we have $z\le1$ for $\gamma\ge0$ and $z>1$ for $\gamma<0$. For $\gamma\ge0$ also $4\gamma\beta<1$, so $z>1/2$ and $4z^2>1>(1+\gamma)^2\beta$. In both cases
+\begin{equation}\label{eq:zeta}
+ 4\zeta_0(\beta)>(1+\gamma)^2\beta/z(\beta).
+\end{equation}
+
+\begin{lemma}\label{lem:fixed}
+Let $D_i\in\mathbb C$, $\operatorname{Re}D_i\ge1$ for $i\le k$, and $\beta=K^2k/S<(1+\gamma)^{-2}$. There is $\eta\in\mathbb C$ with $\eta=\gamma K^2S^{-1}\sum_i(D_i-\eta)^{-1}$, $\operatorname{Re}(1-\eta)\ge\zeta_0(\beta)$, $\operatorname{Re}(D_i-\eta)\ge\zeta_0(\beta)$ and
+\[\frac{K^2}S\sum_{i\le k}\frac1{|D_i-\eta|^2}\le\frac\beta{z(\beta)^2}<1 .\]
+\end{lemma}
+
+\begin{proof}
+Write $\eta=\gamma K^2\mu$. We need a fixed point of $\Theta(\mu)=S^{-1}\sum_i(D_i-\gamma K^2\mu)^{-1}$. For $\gamma\ge0$ and $|\mu|\le\alpha/z$ we have $\operatorname{Re}(D_i-\gamma K^2\mu)\ge1-\gamma\beta/z=z$, so $\Theta$ maps this disc into itself. Brouwer's theorem gives a fixed point, and the bounds follow.
+
+For $\gamma<0$, $\Theta$ maps $\{\operatorname{Re}\mu\ge0,|\mu|\le\alpha\}$ into itself. At a fixed point let $t=K^2\operatorname{Re}\mu\ge0$ and $w_i=D_i-\eta$, so $\operatorname{Re}w_i\ge1+|\gamma|t$. As $\operatorname{Re}(1/w_i)=\operatorname{Re}w_i/|w_i|^2\le1/\operatorname{Re}w_i$, we get $t\le\beta/(1+|\gamma|t)$. The number $t_0=\beta/z$ satisfies $t_0(1+|\gamma|t_0)=\beta$, so $t\le t_0$. Hence
+$K^2S^{-1}\sum|w_i|^{-2}\le t/(1+|\gamma|t)\le t_0/(1+|\gamma|t_0)=\beta/z^2$. Finally $z>\sqrt\beta$.
+\end{proof}
+
+\paragraph{The range of parameters.} By the proof of Lemma \ref{lem:star}, $K^2m_*u_*^2<a_*z_*$. So $K^2m_*u_*^2-a_*^2<a_*\beta_*/z_*$, and \eqref{eq:zeta} gives $(1+\gamma)^2(K^2m_*u_*^2-a_*^2)<4a_*\zeta_0(\beta_*)$. By continuity and compactness there is $d_1\in(0,1/4]$ such that on the set
+\[\mathcal D=\bigl\{(k,a,\tau):\ \exists\nu\in\cK:\ |k/S-\alpha_*|\le d_1,\ |a-a_*|\le d_1,\ 0<\tau^2\le K^2m_*u_*^2-a_*^2+d_1\bigr\}\]
+$\beta=K^2k/S$ is at most some $\beta_1<(1+\gamma)^{-2}$, $a$ and $\tau$ are bounded, $a$ is bounded below by a positive constant, and
+\begin{equation}\label{eq:accr}
+ 4a\zeta_0(\beta)-(1+\gamma)^2\tau^2\ge c.
+\end{equation}
+In the next three lemmas $(k,a,\tau)\in\mathcal D$, $x>0$ is otherwise arbitrary, $\operatorname{Re}\lambda\ge0$, $\Lambda=\lambda\operatorname{diag}(x)^{-1}$, and the constants are uniform in $S,x,b,\lambda$.
+
+\begin{lemma}\label{lem:accr}
+Let $\eta$ be as in Lemma \ref{lem:fixed} for $D_i=1+\lambda/x_i$. Then $\mathsf N=\Lambda+A_0-\eta\Pi$ satisfies $\operatorname{Re}\langle w,\mathsf Nw\rangle\ge c|w|^2$. For $\mathsf R=\mathsf N^{-1}$ one has $\|\mathsf R\|\le C$, $|\gamma K^2S^{-1}\operatorname{tr}(\Pi\mathsf R)-\eta|\le C/S$ and $K^2S^{-1}\|\mathsf R\|_{HS}^2\le\beta/z(\beta)^2+CS^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+Write $w=c_1\omega+w'$, $w'\perp\omega$. Since $\operatorname{Re}\lambda\ge0$ and $\operatorname{Re}(1-\eta)\ge\zeta_0$,
+\[\operatorname{Re}\langle w,\mathsf Nw\rangle\ge\zeta_0(\beta)|w'|^2-(1+\gamma)\tau|c_1||w'|+a|c_1|^2 ,\]
+and by \eqref{eq:accr} this form is bounded below by $c|w|^2$. Let $\mathsf D=\operatorname{diag}(D_i-\eta)$, $\|\mathsf D^{-1}\|\le2$. By Lemma \ref{lem:fixed} $|\eta|\le K^2k/(S\zeta_0(\beta))$ is bounded, so $\mathsf N-\mathsf D=-(1-\eta)\omega\omega\T+a\omega\omega\T+\tau\bar e\omega\T+\gamma\tau\omega\bar e\T$ has rank at most 2 and bounded norm. So $\mathsf R-\mathsf D^{-1}$ has rank at most 2 and bounded norm, and its trace and Hilbert-Schmidt norm are bounded. Lemma \ref{lem:fixed} gives the claims.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+There are $\kappa,C,c>0$ with $\Pb(\smin(\Lambda+A_0-KX)<\kappa/2)\le Ce^{-cS}$ for each $\lambda$ with $\operatorname{Re}\lambda\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $X=\sum_j\xi_jB_j$ with independent standard Gaussian $\xi_j$ and real matrices $B_j$. Let $l_j$ be the creation operators on the full Fock space, $l_i^*l_j=\delta_{ij}$, so that $s_j=l_j+l_j^*$ is a free semicircular family. Put $X_f=\sum B_j\otimes s_j$, $T_f=(\Lambda+A_0)\otimes1-KX_f$, $\mathsf L=\sum B_j\otimes l_j$, $\mathsf L'=\sum B_j\otimes l_j^*$. Then
+$\mathsf L'(Q\otimes1)\mathsf L=\E[XQX]\otimes1$. Omitting $\otimes1$,
+\begin{equation}\label{eq:fact}
+ (1-K\mathsf L'\mathsf R)\,\mathsf N\,(1-K\mathsf R\mathsf L)=\mathsf N-KX_f+K^2\E[X\mathsf RX]=T_f+\Delta,\qquad\Delta=K^2\E[X\mathsf RX]-\eta\Pi .
+\end{equation}
+By \eqref{eq:cov} and Lemma \ref{lem:accr}, $\|\Delta\|\le C/S$, and
+$K^2\|\mathsf R\mathsf L\|^2=K^2\|\E[X^*\mathsf R^*\mathsf RX]\|\le\beta/z(\beta)^2+CS^{-1/2}$, with the same bound for $K^2\|\mathsf L'\mathsf R\|^2=K^2\|\E[X\mathsf R\mathsf R^*X^*]\|$. (The $B_j$ need not be symmetric, so $\mathsf L'$ is in general not $\mathsf L^*$.) On $\mathcal D$ the number $\beta/z(\beta)^2$ is bounded by a constant less than 1. So for large $S$ the left side of \eqref{eq:fact} is invertible with a bounded inverse, and $\|T_f^{-1}\|\le1/\kappa$ for some $\kappa>0$.
+
+We apply \cite[Theorem 2.1]{bbvh} to the Hermitian matrix $H$ of size $2k$ with off-diagonal blocks $T=\Lambda+A_0-KX$ and $T^*$. The deterministic part is arbitrary there. By \eqref{eq:cov} the variance parameter $\sigma(H)$ is bounded, and by the Lipschitz constant of $X$ the covariance parameter satisfies $v(H)^2\le C/S$. The spectrum of $H$ lies, with probability at least $1-e^{-1}$, within
+$CS^{-1/4}(\log S)^{3/4}$ of the spectrum of $H_{\mathrm{free}}$. This is the Hermitian operator with off-diagonal blocks $T_f$ and $T_f^*$. Its square has the diagonal blocks $T_fT_f^*,T_f^*T_f\ge\kappa^2$, so its spectrum does not meet $(-\kappa,\kappa)$. So $\smin(T)\ge3\kappa/4$ with probability more than $1/2$ for large $S$. As $\smin(T)$ is a $CS^{-1/2}$-Lipschitz function of $\xi$, Gaussian concentration gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:all}
+There is $\kappa_2>0$ such that, for $M=A_0-KX$, it is e.l.\ that $\smin(\lambda\operatorname{diag}(x)^{-1}+M)\ge\kappa_2$ for all $\lambda$ with $\operatorname{Re}\lambda\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf G=I-M$, $E_\lambda=(I+\Lambda)^{-1}$ and $T_\lambda=\Lambda+M=(I+\Lambda)(I-E_\lambda\mathsf G)$. As $|1+\lambda/x_i|\ge1$, $\|E_\lambda\|\le1$ and $\smin(T_\lambda)\ge\smin(I-E_\lambda\mathsf G)$. Conversely $(I-E_\lambda\mathsf G)^{-1}=I+T_\lambda^{-1}\mathsf G$. It is e.l.\ that $\|\mathsf G\|\le C_G$, with a constant $C_G$. So $\smin(T_\lambda)\ge\kappa/2$ implies $\smin(I-E_\lambda\mathsf G)\ge\kappa'$ with $\kappa'=(1+2C_G/\kappa)^{-1}$.
+
+For $\delta\in(0,1/2]$ there is a set of at most $C_\delta S$ points $\lambda'$, depending on $x$ and $\delta$ only, such that each $\lambda$ has a $\lambda'$ with $\|E_\lambda-E_{\lambda'}\|\le2\delta$. To see this take $\lambda'=0$ for $\lambda=0$, and otherwise write $\lambda=\varrho e^{i\vartheta}$ with $\vartheta\in[-\pi/2,\pi/2]$. If $\varrho/x_i\notin[\delta,1/\delta]$ for all $i$, then each entry of $E_\lambda$ is within $\delta$ of 0 or of 1, and the pattern depends only on the component of
+$\log\varrho$ in the complement of at most $k$ intervals. The remaining values of $\log\varrho$ lie in a set of total length at most $2k\log(1/\delta)$, where a grid of mesh $\delta$ in $(\log\varrho,\vartheta)$ suffices, because the entries have derivatives of modulus at most $1/2$ in these variables.
+
+Take $\delta$ small in terms of $\kappa'/C_G$ and apply Lemma \ref{lem:one} at the points $\lambda'$. By the union bound it is e.l.\ that $\smin(I-E_{\lambda'}\mathsf G)\ge\kappa'$ at all of them, and then $\smin(I-E_\lambda\mathsf G)\ge\kappa'/2=:\kappa_2$ for all $\lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:stab}]
+For $x\in(0,\infty)^k$ let $\operatorname{Bad}(x)$ be the set of matrices $M$ with $\smin(\lambda\operatorname{diag}(x)^{-1}+M)<\kappa_2$ for some $\lambda$, $\operatorname{Re}\lambda\ge0$. For $(k,a,\tau)\in\mathcal D$ there is $c_5>0$ with
+\begin{equation}\label{eq:bad}
+ \E\bigl[|\det M|1\{M\in\operatorname{Bad}(x)\}\,\big|\,Mx=b\bigr]\le Ce^{-c_5S}\,\E\bigl[|\det M|\,\big|\,Mx=b\bigr].
+\end{equation}
+To see this, note that by Lemma \ref{lem:all} $\Pb(\operatorname{Bad}(x)\mid Mx=b)\le Ce^{-4c_5S}$ for some $c_5>0$, and that off $\operatorname{Bad}(x)$ the case $\lambda=0$ gives $\|M^{-1}\|\le1/\kappa_2$. By \eqref{eq:cond} $M$ is an affine function of a standard Gaussian vector with Lipschitz constant at most $\sqrt2K/\sqrt S$. So the second part of the proof of Lemma \ref{lem:sign} applies with $M$, $1/\kappa_2$, $c_5$ and the complement of $\operatorname{Bad}(x)$ in place of $\widetilde M$, $\Lambda_0$, $c_3$ and $\mathcal B$, and with $\delta^2=2c_5\kappa_2^2$. The set of $(x,M)$ with $M\in\operatorname{Bad}(x)$ is open, as a union of open sets, so it is measurable.
+
+By the first formula in the proof of Lemma \ref{lem:density}, the expected number of solutions with support $A$, $(k,a,\tau)\in\mathcal D$ and $M_A\in\operatorname{Bad}(x_A)$ is an integral over $x>0$ of $p_{Mx}(r_A)\prod_{i\notin A}\Phi(-r_iu)$ times the left side of \eqref{eq:bad} with $b=r_A$. The bound \eqref{eq:bad} holds for each $x$, so it can be integrated over any region of $(a,\tau)$. Hence this number is at most $Ce^{-c_5S}$ times the expected number of solutions
+with support $A$ and $(k,a,\tau)\in\mathcal D$. The same holds with $\mathcal D$ replaced by the part where $\tau>\tau_{\min}$, $u\le U$ and $d_*(\mathbf q)<\varrho$, which lies in $\mathcal D$ for small $\varrho$, as $\tau^2=K^2mu^2-a^2$. Lemma \ref{lem:local}(ii) with $\eta=c_5/2$ bounds the sum over $A$ by $Ce^{-c_5S/2}$, and Lemma \ref{lem:local}(i) bounds the expected number of the other solutions with $|A|\ge2$. As noted in Section \ref{sec:law}, supports with $r_A=0$ do not occur almost surely, and the expected number of solutions with $|A|=1$ is at most $S2^{-(S-1)}$. With Theorem \ref{thm:main} the claim follows.
+\end{proof}
+
+\section{Scope and checks}\label{sec:scope}
+
+The theorems concern $S\to\infty$ for fixed $K$ and $\gamma$. The constants come partly from compactness. They are not explicit, and they are not uniform as $K\to\sqrt2/(1+\gamma)$, as $|\gamma|\to1$ or as $\cK$ approaches $\delta_0$. Growth rates of both signs, rates that depend on $G$, and other laws of the entries are not covered. 
+
+\paragraph{Convergence of the dynamics.} The theorems of this paper concern the equilibrium and its neighbourhood, not the dynamics \eqref{eq:lv} from arbitrary starts. For $K<1/\sqrt{2(1+\gamma)}$ the dynamics converge to the equilibrium from every positive start, because the symmetric part of $I-KG$ is positive definite, with high probability for large $S$. Further results on convergence, with proofs, are available at \url{https://github.com/ssenge/LAIF}, folder \texttt{laif/lv-equilibrium}: a basin of attraction whose size grows with $S$, in the whole range $K<\sqrt2/(1+\gamma)$; convergence from starts that do not depend on $G$, for bounded growth rates, in the whole range $K<\sqrt2/(1+\gamma)$ if $\gamma\le0$ and under an explicit stronger condition on $K$ if $\gamma>0$; and, for $\gamma\le0$ and equal growth rates, convergence from every positive start in a part of the range.
+For $\gamma>0$, convergence from starts that do not depend on $G$ is open in the rest of the range $K<\sqrt2/(1+\gamma)$. Convergence from every positive start is open in the rest of the range for every $\gamma$. In these cases the theorems do not exclude cycles, chaotic motion or unbounded solutions. They show that, with high probability, a large community that settles at an uninvadable equilibrium settles at the one described here, and that it returns to it after small enough disturbances.
+
+\paragraph{Finite communities.} Small communities can behave differently. Table \ref{tab:count} counts all uninvadable equilibria by enumeration of the possible sets of survivors. For $K=1.2$ and $K=1.35$, between 26 and 37\,\% of these small communities have none or several.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+$S$ & samples & $K=0.6$ & $K=1$ & $K=1.2$ & $K=1.35$ & $K=1.6$\\
+\midrule
+4 & 4000 & 0.992 & 0.833 & 0.723 & 0.653 & 0.546\\
+8 & 1500 & 0.999 & 0.884 & 0.744 & 0.633 & 0.468\\
+12 & 60 & 1.000 & 0.933 & 0.683 & 0.683 & 0.400\\
+\bottomrule
+\end{tabular}
+\caption{Share of samples with exactly one uninvadable equilibrium, for $\gamma=0$ and $r_i=1$. The limit is $K=\sqrt2\approx1.414$. The standard errors are at most 0.008, 0.013 and 0.065 for $S=4,8,12$.}
+\label{tab:count}
+\end{table}
+
+The formula \eqref{eq:pi} was compared with enumeration for $S=4$ and three vectors of unequal growth rates. The expected numbers of solutions with a negative determinant were $0.0695$, $0.0839$ and $0.0325$ from the formula, and $0.0690\pm0.0004$, $0.0836\pm0.0005$ and $0.0329\pm0.0003$ from enumeration. The formula
+values also carry a sampling error, because $\Psi_k^-$ and $\Pi_A$ were computed by simulation. The exponent was evaluated numerically for three laws of the growth rates and $\gamma=\pm0.5,\pm0.8$ at $95\,\%$ of the limit. It vanished at the cavity point and was negative at all other sampled points. For $S=400$ and exponentially distributed growth rates, equilibria were computed by iteration at $70\,\%$ of the limit for $\gamma=0.5,-0.5,0.8$ (25 samples each) and $\gamma=-0.8$ (8 samples). The averages of the survivor share and of the first two moments agree with Theorem \ref{thm:law} within two standard errors, and the rightmost eigenvalue of the linearization was negative in all samples.
+At $90\,\%$ of the limit the scatter between samples is large, and for $\gamma=-0.8$, $S=200$ the iteration found no equilibrium in any of 6 samples. The proofs do not use these computations. The scripts
+are available at \url{https://github.com/ssenge/LAIF}, folder \texttt{laif/lv-equilibrium}.
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{bunin} G. Bunin, Ecological communities with Lotka-Volterra dynamics, Physical Review E 95 (2017) 042414.
+\bibitem{galla} T. Galla, Dynamically evolved community size and stability of random Lotka-Volterra ecosystems, Europhysics Letters 123 (2018) 48004.
+\bibitem{review} I. Akjouj, M. Barbier, M. Clenet, W. Hachem, M. Maïda, F. Massol, J. Najim, V. C. Tran, Complex systems in ecology: a guided tour with large Lotka-Volterra models and random matrices, Proceedings of the Royal Society A (2024). Preprint arXiv:2212.06136.
+\bibitem{ros1} V. Ros, F. de Roy, G. Biroli, G. Bunin, A. M. Turner, Generalized Lotka-Volterra equations with random, nonreciprocal interactions: the typical number of equilibria, Physical Review Letters (2023). doi:10.1103/physrevlett.130.257401.
+\bibitem{ros2} V. Ros, F. de Roy, G. Biroli, G. Bunin, Quenched complexity of equilibria for asymmetric generalized Lotka-Volterra equations, Journal of Physics A: Mathematical and Theoretical (2023). doi:10.1088/1751-8121/ace00f.
+\bibitem{lsr} T. Louis-Sarrola, V. Ros, Fragile vs robust multiple equilibria phases in generalized Lotka-Volterra model with non-reciprocal interactions, SciPost Physics 21 (2026) 014. doi:10.21468/scipostphys.21.1.014.
+\bibitem{clenet} M. Clenet, H. Ferchichi, J. Najim, Equilibrium in a large Lotka-Volterra system with pairwise correlated interactions, Stochastic Processes and their Applications (2022). doi:10.1016/j.spa.2022.08.004.
+\bibitem{sym} I. Akjouj, W. Hachem, M. Maïda, J. Najim, Equilibria of large random Lotka-Volterra systems with vanishing species: a mathematical approach, Journal of Mathematical Biology 89 (2024) 61.
+\bibitem{elliptic} M.-Y. Gueddari, W. Hachem, J. Najim, Elliptic approximate message passing and an application to theoretical ecology, Random Matrices: Theory and Applications (2025). doi:10.1142/s2010326325500182.
+\bibitem{sparse} W. Hachem, Approximate message passing for sparse matrices with application to the equilibria of large ecological Lotka-Volterra systems, Stochastic Processes and their Applications (2023). doi:10.1016/j.spa.2023.104276.
+\bibitem{block} M. Clenet, M.-Y. Gueddari, Approximate message passing for block-structured ecological systems, arXiv:2603.01774 (2026).
+\bibitem{bbvh} A. S. Bandeira, M. T. Boedihardjo, R. van Handel, Matrix concentration inequalities and free probability, Inventiones mathematicae 234 (2023) 419--487.
+\end{thebibliography}
+
+\end{document}

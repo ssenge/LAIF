@@ -1,0 +1,221 @@
+\section{At and above the limit}\label{sec:growth}
+
+We prove Theorems \ref{thm:growth} and \ref{thm:time}. In this section $\gamma\in(-1,1)$, $K>0$ is arbitrary unless stated otherwise, and $0<a\le b$, $R_0,m_0>0$ are fixed. We may decrease $a$, so let $a\le1$. The rates $r\in[0,R_0]^S$ with $|r|^2\ge m_0S$ and the start $x(0)\in[a,b]^S$ are deterministic, and $\bar\gamma=1+\gamma$. The constants $C,c>0$ depend on $\gamma,K,a,b,R_0,m_0$ only. The constants in ``e.l.'' may also depend on further fixed parameters, but never on $S,r,x(0)$. The matrix $G$ is not conditioned on an equilibrium.
+
+For $\Lambda,T\ge1$ let $\mathcal E=\mathcal E(\Lambda,T)$ be the event that the solution $x$ of \eqref{eq:lv} exists on $[0,T]$ and satisfies $|x(t)|^2\le\Lambda S$ for all $t\le T$. A solution that ceases to exist at a finite time $T^*$ satisfies $|x(t)|\to\infty$ as $t\to T^*$. So outside $\mathcal E$ there is a time $t\le T$ before the end of the solution with $|x(t)|^2>\Lambda S$, and it suffices to show that $\Pb(\mathcal E)\le Ce^{-cS}$ for $T=C_1(1+\log\Lambda)$.
+
+\paragraph{The idea.} On $\mathcal E$ the time mean $\xi=T^{-1}\int_0^Tx\dd t$ satisfies $\xi\ge r+KG\xi$ up to a small error, and $\xi\ge0$. We test this inequality with the vector $\mathsf k=(\zeta_\xi)_+$, where $\zeta_\xi$ is the Gaussian part of $G\xi$. The memory part of $G\xi$ then enters through $\gamma\,\xi\cdot\zeta_{\mathsf k}$. As $\xi\ge0$ and $\zeta_{\mathsf k}$ is Gaussian, $\xi\cdot\zeta_{\mathsf k}\le|\xi|^2/2$ up to a small error. For $\gamma\le0$ this bounds the memory part from below, and the bound is just good enough.
+
+\subsection{The threshold for positive correlation}
+
+\begin{lemma}\label{lem:Kplus}
+For $\gamma\in(0,1)$ the set $\mathfrak F(\gamma)$ from \eqref{eq:F} has a largest element $K_+(\gamma)$, and
+\[\frac{\sqrt2}{1+\gamma}<\max_{\pi/4\le\beta\le\pi/2}\frac{\sqrt2}{1/\sin\beta+\gamma(\sin\beta-\cos\beta)}\le K_+(\gamma)<\sqrt2 .\]
+\end{lemma}
+
+\begin{proof}
+\emph{Closedness.} Let $K_j\in\mathfrak F(\gamma)$, $K_j\to K\in(0,\sqrt2]$, with random variables $\mathsf p_j$. We may replace $\mathsf p_j$ by its conditional expectation given $(\mathsf n,\mathsf n')$, since all relations in \eqref{eq:F} persist. Along a subsequence $\mathsf p_j$ converges weakly in $L^2$ and $\mathsf s_j$ converges. Then $\mathsf g'_j$ converges in $L^2$, and \eqref{eq:F} passes to the limit.
+
+\emph{Upper bound.} If $K=\sqrt2$, then $\E(\sqrt2\,\mathsf n_+)^2=1$ forces $\mathsf p=\sqrt2\,\mathsf n_+$. So $\mathsf s=1$, $\E\mathsf p\,\mathsf g'=\E\mathsf n_+^2=\frac12$, and \eqref{eq:F} reads $\frac1{\sqrt2}\ge\sqrt2\,\frac{1+\gamma}2$, which is false.
+
+\emph{Lower bound.} For $\beta\in[\pi/4,\pi/2]$ let $\mathsf p=\sqrt2(\sin\beta\,\mathsf n_++\cos\beta\,\mathsf n_-)$. Then $\E\mathsf p^2=1$, $\E\mathsf p\,\mathsf n_+=\sin\beta/\sqrt2$, so $\mathsf s=\sin\beta$, and $\E\mathsf p\,\mathsf g'=\frac12\sin\beta(\sin\beta-\cos\beta)\ge0$. So \eqref{eq:F} holds if $K\le\sqrt2\sin\beta$ and $K\le\sqrt2/D(\beta)$ with $D(\beta)=1/\sin\beta+\gamma(\sin\beta-\cos\beta)$. The second condition implies the first. As $D(\pi/2)=1+\gamma$ and $D'(\pi/2)=\gamma>0$, we have $D(\beta)<1+\gamma$ for $\beta$ slightly below $\pi/2$.
+\end{proof}
+
+\subsection{Reduction to an adapted scheme}
+
+For $M\ge1$ and $\varpi\in(0,1]$ let $\chi$ be the smoothed cap from \eqref{eq:smooth}: $0\le\chi'\le1$ and $\min(\cdot,M)-\varpi\le\chi\le\min(\cdot,M)$. For $\xi\ge0$, $h\in\R$ let $\mathsf l_\vartheta(\xi,h)$ be the value at time $\vartheta$ of the solution of $\dot{\mathsf y}=\mathsf y(h-\mathsf y)$, $\mathsf y(0)=\xi$. For $T/\vartheta\in\mathbb N$ and $t_m=m\vartheta$ let
+\begin{equation}\label{eq:scheme}
+ \hat x(0)=x(0),\qquad\hat x_i(t_{m+1})=\mathsf l_\vartheta\bigl(\hat x_i(t_m),\,r_i+K\chi((G\hat x(t_m))_i)\bigr),\qquad\hat\xi=\frac\vartheta T\sum_{0\le m<T/\vartheta}\hat x(t_m).
+\end{equation}
+Then $0<\hat x_i\le R_M$, and $\hat x(t_m)$ is a function of $x(0),r$ and $G\hat x(t_0),\dots,G\hat x(t_{m-1})$.
+
+\begin{lemma}\label{lem:reduction}
+For $\Lambda,T\ge1$ and $\varepsilon>0$ there are $M,\varpi,\vartheta$, which do not depend on $S,r,x(0)$, such that the event that $\mathcal E(\Lambda,T)$ occurs and $|\xi-\hat\xi|>\varepsilon\sqrt S$ has probability at most $Ce^{-cS}$. Here $C,c$ depend also on $\Lambda,T,\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal G=\{\|G\|\le3\}$, which holds e.l.\ by \eqref{eq:pq}, and $R=\sqrt\Lambda+b+1$. In this proof $C_T$ denotes constants that may depend on $T$ and $\Lambda$, but not on $M,\varpi$, and $C_M$ constants that may depend on $M,\varpi$ too.
+
+\emph{An auxiliary system.} For a function $\varkappa$ of time with values in $\{1,2+3K\}$ let
+\begin{equation}\label{eq:aux}
+ \dot{\tilde x}_i=\tilde x_i\bigl(r_i-\varkappa(t)\tilde x_i+K\chi((G\tilde x)_i)\bigr),\qquad\tilde x(0)=x(0).
+\end{equation}
+As $\varkappa\ge1$, $0<\tilde x_i\le R_M$. Take a finite mesh of $[0,T]$, so fine, depending on $M$, that $|\tilde x|^2/S$ changes by at most 1 on $\mathcal G$ within each mesh interval. Let $\mathsf Y(t)=\E[|\tilde x(t)|^2/S;\mathcal G]$. Put $\varkappa=1$ up to the first mesh time $\tau$ with $\mathsf Y(\tau)>2R^2$, and $\varkappa=2+3K$ after $\tau$. If there is no such mesh time, $\tau=T$. As $\mathsf Y(0)\le b^2$, $\tau>0$. So $\varkappa$ and $\tau$ are deterministic. They depend on $S,r,x(0),M,\varpi$.
+
+\emph{A priori bound.} As $\chi(s)\le s$, on $\mathcal G$ we have $(\sum_i\tilde x_i)^{\cdot}\le R_0\sum_i\tilde x_i-(\varkappa-3K)|\tilde x|^2$. Before $\tau$ $\mathsf Y\le2R^2+1$, and after $\tau$ $\varkappa-3K=2$. So the function $\mathsf E(t)=\E[S^{-1}\sum_i\tilde x_i(t);\mathcal G]$ satisfies $\dot{\mathsf E}\le R_0\mathsf E+3K(2R^2+1)$, and $\dot{\mathsf E}\le R_0\mathsf E-2\mathsf Y$ after $\tau$. Hence
+\begin{equation}\label{eq:apriori2}
+ \sup_{t\le T}\E\Bigl[\frac1S\sum_i\tilde x_i(t);\mathcal G\Bigr]\le\bar D,\qquad\int_0^T\E\Bigl[\frac{|\tilde x(t)|^2}S;\mathcal G\Bigr]\dd t\le\bar D
+\end{equation}
+with a constant $\bar D\ge1$ of the type $C_T$. This is \eqref{eq:apriori} for the system \eqref{eq:aux}.
+
+\emph{Tail bound.} For each $\lambda\ge1$ there is $C(\lambda)$ of the type $C_T$ such that for fixed $M,\varpi$, e.l.,
+\begin{equation}\label{eq:tail2}
+ \sup_{t\le T}S^{-1}\bigl|(G\tilde x(t)-M)_+\bigr|^2\le C(\lambda)e^{-\lambda M}.
+\end{equation}
+This follows from the proof of Lemma \ref{lem:tail}. There the assumptions $K<\sqrt2/(1+\gamma)$ and \eqref{eq:H}, and the condition $\varpi\le\varpi_0$, enter only through \eqref{eq:apriori}, for which we now have \eqref{eq:apriori2}, and through the return to $x^M$, which is not needed. The coefficient $\varkappa$ is deterministic, so it is the same for all matrices and for the systems with one species removed. It changes the following. In $L(t)$ the term $-D_x$ becomes $-\varkappa D_x$, and the same change occurs in $\hat U$, in $\Delta L$ and in the equation for $\delta$ in the proof of Lemma \ref{lem:onespecies}. The norms of these matrices are still at most $C_M$, and a jump of $\varkappa$ does no harm, since all functions stay Lipschitz in time. In \eqref{eq:etai} the first term becomes $-\varkappa x_i\eta_i$, and \eqref{eq:etabound} remains true because $\varkappa\ge1$. In the proof of Lemma \ref{lem:good} we use $\int x_i\le\int\varkappa x_i$ and $-\varkappa x_i^3\le-x_i^3$.
+
+\emph{Comparison up to $\tau$.} On $\mathcal E\cap\mathcal G$ let $\mathsf d=x-\tilde x$, $\ell_i=\log(x_i/\tilde x_i)$, $\mathsf b=\sum_i\tilde x_i(e^{\ell_i}-1-\ell_i)\ge0$ and $\mathsf q=G\tilde x-\chi(G\tilde x)$. Then $0\le\mathsf q_i\le((G\tilde x)_i-M)_++\varpi$. For $t\le\tau$ we have $\varkappa=1$ and $\dot\ell=-\mathsf d+KG\mathsf d+K\mathsf q$, and as in \eqref{eq:rel}
+\[\dot{\mathsf b}\le-|\mathsf d|^2+K\mathsf d\cdot G\mathsf d+K\mathsf d\cdot\mathsf q+(R_0+KM)\mathsf b .\]
+By Gaussian concentration, as in the proof of Lemma \ref{lem:tail}, e.l.\ $\bigl||\tilde x(t)|^2/S-\mathsf Y(t)\bigr|\le\frac1{10}$ for all $t\le T$. So $|\tilde x|^2\le(2R^2+2)S$ up to $\tau$. Let $\eta_0$ be the number $\eta$ from the proof of Lemma \ref{lem:compare}: e.l.\ $\|KG_{JJ}\|\le\frac18$ for all $|J|\le\eta_0 S$. This holds for every $K>0$. For $N\ge1$ let $J$ be the set of all $i$ with $x_i>N$ or $\tilde x_i>N$ at the given time. Then $|J|\le(\Lambda+2R^2+2)S/N^2\le\eta_0 S$ if $N$, depending on $\Lambda$, is large. For $i\notin J$ the $i$-th term of $\mathsf b$ is at least $\mathsf d_i^2/(2N)$. Hence
+\[K\mathsf d\cdot G\mathsf d\le\tfrac18|\mathsf d_J|^2+6K|\mathsf d_J||\mathsf d_{J^c}|+3K|\mathsf d_{J^c}|^2\le\tfrac14|\mathsf d|^2+C_N\mathsf b .\]
+With $K\mathsf d\cdot\mathsf q\le\frac14|\mathsf d|^2+K^2|\mathsf q|^2$, $\mathsf b(0)=0$, \eqref{eq:tail2} for $\lambda=KT+1$ and Gronwall's lemma, e.l.\ on $\mathcal E$ for $t\le\tau$
+\begin{equation}\label{eq:cmp2}
+ \mathsf b(t)+\tfrac12\int_0^t|\mathsf d|^2\dd s\le2K^2T\,e^{(C_N+R_0+KM)T}\bigl(C(\lambda)e^{-\lambda M}+\varpi^2\bigr)S\le\frac{c_2S}{1+M} .
+\end{equation}
+Here $c_2>0$ is given, and the last bound holds if first $M$ is large and then $\varpi$ is small, because $C_N$ and $C(\lambda)$ do not depend on $M,\varpi$.
+
+\emph{The case $\tau<T$.} Suppose that $\mathcal E$ and the e.l.\ events above occur for some $G$. As $\mathsf Y(\tau)>2R^2$ and $R\ge1$, $|\tilde x(\tau)|^2\ge1.9R^2S$. As $(|\tilde x|^2)^{\cdot}\le2(R_0+KM)|\tilde x|^2$ and $|\tilde x(0)|^2\le R^2S$, there is a constant $c_3>0$, which depends on $K,R_0$ only, with $|\tilde x|^2\ge1.8R^2S$ on $[\tau-\frac{c_3}{1+M},\tau]\subset[0,\tau]$. There $|\mathsf d|\ge(\sqrt{1.8}-1)R\sqrt S\ge0.3R\sqrt S$, because $|x|\le R\sqrt S$. So $\int_0^\tau|\mathsf d|^2\ge0.09\,c_3S/(1+M)$. This contradicts \eqref{eq:cmp2} if $2c_2<0.09\,c_3$. So in this case $\mathcal E$ lies in the union of the exceptional events, and $\Pb(\mathcal E)\le Ce^{-cS}$.
+
+\emph{The case $\tau=T$.} Now $\varkappa=1$ on $[0,T]$, and \eqref{eq:cmp2} holds up to $T$. As in \eqref{eq:grid}, $|\tilde x(t)-\hat x(t_m)|\le C_M\vartheta\sqrt S$ on $\mathcal G$ for $t\in[t_m,t_{m+1}]$. By the Cauchy-Schwarz inequality, e.l.\ on $\mathcal E$,
+\[|\xi-\hat\xi|\le\Bigl(\frac1T\int_0^T|\mathsf d|^2\dd t\Bigr)^{1/2}+C_M\vartheta\sqrt S\le\bigl(\sqrt{2c_2}+C_M\vartheta\bigr)\sqrt S .\]
+Choose $c_2$, then $M$, then $\varpi$, and then $\vartheta$. All constants are uniform in $S,r,x(0)$.
+\end{proof}
+
+\subsection{Adapted vectors without conditioning}
+
+Fix $n\in\mathbb N$ and $R>0$. Let $p^1,\dots,p^n$ be random vectors in $\R^S$ with $|p^j|\le R\sqrt S$ such that $p^j$ is a Borel function of $r,x(0)$, of $Gp^1,\dots,Gp^{j-1}$ and of auxiliary random variables that are independent of $G$. Define orthonormal vectors $\mathsf e^1,\dots,\mathsf e^n$ from $p^1,\dots,p^n$ as before Lemma \ref{lem:adaptedcorr}, now without $\mathsf e^0$.
+
+\begin{lemma}\label{lem:free}
+Let $S\ge n+2$. On an extension of the probability space there are vectors $\theta^1,\dots,\theta^n$ such that $\sqrt S\theta^1,\dots,\sqrt S\theta^n$ are independent $N(0,I_S)$ vectors, $\theta^j$ is a function of $G\mathsf e^1,\dots,G\mathsf e^j$ and of auxiliary variables independent of $G$, and for each $\varepsilon>0$ e.l.\ for $1\le j\le n$
+\begin{equation}\label{eq:free}
+ \Bigl|G\mathsf e^j-\theta^j-\gamma\sum_{l<j}(\theta^l\cdot\mathsf e^j)\mathsf e^l\Bigr|\le\varepsilon,\qquad|\theta^j\cdot\mathsf e^l|\le\varepsilon\quad(1\le l\le j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the proof of Lemma \ref{lem:adaptedcorr} without the terms that come from $e$ and $\zeta$. Let $\mathcal F_j$ be generated by $G\mathsf e^1,\dots,G\mathsf e^j$ and the auxiliary variables used so far, and let $P_j$ be the projector on the complement of $\operatorname{span}(\mathsf e^1,\dots,\mathsf e^j)$. Given $\mathcal F_j$, the matrix $P_jGP_j$ has the law of $P_jG'P_j$ with a fresh elliptic matrix $G'$, and $P_jG\T\mathsf e^l=\gamma P_jG\mathsf e^l+((1-\gamma^2)/S)^{1/2}P_j\mathsf n^l$ for $l\le j$, with $N(0,I)$ vectors $\mathsf n^l$, where the matrix and the $P_j\mathsf n^l$ are independent. For $j=0$ this is clear. For the step let $\mathsf e=\mathsf e^{j+1}$, which is fixed given $\mathcal F_j$ and lies in the range of $P_j$. The new information $G\mathsf e$ is a function of $P_jG\mathsf e$ and of the numbers $\mathsf e^l\cdot G\mathsf e=(P_jG\T\mathsf e^l)\cdot\mathsf e$, $l\le j$, and the step is the same as there. Given $\mathcal F_j$, $P_jG\mathsf e$ is centred Gaussian with covariance $(P_j+\gamma\mathsf e\mathsf e\T)/S$. With a fresh $N(0,I)$ vector $\mathsf m^{j+1}$ put
+\[\theta^{j+1}=P_jG\mathsf e-\bigl(1-\bar\gamma^{-1/2}\bigr)(\mathsf e\cdot G\mathsf e)\mathsf e+S^{-1/2}(I-P_j)\mathsf m^{j+1}.\]
+Given $\mathcal F_j$, $\sqrt S\theta^{j+1}$ is $N(0,I)$. This gives the independence and the second bound in \eqref{eq:free}. Up to small errors, e.l., $P_jG\mathsf e$ is $\theta^{j+1}$, $\mathsf e^l\cdot G\mathsf e$ is $\gamma G\mathsf e^l\cdot\mathsf e$, and by induction $G\mathsf e^l\cdot\mathsf e$ is $\theta^l\cdot\mathsf e$, since $G\mathsf e^l$ is $\theta^l$ plus a combination of $\mathsf e^1,\dots,\mathsf e^{l-1}$. As $G\mathsf e=P_jG\mathsf e+\sum_{l\le j}(\mathsf e^l\cdot G\mathsf e)\mathsf e^l$, this is the first bound.
+\end{proof}
+
+For $p\in\operatorname{span}(\mathsf e^1,\dots,\mathsf e^n)$ put
+\[\zeta_p=\sum_l(p\cdot\mathsf e^l)\theta^l,\qquad\mathsf{mem}_p=\sum_l(p\cdot\theta^l)\mathsf e^l .\]
+Both are linear in $p$.
+
+\begin{lemma}\label{lem:pair}
+For each $\varepsilon>0$ it is e.l.\ that for all $p,p'\in\operatorname{span}(\mathsf e^1,\dots,\mathsf e^n)$ of norm at most $R\sqrt S$
+\begin{gather}
+ |Gp-\zeta_p-\gamma\,\mathsf{mem}_p|\le\varepsilon\sqrt S,\qquad p'\cdot\mathsf{mem}_p=p\cdot\zeta_{p'},\label{eq:pair}\\
+ W_2\bigl(\operatorname{emp}(r_i,x_i(0),(\zeta_p)_i,(\zeta_{p'})_i),\ \operatorname{emp}(r_i,x_i(0))\otimes N(0,\Sigma)\bigr)\le\varepsilon,\label{eq:pairlaw}
+\end{gather}
+where $\Sigma$ is the Gram matrix of $(p,p')$ divided by $S$. The same holds for any fixed number of vectors in place of two.
+\end{lemma}
+
+\begin{proof}
+Let $p=\sum_jc_j\mathsf e^j$. By \eqref{eq:free}, up to $C_n\varepsilon\sqrt S$, $Gp=\zeta_p+\gamma\sum_l\sum_{j>l}c_j(\theta^l\cdot\mathsf e^j)\mathsf e^l$, and the terms with $j\le l$, which are missing in comparison with $\mathsf{mem}_p$, are small by the second bound in \eqref{eq:free}. The second relation in \eqref{eq:pair} is an identity: $p'\cdot\mathsf{mem}_p=\sum_l(p\cdot\theta^l)(p'\cdot\mathsf e^l)=p\cdot\zeta_{p'}$. By Lemma \ref{lem:emp}(b), applied to the compact set of all laws on $[0,R_0]\times[a,b]$, the empirical law of $(r_i,x_i(0),\sqrt S\theta^1_i,\dots,\sqrt S\theta^n_i)$ is e.l.\ close to $\operatorname{emp}(r_i,x_i(0))\otimes N(0,I_n)$. The vectors in \eqref{eq:pairlaw} are images of it under linear maps with bounded coefficients $(p\cdot\mathsf e^l)/\sqrt S$. Start with a smaller $\varepsilon$.
+\end{proof}
+
+\begin{lemma}\label{lem:positive}
+Let $\gamma\ge0$, let $M,\varpi,\vartheta,T$ be fixed, and let the vectors $\hat x_k=\hat x(t_k)$, $0\le k<T/\vartheta$, be the first of the vectors $p^j$. For each $\varepsilon>0$ it is e.l.\ that there are numbers $b_{kj}\ge0$ with $|\mathsf{mem}_{\hat x_k}-\sum_{j<k}b_{kj}\hat x_j|\le\varepsilon\sqrt S$ for all $k$. Consequently there is a vector $\mathsf z\ge0$ with $|\mathsf{mem}_{\hat\xi}-\mathsf z|\le\varepsilon\sqrt S$.
+\end{lemma}
+
+\begin{proof}
+All statements are e.l., and $\approx$ denotes equality up to an error of norm $\varepsilon\sqrt S$, with a small $\varepsilon$ that changes from step to step. Let the claim hold for all $j<k$, with bounded $b_{jl}$. By \eqref{eq:scheme} and \eqref{eq:pair} $G\hat x_j\approx\zeta_{\hat x_j}+\gamma\sum_{l<j}b_{jl}\hat x_l$. The map $\mathsf l_\vartheta$ is $C^1$. Its derivatives are nonnegative, and they are bounded for $\xi\in[0,R_M]$ and $h\le R_0+KM$: the derivative $\mathsf u$ of $\log\mathsf y$ with respect to $h$ satisfies $\dot{\mathsf u}=1-\mathsf y\mathsf u$, $\mathsf u(0)=0$, and the derivative of $\mathsf y$ with respect to $\xi$ is at most $e^{(R_0+KM)\vartheta}$. So $\hat x_k\approx f_k(r_i,x_i(0),(\zeta_{\hat x_0})_i,\dots,(\zeta_{\hat x_{k-1}})_i)_{i\le S}$, where $f_0=x_i(0)$ and
+\[f_{j+1}=\mathsf l_\vartheta\Bigl(f_j,\,r_i+K\chi\bigl(\mathsf Z_j+\gamma\sum_{l<j}b_{jl}f_l\bigr)\Bigr)\]
+as functions of $(r_i,x_i(0),\mathsf Z_0,\dots,\mathsf Z_{k-1})$. The function $f_k$ is bounded and $C^1$ with bounded derivatives. As $\mathsf l_\vartheta$ is nondecreasing in both arguments, $\chi'\ge0$, $\gamma\ge0$ and $b_{jl}\ge0$, we have $\partial f_k/\partial\mathsf Z_j\ge0$ by induction.
+
+Let $c_{jl}=\hat x_j\cdot\mathsf e^l$, so $\zeta_{\hat x_j}=\sum_lc_{jl}\theta^l$. By Lemma \ref{lem:emp}(b), as in the proof of Lemma \ref{lem:pair}, and by Gaussian integration by parts, up to an error $\varepsilon\sqrt S$,
+\[\theta^l\cdot\hat x_k=\sum_{j<k}c_{jl}b_{kj},\qquad b_{kj}:=\E\,\frac{\partial f_k}{\partial\mathsf Z_j}\ge0,\]
+where the expectation is over $\operatorname{emp}(r_i,x_i(0))\otimes N(0,\Sigma)$ with the Gram matrix $\Sigma$ of $\hat x_0,\dots,\hat x_{k-1}$ divided by $S$. The approximation is uniform over bounded coefficients $c_{jl}/\sqrt S$ and $b_{jl}$. Therefore $\mathsf{mem}_{\hat x_k}=\sum_l(\theta^l\cdot\hat x_k)\mathsf e^l\approx\sum_{j<k}b_{kj}\sum_lc_{jl}\mathsf e^l=\sum_{j<k}b_{kj}\hat x_j$. The last claim follows because $\mathsf{mem}$ is linear and $\hat x_j\ge0$.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:growth}}
+
+Let $T=C_1(1+\log\Lambda)$ and $\varepsilon\in(0,1]$, and put $\varepsilon_1=1/C_1+\varepsilon$. The numbers $C_1$ and $\varepsilon$ are chosen at the end and depend only on $\gamma,K,a,b,R_0,m_0$. All constants $C$ below are independent of $C_1,\varepsilon,\Lambda$ as well. Take $M,\varpi,\vartheta$ from Lemma \ref{lem:reduction}. The errors in the lemmas of the last subsection are chosen after $\Lambda$ and $M,\varpi,\vartheta$, so small that they contribute at most $\varepsilon$ below. We work on $\mathcal E$, on $\{\|G\|\le3\}$ and on the e.l.\ events of these lemmas, and derive a contradiction for large $C_1$ and small $\varepsilon$. Then $\Pb(\mathcal E)\le Ce^{-cS}$ with constants that depend on $\Lambda$ too.
+
+\emph{The inequality for the time mean.} Let $\mathsf v_i=\log_+(x_i(T)/a)$. We have $\log_+^2(s/a)\le2\log^2(1/a)+\frac12\log^2(e+s^2)$ for $s\ge0$, and $\log^2(e+\cdot)$ is concave on $[0,\infty)$. As $|x(T)|^2\le\Lambda S$, Jensen's inequality gives $|\mathsf v|\le C(1+\log\Lambda)\sqrt S$. We integrate $(\log x_i)^{\cdot}$ over $[0,T]$ and use $x_i(0)\ge a$:
+\begin{equation}\label{eq:mean}
+ \xi\ge r+KG\xi-\mathsf v/T,\qquad\xi\ge0,\qquad|\mathsf v|/T\le C\varepsilon_1\sqrt S .
+\end{equation}
+By Lemma \ref{lem:reduction} $|\xi-\hat\xi|\le\varepsilon\sqrt S$. Let $\omega=|\hat\xi|/\sqrt S$. As $0\le r\le\xi+\mathsf v/T-KG\xi$ in each coordinate, $\sqrt{m_0}\le(1+3K)\omega+C\varepsilon_1$. So $\omega\ge c_0:=\sqrt{m_0}/(2+6K)$ if $\varepsilon_1$ is small.
+
+\emph{The test vector.} Let the vectors $p^j$ be the $\hat x(t_m)$, $0\le m<T/\vartheta$, followed by $\mathsf k:=(\zeta_{\hat\xi})_+$, with $R=R_M+\sqrt\Lambda+1$. This is allowed, since $\zeta_{\hat\xi}$ is a function of the data, of the images of the grid vectors under $G$ and of auxiliary variables. (If $|\mathsf k|$ exceeds the bound $R\sqrt S$, which is not the case e.l., replace $\mathsf k$ by 0.) By \eqref{eq:pairlaw}, up to errors of at most $\varepsilon$,
+\begin{equation}\label{eq:testn}
+ \frac{|\mathsf k|^2}S=\frac{\omega^2}2,\qquad\frac{\mathsf k\cdot\zeta_{\hat\xi}}S=\frac{\omega^2}2,\qquad\frac{r\cdot\mathsf k}S=\frac{\omega}{\sqrt{2\pi}}\cdot\frac1S\sum_ir_i\ge c_1\omega,\quad c_1=\frac{m_0}{\sqrt{2\pi}R_0} .
+\end{equation}
+Put $\mathsf s=\sqrt2\,\mathsf k\cdot\hat\xi/(\omega^2S)$ and $\psi=\hat\xi\cdot\zeta_{\mathsf k}/(\omega^2S)$. As $\omega\ge c_0$, an error $\varepsilon$ is at most $C\varepsilon\,\omega$, so $0\le\mathsf s\le1+C\varepsilon_1/\omega$. We multiply the first inequality in \eqref{eq:mean} by $\mathsf k\ge0$, replace $\xi$ by $\hat\xi$ and use \eqref{eq:pair} in the form $\mathsf k\cdot G\hat\xi=\mathsf k\cdot\zeta_{\hat\xi}+\gamma\,\hat\xi\cdot\zeta_{\mathsf k}$. After division by $\omega^2S$
+\begin{equation}\label{eq:tested}
+ \frac{\mathsf s}{\sqrt2}\ge K\Bigl(\frac12+\gamma\psi\Bigr)+\frac{c_1-C\varepsilon_1}{\omega} .
+\end{equation}
+
+\emph{The case $\gamma\le0$.} The empirical law of the coordinates of $\zeta_{\mathsf k}$ is close to a centred Gaussian law with variance $|\mathsf k|^2/S=\omega^2/2$, and $\hat\xi\ge0$. So
+\[\hat\xi\cdot\zeta_{\mathsf k}\le|\hat\xi|\,|(\zeta_{\mathsf k})_+|\le\omega\sqrt S\cdot\frac{\omega}2\sqrt S+C\varepsilon\,\omega S,\qquad\text{that is,}\quad\psi\le\frac12+\frac{C\varepsilon_1}{\omega}.\]
+Only the law of $\zeta_{\mathsf k}$ is used here, not its joint law with $\hat\xi$. As $\gamma\le0$ and $\mathsf s\le1+C\varepsilon_1/\omega$, \eqref{eq:tested} gives
+\[\frac1{\sqrt2}\ge\frac{(1+\gamma)K}2+\frac{c_1-C\varepsilon_1}{\omega} .\]
+For $K\ge\sqrt2/(1+\gamma)$ the first term on the right is at least $1/\sqrt2$, so this is false if $C\varepsilon_1<c_1$. Choose $C_1$ large and $\varepsilon$ small. This proves the theorem for $\gamma\le0$.
+
+\emph{The case $\gamma>0$.} Let $K>K_+(\gamma)$. We first note a consequence of compactness. There is $\varepsilon_2>0$, depending on $\gamma,K$ only, such that there are no random variables $\mathsf p\ge0,\mathsf g,\mathsf g'$ with $\E\mathsf p^2\le1$ and no $\mathsf s\in[0,1]$ with the following properties, where $\mathsf n,\mathsf n'$ are independent standard normal variables:
+\begin{equation}\label{eq:almost}
+\begin{gathered}
+ W_2\bigl((\mathsf g,\mathsf g'),(\mathsf n,(\mathsf s\mathsf n+\sqrt{1-\mathsf s^2}\,\mathsf n')/\sqrt2)\bigr)\le\varepsilon_2,\qquad\E(K\mathsf g-\mathsf p)_+^2\le\varepsilon_2,\\
+ |\E\mathsf p\,\mathsf g_+-\mathsf s/\sqrt2|\le\varepsilon_2,\qquad\E\mathsf p\,\mathsf g_+\ge K\bigl(\tfrac12+\gamma(\E\mathsf p\,\mathsf g')_+\bigr)-\varepsilon_2 .
+\end{gathered}
+\end{equation}
+Otherwise there are such variables for a sequence $\varepsilon_2\to0$. Along a subsequence $\mathsf s$ converges and the law of $(\mathsf p,\mathsf g,\mathsf g')$ converges weakly. If $\mathsf s=1$ in the limit, we enlarge the probability space by an independent $\mathsf n'$. The pairs $(\mathsf g,\mathsf g')$ converge in $W_2$ and $\mathsf p$ is bounded in $L^2$, so the mixed moments converge. In the limit $\mathsf p\ge K\mathsf g_+$, $\E\mathsf p^2\le1$, $\E\mathsf p\,\mathsf g_+=\mathsf s/\sqrt2$ and $\E\mathsf p\,\mathsf g_+\ge K(\frac12+\gamma(\E\mathsf p\,\mathsf g')_+)$. The first two relations give $K\le\sqrt2$. So $K\in\mathfrak F(\gamma)$, against $K>K_+(\gamma)$.
+
+Now let $i$ be uniformly distributed on $\{1,\dots,S\}$, and let $\mathsf p=\hat\xi_i/\omega$, $\mathsf g=(\zeta_{\hat\xi})_i/\omega$, $\mathsf g'=(\zeta_{\mathsf k})_i/\omega$. Then $\E\mathsf p^2=1$, $\E\mathsf p\,\mathsf g_+=\mathsf s/\sqrt2$ and $\E\mathsf p\,\mathsf g'=\psi$. By \eqref{eq:pairlaw} the law of $(\mathsf g,\mathsf g')$ is close to the centred Gaussian law with variances $1$ and $|\mathsf k|^2/(\omega^2S)$, which is close to $\frac12$, and covariance $\hat\xi\cdot\mathsf k/(\omega^2S)=\mathsf s/\sqrt2$. By Lemma \ref{lem:positive} and \eqref{eq:pair} $\psi\omega^2S=\mathsf k\cdot\mathsf{mem}_{\hat\xi}\ge-C\varepsilon\,\omega S$, so $\psi\ge-C\varepsilon_1$. With \eqref{eq:tested} this gives the last relation in \eqref{eq:almost} with an error $C\varepsilon_1$. By \eqref{eq:mean}, \eqref{eq:pair}, Lemma \ref{lem:positive} and $r\ge0$, $\hat\xi\ge K\zeta_{\hat\xi}$ up to a vector of norm $C\varepsilon_1\sqrt S$, so $\E(K\mathsf g-\mathsf p)_+^2\le C\varepsilon_1^2$. If $\mathsf s$ exceeds 1 slightly, replace it by 1. So all relations in \eqref{eq:almost} hold if $\varepsilon_1$ is small enough, depending on $\varepsilon_2$. This is a contradiction. Choose $C_1$ large and $\varepsilon$ small. \qed
+
+\subsection{A time bound that does not depend on the level}
+
+Let $K>K_+(\gamma)$, and let $r\in[0,R_0]^S$, with no lower bound on $|r|$. The lemmas of this section and their proofs do not use $m_0$, so they hold for these $r$ with constants that do not depend on $m_0$. We still let $a\le1$. As long as $x$ exists, let
+\[\mathsf X(t)=\int_0^tx\dd s,\qquad\mathsf u(t)=\frac{|\mathsf X(t)|}{\sqrt S},\qquad\mathsf w(t)=\frac1S\sum_i\mathsf X_i(t),\qquad\mathsf v_i(t)=\log_+\frac{x_i(t)}a .\]
+Then $\mathsf w\le\mathsf u$ and $\dot{\mathsf w}=S^{-1}\sum_ix_i$. Integration of $(\log x_i)^{\cdot}$ gives
+\begin{equation}\label{eq:logX}
+ \log\frac{x_i(t)}{x_i(0)}=r_it-\mathsf X_i(t)+K(G\mathsf X(t))_i,\qquad\text{so}\qquad\mathsf X+\mathsf v\ge KG\mathsf X,\quad\mathsf X\ge0 .
+\end{equation}
+
+\paragraph{The idea.} In the proof of Theorem \ref{thm:growth} the logarithms were small errors, because $T$ was large. Now we use that they cannot be small in comparison with $\mathsf X$. As $\mathsf v$ is logarithmic in $x=\dot{\mathsf X}$, this gives an inequality $\dot{\mathsf w}\ge a(e^{\kappa\mathsf w}-1)$, whose solutions become infinite before a time that does not depend on $\Lambda$.
+
+\begin{lemma}\label{lem:ratio}
+There is $\kappa>0$ that depends only on $\gamma,K$ such that for all $\Lambda,T\ge1$ and $c_4>0$ it is e.l.\ that
+\begin{equation}\label{eq:ratio}
+ \frac1S\sum_i\mathsf v_i(t)\ge\kappa\,\mathsf u(t)
+\end{equation}
+for all $t\le T$ such that $x$ exists on $[0,t]$, $|x|^2\le\Lambda S$ on $[0,t]$ and $\mathsf u(t)\ge c_4$.
+\end{lemma}
+
+\begin{proof}
+\emph{Compactness.} Let $\bar C$ be a constant. There is $\varepsilon_3>0$, depending on $\gamma,K,\bar C$ only, such that there are no random variables $\mathsf p\ge0,\mathsf g,\mathsf g',\mathsf h,\mathsf q,\mathsf q'$ and $\mathsf y\ge0$ with $\E\mathsf p^2\le1$, $\E\mathsf h^2\le\bar C$ and no $\mathsf s\in[0,1]$ with the following properties:
+\begin{equation}\label{eq:almost2}
+\begin{gathered}
+ W_2\bigl((\mathsf g,\mathsf g'),(\mathsf n,(\mathsf s\mathsf n+\sqrt{1-\mathsf s^2}\,\mathsf n')/\sqrt2)\bigr)\le\varepsilon_3,\qquad|\E\mathsf p\,\mathsf g_+-\mathsf s/\sqrt2|\le\varepsilon_3,\qquad\E\mathsf y\le\varepsilon_3,\\
+ \mathsf p+\mathsf y\ge K(\mathsf g+\gamma\mathsf h)-\mathsf q,\qquad\E\mathsf q^2\le\varepsilon_3,\qquad|\gamma|\,|\E\mathsf g_+\mathsf h-\E\mathsf p\,\mathsf g'|\le\varepsilon_3,\\
+ \text{and, if }\gamma>0,\quad\mathsf h\ge-\mathsf q',\quad\E\mathsf q'^2\le\varepsilon_3 .
+\end{gathered}
+\end{equation}
+Otherwise there are such variables for a sequence $\varepsilon_3\to0$. Along a subsequence $\mathsf s$ converges and the law of $(\mathsf p,\mathsf g,\mathsf g',\mathsf h)$ converges weakly, while $\mathsf y,\mathsf q,\mathsf q'$ tend to 0 in probability. The pairs $(\mathsf g,\mathsf g')$ converge in $W_2$, and $\mathsf p,\mathsf h$ are bounded in $L^2$, so the mixed moments converge. In the limit $\mathsf p\ge K(\mathsf g+\gamma\mathsf h)$, $\mathsf p\ge0$ and $\E\mathsf p^2\le1$. We multiply by $\mathsf g_+$, take expectations and use $\gamma\E\mathsf g_+\mathsf h=\gamma\E\mathsf p\,\mathsf g'$:
+\begin{equation}\label{eq:limit2}
+ \frac{\mathsf s}{\sqrt2}=\E\mathsf p\,\mathsf g_+\ge K\bigl(\tfrac12+\gamma\,\E\mathsf p\,\mathsf g'\bigr).
+\end{equation}
+If $\gamma\le0$, then $\E\mathsf p\,\mathsf g'\le(\E\mathsf g_+'^2)^{1/2}=\frac12$, so $1/\sqrt2\ge(1+\gamma)K/2$, against $K>\sqrt2/(1+\gamma)$. If $\gamma>0$, then $\mathsf h\ge0$, so $\mathsf p\ge K\mathsf g_+$ and $\E\mathsf p\,\mathsf g'=\E\mathsf g_+\mathsf h\ge0$. The first of these relations gives $K\le\sqrt2$. With \eqref{eq:limit2}, after an enlargement of the probability space by an independent $\mathsf n'$ if $\mathsf s=1$, we get $K\in\mathfrak F(\gamma)$, against $K>K_+(\gamma)$.
+
+\emph{Reduction.} Call $t$ admissible if $t\le T$, $x$ exists on $[0,t]$ and $|x|^2\le\Lambda S$ on $[0,t]$. The admissible times form an interval that starts at 0. For $\varepsilon>0$ there are $M,\varpi,\vartheta$ such that e.l.\ for all admissible $t$ at once
+\begin{equation}\label{eq:reduce2}
+ |\mathsf X(t)-\hat{\mathsf X}^m|\le\varepsilon\sqrt S,\qquad\hat{\mathsf X}^m=\vartheta\sum_{0\le j<m}\hat x(t_j),\quad m=\lfloor t/\vartheta\rfloor .
+\end{equation}
+This follows from the proof of Lemma \ref{lem:reduction}. The system \eqref{eq:aux}, the function $\varkappa$ and the time $\tau$ do not refer to $x$, and the exceptional events there depend on $G$ only. The estimate \eqref{eq:cmp2} is pathwise, and at the time $t$ it uses $|x|^2\le\Lambda S$ on $[0,t]$ only. So e.l.\ it holds for all admissible $t\le\tau$. If $\tau<T$, then e.l.\ $\tau$ is not admissible, since the contradiction in the case $\tau<T$ of that proof uses only that \eqref{eq:cmp2} holds at $\tau$ and $|x|^2\le\Lambda S$ on $[0,\tau]$. So e.l.\ all admissible $t$ lie in $[0,\tau]$, where $\varkappa=1$, and $\int_0^t|\mathsf d|^2\dd s\le2c_2S$. The Cauchy-Schwarz inequality gives $|\mathsf X(t)-\int_0^t\tilde x\dd s|\le(2c_2T)^{1/2}\sqrt S$, and the last integral differs from $\hat{\mathsf X}^m$ by at most $C\vartheta\sqrt S$, where $C$ depends on $M,\varpi,T$.
+
+\emph{Test vectors.} Let the vectors $p^j$ be the $\hat x(t_j)$, $0\le j<T/\vartheta$, followed by $\mathsf k^m=(\zeta_{\hat{\mathsf X}^m})_+$ for $0\le m\le T/\vartheta$, with a large $R$. Each $\mathsf k^m$ is a function of the data, of the images of the grid vectors under $G$ and of auxiliary variables, so this is allowed (as before, replace $\mathsf k^m$ by 0 if its norm exceeds $R\sqrt S$). Their number does not depend on $S$, so e.l.\ Lemmas \ref{lem:pair} and \ref{lem:positive} hold for all of them and for all $\hat{\mathsf X}^m$, with an error that is as small as we like. Let $t$ be admissible with $\mathsf u(t)\ge c_4$, let $m$ be as in \eqref{eq:reduce2}, $\hat{\mathsf X}=\hat{\mathsf X}^m$, $\mathsf k=\mathsf k^m$ and $\omega=|\hat{\mathsf X}|/\sqrt S$. For $\varepsilon\le c_4/2$ we have $\omega\ge\mathsf u(t)/2\ge c_4/2$. Let $i$ be uniformly distributed on $\{1,\dots,S\}$ and
+\[\mathsf p=\frac{\hat{\mathsf X}_i}\omega,\quad\mathsf g=\frac{(\zeta_{\hat{\mathsf X}})_i}\omega,\quad\mathsf g'=\frac{(\zeta_{\mathsf k})_i}\omega,\quad\mathsf h=\frac{(\mathsf{mem}_{\hat{\mathsf X}})_i}\omega,\quad\mathsf y=\frac{\mathsf v_i(t)}\omega,\quad\mathsf s=\sqrt2\,\E\mathsf p\,\mathsf g_+ .\]
+For $\gamma=0$ put $\mathsf h=0$ instead. Then $\E\mathsf p^2=1$. We check \eqref{eq:almost2}, up to errors that tend to 0 with $\varepsilon$ for fixed $c_4$. By \eqref{eq:pairlaw} the law of $(\mathsf g,\mathsf g')$ is close to the centred Gaussian law with variances $1$ and $\frac12$ and covariance $\hat{\mathsf X}\cdot\mathsf k/(\omega^2S)=\mathsf s/\sqrt2$, and $\mathsf s\ge0$ exceeds 1 at most slightly, in which case we replace it by 1. By \eqref{eq:pair} $\E\mathsf g_+\mathsf h=\mathsf k\cdot\mathsf{mem}_{\hat{\mathsf X}}/(\omega^2S)=\hat{\mathsf X}\cdot\zeta_{\mathsf k}/(\omega^2S)=\E\mathsf p\,\mathsf g'$, and $|\gamma|\,|\mathsf{mem}_{\hat{\mathsf X}}|\le|G\hat{\mathsf X}|+|\zeta_{\hat{\mathsf X}}|+\varepsilon\sqrt S\le5|\hat{\mathsf X}|$, so $\E\mathsf h^2\le\bar C$ with a constant $\bar C$ that depends on $\gamma$ only. The inequality with $\mathsf q$ is \eqref{eq:logX} with $\hat{\mathsf X}$ in place of $\mathsf X$ and with \eqref{eq:pair}. If $\gamma>0$, the inequality with $\mathsf q'$ follows from Lemma \ref{lem:positive}, because $\mathsf{mem}$ is linear and $\hat{\mathsf X}$ is a combination of the grid vectors with nonnegative coefficients.
+
+So for small $\varepsilon$, depending on $c_4$ and $\varepsilon_3$, all relations in \eqref{eq:almost2} hold except possibly $\E\mathsf y\le\varepsilon_3$. Therefore $\E\mathsf y>\varepsilon_3$, that is, $S^{-1}\sum_i\mathsf v_i(t)>\varepsilon_3\omega\ge\frac12\varepsilon_3\mathsf u(t)$. This is \eqref{eq:ratio} with $\kappa=\varepsilon_3/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:time}]
+We work on $\{\|G\|\le3\}$ and on the event of Lemma \ref{lem:ratio} for $c_4$ and $T$ to be chosen. The function $\mathsf u$ is nondecreasing, since the coordinates of $\mathsf X$ are.
+
+\emph{The start.} We take the mean of the first relation in \eqref{eq:logX} over $i$. As $r\ge0$, it is at least $-\mathsf w-3K\mathsf u\ge-(1+3K)\mathsf u$. By $x(0)\ge a$ and Jensen's inequality $\dot{\mathsf w}(t)\ge ae^{-(1+3K)\mathsf u(t)}$. Let $a_1=ae^{-(1+3K)}\le1$. If $\mathsf u(1)\le1$, then $\dot{\mathsf w}\ge a_1$ on $[0,1]$, so $\mathsf u(1)\ge\mathsf w(1)\ge a_1$. So in each case $\mathsf u(t)\ge a_1$ for $t\ge1$. Let $c_4=a_1$.
+
+\emph{The inequality for $\mathsf w$.} We have $\log_+(s/a)\le\log(1+s/a)$ for $s\ge0$, and $\log(1+\cdot)$ is concave. So \eqref{eq:ratio} and Jensen's inequality give $\kappa\,\mathsf u\le\log(1+\dot{\mathsf w}/a)$, that is,
+\begin{equation}\label{eq:explode}
+ \dot{\mathsf w}(t)\ge a\bigl(e^{\kappa\,\mathsf u(t)}-1\bigr)\ge a\bigl(e^{\kappa\,\mathsf w(t)}-1\bigr)
+\end{equation}
+for all $t\in[1,T]$ such that $x$ exists on $[0,t]$ and $|x|^2\le\Lambda S$ on $[0,t]$.
+
+\emph{The end.} Let $a_2=a(e^{\kappa a_1}-1)>0$ and
+\[T_0=2+\frac1a\int_{a_2}^\infty\frac{\dd y}{e^{\kappa y}-1}<\infty,\qquad T=T_0+1 .\]
+Suppose that $|x|^2\le\Lambda S$ at all times $t<T_0$ at which $x$ exists. Then $x$ exists on $[0,T_0]$, $|x|^2\le\Lambda S$ there, and $\mathsf w(T_0)$ is finite. By \eqref{eq:explode} $\dot{\mathsf w}\ge a_2$ on $[1,2]$, so $\mathsf w(2)\ge a_2$, and separation of variables on $[2,T_0]$ gives
+\[T_0-2\le\frac1a\int_{\mathsf w(2)}^{\mathsf w(T_0)}\frac{\dd y}{e^{\kappa y}-1}<\frac1a\int_{a_2}^\infty\frac{\dd y}{e^{\kappa y}-1}=T_0-2,\]
+a contradiction. The time $T_0$ depends on $\kappa,a,K$ only.
+\end{proof}

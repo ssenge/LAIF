@@ -1,0 +1,425 @@
+\section{Starts that do not depend on the interactions}\label{sec:typical}
+
+We prove Theorem \ref{thm:typical}. In this section $\gamma\in(-1,1)$, $0<K<\sqrt2/(1+\gamma)$, and $0<a\le b$, $R_0,m_0>0$ are fixed. $\cK$ is the set of laws $\nu$ on $[0,R_0]$ with $\int\rho^2\dd\nu\ge m_0$. It is compact and does not contain $\delta_0$. We assume \eqref{eq:H}. The proof uses only that $\cK$ is compact, does not contain $\delta_0$, contains $\nu_S$, and that \eqref{eq:H} holds on $\cK$. So $\cK$ may be replaced by its subset on which the left side of \eqref{eq:H} is at most $1-\varsigma$, which is closed because $\alpha_*$ and $z_*$ are continuous. The rates $r\in[0,R_0]^S$ with $|r|^2\ge m_0S$ and the start $x(0)\in[a,b]^S$ are deterministic. $C,c>0$ depend only on $\gamma,K,a,b,R_0,m_0$, never on $S,r,x(0)$. If an event depends on further fixed parameters, the constants in ``e.l.'' may depend on them. $V^0$ is the function \eqref{eq:V} for the equilibrium $\xs$ of $(KG,r)$, and $V$ the one for $\xs(B,\rt)$.
+
+\paragraph{The cavity point.} Put $\bar\gamma=1+\gamma$. For $\nu\in\cK$ let $\rho$ have law $\nu$, let $\mathsf n$ be an independent standard normal variable, and put
+\[F_\nu(v)=\E(\rho+\sqrt v\,\mathsf n)_+^2,\qquad\phi_\nu(v)=\E\Phi(\rho/\sqrt v).\]
+In the notation of \cite{one}, $F_\nu(v)$ is $v$ times the function $F_\nu$ there at $v^{-1/2}$. By \cite[Theorem 3, (18) and Lemma 16]{one} the limit law of the abundances is that of $X=\mathsf Y_+/z_*$ with $\mathsf Y=\rho+\sqrt{v_*}\,\mathsf n$, $v_*=u_*^{-2}=K^2\E X^2$ and $\alpha_*=\Pb(\mathsf Y>0)=\phi_\nu(v_*)$, where $z_*>0$ satisfies
+\begin{equation}\label{eq:zstar}
+ z_*-1=-\gamma\,\frac{K^2\alpha_*}{z_*} .
+\end{equation}
+So $z_*\ge1$ for $\gamma\le0$ and $z_*\le1$ for $\gamma\ge0$. The numbers $v_*,z_*,\alpha_*$ lie in a compact subset of $(0,\infty)$ and are continuous in $\nu\in\cK$ \cite[Lemma 15 and (18)]{one}. By \cite[Lemma 16]{one} $\max_{\nu\in\cK}\bar\gamma^2K^2\alpha_*(\nu)<1$ for every $\gamma\in(-1,1)$. For $\gamma\le0$ we have $\delta(z_*)=0$, so \eqref{eq:H} holds. This is the last claim of Theorem \ref{thm:typical}.
+
+\paragraph{The idea.} Let $y=x-\xs$ along the solution. For $\gamma\ne0$ the vector $Gy$ contains a memory of the past of the solution, since $G_{ji}$ is correlated with $G_{ij}$. This memory is not small. In the energy balance, however, its total effect is a factor $1+\gamma$ in front of a Gaussian term, see \eqref{eq:ygy}. In addition the tails of $(Gx)_i$ have to be bounded. For this we need a bound on the response of the community to one species.
+
+\subsection{Empirical laws}
+For $a_1,\dots,a_S\in\R^d$ let $\operatorname{emp}(a_i)=S^{-1}\sum_i\delta_{a_i}$.
+
+\begin{lemma}\label{lem:emp}
+Let $\mathcal C$ be a $W_2$-compact set of laws on $\R^d$.
+\begin{enumerate}
+\item[(a)] For $\varepsilon>0$ there are bounded Lipschitz functions $h_1,\dots,h_N$ and $\varepsilon'>0$ such that $W_2(\mu',\mu)\le\varepsilon$ for all $\mu\in\mathcal C$ and all laws $\mu'$ with $|\int h_j\dd(\mu'-\mu)|\le\varepsilon'$, $j\le N$, and $|\int|z|^2\dd(\mu'-\mu)|\le\varepsilon'$.
+\item[(b)] For $\varepsilon>0$ and $n$ there are $\varepsilon',C,c>0$ such that for $\mu\in\mathcal C$, deterministic $a_i$ with $W_2(\operatorname{emp}(a_i),\mu)\le\varepsilon'$ and independent $N(0,I_n)$ vectors $\xi_i$, $\Pb\bigl(W_2(\operatorname{emp}(a_i,\xi_i),\mu\otimes N(0,I_n))>\varepsilon\bigr)\le Ce^{-cS}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Take a countable family of bounded Lipschitz functions that determines weak convergence of tight sequences. If the claim fails, there are $\mu_n\in\mathcal C$ and $\mu_n'$ that violate it with the first $n$ functions and $\varepsilon'=1/n$. Along a subsequence $\mu_n\to\mu$ in $W_2$. Then $\mu_n'\to\mu$ weakly and with second moments, so $W_2(\mu_n',\mu_n)\to0$, a contradiction.
+
+(b) The set of the laws $\mu\otimes N(0,I_n)$ is compact, so we can use (a). For a bounded function $h$ with Lipschitz constant $L$, Hoeffding's inequality shows that $S^{-1}\sum_ih(a_i,\xi_i)$ is e.l.\ within $\varepsilon'$ of $S^{-1}\sum_iH(a_i)$, $H(a)=\E h(a,\xi_1)$. As $H$ is $L$-Lipschitz, this is within $L\varepsilon'$ of $\int H\dd\mu$. For the second moments use Bernstein's inequality for the $|\xi_i|^2$, and $W_2(\operatorname{emp}(a_i),\mu)\le\varepsilon'$ for the $|a_i|^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:ustar}
+Let $v_S=K^2|\xs|^2/S$, $\mathsf Y_i=z_*\xs_i-w_i$ and $\hat g_i=(\mathsf Y_i-r_i)/\sqrt{v_S}$, with $z_*$ taken at $\nu_S$. For each $\varepsilon>0$ it is e.l.\ that $|v_S-v_*|\le\varepsilon$ and $W_2(\operatorname{emp}(r_i,\hat g_i),\nu_S\otimes N(0,1))\le\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+The first claim follows from \cite[Theorem 3]{one}. As $\mathsf Y_i=r_i+\sqrt{v_S}\,\hat g_i$, it suffices to show that $\operatorname{emp}(r_i,\mathsf Y_i)$ is close to the law of $(\rho,\mathsf Y)$, and by Lemma \ref{lem:emp}(a) we may test with bounded Lipschitz functions $h$ and with the square of the second coordinate.
+
+\emph{Present species.} By \cite[Theorem 3]{one}, for each $\varepsilon''$ it is e.l.\ that $\operatorname{emp}(r_i,z_*\xs_i)$ is $\varepsilon''$-close to the law of $(\rho,\mathsf Y_+)$ and $|A|/S$ to $\Pb(\mathsf Y>0)$. For $a_1\in(0,1]$ let $\omega_1(s)=\min(s/a_1,1)$. The density of $\mathsf Y$ is bounded, so at most $C(a_1+\varepsilon''/a_1)S$ species have $0<z_*\xs_i<a_1$. Hence $S^{-1}\sum_{i\in A}h(r_i,z_*\xs_i)$ differs by at most $C_h(a_1+\varepsilon''/a_1)$ from $S^{-1}\sum_i(h\omega_1)(r_i,z_*\xs_i)$, and this in turn from $\E[h(\rho,\mathsf Y);\mathsf Y>0]$. Choose $a_1$ and then $\varepsilon''$. For the square of the second coordinate the sum over $A$ is the second moment of $\operatorname{emp}(z_*\xs_i)$, which is close to $\E\mathsf Y_+^2$. In the same way $S^{-1}\sum_{i\notin A}H(r_i)$ is close to $\E[H(\rho);\mathsf Y\le0]$ for Lipschitz functions $H$ on $[0,R_0]$.
+
+\emph{Absent species.} By \eqref{eq:KR}, given a solution $x$ with support $A$, the numbers $\mathsf Y_i=-w_i$, $i\notin A$, are, for every $\gamma$, independent with the law of $r_i+\sqrt{v_S}\,\mathsf n$ given that this is at most 0. The function $H_v(s)=\E[h(s,s+\sqrt v\,\mathsf n)\mid s+\sqrt v\,\mathsf n\le0]$ is Lipschitz in $s\in[0,R_0]$ and in $v$ near $v_*$, and the conditioned variables have uniformly Gaussian tails. By the inequalities of Hoeffding and Bernstein, $S^{-1}\sum_{i\notin A}(h(r_i,\mathsf Y_i)-H_{v_S}(r_i))$ is small except with conditional probability $Ce^{-c''S}$. The sum of the $H_{v_S}(r_i)/S$ is close to $\E[H_{v_*}(\rho);\mathsf Y\le0]=\E[h(\rho,\mathsf Y);\mathsf Y\le0]$. The passage from conditional probabilities to the solution $\xs$ is that in the proof of Lemma \ref{lem:transfer}(a).
+\end{proof}
+
+For a pair $(x,w)$ we put $v_S=K^2|x|^2/S$ and $\hat g=(z_*x-w-r)/\sqrt{v_S}$. Let $\cN(\varepsilon')$ be the set of pairs $(x,w)$ that satisfy (N1), with a radius $\varrho\le\varepsilon'$, and for which the two bounds of Lemma \ref{lem:ustar} hold with $\varepsilon'$. By Lemmas \ref{lem:ustar} and \ref{lem:transfer}, $(\xs,w)\in\cN(\varepsilon')$, e.l., and Lemma \ref{lem:transfer}(b) holds with ``good'' replaced by ``in $\cN(\varepsilon')$'' if $\varrho$ is small, depending on $c_1$. Indeed, apply Lemma \ref{lem:transfer}(b) to the set of the triples in $\mathsf B$ with $(x,w)\in\cN(\varepsilon')$. For pairs outside $\cN(\varepsilon')$ it is empty. The rates of the probabilities below do not change if $\varrho$ is decreased further.
+
+\subsection{The matrix along adapted vectors}
+
+Let $(x,w)\in\cN(\varepsilon')$, let $g^*=Ge=(x-r-w)/(K|x|)$, which is fixed under $\Pb_{x,w}$, and put
+\[\theta^0=g^*-\frac{\gamma}{\bar\gamma}(e\cdot g^*)e,\qquad\text{so }e\cdot\theta^0=\frac{e\cdot g^*}{\bar\gamma}\ \text{ and }\ g^*=\theta^0+\gamma(\theta^0\cdot e)e .\]
+
+\begin{lemma}\label{lem:theta0}
+For $\varepsilon>0$ we have $|\theta^0-S^{-1/2}\hat g|\le\varepsilon$ if $\varepsilon'$ is small.
+\end{lemma}
+
+\begin{proof}
+As $x-r-w=\sqrt{v_S}\,\hat g-(z_*-1)x$, we have $g^*=S^{-1/2}\hat g-\frac{z_*-1}Ke$. Since $x\cdot w=0$, $e\cdot g^*=(1-a_x)/K$ with $a_x=x\cdot r/|x|^2$, and $a_x$ is close to its cavity value $\E\rho X/\E X^2$. By integration by parts $\E\mathsf Y_+^2=\E\rho\mathsf Y_++v_*\alpha_*$, so this value is $z_*-K^2\alpha_*/z_*$, and by \eqref{eq:zstar} $1-a_x$ is close to $\bar\gamma K^2\alpha_*/z_*$. So $\frac\gamma{\bar\gamma}\,e\cdot g^*$ is close to $\gamma K\alpha_*/z_*=-(z_*-1)/K$, and the two multiples of $e$ in $\theta^0$ cancel up to a small error.
+\end{proof}
+
+\paragraph{Adapted vectors.} Fix $n\in\mathbb N$ and $R>0$. Let $p^1,\dots,p^n$ be random vectors in $\R^S$ with $|p^j|\le R\sqrt S$ such that $p^j$ is a Borel function of $Gp^1,\dots,Gp^{j-1}$ and of the fixed data $x,w,r,x(0)$. Put $\mathsf e^0=e$ and define orthonormal vectors $\mathsf e^1,\dots,\mathsf e^n\perp e$ step by step: $\mathsf e^j$ is the normalized component of $p^j$ orthogonal to $\mathsf e^0,\dots,\mathsf e^{j-1}$. If this component is 0, take instead the normalized component of the first coordinate vector that is not in the span of $\mathsf e^0,\dots,\mathsf e^{j-1}$. So $p^j\in\operatorname{span}(\mathsf e^0,\dots,\mathsf e^j)$. As $Ge$ is fixed, by induction $\mathsf e^j$ is a function of the data and of $G\mathsf e^1,\dots,G\mathsf e^{j-1}$.
+
+\begin{lemma}\label{lem:adaptedcorr}
+Let $S\ge n+3$. On an extension of the probability space there are vectors $\theta^1,\dots,\theta^n$ such that $\sqrt S\theta^1,\dots,\sqrt S\theta^n$ are independent $N(0,I_S)$ vectors and such that for each $\varepsilon>0$, with $\Pb_{x,w}$-probability at least $1-Ce^{-cS}$, for $1\le j\le n$
+\begin{align}
+ &\Bigl|G\mathsf e^j-\theta^j-\gamma\sum_{l=0}^{j-1}(\theta^l\cdot\mathsf e^j)\mathsf e^l\Bigr|\le\varepsilon,\label{eq:Gej}\\
+ &|\theta^j\cdot\mathsf e^l|\le\varepsilon\qquad(0\le l\le j).\label{eq:orth}
+\end{align}
+Here $C,c$ depend also on $n,\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:rep}, under $\Pb_{x,w}$ $G=g^*e\T+e\hat d\T+H$ with $H=P\Gz P$ and $\hat d=\gamma Pg^*+((1-\gamma^2)/S)^{1/2}P\zeta$. Let $\mathcal F_j$ be generated by $G\mathsf e^1,\dots,G\mathsf e^j$. As $G\mathsf e^l=(\hat d\cdot\mathsf e^l)e+H\mathsf e^l$ and $H\mathsf e^l\perp e$, it is generated by $H\mathsf e^l$ and $\zeta\cdot\mathsf e^l$, $l\le j$. Let $P_j$ be the projector on the complement of $\operatorname{span}(\mathsf e^0,\dots,\mathsf e^j)$.
+
+\emph{Claim.} Given $\mathcal F_j$: (i) $P_jHP_j$ has the law of $P_jH'P_j$ with a fresh elliptic matrix $H'$; (ii) $P_jH\T\mathsf e^l=\gamma P_jH\mathsf e^l+((1-\gamma^2)/S)^{1/2}P_j\mathsf n^l$ for $1\le l\le j$, with $N(0,I)$ vectors $\mathsf n^l$; (iii) $P_j\zeta$ has the law of $P_j\zeta'$ with a fresh $N(0,I)$ vector $\zeta'$; and the matrix in (i), the $P_j\mathsf n^l$ and $P_j\zeta$ are independent.
+
+For $j=0$ this is clear. For the step from $j$ to $j+1$ write $\mathsf e=\mathsf e^{j+1}$. It is fixed given $\mathcal F_j$ and lies in the range of $P_j$. The law of an elliptic matrix is invariant under orthogonal conjugation. So in an orthonormal basis of the range of $P_j$ that starts with $\mathsf e$ the pairs of transposed entries of $P_jHP_j$ are independent, and $P_{j+1}H\T\mathsf e=\gamma P_{j+1}H\mathsf e+((1-\gamma^2)/S)^{1/2}P_{j+1}\mathsf n^{j+1}$ with $\mathsf n^{j+1}$ independent of $P_jH\mathsf e$ and of $P_{j+1}HP_{j+1}$. The new information $G\mathsf e$ is a function of $P_jH\mathsf e$, of the numbers $\mathsf e^l\cdot H\mathsf e=(P_jH\T\mathsf e^l)\cdot\mathsf e$, hence of the $\mathsf n^l\cdot\mathsf e$, and of $\zeta\cdot\mathsf e$. These are independent of $P_{j+1}HP_{j+1}$, of $P_{j+1}\mathsf n^l$, $l\le j+1$, and of $P_{j+1}\zeta$, and the joint law of the latter does not change. This proves the claim.
+
+\emph{The vectors $\theta^j$.} Given $\mathcal F_j$, $P_jH\mathsf e$ is a centred Gaussian vector with covariance $(P_j+\gamma\mathsf e\mathsf e\T)/S$. With a fresh $N(0,I)$ vector $\mathsf m^{j+1}$ put
+\[\theta^{j+1}=P_jH\mathsf e-\bigl(1-\bar\gamma^{-1/2}\bigr)(\mathsf e\cdot H\mathsf e)\mathsf e+S^{-1/2}(I-P_j)\mathsf m^{j+1}.\]
+Given $\mathcal F_j$ and $\mathsf m^1,\dots,\mathsf m^j$, the vector $\sqrt S\theta^{j+1}$ is $N(0,I)$, and $\theta^1,\dots,\theta^j$ are functions of these variables. This gives the independence, and \eqref{eq:orth} since $\theta^{j+1}\cdot\mathsf e^l\sim N(0,1/S)$ for $l\le j+1$.
+
+\emph{Proof of \eqref{eq:Gej}.} All bounds are e.l., and $C_n$ depends on $n$. The range of $I-P_j$ has dimension $j+1$, so $|\theta^{j+1}-P_jH\mathsf e|\le\varepsilon$. For $1\le l\le j$, (ii) gives $|\mathsf e^l\cdot H\mathsf e-\gamma H\mathsf e^l\cdot\mathsf e|\le\varepsilon$. Moreover $e\cdot G\mathsf e=\hat d\cdot\mathsf e$ is within $\varepsilon$ of $\gamma g^*\cdot\mathsf e=\gamma\theta^0\cdot\mathsf e$. So up to an error $C_n\varepsilon$
+\[G\mathsf e=\theta^{j+1}+\gamma(\theta^0\cdot\mathsf e)e+\gamma\sum_{l=1}^j(H\mathsf e^l\cdot\mathsf e)\mathsf e^l .\]
+By induction $H\mathsf e^l=PG\mathsf e^l$ is $\theta^l$ plus a combination of $\mathsf e^0,\dots,\mathsf e^{l-1}$, up to $C_n\varepsilon$, so $|H\mathsf e^l\cdot\mathsf e-\theta^l\cdot\mathsf e|\le C_n\varepsilon$. Start with a smaller $\varepsilon$.
+\end{proof}
+
+\begin{lemma}\label{lem:memory}
+Fix $n,R,\varepsilon$, and let $\varepsilon'$ be small. With $\Pb_{x,w}$-probability at least $1-Ce^{-cS}$ there is for each $j\le n$ and $y=p^j-x$ a vector $\zeta_y$ with
+\begin{gather}
+ |y\cdot Gy-(1+\gamma)\,y\cdot\zeta_y|\le\varepsilon S,\label{eq:ygy}\\
+ W_2\bigl(\operatorname{emp}(r_i,\hat g_i,(\zeta_y)_i),\ \nu_S\otimes N(0,\Sigma)\bigr)\le\varepsilon,\quad\Sigma_{11}=1,\ \Sigma_{12}=\frac{e\cdot y}{\sqrt S},\ \Sigma_{22}=\frac{|y|^2}S .\label{eq:zetalaw}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $y=\sum_{l=0}^jc_l\mathsf e^l$, so $\sum_lc_l^2=|y|^2\le CS$, and put $\zeta_y=\sum_lc_l\theta^l$. By \eqref{eq:Gej} and $Ge=\theta^0+\gamma(\theta^0\cdot e)e$, up to an error of norm $C_n\varepsilon\sqrt S$,
+\[Gy=\zeta_y+\gamma\Bigl[c_0(\theta^0\cdot e)e+\sum_{i\ge1}c_i\sum_{l<i}(\theta^l\cdot\mathsf e^i)\mathsf e^l\Bigr].\]
+So up to $C_n\varepsilon S$ we have $y\cdot Gy=y\cdot\zeta_y+\gamma\mathsf s$ with $\mathsf s=c_0^2\,\theta^0\cdot e+\sum_{l<i}c_ic_l\,\theta^l\cdot\mathsf e^i$. On the other hand $y\cdot\zeta_y=\sum_{i,l}c_ic_l\,\theta^l\cdot\mathsf e^i$, and by \eqref{eq:orth} the terms with $l\ge i$, $l\ge1$, are at most $C_n\varepsilon S$ in total. So $y\cdot\zeta_y=\mathsf s$ up to $C_n\varepsilon S$, and \eqref{eq:ygy} follows after a change of $\varepsilon$.
+
+By Lemma \ref{lem:emp}(b) the empirical law of $(r_i,\hat g_i,\sqrt S\theta^1_i,\dots,\sqrt S\theta^n_i)$ is e.l.\ close to $\nu_S\otimes N(0,I_{n+1})$. By Lemma \ref{lem:theta0} $\zeta_y$ is close to $S^{-1/2}(c_0\hat g+\sum_{l\ge1}c_l\sqrt S\theta^l)$, which is one linear map for all $i$, with bounded coefficients $c_l/\sqrt S$, and $\sum_lc_l^2/S=|y|^2/S$. It maps $\nu_S\otimes N(0,I_{n+1})$ to $\nu_S\otimes N(0,\Sigma)$ in the coordinates $(r_i,\hat g_i,(\zeta_y)_i)$. This gives \eqref{eq:zetalaw}. The coefficients are random; no limit of $\Sigma$ is needed.
+\end{proof}
+
+In other words, in the orthonormal system of the $\mathsf e^l$ the matrix $G$ acts like $\mathsf L+\gamma\mathsf L\T$ with a matrix $\mathsf L$ that is essentially triangular, and $y\cdot(\mathsf L+\gamma\mathsf L\T)y=(1+\gamma)\,y\cdot\mathsf Ly$.
+
+\subsection{The energy inequality for a capped system}
+
+For $M\ge1$ let $x^M$ solve
+\begin{equation}\label{eq:cap}
+ \dot x_i=x_i\bigl(r_i-x_i+K\min((Gx)_i,M)\bigr),\qquad x^M(0)=x(0).
+\end{equation}
+Then $0<x_i^M\le R_M:=b+1+R_0+KM$. In logarithmic coordinates the right side is Lipschitz on this set, so $x^M$ is global.
+
+Let $y=x^M-\xs$ and $E_M=S^{-1/2}|(Gx^M-M)_+|$, with the positive part taken in each coordinate.
+
+\paragraph{The grid scheme.} Let $\vartheta>0$, $T/\vartheta\in\mathbb N$ and $t_m=m\vartheta$. Let $\hat x$ solve the capped system with the input $G\hat x$ frozen at the last grid time, so on $[t_m,t_{m+1}]$ each $\hat x_i$ follows a logistic equation with the constant rate $r_i+K\min((G\hat x(t_m))_i,M)$. Then $0<\hat x_i\le R_M$, and $\hat x(t_{m+1})$ is a function of $\hat x(t_m)$ and $G\hat x(t_m)$. So the vectors $\hat x(t_m)$, $0\le m\le T/\vartheta$, are adapted. Let $\|G\|\le3$, which is e.l.: with $p_\gamma=\frac12(\sqrt{1+\gamma}+\sqrt{1-\gamma})$, $q_\gamma=\frac12(\sqrt{1+\gamma}-\sqrt{1-\gamma})$ and a matrix $\Gamma$ with independent $N(0,1/S)$ entries we can write
+\begin{equation}\label{eq:pq}
+ G=p_\gamma\Gamma+q_\gamma\Gamma\T,\qquad|p_\gamma|+|q_\gamma|\le\sqrt2,
+\end{equation}
+and $\|\Gamma\|\le2.1$, e.l. As $|\min(s,M)|\le|s|$, the speeds of $\hat x$ and $x^M$ are at most $C_M\sqrt S$. For $\Delta=\log x^M-\log\hat x$ we have $|x^M-\hat x|\le R_M|\Delta|$ and $|\Delta|^{\cdot}\le(1+3K)R_M|\Delta|+3KC_M\vartheta\sqrt S$. So
+\begin{equation}\label{eq:grid}
+ |x^M(t)-\hat x(t_m)|\le C_{M,T}\vartheta\sqrt S\qquad(t\in[t_m,t_{m+1}],\ t\le T).
+\end{equation}
+
+\begin{lemma}\label{lem:J}
+For real $U,U'$ let $\mathsf Q(U',U)=(U'_+)^2+(U_+)^2-2U'U_+$.
+\begin{enumerate}
+\item[(a)] $(s-U_+)(U'-s)\le-\frac12(s-U_+)^2+\frac12\mathsf Q(U',U)$ for $s\ge0$.
+\item[(b)] Let $(g_1,g_1')$ be centred Gaussian and independent of $\rho$, with variances $v>0$ and $v'\ge0$. Then $\E\,\mathsf Q(\rho+g_1',\rho+g_1)\le\phi_\nu(v)\,\E(g_1-g_1')^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\frac12(s-U_+)^2+\frac12\mathsf Q-(s-U_+)(U'-U_+)=\frac12(s^2+U'^2_+-2sU')\ge\frac12(s-U'_+)^2\ge0$, and $(s-U_+)(U'-s)=(s-U_+)(U'-U_+)-(s-U_+)^2$.
+
+(b) Let $U=\rho+g_1$, $U'=\rho+g_1'$, $q_1=\E g_1g_1'$. Given $\rho$, integration by parts gives $\E U'U_+=\rho\,\E U_++q_1\Phi(\rho/\sqrt v)$ and $\E U_+^2=\rho\,\E U_++v\Phi(\rho/\sqrt v)$. So $\E\,\mathsf Q=F_\nu(v')-F_\nu(v)+2\phi_\nu(v)(v-q_1)$. For fixed $\rho\ge0$ the derivative of $v\mapsto\E(\rho+\sqrt v\,\mathsf n)_+^2$ is $\Phi(\rho/\sqrt v)$, which is nonincreasing in $v$. So $F_\nu$ is concave with $F_\nu'=\phi_\nu$, and $\E\,\mathsf Q\le\phi_\nu(v)(v'-v+2v-2q_1)$.
+\end{proof}
+
+For $z>0$ let $s_z(\mathsf y)=\mathsf y/z$ for $\mathsf y>0$ and $s_z(\mathsf y)=\mathsf y$ for $\mathsf y\le0$. So $\xs_i-w_i=s_{z_*}(\mathsf Y_i)$. Recall $\delta(z)=\frac{1-z}{2(1+z)}$ for $z\le1$ and $\delta(z)=0$ for $z\ge1$.
+
+\begin{lemma}\label{lem:Jz}
+Let $(g_1,h)$ be centred Gaussian and independent of $\rho\sim\nu\in\cK$, with $\operatorname{Var}g_1=v>0$, and let $\mathsf Y=\rho+g_1$, $z>0$. Then $\E\,\mathsf Q(s_z(\mathsf Y)+h,s_z(\mathsf Y))\le(\phi_\nu(v)+\delta(z))\,\E h^2$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:J}(b) $\E\,\mathsf Q(\mathsf Y+h,\mathsf Y)\le\phi_\nu(v)\E h^2$. For $\mathsf Y\le0$ the two integrands agree. For $s>0$ we have $\mathsf Q(s+h,s)=h^2-(s+h)_-^2$. So for $\mathsf Y>0$ the difference of the integrands is
+\[\mathsf Q(\mathsf Y/z+h,\mathsf Y/z)-\mathsf Q(\mathsf Y+h,\mathsf Y)=(\mathsf Y+h)_-^2-(\mathsf Y/z+h)_-^2 .\]
+It is at most 0 for $z\ge1$. Let $z<1$. The difference is 0 if $h\ge-\mathsf Y$. If $h<-\mathsf Y$, put $\mathsf t=\mathsf Y/|h|\in(0,1)$. The difference is $h^2[(1-\mathsf t)^2-(1-\mathsf t/z)_+^2]$. For $\mathsf t\le z$ the bracket is $\mathsf t(\frac1z-1)(2-\mathsf t(1+\frac1z))$, with maximum $\frac{1-z}{1+z}$ at $\mathsf t=\frac z{1+z}$. For $\mathsf t\ge z$ it is at most $(1-z)^2\le\frac{1-z}{1+z}$. So the difference is at most $2\delta(z)h^21\{h<0\}$, and $\E h^21\{h<0\}=\frac12\E h^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:decay}
+Let $\kappa=\frac14\min_{\nu\in\cK}\bigl(1-(1+\gamma)^2K^2(\alpha_*+\delta(z_*))\bigr)>0$. For fixed $M,T$ and $\varepsilon\in(0,1]$ it is e.l.\ that for all $t\le T$, with $C$ independent of $M,T,\varepsilon$,
+\begin{equation}\label{eq:decay}
+ \frac1S\frac{\mathrm d}{\mathrm dt}V^0(x^M)\le-\kappa\frac{|y|^2}S+CE_M+\varepsilon,\qquad\frac1S\frac{\mathrm d}{\mathrm dt}V^0(x^M)\le-\frac\kappa2\,\frac{|y|^2}S+C .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $p\in[0,\infty)^S$ let $\mathsf H(p)=(p-\xs)\cdot\bigl(-(p-\xs)-w+KG(p-\xs)\bigr)$. By \eqref{eq:log} and $-y_i\le\xs_i$,
+\[\frac{\mathrm d}{\mathrm dt}V^0(x^M)\le\mathsf H(x^M)+K\sum_i\xs_i\bigl((Gx^M)_i-M\bigr)_+,\]
+and the last sum is at most $CE_MS$. It remains to bound $\mathsf H$.
+
+The constants are chosen in this order: $\vartheta$, depending on $M,T,\varepsilon$; then $n=T/\vartheta+1$ and $R=R_M$ for the grid vectors; then the error in Lemma \ref{lem:memory}; then $\varepsilon'$, which fixes the rate $c_1$; and last $\varrho$.
+
+\emph{Under $\Pb_{x,w}$.} Form $\mathsf H$ with $(x,w)\in\cN(\varepsilon')$ in place of $(\xs,w)$, let $p$ be one of the grid vectors, $y=p-x$ and $h=(1+\gamma)K\zeta_y$. By \eqref{eq:ygy}, up to $C\varepsilon S$,
+\[\mathsf H(p)=\sum_iy_i(-y_i-w_i+h_i)=\sum_i(p_i-x_i)(U'_i-p_i),\qquad U_i=x_i-w_i,\quad U'_i=U_i+h_i .\]
+As $x_i=(U_i)_+$ and $p_i\ge0$, Lemma \ref{lem:J}(a) gives $\mathsf H(p)\le-\frac12|y|^2+\frac12\sum_i\mathsf Q(U'_i,U_i)+C\varepsilon S$. This inequality holds for each species separately, so the joint law of $\zeta_y$ and $p$ is not needed. Here $U_i=s_{z_*}(r_i+\sqrt{v_S}\,\hat g_i)$. So $S^{-1}\sum_i\mathsf Q(U'_i,U_i)$ is by \eqref{eq:zetalaw} close to its value for the Gaussian law, since $\mathsf Q$ grows quadratically and is locally Lipschitz with a linearly growing constant, where $\E h^2=(1+\gamma)^2K^2|y|^2/S$. By Lemma \ref{lem:Jz}
+\[\frac{\mathsf H(p)}S\le-\frac12\Bigl(1-(1+\gamma)^2K^2\bigl(\phi_{\nu_S}(v_S)+\delta(z_*)\bigr)\Bigr)\frac{|y|^2}S+\varepsilon ,\]
+and $\phi_{\nu_S}(v_S)$ is close to $\alpha_*$. So for small $\varepsilon'$ the right side is at most $-\frac32\kappa|y|^2/S+\varepsilon$, with $\Pb_{x,w}$-probability at least $1-C_1e^{-c_1S}$.
+
+\emph{Transfer.} The event that $\|G\|\le3$ and this inequality fails for some grid vector is a Borel set of triples $(G,x,w)$. The auxiliary variables of Lemma \ref{lem:adaptedcorr} do not occur in it. By Lemma \ref{lem:transfer}(b) the inequality holds e.l.\ for $(\xs,w)$. As $\|G\|\le3$ is e.l.\ and $\mathsf h$ and $|\cdot-\xs|^2$ are Lipschitz with constant $C_M\sqrt S$ on the relevant set, \eqref{eq:grid} with a small $\vartheta$ extends it to all $t\le T$. This is the first bound in \eqref{eq:decay}. For the second, $E_M\le3|x^M|/\sqrt S\le3|y|/\sqrt S+C$.
+\end{proof}
+
+\subsection{The tail bound}
+
+\begin{lemma}\label{lem:tail}
+For all $T\ge1$ and $\lambda\ge1$ there is $C(T,\lambda)$, independent of $M$, such that for each fixed $M\ge1$ it is e.l.\ that $\sup_{t\le T}E_M(t)^2\le C(T,\lambda)e^{-\lambda M}$.
+\end{lemma}
+
+The proof takes the rest of this subsection. We remove species $i$. Then $(Gx)_i$ is a Gaussian term plus a memory term $\gamma K\int R(t,s)x_i(s)\dd s$, where $R$ is the mean linear response of the community. We bound $R$ independently of $M$ through a closed inequality for $R$ itself. Two observations make this work. The response of a single species is damped at the rate $x_i$, and the memory force on it carries the same factor $x_i$, so it is bounded for every path, however large $x_i$ is. And $x_i(t)$ enters $R$ only through its mean over the species, which the energy inequality controls. The condition \eqref{eq:H} is used only through Lemma \ref{lem:decay}.
+
+\paragraph{The smoothed system.} Fix $T,M\ge1$ and $\varpi\in(0,1]$. Let $\chi$ be the convolution of $\min(\cdot,M)$ with a smooth even probability density supported in $[-\varpi,\varpi]$. Then $0\le\chi'\le1$, $|\chi''|\le C/\varpi$, $|\chi-\min(\cdot,M)|\le\varpi$, and $\chi\le\min(\cdot,M)$ because $\min(\cdot,M)$ is concave. Let $x$ solve
+\begin{equation}\label{eq:smooth}
+ \dot x_i=x_i\bigl(r_i-x_i+K\chi((Gx)_i)\bigr)
+\end{equation}
+with the given start. Then $0<x_i\le R_M$. Put $g_i=(Gx)_i$ and $\chi'_i(t)=\chi'(g_i(t))$.
+
+We write $C_M$ for constants that may depend on $M,T,\varpi$, and $C_T$ for constants that may depend on $T$, but not on $M,\varpi$; both may depend on the fixed parameters. The symbol $o(1)$ is a quantity that tends to 0 as $S\to\infty$ for fixed $T,M,\varpi$, uniformly in $r,x(0)$, in $i$ and in times up to $T$. Let $\mathcal G=\{\|G\|\le3\}$. It is e.l.\ by \eqref{eq:pq}. We write $\E[Z;\mathcal G]=\E[Z1_{\mathcal G}]$. On $\mathcal G$ we have $|x|\le R_M\sqrt S$ and $|\dot x|\le C_M\sqrt S$.
+
+\begin{lemma}\label{lem:apriori}
+There are $\bar D\ge1$ of the type $C_T$ and $\varpi_0(M,T)>0$ such that for $\varpi\le\varpi_0$ and $S\ge S_0(M,T,\varpi)$
+\begin{equation}\label{eq:apriori}
+ \sup_{t\le T}\E\Bigl[\frac1S\sum_ix_i(t);\mathcal G\Bigr]\le \bar D,\qquad\int_0^T\E\Bigl[\frac{|x(t)|^2}S;\mathcal G\Bigr]\dd t\le \bar D .
+\end{equation}
+Also $|x-x^M|\le C'\varpi\sqrt S$ on $\mathcal G$ for $t\le T$, where $C'$ depends on $M,T$ but not on $\varpi$.
+\end{lemma}
+
+\begin{proof}
+For $\Delta=\log x-\log x^M$ we have $|\Delta|^{\cdot}\le(1+3K)R_M|\Delta|+K\varpi\sqrt S$ and $|x-x^M|\le R_M|\Delta|$. This gives the last claim. E.l.\ $V^0(x(0))\le CS$, since its terms are at most $b+\xs_i(\xs_i+|\log a|+|\log b|)$. By the second bound in \eqref{eq:decay}, e.l.\ $S^{-1}V^0(x^M(t))+\frac\kappa2S^{-1}\int_0^t|x^M-\xs|^2\le C(1+T)$ for $t\le T$. Each term of $V^0$ is at least $\frac12x^M_i-\xs_i\log2$, and $|\xs|^2\le CS$, e.l. So e.l.\ $S^{-1}\sum_ix^M_i$ and $S^{-1}\int_0^T|x^M|^2$ are at most $C(1+T)$. Choose $\varpi_0$ with $C'\varpi_0\le1$. The exceptional event contributes at most $C_Me^{-cS}=o(1)$.
+\end{proof}
+
+From now on $\varpi\le\varpi_0(M,T)$.
+
+\paragraph{Response and removal.} For a vector $p$ let $D_p$ be the diagonal matrix with diagonal $p$. Let $U(t,s)$, $s\le t$, be the propagator of $L(t)=-D_{x(t)}+KD_{\chi'(t)}GD_{x(t)}$, that is, $\partial_tU=L(t)U$ and $U(s,s)=I$. It is the linearization of \eqref{eq:smooth} in the variables $\log x_i$. Put
+\[Q(t,s)=D_{x(t)}U(t,s)D_{\chi'(s)},\qquad R(t,s)=S^{-1}\tr Q(t,s),\qquad\bar R(t,s)=\E[R(t,s);\mathcal G].\]
+Let $G^{(i)}$ be $G$ without row and column $i$, let $x^{(i)}$ solve \eqref{eq:smooth} on $[S]\setminus\{i\}$ with $G^{(i)}$ and the same rates and starts, and let $\chi'^{(i)},L^{(i)},U^{(i)},Q^{(i)}$ and $R^{(i)}=S^{-1}\tr Q^{(i)}$ be the corresponding objects. Let $\mathsf r=(G_{ij})_{j\ne i}$ and $\mathsf c=(G_{ji})_{j\ne i}$ be row and column $i$. The pair $(\mathsf r,\mathsf c)$ is independent of $G^{(i)}$, and the pairs $(\mathsf r_j,\mathsf c_j)$ are independent with variances $1/S$ and covariance $\gamma/S$. On $\mathcal G$ all of $\|G^{(i)}\|,|\mathsf r|,|\mathsf c|$ are at most 3, and $\|L\|,\|U\|\le C_M$.
+
+\begin{lemma}\label{lem:bilinear}
+Let $p(t)\in[0,R_M]^{S-1}$ and $m(t)\in[0,1]^{S-1}$ be continuous in $t$. They may depend on all of $G$. Suppose that
+\begin{equation}\label{eq:pm}
+ |p(t)-x^{(i)}(t)|+|m(t)-\chi'^{(i)}(t)|\le C_M\quad\text{on }\mathcal G,\ t\le T,
+\end{equation}
+and let $\hat U$ be the propagator of $-D_p+KD_mG^{(i)}D_p$. Then
+\[\sup_{s\le t\le T}\bigl|\mathsf r\T D_{p(t)}\hat U(t,s)D_{m(s)}\mathsf c-\gamma R^{(i)}(t,s)\bigr|1_{\mathcal G}\]
+is at most $C_M$ and tends to 0 in $L^2$, at a rate that depends only on $C_M$ and the constant in \eqref{eq:pm}.
+\end{lemma}
+
+\begin{proof}
+The first bound is clear. We have $\E\max_j(\mathsf r_j^2+\mathsf c_j^2)\le C\log S/S$. Let $\mathsf w^1(u,s)=U^{(i)}(u,s)D_{\chi'^{(i)}(s)}\mathsf c$ and $\mathsf w^2=G^{(i)}D_{x^{(i)}(u)}\mathsf w^1$. Given $G^{(i)}$ with $\|G^{(i)}\|\le3$, for fixed $(u,s)$ their coordinates are centred Gaussian with variance at most $C_M/S$, and they are Lipschitz in $(u,s)$ with constant $C_M\sqrt S|\mathsf c|$. A mesh of width $S^{-2}$ gives $\E\sup_{u,s}(|\mathsf w^1|_\infty^2+|\mathsf w^2|_\infty^2)\le C_M\log S/S$, where $|\cdot|_\infty$ is the maximum norm.
+
+\emph{Replacement of $p$ and $m$.} Let $\mathsf p=p-x^{(i)}$ and $\mathsf m=m-\chi'^{(i)}$. We have $|D_{\mathsf p(t)}\mathsf r|\le C_M|\mathsf r|_\infty$ and $|D_{\mathsf m(s)}\mathsf c|\le C_M|\mathsf c|_\infty$. So we may replace the outer factors $D_{p(t)}$ and $D_{m(s)}$ by $D_{x^{(i)}(t)}$ and $D_{\chi'^{(i)}(s)}$. Next $\hat U-U^{(i)}=\int_s^t\hat U(t,u)\Delta L(u)U^{(i)}(u,s)\dd u$ with
+\[\Delta L=-D_{\mathsf p}+KD_mG^{(i)}D_{\mathsf p}+KD_{\mathsf m}G^{(i)}D_{x^{(i)}},\]
+so $|\Delta L\,U^{(i)}D_{\chi'^{(i)}(s)}\mathsf c|\le C_M(|\mathsf w^1|_\infty+|\mathsf w^2|_\infty)$. The total error tends to 0 in $L^2$.
+
+\emph{The quadratic form.} Given $G^{(i)}$, $\mathsf r\T Q^{(i)}\mathsf c$ has mean $\gamma S^{-1}\tr Q^{(i)}=\gamma R^{(i)}$. It is a quadratic form in independent standard Gaussian variables with a matrix of norm at most $C_M/S$. By the Hanson-Wright inequality \cite{vershynin} it deviates from its mean by more than $\epsilon$ with probability at most $2\exp(-c_M\min(\epsilon,\epsilon^2)S)$. Both sides are Lipschitz in $(t,s)$ with constant $C_M\sqrt S(1+|\mathsf r||\mathsf c|)$. A mesh of width $S^{-2}$ gives the uniform statement in probability, and boundedness gives it in $L^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:concR}
+$\sup_{s\le t\le T}\bigl(|R-\bar R|+|R^{(i)}-\bar R|\bigr)(t,s)\,1_{\mathcal G}\to0$ in $L^2$, uniformly in $i$. Moreover, on $\mathcal G$ for $t\le T$
+\begin{equation}\label{eq:remove}
+ \Bigl(\sum_{j\ne i}|x_j-x_j^{(i)}|^2\Bigr)^{1/2}+\Bigl(\sum_{j\ne i}|\chi'_j-\chi'^{(i)}_j|^2\Bigr)^{1/2}\le C_M .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $G_1,G_2\in\mathcal G$, with solutions $x_1,x_2$. Let $\Theta$ be the supremum over $t\le T$ of $|x_1-x_2|$ plus the norm of the difference of the vectors $\chi'$. Then
+\begin{equation}\label{eq:nuclear}
+ |R_{G_1}-R_{G_2}|\le C_M\bigl(S^{-1/2}\Theta+S^{-1}\|G_1-G_2\|_*\bigr)
+\end{equation}
+with the nuclear norm $\|\cdot\|_*$. For $U_{G_1}-U_{G_2}=\int U_{G_1}(L_{G_1}-L_{G_2})U_{G_2}$, and $L_{G_1}-L_{G_2}$ is a sum of terms $K_1D_vK_2$, where $v$ is one of the two differences, and $K_1(G_1-G_2)K_2$, with $\|K_1\|\|K_2\|\le C_M$. We have $|\tr(K_1D_vK_2)|\le C_M\sum_j|v_j|\le C_M\sqrt S|v|$. The outer factors are treated in the same way.
+
+\emph{Concentration.} By Gronwall's lemma $\Theta\le C_M\sqrt S\|G_1-G_2\|_F$, and $\|\cdot\|_*\le\sqrt S\|\cdot\|_F$ with the Frobenius norm. So $R(t,s)$ is Lipschitz on $\mathcal G$ with constant $C_M$ in the Frobenius norm. Let $\tilde R$ be a bounded extension to all matrices with the same constant. Then $|\E\tilde R-\bar R|\le C_M\Pb(\mathcal G^c)=o(1)$. As $G$ is a linear image of a standard Gaussian vector under a map of norm at most $C/\sqrt S$, Gaussian concentration gives $\Pb(|\tilde R-\E\tilde R|>\epsilon)\le2e^{-c_M\epsilon^2S}$. All functions are Lipschitz in $(t,s)$ with constant $C_M\sqrt S$, so a mesh gives the uniform statement.
+
+\emph{Removal.} Let $G_2$ be $G_1=G$ with row and column $i$ replaced by 0. Its solution is $x^{(i)}$ on $[S]\setminus\{i\}$, and $|R_{G_2}-R^{(i)}|\le C_M/S$. The matrix $G_1-G_2$ has rank at most 2, so its nuclear norm is at most 12. For $j\ne i$ the difference of the inputs is $(G^{(i)}(x-x^{(i)}))_j+\mathsf c_jx_i$ with $|\mathsf cx_i|\le3R_M$. Gronwall's lemma gives \eqref{eq:remove}. The coordinates $i$ of the two differences are at most $R_M+1$. So $\Theta\le C_M$, and $|R-R^{(i)}|\le C_MS^{-1/2}$ on $\mathcal G$ by \eqref{eq:nuclear}.
+\end{proof}
+
+\paragraph{One species.} Let $N_i(t)=\sum_{j\ne i}G_{ij}x_j^{(i)}(t)$. Given $G^{(i)}$, $N_i$ is a centred Gaussian process with variance $\sigma_i(t)^2=|x^{(i)}(t)|^2/S$. For fixed $s$ let $\eta_i(t)=U_{ii}(t,s)$.
+
+\begin{lemma}\label{lem:onespecies}
+There are random variables $\epsilon_i\in[0,C_M]$ on $\mathcal G$ with $\max_i\E[\epsilon_i^2;\mathcal G]\to0$ such that on $\mathcal G$, for all $s\le t\le T$ and with functions $|e_i|,|e'_i|\le\epsilon_i$,
+\begin{align}
+ g_i(t)&=N_i(t)+G_{ii}x_i(t)+K\int_0^t\bigl(\gamma\bar R(t,u)+e_i(t,u)\bigr)x_i(u)\dd u,\label{eq:memory}\\
+ \partial_t\eta_i&=-x_i\eta_i+K\chi'_iG_{ii}x_i\eta_i+K^2\chi'_i\int_s^t\bigl(\gamma\bar R(t,u)+e'_i(t,u)\bigr)x_i(u)\eta_i(u)\dd u .\label{eq:etai}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $j\ne i$ let $\delta_j=\log x_j-\log x_j^{(i)}$, $p_j=\int_0^1x_j^{(i)}e^{\theta\delta_j}\dd\theta$ and $m_j=\int_0^1\chi'\bigl((1-\theta)(G^{(i)}x^{(i)})_j+\theta g_j\bigr)\dd\theta$. So $x_j-x_j^{(i)}=p_j\delta_j$, and the difference of the capped inputs is $m_j[(G^{(i)}D_p\delta)_j+\mathsf c_jx_i]$. Hence
+\[\dot\delta=(-D_p+KD_mG^{(i)}D_p)\delta+KD_m\mathsf c\,x_i,\qquad D_{p(t)}\delta(t)=K\int_0^tD_{p(t)}\hat U(t,u)D_{m(u)}\mathsf c\,x_i(u)\dd u .\]
+As $p_j$ lies between $x_j^{(i)}$ and $x_j$, and $|m_j-\chi'^{(i)}_j|\le(C/\varpi)|g_j-(G^{(i)}x^{(i)})_j|$, \eqref{eq:pm} follows as \eqref{eq:remove}. Since $g_i=N_i+G_{ii}x_i+\mathsf r\T D_p\delta$, Lemmas \ref{lem:bilinear} and \ref{lem:concR} give \eqref{eq:memory}.
+
+For \eqref{eq:etai}, column $i$ of $U(\cdot,s)$ has the entries $\eta_i$ and $\eta_j$, $j\ne i$, with $\eta_j(s)=0$. The vector $(\eta_j)_{j\ne i}$ solves the linear equation above with $p=(x_j)$, $m=(\chi'_j)$ and the source $KD_m\mathsf c\,x_i\eta_i$, and $\partial_t\eta_i=-x_i\eta_i+K\chi'_i(G_{ii}x_i\eta_i+\mathsf r\T D_p(\eta_j)_j)$. Now \eqref{eq:pm} is \eqref{eq:remove}. The supremum over $s$ in Lemma \ref{lem:bilinear} makes $\epsilon_i$ independent of $s$.
+\end{proof}
+
+\begin{lemma}\label{lem:response}
+There is $\hat C$, depending on $K,T,\bar D$ only, such that $|\bar R(t,s)|\le\hat C$ for all $0\le s\le t\le T$ and $S\ge S_0(M,T,\varpi)$.
+\end{lemma}
+
+\begin{proof}
+Call $i$ \emph{regular} on $\mathcal G$ if $\epsilon_i\le\frac12$ and $K|G_{ii}|\le\frac12$. The probability that $\mathcal G$ holds and $i$ is not regular is $o(1)$. By \eqref{eq:etai}, for regular $i$ and almost all $t$
+\begin{equation}\label{eq:etabound}
+ |\eta_i|^{\cdot}\le-\tfrac12x_i|\eta_i|+K^2\int_s^t\bigl(|\bar R(t,u)|+\tfrac12\bigr)x_i|\eta_i|(u)\dd u,\qquad|\eta_i(s)|=1 .
+\end{equation}
+Let $\tau=T/n$ with $64K^2\tau \bar D\le1$, where $n$ depends on $K,T,\bar D$. For $d\ge1$ let $\Pi_d$ be the supremum of $|\bar R(t,s)|$ over $t-s\le d\tau$, which is finite for each $S$, and $\tilde\Pi_d=\Pi_d+\frac12$.
+
+\emph{One species.} Given $s$, let $I_j=[s+j\tau,s+(j+1)\tau]\cap[0,T]$, let $\mu_j$ be the supremum of $|\eta_i|$ on $I_0\cup\dots\cup I_j$, $\mu_{-1}=1$, and $A_j=\int_{I_j}x_i|\eta_i|$. We integrate \eqref{eq:etabound} from the start of $I_j$ to $t\in I_j$. The left side becomes $|\eta_i(t)|+\frac12\int x_i|\eta_i|$, and for $t\in I_j$, $u\in I_l$ we have $t-u\le(j-l+1)\tau$. So
+\begin{equation}\label{eq:window}
+ \mu_j\le B_j,\qquad A_j\le2B_j,\qquad B_j:=\mu_{j-1}+K^2\tau\sum_{l=0}^j\tilde\Pi_{j-l+1}A_l .
+\end{equation}
+
+\emph{From one species to $\bar R$.} We have $|R(t,s)|\le S^{-1}\sum_ix_i(t)|U_{ii}(t,s)|$. If $|U_{ii}(t,s)|\le\hat\mu_{d-1}$ for all regular $i$ on $\mathcal G$ and all $t-s\le d\tau$, with a deterministic number $\hat\mu_{d-1}$, then by \eqref{eq:apriori}
+\begin{equation}\label{eq:Pd}
+ \Pi_d\le \bar D\hat\mu_{d-1}+\tfrac12\qquad(S\ge S_0).
+\end{equation}
+Here $S_0$ is chosen once, so that $C_M\Pb(\mathcal G,\ i\text{ not regular})\le\frac12$ for all $i$. It serves all $d$.
+
+\emph{The first window.} For $\tau'\in[0,\tau]$ let $\pi(\tau')$ be the supremum of $|\bar R(t,s)|$ over $t-s\le\tau'$. It is continuous and $\pi(0)\le \bar D$. As long as $\pi(\tau')\le3\bar D$, \eqref{eq:window} with $\tau'$ in place of $\tau$ gives $B_0\le1+K^2\tau\cdot4\bar D\cdot2B_0\le1+\frac18B_0$. So $B_0\le\frac87$, and by \eqref{eq:Pd} $\pi(\tau')\le\frac87\bar D+\frac12<2\bar D$. By continuity $\Pi_1\le2\bar D$, and we take $\hat\mu_0=\frac87$, $\hat A_0=\frac{16}7$.
+
+\emph{The next windows.} Let $d\ge2$, and suppose that $\Pi_l$, $l<d$, and $\mu_j\le\hat\mu_j$, $A_j\le\hat A_j$, $j\le d-2$, are bounded by numbers that depend on $K,T,\bar D$ only. Put $H_d=\hat\mu_{d-2}+K^2\tau\sum_{l=1}^{d-2}\tilde\Pi_{d-l}\hat A_l$. By \eqref{eq:window}
+\[B_{d-1}\le H_d+\tfrac{16}7K^2\tau\tilde\Pi_d+2K^2\tau\tilde\Pi_1B_{d-1}\le H_d+\tfrac{16}7K^2\tau\tilde\Pi_d+\tfrac18B_{d-1},\]
+so $B_{d-1}\le\frac87H_d+\frac{128}{49}K^2\tau\tilde\Pi_d=:\hat\mu_{d-1}$. With \eqref{eq:Pd} and $K^2\tau\bar D\le\frac1{64}$ we get $\Pi_d\le\frac87\bar DH_d+\frac12+\frac1{24}(\Pi_d+\frac12)$, hence $\Pi_d\le2\bar DH_d+1$. This bounds $\Pi_d$, and then $\hat\mu_{d-1}$ and $\hat A_{d-1}=2\hat\mu_{d-1}$. After $n$ steps the claim follows with $\hat C=\Pi_n$.
+\end{proof}
+
+\begin{lemma}\label{lem:good}
+Call $i$ \emph{tame} on $\mathcal G$ if $\epsilon_i\le1$ and $(1+K)|G_{ii}|R_M\le1$. For $S\ge S_0$, on $\mathcal G$, for tame $i$ and $t\le T$
+\begin{equation}\label{eq:tame}
+ g_i(t)\le|N_i(t)|+C_T(1+Z_i),\qquad Z_i=\int_0^T|N_i(s)|\dd s .
+\end{equation}
+There is $\bar Y_T\ge1$ of the type $C_T$ with $\E[|x(t)|^2/S;\mathcal G]\le\bar Y_T$ for $t\le T$, $S\ge S_0$, and the probability that $\|G^{(i)}\|\le3$ and $\sup_{t\le T}\sigma_i(t)^2>2\bar Y_T$ is $o(1)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf X_i(t)=\int_0^tx_i$. By \eqref{eq:memory} and Lemma \ref{lem:response} $|g_i(t)|\le|N_i(t)|+1+K(\hat C+1)\mathsf X_i(t)$. As $\chi(s)\le s_++1$,
+\[\log x_i(t)+\mathsf X_i(t)\le|\log b|+(R_0+2K)T+KZ_i+K^2(\hat C+1)\int_0^tX_i=:\Psi(t),\]
+and $\Psi$ is nondecreasing. If $x_i(t)\ge1$, then $\mathsf X_i(t)\le\Psi(t)$. If $x_i(t)<1$, let $s<t$ be the last time with $x_i(s)=1$. Then $\mathsf X_i(t)\le \mathsf X_i(s)+T\le\Psi(t)+T$. If there is no such $s$, $\mathsf X_i(t)\le T$. Gronwall's lemma gives $\mathsf X_i\le C_T(1+Z_i)$, and \eqref{eq:tame} follows.
+
+Let $\mathsf y=|x|^2/S$ and $\bar{\mathsf y}(t)=\E[\mathsf y(t);\mathcal G]$. On $\mathcal G$ the function $\mathsf y$ is Lipschitz with constant $C_M$ in the Frobenius norm and in $t$, so $\sup_t|\mathsf y-\bar{\mathsf y}|1_{\mathcal G}\to0$ in $L^2$ as in the proof of Lemma \ref{lem:concR}, and $|\sigma_i^2-\mathsf y|\le C_MS^{-1/2}$ on $\mathcal G$ by \eqref{eq:remove}. As $\sigma_i\le R_M$ and $\mathcal G$ is e.l.,
+\begin{equation}\label{eq:sigma}
+ \sup_{t\le T}|\sigma_i^2-\bar{\mathsf y}|\,1\{\|G^{(i)}\|\le3\}\to0\quad\text{in every }L^p,\ p<\infty,\text{ uniformly in }i .
+\end{equation}
+So the last claim follows from the bound on $\bar{\mathsf y}$. Since $2s^2(k-s)\le k^3$ for $s,k\ge0$,
+\[\dot{\mathsf y}\le2(R_0+K)\mathsf y+\frac{K^3}S\sum_{i\text{ tame}}(g_i)_+^3+\frac{C_M}S\#\{i\text{ not tame}\}.\]
+Given $G^{(i)}$, $N_i$ is Gaussian, and $1_{\mathcal G}\le1\{\|G^{(i)}\|\le3\}$. By \eqref{eq:sigma} $\E[|N_i(t)|^3;\mathcal G]\le C\bar{\mathsf y}(t)^{3/2}+o(1)$, and by Minkowski's inequality and \eqref{eq:apriori} $\E[Z_i^3;\mathcal G]^{1/3}\le C(T\bar D)^{1/2}+o(1)$. With \eqref{eq:tame}, $\dot{\bar{\mathsf y}}\le C_T(1+\bar{\mathsf y}^{3/2})$ for $S\ge S_0$, so $(\log(1+\bar{\mathsf y}))^{\cdot}\le C_T(1+(1+\bar{\mathsf y})^{1/2})$. By \eqref{eq:apriori} the integral of the right side over $[0,T]$ is bounded by a constant of the type $C_T$. As $\bar{\mathsf y}(0)\le b^2$, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:tail}]
+We now call $i$ tame if in addition $\sup_{t\le T}\sigma_i(t)^2\le2\bar Y_T$. The probability that $\mathcal G$ holds and $i$ is not tame is still $o(1)$.
+
+\emph{The mean.} The added condition depends on $G^{(i)}$ only, and given $G^{(i)}$ the process $N_i$ is Gaussian. By \eqref{eq:tame} and the inequalities of Cauchy-Schwarz and Jensen
+\[\E\bigl[e^{\lambda g_i(t)}1\{i\text{ tame}\};\mathcal G\bigr]\le C_1(T,\lambda),\]
+independent of $M,\varpi$. As $(s-M)_+^2\le2\lambda^{-2}e^{\lambda(s-M)}$, the contribution of the tame species to $\E[S^{-1}\sum_i(g_i-M)_+^2;\mathcal G]$ is at most $2C_1(T,\lambda)e^{-\lambda M}$. On $\mathcal G$ we have $|g_i|\le|N_i|+C_M$ by \eqref{eq:memory}, so $g_i$ has a fourth moment of at most $C_M$ there, and the other species contribute $o(1)$. Let $\mathsf F(t)=S^{-1/2}|(Gx(t)-M)_+|$. For $S\ge S_0$ we have $\E[\mathsf F(t)^2;\mathcal G]\le3C_1(T,\lambda)e^{-\lambda M}$ for $t\le T$.
+
+\emph{Concentration.} On $\mathcal G$ the function $\mathsf F(t)$ is Lipschitz with constant $C_M$ in the Frobenius norm and in $t$. Gaussian concentration with deviation $\frac14e^{-\lambda M/2}$, for an extension as in the proof of Lemma \ref{lem:concR}, and a finite mesh of $[0,T]$ give, e.l.,
+\[\sup_{t\le T}\mathsf F(t)\le\bigl((3C_1(T,\lambda))^{1/2}+1\bigr)e^{-\lambda M/2} .\]
+
+\emph{Return to $x^M$.} By Lemma \ref{lem:apriori} $E_M(t)\le\mathsf F(t)+3C'\varpi$ on $\mathcal G$. Choose $\varpi$, depending on $M,T,\lambda$, with $3C'\varpi\le e^{-\lambda M/2}$.
+\end{proof}
+
+\subsection{From the capped system to the true one}
+
+\begin{lemma}\label{lem:T1}
+For $\delta_1\in(0,1]$ there are $T_1\ge1$ and $M_0$, depending on $\delta_1$, such that for each fixed $M\ge M_0$ e.l.\ $V^0(x^M(T_1))\le\delta_1 S$, $V^0(x^M(t))+\sum_ix_i^M(t)\le CS$ for $t\le T_1$, and $\int_0^{T_1}|x^M|^2\dd t\le C_{T_1}S$.
+\end{lemma}
+
+\begin{proof}
+Let $T\ge1$. Take $M_0(T,\delta_1)$ large and then $\varepsilon$ small, so that by Lemma \ref{lem:tail} with $\lambda=1$, for each $M\ge M_0$ e.l.\ $T(C\sup_{t\le T}E_M+\varepsilon)\le\delta_1/2$ and $T\sup_{t\le T}E_M^2\le1$. E.l.\ $V^0(x(0))\le C_1S$. By \eqref{eq:decay} $V^0(x^M(t))\le V^0(x^M(s))+\delta_1 S/2$ for $s\le t\le T$, and $\int_0^T|y|^2\le C_2'S$ with $C_2'=(C_1+1)/\kappa$, which does not depend on $T,M$. For $i\in A$, $(\log x^M_i)^{\cdot}=-y_i+K(Gy)_i-K((Gx^M)_i-M)_+$. So $L_i(t)=\log x_i^M(t)-\log x_i(0)$ satisfies $\sum_{i\in A}L_i(t)^2\le CtS$. As in the proof of Lemma \ref{lem:time}
+\[V^0(x^M(t))\le C\sqrt S\,|y(t)|(1+t)^{1/2}\qquad(t\le T).\]
+Let $T=2^{j_0+1}$. One of the intervals $[2^j,2^{j+1}]$, $0\le j\le j_0$, has $\int|y|^2\le C_2'S/(j_0+1)$ and contains a $t$ with $|y(t)|^2\le C_2'S2^{-j}/(j_0+1)$. So $V^0(x^M(t))\le C'(j_0+1)^{-1/2}S$ with $C'$ independent of $T,M$. Choose $j_0$ with $C'(j_0+1)^{-1/2}\le\delta_1/2$ and $T_1=2^{j_0+1}$. The bound for $\sum_ix_i^M$ follows from that for $V^0$.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $\delta_1$ and $T=T_1(\delta_1)$ be as in Lemma \ref{lem:T1}, and $\varepsilon>0$. There are $M\ge M_0$ and $\varepsilon_0>0$, depending on $\delta_1,\varepsilon$, such that e.l.\ for all $(B,\rt,X(0))$ with \eqref{eq:data} the solution $X$ of \eqref{eq:B} from $X(0)$ exists on $[0,T]$, and for $t\le T$
+\[|V^0(X(t))-V^0(x^M(t))|\le\varepsilon S,\qquad|\log X(t)|^2\le C_TS,\qquad\sum_iX_i(t)\le C_TS .\]
+\end{lemma}
+
+\begin{proof}
+E.l.\ $\|G\|\le3$, and there is $\eta=\eta(K)>0$ with $\|KG_{JJ}\|\le\frac18$ for all $|J|\le\eta S$. This follows from \eqref{eq:pq}, $\E\|\Gamma_{JJ}\|\le2\sqrt{|J|/S}$, Gaussian concentration and a union bound. For $\varepsilon_0\le\frac18$ then $\|B_{JJ}\|\le\frac14$ and $\|B\|\le C$. Put $\bar x=x^M$, $\mathsf d_i=X_i-\bar x_i$, $\ell_i=\log(X_i/\bar x_i)$ and $\beta_i=\bar x_i(e^{\ell_i}-1-\ell_i)\ge0$. Then
+\begin{equation}\label{eq:rel}
+ \dot\ell=-\mathsf d+B\mathsf d+\mathsf q,\quad\mathsf q=K(G\bar x-M)_++(B-KG)\bar x+\rt-r,\quad\dot\beta_i=\mathsf d_i\dot\ell_i+\frac{\dot{\bar x}_i}{\bar x_i}\beta_i,\quad\frac{\dot{\bar x}_i}{\bar x_i}\le R_0+KM .
+\end{equation}
+By Lemma \ref{lem:T1} $\int_0^T|\mathsf q|^2\le C(T\sup_{t\le T}E_M^2+C_T\varepsilon_0^2)S$. As $\beta_i\le \mathsf d_i\ell_i$, $\sum_i\beta_i(0)\le\varepsilon_0^2S$. The constants $C,C_3$ below do not depend on $M$ and $T$.
+
+Let $X$ exist on $[0,t]$, let $J=\{i:\sup_{s\le t}\ell_i(s)\ge1\}$, $J^c=[S]\setminus J$, and suppose $|J|\le\eta S$. For $s\le t$, \eqref{eq:rel} and $|\mathsf d_J\cdot B_{JJ}\mathsf d_J|\le\frac14|\mathsf d_J|^2$ give
+\begin{align*}
+ \Bigl(\sum_{i\in J}\beta_i\Bigr)^{\cdot}&\le-\tfrac12|\mathsf d_J|^2+C|\mathsf d_{J^c}|^2+C|\mathsf q|^2+(R_0+KM)\sum_{i\in J}\beta_i,\\
+ \Bigl(\sum_{i\in J^c}\beta_i\Bigr)^{\cdot}&\le\tfrac18|\mathsf d_J|^2+C|\mathsf d_{J^c}|^2+C|\mathsf q|^2+(R_0+KM)\sum_{i\in J^c}\beta_i .
+\end{align*}
+For $\ell\le1$ we have $(e^\ell-1)^2\le5(e^\ell-1-\ell)$, so $|\mathsf d_{J^c}|^2\le5R_M\mathsf b$ with $\mathsf b=\sum_i\beta_i$. Adding the two bounds, $\dot{\mathsf b}\le-\frac38|\mathsf d_J|^2+C_3M\mathsf b+C_3|\mathsf q|^2$, and
+\begin{equation}\label{eq:gron}
+ \sup_{s\le t}\mathsf b+\int_0^t|\mathsf d|^2\dd s\le\mathcal P:=C(1+T)M\,e^{C_3MT}\Bigl(\varepsilon_0^2S+\int_0^T|\mathsf q|^2\dd s\Bigr).
+\end{equation}
+Here $\mathcal P/S\le C_TMe^{C_3MT}\sup_{t\le T}E_M^2+C_{M,T}\varepsilon_0^2$. By Lemma \ref{lem:tail} with $\lambda=2C_3T+1$ the first term is e.l.\ at most $C_TC(T,\lambda)Me^{-C_3MT-M}$. It tends to 0 as $M\to\infty$, because neither $C_3$ nor $C(T,\lambda)$ depends on $M$. So $\mathcal P/S$ is as small as we like if first $M$ is large and then $\varepsilon_0$ is small.
+
+While $\ell_i>0$, $\dot\ell_i\le|(B\mathsf d)_i|+|\mathsf q_i|$. So $\sum_i\sup_{s\le t}(\ell_i^+)^2\le2\varepsilon_0^2S+CT(\mathcal P+\int_0^T|\mathsf q|^2)$, and the number of $i$ with $\sup_{s\le t}\ell_i\ge\frac12$ is at most $\eta S/2$. By continuity the condition $|J|\le\eta S$, which holds at $t=0$, persists as long as $X$ exists. By \eqref{eq:gron} $\mathsf b$ bounds $X$, so $X$ exists on $[0,T]$ and \eqref{eq:gron} holds with $t=T$.
+
+Finally $\beta_i\ge\mathsf d_i^2/(2\max(X_i,\bar x_i))$, so $(\sum|\mathsf d_i|)^2\le2\mathsf b(\sum|\mathsf d_i|+\sum\bar x_i)$ with $\sum\bar x_i\le CS$. Also $|\ell(t)|^2\le2\varepsilon_0^2S+CT(\int|\mathsf d|^2+\int|\mathsf q|^2)$, and $V^0(X)-V^0(\bar x)=\sum_i\mathsf d_i-\sum_{i\in A}\xs_i\ell_i$. This gives the first and the third bound. The second follows from $\int_0^T|X|^2\le C_TS$ and $\log X(t)-\log X(0)=\int_0^t(\rt-X+BX)\dd s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:typical}]
+Let $r_*,\varepsilon_*$ be the constants of Theorem \ref{thm:basin}, and $C_6\ge1$ the constant $C$ in its bounds. Let $r_1'=r_*/C_6$, $\delta_1=r_1'/4$, $T_1=T_1(\delta_1)$, and take $M$ and $\varepsilon_0\le\varepsilon_*$ from Lemma \ref{lem:compare} with $\varepsilon=r_1'/4$. Then e.l.\ $V^0(X(T_1))\le r_1'S/2$ for all data \eqref{eq:data}.
+
+\emph{Change of the equilibrium.} Let $\tilde x^*=\xs(B,\rt)$. For $h(\xi,s)=\xi-s-s\log(\xi/s)$ and $h(\xi,0)=\xi$, with $0\log0=0$, so that species which change between present and absent are included,
+\[h(\xi,s')-h(\xi,s)=(s-s')(1+\log\xi)+s'\log s'-s\log s,\quad|s'\log s'-s\log s|\le C|s'-s|^{1/2}(1+s+s').\]
+By Theorem \ref{thm:basin} $|\tilde x^*-\xs|\le C\varepsilon_0\sqrt S$. With Lemma \ref{lem:compare} and the Cauchy-Schwarz inequality, for $t\le T_1$,
+\[|V(X(t))-V^0(X(t))|\le|\tilde x^*-\xs|\bigl(\sqrt S+|\log X(t)|\bigr)+C\bigl(\sqrt S|\tilde x^*-\xs|\bigr)^{1/2}\sqrt S\le C_{T_1}\bigl(\varepsilon_0+\varepsilon_0^{1/2}\bigr)S .\]
+After decreasing $\varepsilon_0$ this is at most $r_1'S/2$. So $V(X(T_1))\le r_1'S$. By Theorem \ref{thm:basin} the solution is global and converges to $\tilde x^*$, and $V(X(s))\le r_*S$ for all $s\ge T_1$. The numbers $T_1,M,\varepsilon_0$ are now fixed. Let $\mathsf f(s)=V(X(s))/S$, $y=X-\tilde x^*$ and $\mathsf I(s)=S^{-1}\int_s^\infty|y|^2$. Theorem \ref{thm:basin} gives
+\begin{equation}\label{eq:fI}
+ \mathsf I(s)\le C_6\mathsf f(s),\qquad\mathsf f(t)\le C_6\mathsf f(s)\qquad(t\ge s\ge T_1).
+\end{equation}
+
+\emph{The rate.} The first part of the proof of Lemma \ref{lem:time}, started at $T_1$, whose assumptions hold because $|\log X(T_1)|^2\le CS$ by Lemma \ref{lem:compare} and $\mathsf I(T_1)\le C$ by \eqref{eq:fI}, gives $\mathsf f(s)^2\le C(1+s)|y(s)|^2/S$ for $s\ge T_1$. So $-\mathsf I'(s)=|y(s)|^2/S\ge c\,\mathsf f(s)^2/(1+s)\ge c\,\mathsf I(s)^2/(1+s)$, and $\mathsf I(s)\le C/\log\frac{1+s}{1+T_1}$. For $\sqrt t\ge(2+T_1)^2$, \eqref{eq:fI} gives
+\[c\,\mathsf f(t)^2\int_{\sqrt t}^t\frac{\mathrm ds}{1+s}\le\int_{\sqrt t}^t\frac{C\,\mathsf f(s)^2}{1+s}\dd s\le C\,\mathsf I(\sqrt t)\le\frac C{\log t} .\]
+The integral on the left is at least $c\log t$, so $\mathsf f(t)\le C/\log t$. For smaller $t$ all quantities are at most $CS$, by Lemmas \ref{lem:T1} and \ref{lem:compare} for $t\le T_1$ and by \eqref{eq:fI} for $t\ge T_1$. With $\mathsf I\le C_6\mathsf f$ from \eqref{eq:fI} this is \eqref{eq:rate}. Finitely many e.l.\ events were used. They depend on $G,r,x(0)$ only.
+\end{proof}
+
+Corollary \ref{cor:typical} follows from Theorem \ref{thm:typical} and the union bound.
+
+\subsection{Proof of Theorem \ref{thm:larger}}
+
+In this subsection we do not assume \eqref{eq:H}, and $\cK$ is the set of all laws on $[0,R_0]$ with $\int\rho^2\dd\nu\ge m_0$. The condition \eqref{eq:H} was used only through Lemma \ref{lem:decay}. So it suffices to prove \eqref{eq:decay} under \eqref{eq:S}, with some $\kappa>0$ that depends only on $\gamma,K,R_0,m_0$. The variables $\mathsf x,\mathsf w,\mathsf h$ and the number $m_{\mathsf x}$ are those before Theorem \ref{thm:larger}, and $C,c$ do not depend on $\ell,\tau$. Let $\beta_*=K^2\alpha_*$ and $\mathsf t=\mathsf h-\mathsf w+\mu\mathsf x$. Then
+\begin{equation}\label{eq:Psi}
+ \Psi_{\lambda,\mu}(\mathsf x,\mathsf w,\mathsf h)=\frac{\mathsf t^2-(\mathsf t+\lambda\mathsf x)_-^2}{2\lambda}\ \text{ if }\mathsf x>0,\qquad \Psi_{\lambda,\mu}(\mathsf x,\mathsf w,\mathsf h)=\frac{(\mathsf h-\mathsf w)_+^2}{2\lambda}\ \text{ if }\mathsf x=0 .
+\end{equation}
+
+\begin{lemma}\label{lem:ends}
+Let $0<K<\sqrt2/(1+\gamma)$. There are $0<\ell_0<\ell_1$ and $c_1>0$ such that $\mathfrak D_{\lambda,0}(\nu,\ell,\tau)\le-c_1$ for all $\nu\in\cK$ and $\tau\in[-1,1]$, with $\lambda=\bar\gamma\sqrt{\beta_*(\nu)}$ if $\ell\le\ell_0$ and with $\lambda=\bar\gamma K/\sqrt2$ if $\ell\ge\ell_1$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathsf h=\bar\gamma K\ell\,\mathsf m$ with $\mathsf m=\tau\mathsf n+\sqrt{1-\tau^2}\,\mathsf n'$.
+
+\emph{Small $\ell$.} By \eqref{eq:Psi} $\Psi_{\lambda,0}\le\mathsf h^2/(2\lambda)$ if $\mathsf Y>0$, and $\Psi_{\lambda,0}\le\mathsf h^21\{\mathsf w<\mathsf h\}/(2\lambda)$ if $\mathsf Y\le0$. For $s\ge0$ we have $\E[(\mathsf n^2-1)1\{\mathsf n>-s\}]=-s\varphi(s)\le0$ with the normal density $\varphi$. So $\E[\mathsf m^21\{\mathsf Y>0\}]=\alpha_*+\tau^2\E[(\mathsf n^2-1)1\{\mathsf Y>0\}]\le\alpha_*$. For $N>0$
+\[\E[\mathsf m^21\{\mathsf Y\le0,\ \mathsf w<\mathsf h\}]\le N^2\,\Pb(|\mathsf Y|\le\bar\gamma K\ell N)+\E[\mathsf m^21\{|\mathsf m|>N\}] .\]
+The density of $\mathsf Y$ is at most $(2\pi v_*)^{-1/2}\le C$, so the right side tends to 0, uniformly, if first $\ell\to0$ and then $N\to\infty$. Hence $\mathfrak D_{\lambda,0}\le-1+\frac\lambda2+\frac{\bar\gamma^2\beta_*}{2\lambda}+o(1)=-1+\bar\gamma\sqrt{\beta_*}+o(1)$, and $\max_{\cK}\bar\gamma^2\beta_*<1$ by \cite[Lemma 16]{one}.
+
+\emph{Large $\ell$.} For $\mathsf x>0$ we have $\mathsf h^2-(\mathsf h+\lambda\mathsf x)_-^2\le\mathsf h_+^2+2\lambda\mathsf x\mathsf h_-$. So $\E\Psi_{\lambda,0}\le\E\mathsf h_+^2/(2\lambda)+\E\mathsf x|\mathsf h|\le\bar\gamma^2K^2\ell^2/(4\lambda)+C\ell$, and $\mathfrak D_{\lambda,0}\le-1+\frac\lambda2+\frac{\bar\gamma^2K^2}{4\lambda}+\frac C\ell=-1+\frac{\bar\gamma K}{\sqrt2}+\frac C\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+Under \eqref{eq:S} there are $\kappa>0$ and a finite set $\mathcal L$ of pairs $(\lambda,\mu)$ such that
+\[\min_{\mathcal L}\mathfrak D_{\lambda,\mu}(\nu,\ell,\tau)\le-4\kappa\]
+for all $\nu\in\cK$, $\ell>0$ and $\tau\in[-1,1]$ with $m_{\mathsf x}+\tau\ell\ge0$.
+\end{lemma}
+
+\begin{proof}
+For $\ell\notin(\ell_0,\ell_1)$ use Lemma \ref{lem:ends}. Finitely many $\lambda$ suffice, because the values of $\lambda$ there lie in a compact subset of $(0,\infty)$, and for such $\lambda$ the function $\lambda\mapsto\mathfrak D_{\lambda,0}$ is Lipschitz with a constant that does not depend on $(\nu,\ell,\tau)$: the maximizer $p$ in \eqref{eq:frakD} for $\mu=0$ satisfies $|p-\mathsf x|\le|\mathsf h|/\lambda$. The set of the remaining $(\nu,\ell,\tau)$ is compact, and for fixed $(\lambda,\mu)$ the function $\mathfrak D_{\lambda,\mu}$ is continuous there. So finitely many further pairs suffice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:larger}]
+\emph{\eqref{eq:H} implies \eqref{eq:S}.} Take $\lambda=1$ and $\mu=0$. By \eqref{eq:Psi} $\Psi_{1,0}(\mathsf x,\mathsf w,\mathsf h)=\frac12\mathsf Q(\mathsf x-\mathsf w+\mathsf h,\mathsf x-\mathsf w)$, and $\mathsf x-\mathsf w=s_{z_*}(\mathsf Y)$. So Lemma \ref{lem:Jz} gives $\mathfrak D_{1,0}\le-\frac12(1-\bar\gamma^2K^2(\alpha_*+\delta(z_*)))<0$.
+
+\emph{The energy inequality.} We follow the proof of Lemma \ref{lem:decay} up to the definition of $\mathsf H(p)$ and $h=\bar\gamma K\zeta_y$, for a grid vector $p$, $y=p-x$ and a pair $(x,w)\in\cN(\varepsilon')$. Let $\ell=|y|/\sqrt S$ and $\tau=e\cdot y/|y|$, with $\tau=0$ if $y=0$. This $\tau$ is not the parameter in (N1). Then $y\cdot x=\tau\ell\sqrt S|x|$ and $\tau\ell+|x|/\sqrt S=e\cdot p/\sqrt S\ge0$. By \eqref{eq:ygy} and the definition of $\Psi_{\lambda,\mu}$, for each $(\lambda,\mu)\in\mathcal L$, up to $C\varepsilon S$,
+\[\mathsf H(p)=\sum_iy_i(h_i-w_i)-|y|^2\le\sum_i\Psi_{\lambda,\mu}(x_i,w_i,h_i)+\frac\lambda2|y|^2-\mu\,y\cdot x-|y|^2 .\]
+Here $x_i-w_i=s_{z_*}(r_i+\sqrt{v_S}\,\hat g_i)$. By \eqref{eq:zetalaw} the empirical law of $(r_i,\hat g_i,(\zeta_y)_i)$ is close to the law of $(\rho,\mathsf n,\mathsf h/(\bar\gamma K))$ for $\nu=\nu_S$. The function $\Psi_{\lambda,\mu}$ is locally Lipschitz with a linearly growing constant, $\mathcal L$ is finite, and $|x|/\sqrt S$ is close to $m_{\mathsf x}$. So for each $\ell_2>0$, uniformly for $\ell_2\le\ell\le C_M$,
+\[S^{-1}\mathsf H(p)\le\ell^2\min_{\mathcal L}\mathfrak D_{\lambda,\mu}(\nu_S,\ell,\tau)+\varepsilon\le-3\kappa\ell^2+\varepsilon\]
+if $\varepsilon'$ is small. The condition $m_{\mathsf x}+\tau\ell\ge0$ can fail here by a small amount only, and then the last bound holds by continuity. For $\ell<\ell_2$ we have $\mathsf H(p)\le|y||h|+C\varepsilon S\le C(\ell_2^2+\varepsilon)S$, because $w\cdot y=w\cdot p\ge0$. With $\ell_2$ small, depending on $\varepsilon$, and after a change of $\varepsilon$, $S^{-1}\mathsf H(p)\le-3\kappa\ell^2+\varepsilon$ holds for all $\ell$. The transfer to $(\xs,w)$, the extension to all $t\le T$ and the second bound follow as in the proof of Lemma \ref{lem:decay}. The rest of the proof of Theorem \ref{thm:typical} does not change.
+\end{proof}

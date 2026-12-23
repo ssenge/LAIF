@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sv}{\mathsf{v}}
+\newcommand{\xs}{x^*}
+\newcommand{\us}{u^*}
+\newcommand{\rt}{\tilde r}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\smin}{s_{\min}}
+\newcommand{\Kloc}{K_{\mathrm{loc}}}
+\newcommand{\Kpd}{K_{\mathrm{pd}}}
+\newcommand{\Gz}{G^\circ}
+\allowdisplaybreaks
+\emergencystretch=1em
+
+\title{Convergence and growth\\ in large random Lotka-Volterra communities}
+\author{Sebastian Senge\\Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+\input{front}
+\input{basin}
+\input{typical}
+\input{growth}
+\input{every}
+\input{end}
+\end{document}

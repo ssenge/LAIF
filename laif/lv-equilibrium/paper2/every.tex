@@ -1,0 +1,287 @@
+\section{Every positive start}\label{sec:every}
+
+In this section and the next $r_i=1$. Until Section \ref{sec:proofevery} $t$ is not the time but a coordinate. Let $q=1+\gamma\in(0,2)$, so $\Kpd=1/\sqrt{2q}$. We write $f_1(s)=\E(g+s)_+=s\Phi(s)+\varphi(s)$ and $F(s)=\E(g+s)_+^2=\Phi(s)+sf_1(s)$, so $F'=2f_1$. Let $u$ be the solution of \eqref{eq:u}, and
+\[\alpha=\Phi(u),\qquad z=K\sqrt{F(u)},\qquad X=\frac{(g+u)_+}{uz},\qquad W=\frac{(g+u)_-}u .\]
+Then $XW=0$, $\Pb(X>0)=\alpha$, and with $m_1=\E X$, $m_2=\E X^2$
+\begin{equation}\label{eq:star}
+ m_1=\frac{f_1(u)}{uz},\qquad m_2=\frac{F(u)}{u^2z^2}=\frac1{K^2u^2},\qquad z^2-z+\gamma K^2\alpha=0 .
+\end{equation}
+$X$ is the limit law of the abundances. Put $\omega=\omega(K)=2qK^2\alpha$. By \eqref{eq:Kloc} $\Kloc$ is defined by $\omega=1$.
+
+\begin{lemma}\label{lem:Kloc}
+$\omega$ is strictly increasing in $K\in(0,\sqrt2/q)$, with limits $0$ and $2/q>1$ at the ends. So $\Kloc$ is well defined, and $\Kpd<\Kloc<\min(1/\sqrt q,\sqrt2/q)$.
+\end{lemma}
+
+\begin{proof}
+By \cite[Lemma 15]{one} $K\mapsto u$ is a decreasing bijection onto $(0,\infty)$. As a function of $u$, $\omega=2q\Phi F/(F+\gamma\Phi)^2$. The logarithmic derivative, multiplied by $F+\gamma\Phi$, is
+\[\frac{\varphi F}\Phi+\gamma\varphi+2f_1+\frac{2\gamma\Phi f_1}F-4f_1-2\gamma\varphi=-(2f_1\Phi-\varphi F)\Bigl(\frac1\Phi-\frac\gamma F\Bigr).\]
+Here $1/\Phi>|\gamma|/F$ since $F\ge\Phi$, and $2f_1\Phi-\varphi F=f_1(2\Phi-u\varphi)-\varphi\Phi\ge\varphi(\Phi-u\varphi)>0$, as $f_1\ge\varphi$ and $u\varphi<\frac14$. So $\omega$ decreases in $u$. At $u=0$ it is $2q\cdot\frac14/(q/2)^2=2/q$, and it tends to 0 as $u\to\infty$. At $\Kloc$ we have $2qK^2=1/\alpha\in(1,2)$.
+\end{proof}
+
+At $\omega=1$, \eqref{eq:u} gives $F^2-2\Phi F+\gamma^2\Phi^2=0$. As $F\ge\Phi$, the value of $u$ at $\Kloc$ is the root of $u^2+u\varphi(u)/\Phi(u)=\sqrt{1-\gamma^2}$, and $\Kloc=(2(1+\gamma)\Phi(u))^{-1/2}$. The values of $\Kloc$ in Table \ref{tab:K} were computed from this.
+
+For the solution $\xs$ of \eqref{eq:fix} and $y\in\R^S$ let
+\[Q(y)=|y|^2-K\,y\cdot Gy+w\cdot y .\]
+Summing \eqref{eq:Vi} gives $\dot V=-Q(y)$ along \eqref{eq:lv}, with $y=x-\xs\ge-\xs$ coordinatewise.
+
+\begin{theorem}\label{thm:form}
+Let $\gamma\in(-1,0]$.
+\begin{enumerate}
+\item[(a)] For $0<K<\Kloc$ there is $c>0$ such that e.l.\ $Q(y)\ge c|y|^2$ for all $y\ge-\xs$.
+\item[(b)] For $0<K\le\Kloc$ and each $\varrho>0$ there is $c(\varrho)>0$ such that, with probability at least $1-C_\varrho e^{-c_\varrho S}$, $Q(y)\ge c(\varrho)|y|^2$ for all $y\ge-\xs$ with $|y|\ge\varrho\sqrt S$.
+\end{enumerate}
+\end{theorem}
+
+If $K<\Kpd$, the symmetric part of $I-KG$ is at least $cI$, e.l., and both statements follow from $w\cdot y\ge0$. So let $\Kpd\le K\le\Kloc$, that is, $\alpha\le\omega\le1$. The proof takes the rest of this section.
+
+\subsection{Conditioning and comparison}
+
+Let $\cN_\varepsilon$ be the set of $(x,w)$ with $x_iw_i=0$, $w_i>0$ off $A=\supp x$, $||A|/S-\alpha|\le\varepsilon$, for which the empirical law of $(x_i,w_i)$ has $W_2$ distance at most $\varepsilon$ from the law of $(X,W)$.
+
+\begin{lemma}\label{lem:Neps}
+For each $\varepsilon>0$, $(\xs,w)\in\cN_\varepsilon$, e.l. Lemma \ref{lem:transfer}(b) holds with ``good'' replaced by ``in $\cN_\varepsilon$'' if $\varepsilon$ is small, depending on $c_1$.
+\end{lemma}
+
+\begin{proof}
+The statement for $x$ and $|A|$ is \cite[Theorem 3]{one}. Given $A$, $x$ and $v\le0$ in \eqref{eq:KR}, the $w_i$, $i\notin A$, are independent with the law of $(g+u')_-/u'$ given $g+u'<0$, where $u'=\sqrt S/(K|x|)$ is close to $u$. These laws have uniformly Gaussian tails. By the inequalities of Hoeffding and Bernstein the empirical law of the $w_i$ is close in $W_2$ to the law of $W$ given $W>0$, except with conditional probability $e^{-c(\varepsilon)S}$. As in the proof of Lemma \ref{lem:transfer}(a) this gives the first statement. For $(x,w)\in\cN_\varepsilon$ with small $\varepsilon$ the parameters $(k/S,u',a,m)$ are close to their cavity values, and the proof of Lemma \ref{lem:transfer}(b) applies.
+\end{proof}
+
+\begin{lemma}\label{lem:Qcond}
+Let $x\cdot p=0$, $t\in\R$ and $y=tx+p$. Under $\Pb_{x,w}$, with $\zeta,\Gz$ as in Lemma \ref{lem:cond},
+\begin{equation}\label{eq:Qcond}
+ Q(y)=|p|^2+t^2\sum_ix_i+w\cdot p+qt\,p\cdot(\mathbf 1+w)-\mathcal Z(p),\qquad\mathcal Z(p)=tK\sqrt{1-\gamma^2}\,\frac{|x|}{\sqrt S}\,\zeta\cdot p+K\,p\cdot\Gz p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here $KGx=x-\mathbf 1-w$ and $x\cdot w=0$. By \eqref{eq:rep}, $x\cdot KGp=|x|\,d\cdot p=\gamma p\cdot(x-\mathbf 1-w)+K\sqrt{1-\gamma^2}\,|x|S^{-1/2}\zeta\cdot p$. So
+\[K\,y\cdot Gy=t\,y\cdot(x-\mathbf 1-w)+t\,x\cdot KGp+K\,p\cdot\Gz p=t^2|x|^2-t^2\sum_ix_i-tq\,p\cdot(\mathbf 1+w)+\mathcal Z(p).\]
+Subtract this from $|y|^2+w\cdot y=t^2|x|^2+|p|^2+w\cdot p$.
+\end{proof}
+
+\begin{lemma}\label{lem:SF}
+Let $\mathcal T\subset\{p:p\cdot x=0,|p|=\rho\sqrt S\}$ be compact and $b\in\R^S$. Let $n$ be a standard Gaussian vector in $\R^S$ and $\kappa_x^2=K^2(1-\gamma^2)t^2|x|^2/S+2qK^2\rho^2$. Under $\Pb_{x,w}$
+\[\E\sup_{p\in\mathcal T}\frac{\mathcal Z(p)-b\cdot p}S\le\E\sup_{p\in\mathcal T}\frac{\kappa_x\,n\cdot p-b\cdot p}S ,\]
+and the left supremum exceeds its mean by more than $\eta$ with probability at most \[2\exp\Bigl(-\frac{c\,\eta^2S}{\rho^2(t^2|x|^2/S+\rho^2)}\Bigr).\]
+\end{lemma}
+
+\begin{proof}
+We use the Sudakov-Fernique inequality for processes with a common mean function \cite{vitale}. It remains to compare increments. From $\E(p\cdot\Gz p)(p'\cdot\Gz p')=q(p\cdot p')^2/S$, the increments of $K\,p\cdot\Gz p/S$ have variance
+\[\frac{2K^2q}{S^3}\bigl(\rho^4S^2-(p\cdot p')^2\bigr)\le\frac{4K^2q\rho^2}{S^2}(\rho^2S-p\cdot p')=\frac{2qK^2\rho^2|p-p'|^2}{S^2},\]
+which is the variance of the increments of $\sqrt{2q}K\rho\,n\cdot p/S$. The linear part is the same in both processes. The supremum is a Lipschitz function of the Gaussian variables with constant at most $C\rho(\rho+|t||x|/\sqrt S)/\sqrt S$, and Gaussian concentration gives the second claim.
+\end{proof}
+
+\subsection{Reduction to a function of two variables}
+
+For $l\in\R$, $t\ge-1$, $\rho\ge0$ let $n$ be a standard normal variable independent of $(X,W)$, $\kappa^2=q(2-q)t^2/u^2+2qK^2\rho^2$, and
+\begin{equation}\label{eq:Dl}
+\begin{aligned}
+ 2\mathcal D_l(t,\rho)&=\rho^2+2t^2m_1-\E\bigl[(\kappa n-qt+qtlX)^2;X>0\bigr]-\mathrm{off}+\mathrm{loss},\\
+ \mathrm{off}&=\E\bigl[(\kappa n-qt-(1+qt)W)_+^2;X=0\bigr],\\
+ \mathrm{loss}&=\E\bigl[(\kappa n+qt(1-lX)-(1+t)X)_+^2;X>0\bigr].
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:red}
+Let $\Kpd\le K\le\Kloc$. Let $l_1,l_2\in\R$, and suppose that $\mathcal D_{l_1}(t,\rho)>0$ for $t\ge0$ and $\mathcal D_{l_2}(t,\rho)>0$ for $-1\le t\le0$, in both cases for all $\rho\ge0$ with $(t,\rho)\ne(0,0)$. Then Theorem \ref{thm:form}(b) holds for this $K$.
+\end{lemma}
+
+\begin{proof}
+\emph{Large $y$.} By Lemma \ref{lem:Kloc} $K<1/\sqrt q$. The argument of Lemma \ref{lem:SF} without conditioning, for $v\ge0$ with $|v|=\sqrt S$, gives $\E\sup_vK\,v\cdot Gv/S\le\sqrt{2q}K\,\E|n_+|/\sqrt S\le K\sqrt q<1$. So e.l.\ $v\cdot(I-KG)v\ge c'|v|^2$ for all $v\ge0$. With $v=\xs+y$, $Q(y)\ge c'|v|^2-C\sqrt S|v|-CS\ge\frac{c'}2|y|^2$ for $|y|\ge R\sqrt S$ and some constant $R$.
+
+\emph{The range $\varrho\sqrt S\le|y|\le R\sqrt S$.} By Lemma \ref{lem:Neps} it suffices to bound the probability of failure under $\Pb_{x,w}$ for $(x,w)\in\cN_\varepsilon$ with small $\varepsilon$. Write $y=tx+p$ with $p\cdot x=0$. From $y\ge-x$ we get $x\cdot(y+x)\ge0$, so $t\ge-1$, and $p\ge-(1+t)x$. Thus $(t,|p|/\sqrt S)$ lies in a compact set. Take a mesh $\vartheta>0$ and a grid for $t$ that starts at $-1$ and contains 0, and let $t\in[t_j,t_j+\vartheta]$, $|p|/\sqrt S\in[\rho_j,\rho_j+\vartheta]$. The vector $\hat p=p\,\rho_j\sqrt S/|p|$ (or 0) satisfies $\hat p\ge-(1+t_j+\vartheta)x$, as $\rho_j\sqrt S/|p|\le1$, and $\hat y=t_jx+\hat p$ has distance at most $C\vartheta\sqrt S$ from $y$. As $\|G\|\le C$, e.l., it suffices to show for each of the finitely many $(t_j,\rho_j)$ that e.l.\ $Q(\hat y)\ge c_\varrho S$ for all $\hat p$ in
+\[\mathcal T_j=\{p:p\cdot x=0,\ |p|=\rho_j\sqrt S,\ p\ge-(1+t_j+\vartheta)x\},\]
+with $c_\varrho$ independent of $\vartheta$, and to take $\vartheta$ small.
+
+Apply Lemma \ref{lem:SF} with $\mathsf b=w+qt_j(\mathbf 1+w)$ in place of $b$. Let $l=l_1$ if $t_j\ge0$ and $l=l_2$ if $t_j<0$. As $p\cdot x=0$ and $|p|^2=\rho_j^2S$ on $\mathcal T_j$,
+\[\frac{\kappa_xn\cdot p-\mathsf b\cdot p}S=\frac{\rho_j^2}2+\frac1S\sum_i\Bigl(\mathsf z_ip_i-\frac{p_i^2}2\Bigr),\qquad\mathsf z_i=\kappa_xn_i-\mathsf b_i+qt_jl\,x_i .\]
+The term with $l$ is $qt_jl\,x\cdot p=0$; it is the Lagrange multiplier of the constraint $x\cdot p=0$. We drop all constraints on $p$ except $p_i\ge-c_i$ with $c_i=(1+t_j+\vartheta)x_i$, which is 0 off $A$. For $c\ge0$, $\sup_{s\ge-c}(\mathsf zs-s^2/2)=\frac12\mathsf z^2-\frac12(-\mathsf z-c)_+^2$, and this is $\frac12\mathsf z_+^2$ for $c=0$. These functions of $(x_i,w_i)$ are continuous on the two sets $\{x_i>0\}$ and $\{x_i=0\}$, whose shares converge, and grow at most quadratically. So by \eqref{eq:Qcond}, since $|x|^2/S\to m_2=1/(K^2u^2)$ and $\kappa_x\to\kappa$ as $\varepsilon\to0$, we have for each $\eta>0$, if $\varepsilon,\vartheta$ are small, e.l.
+\[\frac{Q(\hat y)}S\ge\mathcal D_l(t_j,\rho_j)-\eta\qquad\text{for all }\hat p\in\mathcal T_j .\]
+(In ``loss'' we replaced $n$ by $-n$.) $\mathcal D_{l_1}$ and $\mathcal D_{l_2}$ are continuous, so on the compact set of $(t,\rho)$ with $t^2m_2+\rho^2\ge\varrho^2/2$ in question they have a positive minimum. Take $2c_\varrho$ to be this minimum and $\eta=c_\varrho$.
+\end{proof}
+
+The value $l=z-1/q$ plays a special role. For $l\in\R$ let
+\[b(l)=2m_1-\frac{\alpha q(2-q)}{u^2}-q^2\,\E\bigl[(1-lX)^2;X>0\bigr].\]
+Since $\kappa^2\alpha=\omega\rho^2+\alpha q(2-q)t^2/u^2$, \eqref{eq:Dl} reads
+\begin{equation}\label{eq:Dl2}
+ 2\mathcal D_l(t,\rho)=(1-\omega)\rho^2+t^2b(l)-\mathrm{off}+\mathrm{loss}.
+\end{equation}
+
+\begin{lemma}\label{lem:M}
+For all $\gamma\in(-1,1)$ and $K<\sqrt2/q$
+\begin{equation}\label{eq:M}
+ M:=b(z-1/q)=\frac{2\alpha q}{u^2}\Bigl(\frac1\omega-1\Bigr)+\frac{q^2\varphi(u)}u .
+\end{equation}
+In particular $M\ge q^2\varphi(u)/u>0$ for $K\le\Kloc$.
+\end{lemma}
+
+\begin{proof}
+From $K^2=\omega/(2q\alpha)$ and \eqref{eq:star}, $2qz^2=\omega F/\alpha$ and $2qz^2=2qz+(1-q)\omega$, so $(1-q)/z=2q(z-1)/\omega$. Let $E_0=zm_1=f_1/u=\alpha+\varphi/u$. Then $F=\alpha+u^2E_0$ and
+\begin{equation}\label{eq:E0}
+ \frac{u^2E_0}\alpha=\frac{2qz^2}\omega-1=q\Bigl(\frac{2z}\omega-1\Bigr),\qquad m_2=\frac{2q\alpha}{\omega u^2}.
+\end{equation}
+We multiply $b(l)$, $l=z-1/q$, by $u^2/(\alpha q)$. The five terms $2m_1$, $-\alpha q(2-q)/u^2$, $-q^2\alpha$, $2q^2lm_1$ and $-q^2l^2m_2$ become
+\begin{gather*}
+ \frac4\omega-\frac2z,\qquad-(2-q),\qquad-qu^2,\\
+ 2\Bigl(q^2-\frac qz\Bigr)\Bigl(\frac{2z}\omega-1\Bigr)=\frac{4q^2z}\omega-2q^2-\frac{4q}\omega+\frac{2q}z,\qquad-\frac2\omega(q^2z^2-2qz+1).
+\end{gather*}
+Insert $2(1-q)/z=4q(z-1)/\omega$ and $2q^2z^2=q(2qz+(1-q)\omega)$ into the sum. It equals
+\[\frac2\omega-2+\frac{2q^2z}\omega-q^2-qu^2=2\Bigl(\frac1\omega-1\Bigr)+qu^2\Bigl(\frac{E_0}\alpha-1\Bigr)=2\Bigl(\frac1\omega-1\Bigr)+\frac{qu\varphi}\alpha .\qedhere\]
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+Let $\gamma\in(-1,1)$ and $K<\Kloc$. There are $\varrho,c>0$ such that e.l.\ $Q(y)\ge c|y|^2$ for all $y\ge-\xs$ with $|y|\le\varrho\sqrt S$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal Y$ be the cone of all $y$ with $y_i\ge0$ off $A$. For $y\in\mathcal Y$ and $s\ge1$, $w\cdot y\ge0$ gives $Q(y)/|y|^2\ge Q(sy)/|sy|^2$. So it suffices to treat $y\in\mathcal Y$ with $|y|=\varrho\sqrt S$. We argue as in Lemma \ref{lem:red} with $l=z-1/q$, now with $t$ of either sign, $|t|\le C\varrho$, $\rho\le\varrho$, and with no constraint on $p_i$ for $i\in A$. So the term ``loss'' is absent, and the limit of the lower bound for $Q/S$ is $\frac12[(1-\omega)\rho^2+t^2M-\mathrm{off}]$. As $\kappa+|t|\le C\varrho$ and $W$ has a bounded density on $(0,\infty)$,
+\[\mathrm{off}\le C\varrho^2\,\E\bigl[(1+|n|)^21\{0<W\le C\varrho(1+|n|)\}\bigr]\le C\varrho^3 .\]
+Since $t^2m_2+\rho^2$ is close to $\varrho^2$, $\omega<1$ and $M>0$, the bound is at least $c\varrho^2$ for small $\varrho$.
+\end{proof}
+
+\subsection{Positivity for \texorpdfstring{$\gamma\le0$}{nonpositive correlation}}
+
+Let $\gamma\le0$, so $q\le1$, and $\alpha\le\omega\le1$. With $|g+u|=h$, $W=h/u$ on $\{X=0\}$ and $X=h/(uz)$ on $\{X>0\}$. So
+\begin{align*}
+ \mathrm{off}&=\int_0^\infty\varphi(h+u)\,\E(a_O)_+^2\dd h,&a_O&=\kappa n-qt-(1+qt)\frac hu,\\
+ \mathrm{loss}&=\int_0^\infty\varphi(h-u)\,\E(a_L)_+^2\dd h,&a_L&=\kappa n+qt-(qtl+1+t)\frac h{uz}.
+\end{align*}
+
+\begin{lemma}\label{lem:facts}
+(F1) $z\ge1$. (F2) $qz\le1$. (F3) $u\le1.035$. (F4) $\psi:=f_1(u)/F(u)\ge u/2$.
+\end{lemma}
+
+\begin{proof}
+(F1) $z^2-z=-\gamma K^2\alpha\ge0$. (F2) $v=qz$ is the positive root of $2v^2-2qv-q(1-q)\omega=0$, and at $v=1$ the left side is at least $(1-q)(2-q)\ge0$. (F3) By \eqref{eq:E0} $u^2+u\varphi/\alpha=u^2E_0/\alpha=2qz/\omega-q$, and $2qz=q+\sqrt{q^2+2q(1-q)\omega}$. With $\xi=1/\omega\in[1,1/\alpha]$ this is $q\xi-q+\sqrt{q^2\xi^2+2q(1-q)\xi}$. It increases in $\xi$, and it increases in $q\in(0,1]$, because $\xi\ge1$ and the radicand has the $q$-derivative $2\xi(q\xi+1-2q)\ge2\xi(1-q)$. So it is at most $2/\alpha-1$. Hence $F(u)=\alpha+u^2\alpha+u\varphi\le2$, while $F(1.035)>2$. (F4) $uF=u\Phi+u^2f_1\le(1+u^2)f_1\le2f_1$ for $u\le1$. For $1<u\le1.035$, $f_1(u)\ge f_1(1)>1.083$ and $uF(u)\le1.035\,F(1.035)<2.08$.
+\end{proof}
+
+\begin{lemma}\label{lem:pos}
+Let $\gamma\in(-1,0]$ and $\Kpd\le K\le\Kloc$. The assumption of Lemma \ref{lem:red} holds with $l_1=z-1/q$ and $l_2=z-1/q+m_1/m_2$.
+\end{lemma}
+
+\begin{proof}
+\emph{The case $t\ge0$.} With $l=l_1$, $qtl=qtz-t$, so $a_L=\kappa n+qt-(1/z+qt)h/u\ge a_O$ by (F1). As $\varphi(h-u)\ge\varphi(h+u)$, $\mathrm{loss}\ge\mathrm{off}$ and $2\mathcal D\ge(1-\omega)\rho^2+t^2M$. This is positive for $t>0$. For $t=0$ and $\rho>0$ we have $\kappa>0$ and
+\[\mathrm{loss}-\mathrm{off}\ge\int_0^\infty\bigl(\varphi(h-u)-\varphi(h+u)\bigr)\,\E(\kappa n-h/u)_+^2\dd h>0 .\]
+
+For $t=0$ the value of $l$ does not enter \eqref{eq:Dl}, so the case $t=0$ is settled for $l_2$ as well.
+
+\emph{The case $-1\le t<0$.} Let $s=-t$, $s'=qs\in(0,1]$, $l_0=z-1/q\le0$, by (F2), and $\theta=m_1/m_2$. As $b$ is a quadratic polynomial,
+\begin{equation}\label{eq:b2}
+ b(l_0+\theta)=M+q^2(2\theta m_1-2\theta l_0m_2-\theta^2m_2)\ge M+\frac{q^2m_1^2}{m_2}\ge q^2\Bigl(\frac{\varphi(u)}u+\frac{f_1(u)^2}{F(u)}\Bigr).
+\end{equation}
+Here $a_O=\kappa n+s'-(1-s')h/u$. Since $s'l_0X=(s'z-s)X$ and $s'\theta X=s'\psi h$,
+\[a_L=\kappa n-s'-\Bigl(\frac1z-s'\Bigr)\frac hu+s'\psi h\ge\kappa n-s'-(1-s')\frac hu+s'\psi h .\]
+Put $k=\kappa/s'$, $\sigma=(1-s')/(s'u)\ge0$ and $\beta=kn-\sigma h$. Then $a_O=s'(\beta+1)$ and $a_L\ge s'(\beta-1+\psi h)$. With $\varphi(h\pm u)=\varphi(u)e^{-h^2/2}e^{\mp uh}$ we get $\mathrm{off}-\mathrm{loss}\le s'^2\varphi(u)I$, where
+\[I=\int_0^\infty e^{-h^2/2}\,\E\bigl[e^{-uh}(\beta+1)_+^2-e^{uh}(\beta-1+\psi h)_+^2\bigr]\dd h .\]
+Also $k^2\ge(2-q)/(qu^2)\ge1/u^2$. By Lemma \ref{lem:I} below, \eqref{eq:Dl2} and \eqref{eq:b2}
+\[2\mathcal D\ge(1-\omega)\rho^2+s^2q^2\,\mathrm{gap}(u),\qquad\mathrm{gap}(u)=\frac{f_1(u)^2}{F(u)}-\Phi(-u)\Bigl(\frac12+\frac u{3\sqrt{2\pi}}\Bigr).\]
+The function $f_1^2/F$ is nondecreasing, because its logarithmic derivative is $2\Phi/f_1-2f_1/F$ and $f_1^2\le\Phi F$ by the Cauchy-Schwarz inequality. The subtracted term is decreasing on $[0,\infty)$: its derivative is $\Phi(-u)/(3\sqrt{2\pi})-\varphi(u)(\frac12+\frac u{3\sqrt{2\pi}})$, and $\Phi(-u)\le\sqrt{\pi/2}\,\varphi(u)$. At $u=0$ the two terms are $1/\pi$ and $\frac14$. So $\mathrm{gap}(u)\ge1/\pi-1/4>0$, and $\mathcal D>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:I}
+For $u\in(0,1.035]$, $k\ge1/u$, $\sigma\ge0$ and $\psi\ge u/2$
+\[I\le\frac1u+\frac{\Phi(-u)}{\varphi(u)}\Bigl(\frac12+\frac u{3\sqrt{2\pi}}\Bigr).\]
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the variable in the expectation and $Z_0=4\beta_+-2uh\beta_+^2$. Write $\mathsf y=uh$.
+
+\emph{Step 1:} $Z\le Z_0+e^{-\mathsf y}1\{\beta\ge0\}+e^{-\mathsf y}(1+\beta)_+^21\{\beta<0\}$. For $\beta<0$ drop the second term of $Z$. Let $\beta\ge0$ and $\beta-1+\psi h>0$. With $\mathsf e=1-\psi h$
+\[Z=-2\beta^2\sinh\mathsf y+2\beta(e^{-\mathsf y}+\mathsf e\,e^{\mathsf y})+e^{-\mathsf y}-\mathsf e^2e^{\mathsf y}.\]
+As $\sinh\mathsf y\ge\mathsf y$, $Z-Z_0\le2\beta(2\cosh\mathsf y-2-\psi h\,e^{\mathsf y})+e^{-\mathsf y}$. By power series $2\cosh\mathsf y-2\le\mathsf y\sinh\mathsf y\le\mathsf ye^{\mathsf y}/2$, and $\psi h\ge\mathsf y/2$. So $Z-Z_0\le e^{-\mathsf y}$. Let $0\le\beta\le1-\psi h$. Then $\beta\le1-\mathsf y/2$, so $\mathsf y\le2$, and
+\[Z-Z_0=e^{-\mathsf y}(1+\beta)^2-4\beta+2\mathsf y\beta^2=e^{-\mathsf y}(1-\beta)^2-4\beta(1-e^{-\mathsf y})+2\mathsf y\beta^2 .\]
+As $1-e^{-\mathsf y}\ge\mathsf y(1-\mathsf y/2)\ge\mathsf y\beta$, this is at most $e^{-\mathsf y}(1-\beta)^2\le e^{-\mathsf y}$.
+
+\emph{Step 2:} $\int_0^\infty e^{-h^2/2}\,\E Z_0\dd h\le1/u$. Let $m$ be a standard normal variable independent of $n$. The integral is $\sqrt{2\pi}\,\E[(4(kn-\sigma m)_+-2um(kn-\sigma m)_+^2)1\{m>0\}]$. In polar coordinates $n=R\cos\vartheta$, $m=R\sin\vartheta$, and with $T=\sqrt{k^2+\sigma^2}$, $k=T\sin\phi$, $\sigma=T\cos\phi$, $\phi\in(0,\pi/2]$, we have $kn-\sigma m=TR\sin(\phi-\vartheta)$. This is positive with $m>0$ exactly for $\vartheta\in(0,\phi)$. We use $\E R=\sqrt{\pi/2}$, $\E R^3=3\sqrt{\pi/2}$ and
+\[\int_0^\phi\sin(\phi-\vartheta)\dd\vartheta=1-\cos\phi,\qquad\int_0^\phi\sin\vartheta\sin^2(\phi-\vartheta)\dd\vartheta=\tfrac13(1-\cos\phi)^2 .\]
+(Both sides of the second identity solve $j''+j=\sin^2\phi$, $j(0)=j'(0)=0$.) So the integral equals $2\mathsf Y-u\mathsf Y^2\le1/u$ with $\mathsf Y=T(1-\cos\phi)$.
+
+\emph{Step 3.} $\Pb(\beta\ge0)\le\frac12$. The density of $\beta$ is at most $1/(k\sqrt{2\pi})$, so $\E[(1+\beta)_+^2;\beta<0]\le1/(3k\sqrt{2\pi})\le u/(3\sqrt{2\pi})$. Finally $\int_0^\infty e^{-h^2/2-uh}\dd h=\Phi(-u)/\varphi(u)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:form}]
+(b) is Lemma \ref{lem:red} with Lemma \ref{lem:pos}. For (a) combine Lemma \ref{lem:small} with (b) for its $\varrho$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{Theorem \ref{thm:every}}{the theorem on every start}}\label{sec:proofevery}
+
+For $\gamma\le0$ and $K<\Kloc$ Theorem \ref{thm:form}(a) gives $\dot V\le-c|y|^2$ along every solution. $V$ bounds $x$, so solutions are global and bounded, $\int_0^\infty|y|^2\dd t<\infty$, $\dot y$ is bounded, and $y\to0$. It remains to find a neighbourhood in $\cU$ of each point $(\gamma_1,K_1)$ with $\gamma_1\in(-1,0]$ and $0<K_1\le\Kloc(\gamma_1)$. The case $K_1<\Kloc(\gamma_1)$ is included.
+
+\emph{Step 1: coupling.} Let $\Gamma$ have independent $N(0,1/S)$ entries and $G^\gamma=p_\gamma\Gamma+q_\gamma\Gamma\T$ with $p_\gamma=\frac12(\sqrt{1+\gamma}+\sqrt{1-\gamma})$, $q_\gamma=\frac12(\sqrt{1+\gamma}-\sqrt{1-\gamma})$. Then $G^\gamma$ has the covariances \eqref{eq:G}. For $B=KG^\gamma$, e.l.\ $\|B-K_1G^{\gamma_1}\|\le\varepsilon(\gamma,K)$ with $\varepsilon(\gamma,K)\to0$ as $(\gamma,K)\to(\gamma_1,K_1)$. We use Lemmas \ref{lem:neigh} and \ref{lem:energy} at $(\gamma_1,K_1)$ with $\rt=r$. Let $\xs$ belong to $K_1G^{\gamma_1}$ and $\tilde x$ to $B$, and let $Q_B(y)=|y|^2-y\cdot By+\tilde w\cdot y$. Then $\dot V=-Q_B(y)$ with $y=x-\tilde x$.
+
+For each $\varrho>0$ there are $\tilde c(\varrho),\varepsilon(\varrho)>0$ such that, with probability at least $1-C_\varrho e^{-c_\varrho S}$, for all $B$ with $\|B-K_1G^{\gamma_1}\|\le\varepsilon(\varrho)$
+\begin{equation}\label{eq:QB}
+ Q_B(y)\ge\tilde c(\varrho)|y|^2\qquad\text{for }y\ge-\tilde x,\ |y|\ge\varrho\sqrt S .
+\end{equation}
+Indeed, let $y_1=x-\xs\ge-\xs$. By \eqref{eq:close} $|y-y_1|$ and $|\tilde w-w|$ are at most $C\varepsilon\sqrt S$, so $|Q_B(y)-Q(y_1)|\le C\varepsilon(|y|^2+|y|\sqrt S+S)\le C_\varrho\varepsilon|y|^2$ and $|y_1|\ge|y|/2$ for small $\varepsilon$. Now use Theorem \ref{thm:form}(b) with $\varrho/2$. Moreover $Q_B(y)\ge-C_8|y|^2$ for all $y\ge-\tilde x$.
+
+\emph{Step 2: constants.} Let $C_2,c_1,r_1$ be as in Lemma \ref{lem:energy}. Put
+\[L=\frac{32C_2}{c_1},\qquad\varrho_2^2=\frac{r_1}{4L},\qquad c_9=\frac12\min\Bigl(\frac{c_1r_1}8,\frac{\tilde c(\varrho_2)r_1}2\Bigr),\]
+and choose $\varrho\le\varrho_2$ with $\varrho^2\le r_1$, $(C_8L+C_2)\varrho^2\le c_9$ and $3C_2\varrho^2\le c_9/2$. Let $\varepsilon=\min(\varepsilon(\varrho),\varepsilon(\varrho_2))$. We fix $B$ with $\|B-K_1G^{\gamma_1}\|\le\varepsilon$ on the event of the statements above, and any start in $(0,\infty)^S$. By \eqref{eq:QB}
+\begin{equation}\label{eq:three}
+ \dot V\le\begin{cases}-\tilde c(\varrho)|y|^2&\text{if }|y|\ge\varrho\sqrt S,\\-\tilde c(\varrho_2)|y|^2&\text{if }|y|\ge\varrho_2\sqrt S,\\C_8\varrho^2S&\text{if }|y|<\varrho\sqrt S.\end{cases}
+\end{equation}
+So $V$ grows at most linearly, and the solution is global.
+
+\emph{Step 3: steps in time.} (A) If $|y(t)|>\varrho\sqrt S$, there is a first later time with $|y|=\varrho\sqrt S$, because until then $V\ge0$ decreases at a rate of at least $\tilde c(\varrho)\varrho^2S$. Let $t_0=0$ if $|y(0)|\le\varrho\sqrt S$, and otherwise let $t_0$ be the end of a first step (A). We write $V(t)$ for $V(x(t))$. Now let $|y(t_k)|\le\varrho\sqrt S$ and $\mathcal I(t)=\int_{t_k}^t|y|^2$. As long as $\mathcal I\le r_1S$, define $t_{k+1}$ as follows.
+\begin{itemize}
+\item[(B1)] If $|y|\le\varrho\sqrt S$ somewhere in $[t_k+L/2,t_k+L]$, let $t_{k+1}$ be a point of this interval where $|y|$ is minimal.
+\item[(B2)] Otherwise let $t_{k+1}$ be the first $t>t_k+L$ with $|y(t)|=\varrho\sqrt S$.
+\item[(C)] If $\mathcal I(t'')=r_1S$ for some $t''$ before $t_{k+1}$ is reached, let $t_{k+1}=t''$ if $|y(t'')|\le\varrho\sqrt S$, and otherwise the end of a step (A) that starts at $t''$.
+\end{itemize}
+One of the cases occurs, since $\mathcal I$ reaches $r_1S$ if $|y|>\varrho\sqrt S$ from $t_k+L/2$ on for ever. In both cases (B)
+\begin{equation}\label{eq:endpoint}
+ |y(t_{k+1})|^2\le\frac2L\int_{t_k+L/2}^{t_k+L}|y|^2\dd t .
+\end{equation}
+
+\emph{Case (C): $V(t_{k+1})\le V(t_k)-c_9S$.} By \eqref{eq:three} it suffices to show this at $t''$. The times in $[t_k,t'']$ with $|y|<\varrho\sqrt S$ lie in $[t_k,t_k+L]$, and $V$ increases there by at most $C_8L\varrho^2S$ in total.
+
+If $t''-t_k\le2L$, the part of $\mathcal I(t'')$ with $|y|<\varrho_2\sqrt S$ is at most $2L\varrho_2^2S=r_1S/2$. So $V(t'')-V(t_k)\le-\tilde c(\varrho_2)r_1S/2+C_8L\varrho^2S\le-c_9S$.
+
+If $t''-t_k>2L$, let $s$ be a minimum point of $|y|$ on $[t''-L,t'']$, so $|y(s)|^2\le r_1S/L$ and $s>t_k+L$. If $\mathcal I(s)\ge r_1S/4$, Lemma \ref{lem:energy}(ii) on $[t_k,s]$ gives
+\[V(s)-V(t_k)\le-\frac{c_1r_1S}4+C_2\varrho^2S+\frac{C_2r_1S}L\le-\frac{c_1r_1S}8+C_2\varrho^2S\le-c_9S,\]
+and $V$ decreases on $[s,t'']$. If $\mathcal I(s)<r_1S/4$, the integral over $[s,t'']$ is at least $\frac34r_1S$, and its part with $|y|<\varrho_2\sqrt S$ is at most $L\varrho_2^2S=\frac14r_1S$. So $V$ falls by at least $\tilde c(\varrho_2)r_1S/2\ge2c_9S$ on $[s,t'']$, and $V(s)\le V(t_k)+C_8L\varrho^2S$.
+
+\emph{Cases (B).} With $Y_k^2=\mathcal I(t_{k+1})$, Lemma \ref{lem:energy}(ii) gives
+\[V(t_{k+1})\le V(t_k)-c_1Y_k^2+C_2|y(t_k)|^2+C_2|y(t_{k+1})|^2 .\]
+
+\emph{Step 4: summation.} Sum over the steps $k<k_0$. At the end $t_{k+1}$ of a (B) step the term $C_2|y(t_{k+1})|^2$ occurs at most twice, once in the bound for step $k$ and once, for the starting value, in the bound for step $k+1$. If the next step is also a (B) step, use \eqref{eq:endpoint}. The interval there lies in $[t_k,t_{k+2}]$, since $t_{k+2}\ge t_{k+1}+L/2\ge t_k+L$, and for the (B) steps these intervals cover each time at most twice. So the sum of these terms is at most $2\cdot2C_2\cdot\frac2L\sum_{(B)}Y_k^2=\frac{c_1}4\sum_{(B)}Y_k^2$. All other terms are at most $C_2\varrho^2S$. They belong to the first or the last step or to a neighbouring (C) step, with at most two for each (C) step, and $2C_2\varrho^2S\le c_9S/2$. Hence
+\[V(t_{k_0})\le V(t_0)+2C_2\varrho^2S-\frac{c_1}2\sum_{(B),k<k_0}Y_k^2-\frac{c_9S}2\,\#\{\text{(C) steps }k<k_0\}.\]
+As $V\ge0$, the number of (C) steps and $\sum_{(B)}Y_k^2$ are finite. A (C) step contributes at most $r_1S$ to $\int|y|^2$ before its part (A). On the parts (A) $\int|y|^2$ is at most the decrease of $V$ divided by $\tilde c(\varrho)$, and the total decrease there is at most $V(x(0))$ plus the total increase elsewhere, which is at most $C_8$ times the integral of $|y|^2$ over the other parts. So
+\begin{equation}\label{eq:total}
+ \int_0^\infty|y|^2\dd t\le C\,\bigl(V(x(0))+S\bigr).
+\end{equation}
+Here we used that every (B) step has length at least $L/2$, so the steps exhaust $[0,\infty)$. Then $V$ and $x$ are bounded, $\dot y$ is bounded, and $y\to0$, that is, $x(t)\to\tilde x$.
+
+\emph{Step 5.} For $(\gamma,K)$ close to $(\gamma_1,K_1)$, $B=KG^\gamma$ satisfies the assumption e.l., and $\tilde x$ is the unique uninvadable equilibrium, e.l., by \cite[Theorem 1]{one}. This is the neighbourhood we need. \qed
+
+\begin{remark}
+If $\sum_ix_i(0)\le C_0S$ and $\sum_i(\log x_i(0))^2\le C_0S$, then $V(x(0))\le CS$, and \eqref{eq:total} and Lemma \ref{lem:time} give for each $\varepsilon>0$ a time $T$ that does not depend on $S$ with $V(x(t))\le\varepsilon S$ for all $t\ge T$.
+\end{remark}
+
+\section{The end of logarithmic Lyapunov functions}\label{sec:end}
+
+We prove Theorem \ref{thm:end}. Let $M$ be a real $k\times k$ matrix. If there is a symmetric matrix $\mathsf X\ge0$ with $(M\mathsf X)_{ii}<0$ for all $i$, then there is no $d\in[0,\infty)^k\setminus\{0\}$ with $DM+M\T D\ge0$, $D=\diag(d)$. Otherwise $0\le\tr((DM+M\T D)\mathsf X)=2\sum_id_i(M\mathsf X)_{ii}<0$.
+
+\begin{lemma}\label{lem:dual}
+Let $\kappa_0>0$ and $K\sqrt{2qk/S}\ge1+\kappa_0$. Let $G_k$ be elliptic of size $k$, $h\sim N(0,I_k/S)$ independent, $\bar\omega,\bar e\in\R^k$ orthonormal with $\max_i(\bar\omega_i^2+\bar e_i^2)\le\frac14$, $\Pi=I-\bar\omega\bar\omega\T$, and $a,\tau,\tau'\in\R$. For
+\[M=\Pi+a\,\bar\omega\bar\omega\T+\tau\,\bar e\bar\omega\T+\tau'\,\bar\omega\bar e\T-K\bigl(\Pi G_k\Pi+\sqrt{1-\gamma^2}\,\bar\omega h\T\Pi\bigr)\]
+there is, with probability at least $1-Ce^{-cS}$ and $C,c$ depending on $\gamma,K,\kappa_0$, a symmetric matrix $\mathsf X\ge0$ with $(M\mathsf X)_{ii}<0$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Condition on $h$. Let $\mathsf E$ be the orthogonal complement of $\operatorname{span}(\bar\omega,\bar e,h)$, $P_{\mathsf E}$ its projector and $\Pi'=\Pi-P_{\mathsf E}$, which has rank 2. Let $\hat h$ be the unit vector along $h-(\bar\omega\cdot h)\bar\omega-(\bar e\cdot h)\bar e$. The assumption gives $k\ge cS$, so $|h|^2$ is bounded below, e.l., while $\max_i|h_i|$ is small. So it is e.l.\ that $\hat h_i^2\le\frac14$ for all $i$, so $|P_{\mathsf E}e_i|^2\ge\frac12$ for the unit vectors $e_i$. Write $G_k=\mathsf H+\mathsf A$ with $\mathsf H$ symmetric and $\mathsf A$ antisymmetric. These parts are independent. For $\varepsilon_1>0$ and $\ell=\lceil\varepsilon_1S\rceil$ let $\mathsf X$ be the projector on the span of the top $\ell$ eigenvectors of $P_{\mathsf E}\mathsf HP_{\mathsf E}$ on $\mathsf E$. Then $\mathsf X$ annihilates $\bar\omega,\bar e,h$, and
+\[M\mathsf X=\mathsf X-K\bigl(P_{\mathsf E}\mathsf H\mathsf X+P_{\mathsf E}\mathsf A\mathsf X+\Pi'G_k\mathsf X\bigr).\]
+
+\emph{Diagonal of $\mathsf X$.} The law of $P_{\mathsf E}\mathsf HP_{\mathsf E}$ is invariant under rotations of $\mathsf E$, so $\mathsf X$ projects on a uniformly distributed subspace of dimension $\ell$. Hence e.l.\ $\mathsf X_{ii}\ge\ell/(4k)\ge\varepsilon_1/4$ for all $i$.
+
+\emph{Symmetric part.} $(P_{\mathsf E}\mathsf H\mathsf X)_{ii}\ge\lambda_\ell\mathsf X_{ii}$, where $\lambda_\ell$ is the $\ell$-th largest eigenvalue. The off-diagonal entries of $\mathsf H$ have variance $q/(2S)$, so by the semicircle law and Gaussian concentration e.l.\ $\lambda_\ell\ge\sqrt{2qk/S}-\eta(\varepsilon_1)$ with $\eta(\varepsilon_1)\to0$ as $\varepsilon_1\to0$.
+
+\emph{The other parts.} $\mathsf A$ is independent of $(\mathsf X,h)$. Given these, $(P_{\mathsf E}\mathsf A\mathsf X)_{ii}=(P_{\mathsf E}e_i)\cdot\mathsf A(\mathsf Xe_i)$ is a centred Gaussian variable with variance at most $C\mathsf X_{ii}/S$. So $|(P_{\mathsf E}\mathsf A\mathsf X)_{ii}|\le\eta\mathsf X_{ii}$ except with probability $2e^{-c\eta^2S\mathsf X_{ii}}$. The entries $\pi\cdot G_kv$ with $\pi$ in the range of $\Pi'$ and $v\in\mathsf E$ are Gaussian. Their covariance with $\pi_1\cdot G_kv_1$, $\pi_1,v_1\in\mathsf E$, vanishes, so they are independent of $\mathsf X$, and $(\Pi'G_k\mathsf X)_{ii}$ satisfies the same bound.
+
+By the union bound e.l.\ $(M\mathsf X)_{ii}\le\mathsf X_{ii}\bigl[1-K(\sqrt{2qk/S}-\eta(\varepsilon_1)-2\eta)\bigr]<0$ for all $i$, if $\varepsilon_1$ and $\eta$ are small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:end}]
+Let $V_d$ be nonincreasing near $\xs$ in $(0,\infty)^S$. By continuity of $\dot V_d$ it is also nonincreasing near $\xs$ on the face $\{x:x_i=0\text{ for }i\notin A\}$. There $\dot V_d=-\sum_{i\in A}d_iy_i(M_Ay)_i$ with $M_A=I-KG_{AA}$ and small $y\in\R^A$ arbitrary. So $DM_A+M_A\T D\ge0$ with $D=\diag(d_i)_{i\in A}$. It remains to show that $M_A$ satisfies the conclusion of Lemma \ref{lem:dual}, e.l. By Lemma \ref{lem:Neps} it suffices to show this under $\Pb_{x,w}$ for $(x,w)\in\cN_\varepsilon$ with small $\varepsilon$. By \cite[(21)]{one} $M_A$ has the form of Lemma \ref{lem:dual} with $\bar\omega=x_A/|x|$, $a=\sum_ix_i/|x|^2$, $\bar e$ the unit vector along $\mathbf 1_A/|x|-a\bar\omega$, and $\tau'=\gamma\tau$. As $X$ is square integrable, $\max_ix_i^2\le\varepsilon'S$ with $\varepsilon'\to0$ as $\varepsilon\to0$, and $\tau$ is bounded below, because $X$ is not constant on $\{X>0\}$. So $\bar\omega_i^2$ and $\bar e_i^2$ are at most $\frac18$ for small $\varepsilon$. Finally $2qK^2k/S$ is close to $\omega(K)$, which is larger than 1 for $K>\Kloc$ by Lemma \ref{lem:Kloc}.
+\end{proof}

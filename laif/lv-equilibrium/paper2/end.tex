@@ -1,0 +1,49 @@
+\section{Scope and checks}\label{sec:scope}
+
+The theorems concern $S\to\infty$ for fixed parameters. The constants of the convergence theorems come partly from compactness. They are not explicit, and they are not uniform as $K\to\sqrt2/(1+\gamma)$ or $|\gamma|\to1$, those of Theorem \ref{thm:typical} are not uniform as the left side of \eqref{eq:H} tends to 1, and those of Theorem \ref{thm:larger} are not uniform as the condition \eqref{eq:S} degenerates. The constants of Theorem \ref{thm:time}, and for $\gamma>0$ those of Theorem \ref{thm:growth}, are not uniform as $K\downarrow K_+(\gamma)$. The time $T_0$ is not explicit. At $K=\sqrt2/(1+\gamma)$, $\gamma\le0$, only the logarithmic bound of Theorem \ref{thm:growth} is proved. The equilibrium of Theorem \ref{thm:basin} attracts all starts with $V(x(0))\le r_*S$. This does not cover all starts with $|x(0)-\xs|\le c\sqrt S$, since some species may start at extremely small abundances.
+
+Theorems \ref{thm:typical} and \ref{thm:larger} need a start that does not depend on $G$, up to the small change in \eqref{eq:data}. For $\gamma>0$ convergence from such starts is open for larger $K$ below $\sqrt2/(1+\gamma)$ than in Theorems \ref{thm:typical}, \ref{thm:larger} and \ref{thm:every}.
+
+For $\gamma>0$ Theorem \ref{thm:every} covers neighbourhoods of the points $(0,K)$, $K\le\Kloc(0)$, only. Convergence from every positive start is open for larger $K$, and for unequal growth rates it is open for $K\ge\Kpd$. Theorem \ref{thm:end} excludes the functions $V_d$, not other Lyapunov functions.
+
+Theorems \ref{thm:growth} and \ref{thm:time} concern starts and growth rates that do not depend on $G$, and a level $\Lambda$ that is fixed before $S\to\infty$. Whether solutions cease to exist in finite time is not treated here, nor is the behaviour for $\gamma>0$ and $\sqrt2/(1+\gamma)\le K\le K_+(\gamma)$. The numerical values of $K_+$ in Table \ref{tab:S} are not proved. The inequalities $\sqrt2/(1+\gamma)<K_+(\gamma)<\sqrt2$ are proved in Lemma \ref{lem:Kplus}.
+
+\paragraph{Numerical checks.} Figure \ref{fig:decay} shows $V$ along solutions for three community sizes. While $V$ falls by about five orders of magnitude, up to $t=150$, the three values differ by a factor of at most 2.6. At $t=300$, where $V/S<10^{-5}$, the factor is 6.6. No systematic slowing with $S$ is visible, in agreement with \eqref{eq:rate}, and the decay is much faster than $1/\log t$. For $\gamma=0$ and $\gamma=-0.5$, with $S=200$ and $800$, a local search for the minimum of $Q(y)/|y|^2$ over $y\ge-\xs$ found positive values in all samples at $0.95\,\Kloc$ and negative values at $1.2\,\Kloc$. For $S=100$, or closer to $\Kloc$, single samples with negative values occur. At $1.03\,\Kloc$, for $S=600$, solutions from starts that were chosen from $G$, with abundances between $10^{-20}$ and $150$, approached the equilibrium. The memory term in \eqref{eq:memory} was compared with simulations of communities with one species removed (25 species, one matrix in each case): for $S=500$ the root mean square error was 0.036 against a term of size 0.326 for $\gamma=-0.5$, $K=1.6$, and 0.030 against 0.445 for $\gamma=-0.9$, $K=3$. The identity \eqref{eq:ygy} was tested along the dynamics for $\gamma=-0.7,-0.3,0.6$, with one matrix in each case. The error, divided by $|y|^2$, was at most 0.035 for $S=500$ and 0.015 for $S=2000$. Near $\sqrt2/(1+\gamma)$ small communities often have no or several uninvadable equilibria \cite[Section 10]{one}.
+
+For Theorem \ref{thm:growth} the dynamics were followed up to time 60 for $S=1500$, equal rates and starts drawn uniformly from $[0.5,1.5]$, with one matrix in each case. The mean square abundance settled at 32 for $\gamma=0$, $K=1.3$, at 55 for $\gamma=0.5$, $K=0.88$, and at 47 for $\gamma=-0.5$, $K=2.6$. It exceeded $10^6$ for $\gamma=0$, $K=1.5$ and $1.7$, for $\gamma=0.5$, $K=0.95$ and $1.05$, and for $\gamma=-0.5$, $K=3.2$. The limits $\sqrt2/(1+\gamma)$ are $1.414$, $0.943$ and $2.828$, so growth was also seen for $\gamma=0.5$ below $K_+$. At $\gamma=0$, $K=1.414$ the mean square abundance settled near 383, and at $\gamma=-0.5$, $K=2.85$ it was between 4000 and 18000 at the recorded times from 10 on. The first value of $K$ lies just below the limit $\sqrt2=1.41421\ldots$, the second just above the limit, where this size is too small to show the growth. For Theorem \ref{thm:time} we recorded when the mean square abundance passes the levels $10^2,10^4,10^6,10^9$, for equal rates, the same kind of starts and one matrix with $\gamma=0$, $K=1.7$, $S=1600$. The times are $1.177,1.371,1.395,1.397$. The values for \eqref{eq:S} in Table \ref{tab:S} come from a floating point evaluation on a grid and are not proved. The proofs do not use these computations. The scripts are available at \url{https://github.com/ssenge/LAIF}, folder \texttt{laif/lv-equilibrium}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6cm,xmode=log,ymode=log,xmin=0.1,xmax=300,ymin=5e-7,ymax=3,axis lines=left,font=\small,
+ xlabel={time $t$},ylabel={$V(x(t))/S$},legend style={draw=none,font=\small,at={(0.03,0.05)},anchor=south west},legend cell align=left]
+\addplot[thick,color={rgb,255:red,0;green,114;blue,178}] table[x=t,y=S200,col sep=comma] {decay.csv};
+\addlegendentry{$S=200$}
+\addplot[thick,dashed,color={rgb,255:red,213;green,94;blue,0}] table[x=t,y=S800,col sep=comma] {decay.csv};
+\addlegendentry{$S=800$}
+\addplot[thick,densely dotted,color={rgb,255:red,0;green,158;blue,115}] table[x=t,y=S3200,col sep=comma] {decay.csv};
+\addlegendentry{$S=3200$}
+\end{axis}
+\end{tikzpicture}
+\caption{The function $V$ along the solution of \eqref{eq:lv} with $x_i(0)=1$, for $\gamma=0$, $r_i=1$, $K=1.1$ and one matrix for each $S$. The range where convergence was known before ends at $K=0.707$.}
+\label{fig:decay}
+\end{figure}
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{one} S. Senge, Exactly one uninvadable equilibrium in large random Lotka-Volterra communities, preprint (2026).
+\bibitem{bunin} G. Bunin, Ecological communities with Lotka-Volterra dynamics, Physical Review E 95 (2017) 042414.
+\bibitem{galla} T. Galla, Dynamically evolved community size and stability of random Lotka-Volterra ecosystems, Europhysics Letters 123 (2018) 48004.
+\bibitem{review} I. Akjouj, M. Barbier, M. Clenet, W. Hachem, M. Maïda, F. Massol, J. Najim, V. C. Tran, Complex systems in ecology: a guided tour with large Lotka-Volterra models and random matrices, Proceedings of the Royal Society A (2024). Preprint arXiv:2212.06136.
+\bibitem{lsr} T. Louis-Sarrola, V. Ros, Fragile vs robust multiple equilibria phases in generalized Lotka-Volterra model with non-reciprocal interactions, SciPost Physics 21 (2026) 014. doi:10.21468/scipostphys.21.1.014.
+\bibitem{clenet} M. Clenet, H. Ferchichi, J. Najim, Equilibrium in a large Lotka-Volterra system with pairwise correlated interactions, Stochastic Processes and their Applications (2022). doi:10.1016/j.spa.2022.08.004.
+\bibitem{sym} I. Akjouj, W. Hachem, M. Maïda, J. Najim, Equilibria of large random Lotka-Volterra systems with vanishing species: a mathematical approach, Journal of Mathematical Biology 89 (2024) 61.
+\bibitem{elliptic} M.-Y. Gueddari, W. Hachem, J. Najim, Elliptic approximate message passing and an application to theoretical ecology, Random Matrices: Theory and Applications (2025). doi:10.1142/s2010326325500182.
+\bibitem{touboul} J. D. Touboul, Universality in randomly connected neural networks: old and new on a conjecture of Geman and Hwang, arXiv:2610.38893 (2026).
+\bibitem{bbvh} A. S. Bandeira, M. T. Boedihardjo, R. van Handel, Matrix concentration inequalities and free probability, Inventiones mathematicae 234 (2023) 419--487.
+\bibitem{vershynin} R. Vershynin, High-dimensional probability: an introduction with applications in data science, Cambridge University Press (2018).
+\bibitem{vitale} R. A. Vitale, Some comparisons for Gaussian processes, Proceedings of the American Mathematical Society 128 (2000) 3043--3046.
+\end{thebibliography}

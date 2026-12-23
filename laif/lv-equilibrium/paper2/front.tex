@@ -1,0 +1,290 @@
+\begin{abstract}
+We consider the Lotka-Volterra dynamics of $S$ species with self-regulation of strength 1 and Gaussian random interactions of variance $K^2/S$ between species, in which the two effects within a pair of species have correlation $\gamma\in(-1,1)$. For $K<\sqrt2/(1+\gamma)$ such a community has, with high probability for large $S$, exactly one equilibrium that no absent species can invade. We study when the dynamics converge to it, and what happens for larger $K$.
+
+For $\gamma\le0$ the value $\sqrt2/(1+\gamma)$ separates two regimes for starts that are chosen independently of the interactions, with abundances between two positive constants. Below it the dynamics converge to the equilibrium with high probability. From this value on, the mean square abundance exceeds every level that is fixed before $S$, within a time that grows like the logarithm of the level. For larger $K$ the bound on this time does not depend on the level. This transition was predicted by calculations in statistical physics.
+
+In detail, for every $\gamma\le0$, bounded growth rates whose mean square is bounded below, and every $K<\sqrt2/(1+\gamma)$, the dynamics converge to the equilibrium from every such start. The probability of failure is exponentially small in $S$, so the statement holds at the same time for exponentially many starts. The time needed to come close to the equilibrium does not depend on $S$. For $\gamma>0$ the same holds under an explicit condition on $K$ and the growth rates. For equal growth rates this condition is an upper bound on $K$. For $\gamma=0.3$ the bound is $0.963$, while $\sqrt2/(1+\gamma)=1.087$ (both rounded down). A weaker explicit condition is also sufficient. For the same kind of starts and growth rates, growth beyond every fixed level is proved for $\gamma\le0$ and all $K\ge\sqrt2/(1+\gamma)$, and for $\gamma>0$ and $K$ above a value $K_+(\gamma)$ with $\sqrt2/(1+\gamma)<K_+(\gamma)<\sqrt2$. The time bound that does not depend on the level holds for $\gamma\le0$, $K>\sqrt2/(1+\gamma)$ and for $\gamma>0$, $K>K_+(\gamma)$, also without a lower bound on the growth rates. The probability of failure is again exponentially small in $S$. We do not decide whether solutions cease to exist in finite time.
+
+For all $\gamma\in(-1,1)$ and $K<\sqrt2/(1+\gamma)$ the equilibrium has a basin of attraction whose size grows in proportion to $S$, in the sense of the usual logarithmic Lyapunov function. The basin persists under all perturbations of the interaction matrix of small operator norm.
+
+For equal growth rates and $\gamma\le0$, with high probability, the dynamics converge from every positive start for $K$ up to a threshold $\Kloc(\gamma)$ and slightly beyond it. The threshold is given by $2(1+\gamma)K^2\alpha=1$, where $\alpha$ is the limiting fraction of surviving species. Before, this was known for $K<1/\sqrt{2(1+\gamma)}$. For $\gamma=0$ the range grows from $0.707$ to $0.790$.
+
+For equal growth rates, every $\gamma\in(-1,1)$ and $\Kloc(\gamma)<K<\sqrt2/(1+\gamma)$, with high probability no weighted logarithmic Lyapunov function decreases near the equilibrium.
+\end{abstract}
+
+\section{Introduction}
+
+We study the Lotka-Volterra system
+\begin{equation}\label{eq:lv}
+ \dot x_i=x_i\bigl(r_i-x_i+K(Gx)_i\bigr),\qquad i=1,\dots,S,
+\end{equation}
+with growth rates $r_i\ge0$ and a centred Gaussian matrix $G$ with
+\begin{equation}\label{eq:G}
+ \operatorname{Var}G_{ij}=\tfrac1S,\quad\operatorname{Cov}(G_{ij},G_{ji})=\tfrac\gamma S\ (i\ne j),\quad\operatorname{Var}G_{ii}=\tfrac{1+\gamma}S,
+\end{equation}
+and all other pairs of entries independent. Models of this kind describe communities with many species whose interactions are not known in detail \cite{bunin,galla,review}. An equilibrium $\xs\ge0$ is \emph{uninvadable} if every absent species would decline when it is introduced in small numbers, that is, if
+\begin{equation}\label{eq:fix}
+ \xs=(r+KG\xs)_+ .
+\end{equation}
+
+For $\gamma\in(-1,1)$ and $K<\sqrt2/(1+\gamma)$ equation \eqref{eq:fix} has exactly one solution, with a probability that tends to 1 exponentially fast \cite{one}. The solution is locally stable, and its coordinates follow a truncated Gaussian law. These statements do not tell where a community goes that starts far from equilibrium. If $K<1/\sqrt{2(1+\gamma)}$, the symmetric part of $I-KG$ is positive definite with high probability, and a classical Lyapunov function shows convergence from every positive start \cite{review,clenet}. Beyond this range calculations with dynamical mean-field theory predict convergence up to $\sqrt2/(1+\gamma)$ \cite{bunin,galla}. This is also the picture in \cite{lsr}, from replica calculations and numerics. In these calculations the mean square abundance diverges as $K\to\sqrt2/(1+\gamma)$, and a phase of unbounded growth is described in \cite{bunin,lsr}. To our knowledge, neither convergence beyond $K<1/\sqrt{2(1+\gamma)}$ nor growth beyond every fixed level has been proved before. The question whether the equilibrium is globally stable is asked in the preprint of \cite{review}, Section 3.1.3.
+
+Local stability and uniqueness together do not imply convergence. The matrix $I-KG$ is far from normal, so small disturbances can grow by a large factor before they decay, and cycles or chaotic motion at a distance from the equilibrium are not excluded. The results below exclude them for three classes of starts. They also show that for $\gamma\le0$ the behaviour from starts that do not depend on $G$ changes at $\sqrt2/(1+\gamma)$: from this value on the mean square abundance exceeds, with high probability, every fixed level at some time.
+
+\paragraph{Notation.} For the solution $\xs$ let $A=\supp\xs$, and for $x\in(0,\infty)^S$ let
+\begin{equation}\label{eq:V}
+ V(x)=\sum_{i\in A}\Bigl(x_i-\xs_i-\xs_i\log\frac{x_i}{\xs_i}\Bigr)+\sum_{i\notin A}x_i\ \ge0 .
+\end{equation}
+This is the usual logarithmic Lyapunov function. $V(x)=0$ only for $x=\xs$. The empirical law of the growth rates is $\nu_S=S^{-1}\sum_i\delta_{r_i}$. Except in Theorem \ref{thm:time} and its proof, $\cK$ is a compact set of laws on $[0,\infty)$, for weak convergence with second moments, that does not contain the point mass at 0, and $r$ is deterministic with $\nu_S\in\cK$. Equal rates $r_i=1$ are the case $\cK=\{\delta_1\}$. Norms of matrices are operator norms, and $|\cdot|$ is the Euclidean norm.
+
+\subsection*{A basin of attraction for every correlation}
+
+\begin{theorem}\label{thm:basin}
+Let $\gamma\in(-1,1)$ and $0<K<\sqrt2/(1+\gamma)$. There are $\varepsilon_*,r_*,C,c>0$ that depend only on $\gamma,K,\cK$ such that with probability at least $1-Ce^{-cS}$ the following holds for all real matrices $B$ and all $\rt\in\R^S$ with $\|B-KG\|\le\varepsilon_*$ and $|\rt-r|\le\varepsilon_*\sqrt S$ at once. The system
+\begin{equation}\label{eq:B}
+ \dot x_i=x_i\bigl(\rt_i-x_i+(Bx)_i\bigr)
+\end{equation}
+has an uninvadable equilibrium $\xs(B,\rt)$ with $|\xs(B,\rt)-\xs|\le C\sqrt S\,(\|B-KG\|+|\rt-r|/\sqrt S)$. Every solution of \eqref{eq:B} with $x(0)\in(0,\infty)^S$ and $V(x(0))\le r_*S$ is global and converges to it, and
+\[\int_0^\infty|x(t)-\xs(B,\rt)|^2\dd t\le C\,V(x(0)),\qquad V(x(t))\le C\,V(x(0))\quad(t\ge0).\]
+Here $V$ is formed with $\xs(B,\rt)$ in place of $\xs$. The start may depend on $G$ and $B$.
+\end{theorem}
+
+For $B=KG$, $\rt=r$ this is a basin of attraction of the equilibrium of \eqref{eq:lv}. A state in which each species has an abundance of order 1 has $V$ of order $S$, so $r_*S$ is the natural scale. The constant $r_*$ is not explicit, and it is very small. The function $V$ itself need not decrease along the solution, see Theorem \ref{thm:end}.
+
+\subsection*{Starts that do not depend on the interactions}
+
+For $K<\sqrt2/(1+\gamma)$ and a law $\nu$ of growth rates let $\alpha_*(\nu)=\E\Phi(\rho u_*(\nu))$, where $\rho$ has law $\nu$, $\Phi$ is the standard normal distribution function and $u_*(\nu)$ is from \cite[Lemma 15]{one}. By \cite[Theorem 3]{one} the fraction of species that survive in the equilibrium is close to $\alpha_*(\nu_S)$ with high probability. Let $z_*(\nu)$ be the number from (18) of \cite{one}; it satisfies $z_*^2-z_*+\gamma K^2\alpha_*=0$, and $z_*\ge1$ for $\gamma\le0$. Put $\delta(z)=\frac{1-z}{2(1+z)}$ for $0<z\le1$ and $\delta(z)=0$ for $z\ge1$.
+
+\begin{theorem}\label{thm:typical}
+Let $\gamma\in(-1,1)$, $0<K<\sqrt2/(1+\gamma)$, $0<a\le b$ and $R_0,m_0>0$, and suppose that
+\begin{equation}\label{eq:H}
+ (1+\gamma)^2K^2\bigl(\alpha_*(\nu)+\delta(z_*(\nu))\bigr)<1\qquad\text{for all laws $\nu$ on $[0,R_0]$ with }\textstyle\int\rho^2\dd\nu\ge m_0 .
+\end{equation}
+There are $\varepsilon_0,C,c>0$ that depend only on $\gamma,K,a,b,R_0,m_0$ such that for all $r\in[0,R_0]^S$ with $|r|^2\ge m_0S$ and all $x(0)\in[a,b]^S$, both deterministic, with probability at least $1-Ce^{-cS}$ the following holds for all $B,\rt$ and $X(0)\in(0,\infty)^S$ with
+\begin{equation}\label{eq:data}
+ \|B-KG\|\le\varepsilon_0,\quad|\rt-r|\le\varepsilon_0\sqrt S,\quad|X(0)-x(0)|+|\log X(0)-\log x(0)|\le\varepsilon_0\sqrt S
+\end{equation}
+at once. The solution $X$ of \eqref{eq:B} with start $X(0)$ is global and converges to $\xs(B,\rt)$, and for all $t\ge0$
+\begin{equation}\label{eq:rate}
+ V(X(t))+\int_t^\infty|X(s)-\xs(B,\rt)|^2\dd s\le\frac{C\,S}{\log(2+t)} .
+\end{equation}
+For $\gamma\in(-1,0]$ the condition \eqref{eq:H} holds for every $K<\sqrt2/(1+\gamma)$.
+\end{theorem}
+
+Here $\log$ acts on each coordinate, and $V$ is formed with $\xs(B,\rt)$. For $B=KG$, $\rt=r$, $X(0)=x(0)$ this is convergence for the system \eqref{eq:lv}. By \eqref{eq:rate} $V(X(t))\le\varepsilon S$ for all $t\ge e^{C/\varepsilon}$, a time that does not depend on $S$. We do not claim that the rate $1/\log t$ is optimal.
+
+So for $\gamma\le0$ convergence from starts that do not depend on $G$ holds in the whole range in which the equilibrium is known to be unique. For $\gamma>0$ the proof uses \eqref{eq:H} only on a compact class of laws that contains $\nu_S$. As $\alpha_*$ and $z_*$ are continuous, it is enough that the left side of \eqref{eq:H} is at most $1-\varsigma$ at $\nu=\nu_S$ with a fixed $\varsigma>0$, and the constants then depend on $\varsigma$ too. For equal rates take $R_0=m_0=1$. Then $\delta_1$ is the only law in \eqref{eq:H}. The left side increases in $K$: $K^2\alpha_*$ does so by Lemma \ref{lem:Kloc}, $z_*$ is the larger root of its equation by \cite[Lemma 16]{one}, so for $\gamma>0$ it decreases in $K^2\alpha_*$, and $\delta$ is nonincreasing in $z$. As $K\to\sqrt2/(1+\gamma)$ we have $K^2\alpha_*\to(1+\gamma)^{-2}$. For $\gamma>0$ then $z_*\to1/(1+\gamma)$, and the left side tends to $2(1+\gamma)/(2+\gamma)>1$. Let $K_{\mathrm{typ}}(\gamma)$ be the value of $K$ at which it equals 1 if $\gamma>0$, and $K_{\mathrm{typ}}(\gamma)=\sqrt2/(1+\gamma)$ if $\gamma\le0$. So for equal rates \eqref{eq:H} is the condition $K<K_{\mathrm{typ}}(\gamma)$, see Table \ref{tab:K}.
+
+\begin{corollary}\label{cor:typical}
+In the setting of Theorem \ref{thm:typical}, for a set of at most $e^{cS/2}$ starts in $[a,b]^S$ that is fixed independently of $G$, with probability at least $1-Ce^{-cS/2}$ the conclusion holds for all of them at once.
+\end{corollary}
+
+Hence different histories of the same community, for example many fixed vectors of initial abundances, lead to the same final state.
+
+\paragraph{A larger range for $\gamma>0$.} For a law $\nu$ of growth rates let $\rho$ have law $\nu$, let $\mathsf n,\mathsf n'$ be standard normal and $\rho,\mathsf n,\mathsf n'$ independent. Put $v_*=u_*(\nu)^{-2}$, $\mathsf Y=\rho+\sqrt{v_*}\,\mathsf n$, $\mathsf x=\mathsf Y_+/z_*(\nu)$, $\mathsf w=\mathsf Y_-$ and $m_{\mathsf x}=(\E\mathsf x^2)^{1/2}$. For $\ell>0$, $\tau\in[-1,1]$ let $\mathsf h=(1+\gamma)K\ell\,(\tau\mathsf n+\sqrt{1-\tau^2}\,\mathsf n')$, and for $\lambda>0$, $\mu\in\R$ let
+\begin{equation}\label{eq:frakD}
+\begin{gathered}
+ \mathfrak D_{\lambda,\mu}(\nu,\ell,\tau)=-1+\frac\lambda2-\frac{\mu\tau m_{\mathsf x}}\ell+\frac1{\ell^2}\,\E\,\Psi_{\lambda,\mu}(\mathsf x,\mathsf w,\mathsf h),\\
+ \Psi_{\lambda,\mu}(x,w,h)=\sup_{p\ge0}\Bigl[(p-x)(h-w+\mu x)-\frac\lambda2(p-x)^2\Bigr].
+\end{gathered}
+\end{equation}
+The supremum is attained at $p=(x+(h-w+\mu x)/\lambda)_+$, so $\mathfrak D$ is an explicit Gaussian integral.
+
+\begin{theorem}\label{thm:larger}
+Theorem \ref{thm:typical} and Corollary \ref{cor:typical} hold with \eqref{eq:H} replaced by the following condition: for all laws $\nu$ on $[0,R_0]$ with $\int\rho^2\dd\nu\ge m_0$, all $\ell>0$ and all $\tau\in[-1,1]$ with $m_{\mathsf x}+\tau\ell\ge0$,
+\begin{equation}\label{eq:S}
+ \mathfrak D_{\lambda,\mu}(\nu,\ell,\tau)<0\qquad\text{for some }\lambda>0,\ \mu\in\R .
+\end{equation}
+The condition \eqref{eq:H} implies \eqref{eq:S}.
+\end{theorem}
+
+Table \ref{tab:S} compares the two conditions for equal rates. The values for \eqref{eq:S} come from a floating point evaluation on a grid of $(\ell,\tau)$ and are not proved. For $K<K_{\mathrm{typ}}$ the condition \eqref{eq:S} follows from \eqref{eq:H}. For larger $K$ it was evaluated only at the value given and at those of its multiples by $0.98$, $0.95$ and $0.92$ that exceed $K_{\mathrm{typ}}$. We do not prove that \eqref{eq:S} is monotone in $K$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccc}
+\toprule
+$\gamma$ & \eqref{eq:H}: $K_{\mathrm{typ}}$ & \eqref{eq:S}, numerical & $\sqrt2/(1+\gamma)$ & $K_+$\\
+\midrule
+0.1 & 1.227 & 1.273 & 1.285 & 1.293\\
+0.3 & 0.963 & 1.035 & 1.087 & 1.152\\
+0.5 & 0.786 & 0.858 & 0.942 & 1.117\\
+0.7 & 0.659 & 0.726 & 0.831 & 1.111\\
+0.9 & 0.565 & 0.626 & 0.744 & 1.109\\
+\bottomrule
+\end{tabular}
+\caption{The conditions \eqref{eq:H} and \eqref{eq:S} for $\gamma>0$ and equal growth rates: the end $K_{\mathrm{typ}}$ of the range of \eqref{eq:H}, the largest $K$ at which \eqref{eq:S} was found to hold in a floating point evaluation (not proved), the end of the range with a unique equilibrium, and the value $K_+$ of Theorem \ref{thm:growth}, above which typical solutions exceed every fixed level. All values are floating point values, those for $K_+$ rounded up and the others rounded down.}
+\label{tab:S}
+\end{table}
+
+\subsection*{At and above the limit}
+
+For $\gamma\in(-1,0]$ put $K_+(\gamma)=\sqrt2/(1+\gamma)$. For $\gamma\in(0,1)$ let $\mathsf n,\mathsf n'$ be independent standard normal variables, and let $\mathfrak F(\gamma)$ be the set of all $K\in(0,\sqrt2]$ for which there is a random variable $\mathsf p$ on the same probability space with
+\begin{equation}\label{eq:F}
+\begin{gathered}
+ \mathsf p\ge K\mathsf n_+,\qquad\E\mathsf p^2\le1,\qquad\frac{\mathsf s}{\sqrt2}\ge K\Bigl(\frac12+\gamma\,(\E\mathsf p\,\mathsf g')_+\Bigr),\\
+ \text{where }\ \mathsf s=\sqrt2\,\E\mathsf p\,\mathsf n_+,\qquad\mathsf g'=\frac{\mathsf s\,\mathsf n+\sqrt{1-\mathsf s^2}\,\mathsf n'}{\sqrt2} .
+\end{gathered}
+\end{equation}
+Here $\mathsf s\in[0,1]$, since $\E\mathsf p^2\le1$ and $\E\mathsf n_+^2=\frac12$. By Lemma \ref{lem:Kplus} $\mathfrak F(\gamma)$ has a largest element, which we call $K_+(\gamma)$, and $\sqrt2/(1+\gamma)<K_+(\gamma)<\sqrt2$.
+
+\begin{theorem}\label{thm:growth}
+Let $0<a\le b$, $R_0,m_0>0$, and let $\gamma\in(-1,0]$ and $K\ge\sqrt2/(1+\gamma)$, or $\gamma\in(0,1)$ and $K>K_+(\gamma)$. There is $C_1>0$ that depends only on $\gamma,K,a,b,R_0,m_0$ such that the following holds for each $\Lambda\ge1$. For all $r\in[0,R_0]^S$ with $|r|^2\ge m_0S$ and all $x(0)\in[a,b]^S$, both deterministic, with probability at least $1-Ce^{-cS}$ the solution of \eqref{eq:lv} satisfies
+\begin{equation}\label{eq:growth}
+ \frac1S\sum_ix_i(t)^2>\Lambda\qquad\text{at some time }t\le C_1(1+\log\Lambda)
+\end{equation}
+before the end of its interval of existence. Here $C,c>0$ depend on $\Lambda$ and on $\gamma,K,a,b,R_0,m_0$.
+\end{theorem}
+
+So for $\gamma\le0$ Theorems \ref{thm:typical} and \ref{thm:growth} together cover all $K>0$. With high probability the solution from a start that does not depend on $G$ converges to the equilibrium for $K<\sqrt2/(1+\gamma)$, and for $K\ge\sqrt2/(1+\gamma)$ it leaves the ball $|x|^2\le\Lambda S$, for each fixed $\Lambda$. For $\gamma>0$ the range $\sqrt2/(1+\gamma)\le K\le K_+(\gamma)$ is not covered, see Table \ref{tab:S}.
+
+For $K>K_+(\gamma)$ the bound on the time does not depend on the level, and the growth rates may be 0.
+
+\begin{theorem}\label{thm:time}
+Let $\gamma\in(-1,1)$, $K>K_+(\gamma)$, $0<a\le b$ and $R_0>0$. There is a time $T_0<\infty$ that depends only on $\gamma,K,a$ such that the following holds for each $\Lambda\ge1$. For all deterministic $r\in[0,R_0]^S$ and $x(0)\in[a,b]^S$, with probability at least $1-Ce^{-cS}$ the solution of \eqref{eq:lv} satisfies $|x(t)|^2>\Lambda S$ at some time $t<T_0$ before the end of its interval of existence. Here $C,c>0$ depend on $\Lambda$ and on $\gamma,K,a,b,R_0$.
+\end{theorem}
+
+The level $\Lambda$ is fixed before $S\to\infty$. The theorems do not say that solutions cease to exist in finite time, that $|x|^2$ stays large, or that a community with a fixed number of species is unbounded.
+
+\subsection*{Every positive start}
+
+Let $r_i=1$. Let $g$ be a standard normal variable with distribution function $\Phi$ and density $\varphi$, and let $u=u(\gamma,K)>0$ be the solution of
+\begin{equation}\label{eq:u}
+ \frac{\sqrt{F(u)}}{F(u)+\gamma\Phi(u)}=K,\qquad F(u)=\E(g+u)_+^2 .
+\end{equation}
+By \cite[Theorem 3]{one} the fraction of species that survive in the equilibrium is close to $\alpha=\Phi(u)$ with high probability. There is exactly one $\Kloc=\Kloc(\gamma)\in(0,\sqrt2/(1+\gamma))$ with
+\begin{equation}\label{eq:Kloc}
+ 2(1+\gamma)K^2\alpha=1\qquad\text{at }K=\Kloc,
+\end{equation}
+and $\Kpd:=1/\sqrt{2(1+\gamma)}<\Kloc$ (Lemma \ref{lem:Kloc}). Since $2(1+\gamma)K^2=1$ at $\Kpd$, the condition \eqref{eq:Kloc} is the condition for the symmetric part of the interaction block of the survivors, instead of that of all species. Table \ref{tab:K} and Figure \ref{fig:K} give numerical values.
+
+\begin{theorem}\label{thm:every}
+Let $r_i=1$. There is an open set $\cU\subset\{(\gamma,K):|\gamma|<1,\ 0<K<\sqrt2/(1+\gamma)\}$ that contains all $(\gamma,K)$ with $\gamma\in(-1,0]$ and $0<K\le\Kloc(\gamma)$, such that for $(\gamma,K)\in\cU$, with probability at least $1-Ce^{-cS}$, all solutions of \eqref{eq:lv} with $x(0)\in(0,\infty)^S$ are global and converge to $\xs$. Here $C,c>0$ depend on $\gamma,K$. For $\gamma\le0$ and $K<\Kloc(\gamma)$ the function $V$ decreases along all of them.
+\end{theorem}
+
+So for each $\gamma\in(-1,0]$ convergence from every positive start extends to some value above $\Kloc(\gamma)$, which our proof does not make explicit. In this last part $V$ cannot serve as a Lyapunov function in the usual sense.
+
+\begin{theorem}\label{thm:end}
+Let $r_i=1$, $\gamma\in(-1,1)$ and $\Kloc(\gamma)<K<\sqrt2/(1+\gamma)$. With probability at least $1-Ce^{-cS}$ there are no weights $d\in(0,\infty)^S$, even depending on $G$, for which
+\[V_d(x)=\sum_{i\in A}d_i\Bigl(x_i-\xs_i-\xs_i\log\frac{x_i}{\xs_i}\Bigr)+\sum_{i\notin A}d_ix_i\]
+is nonincreasing along \eqref{eq:lv} in the intersection of $(0,\infty)^S$ with some neighbourhood of $\xs$. Here $C,c>0$ depend on $\gamma,K$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$\gamma$ & $\Kpd$ & $\Kloc$ & $K_{\mathrm{typ}}$ & $\sqrt2/(1+\gamma)$\\
+\midrule
+$-0.9$ & 2.2361 & 2.7290 & 14.14 & 14.14\\
+$-0.5$ & 1.0000 & 1.1355 & 2.8284 & 2.8284\\
+$0$ & 0.7071 & 0.7908 & 1.4142 & 1.4142\\
+$0.5$ & 0.5774 & 0.6556 & 0.7861 & 0.9428\\
+$0.9$ & 0.5130 & 0.6261 & 0.5651 & 0.7443\\
+\bottomrule
+\end{tabular}
+\caption{The end of the positive definite range, the threshold \eqref{eq:Kloc}, the end $K_{\mathrm{typ}}$ of the range of Theorem \ref{thm:typical}, and the end of the range with a unique equilibrium. Equal growth rates, floating point values, rounded to the nearest value. For $\gamma$ near 1 we have $K_{\mathrm{typ}}<\Kloc$; Theorem \ref{thm:every} gives convergence up to $\Kloc$ for $\gamma\le0$ only.}
+\label{tab:K}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=10.5cm,height=6.4cm,xmin=-0.9,xmax=1,ymin=0,ymax=5.2,axis lines=left,font=\small,
+ xlabel={correlation $\gamma$},ylabel={interaction strength $K$},
+ legend style={draw=none,font=\small,at={(0.98,0.97)},anchor=north east},legend cell align=left]
+\addplot[very thick,color={rgb,255:red,0;green,114;blue,178},domain=-0.9:1,samples=150,restrict y to domain=0:5.6] {sqrt(2)/(1+x)};
+\addlegendentry{$\sqrt2/(1+\gamma)$: unique equilibrium, basin}
+\addplot[very thick,densely dotted,color={rgb,255:red,0;green,158;blue,115}] table[x=g,y=K,col sep=comma] {kloc.csv};
+\addlegendentry{$\Kloc$: every start for $\gamma\le0$}
+\addplot[very thick,dashed,color={rgb,255:red,213;green,94;blue,0},domain=-0.9:1,samples=100] {1/sqrt(2*(1+x))};
+\addlegendentry{$\Kpd$: every start, known before}
+\end{axis}
+\end{tikzpicture}
+\caption{Below the solid curve the equilibrium is unique and has a basin of attraction of size of order $S$ (Theorem \ref{thm:basin}). For equal growth rates and $\gamma\le0$ all positive starts converge below the dotted curve and slightly above it (Theorem \ref{thm:every}). For equal growth rates, between the dotted and the solid curve no weighted logarithmic Lyapunov function decreases near the equilibrium (Theorem \ref{thm:end}). For $\gamma\le0$ typical solutions converge below the solid curve (Theorem \ref{thm:typical}), and on it and above it they exceed every fixed level (Theorem \ref{thm:growth}).}
+\label{fig:K}
+\end{figure}
+
+\subsection*{Related work}
+The law of the abundances at equilibrium was proved with approximate message passing in the positive definite range \cite{sym,elliptic}. The dynamical mean-field equations describe the limit $S\to\infty$ on finite intervals of time. Proofs of such limits are known for related models of random neural networks; recent results and a survey are given in \cite{touboul}. A limit on finite intervals does not decide convergence as $t\to\infty$ for finite $S$, since the two limits need not commute. Theorem \ref{thm:basin} provides the missing step for the starts treated here: once the solution has entered the basin at a time that does not depend on $S$, it stays close to the equilibrium for ever.
+
+\subsection*{Ideas of the proofs}
+\emph{Basin.} Near the equilibrium most species follow a linear equation. The exceptions are species with a very small or very large equilibrium abundance, or with an atypical start. They form a set $J$ of at most $\eta S$ species, with a small constant $\eta$. After a Fourier transform in time the other species can be eliminated, and $J$ feels itself through the matrix
+\[\cS(\lambda)=KG_{JJ}+KG_{JN}(I+\lambda\diag(\xs_N)^{-1}-KG_{NN})^{-1}KG_{NJ},\]
+where $N$ is the set of remaining survivors. We show that $\re\langle v,\cS(\lambda)v\rangle\le\frac{11}{16}|v|^2$ for all $\lambda$ with $\re\lambda\ge0$ and all small sets $J$ at once (Theorem \ref{thm:passive}). The species in $J$ then lose more through self-regulation than they gain through feedback, for any size of their deviation.
+
+\emph{Typical starts.} We follow $G$ along the directions that the dynamics explore. In these directions it acts like $\mathsf L+\gamma\mathsf L\T$, where $\mathsf L$ is essentially triangular and has fresh Gaussian columns. For $\gamma\ne0$ the vector $Gx$ contains a memory of the past of the solution, but for $y=x-\xs$ the number $y\cdot Gy$ is simply $1+\gamma$ times a Gaussian term. A pointwise inequality then bounds $\dot V$ by $-\frac12(1-(1+\gamma)^2K^2\alpha)|y|^2$ for $\gamma\le0$, up to errors that are exponentially unlikely to be large, where $\alpha$ is the fraction of survivors. For $\gamma>0$ the number $\alpha$ is replaced by $\alpha+\delta(z_*)$. For $\gamma\le0$ the factor is positive in the whole range $K<\sqrt2/(1+\gamma)$. This brings the solution into the basin of Theorem \ref{thm:basin} at a time that does not depend on $S$. In addition the tails of $(Gx)_i$ have to be bounded. We bound the response of the community to one species by removing it: its deviations are damped at a rate equal to its abundance, and the feedback on them carries the same factor.
+
+\emph{At and above the limit.} Suppose that the solution stays below a fixed level up to a large time $T$. Integration of the logarithms shows that its time mean $\xi\ge0$ satisfies $\xi\ge r+KG\xi$ up to a small error. We test this inequality with the positive part of the Gaussian component of $G\xi$. The rest of $G\xi$ is a memory term, which vanishes for $\gamma=0$. For $\gamma\le0$ it can be bounded without loss, and for $K\ge\sqrt2/(1+\gamma)$ the positive growth rates then give a contradiction. For $\gamma>0$ we use that the memory term is nonnegative, which leads to $K_+(\gamma)$. For $K>K_+(\gamma)$ the same test, applied to the integral of the solution instead of its time mean, shows that the mean logarithm of the abundances grows at least linearly with the integral. This is a differential inequality whose solutions become infinite in finite time, and it gives Theorem \ref{thm:time}.
+
+\emph{Every start.} For equal rates $\dot V=-Q(x-\xs)$ with $Q(y)=|y|^2-K\,y\cdot Gy+w\cdot y$, where $w_i\ge0$ is the rate of decline of the absent species $i$. Only $y\ge-\xs$ matters. We condition $G$ on the equilibrium and bound the minimum of $Q$ over this set by a Gaussian comparison. The result is an explicit function of two variables, whose positivity we prove for $\gamma\le0$ up to $\Kloc$. At $\Kloc$ positivity is lost only at $y=0$. Slightly beyond it $V$ can grow only near the equilibrium, and there Theorem \ref{thm:basin} and its proof control the total gain.
+
+\section{Preliminaries}\label{sec:pre}
+
+\paragraph{Conventions.} $\gamma\in(-1,1)$, $0<K<\sqrt2/(1+\gamma)$ and $\cK$ are fixed, except in Section \ref{sec:growth}, where $K>0$ is arbitrary unless stated otherwise. $C,c>0$ depend only on them and may change from line to line. An event is \emph{exponentially likely} (e.l.) if its complement has probability at most $Ce^{-cS}$. A matrix is \emph{elliptic} of size $k\le S$ if it has the covariances \eqref{eq:G}, with variance scale $1/S$. For such a matrix $\|G\|\le5$ is e.l. We put $\us=r+KG\xs$, so $\xs=(\us)_+$, and $w=(\us)_-\ge0$. Almost surely $w_i>0$ for $i\notin A$. For a system \eqref{eq:B} with an uninvadable equilibrium $\xs$ these quantities are formed with $B,\rt$. With $y=x-\xs$ and $f=By$, a solution satisfies
+\begin{equation}\label{eq:log}
+ \dot x_i/x_i=-w_i-y_i+f_i .
+\end{equation}
+Let $V_i$ be the $i$-th term of $V$. Then
+\begin{equation}\label{eq:Vi}
+ \dot V_i=y_i(-y_i+f_i)-w_iy_i\le-y_i^2+y_if_i ,
+\end{equation}
+because $w_iy_i=w_ix_i\ge0$ for $i\notin A$ and $w_i=0$ for $i\in A$.
+
+\paragraph{Results used from \cite{one}.} The numbers refer to that paper. By Theorem 1 the solution of \eqref{eq:fix} is unique, e.l. For $\nu\in\cK$ let $\rho$ have law $\nu$ and be independent of $g$, and let $u_*,\sigma_*>0$ be the cavity parameters, so that $X=\sigma_*(g+\rho u_*)_+$ is the limit law of the abundances. By Theorem 3 the empirical law of $(r_i,\xs_i)$ is $\varepsilon$-close in the Wasserstein distance $W_2$ to the law of $(\rho,X)$, e.l.\ for each $\varepsilon$. For $x\ge0$ with support $A$ put $k=|A|$, $u=\sqrt S/(K|x|)$, $a=x\cdot r/|x|^2$, $m=|r_A|^2/S$ and $\tau^2=|r_A|^2/|x|^2-a^2$. By Lemma \ref{lem:local1} below the expected number of solutions with atypical parameters is exponentially small.
+
+\begin{lemma}[{\cite[Lemma 19]{one}, with a constant $\tau_{\min}$}]\label{lem:local1}
+For $\varrho>0$ the expected number of solutions of \eqref{eq:fix} for which $(k/S,u,a,m)$ has distance at least $\varrho$ from its cavity value at $\nu_S$, or $\tau$ is smaller than a constant $\tau_{\min}>0$, is at most $C_\varrho e^{-c_\varrho S}$. For each $\eta>0$ there is $\varrho>0$ such that the expected number of all other solutions is at most $C_\eta e^{\eta S}$.
+\end{lemma}
+
+The cavity value at $\nu$ is $(\alpha_*,u_*,a_*,m_*)(\nu)$ from (18) of \cite{one}. There the bound on $\tau$ is exponentially small in $S$, and a constant bound follows: we have $\tau^2=K^2mu^2-a^2$, and at the cavity point this is $\E[\rho^2;X>0]/\E X^2-(\E[\rho X]/\E X^2)^2$. It is positive by the Cauchy-Schwarz inequality, because $X$ is not a multiple of $\rho$ on $\{X>0\}$. By continuity and compactness of $\cK$ there are $\tau_{\min},\varrho_0>0$ such that $\tau>\tau_{\min}$ whenever $(k/S,u,a,m)$ has distance less than $\varrho_0$ from its cavity value.
+
+\paragraph{The matrix seen from the equilibrium.} Let $x\in[0,\infty)^S$ with support $A$, $k\ge2$, and $w\in[0,\infty)^S$ with $w=0$ on $A$ and $w>0$ off $A$. Let $\Pb_{x,w}$ be the law of $G$ given $KGx=x-r-w$. Put
+\[e=x/|x|,\qquad P=I-ee\T,\qquad\bar c=(x-r-w)/|x| .\]
+
+\begin{lemma}\label{lem:cond}
+Under $\Pb_{x,w}$ there are an elliptic matrix $\Gz$ of size $S$ and an independent standard Gaussian vector $\zeta\in\R^S$ with
+\begin{equation}\label{eq:rep}
+ KG=\bar ce\T+e\,d\T+KP\Gz P,\qquad d=\gamma P\bar c+K\sqrt{1-\gamma^2}\,S^{-1/2}P\zeta .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:rank2}
+ KG=K\Gz+e f_1\T+f_2e\T,\quad f_1=d-K(\Gz)\T e+K(e\cdot\Gz e)e,\quad f_2=\bar c-K\Gz e .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For vectors $b,b'$ and $p,p',p''\perp e$ and further vectors $v,v'$, the covariances of an elliptic matrix are
+\[\E(b\cdot Gv)(b'\cdot Gv')=S^{-1}\bigl[(v\cdot v')(b\cdot b')+\gamma(b\cdot v')(v\cdot b')\bigr].\]
+So $\operatorname{Cov}(b\cdot Ge,e\cdot Gp)=\gamma(b\cdot p)/S$, and $p'\cdot Gp''$ is uncorrelated with $b\cdot Ge$ and $e\cdot Gp$. Given $Ge$, the variable $e\cdot Gp$ is Gaussian with mean $\gamma p\cdot Ge$ and covariances $(1-\gamma^2)(p\cdot p')/S$, and $PGP$ keeps its law. As $KGe=\bar c$, this is \eqref{eq:rep}. The second formula follows from $P\Gz P=\Gz-ee\T\Gz-\Gz ee\T+(e\cdot\Gz e)ee\T$.
+\end{proof}
+
+A pair $(x,w)$ is \emph{good}, with parameters $\varrho,\varepsilon',\eta',a_1,h\in(0,1)$, if
+\begin{enumerate}
+\item[(N1)] $(k/S,u,a,m)$ has distance less than $\varrho$ from its cavity value at $\nu_S$, $\tau>\tau_{\min}$, and $|x|^2+|w|^2+|r|^2\le CS$, $|x|^2\ge cS$;
+\item[(N2)] $\sum_{i\in J}(x_i^2+r_i^2+w_i^2)\le\varepsilon'^2|x|^2$ for all $J$ with $|J|\le\eta'S$;
+\item[(N3)] $x_i\le a_1$ or $x_i\ge1/a_1$ for at most $hS/2$ indices $i\in A$, and $w_i\le a_1$ for at most $hS/2$ indices $i\notin A$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:transfer}
+\begin{enumerate}
+\item[(a)] For all $\varrho,\varepsilon',h$ there are $\eta',a_1$ such that $(\xs,w)$ is good, e.l.
+\item[(b)] For all $C_1,c_1>0$ there is $\varrho>0$, independent of the other parameters, such that the following holds. If a Borel set $\mathsf B$ of triples satisfies $\Pb_{x,w}((G,x,w)\in\mathsf B)\le C_1e^{-c_1S}$ for all good $(x,w)$, then $\Pb((G,\xs,w)\in\mathsf B)\le Ce^{-cS}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $A$ with $|A|=k\ge2$, and let $M_A=I-KG_{AA}$. A solution with support $A$ is $x_A=M_A^{-1}r_A>0$ with $v_i=r_i+K(Gx)_i\le0$ off $A$. As in the proofs of \cite[Lemma 5 and Theorem 4]{one}, for measurable $\mathcal F\ge0$, with the sum over solutions $x$,
+\begin{equation}\label{eq:KR}
+ \E\sum_{\supp x=A}\mathcal F(G,x,w)=\int_{x>0}p_{M_Ax}(r_A)\,\E_v\Bigl[1\{v\le0\}\,\E\bigl[\mathcal F\,|\det M_A|\,\big|\,M_Ax=r_A,v\bigr]\Bigr]\dd x ,
+\end{equation}
+where $p_{M_Ax}$ is the density of $M_Ax$, the $v_i$, $i\notin A$, are independent $N(r_i,\sigma^2)$ with $\sigma=K|x|/\sqrt S$ and independent of $G_{AA}$, and $w=-v$. Given $M_Ax=r_A$ and $v$, $G$ has the law $\Pb_{x,w}$.
+
+(a) The parts of (N1) and (N2) that concern $x$ and $r$ hold e.l.\ by \cite[Theorem 3]{one}: the empirical law of $(r_i,\xs_i)$ is close in $W_2$ to the cavity law, and the set of cavity laws, $\nu\in\cK$, is compact in $W_2$, so its second moments are uniformly integrable. The Gaussian $g+\rho u_*$ has a bounded density, so $\Pb(0<X\le2a_1)\le Ca_1$. Together with the convergence of $k/S$ this gives the part of (N3) for $x$.
+
+Given $x$ and $v\le0$, the $w_i$ are independent with density proportional to $\exp(-(w+r_i)^2/(2\sigma^2))$ on $w>0$. This density is at most $(1+r_i/\sigma)/\sigma$, so $\sum_i\Pb(w_i\le a_1)\le Ca_1S$, and Hoeffding's inequality gives (N3) for $w$ with conditional probability at least $1-e^{-ch^2S}$. By the monotone likelihood ratio $w_i$ is stochastically dominated by $\sigma|g|$. So for fixed small $\theta$ and $\varepsilon''>0$ there is $R$ with $\Pb(\sum w_i^21\{w_i>R\}>\varepsilon''S)\le e^{-\theta\varepsilon''S/2}$, and $\sum_{i\in J}w_i^2\le R^2|J|+\sum w_i^21\{w_i>R\}$. This gives (N2) and the bound on $|w|$. These conditional failure probabilities are at most $e^{-c''S}$. By \eqref{eq:KR} and Lemma \ref{lem:local1} with $\eta=c''/2$, the expected number of solutions for which they occur is at most $Ce^{-cS}$.
+
+(b) For good $(x,w)$ and small $\varrho$ the parameters $(k,a,\tau)$ lie in the set $\mathcal D$ of \cite[Section 9]{one}. The matrix $G_{AA}$ is independent of $v$. As in the proof of (26) there, by the Cauchy-Schwarz inequality and a regularized determinant,
+\[\E\bigl[1_{\mathsf B}|\det M_A|\,\big|\,M_Ax=r_A,v\bigr]\le Ce^{-c_1S/4}\,\E\bigl[|\det M_A|\,\big|\,M_Ax=r_A\bigr].\]
+By \eqref{eq:KR} the expected number of solutions with good $(x,w)$ and $(G,x,w)\in\mathsf B$ is at most $Ce^{-c_1S/4}$ times the expected number of solutions that satisfy (N1). By Lemma \ref{lem:local1} with $\eta=c_1/8$ the latter is at most $Ce^{c_1S/8}$ if $\varrho$ is small. With (a) the claim follows.
+\end{proof}

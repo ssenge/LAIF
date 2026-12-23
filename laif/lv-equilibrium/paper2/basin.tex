@@ -1,0 +1,163 @@
+\section{Small sets of species are passive}\label{sec:passive}
+
+\begin{theorem}\label{thm:passive}
+There are $\eta_3,c_0>0$ such that the following is e.l.\ for the solution $\xs$ of \eqref{eq:fix} with support $A$. For all $J\subset[S]$ with $|J|\le\eta_3S$, $N=A\setminus J$, and all $\lambda$ with $\re\lambda\ge0$, let $D_\lambda=\diag(1+\lambda/\xs_i)_{i\in N}$ and
+\[\cS(\lambda)=KG_{JJ}+KG_{JN}(D_\lambda-KG_{NN})^{-1}KG_{NJ}.\]
+Then $\smin(D_\lambda-KG_{NN})\ge c_0$ and $\re\langle v,\cS(\lambda)v\rangle\le\frac{11}{16}|v|^2$ for all $v\in\C^J$.
+\end{theorem}
+
+Let $(x,w)$ be good, $J\subset[S]$, $N=A\setminus J$, $n=|N|$, $\re\lambda\ge0$ and $D=D_\lambda=\diag(1+\lambda/x_i)_{i\in N}$. Throughout, $\varrho$ is so small that $(k,a,\tau)\in\mathcal D$ for good $(x,w)$, with $\mathcal D$ from \cite[Section 9]{one}. All constants in this section are uniform in $S,r$, good $(x,w)$, $J$ and $\lambda$. Let $\beta=K^2k/S$ and $\beta_N=K^2n/S\le\beta$. By (N1) for small $\varrho$, $\beta\le\beta_1$ with a constant $\beta_1<(1+\gamma)^{-2}$. Let $\zeta_0(\beta)$ and $z(\beta)$ be as in \cite[Section 9]{one}: $z(\beta)$ is the larger root of $z^2-z+\gamma\beta=0$, $\zeta_0=z$ for $\gamma\ge0$ and $\zeta_0=1$ for $\gamma<0$. Then $\zeta_0\ge\frac12$, and $\zeta_0$ is nonincreasing in $\beta$. By \cite[Lemma 21]{one} there is $\eta\in\C$ with
+\begin{equation}\label{eq:eta}
+ \eta=\frac{\gamma K^2}S\sum_{i\in N}\frac1{D_i-\eta},\quad\re(1-\eta),\re(D_i-\eta)\ge\zeta_0(\beta_N)\ge\zeta_0(\beta),\quad\frac{K^2}S\sum_{i\in N}\frac1{|D_i-\eta|^2}\le q_1<1 .
+\end{equation}
+
+\begin{lemma}\label{lem:smin}
+There are $\kappa,C,c>0$ such that each of the following holds with probability at least $1-Ce^{-cS}$:
+\begin{enumerate}
+\item[(a)] $\smin(D-KG_{NN})\ge\kappa$ under $\Pb_{x,w}$;
+\item[(b)] $\smin(D-K\Gz_{NN})\ge\kappa$ for an elliptic matrix $\Gz$;
+\item[(c)] $\smin(\diag(D,\theta)-KG^+)\ge\kappa$ for each fixed $\theta\in\C$ with $\re\theta\ge\frac9{16}$ and an elliptic matrix $G^+$ of size $n+1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We follow \cite[Lemmas 22 and 23]{one} and give the changes.
+
+(c) Let $\mathsf R=\diag((D_i-\eta)^{-1},(\theta-\eta)^{-1})$. As $\re\eta\le\frac12$, $\re(\theta-\eta)\ge\frac1{16}$, so $\|\mathsf R\|\le16$. For the free model $T_f$ of $\diag(D,\theta)-KG^+$ the factorization of \cite[Lemma 23]{one} reads
+\[(1-K\mathsf L'\mathsf R)\,\mathsf R^{-1}(1-K\mathsf R\mathsf L)=T_f+\Delta,\qquad\Delta=K^2\E[G^+\mathsf RG^+]-\eta=\frac{\gamma K^2}S\tr\mathsf R-\eta+\frac{K^2}S\mathsf R .\]
+Here we used $\E[G^+QG^+]=S^{-1}(\gamma\tr(Q)I+Q\T)$, and that $\mathsf R$ is diagonal. The added index changes the sums in \eqref{eq:eta} by at most $C/S$. So $\|\Delta\|\le C/S$, and $K^2\|\mathsf R\mathsf L\|^2$ and $K^2\|\mathsf L'\mathsf R\|^2$ are at most $q_1+C/S$. Hence $T_f^{-1}$ is bounded for large $S$, and the passage from the free model to the matrix is the one in \cite{one}, by the matrix concentration inequality of \cite{bbvh} and Gaussian concentration. (b) has the same proof without the last index.
+
+(a) By \eqref{eq:rep}, $D-KG_{NN}$ is the compression to $\C^N$ of the matrix $\Lambda+A_0-KX$ of \cite[Section 9]{one}, where $\Lambda=\diag(\lambda/x_i)$. Let $\mathsf N$ be the compression of $\Lambda+A_0-\eta\Pi$ to $\C^N$, with $\Pi=I-\omega\omega\T$, $\omega=x_A/|x|$. For $v\in\C^N\subset\C^A$, $c_1=\langle\omega,v\rangle$ and $p=\Pi v$,
+\[\re\langle v,\mathsf Nv\rangle\ge\zeta_0(\beta)|p|^2-(1+\gamma)\tau|c_1||p|+a|c_1|^2\ge c|v|^2\]
+by (24) of \cite{one}. So $\mathsf R=\mathsf N^{-1}$, extended by 0 to $\C^A$, is bounded. The matrix $\mathsf N-\diag(D_i-\eta)$ has rank at most 2 and bounded norm. As in \cite[Lemma 22]{one}, $|\gamma K^2S^{-1}\tr(\Pi\mathsf R)-\eta|\le C/S$ and $K^2S^{-1}\|\mathsf R\|_{HS}^2\le q_1+CS^{-1/2}$. For $X_N=1_NX1_N$ and $Q$ on $\C^N$, $\E[X_NQX_N]=1_N\E[XQX]1_N$, and the same holds for $\E[X_N^*QX_N]$ and $\E[X_NQX_N^*]$. Compression does not increase norms. So the factorization and the concentration step hold as before.
+\end{proof}
+
+\begin{lemma}\label{lem:schur}
+For each $s\in(0,1]$ there are $\varepsilon',\eta_4,C,c>0$, depending on $s$, such that, if $(x,w)$ is good with this $\varepsilon'$ and $|J|\le\min(\eta_4,\eta')S$, then with $\Pb_{x,w}$-probability at least $1-Ce^{-cS}$
+\[\smin(D-KG_{NN})\ge\kappa,\qquad\re\langle v,\cS(\lambda)v\rangle\le(\tfrac9{16}+s)|v|^2\quad(v\in\C^J).\]
+\end{lemma}
+
+\begin{proof}
+Let $H=(D-KG_{NN})^{-1}$ and $H^\circ=(D-K\Gz_{NN})^{-1}$ with $\Gz$ from \eqref{eq:rep}. By Lemma \ref{lem:smin} their norms are at most $1/\kappa$, e.l. In this proof the constants in ``e.l.'' may depend on $s$ and $\varepsilon'$, $C$ does not depend on them, and $\eta_4$ is chosen last.
+
+\emph{Step 1: the vectors.} (N2) gives $|1_Je|,|1_J\bar c|\le C\varepsilon'$. The vectors $1_J\Gz e$, $1_J(\Gz)\T e$ and $S^{-1/2}1_J\zeta$ are Gaussian in at most $\eta_4S$ dimensions with covariance at most $2/S$. So their norms are at most $\varepsilon'$, e.l., if $\eta_4$ is small compared with $\varepsilon'^2$. Hence in \eqref{eq:rank2} $|f_1|,|f_2|\le C$ and $|1_Jf_1|,|1_Jf_2|\le C\varepsilon'$. For $F=ef_1\T+f_2e\T$ the blocks $F_{JJ},F_{JN},F_{NJ}$ have norm at most $C\varepsilon'$.
+
+\emph{Step 2: $H$ is replaced by $H^\circ$.} We have $H-H^\circ=HF_{NN}H^\circ$ and $F_{NN}=e_Nf_{1,N}\T+f_{2,N}e_N\T$. The pair $(\Gz_{JN},\Gz_{NJ})$ is independent of $(\Gz_{NN},\zeta)$. If $p\in\C^N$ is a function of $(\Gz_{NN},\zeta)$ with $|p|\le C$, then given $p$ the vector $p\T\Gz_{NJ}$ is Gaussian in at most $\eta_4S$ dimensions with variances at most $|p|^2/S$, so $|p\T\Gz_{NJ}|\le\varepsilon'$, e.l. This applies to $p=(H^\circ)\T e_N$. Next,
+\[f_{1,N}=p_1+s_1e_N-K(\Gz_{JN})\T e_J,\qquad p_1=\gamma(P\bar c)_N+K\sqrt{1-\gamma^2}\,S^{-1/2}\zeta_N-K(\Gz_{NN})\T e_N,\]
+with a bounded scalar $s_1$, which contains the part of $(P\zeta)_N=\zeta_N-(e\cdot\zeta)e_N$ along $e_N$. The vector $p_1$ is a function of $(\Gz_{NN},\zeta)$, and the last term has norm at most $C\varepsilon'$, since $e$ vanishes off $N\cup J$. So $|f_{1,N}\T H^\circ\Gz_{NJ}|\le C\varepsilon'$ and $\|(H-H^\circ)\Gz_{NJ}\|\le C\varepsilon'$. With Step 1,
+\[\bigl\|\cS(\lambda)-K\Gz_{JJ}-K^2\Gz_{JN}H^\circ\Gz_{NJ}\bigr\|\le C\varepsilon',\quad\text{e.l.}\]
+
+\emph{Step 3: concentration.} For small $\eta_4$, $\|K\Gz_{JJ}\|\le s/8$, e.l. Let $v\in\C^J$ be a unit vector. Given $\Gz_{NN}$, $\langle v,\Gz_{JN}H^\circ\Gz_{NJ}v\rangle$ is a quadratic form in Gaussian variables with mean $\gamma S^{-1}\tr H^\circ$. Its matrix has Hilbert-Schmidt norm at most $C/\sqrt S$ and norm at most $C/S$. By the Hanson-Wright inequality \cite{vershynin} it is within $s/(32K^2)$ of its mean except with probability $Ce^{-cs^2S}$. A $\frac18$-net of the unit sphere of $\C^J$ has at most $17^{2|J|}$ points, and for a matrix $Z$ on $\C^J$ one has $\|Z\|\le4\max_v|\langle v,Zv\rangle|$, with $v$ in the net. So for small $\eta_4$, e.l.,
+\[\|K^2\Gz_{JN}H^\circ\Gz_{NJ}-m_\circ I_J\|\le s/8,\qquad m_\circ=\gamma K^2S^{-1}\tr H^\circ .\]
+
+\emph{Step 4: $\re m_\circ<\frac9{16}$, e.l.} We have $|m_\circ|\le K^2/\kappa$. Let $\Theta$ be a finite $\kappa/4$-net of $\{\theta:\re\theta\ge\frac9{16},|\theta|\le K^2/\kappa\}$ in this set. Border $\Gz_{NN}$ by an independent Gaussian row $\sv\T$, column $\sv'$ and corner $\sv_0$ to an elliptic matrix $G^+$ of size $n+1$. By Lemma \ref{lem:smin}, for all $\theta\in\Theta$ the inverse of $\diag(D,\theta)-KG^+$ has norm at most $1/\kappa$, e.l. Its corner entry is the inverse of the Schur complement, so
+\[\bigl|\theta-K\sv_0-K^2\sv\T H^\circ\sv'\bigr|\ge\kappa .\]
+By the Hanson-Wright inequality $|K^2\sv\T H^\circ\sv'-m_\circ|\le\kappa/4$, e.l., and $|K\sv_0|\le\kappa/4$, e.l. So $|\theta-m_\circ|\ge\kappa/2$ for all $\theta\in\Theta$. If $\re m_\circ\ge\frac9{16}$, some $\theta\in\Theta$ has distance at most $\kappa/4$ from $m_\circ$, a contradiction.
+
+Together $\re\langle v,\cS(\lambda)v\rangle\le(\frac9{16}+\frac s4+C\varepsilon')|v|^2$. Take $\varepsilon'$ small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:passive}]
+Constants are chosen in the following order. Lemma \ref{lem:schur} with $s=\frac1{16}$ gives $\varepsilon'$ and a rate $c_7$ of its probability bound. Let $c_8=\min(c_7/2,c_G)$, where $c_G$ is the rate for $\|KG\|\le C_G$. Then $\varrho$ is taken from Lemma \ref{lem:transfer}(b) for the rate $c_8$ and small enough for this section, then $\eta'$ and $a_1$ from Lemma \ref{lem:transfer}(a) with $h=1$, and last $\eta_3\le\min(\eta_4,\eta')$ such that $\sum_{j\le\eta_3S}\binom Sj\le Se^{c_7S/4}$.
+
+Fix a good pair $(x,w)$. By the proof of \cite[Lemma 24]{one}, for each $\delta\in(0,\frac12]$ there is a set of at most $C_\delta S$ points $\lambda'$, depending on $x$ and $\delta$ only, such that each $\lambda$ with $\re\lambda\ge0$ has a $\lambda'$ with $|(1+\lambda/x_i)^{-1}-(1+\lambda'/x_i)^{-1}|\le2\delta$ for all $i\in A$. With $\Pb_{x,w}$-probability at least $1-Ce^{-c_8S}$ we have $\|KG\|\le C_G$, and the conclusion of Lemma \ref{lem:schur} holds for all $J$ with $|J|\le\eta_3S$ and all $\lambda'$.
+
+Let $E_\lambda=D_\lambda^{-1}$, so $\|E_\lambda\|\le1$ and $D_\lambda-KG_{NN}=D_\lambda(I-E_\lambda KG_{NN})$. Then $\smin(D_\lambda-KG_{NN})\ge\smin(I-E_\lambda KG_{NN})$, and from $(I-E_{\lambda'}KG_{NN})^{-1}=I+(D_{\lambda'}-KG_{NN})^{-1}KG_{NN}$ we get $\smin(I-E_{\lambda'}KG_{NN})\ge\kappa':=(1+C_G/\kappa)^{-1}$. For $2\delta C_G\le\kappa'/2$ it follows that
+\begin{equation}\label{eq:c0}
+ \smin(I-E_\lambda KG_{NN})\ge\kappa'/2=:2c_0\quad\text{for all }\lambda .
+\end{equation}
+As $(D_\lambda-KG_{NN})^{-1}=(I-E_\lambda KG_{NN})^{-1}E_\lambda$, we have $\|\cS(\lambda)-\cS(\lambda')\|\le C\delta\le\frac1{16}$ for small $\delta$. So $\re\langle v,\cS(\lambda)v\rangle\le(\frac9{16}+\frac2{16})|v|^2$ for all $\lambda$ and $J$. The exceptional set is Borel, since its complement is given by closed conditions. Lemma \ref{lem:transfer} gives the theorem.
+\end{proof}
+
+\section{Neighbouring systems}\label{sec:neigh}
+
+In this section $\xs,\us,A,w$ belong to $(KG,r)$. By (N3) and Lemma \ref{lem:transfer}(a), for each $h>0$ there is $a_1$ such that $|\{i:|\us_i|\le2a_1\text{ or }\us_i\ge1/(2a_1)\}|\le hS$, e.l.
+
+\begin{lemma}\label{lem:neigh}
+For each $h_0\in(0,\eta_3/2]$ there are $a_1,\varepsilon_*,\varrho_1>0$ such that the following is e.l.\ for all $(B,\rt)$ with $\|B-KG\|\le\varepsilon_*$, $|\rt-r|\le\varepsilon_*\sqrt S$ at once. The system \eqref{eq:B} has exactly one uninvadable equilibrium $\tilde x$ with $|\tilde x-\xs|\le\varrho_1\sqrt S$. With $\tilde u=\rt+B\tilde x$
+\begin{equation}\label{eq:close}
+ |\tilde u-\us|,|\tilde x-\xs|\le C\sqrt S\,\bigl(\|B-KG\|+|\rt-r|/\sqrt S\bigr).
+\end{equation}
+There is a set $J_0$, $|J_0|\le h_0S$, such that with $\tilde A=\supp\tilde x$ and $\tilde w=\tilde u_-$
+\begin{enumerate}
+\item[(H1)] $\|B\|\le C$;
+\item[(H2)] $\tilde x_i\in[a_1,1/a_1]$ for $i\in\tilde A\setminus J_0$, and $\tilde w_i\ge a_1$ for $i\notin\tilde A\cup J_0$;
+\item[(H3)] for all $J\supset J_0$ with $|J|\le\eta_3S$, $N=\tilde A\setminus J$, all $\lambda$ with $\re\lambda\ge0$ and $D=\diag(1+\lambda/\tilde x_i)_{i\in N}$: $\smin(D-B_{NN})\ge c_0$ and $\re\langle v,(B_{JJ}+B_{JN}(D-B_{NN})^{-1}B_{NJ})v\rangle\le\frac34|v|^2$ for $v\in\C^J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We work on the event of Theorem \ref{thm:passive}, with \eqref{eq:c0}.
+
+\emph{A local estimate.} Let $D'$ be diagonal with entries in $[0,1]$, equal to $1_A$ off a set $J$ with $|J|\le\eta_3S$. We claim $\|(I-D'B)^{-1}\|\le C$ for small $\varepsilon_*$. It suffices to treat $B=KG$. Let $y=D'KGy+f$ with real $y,f$, and let $N=A\setminus J$, $R=[S]\setminus(N\cup J)$. Then $y_R=f_R$ and $y_N=(I-KG_{NN})^{-1}(KG_{NJ}y_J+KG_{NR}f_R+f_N)$, so
+$y_J=D'_J(\cS(0)y_J+\hat f)+f_J$ with $|\hat f|\le C|f|$. Let $p=y_J-f_J=D'_Jq$ with $q=\cS(0)y_J+\hat f$. As $0\le D'\le1$,
+\[|p|^2\le p\cdot q=p\cdot\cS(0)p+p\cdot(\cS(0)f_J+\hat f)\le\tfrac{11}{16}|p|^2+C|p||f| .\]
+So $|p|\le C|f|$, and $|y|\le C|f|$.
+
+\emph{Existence.} Let $\Psi(\bar u)=\bar u-\rt-B\bar u_+$. For $|\bar u-\us|,|\bar u'-\us|\le\varrho_0\sqrt S$ we have $\bar u_+-\bar u'_+=D'(\bar u-\bar u')$ with $D'$ as above and $J=\{|\us_i|\le s\}\cup\{|\bar u_i-\us_i|>s\}\cup\{|\bar u'_i-\us_i|>s\}$. Off $J$ the numbers $\bar u_i,\bar u'_i$ and $\us_i$ have the same sign, so $D'=1_A$ there. As $|J|\le|\{i:|\us_i|\le s\}|+2\varrho_0^2S/s^2$, we have $|J|\le\eta_3S$ if first $s$ and then $\varrho_0$ is small. As $(I-BD')^{-1}=I+B(I-D'B)^{-1}D'$, $|\Psi(\bar u)-\Psi(\bar u')|\ge c'|\bar u-\bar u'|$ on this ball. So $\Psi$ is injective on the ball, and by invariance of domain it maps the ball onto a set that contains the ball of radius $c'\varrho_0\sqrt S$ around $\Psi(\us)=r-\rt+(KG-B)\xs$. The norm of $\Psi(\us)$ is at most $C\sqrt S(\|B-KG\|+|\rt-r|/\sqrt S)$. So for small $\varepsilon_*$ there is exactly one zero $\tilde u$ in the ball, it satisfies \eqref{eq:close}, and $\tilde x=\tilde u_+$. If $x'$ is an uninvadable equilibrium with $|x'-\xs|\le\varrho_1\sqrt S$, then $u'=\rt+Bx'$ is a zero of $\Psi$ with $|u'-\us|\le C(\varrho_1+\varepsilon_*)\sqrt S$. For small $\varrho_1$ and $\varepsilon_*$ this gives $u'=\tilde u$.
+
+\emph{The set $J_0$.} Let $\delta_2\in(0,\frac12]$ and
+\[J_0=\{i:|\us_i|\le2a_1\text{ or }\us_i\ge1/(2a_1)\}\cup\{i:|\tilde u_i-\us_i|>a_1\delta_2/2\}.\]
+Choose $a_1$ and then $\varepsilon_*$ so small that $|J_0|\le h_0S$. Off $J_0$ the signs of $\tilde u_i$ and $\us_i$ agree, (H2) holds, and $|\log(\tilde x_i/\xs_i)|\le\delta_2$ for $i\in A\setminus J_0=\tilde A\setminus J_0$. For $J\supset J_0$ the numbers $(1+\lambda/\tilde x_i)^{-1}$ and $(1+\lambda/\xs_i)^{-1}$, $i\in N$, differ by at most $\delta_2/2$. So the matrices in (H3) differ from those in Theorem \ref{thm:passive} by at most $C(\delta_2+\varepsilon_*)$, by the argument after \eqref{eq:c0}. Fix $\delta_2$ and $\varepsilon_*$ small.
+\end{proof}
+
+\section{The energy inequality and the basin}\label{sec:energy}
+
+\begin{lemma}\label{lem:energy}
+There are $C_2,c_1,r_1,h_0>0$ such that on the event of Lemma \ref{lem:neigh} with this $h_0$ the following holds for all $(B,\rt)$ there, every solution of \eqref{eq:B} and every interval $[t_1,t_2]$ in its interval of existence. Let $\xs=\xs(B,\rt)$, $y=x-\xs$, $V$ the function \eqref{eq:V} for this $\xs$, $Y^2=\int_{t_1}^{t_2}|y|^2\dd t$ and $\sv=\min(|y(t_1)|^2,V(t_1))$. If $Y^2\le r_1S$ and $\sv\le r_1S$, then
+\begin{enumerate}
+\item[(i)] $Y^2\le C_2V(t_1)$;
+\item[(ii)] $V(t_2)\le V(t_1)-c_1Y^2+C_2\bigl(\sv+|y(t_2)|^2\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+The constants do not depend on the length of the interval, and $V(t_1)$ may be much larger than $S$.
+
+\begin{proof}
+Write $\xs,A,w$ for the quantities of $(B,\rt)$. Let $\|\cdot\|$ be the norm of $L^2([t_1,t_2])$, $f=By$ and $\psi_i=\log(x_i/\xs_i)$ for $i\in A$. Let $h_0=\eta_3/4$, which fixes $a_1$. The number $\delta_1\in(0,\frac14]$ is fixed below, depending on $C$ only. $C_a$ denotes constants that also depend on $a_1$ and $\delta_1$. Let $J$ be the union of $J_0$, of the $i\in A\setminus J_0$ with $|\psi_i(t_1)|>\delta_1$ or $\|f_i\|>\delta_1\sqrt{a_1}$, and of the $i\notin A\cup J_0$ with $x_i(t_1)>1$ or $\|f_i\|>\delta_1\sqrt{a_1}$. If $\xs_i\ge a_1$ and $|\psi_i(t_1)|>\delta_1$, then $|y_i(t_1)|\ge a_1\delta_1/2$ and $V_i(t_1)\ge a_1\delta_1^2/4$. If $i\notin A$ and $x_i(t_1)>1$, then $y_i(t_1)^2>1$ and $V_i(t_1)>1$. So at most $C_a\sv$ indices are added because of $\psi_i(t_1)$ or $x_i(t_1)$. Since $\|f\|\le CY$, at most $C_aY^2$ are added because of $f_i$. Hence $|J|\le(h_0+C_ar_1)S\le\eta_3S$ for small $r_1$. Let $N=A\setminus J$ and $Q=[S]\setminus(A\cup J)$.
+
+\emph{Absent species.} For $i\in Q$, \eqref{eq:log} and $w_i\ge a_1$ give $x_i(t)\le x_i(t_1)\exp(-a_1(t-t_1)+\sqrt{t-t_1}\,\delta_1\sqrt{a_1})\le2x_i(t_1)e^{-a_1(t-t_1)/2}$. As $x_i(t_1)\le1$, $x_i(t_1)^2\le\min(y_i(t_1)^2,V_i(t_1))$. So $\|y_Q\|^2\le C_a\sv$.
+
+\emph{Typical survivors.} Let $i\in N$. While $|\psi_i|\le1$,
+\[(\psi_i^2)^{\cdot}=-2\xs_i\psi_i(e^{\psi_i}-1)+2\psi_if_i\le-a_1\psi_i^2+2\psi_if_i\le f_i^2/a_1 .\]
+So $\psi_i^2\le2\delta_1^2$ on $[t_1,t_2]$, and the condition $|\psi_i|\le1$ persists. The deviation $y_i=\xs_i(e^{\psi_i}-1)$ satisfies
+$\dot y_i/\xs_i=-y_i+f_i+g_i$ with $g_i=(e^{\psi_i}-1)(-y_i+f_i)$ and $\|g_N\|\le C\delta_1Y$. Also $|y_N(t_1)|^2\le C_a\sv$.
+
+\emph{Fourier transform.} Shift $t_1$ to 0, and extend $y_J,y_Q,g_N$ by 0 outside the interval to functions $p_J,p_Q,g$. Let $\mathsf D=\diag(\xs_N)$, and let $\tilde y$ solve
+\[\mathsf D^{-1}\dot{\tilde y}=-\tilde y+B_{NN}\tilde y+B_{NJ}p_J+B_{NQ}p_Q+g\quad\text{on }[0,\infty),\qquad\tilde y(0)=y_N(t_1).\]
+On the interval $\tilde y=y_N$. By (H3) all eigenvalues of $-\mathsf D(I-B_{NN})$ have negative real part, so $\tilde y\in L^2$. With $\mathcal R(\omega)=(I+i\omega\mathsf D^{-1}-B_{NN})^{-1}$,
+\[\hat y=\mathcal R(\omega)\bigl[B_{NJ}\hat p_J+B_{NQ}\hat p_Q+\hat g+\mathsf D^{-1}y_N(t_1)\bigr],\]
+where $\|\mathcal R(\omega)\|\le1/c_0$, and $\|\mathcal R(\omega)\|\le(a_1|\omega|-C)^{-1}$ for $a_1|\omega|>C$. So the last term has $L^2$ norm at most $C_a\sqrt{\sv}$.
+
+\emph{Exceptional species.} We have $y_J\cdot f_J=p_J\cdot(B_{JJ}p_J+B_{JN}\tilde y+B_{JQ}p_Q)$. By Plancherel's theorem and (H3) at $\lambda=i\omega$
+\begin{equation}\label{eq:yJ}
+ \int_{t_1}^{t_2}y_J\cdot f_J\dd t\le\tfrac34\|y_J\|^2+\|y_J\|\bigl(C\delta_1Y+C_a\sqrt{\sv}\bigr).
+\end{equation}
+The same formula gives $Y^2=\|y_J\|^2+\|y_N\|^2+\|y_Q\|^2\le C\|y_J\|^2+C\delta_1^2Y^2+C_a\sv$. For $\delta_1$ with $C\delta_1^2\le\frac12$
+\begin{equation}\label{eq:Y}
+ Y^2\le C\|y_J\|^2+C_a\sv .
+\end{equation}
+Let $V_J=\sum_{i\in J}V_i$, and define $V_N$ and $V_Q$ in the same way. Integrate \eqref{eq:Vi} over $J$ and use \eqref{eq:yJ}, \eqref{eq:Y}. After decreasing $\delta_1$ once more, depending on $C$ only,
+\begin{equation}\label{eq:VJ}
+ V_J(t_2)-V_J(t_1)\le-\tfrac14\|y_J\|^2+C\delta_1\|y_J\|Y+C_a\|y_J\|\sqrt{\sv}\le-3c_1Y^2+C_a\sv .
+\end{equation}
+(i) follows, since $V_J(t_2)\ge0$, $V_J(t_1)\le V(t_1)$ and $\sv\le V(t_1)$. For (ii), $V_Q(t_2)-V_Q(t_1)\le\int y_Q\cdot f_Q\le C\|y_Q\|Y\le c_1Y^2+C_a\sv$. For $i\in N$, $|\psi_i(t_2)|\le1$ gives $V_i(t_2)\le\xs_i\psi_i^2\le Cy_i(t_2)^2/\xs_i$, so $V_N(t_2)-V_N(t_1)\le C_a|y(t_2)|^2$. Add the three bounds. Now $\delta_1$ is fixed, and $C_a$ is a constant $C_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:basin}]
+Lemma \ref{lem:neigh} gives $\xs(B,\rt)$. Let $r_*=r_1/(2C_2+2)$ and $V(x(0))\le r_*S$. While $Y^2=\int_0^t|y|^2\le r_1S$, Lemma \ref{lem:energy}(i) on $[0,t]$ gives $Y^2\le C_2V(x(0))\le r_1S/2$. By continuity this holds on the whole interval of existence. By \eqref{eq:Vi} $\dot V\le C|y|^2$, so $V(x(t))\le V(x(0))+CY^2\le CV(x(0))$. As $V$ bounds $x$, the solution is global, $\int_0^\infty|y|^2\dd t\le C_2V(x(0))$, and $\dot y$ is bounded. Hence $y\to0$.
+\end{proof}
+
+The next lemma turns a bound on $\int|y|^2$ into a time after which $V$ is small. This time does not depend on $S$.
+
+\begin{lemma}\label{lem:time}
+On the event of Lemma \ref{lem:neigh}, let $x$ solve \eqref{eq:B}, let $\xs=\xs(B,\rt)$, $y=x-\xs$ and $V$ be formed with this $\xs$, and suppose that $\sum_i(\log x_i(t_0))^2\le C_0S$ and $\int_{t_0}^\infty|y|^2\dd t\le C_0S$. For each $\varepsilon>0$ there is $T$, depending only on $\varepsilon,C_0,\gamma,K,\cK$, with $V(x(t))\le\varepsilon S$ for all $t\ge t_0+T$ and $\int_{t_0+T}^\infty|y|^2\dd t\le\varepsilon S$.
+\end{lemma}
+
+\begin{proof}
+Let $t_0=0$. \emph{A bound for $V$.} If $i\notin A$, $V_i=|y_i|$. Let $i\in A$ and $\xi=x_i/\xs_i$. If $\xi\ge\frac12$, then $\log\xi\ge1-1/\xi$ gives $V_i\le\xs_i(\xi-1)^2/\xi\le|y_i|$. If $\xi<\frac12$, then $|y_i|\ge\xs_i/2$ and
+\[V_i\le\xs_i\log(\xs_i/x_i)\le2|y_i|\bigl(\xs_i+|\log x_i(0)|+|L_i(t)|\bigr),\qquad L_i(t)=\log x_i(t)-\log x_i(0).\]
+By \eqref{eq:log} $L_i(t)=\int_0^t(-y_i+f_i)\dd s$ for $i\in A$, so $\sum_{i\in A}L_i(t)^2\le Ct\int_0^t|y|^2\dd s\le CC_0tS$. By the Cauchy-Schwarz inequality $V(x(t))\le C'|y(t)|\sqrt S(1+t)^{1/2}$, where $C'$ depends on $C_0$.
+
+\emph{Choice of a time.} Let $e_j=S^{-1}\int_{2^j}^{2^{j+1}}|y|^2\dd t$, so $\sum_je_j\le C_0$. For $m\ge1$ some $j\le m$ has $e_j\le C_0/m$, and there is $t\in[2^j,2^{j+1}]$ with $|y(t)|^2\le Se_j2^{-j}$. Then $V(x(t))\le C'S\sqrt{e_j2^{-j}(1+2^{j+1})}\le C''Sm^{-1/2}$. For large $m$ this is at most $\min(r_*,\varepsilon/C)S$, with $C\geq 1$ from Theorem \ref{thm:basin}, and that theorem applies from the time $t\le2^{m+1}$ on.
+\end{proof}

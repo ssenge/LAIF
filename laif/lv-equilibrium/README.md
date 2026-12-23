@@ -2,6 +2,8 @@
 
 23 Dec 2026
 
+**Papers:** [Exactly one uninvadable equilibrium in large random Lotka-Volterra communities](paper/main.pdf), with its source in [`paper/`](paper/), and [Convergence and growth in large random Lotka-Volterra communities](paper2/main.pdf), with its source and figure data in [`paper2/`](paper2/).
+
 ## Result
 
 A community of $S$ species follows $\dot x_i=x_i\big(1-x_i+K(Gx)_i\big)$, more generally $\dot x_i=x_i\big(r_i-x_i+K(Gx)_i\big)$ with growth rates $r_i\ge0$. The matrix $G$ is Gaussian with mean 0, $\mathrm{Var}\,G_{ij}=1/S$, $\mathrm{Cov}(G_{ij},G_{ji})=\gamma/S$ for $i\ne j$, $\mathrm{Var}\,G_{ii}=(1+\gamma)/S$ and all other pairs independent. $K$ is the interaction strength, and $\gamma\in(-1,1)$ is the correlation of the two effects within a pair; $\gamma=0$ means independent entries. An equilibrium $x\ge0$ is *uninvadable* if $r_i-x_i+K(Gx)_i\le0$ for every absent species, which means $x=(r+KGx)_+$.
