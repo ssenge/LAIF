@@ -226,7 +226,7 @@ Restart at $t_b$ with the deterministic exclusions just proved, retaining permut
 $$
  (\log S)'=4(k-S)+2(1-b)\mathbb E_{\mu_{\rm bg}/S}p_T^2+O(q_0).
 $$
-The boundaries $S=k\pm C$ point inwards. The log odds $\log(p_T/\sqrt y)$ have derivative $1-b+c+O(q_0)=n+O(q_0)$, so odds across support stay comparable and bounded below since $q_0t\le100$. Thus $y\asymp n$ and $y'\le-\kappa y^2+Cq_0 y$. Above $2Cq_0/\kappa $ integrate $1/y$, giving $y\lesssim(1+t)^{-1}+q_0$. Convolution of the $S-k$ equation with damping $\ge \kappa k$ gives the same bound on $|l|+|1-b|$. Odds also grow by at most $\exp(O(h))$, proving $n\ge k^{-C}$.
+The boundaries $S=k\pm C$ point inwards. The log odds $\log(p_T/\sqrt y)$ have derivative $1-b+c+O(q_0)=n+O(q_0)$, so odds across support stay comparable and bounded below since $q_0t\le100$. Thus $y\asymp n$ and $y'\le-\kappa y^2+Cq_0 y$. Above $2Cq_0/\kappa$ integrate $1/y$, giving $y\lesssim(1+t)^{-1}+q_0$. Convolution of the $S-k$ equation with damping $\ge \kappa k$ gives the same bound on $|l|+|1-b|$. Odds also grow by at most $\exp(O(h))$, proving $n\ge k^{-C}$.
 
 Density log rates integrate in absolute value to $O(h)$. More sharply their pairwise differences are $O(q_0+(n+1/k)\max y)$ with bounded integral, giving densities $\asymp k$ from total mass and the initial comparability of densities. Here the variation of the quadratic term is bounded by $C(|1-b|+c)\max y$, and $\int (q_0+(n+1/k)\max y)=O(1)$ by the preceding decay. The teacher fourth moment is then $\le C k\cdot 3/(k(k+2))$ for each coordinate. Cauchy-Schwarz bounds the mixed teacher fourth moments by $C/k$, and a complement pair costs at most $c=O(k/d)$ when paired with a teacher. The retained-variance version of the sign estimate gives $|V_i/u_i|\le C/k$ on arbitrary tests for teacher indices.
 
@@ -238,7 +238,7 @@ The individual relative inequality with forcing $C(e^{-D/5}+e^{-.8s_0}+\sqrt k\,
 
 For any actual row the angle $\varphi=\arcsin p_T$ satisfies
 $\varphi'\ge(n-Cq_0)\sin\varphi\cos\varphi-e^{-.7s_0}$
-below the comparison angle. Indeed the teacher mean of $G$ is nonnegative, the remaining log-odds errors are $O(q_0)$, and the spherical angle has unit gradient away from the endpoints. The unperturbed lower solution has odds comparable to the support odds. Perturbation costs $k^Ce^{-.7s_0}$ since $\int(n+Cq_0)=O(h)$. This proves $p_T\ge \kappa $ and $1-p_T^2\lesssim(1+t)^{-1}+q_0$ up to $t_*$.
+below the comparison angle. Indeed the teacher mean of $G$ is nonnegative, the remaining log-odds errors are $O(q_0)$, and the spherical angle has unit gradient away from the endpoints. The unperturbed lower solution has odds comparable to the support odds. Perturbation costs $k^Ce^{-.7s_0}$ since $\int(n+Cq_0)=O(h)$. This proves $p_T\ge \kappa$ and $1-p_T^2\lesssim(1+t)^{-1}+q_0$ up to $t_*$.
 
 The normalized teacher log rates are $G(p_T v_i)-V_i/u_i$ minus their $x$-weighted mean, with additive error in $v_i'$ bounded by $Ce^{-.7s_0}$. Thus the maximum square $x=\max_i x_i$, at least $1/k$, satisfies $x'\le f(x)=x^2/3+C x^3+C x/k$ while small. From $x(0)\le2(D+C h)(1+O(q_0))/k$ the scalar solution needs time at least
 $$
