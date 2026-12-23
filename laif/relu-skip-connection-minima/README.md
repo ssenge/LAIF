@@ -49,7 +49,12 @@ Let the teacher rows be orthonormal, 1 ≤ k ≤ d, and let the student have any
 - the loss is larger than 0.014 τ³, and
 - for some teacher row, every student row makes an angle larger than arctan τ with its line.
 
-For k = 3 the bound on the loss is about 6.6·10⁻⁶. For k ≥ 3 it is about 1.8·10⁻⁴ / k³. So a stationary point below it is an exact fit. The existence of such a threshold, polynomial in k and independent of the student width, follows from [3] for every separated teacher; Theorem 4 gives explicit constants for orthonormal ones. The proof is in [PROOF_GAP.md](PROOF_GAP.md), with scalar inequalities checked in rational arithmetic by [`sim/certify_gap.py`](sim/certify_gap.py).
+For k ≥ 3 the bound on the loss is about 1.8·10⁻⁴ / k³. So a stationary point below it is an exact fit. The existence of such a threshold, polynomial in k and independent of the student width, follows from [3] for every separated teacher; Theorem 4 gives explicit constants for orthonormal ones. For k = 3 the constants are much larger:
+
+- In R³ every stationary point with positive loss has loss larger than 0.0004, and some teacher line makes an angle with tangent larger than 0.195 with every student row.
+- The same bounds hold for local minima in every dimension d ≥ 3, since their rows lie in the span of the teacher rows by Theorem 3.
+
+The proof of the case k = 3 is in [PROOF_GAP_3.md](PROOF_GAP_3.md), with one-variable inequalities checked by [`sim/certify_gap_3.py`](sim/certify_gap_3.py) in integer arithmetic with outward rounding. The proof for every k is in [PROOF_GAP.md](PROOF_GAP.md), with scalar inequalities checked in rational arithmetic by [`sim/certify_gap.py`](sim/certify_gap.py).
 
 ## Experiment
 
@@ -77,6 +82,7 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 - [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md): proof of the first part of Theorem 3 and of two special cases of the second, with `sim/certify_orthonormal.py` and `sim/certify_symmetric.py` (standard library only).
 - [PROOF_EXTRA_LINES.md](PROOF_EXTRA_LINES.md): proof of the last two parts of Theorem 3.
 - [PROOF_GAP.md](PROOF_GAP.md): proof of Theorem 4, with `sim/certify_gap.py` (standard library only).
+- [PROOF_GAP_3.md](PROOF_GAP_3.md): proof of the stronger bounds for k = 3, with `sim/certify_gap_3.py` (standard library only).
 - [`sim/certify.py`](sim/certify.py), `center.txt`, `split_center.txt`: the certificate for Theorem 1. Run `python3 certify.py`, standard library only.
 - [`sim/skip_experiment.py`](sim/skip_experiment.py), `skip_experiment.json`: the experiment with fixed seeds and all final losses.
 - [`sim/trap_training.py`](sim/trap_training.py), `trap_training.txt`: end points of training for the teachers of Theorem 1.
