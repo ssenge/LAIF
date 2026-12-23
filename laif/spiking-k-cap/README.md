@@ -1,4 +1,4 @@
-# The k-cap process: activity settles in one place for longer connections, and does not settle without positions
+# The k-cap process: activity settles in one place for longer and for shorter connections, and does not settle without positions
 
 23 December 2026
 
@@ -6,18 +6,23 @@ In a simple model of a brain area, n neurons are connected by a random directed 
 
 **Model [1].** The n vertices are independent uniform points of the cube [0,1]^d. Every directed edge (y, x) is present with probability exp(−|x − y|²/(2σ²)), independently. A_0 is a uniformly random set of k vertices, chosen without looking at the edges. A_{t+1} consists of the k vertices x with the largest F_t(x) = number of edges from A_t to x.
 
-In [1] it is shown for σ = Θ(k^{−1/d}) and n = k^β with β ≥ 2 + d that A_t lies in one small ball after polylog(k) steps. It is asked there whether k^{−1/d} is a true threshold, that is, whether the process behaves like one on a pure random graph, or in some weaker way, for σ = k^{−1/d−ε} or σ = k^{−1/d+ε}. We treat the case +ε. For the directed random graph G(n, p), in which all edges have the same probability, no convergence is expected in [1].
+In [1] it is shown for σ = Θ(k^{−1/d}) and n = k^β with β ≥ 2 + d that A_t lies in one small ball after polylog(k) steps. It is asked there whether k^{−1/d} is a true threshold, that is, whether the process behaves like one on a pure random graph, or in some weaker way, for σ = k^{−1/d−ε} or σ = k^{−1/d+ε}. We treat both cases. For the directed random graph G(n, p), in which all edges have the same probability, no convergence is expected in [1].
 
 | | Previous best bound [1] | Here |
 |---|---|---|
 | σ = k^{−1/d+ε}, 0 < ε < 1/d | open; one ball for ε = 0 | almost all of A_t lies in one ball of radius O(σ), for all t from 2 to k^{1/9} (Theorem 1) |
+| σ = k^{−1/d−ε}, 0 < ε < 1/d, 1/(dε) not an integer | open | the same for all t from 3 to k^{1/9}, if n is large enough (Theorem 3) |
 | No positions, G(n, p) with constant p | no convergence expected | A_t is almost disjoint from all earlier sets for n/(k^{3/2} (ln n)³) steps (Theorem 2) |
 
-So k^{−1/d} is not a threshold for longer connections: two steps are enough for the activity to settle in one place, for every range of the connections that is a fixed power of k below the size of the cube. To our knowledge both statements are new.
+So k^{−1/d} is not a threshold: the activity settles in one place for longer and for shorter connections, after two or three steps. To our knowledge the three statements are new.
 
 **Theorem 1.** *Let d ≥ 1, 0 < ε < 1/d and β ≥ 2 + d be constants, σ = k^{−1/d+ε} and n = ⌈k^β⌉. There are constants R (that depends on d) and c > 0 such that with probability 1 − o(1) as k → ∞ there is a point z\* for which, for all t with 2 ≤ t ≤ k^{1/9}, at least k − k^{1−c} vertices of A_t have distance at most Rσ from z\*.*
 
 **Theorem 2.** *Let 0 < p < 1 be constant and let k → ∞ and n → ∞ with (ln n)^5 ≤ k and k^{3/2} (ln n)³ ≤ n. In the directed graph G(n, p) let T = ⌊n/(k^{3/2} (ln n)³)⌋. With probability 1 − o(1), for every t < T the set A_{t+1} has at most √k/ln n vertices in A_0 ∪ ... ∪ A_t.*
+
+**Theorem 3.** *Let d ≥ 1 and 0 < ε < 1/d be constants such that 1/(dε) is not an integer, let β > 2 + dε + d/4, σ = k^{−1/d−ε} and n = ⌈k^β⌉. Then the statement of Theorem 1 holds for all t with 3 ≤ t ≤ k^{1/9}.*
+
+The condition on β follows from β ≥ 2 + d if d ≥ 2 or ε < 3/4.
 
 In Theorem 2 about Tk = n/(√k (ln n)³) different vertices fire in the first T steps, and no set of vertices is visited again.
 
@@ -26,6 +31,8 @@ Status: Proof.paper, with simulations. Not formalized in Lean.
 ## Idea
 
 The first set A_0 is spread out evenly up to random fluctuations. For σ much larger than k^{−1/d} a vertex x sees about M = kσ^d vertices of A_0, and the fluctuation of this number between different places has the order √M. The number of edges to x has a further random part, also of order √M. So for every σ the place of a vertex has an influence of the same order as the choice of its edges. The k best out of n vertices are extreme cases, for which √(ln k) such deviations add up. So the number of selected vertices differs between places by factors, and we show that one place is better than all others that are not close to it by a factor of at least 1 + 1/ln k. From then on the randomness of the edges is negligible, and the process moves to the place with the largest weighted number of firing vertices.
+
+For σ much smaller than k^{−1/d} most vertices see no vertex of A_0. The largest number of edges from A_0 to a vertex is then a constant r, and it is reached only near the few places where r vertices of A_0 lie close together. Very many vertices have this number, so A_1 is a random sample from these places. Its density has random fluctuations again, and from here on the argument is the same, one step later.
 
 ## Notation
 
@@ -119,11 +126,43 @@ Let u be the largest integer with n P(B ≥ u) ≥ 4k for the binomial variable 
 
 The set W_t has at most (t + 1)k ≤ Tk vertices. So the number of x ∈ W_t with B(x) ≥ u − q is at most a sum of independent bits with mean at most 9Tk²/n ≤ 9√k/h³ (the additional −1 covers the case N − 1). By Chernoff's inequality it is larger than q = √k/h with probability at most e^{−q} ≤ e^{−h^{3/2}}. The sum of all failure probabilities over t < T ≤ n is o(1). ∎
 
+## Proof of Theorem 3
+
+The notation is as before, now with ℓ = k^{1/d+ε}, density M = kσ^d = k^{−dε} of A_0 and ν = nσ^d = k^{β−1−dε}. So a vertex usually sees no vertex of A_0. Let r = 1 + ⌊1/(dε)⌋ ≥ 2 and γ = 1 − dε(r − 1). Since 1/(dε) is not an integer, 0 < γ < dε < 1. For r points a_1, ..., a_r with mean ā let V = Σ_j|a_j − ā|², so that Σ_j|x − a_j|² = r|x − ā|² + V.
+
+**The first step.** A *cluster* is a set of r vertices of A_0 in a ball of radius L/4. Whp the following holds.
+
+- No ball of radius L contains r + 1 vertices of A_0. The expected number of sets of r + 1 vertices of A_0 with mutual distances at most 2L is at most Ck(ML^d)^r = k^{1−dεr+o(1)} = o(1). So two different clusters have distance at least L/2.
+- Let V_1, V_2, ... be the values V of the clusters and w = Σ_i e^{−V_i/2}. Then ck^γ ≤ w ≤ Lk^γ. Let v_1 = k^{−2γ/(d(r−1))+η} with a small constant η > 0. There is a cluster with V_i ≤ v_1/2 ≤ k^{−c} that has distance at least L from the boundary of Q, and all clusters closer to the boundary have V_i > 2v_1. The expected number of clusters with V ≤ v is of order kM^{r−1}v^{d(r−1)/2} = k^γv^{d(r−1)/2} for v ≤ 1, the expected value of w is at most Ck^γ, and the number of clusters with V ≤ v is concentrated by its second moment if its mean is a power of k. The expected number of clusters with V ≤ 2v_1 at distance less than L from the boundary is at most k^{Cη}L/ℓ = o(1), since ℓ = k^{1/d+ε}.
+- No edge from A_0 has a length of more than L/4, since nk·e^{−L²/32} = o(1).
+
+So F_0(x) ≤ r for all vertices x, and F_0(x) = r holds if and only if x has edges from all r vertices of one cluster. A vertex x of A_0 cannot have edges from r other vertices of A_0, since this would give r + 1 of them in a ball of radius L. It can have F_0(x) = r only with its edge to itself, and then it belongs to a cluster. Let U be the set of all x with F_0(x) = r. Given A_0, a vertex at the position x close to cluster i belongs to U with probability e^{−r|x−ā_i|²/2−V_i/2}. So |U| is of order νw ≥ ck^{β−1−dε+γ}, which is larger than k by a power of k. Hence **A_1 is a uniformly random subset of U with k elements**, by the random choice among ties. At most k^{γ+o(1)} vertices of U are in A_0, and whp none of them is in A_1, since k · k^{γ+o(1)}/|U| ≤ k^{2+dε−β+o(1)} = o(1). So the edges out of A_1 are independent of everything up to now.
+
+**The set A_1.** Fix all positions and the edges out of A_0 such that the statements above hold and such that for every r_1 with νr_1^d ≥ k^c the number of vertices in every ball of radius r_1 around a point of Q, and the number of those that are in U, are 1 + O(k^{−c'}) times their expected values, if the latter is at least k^c. Then U is fixed. Let m_0 = kν/|U|, so k^{1−γ}/(CL) ≤ m_0 ≤ Ck^{1−γ}. For a point z whose nearest cluster centre is ā_i we get
+
+ E μ_{A_1}(z) = m_0 ∫_Q e^{−r|y−ā_i|²/2−V_i/2} g(z − y) dy ≤ C_1 m_0 e^{−V_i/2} e^{−(r/(r+1))|z−ā_i|²/2}, (2)
+
+up to an error of at most k^{−c'}√M_1 in the first step, with C_1 and M_1 as below. (The mean is k/|U| times a sum over U. By Bernstein's inequality this sum differs from its expected value by a relative error of order √(L/ν), and ν is larger than M_1 by a power of k.) The second relation is an equality for clusters that are not close to the boundary, where C_1 = (2π/(r + 1))^{d/2}. So the expected field has one peak at each cluster. Let M_1 = C_1m_0, let M\* be the maximum of E μ over Q, and let V_0 be the number with M\* = M_1e^{−V_0/2}. By the cluster with V_i ≤ v_1/2 we have 0 ≤ V_0 ≤ v_1/2, up to the error in (2). So V_i ≥ V_0 up to this error for every cluster: for those at distance at least L from the boundary by the equality in (2), and for the others since V_i > 2v_1. The number V_0 may be larger than √(L/M_1), but it is o(1). By Bernstein's inequality for samples without replacement, whp μ = μ_{A_1} satisfies |μ(x) − E μ(x)|, |∇(μ − E μ)(x)|, |s²(x) − E s²(x)| ≤ C√(M_1L) on Q. This is the situation of Theorem 1 with A_1 in place of A_0 and with M_1 in place of M, where M_1 lies between k^{1−γ}/(CL) and Ck^{1−γ}. We go through the lemmas.
+
+*Lemma 3 for A_1.* Define F, p_C, C\* and Λ as before with A_1 in place of A_0. Tails and (1) hold where s² is of order M_1. Let p_{C\*}(x) ≥ k^{−β−1}, and let P_0 = min(p_{C\*}(x), 1/4). Then μ(x) ≥ C\* − C√(M_1L), and we show first that p_{C\*} is small everywhere. Take x where μ is largest among all points. Then E μ(x) ≥ M\* − C√(M_1L), so x lies close to a cluster centre ā_i with V_i − V_0 + |x − ā_i|² ≤ C√(L/M_1). So V_i = o(1), |x − ā_i| ≤ C(L/M_1)^{1/4}, and s²(x) = (1 + o(1))vM_1 with a constant v > 0 (the boundary takes away at most the same amount from s² as from the mean). In the ball of radius L^{−1}M_1^{−1/4} around x there is a part of at least a fixed fraction in which E μ is at least E μ(x) − CL^{−2}√M_1, namely the points on the side of the maximum of E μ at this peak. There μ is at least μ(x) − C√(M_1L)L^{−1}M_1^{−1/4} − CL^{−2}√M_1. This changes t² by o(1), and as before p_{C\*} ≥ cP_0. So k ≥ cν(L^{−1}M_1^{−1/4})^dP_0, that is, P_0 ≤ k^{1−(β−1−dε)+d/4+o(1)} ≤ k^{−c} by the condition on β. So p_{C\*}(x) ≤ k^{−c} at this point (or p_{C\*}(x) < k^{−β−1}), hence C\* > max μ ≥ M\* − C√(M_1L). For every other point x with p_{C\*}(x) ≥ k^{−β−1} we get μ(x) ≥ C\* − C√(M_1L), so E μ(x) ≥ M\* − C√(M_1L), and the same argument applies to it. So all points with p_{C\*}(x) ≥ k^{−β−1} have p_{C\*}(x) ≤ k^{−c}, V_i − V_0 + |x − ā_i|² ≤ C√(L/M_1) for their cluster i, and s²(x) = (1 + o(1))vM_1.
+
+Let P_i = ν∫p_{C\*} over the ball of radius 1 around ā_i. Since only points at distance at most C(L/M_1)^{1/4} from the centres count, Λ(z) = (1 + O(k^{−c}))P_i e^{−|z−ā_i|²/2} + o(1) for the cluster i nearest to z, uniformly for |z − ā_i| ≤ 2, and Λ(z) ≤ (1 + o(1))P_ie^{−|z−ā_i|²/4} + o(1) otherwise. Moreover Σ_iP_i = Π(C\*) + o(1) = (1 − o(1))k. There are at most k^{γ+o(1)} clusters, so max_iP_i ≥ k^{1−γ−o(1)}.
+
+If P_i ≥ e^{−3}max_jP_j, then as in Lemma 3 (b) the supremum of p_{C\*} near ā_i is (max_jP_j/ν)M_1^{d/4} up to factors L^{C}: the relevant points lie in a ball of radius C(L/M_1)^{1/4}, and p_{C\*} is at least a constant fraction of its supremum in a set of volume at least c(L^{−1}M_1^{−1/4})^d. So the ratio P(F(x) = C)/P(F(x) ≥ C) is (1 + o(1))H\* for |C − C\*| ≤ 2 up to a set of p_{C\*}-measure o(P_i/ν), with the same H\* of order √(L/M_1) for all these clusters.
+
+*One vertex of A_1 is exchanged.* Let y⁻ ∈ A_1 be replaced by y ∈ U. As in Lemma 4, if P_i, P_j ≥ e^{−5/2}max P, then ln P_i − ln P_j changes by H\*(φ(ā_i) − φ(ā_j)) + o(H\*) with φ(x) = g(x − y) − g(x − y⁻), since only points at distance o(1) from the centres count.
+
+*The best cluster is unique.* Claim: for δ = L^{−4}, whp there is an i with P_j ≤ (1 − δ)P_i for all j ≠ i. Let D_i = ln P_i − max_{j≠i}ln P_j, and let E_i be the event 0 ≤ D_i ≤ 2δ together with the typical properties of A_1. We may assume V_i ≤ 1, since otherwise P_i = o(1). Let i' ≠ i be a fixed cluster with V_{i'} ≤ 1. Choose disjoint sets U⁺, U⁻ ⊂ U with the same number, at least cν, of elements, U⁺ in the ball of radius 1/2 around ā_i and U⁻ in the one around ā_{i'}, and a bijection between them. Condition on A_1 up to the exchange of the two vertices in those pairs of which exactly one vertex is in A_1. The number N of these pairs is of order M_1 up to a factor L whp, because a pair has exactly one vertex in A_1 with a probability of order k/|U|. By symmetry each of the N pairs has its vertex in U⁺ with probability 1/2, independently. (If clusters i, i' are close to the boundary, U⁺ and U⁻ are still of this size, since the ball meets Q in a fixed fraction.) Moving one vertex from U⁻ to U⁺ changes ln P_i − ln P_j by at least (e^{−1/8} − o(1))H\*, since φ(ā_i) ≥ e^{−1/8} − o(1) and φ(ā_j) ≤ o(1) for j ≠ i. Now the chain argument of Lemma 5 applies with J = ⌊c_3√(M_1/L)⌋/L, which gives P(E_i) ≤ CL²(δ + √(L/M_1))P(E'_i) + k^{−9}. The events E'_i (D_i > 0) are disjoint, and there are at most k^{γ+o(1)} clusters. So Σ_iP(E_i) = o(1).
+
+*Lemma 6 for A_1.* The positions are fixed and regular, and for x at distance at most C(L/M_1)^{1/4} from a centre ln p_C changes by o(1)·k^{−c'} over a distance of k^{−2c'}M_1^{−1/4}, where balls still contain a power of k of vertices. So sums over vertices are integrals up to factors 1 + O(k^{−c'}). Let N_C be the number of vertices with F_1 ≥ C. Its mean is Π(C)(1 + O(k^{−c'})), and it differs from the mean by at most √k L whp. For a constant C_3 and j = ⌈C_3k^{−c'}/H\*⌉ + 2, where c' < 1/2, this gives N_{C\*+j} < k < N_{C\*−j}, since by (1) the ratio at all relevant points is at least c√(L/M_1), so Π changes by a factor of at least 1 + cH\* per unit of C. So A_2 lies between the sets of the vertices with F_1 ≥ C\* + j and with F_1 ≥ C\* − j. At all relevant points p_{C\*±j} = (1 + O(k^{−c'} + √(L/M_1)))p_{C\*}. Hence μ_{A_2}(z) = Λ(z) + O(k^{−c}max Λ) as before.
+
+**Conclusion.** Let i be the best cluster and m = max_z μ_{A_2}(z) ≥ k^{1−γ−o(1)}. All errors in Λ and μ_{A_2} are smaller than L^{−4}m by a power of k. Then μ_{A_2}(z) ≤ (1 − L^{−4}/2)m for all z with distance at least 1 from ā_i: for z close to other clusters by uniqueness, and for z with |z − ā_i| ≥ 1 by the form of Λ. Lemma 2 holds for A_2 and for all later sets, since its proof needs only that ν(κ/L)^d is larger than k by a power of k, and here ν(κ/L)^d ≥ k^{β−1−dε−d/4−o(1)}. It gives that all but k^{1−c} vertices of A_3 have distance at most 1 from ā_i. The later steps are those of the proof of Theorem 1. ∎
+
 ## Scope
 
-- Theorem 1 is about ε > 0 fixed. The case ε = 0 is the result of [1], which also gives a smaller radius of order σ√(ln k/k) after polylog(k) steps. Theorem 1 gives the radius O(σ). For ε < 0 no statement is made.
+- Theorems 1 and 3 are about ε > 0 fixed. The case ε = 0 is the result of [1], which also gives a smaller radius of order σ√(ln k/k) after polylog(k) steps. Theorems 1 and 3 give the radius O(σ). For σ = k^{−1/d−ε} with integer 1/(dε) or with ε ≥ 1/d no statement is made.
 - The constants are not optimized, and the proof is asymptotic. Theorem 2 needs k of at least a power of ln n.
-- The steps in both theorems are those of the process without a change of the connections (no plasticity) and without an outside stimulus, as in [1].
+- The steps in all theorems are those of the process without a change of the connections (no plasticity) and without an outside stimulus, as in [1].
 
 ## Simulations
 
@@ -137,8 +176,20 @@ The set W_t has at most (t + 1)k ≤ Tk vertices. So the number of x ∈ W_t wit
 | 1 | 400 | 1/2 | 0.050 | 0.14 | 0.81 | 1.00 | 1.00 | 1.00 |
 | 1 | 400 | 3/4 | 0.224 | 0.51 | 1.00 | 1.00 | 1.00 | 1.00 |
 | 2 | 100 | 1/8 | 0.178 | 0.15 | 0.78 | 1.00 | 1.00 | 1.00 |
+| 2 | 400 | 1/8 | 0.106 | 0.06 | 0.62 | 1.00 | 1.00 | 1.00 |
 
-For small k the best place holds only a part of A_1, and sometimes a third step is needed. In the same runs with ε = −1/(4d), which the theorem does not cover, the activity is in one ball from t = 3 on as well.
+For small k the best place holds only a part of A_1, and sometimes a third step is needed.
+
+For shorter connections, d = 1, k = 100, means over 2 to 5 runs:
+
+| ε in σ = k^{−1−ε} | n | β | t = 0 | t = 1 | t = 2 | t = 3 | t = 8 |
+|---|---|---|---|---|---|---|---|
+| 0.4 | 1,000,000 | 3 | 0.03 | 0.65 | 1.00 | 1.00 | 1.00 |
+| 0.7 | 1,000,000 | 3 | 0.02 | 0.54 | 1.00 | 1.00 | 1.00 |
+| 0.7 | 3,000,000 | 3.24 | 0.02 | 0.36 | 1.00 | 1.00 | 1.00 |
+| 0.7 | 100,000 | 2.5 | 0.02 | 0.27 | 0.80 | 0.86 | 0.88 |
+
+In the last row n is smaller than Theorem 3 asks for (β > 2.95), and the activity does not gather completely. For such small k the largest value of F_0 is often larger than r, since clusters of r + 1 vertices of A_0 are rare only for much larger k. So these runs agree with the statement of Theorem 3, but they do not show the first step in the form in which the proof uses it.
 
 Without positions, one run of 60 steps for each case:
 
