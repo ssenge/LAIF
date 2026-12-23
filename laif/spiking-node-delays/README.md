@@ -2,6 +2,8 @@
 
 23 December 2026
 
+Paper: [paper/main.pdf](paper/main.pdf) (LaTeX source in `paper/`), also hexagon:2612.06567.
+
 In the node-delay model of [1] every neuron has its own clock: it adds up the spikes of a round and fires at the end of the round, and its rounds last between 1 and T seconds, chosen by an adversary. A synchronizer turns a synchronous network N into a network N' that shows the
 same firing pattern phase by phase for all round lengths. The known construction goes through a model with edge latencies up to 5T² [1]. The network below works in the node-delay model directly.
 
