@@ -1,4 +1,4 @@
-"""Checks for README.md, Theorem 8: curves passed up and down a tree of regions on random series-parallel networks, their loss, and the lower bound for hop-by-hop news."""
+"""Checks for README.md, Theorem 1: curves passed up and down a tree of regions on random series-parallel networks, their loss, and the lower bound for hop-by-hop news."""
 import numpy as np
 from math import ceil, log2
 from scipy.optimize import linprog
