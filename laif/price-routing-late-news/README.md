@@ -188,7 +188,7 @@ So the step and the number of roads drop out, and for given g, h and κ only the
 - Theorems 1 to 3 and 5 and the Corollary: constant demand and background traffic. Theorem 4: changes from round to round, not within a round, and the bound says something only when the change per round is small. All: fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
 - The constants 1/4 and 2π² differ by a factor of about 80. No condition in terms of h, W and θ alone can allow more than γθW = 8 sin²(π/(2h)), which is 0.54 for h = 6, by the network of Theorem 2. Many networks tolerate more: in `sim/local_limit.py`, on 30 random layered networks (seed 1) with h from 2 to 6, the computed limit of local stability for m = 1 is at least 1.4, with medians between 2.1 and 3.0 for each h. For linear stability of the equilibrium the order in h is matched for m = 1 and the order in m for h = 2; the product h²m is not shown to be necessary for both large.
 - The limit is in terms of free-flow time. Queues on the way to the limit are not bounded here, and Theorem 4 prices overload at Λ per vehicle instead of turning it into waiting time.
-- The method, dual ascent with delayed gradients, is standard [1, 2]. The new parts, to our knowledge, are steps 3 to 6 of the proof of Theorem 1, which treat news that travels inside the values, and instability thresholds of matching order in h (m = 1) and in m (h = 2).
+- The method, dual ascent with delayed gradients, is standard [1, 2, 7]. The new parts, to our knowledge, are steps 3 to 6 of the proof of Theorem 1, which treat news that travels inside the values, and instability thresholds of matching order in h (m = 1) and in m (h = 2).
 - Not formalized in Lean.
 
 ## Files
@@ -207,3 +207,4 @@ So the step and the number of roads drop out, and for given g, h and κ only the
 4. R. Cominetti, C. Guzmán. Network congestion control with Markovian multipath routing. Mathematical Programming, 2013. doi:10.1007/s10107-013-0719-z.
 5. G. Como, R. Maggistro. Distributed dynamic pricing of multiscale transportation networks. IEEE Transactions on Automatic Control, 2021. doi:10.1109/tac.2021.3065193.
 6. D. Xu, M. Chiang, J. Rexford. Link-state routing with hop-by-hop forwarding can achieve optimal traffic engineering. IEEE/ACM Transactions on Networking, 2011. doi:10.1109/tnet.2011.2134866. Routing by optimal link weights that are computed centrally.
+7. M. Bianchi, W. Ananduta, S. Grammatico. The distributed dual ascent algorithm is robust to asynchrony. IEEE Control Systems Letters, 2021. doi:10.1109/lcsys.2021.3084883.
