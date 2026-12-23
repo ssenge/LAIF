@@ -187,7 +187,7 @@ Proof. In each of the at most tc + ts steps each of the n + 2 neurons makes an e
 couple the network with a process that follows the rules and uses the same random choices where the rules leave them open, until the first error.
 
 If M >= 1, then by Lemmas 2 and 4 from every state there is a stable state within 4I + 17 steps with probability at least 1/12. So it takes O(I) steps with constant probability, and O(I log(1/delta)) steps with probability at least 1 - delta/2.
-If no input fires, a fresh state is stable, and Lemma 2 is enough. If only inputs of special outputs fire, Lemmas 2 and 5 and Markov's inequality give a stable state within O(I^2) steps with probability at least 1/2 from every state, and
+If no input fires, a fresh state is stable, and Lemma 2 is enough. If only inputs of special outputs fire, Lemmas 2 and 5 and Markov's inequality give a stable state within O(I^2) steps with probability at least 1/4 from every state, and
 O(I^2 log(1/delta)) steps with probability at least 1 - delta/2. By Lemma 1 a stable state keeps its outputs as long as no error occurs. Since I = B + O(log K) = O(log log n), the bounds follow. QED
 
 For large n the time is far below ln n/(30 ln ln n), also for ts >= 32 ln n ln(2 tc), the range of [1], Thm 4.14. The network differs from the class of that theorem in the edges between different outputs, the edge from s to a, and the
