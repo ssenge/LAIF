@@ -23,7 +23,7 @@ By [global-convergence.md](global-convergence.md), Theorem 4, V is not nonincrea
 
 **Proposition 3.** For each ε there is T_0(ε,K,a,b) such that for each fixed T ≥ T_0, uniformly over deterministic x(0) ∈ [a,b]^S, whp the solution exists on [0,T] and sup_{[T_0,T]}V(x(t)) ≤ εS, sup_{[T_0,T]}|x(t)-x*|² ≤ εS.
 
-Given these, condition on x(0). Use Proposition 3 with ε' = min(ε,ε²,r,ε/C) and T = T_0(ε'), then Theorem 2 from time T_0(ε') on. This gives global existence, convergence and (i). (ii) is Proposition 3. ∎
+Given these, condition on x(0). Use Proposition 3 with ε' = min(ε,ε²,r,ε/C) and T = T_0(ε'), then Theorem 2 from time T_0(ε') on; it applies at the point x(T_0), which depends on G, because it holds for all starts on one event. This gives global existence, convergence and (i). (ii) is Proposition 3. ∎
 
 ## 1. The key inequality
 
@@ -157,20 +157,20 @@ C denotes constants depending on K only, C_a constants depending also on a_1 bel
 
 **Exceptional set** J: the i ∈ A with x*_i ≤ a_1 or x*_i ≥ 1/a_1, or |ψ_i(0)| > δ_1, or ‖f_i‖ > δ_1√a_1; the i ∉ A with w_i ≤ a_1, or x_i(0) > 1, or ‖f_i‖ > δ_1√a_1.
 The indices with u*_i ∈ [-a_1,a_1] or u*_i ≥ 1/a_1 are ≤ η_3S/4 whp for a_1 small (law of u*, no atoms). If x*_i > a_1 and |ψ_i(0)| > δ_1 ≤ 1 then V_i(0) ≥ a_1δ_1²/4, so there are ≤ 4V_0/(a_1δ_1²) of these. If i ∉ A and x_i(0) > 1 then V_i(0) > 1, so there are ≤ V_0 of these. ‖f‖ ≤ 3KY gives ≤ 9K²Y²/(δ_1²a_1) of the last kind. So |J| ≤ η_3S if r is small enough, depending on K, a_1, δ_1, C_5.
-Let N = A\J, Q = A^c\J. All three sets are fixed in time.
+Let N = A\J, Q = A^c\J. J depends on t_0, x(0) and G; for given t_0 it is a fixed subset of [S]. Lemma 10 holds for all such sets on one event, and the bound Y² ≤ C_5V_0 below does not involve J, so J may differ for different t_0.
 
 *Q.* For i ∈ Q, x_i(s) ≤ x_i(0)exp(-a_1s+√s δ_1√a_1) ≤ 2x_i(0)e^{-a_1s/2} (δ_1 ≤ ½). As x_i(0)² ≤ x_i(0) = V_i(0), ‖y_Q‖² ≤ C_aV_0.
-*N.* (ψ_i²)' = -2x*_iψ_i(e^{ψ_i}-1)+2ψ_if_i ≤ -a_1ψ_i²+2ψ_if_i ≤ f_i²/a_1 as long as |ψ_i| ≤ 1 (there ψ(e^ψ-1) ≥ ψ²/2). So ψ_i² ≤ δ_1²+δ_1² and |ψ_i| ≤ 2δ_1 on [0,t_0]. With y_i = x*_i(e^{ψ_i}-1)
- y_i'/x*_i = e^{ψ_i}ψ_i' = -y_i+f_i+g_i, g_i = (e^{ψ_i}-1)ψ_i', |g_i| ≤ 4δ_1|ψ_i'|, ‖g_N‖ ≤ Cδ_1Y (δ_1 ≤ ¼).   (6)
+*N.* (ψ_i²)' = -2x*_iψ_i(e^{ψ_i}-1)+2ψ_if_i ≤ -a_1ψ_i²+2ψ_if_i ≤ f_i²/a_1 as long as |ψ_i| ≤ 1 (there ψ(e^ψ-1) ≥ ψ²/2). So ψ_i² ≤ δ_1²+δ_1² and |ψ_i| ≤ √2δ_1 < 1, and the condition |ψ_i| ≤ 1 persists by continuity on [0,t_0]. With y_i = x*_i(e^{ψ_i}-1)
+ y_i'/x*_i = e^{ψ_i}ψ_i' = -y_i+f_i+g_i, g_i = (e^{ψ_i}-1)ψ_i', |g_i| ≤ 4δ_1|ψ_i'|, ‖g_N‖ ≤ 4δ_1(1+3K)Y (δ_1 ≤ ¼), with no dependence on a_1.   (6)
 And |y_N(0)|² ≤ 5a_1^{-1}V_0, as y_i² ≤ 5x*_iV_i for |ψ_i| ≤ 1.
-*Laplace transform.* Extend y_J, y_Q, g_N by 0 beyond t_0 (call them p_J, p_Q, g). Let ỹ_N solve on [0,∞) D^{-1}ỹ_N' = -ỹ_N+KG_NNỹ_N+KG_NJp_J+KG_NQp_Q+g, ỹ_N(0) = y_N(0). ỹ_N = y_N on [0,t_0]. By Lemma 10 all eigenvalues of -D(I-KG_NN) have negative real part, so ỹ_N ∈ L², and at z = iω
+*Laplace transform.* Extend y_J, y_Q, g_N by 0 beyond t_0 (call them p_J, p_Q, g). Let ỹ_N solve on [0,∞) D^{-1}ỹ_N' = -ỹ_N+KG_NNỹ_N+KG_NJp_J+KG_NQp_Q+g, ỹ_N(0) = y_N(0). ỹ_N = y_N on [0,t_0]. If -D(I-KG_NN)v = zv with v ≠ 0 and Re z ≥ 0, then (I+zD^{-1}-KG_NN)v = 0, which Lemma 10 excludes. After t_0 the equation is homogeneous, so ỹ_N decays exponentially, ỹ_N ∈ L², and at z = iω
  ŷ_N = 𝓡(ω)[KG_NJp̂_J+KG_NQp̂_Q+ĝ+D^{-1}y_N(0)], 𝓡(ω) = (I+iωD^{-1}-KG_NN)^{-1}, ‖𝓡(ω)‖ ≤ 1/c.
 As D^{-1} ≥ a_1, ‖𝓡(ω)‖ ≤ (a_1|ω|-1-3K)^{-1} for large |ω|, and ‖D^{-1}‖ ≤ 1/a_1; so the last term has L²(dω) norm ≤ C_a|y_N(0)| ≤ C_a√V_0.
-*J.* Integrate (5) over i ∈ J, V ≥ 0: ‖y_J‖² ≤ V_0+∫_0^{t_0}y_J·f_J = V_0+∫_0^∞p_J·K(G_JJp_J+G_JNỹ_N+G_JQp_Q). By Plancherel the operator acting on p̂_J is 𝒮(iω), of norm ≤ ½. So
+*J.* Integrate (5) over i ∈ J, V ≥ 0: ‖y_J‖² ≤ V_0+∫_0^{t_0}y_J·f_J = V_0+∫_0^∞p_J·K(G_JJp_J+G_JNỹ_N+G_JQp_Q). Here y_N may be replaced by ỹ_N, since p_J vanishes beyond t_0. By Plancherel the operator acting on p̂_J is 𝒮(iω), of norm ≤ ½. So
  ‖y_J‖² ≤ V_0+½‖y_J‖²+‖y_J‖(Cδ_1Y+C_a√V_0), so ‖y_J‖ ≤ Cδ_1Y+C_a√V_0.
-Then ‖y_N‖ ≤ ‖ỹ_N‖ ≤ C(‖y_J‖+‖y_Q‖+‖g‖)+C_a√V_0, and together Y ≤ C_7δ_1Y+C_a√V_0, C_7 = C_7(K). Fix δ_1 = min(¼,1/(2C_7)). Then Y² ≤ C_5V_0 with C_5 = C_5(K).
+Then ‖y_N‖ ≤ ‖ỹ_N‖ ≤ C(‖y_J‖+‖y_Q‖+‖g‖)+C_a√V_0, and together Y ≤ C_7δ_1Y+C_a√V_0, C_7 = C_7(K), since a_1 enters only through factors of √V_0. Fix δ_1 = min(¼,1/(2C_7)). Then Y² ≤ C_5V_0 with C_5 = C_5(K).
 
-*Conclusion.* Y² ≤ C_5rS is stricter than the assumption Y² ≤ 2C_5rS (V_0 > 0; V_0 = 0 is x = x*). Y is continuous in t_0, so the bound holds up to the existence time. By (5) V(x(t)) ≤ V_0+3K Y² ≤ C V_0, so x stays bounded and the solution is global, ∫_0^∞|y|² ≤ C_5V_0. ẏ is bounded, so y → 0. All events used (Lemma 10, ‖G‖ ≤ 3, law of u*) do not depend on x(0). The last sentence of Theorem 2: V = Σy_i-Σ_Ax*_iψ_i ≤ √S|y|+Σ_Ax*_i|ψ_i|. ∎
+*Conclusion.* Y² ≤ C_5rS is stricter than the assumption Y² ≤ 2C_5rS (if V_0 = 0 then x = x*). Y is continuous in t_0, so the bound holds up to the existence time. By (5) V(x(t)) ≤ V_0+3K Y² ≤ C V_0, so x stays bounded and the solution is global, ∫_0^∞|y|² ≤ C_5V_0. ẏ is bounded, so y → 0. All events used (Lemma 10, ‖G‖ ≤ 3, law of u*) do not depend on x(0). The last sentence of Theorem 2: V = Σy_i-Σ_Ax*_iψ_i ≤ √S|y|+Σ_Ax*_i|ψ_i|. ∎
 
 ## 7. Scope
 
