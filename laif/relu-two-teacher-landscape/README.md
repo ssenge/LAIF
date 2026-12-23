@@ -1,10 +1,12 @@
-# The loss landscape of a ReLU student of any width with two teacher neurons
+# Two ReLU teacher neurons: one extra student neuron removes every bad local minimum
 
 Written 22 Dec 2026, Theorems E, F, R and S added 23 Dec 2026.
 
+A student of m ReLU neurons with output weights 1 learns a teacher of two ReLU neurons, of any lengths and at any angle below π. For m = 2 it can have a local minimum with positive loss when one teacher neuron is much shorter than the other. For every m ≥ 3 it has none (Theorem F). At angle π such minima remain exactly when the length ratio ρ ≤ 1 is below 2/m. For teacher neurons of equal length there are none for any m ≥ 2 and any angle (Theorem E).
+
 ## Setting
 
-The teacher is f*(x) = σ(x₁) + σ(x₂) with σ = ReLU, and the student with m ≥ 2 hidden units is f_W(x) = Σ_{i≤m} σ(w_i·x), with output weights fixed to 1 and loss L(W) = ½ E (f_W − f*)². The input x is standard Gaussian in R^d or uniform on the unit sphere, d ≥ 2, and the rows w_i lie in the plane of the two teacher neurons e₁ and e₂. Only the distribution of x in this plane matters. For d = 2 the condition on the rows is empty.
+Unless stated otherwise the teacher is f*(x) = σ(x₁) + σ(x₂) with σ = ReLU, and the student with m ≥ 2 hidden units is f_W(x) = Σ_{i≤m} σ(w_i·x), with output weights fixed to 1 and loss L(W) = ½ E (f_W − f*)². The input x is standard Gaussian in R^d or uniform on the unit sphere, d ≥ 2, and the rows w_i lie in the plane of the two teacher neurons e₁ and e₂. Only the distribution of x in this plane matters. For d = 2 the condition on the rows is empty.
 
 For width m = 2 the critical points were classified in [1], for every teacher angle up to π/2 with rows in R^d, and up to the threshold α_c ≈ 127.52° defined below with rows in the teacher plane. The results below are for every width m. Theorem E is for every teacher angle and Theorem F for every teacher angle and all teacher lengths, the others are for orthogonal teacher neurons of equal length. The rows lie in the teacher plane, except in Corollary D, Theorem F and the last statement of Theorem E, which allow rows in R^d.
 
