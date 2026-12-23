@@ -31,7 +31,7 @@ G_\pm(t)=\sum_i p_i(\pm z_i-t)_+,\qquad
 
 The corresponding rows are $`p_i`$ times the occupied teacher vector. The split is a local minimum exactly for $`\beta<\Theta(p)`$. Otherwise it is a saddle, including at equality. This is a compact test with piecewise cubic integrals. In particular for two masses $`p,q`$ it gives $`2(1/p+1/q)/(1/p^2+1/q^2)`$.
 
-**Higher dimensions.** Under the same rotational symmetry and $`\mathbb E|x|^2=d`$, the global description and the local-minimum classifications in B and C hold for $`d\ge3`$, using the span theorem stated in Section 7. The planar curvature statements concern planar stationary configurations. In C the scalar test above suffices in all dimensions.
+**Higher dimensions.** Under the same rotational symmetry and $`\mathbb E|x|^2=d`$, the global description and the local-minimum classifications in B and C hold for $`d\ge3`$, using the span lemma of Section 7. The planar curvature statements concern planar stationary configurations. In C the scalar test above suffices in all dimensions.
 
 ## 1. Basic facts
 
@@ -449,7 +449,45 @@ The middle bound uses $`2pq\le p^2+q^2`$. At width two the first bound here is e
 
 ## 7. Higher dimensions
 
-We use the span theorem of reference [2] in [README.md](README.md) (Proposition 8 there) as stated. For rotationally invariant inputs with the specified normalization in dimension $`d\ge2`$, every nonzero student row at a local minimum belongs to the linear span of the teachers. Restriction to any two-plane containing the teachers gives exactly the planar loss by Gaussian reduction. Hence the planar classification is necessary for every local minimum, and every listed zero-loss configuration remains global. In particular B holds for $`m\ge3`$ and $`0<\alpha<\pi`$. Section 2 proves the higher-dimensional assertion of A directly.
+**Span lemma.** For rotationally invariant inputs with the specified normalization in dimension $`d\ge2`$, any teacher $`f^*`$ that is a finite sum of ReLU units, and any width, every nonzero student row at a local minimum belongs to the linear span of the teachers.
+
+This is contained in Proposition 8 of reference [2] in [README.md](README.md). Here is a short proof for output weights 1. It concerns local minima, not all stationary points.
+
+Take a unit normal to the teacher span and write the Gaussian input as $`(Y,X)`$ with $`X`$ along that normal. Write the student rows as $`(v_i,z_i)`$. Let
+
+```math
+H(y,s)=\tfrac12\left(f^*(y)-\sum_i(v_i\cdot y+z_i s)_+\right)^2,\qquad
+U(b,a)=\mathbb E H(Y,b\cdot Y+aX),\quad a>0.
+```
+
+This varies the rows to $`(v_i+z_i b,az_i)`$. A local minimum in the weights gives a local minimum of $`U`$ at $`(0,1)`$, including at zero or coincident rows.
+
+Set $`Y=r\omega`$, $`X=rt`$. The volume element contributes $`r^{d-1}`$, and homogeneity adds $`r^2`$. Integrating $`r`$ against $`\exp(-r^2(1+t^2)/2)`$ gives a constant times $`(1+t^2)^{-(d+2)/2}`$. Changing from $`t`$ to $`s=b\cdot\omega+at`$ therefore gives
+
+```math
+U(b,a)=c_d\int_{S^{d-2}}\int_{\mathbb R}
+ H(\omega,s)K(a,s-b\cdot\omega)\,ds\,d\omega,\quad
+ K(a,u)=\frac{a^{d+1}}{(a^2+u^2)^{(d+2)/2}} .
+```
+
+On compact parameter sets with $`a>0`$, the kernel and its first two derivatives are $`O((1+|s|)^{-d-2})`$ at infinity, while $`H=O(1+s^2)`$. Differentiating the kernel is legitimate even at student degeneracies. With $`u=s-b\cdot\omega`$ direct differentiation gives
+
+```math
+K_{aa}+K_{uu}=(d/a)K_a,\qquad
+\Delta_b U+U_{aa}-(d/a)U_a=0
+```
+
+since $`|\omega|=1`$. The strong minimum principle on a small ball about $`(0,1)`$ forces constancy there. Moreover $`a\mapsto U(0,a)`$ is real analytic for $`a>0`$. Around each $`a_0>0`$ expand the denominator by the binomial series in $`(a^2-a_0^2)/(a_0^2+s^2)`$, uniformly bounded in absolute value by a number below one for $`a`$ close enough. The same integrable majorant permits termwise integration. Thus $`U(0,a)`$ is constant for all positive $`a`$.
+
+But dominated convergence after division by $`a^2`$ gives
+
+```math
+\lim_{a\to\infty} U(0,a)/a^2
+=\tfrac12\mathbb E\left(\sum_i(z_iX)_+\right)^2 ,
+```
+
+strictly positive if any $`z_i\ne0`$. The bound for $`a\ge1`$ is a constant times $`|Y|^2+X^2`$. This contradiction shows that every $`z_i`$ is zero. $`\square`$
+ Restriction to any two-plane containing the teachers gives exactly the planar loss by Gaussian reduction. Hence the planar classification is necessary for every local minimum, and every listed zero-loss configuration remains global. In particular B holds for $`m\ge3`$ and $`0<\alpha<\pi`$. Section 2 proves the higher-dimensional assertion of A directly.
 
 For C, width one follows by rotation around the teacher axis. At greater width, planar descent still gives descent. It remains to show sufficiency when $`\beta<\Theta(p)`$. Use independent standard Gaussians $`X\in\mathbb R`$, $`Y\in\mathbb R^{d-1}`$, with density $`\phi`$ for $`X`$. For corrected rows of sum $`e`$ write
 

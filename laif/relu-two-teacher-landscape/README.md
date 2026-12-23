@@ -28,14 +28,14 @@ Let e = (e₁ + e₂)/√2 be the bisector, s₀ = √2 (3/4 + 1/π) ≈ 1.511 a
 
 Each of them has a direction in which the second derivative of L is strictly negative. So L has no spurious local minimum with all rows nonzero, for any width m ≥ 2.
 
-**Corollary D (local minima with rows in R^d).** Let d ≥ 2 and let the rows w_i be arbitrary vectors in R^d. Then every local minimum of L is a global minimum, for every width m ≥ 2. This combines Theorem A and Proposition C with the span result of [2] (Proposition 8 there), which is used as stated.
+**Corollary D (local minima with rows in R^d).** Let d ≥ 2 and let the rows w_i be arbitrary vectors in R^d. Then every local minimum of L is a global minimum, for every width m ≥ 2. This combines Theorem A and Proposition C with the span result of [2] (Proposition 8 there), of which a short proof is in PROOF_LENGTHS.md, Section 7.
 
 **Theorem E (any teacher angle).** Let the teacher be σ(v₁·x) + σ(v₂·x) with unit vectors at angle α, 0 < α ≤ π, and let m ≥ 2. Let α_c ≈ 127.52° be the solution of tan(α/2) = π − α/2.
 
 - For α ≤ α_c the critical points with rows in the teacher plane are as in Theorem A and Proposition C: the global minima, and the three families of saddles with all rows on the bisector line.
 - For α_c < α < π there are four more families of saddles, in two pairs that are mirror images of each other. In one pair all rows lie on one ray strictly between the bisector and a teacher neuron. In the other pair the rows lie on two non-parallel rays with different masses.
 - For α = π there are, beside the global minima, the three families on the line perpendicular to the teacher neurons and the points with all rows on one teacher neuron.
-- Every critical point that is not a global minimum is a saddle. So **every local minimum is a global minimum, for every angle α and every width m ≥ 2**. By the span result of [2] (Proposition 8 there, used as stated) this also holds for rows in R^d.
+- Every critical point that is not a global minimum is a saddle. So **every local minimum is a global minimum, for every angle α and every width m ≥ 2**. This also holds for rows in R^d, since at a local minimum all rows lie in the span of the teacher neurons ([2], Proposition 8; a short proof is in PROOF_LENGTHS.md, Section 7).
 
 The threshold α_c, the case m = 2 with α ≤ α_c and, for m = 2, the pair of single rays above α_c are in [1]. The absence of spurious local minima for two teacher neurons was conjectured in [5] for m = 2 and proved in [1] for α ≤ π/2 and nonzero rows. A teacher with three neurons can have spurious local minima at every width m ≥ 3 [2].
 
@@ -54,7 +54,7 @@ The table gives numerical values for the family on two non-parallel rays. The eq
 - **Width 3 is enough.** For every angle 0 < α < π, every ρ and every width m ≥ 3, every local minimum is a global minimum.
 - **Opposite teacher neurons.** For α = π and m ≥ 2 there is a local minimum with positive loss if and only if ρ < 2/m. All rows then lie on the longer teacher neuron.
 
-For d ≥ 3 the second statement, and in the third the statement that there are no other local minima, use the span result of [2]. In the local minimum of width 2 one row is close to v₁, and the other has length of order ρ and lies on the other side of v₁ than v₂. Numerically it exists up to these values of ρ:
+In the local minimum of width 2 one row is close to v₁, and the other has length of order ρ and lies on the other side of v₁ than v₂. Numerically it exists up to these values of ρ:
 
 | Angle α | 30° | 60° | 90° | 120° | 150° | 170° |
 |---|---|---|---|---|---|---|
