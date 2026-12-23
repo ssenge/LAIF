@@ -6,12 +6,12 @@ Posted 2026-12-23.
 
 | Setting | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Routing by prices in a capacitated network: each road adapts its own price, each node splits its traffic by a logit rule on price plus the values its neighbours report, and these reports travel one hop per round; constant demand W, routes of at most h roads, logit sharpness θ, price step γ per round | Convergence of price updates with delayed news for sources that choose rates on given paths [1, 2]; soft-minimum routing as a convex program [3, 4], where the convergence of the routing protocol is named as an open question [4]; stability of local tolls in continuous time with current information, and oscillation for large delays in simulations [5]; to our knowledge no bound on the step when the news travels inside the hop-by-hop values | Convergence to the optimum of the entropy-regularized routing problem whenever γθWh² ≤ 1/4 (Theorem 1). The mean free-flow trip time in the limit is within log(Π)/θ of the capacitated optimum, Π the largest number of routes of a trip | Proof.paper |
+| Routing by prices in a capacitated network: each road adapts its own price, each node splits its traffic by a logit rule on price plus the values its neighbours report, and these reports travel one hop per round; constant demand W, routes of at most h roads, logit sharpness θ, price step γ per round | Convergence of price updates with delayed news for sources that choose rates on given paths [1, 2]; soft-minimum routing as a convex program [3, 4], where convergence of the combined rate-control and routing protocols is listed as unsolved [4]; stability of local tolls in continuous time with current information, and oscillation for large delays in simulations [5]; link weights for optimal hop-by-hop routing, computed centrally [6]; to our knowledge no bound on the step when the news travels inside the hop-by-hop values | Convergence to the optimum of the entropy-regularized routing problem whenever γθWh² ≤ 1/4 (Theorem 1). The mean free-flow trip time in the limit is within log(Π)/θ of that of the best routing within the capacities ρC_a, if one that uses every allowed route exists and the price cap is large enough; Π is the largest number of routes of a trip | Proof.paper |
 | The same rule, necessary step | As above | For every h there is a network whose equilibrium is linearly unstable as soon as γθW > 8 sin²(π/(2h)), and this is at most 2π²/h² (Theorem 2). So a step that keeps every such equilibrium stable is at most of order 1/(θWh²) | Proof.paper |
 | Messages between nodes only every m rounds, beside constant background traffic that does not react | As above | Convergence whenever γθWh²m ≤ 1/4, with W the reacting demand only (Theorem 1); for h = 2 and m ≥ 3 steps with γθW(m − 2) > 8 can be unstable (Theorem 3) | Proof.paper |
 
-In words: road prices and local splits reach a near-optimal routing even though every node works with old numbers, but only if prices move slowly
-enough. The permitted step shrinks with the square of the route length and in proportion to the time between messages, and it grows
+In words: road prices and local splits reach a routing that is near-optimal in free-flow time, even though every node works with old numbers, if prices move slowly
+enough. The guaranteed step shrinks with the square of the route length and inversely with the time between messages, and it grows
 when fewer vehicles react.
 
 ## Model
@@ -23,7 +23,7 @@ a constant background flow B_a that does not react. With 0 < ρ ≤ 1 let R_a = 
 Time runs in rounds k = 0, 1, .... Flow is fluid and crosses its route within the round; F_a(k) is the planned inflow of reacting traffic into road a,
 so hold-ups further up are not modelled. The node at the start of road a keeps its price λ_a, with a cap Λ > 0:
 
-    λ_a(k+1) = λ_a(k) + γ_a (F_a(k) − R_a), cut to [0, Λ],    λ(0) = 0,    γ = max γ_a.                      (1)
+    λ_a(k+1) = λ_a(k) + γ_a (F_a(k) − R_a), cut to [0, Λ],    λ(0) = 0,    γ_a > 0,    γ = max γ_a.                      (1)
 
 The value of node v for destination b computed in round k is
 
@@ -43,11 +43,11 @@ Write F(λ) for the flow if all nodes used the same prices λ, Φ(λ) = Σ w_{b,
 
     cost(F\*) + Λ Σ_a (F\*_a − R_a)⁺ ≤ min_x [ cost(x) + Λ Σ_a (x_a − R_a)⁺ ] + W log(Π)/θ.
 
-*Here cost(x) = Σ c_a x_a is the free-flow cost.* Without background traffic and with Λ large enough for the capacities to bind, the limit respects the capacities ρC_a and its mean free-flow trip time is within log(Π)/θ of the best such flow.
+*Here cost(x) = Σ c_a x_a is the free-flow cost.* If there is no background traffic and some route flow that is positive on every allowed route meets the capacities ρC_a, then for Λ large enough the limit respects the capacities ρC_a and its mean free-flow trip time is within log(Π)/θ of the best such flow.
 
 ### Proof
 
-For equal steps γ_a = γ; the general case follows at the end. Put x = γθWh²m, s(k) = λ(k+1) − λ(k), and e(k) = F(k) − F(λ(k)).
+For equal steps γ_a = γ; the general case follows at the end. Put κ₁ = γθWh²m, s(k) = λ(k+1) − λ(k), and e(k) = F(k) − F(λ(k)).
 
 **1. Objective.** For a fixed x the maximum of Σ λ_a(x_a − R_a) over the box [0, Λ] is Λ Σ (x_a − R_a)⁺. By the minimax theorem max g over the box equals the minimum in the theorem. The objective is strictly convex in the route flows, so x\* is unique.
 
@@ -66,26 +66,26 @@ So P is the exact route logit for the prices λ(k) and extra node costs ζ.
 
 Here t_0 = k and t_{j+1} is the round whose value is used in round t_j; t′ is built in the same way from t′_0 = τ; and M, M′ are the laws of the route from v with the splits of the rounds t_j and t′_j. For k = nm + r these rounds are k, nm − 1, (n − 1)m − 1, ... and
 nm − 1, (n − 1)m − 1, .... So the windows from t′_j to t_j do not overlap, each has at most m rounds, and all lie in the last hm rounds. Hence |ζ(v)| ≤ hmγW and |Z| ≤ h²mγW. Also log M telescopes to −θ[Σ (c + λ(t_j))_{a_j} − V_k(v)], and likewise for M′.
-Compared with P from v, the prices contribute at most Σ_j (j + 1)mγW ≤ h²mγW, Z at most h²mγW, and the value at most hmγW. So M, M′ ≤ e^{3x} P, and
+Compared with P from v, the prices contribute at most Σ_j (j + 1)mγW ≤ h²mγW, Z at most h²mγW, and the value at most hmγW. So M, M′ ≤ e^{3κ₁} P, and
 
-    |ζ(v)| ≤ e^{3x} Σ_j E_P[ Σ_{i in window j} |s_{a_j}(k − i)| given that the vehicle is at v ].
+    |ζ(v)| ≤ e^{3κ₁} Σ_j E_P[ Σ_{i in window j} |s_{a_j}(k − i)| given that the vehicle is at v ].
 
 **5. Second moment.** Fix i, and with it j. Along a route the sum over its at most h nodes has a second moment of at most h times the sum of the second moments, and E[E[u|v]²] ≤ E[u²]. Different nodes of a route have different j-th next roads, so summed over all trips this is at most h Σ_a F_a(k) s_a(k − i)² ≤ hW|s(k − i)|².
 By Minkowski's inequality
 
-    (Σ w E_P[Z²])^{1/2} ≤ e^{3x} (hW)^{1/2} Σ_{i=1..hm} |s(k − i)|.
+    (Σ w E_P[Z²])^{1/2} ≤ e^{3κ₁} (hW)^{1/2} Σ_{i=1..hm} |s(k − i)|.
 
-**6. Error.** Move the node costs from 0 to ζ as tζ, 0 ≤ t ≤ 1. The route law P_t stays below e^{2x} P. For a vector d on the roads let d(X) be its sum over the route X. Then d·F changes at the rate −θ Σ w Cov_t(d(X), Z), and Σ w E_t[d(X)²] ≤ h Σ_a (flow on a) d_a² ≤ hW|d|². By the Cauchy-Schwarz inequality
+**6. Error.** Move the node costs from 0 to ζ as tζ, 0 ≤ t ≤ 1. The route law P_t stays below e^{2κ₁} P. For a vector d on the roads let d(X) be its sum over the route X. Then d·F changes at the rate −θ Σ w Cov_t(d(X), Z), and Σ w E_t[d(X)²] ≤ h Σ_a (flow on a) d_a² ≤ hW|d|². By the Cauchy-Schwarz inequality
 
-    |e(k)| ≤ L e^{4x} Σ_{i=1..hm} |s(k − i)|.                                                                  (2)
+    |e(k)| ≤ L e^{4κ₁} Σ_{i=1..hm} |s(k − i)|.                                                                  (2)
 
 The same estimate for the Hessian gives −d·∇²Φ·d = θ Σ w Var(d(X)) ≤ L|d|².                                   (3)
 
 **7. Ascent.** (1) is a projected step along ∇g(λ(k)) + e(k), so (∇g + e)·s ≥ |s|²/γ. With (3), (2) and 2uv ≤ u² + v²,
 
-    g(λ(k+1)) − g(λ(k)) ≥ (1/γ − L/2)|s(k)|² − (L e^{4x}/2) Σ_{i=1..hm} (|s(k)|² + |s(k − i)|²).
+    g(λ(k+1)) − g(λ(k)) ≥ (1/γ − L/2)|s(k)|² − (L e^{4κ₁}/2) Σ_{i=1..hm} (|s(k)|² + |s(k − i)|²).
 
-Summed over k, each |s(k)|² has a factor of at least 1/γ − L/2 − L h m e^{4x}. It is positive if x(1/2 + e^{4x}) < 1, and at x = 1/4 the left side is below 0.81. As g is bounded on the box, Σ|s(k)|² is finite. So s(k) → 0 and e(k) → 0, and every limit point of λ(k) is a fixed point of the
+Summed over k, each |s(k)|² has a factor of at least 1/γ − L/2 − L h m e^{4κ₁}. It is positive if κ₁(1/2 + e^{4κ₁}) < 1, and at κ₁ = 1/4 the left side is below 0.81. As g is bounded on the box, Σ|s(k)|² is finite. So s(k) → 0 and e(k) → 0, and every limit point of λ(k) is a fixed point of the
 projected gradient step, that is, a maximizer of g. All maximizers have the flow F\*. By continuity F(k) → F\*. The inequality follows from cost(F\*) − H(x\*)/θ + ... ≤ cost(x) − H(x)/θ + ... and 0 ≤ H ≤ W log Π.
 
 **Different steps.** Put λ_a = γ_a^{1/2} z_a. Then (1) is a step of length 1 in z, and (2) and (3) hold with L replaced by γL, since each squared price carries a factor γ_a ≤ γ. ∎
@@ -93,18 +93,18 @@ projected gradient step, that is, a maximizer of g. All maximizers have the flow
 ## Theorem 2 (the step must shrink like 1/h²)
 
 *Take m = 1, one origin with demand W, a route A of h priced roads with R_a = W/2 each, and a route B of one road that is never priced, with A shorter by D > 0 (and hΛ > D). With one step γ on all roads the equilibrium with prices D/h on A is linearly unstable if γθW > 8 sin²(π/(2h)), and if γθW is smaller,
-disturbances of the flow decay geometrically.*
+small disturbances of the flow decay geometrically.*
 
 *Proof.* Let y(k) be the flow on A minus W/2. Every price on A moves by γy(k), and the origin sees the price of the j-th road, j = 0, ..., h − 1, with a delay of j rounds. The logit split has slope −θW/4 at 1/2. With κ = γθW/4 the linearization is
 y(k+1) = y(k) − κ Σ_{j<h} y(k − j), so its modes satisfy z − 1 = −κ Σ_{j<h} z^{−j}. Multiplied by 1 − 1/z this is z + 1/z − 2 = −κ(1 − z^{−h}). On |z| = 1 the left side is real, so z^h = ±1. The value +1 forces z = 1, which does not solve the first equation.
 So z^h = −1, z = e^{iω} with ω an odd multiple of π/h, and 2 sin²(ω/2) = κ. The smallest such κ is 2 sin²(π/(2h)). For small κ > 0 all modes lie inside the unit circle, one near 1 − κh and the others near 0. At a crossing z′/z = 2/(κh − 2i sin ω) has a positive real part, so modes only move outwards.
 Hence all modes are inside below the threshold, and at least one is outside above it. ∎
 
-The statement concerns small disturbances of the equilibrium. In the computed runs of `sim/` the flow keeps swinging by about 70% of the demand from 20% above the threshold on.
+The statement concerns small disturbances of the equilibrium. In the computed runs of `sim/` for h = 1, 2, 3, 5, 8, 12 and m = 1 the flow swings by 66% to 73% of the demand at a step 20% above the threshold.
 
 ## Theorem 3 (the step must shrink like 1/m)
 
-*Take one origin with demand W and two alternatives, one of them shorter by D with 0 < D < Λ and with one priced road, at its second hop, with R = W/2. The equilibrium price is D. With messages every m ≥ 3 rounds the equilibrium is linearly unstable if γθW(m − 2) > 8.*
+*Take one origin with demand W and two alternatives, one of them shorter by D with 0 < D < Λ and with one priced road, at its second hop, with R = W/2; all other roads have R_a ≥ W and so are never priced. The equilibrium price is D. With messages every m ≥ 3 rounds the equilibrium is linearly unstable if γθW(m − 2) > 8.*
 
 *Proof.* Let u_n be the deviation of the price that the origin uses in block n, the rounds nm, ..., nm + m − 1. The flow deviates by −(θW/4)u_n in that block. The value computed in round (n+1)m − 1 contains the price moves of the rounds nm − 1, ..., (n+1)m − 2, the first of which belongs to block n − 1. With κ = γθW/4 this gives
 u_{n+1} = u_n − κ((m − 1)u_n + u_{n−1}), so z² − (1 − κ(m − 1))z + κ = 0. At z = −1 the left side is 2 − κ(m − 2). If it is negative, there is a real root below −1. ∎
@@ -114,7 +114,7 @@ u_{n+1} = u_n − κ((m − 1)u_n + u_{n−1}), so z² − (1 − κ(m − 1))z 
 - Constant demand and constant background traffic; fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
 - The constants 1/4 and 2π² differ by a factor of about 80. For linear stability of the equilibrium the order in h is matched for m = 1 and the order in m for h = 2; the product h²m is not shown to be necessary for both large.
 - The limit is in terms of free-flow time. Queues on the way to the limit are not bounded here, and no rate of convergence is stated.
-- The method, dual ascent with delayed gradients, is standard [1, 2]. The new parts, to our knowledge, are steps 3 to 6 of the proof, which treat news that travels inside the values, and the matching thresholds.
+- The method, dual ascent with delayed gradients, is standard [1, 2]. The new parts, to our knowledge, are steps 3 to 6 of the proof, which treat news that travels inside the values, and instability thresholds of matching order in h (m = 1) and in m (h = 2).
 - Not formalized in Lean.
 
 ## Files
