@@ -55,11 +55,23 @@ So the image size matters at the optimum only through the costs of the r feature
 
 | Main result | Status |
 |---|---|
-| Theorem 1 | Proof.paper |
+| Theorem 1 | Proof.Lean.main |
 | Observations 1 to 4 | Empirical.simulated (this set-up only) |
 | Observation 5 | Empirical.simulated |
 
 **Scope.** The theorem is about minimizers of the population loss for linear encoders and normal views, not about the speed of training. Experiments: one data set, one network, short training and three seeds. The variants with 16 px epochs see more data in the same time (28 and 20 epochs against 12), so the gain can come from the larger number of cheap steps; at an equal number of epochs only Observation 2 applies. For longer training the order may change. The resolution schedules of [2] to [5] were not compared.
+
+## Lean
+
+[`lean/`](lean/) is a Lean 4 project with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound), as listed by [`lean/LejepaDyn/Axioms.lean`](lean/LejepaDyn/Axioms.lean) with its output in [`lean/axioms.txt`](lean/axioms.txt). It uses Lean v4.36.0-rc1 and Mathlib at revision d875a8de5222f62cf1c2fafc7984588adadc990a. Build with `lake exe cache get` and then `lake build` in `lean/`. The new modules are `SmallImages`, `Spectra` and `Resolution`; the other modules of `LejepaDyn` are those of [`lejepa-linear-dynamics`](../lejepa-linear-dynamics/), and `SigregDim` is from [`sigreg-dimension-stiffness`](../sigreg-dimension-stiffness/). `CauchyInterlacing` and `SpectralForm` come from complexitylib (Apache-2.0, see [`PORTING.md`](lean/LejepaDyn/PORTING.md)).
+
+- Existence and the reduction (R): `loss_eq_objective`, `spectra_eq`, with `cost_ge` for the bound on the invariance term.
+- Item 1: `loss_downsample` (L_S(V) = L(VS)) and `cost_le_cost` (γ'ᵢ ≥ γᵢ for i ≤ m).
+- Items 2 and 4: `smaller_images`, from `gap_bounds` and `gap_pos_iff`.
+- Item 3: `gap_zero_all_weights` for the minima and `spectra_agree` for the spectra.
+- `smaller_images_nonvacuous`: an example with d = 2 and m = K = 1 in which all hypotheses hold, once with the smallest cost kept and once with a rise from 1 to 2.
+
+*Conventions.* The theorem starts from the covariances: Σ = R² and SΣSᵀ = R'² with symmetric invertible R and R', which exist as Σ is positive definite and S has rank m. The costs are the ordered eigenvalues of R⁻¹ΔR⁻¹; that those of the smaller images are again positive is `small_posDef`. The law of a is any rotation-invariant probability law on the unit sphere, and `rotInv_uniLaw` constructs one. The function h is continuous on ℝ and bounded on [0, ∞); a function given on [0, ∞) only is extended by h(0), which changes neither loss.
 
 ## Files
 
