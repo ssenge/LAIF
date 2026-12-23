@@ -8,3 +8,12 @@ rev = "master"
 
 [[lean_lib]]
 name = "WinnerTakeAll"
+
+[[lean_lib]]
+name = "WinnerTakeAllAxioms"
+
+[[lean_lib]]
+name = "OneAuxiliary"
+
+[[lean_lib]]
+name = "OneAuxiliaryAxioms"

@@ -36,7 +36,7 @@ O(A (log^{1/A} n + log log n)) steps at constant stability time, against the exp
 ([MANY_INHIBITORS.md](MANY_INHIBITORS.md)).
 
 One auxiliary neuron: without history no network of the model, with any wiring, solves winner-take-all on n >= 3 inputs with one
-auxiliary neuron and a stability time ts > 5 tc ln(2 tc) ([ONE_NEURON_GENERAL.md](ONE_NEURON_GENERAL.md)). With a history
+auxiliary neuron and a stability time ts > 5 tc ln(2 tc) ([ONE_NEURON_GENERAL.md](ONE_NEURON_GENERAL.md), proved in Lean). With a history
 period of two steps one inhibitor is enough for every stability time, in O(log n log(1/delta)) steps
 ([ONE_NEURON.md](ONE_NEURON.md)).
 

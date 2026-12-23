@@ -19,7 +19,7 @@ the smallest number of auxiliary neurons that allows a stability time of any len
 The model matters here: all edges that leave inputs and outputs are excitatory, and the edges that leave the auxiliary neuron have one
 sign.
 
-Status: Claim (written proof below, not formalized). To our knowledge this has not been stated before.
+Status: the theorem of Section 1 is proved in Lean 4 with the standard axioms only (Section 6), with the written proof below. To our knowledge this has not been stated before.
 
 The idea. All edges into an output are excitatory, except those from the auxiliary neuron. So for a fixed state of the
 auxiliary neuron the outputs are monotone in the inputs and in each other. A stable winner has to be stable in at least one of
@@ -108,6 +108,23 @@ network for n = 2. For n = 3 it runs a local search over the weights and biases 
 theorem and tc = 2, 3, 4, and computes for each network the success probability for the worst input and initial configuration. In
 about 58,000 networks the largest value is 0.0096, below the 1/2 of the theorem. The search covers only a small part of
 the weights.
+
+## 6. Lean
+
+`lean/OneAuxiliary/` holds the proof in Lean 4 with Mathlib.
+
+- `Main.lean`: the model (`Net`, `Net.step`, `Net.Solves`) and the theorem `OneAuxiliary.Net.not_solves`. For n >= 3, T >= 1, a natural number
+  S > 5 T ln(2 T) and delta <= 1/2, no network with one auxiliary neuron solves WTA(n, T, S, delta). The function f is any nondecreasing function with
+  values in [0, 1]. The auxiliary neuron may fire with any probability that depends on the inputs, the outputs and its own state, which
+  is more general than the model of [1].
+- `Markov.lean`: expected values over the runs of a finite Markov chain with a finite horizon.
+- `Example.lean`: `pair_solves`, a network for n = 2 (with a step function f) that solves the problem for every stability time with T = 2 and
+  delta = 0, so n >= 3 is needed; and `silent`, a network for every n.
+
+`lean/axioms.txt` lists the axioms of these theorems: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: the remark in Section 1 on an auxiliary neuron with a longer memory, the network for n = 2 with the sigmoid function
+(Section 4), and the numerical check.
 
 ## References
 

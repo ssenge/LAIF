@@ -1,3 +1,6 @@
+'OneAuxiliary.Net.not_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneAuxiliary.pair_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneAuxiliary.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ConstTimeWTA.NetC.stable_next' depends on axioms: [propext]
 'ConstTimeWTA.NetC.reach' depends on axioms: [propext]
 'ConstTimeWTA.NetC.attempt' depends on axioms: [propext]
