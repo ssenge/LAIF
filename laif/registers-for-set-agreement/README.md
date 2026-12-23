@@ -1,6 +1,6 @@
 # Two, three and four registers for set agreement: how many processes are too many
 
-Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md).
+Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md), Theorem 7 in [four-registers-identifiers.md](four-registers-identifiers.md).
 
 ## Result
 
@@ -51,9 +51,13 @@ The empty cell means that the bound of [1] is better. The last column is the thr
 
 The general bound of [1, Corollary 33] gives at least 5 registers exactly when n ≥ 4k + 1. Theorem 6 improves this for every k ≥ 38. For k = 100 the thresholds are 369 and 401, and the conjecture would give k + 4 = 104. The proof gives an explicit sufficient size of the input set in terms of Ramsey numbers.
 
-**Corollary (with [1, Section 5]).** The bounds of Theorems 1, 3 and 5 also hold for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. By [1, Section 5], each such protocol can be turned into a deterministic obstruction-free protocol for the same task with the same number of registers.
+**Theorem 7.** For every ε > 0 there is a constant C(ε) with the following property. Let k ≥ 1 and n ≥ (7/2 + ε)k + C(ε), and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes, with or without identifiers, uses at least 5 registers.
 
-**Limits.** Theorems 1 to 3 exclude 2 registers, Theorems 4 and 5 exclude 3, Theorem 6 excludes 4, and none of them excludes 5 or more. Theorems 1, 3 and 5 need as many input values as processes. If n is larger than the smallest number of processes allowed by one of these theorems, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorems 2, 4 and 6 need larger ones.
+For ε < 1/2, Theorem 7 improves the bound n ≥ 4k + 1 of [1, Corollary 33] for all sufficiently large k. The constant C(ε) is very large, and no explicit value is given.
+
+**Corollary (with [1, Section 5]).** The bounds of Theorems 1, 3, 5 and 7 also hold for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. By [1, Section 5], each such protocol can be turned into a deterministic obstruction-free protocol for the same task with the same number of registers.
+
+**Limits.** Theorems 1 to 3 exclude 2 registers, Theorems 4 and 5 exclude 3, Theorems 6 and 7 exclude 4, and none of them excludes 5 or more. Theorems 1, 3, 5 and 7 need as many input values as processes. If n is larger than the smallest number of processes allowed by one of these theorems, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorems 2, 4 and 6 need larger ones.
 
 ## Model
 
