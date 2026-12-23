@@ -1,6 +1,6 @@
 # The loss landscape of a ReLU student of any width with two orthogonal teacher neurons
 
-Written 22 Dec 2026.
+Written 22 Dec 2026, Theorem R added 23 Dec 2026.
 
 ## Setting
 
@@ -30,7 +30,15 @@ Each of them has a direction in which the second derivative of L is strictly neg
 
 **Theorem B (convergence after the collapse).** Consider a gradient flow that leaves the collapsed saddle, where all rows equal (s₀/m) e, with rows on both sides of the bisector. It converges to a single global minimum. This covers every orbit w_i(t) = (s₀/m) e + e^{λt} z_i (e₁ − e₂)/√2 + o(e^{λt}) as t → −∞ with Σ z_i = 0 and z ≠ 0, where λ > 0 is the unstable eigenvalue. Rows that reach zero stay at zero, and rows may tend to zero in the limit. This happens for m = 3 and z = (1, 0, −1).
 
-The complete proofs are in [PROOF.md](PROOF.md).
+**Theorem R (barrier between two trained networks).** Draw independent labels Z_1, ..., Z_m from one symmetric law and let the flow leave the collapsed saddle along w_i = (s₀/m) e + e^{λt} (Z_i − Z̄) f/m + o(e^{λt}), with f = (e₁ − e₂)/√2 and Z̄ the mean label. Let 𝓑 be the maximum of L on the segment between the limits of two independent runs, minimized over the permutations of the hidden units and divided by L(0). Suppose the law is supported in [−1−a, −1+a] ∪ [1−a, 1+a] with 0 ≤ a ≤ 10⁻¹⁷.
+
+- There are absolute constants 0 < c < C with c/m ≤ E 𝓑 ≤ C/m for every m ≥ 3.
+- With probability at least 1 − C e^{−cm} every row of the limit has length between 1/m and 5/m and lies on the axis given by the sign of its label.
+- If the labels are ±1 with probability 1/2 each, then m E 𝓑 tends to (π − 2)/(4(π + 1)) ≈ 0.0689.
+
+For comparison, the expected barrier is of order m^(−2) when the global minima are drawn from the distribution assumed in [3], in which the masses on each axis are uniform on the simplex ([permuted-barrier-rate](../permuted-barrier-rate/)). In Theorem R the numbers of rows on the two axes differ between the runs by about √m, and with high probability no row is much shorter than the average.
+
+The complete proofs are in [PROOF.md](PROOF.md) and, for Theorem R, in [PROOF_RATE.md](PROOF_RATE.md).
 
 ## Idea of the proofs
 
@@ -44,19 +52,25 @@ If some row is zero there is a short argument. The condition at the zero row giv
 
 For Theorem B the flow has finite length by the gradient inequality for analytic functions, so it has a single limit. The loss is below its value at the collapsed saddle, which leaves the global minima and the saddle with both rays occupied. Rows stay on both sides of the bisector at all times, and a flow that tends to the latter saddle would end with all rows on one side.
 
+For Theorem R the flow is compared with the solution for two labels ±1 with equal weights up to a time at which both groups are close to their axes. From there the residual is split into its projection onto the four features 1{e_j·x > 0} x_k and the rest. The projection decays exponentially, the rest pulls every row to its axis, and together they bound the remaining path of each row. So the final lengths stay near 2/m. The numbers of rows on an axis are binomial, and every permutation leaves at least |k − k'| pairs on different axes, each with a contribution of order 1/m to the residual.
+
 ## Script
 
 `sim/landscape.py` (numpy and scipy, fixed seeds, asserts): the closed form of the loss against numerical integration, and the closed form of the gradient against difference quotients of the loss; roots of the gradient from 1200 random starts for m = 2 to 5, where every root found (residual below 10⁻¹⁰, all rows longer than 10⁻³) is a global minimum or one of the three families above; the negative second derivatives for m = 2, 3, 5; and the flow out of the collapsed saddle for m = 2, 3, 5, 8, 16, which reaches a relative loss below 10⁻⁶ in all 20 runs with no increase of the relative loss above 10⁻⁹ between time steps.
+
+`sim/rate.py` (standard library only, asserts): the closed form of the barrier for labels ±1 against the closed form of the loss, and m E 𝓑 for m = 64, 256, 1024, 4096, which rises from 0.0535 to 0.0666 towards the limit 0.0689.
 
 ## Scope and limits
 
 - The teacher neurons are orthogonal and of equal length, and the output weights are fixed to 1.
 - For d ≥ 3, Theorems A and B and Proposition C are about rows in the teacher plane; Corollary D has no such condition. Critical points with rows outside this plane exist already for m = 2 ([1], Theorem 3.5) and are not covered.
 - Theorem B starts at the collapsed saddle. The way from a small random initialization to this saddle is not covered here; for m = 2 it is treated in [1].
+- The groups in Theorem R are very narrow: the bound a ≤ 10⁻¹⁷ comes from the proof and is not optimized, and neither are the constants c and C, so the general bounds are asymptotic statements. For wider groups a row can end on the axis opposite to the sign of its label. Theorem R does not cover laws with a density near zero.
 - The proofs are written out in full and are not formalized in Lean.
 
 ## References
 
 1. B. Li, M. Li, D. Wu, T. Wang. Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics. arXiv:2610.42118.
 2. J. P. Zimmermann, A. Balakin, M. Grillo, G. Loho. Removing spurious minima for planar features by skip connections. arXiv:2610.01728.
-3. S. Łojasiewicz. Ensembles semi-analytiques. Institut des Hautes Études Scientifiques, 1965.
+3. K. Zhan, P. Li, L. Wu. Analyzing the Role of Permutation Invariance in Linear Mode Connectivity. AISTATS 2025, arXiv:2503.06001.
+4. S. Łojasiewicz. Ensembles semi-analytiques. Institut des Hautes Études Scientifiques, 1965.
