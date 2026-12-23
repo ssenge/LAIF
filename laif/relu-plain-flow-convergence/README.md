@@ -8,11 +8,15 @@ For growing k, a width polynomial in d is enough whenever k log(2k) ≤ (log d)�
 
 All results are for the population loss. Training on finitely many samples is not covered.
 
-| Convergence to zero loss, k orthonormal teacher neurons, square loss | Start | Training | Width | Range of k |
+| Convergence to zero loss (or to the loss stated in the row), k orthonormal teacher neurons | Start | Training | Width | Range of k |
 |---|---|---|---|---|
 | Previous best bound, k = 1 [5] | random | gradient descent, population loss, ReLU | every m ≥ 2 | k = 1 |
+| Previous best bound, k = 2 [7] | almost every start | unmodified gradient flow, population loss, ReLU, teacher angle at most π/2 | m = 2 | k = 2 |
+| Previous best bound, bounded teacher complexity, loss at most any ε > 0 [8] | random | one gradient step, a convex fit of the norms, then gradient descent with decreasing weight decay; ReLU with a linear term, unit teacher directions separated by an angle | independent of d and ε | bounded k |
 | Previous best bound, constant k [4] | small Gaussian, assuming that every student neuron already has a constant correlation with exactly one teacher neuron | gradient descent, population loss, ReLU | constant | constant k |
 | Previous best bound, growing k [1] | random | gradient flow with weight decay and a modified step size in one short stage, polynomially many samples | polynomial in d | log² d < k / log² k and k log² k < log³ d |
+| Previous best bound, k = d, loss O(1/d^(1+Q)) with a small constant Q > 0, teacher weights of order 1/d [2] | random | truncated gradient descent in two stages, polynomially many samples, absolute-value teacher | polynomial in d | k = d |
+| Previous best bound, large k, loss at most any ε > 0 [9] | random | spherical gradient steps on the correlation loss with fixed output weights, then ridge regression, about d k^(L−1) samples; link functions with positive Hermite coefficients of degrees 2 and L ≥ 3 and none in between | k up to logarithmic factors | (log d)^C ≤ k ≤ d |
 | Here | random | unmodified gradient flow, population loss, absolute value or ReLU with a learned linear term | d^(O(1)) · exp(k^(O(1))) | every 1 ≤ k ≤ d |
 | Here | random | unmodified gradient flow, population loss, absolute value or ReLU with opposite initial pairs | polynomial in d | k log(2k) ≤ (log d)³ |
 | Here | random | unmodified gradient flow, population loss, ReLU with independent initial rows and a learned linear term | polynomial in d | k ≤ (log d)² |
@@ -41,9 +45,15 @@ For Theorem III, the teacher directions acquire their mass at different times. T
 
 **One teacher neuron [5].** For k = 1, randomly initialized gradient descent converges at rate T^(−3), with a matching lower bound. The content of Theorem II for fixed k is therefore the case k ≥ 2.
 
+**Two teacher neurons [7, Theorem 4.3].** For two ReLU teacher neurons at an angle of at most π/2 and a student with two neurons and no linear term, the population gradient flow converges to the teacher from almost every start, in every dimension. The theorem gives no rate. Theorem II covers k = 2 at larger widths, with a time bound, and with a learned linear term in the ReLU case.
+
+**Bounded teacher complexity [8, Theorem 2].** From a random start, a training procedure in three stages reaches every loss ε > 0 at a width that depends only on the teacher. The teacher directions need not be orthogonal, and its output weights may have both signs. The stages are one large gradient step, a convex program for the norms, and gradient descent with a decreasing weight decay, on labels from which the constant and linear parts have been removed. Theorem II treats a single run of the unmodified flow, and its width grows with d.
+
+**Many teacher neurons [2, Theorem 1.1] and [9, Theorem 2.1].** For k = d and teacher weights between 1/(κd) and κ/d, truncated gradient descent on polynomially many samples reaches the population loss O(1/d^(1+Q)) at a width polynomial in d. In [9] the student neurons are trained on the correlation loss, in which they do not interact, and the output weights are fitted afterwards. This reaches every loss ε > 0 for (log d)^C ≤ k ≤ d. Its assumptions on the link function are stated for positive Hermite coefficients, while |x| has a positive coefficient of degree 2 and a negative one of degree 4. For large k, Theorem II concerns the unmodified flow of the square loss and convergence to an exact fit, at a much larger width than in [2] and [9].
+
 **Growing k [1, Theorem 3.1].** The theorem covers |x| and a class of smooth even activations in the range of k shown in the table, with d³ ≤ m ≤ poly(d) and about d^(3+c) samples. It also describes the order in which the parts of the teacher are learned. The lower limit on k excludes every fixed k. For d large, its range of k lies inside the range k log(2k) ≤ (log d)³ of Theorem III, which has a width polynomial in d and also covers smaller k. It treats finite samples and smooth activations, which Theorem III does not. For ReLU, [1] uses rows in opposite pairs, as Theorem III does.
 
-New here, to our knowledge, are convergence from a random start for every fixed k ≥ 2 at a width polynomial in d, convergence for every k ≤ d at a finite width, and a polynomial width for the unmodified flow whenever k log(2k) ≤ (log d)³.
+New here, to our knowledge, is convergence of a single run of the unmodified gradient flow from a random start to an exact fit: at a width polynomial in d for every fixed k ≥ 3, and for k = 2 beyond two student neurons, at a width polynomial in d whenever k log(2k) ≤ (log d)³, and at a finite width for every k ≤ d. Learning such teachers from a random start with modified training was known in the ranges shown in the table.
 
 ## Numerical illustration
 
@@ -63,7 +73,7 @@ New here, to our knowledge, are convergence from a random start for every fixed 
 - The training is continuous-time gradient flow on the population loss. The result in [1] covers finite samples.
 - The teacher rows are orthonormal with equal weights. For positive combinations of arbitrary ReLU units there is a different learning algorithm, not gradient training of a network, with polynomially many samples and polynomial time [6].
 - For ReLU students the linear term has to start at the best linear fit. Other starting values are not covered.
-- For k = d, truncated gradient descent reaches a small loss at polynomial width [2], which is smaller than the width here.
+- For large k, the modified training procedures of [2] and [9] need only a polynomial width, which is smaller than the width of Theorem II.
 - The proofs are written out in full and are not formalized in Lean.
 
 ## References
@@ -74,3 +84,6 @@ New here, to our knowledge, are convergence from a random start for every fixed 
 4. Z. Zhu, F. Liu, V. Cevher. How Gradient Descent Balances Features: A Dynamical Analysis For Two-Layer Neural Networks. ICLR 2025.
 5. W. Xu, S. S. Du. Over-Parameterization Exponentially Slows Down Gradient Descent for Learning a Single Neuron. COLT 2023. arXiv:2302.10034.
 6. I. Diakonikolas, J. Diakonikolas, P. Wang, N. Zarifis. Learning Positive Linear Combinations of ReLUs in Fully Polynomial Time. arXiv:2610.32940, 2026.
+7. B. Li, M. Li, D. Wu, T. Wang. Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics. arXiv:2610.42118, 2026.
+8. M. Zhou, R. Ge. How Does Gradient Descent Learn Features: A Local Analysis for Regularized Two-Layer Neural Networks. NeurIPS 2024. arXiv:2406.01766.
+9. Y. Ren, J. D. Lee. Learning Orthogonal Multi-Index Models: A Fine-Grained Information Exponent Analysis. NeurIPS 2025. arXiv:2410.09678.
