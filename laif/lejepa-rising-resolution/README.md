@@ -2,7 +2,7 @@
 
 2026-12-23
 
-Training first on small images and then on larger ones is a known way to save time. It is used in supervised training [2] and, for several self-supervised methods, with a joint schedule of learning rate and resolution [3]. For contrastive learning, a small fixed resolution was reported to be faster and often more accurate [4], and for DINOv2 a curriculum with low frequencies first shortens the training [5]. This page measures the idea for LeJEPA [1], which has no teacher and no stop-gradient, against the plain recipe at equal training time.
+Training first on small images and then on larger ones is a known way to save time. It is used in supervised training [2] and, for several self-supervised methods, with a joint schedule of learning rate and resolution [3]. For contrastive learning, a small fixed resolution was reported to be faster and often more accurate [4], and for DINOv2 a curriculum with low frequencies first shortens the training [5]. This page measures the idea for LeJEPA [1], which has no teacher and no stop-gradient, against the plain recipe at equal training time, and gives for linear encoders the exact condition under which small images lose nothing: the regularizer acts on the embedding only, so the image size enters through the invariance costs of the features and not through the weight.
 
 **Set-up.** CIFAR-10, ResNet-18 with a 3 × 3 first convolution and no max-pooling, the minimal recipe of [1] (4 views, projector to 16 dimensions, SIGReg weight 0.02, AdamW, batch 256, no blur). The 16 px views are the 2 × 2 averages of the augmented 32 px views. A short timing before the runs gave 1.48 minutes per epoch at 16 px and 3.47 at 32 px on a laptop GPU (Apple M4 Pro), so 14 epochs at 16 px and 6 at 32 px were planned to cost as much as 12 epochs at 32 px, with half of the time at each resolution. In the runs the 16 px phase took 47 % of the time. The schedule was fixed from the timing alone and not tuned; a shorter run with one seed (2 + 1 epochs against 2 at 32 px) gave 62.4 against 57.0. A fourth variant stays at 16 px for 28 epochs, again the same planned time; its features are read at 32 px like those of the others. Each variant has one warm-up epoch and then a cosine from 2·10⁻³ to 10⁻³ over its own length: 2340 steps for 12 epochs, 3900 for 20 and 5460 for 28.
 
@@ -25,15 +25,43 @@ Linear probe on frozen features at 32 px, test accuracy in %, seeds 0, 1, 2, and
 
 **Observation 4 (the resolution at which features are read).** The same networks trained at 16 px reach only 73.73, 73.77 and 73.43 when the probe is trained and tested on 16 px images, 7.3 points less than at 32 px. A gain from testing at a higher resolution than in training is known for supervised classifiers [6]: random resized crops enlarge the objects in training.
 
+## When small images lose nothing: linear encoders
+
+Setting of [`lejepa-linear-dynamics`](../lejepa-linear-dynamics/): two jointly normal views x, x' ∈ ℝ^d with zero mean, equal covariance Σ ≻ 0 and symmetric cross-covariance, Δ = E(x − x')(x − x')ᵀ, a linear encoder W ∈ ℝ^{K×d}, K ≤ d, and the population loss
+
+    L(W) = tr(WΔWᵀ) + μ S_h(WΣWᵀ),   S_h(M) = E_a h(aᵀMa),   a uniform on the unit sphere,
+
+with μ ≥ 0 and h continuous and bounded on [0, ∞), as for SIGReg, also for its expected value at a finite batch size. The *costs* γ₁ ≤ … ≤ γ_d are the eigenvalues of Σ^{−1/2}ΔΣ^{−1/2}; the cost of a feature is 2(1 − ρ) for its correlation ρ between the views. We assume γ₁ > 0. Smaller images are Sx, Sx' with a matrix S ∈ ℝ^{m×d} of rank m ≥ K, for instance the averages over 2 × 2 pixels. Let L_S be the same loss for these views, γ'₁ ≤ … ≤ γ'_m their costs, and F_g(n) = Σ_{i≤K} gᵢnᵢ + μS_h(diag n) for n ∈ [0, ∞)^K.
+
+**Theorem 1.** Minimizers of L, L_S and F_γ exist.
+
+1. L_S(V) = L(VS), and γ'ᵢ ≥ γᵢ for i ≤ m.
+2. For every minimizer n of F_γ, 0 ≤ min L_S − min L ≤ Σ_{i≤K} (γ'ᵢ − γᵢ) nᵢ.
+3. If γ'ᵢ = γᵢ for i ≤ K, then for every weight μ the minima agree, and the embedding covariances at the minimizers of L and of L_S have the same spectra.
+4. Let r be the smallest number of nonzero entries of a minimizer of F_γ. Then min L_S > min L if and only if γ'ᵢ > γᵢ for some i ≤ r.
+
+So the image size matters at the optimum only through the costs of the r features that are learned. If the small images keep them, the optimum and its dependence on the weight are unchanged and only the training step is cheaper. If not, small images lose at the optimum, and more steps cannot make up for it.
+
+*Proof.* Put U = WΣ^{1/2} and Γ = Σ^{−1/2}ΔΣ^{−1/2}, so L = tr(ΓUᵀU) + μS_h(UUᵀ). S_h depends only on the spectrum n₁ ≥ … ≥ n_K of UUᵀ, since a is rotation invariant. With orthonormal eigenvectors uⱼ of UᵀU, tr(ΓUᵀU) = Σⱼ nⱼuⱼᵀΓuⱼ ≥ Σⱼ γⱼnⱼ, by Σ_{j≤k} uⱼᵀΓuⱼ ≥ Σ_{j≤k} γⱼ for all k and summation by parts. Equality holds for eigenvectors of Γ, and every n occurs because K ≤ d. For given entries F_γ is smallest in decreasing order. Hence (R): min L = min F_γ, and the spectra at the minimizers of L are the decreasing minimizers of F_γ. As γ₁ > 0 and h is continuous and bounded, L and F_γ are continuous and tend to infinity, so minimizers exist. By the first part, the same holds for L_S and F_γ', since K ≤ m.
+
+(1) VSx has covariance VSΣSᵀVᵀ, and likewise for the difference. For the costs, γ'ᵢ is the minimum over i-dimensional subspaces E ⊆ ℝ^m of the maximum of uᵀΔu/uᵀΣu over nonzero u ∈ SᵀE, and SᵀE has dimension i.
+(2) The lower bound is (1). For the upper bound, min L_S = min F_γ' ≤ F_γ'(n) = min L + Σ(γ'ᵢ − γᵢ)nᵢ.
+(3) Then F_γ' = F_γ; use (R).
+(4) If γ'ᵢ = γᵢ for i ≤ r, take a minimizer of F_γ with r nonzero entries, in decreasing order; (2) gives equality. Conversely let the minima agree and let n' be a decreasing minimizer of F_γ'. Then F_γ(n') ≤ F_γ'(n') = min L, so n' minimizes F_γ and Σ(γ'ᵢ − γᵢ)n'ᵢ = 0. It has at least r nonzero entries, the first ones, so γ'ᵢ = γᵢ for i ≤ r. ∎
+
+**Observation 5 (the costs on CIFAR-10).** For linear features of the pixels under the views of the recipe, `sim/costs.py` fits the directions with the smallest costs on 40000 images and evaluates their costs on views of 10000 others. The sum of the K = 16 smallest costs is 25.64 at 16 px and 25.62 at 32 px at the ridge 0.1 (relative to the mean variance), the best of the four values tried at both sizes. With less ridge the 32 px directions are overfitted and the estimate at 32 px is the higher one: the ratio of the sums is 0.99, 0.95 and 0.92 at 10⁻², 10⁻³ and 10⁻⁴. So for linear features 32 px gives no measurable advantage over 16 px here. These costs lie between 1.14 and 1.82, where 2 means unrelated views: linear features of pixels are poor, and the theorem and this observation do not cover the ResNet of the table.
+
 | Main result | Status |
 |---|---|
+| Theorem 1 | Proof.paper |
 | Observations 1 to 4 | Empirical.simulated (this set-up only) |
+| Observation 5 | Empirical.simulated |
 
-**Scope.** One data set, one network, short training and three seeds. The variants with 16 px epochs see more data in the same time (28 and 20 epochs against 12), so the gain can come from the larger number of cheap steps; at an equal number of epochs only Observation 2 applies. For longer training the order may change. The resolution schedules of [2] to [5] were not compared.
+**Scope.** The theorem is about minimizers of the population loss for linear encoders and normal views, not about the speed of training. Experiments: one data set, one network, short training and three seeds. The variants with 16 px epochs see more data in the same time (28 and 20 epochs against 12), so the gain can come from the larger number of cheap steps; at an equal number of epochs only Observation 2 applies. For longer training the order may change. The resolution schedules of [2] to [5] were not compared.
 
 ## Files
 
-`sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the table, the untrained network and the two short runs).
+`sim/costs.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the table, the untrained network and the two short runs).
 
 ## References
 
