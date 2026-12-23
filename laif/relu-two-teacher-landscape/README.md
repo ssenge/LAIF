@@ -1,10 +1,10 @@
 # Two ReLU teacher neurons need one extra student neuron, three can trap a student of any width
 
-Written 22 Dec 2026, Theorems E, F, G, R and S added 23 Dec 2026.
+Written 22 Dec 2026, Theorems E, F, G, H, R and S added 23 Dec 2026.
 
 A student of m ReLU neurons with output weights 1 learns a teacher of two ReLU neurons, of any lengths and at any angle below π. For m = 2 it can have a local minimum with positive loss when one teacher neuron is much shorter than the other. For every m ≥ 3 it has none (Theorem F). At angle π such minima remain exactly when the length ratio ρ ≤ 1 is below 2/m. For teacher neurons of equal length there are none for any m ≥ 2 and any angle (Theorem E).
 
-For three teacher neurons this is different: for unit neurons at angles −a, 0, a in a plane, with any 0 < a < 2π/3, there is a local minimum with positive loss at every width m ≥ 3 (Theorem G).
+For three teacher neurons this is different: for unit neurons at angles −a, 0, a in a plane, with any 0 < a < 2π/3, there is a local minimum with positive loss at every width m ≥ 3 (Theorem G). If the middle neuron has length ρ and a is small, this happens exactly for ρ < (2 + 4√7)/3 ≈ 4.194; from this value on, every local minimum at every width m ≥ 4 is a global minimum (Theorem H).
 
 ## Setting
 
@@ -86,6 +86,14 @@ As a → 0, b/a → 4/5, s → 3/2 and r ≈ 58a³/(375π). At a = 2π/3 the poi
 
 The first example of a teacher with three neurons and local minima of this kind at every width, with angles 0, 5π/6 and 4π/3, is in [2]. Theorem F shows that teachers with two neurons at an angle below π have no such minimum for m ≥ 3.
 
+**Theorem H (teacher neurons in a narrow cone).** Let the teacher neurons have fixed lengths p_1, ..., p_k and angles a x_1 < ... < a x_k in a plane of R^d, d ≥ 2, and let a > 0 be small. The bound on a depends on the p_j and x_j, but not on m.
+
+- **Three neurons with lengths 1, ρ, 1 at angles −a, 0, a.** Let ρ* = (2 + 4√7)/3 ≈ 4.194. For 0 < ρ < ρ* there is a local minimum with positive loss at every width m ≥ 3. For ρ ≥ ρ* every local minimum is a global minimum, for every width m ≥ 4. Width 4 cannot be replaced by 3 here: for large ρ there is a local minimum with positive loss at m = 3.
+- **Any number of neurons.** As a → 0 the problem becomes the least-squares fit of the convex broken line f_μ(x) = Σ p_j (x − x_j)₊ by a convex broken line f_ν with fewer kinks and the same two outer lines. Let u = f_ν − f_μ at a critical point of this fit with u ≠ 0 and positive semidefinite Hessian, and let h(z) = −6 ∫ |z − t| u(t) dt. Suppose that all these Hessians are positive definite and that h' and u have no common zero. If h has a strict local maximum for one of these fits, there is a local minimum with positive loss at every width m ≥ k. If not, every local minimum is a global minimum, for every width m ≥ k + 1.
+- **Any three neurons.** Let the lengths be P, 1, R, and let the middle angle divide the cone in the ratio t : 1 − t. Beside the fit with one kink, which has no such maximum, the critical fits are given by the roots 0 < τ < 1 of a cubic. With w = 1 − τ, A = w²/P, B = τ²/R and d = A − B it is τ − t + (1 − t)τA − twB = 0. The Hessian is positive definite if and only if 1 + (w − τ)d − AB > 0, and h has a strict local maximum if and only if −2/(1 + 2τ) < d < 2/(1 + 2w).
+
+The condition on the Hessians cannot be restricted to the local minima of the fit: for P = 32/75, R = 21/475, t = 21/85 a double root of the cubic gives local minima with positive loss at every width m ≥ 3.
+
 **Theorem B (convergence after the collapse).** Consider a gradient flow that leaves the collapsed saddle, where all rows equal (s₀/m) e, with rows on both sides of the bisector. It converges to a single global minimum. This covers every orbit w_i(t) = (s₀/m) e + e^{λt} z_i (e₁ − e₂)/√2 + o(e^{λt}) as t → −∞ with Σ z_i = 0 and z ≠ 0, where λ > 0 is the unstable eigenvalue. Rows that reach zero stay at zero, and rows may tend to zero in the limit. This happens for m = 3 and z = (1, 0, −1).
 
 **Theorem R (barrier between two trained networks).** Draw independent labels Z_1, ..., Z_m from one symmetric law and let the flow leave the collapsed saddle along w_i = (s₀/m) e + e^{λt} (Z_i − Z̄) f/m + o(e^{λt}), with f = (e₁ − e₂)/√2 and Z̄ the mean label. Let 𝓑 be the maximum of L on the segment between the limits of two independent runs, minimized over the permutations of the hidden units and divided by L(0). Suppose the law is supported in [−1−a, −1+a] ∪ [1−a, 1+a] with 0 ≤ a ≤ 0.13, so that the labels lie in two groups around −1 and 1.
@@ -103,7 +111,7 @@ So the order 1/m persists when up to about √m rows start anywhere, including n
 
 For comparison, the expected barrier is of order m^(−2) when the global minima are drawn from the distribution assumed in [3], in which the masses on each axis are uniform on the simplex ([permuted-barrier-rate](../permuted-barrier-rate/)). In Theorem R the numbers of rows on the two axes differ between the runs by about √m, and with high probability no row is much shorter than the average.
 
-The complete proofs are in [PROOF.md](PROOF.md) and, for Theorem R, in [PROOF_RATE.md](PROOF_RATE.md) and [PROOF_WIDE.md](PROOF_WIDE.md). The first of these treats a ≤ 10⁻¹⁷ with the explicit failure probability 2 exp(−2·10⁻⁴⁸ m) in the second item and contains the barrier calculation; the second extends the three statements to a ≤ 0.13. Theorem S is proved in [PROOF_MIX.md](PROOF_MIX.md), Theorem E in [PROOF_ANGLE.md](PROOF_ANGLE.md), Theorem F in [PROOF_LENGTHS.md](PROOF_LENGTHS.md) and Theorem G in [PROOF_THREE.md](PROOF_THREE.md). The proof of Theorem E uses four inequalities on bounded boxes that are verified with exact rational interval arithmetic by `sim/angle_certify.py`.
+The complete proofs are in [PROOF.md](PROOF.md) and, for Theorem R, in [PROOF_RATE.md](PROOF_RATE.md) and [PROOF_WIDE.md](PROOF_WIDE.md). The first of these treats a ≤ 10⁻¹⁷ with the explicit failure probability 2 exp(−2·10⁻⁴⁸ m) in the second item and contains the barrier calculation; the second extends the three statements to a ≤ 0.13. Theorem S is proved in [PROOF_MIX.md](PROOF_MIX.md), Theorem E in [PROOF_ANGLE.md](PROOF_ANGLE.md), Theorem F in [PROOF_LENGTHS.md](PROOF_LENGTHS.md), Theorem G in [PROOF_THREE.md](PROOF_THREE.md) and Theorem H in [PROOF_CONE.md](PROOF_CONE.md). The proof of Theorem E uses four inequalities on bounded boxes that are verified with exact rational interval arithmetic by `sim/angle_certify.py`.
 
 ## Idea of the proofs
 
@@ -118,6 +126,8 @@ For a general angle the same functions q show that all rows lie on one arc short
 For Theorem F the limit ρ → 0 is computed in closed form for width 2: after rescaling, the loss reduces to a function of one angle with a nondegenerate minimum. For width m ≥ 3, a critical point with positive loss occupies at most three rays. With one or two rays, two rows share a ray, and q > 0 on every occupied ray, so turning the two rows in opposite directions lowers the loss at second order. Three distinct rays are excluded by one more inequality, verified with rational interval arithmetic. For α = π the second-order test is degenerate, and a third-order test decides.
 
 For Theorem G the symmetric critical points reduce to one scalar equation for b/a. Its solution and the positive definite Hessian are verified for all a by exact rational interval arithmetic, with rescaled formulas near a = 0 and derivatives near a = 2π/3. At the third row q is negative, so parallel parts of this row that turn apart increase the loss. This carries the minimum to every width.
+
+For Theorem H the number of distinct rays at a critical point is bounded by 4k for every width. Along a sequence a → 0 of local minima with positive loss, at most k − 1 rows stay in the cone. They converge after rescaling to a critical fit and have q > 0. The other rows are either one row at an angle between the cone and its opposite, also with q > 0, or rows opposite to the cone at stationary points of h. Only the latter can be divided, and only at a local maximum of h. For lengths 1, ρ, 1 the critical fits are explicit, and at ρ = 4 and ρ = ρ* the next order in a decides.
 
 If some row is zero there is a short argument. The condition at the zero row gives E[R f*] ≤ 0, the conditions at the other rows give E[R f_W] = 0, and together E R² ≤ 0.
 
@@ -141,10 +151,13 @@ For Theorem S the rows with arbitrary labels act as a perturbation of size p on 
 
 `sim/three_certify.py` (standard library only, exact integer arithmetic) verifies the interval lemma of PROOF_THREE.md on 117 intervals and near a = 2π/3. `sim/three_check.py` (standard library only) compares its formulas with direct numerical values.
 
+`sim/cone_check.py` (mpmath, 60 digits, fixed seed, asserts, about one minute) checks Theorem H against the exact loss at small a: the two local minima at ρ = 4, the angular equation at ρ = ρ*, the example with a double root, the local minimum of width 3 at ρ = 100, and 1008 starts at widths 4 and 5 for seven teachers without a trap, which all end at an exact fit or at a point with a direction of negative curvature.
+
 ## Scope and limits
 
-- The output weights are fixed to 1. Except in Theorem F the teacher neurons have equal length, and except in Theorems E and F they are orthogonal.
+- The output weights are fixed to 1. Except in Theorem F the teacher neurons have equal length, and except in Theorems E and F they are orthogonal. Theorems G and H are about more than two teacher neurons and have their own assumptions.
 - Theorem G gives one family of local minima for three teacher neurons and does not list the others. It makes no statement on how often gradient descent reaches them.
+- Theorem H is about small a and gives no explicit bound on a. For teachers outside a narrow cone the set of lengths and angles with a local minimum of positive loss at every width is not determined here.
 - For width 2, Theorem F gives the local minimum for small ρ. The value of ρ at which it disappears is numerical.
 - For d ≥ 3, Theorems A and B, Proposition C and the lists of critical points in Theorem E are about rows in the teacher plane; Corollary D and the statement on local minima in Theorem E have no such condition. Critical points with rows outside this plane exist already for m = 2 ([1], Theorem 3.5) and are not covered.
 - Theorem B starts at the collapsed saddle. The way from a small random initialization to this saddle is not covered here; for m = 2 it is treated in [1].
