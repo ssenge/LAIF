@@ -176,7 +176,18 @@ For Theorem S the rows with arbitrary labels act as a perturbation of size p on 
 - For d ≥ 3, Theorems A and B, Proposition C and the lists of critical points in Theorem E are about rows in the teacher plane; Corollary D and the statement on local minima in Theorem E have no such condition. Critical points with rows outside this plane exist already for m = 2 ([1], Theorem 3.5) and are not covered.
 - Theorem B starts at the collapsed saddle. The way from a small random initialization to this saddle is not covered here; for m = 2 it is treated in [1].
 - The constants c and C in Theorem R are not explicit for a up to 0.13 and not optimized for a ≤ 10⁻¹⁷, so the general bounds are asymptotic statements. At small m a row can end on the axis opposite to the sign of its label. The value 0.13 comes from the proof and is not claimed to be optimal. Theorem R does not cover laws with mass near zero. Theorem S allows such mass only in a small share p of the labels, and its thresholds a₀ ≤ 10⁻¹⁷ and p₀ are not explicit. For a fixed p > 0 it bounds the barrier by a multiple of p² and gives no decay in m.
-- The proofs are written out in full and are not formalized in Lean.
+- Theorem A for the exact fit f_W = f* is proved in Lean, see below. The other theorems are written out in full and are not formalized.
+
+## Lean
+
+[`lean/`](lean/) is a Lean 4 project with the library `ReluTwoTeacher`, with no `sorry` and only the standard axioms (propext, Classical.choice, Quot.sound), as listed in [`lean/axioms.txt`](lean/axioms.txt). It uses Lean v4.36.0-rc1 and Mathlib at revision d875a8de5222f62cf1c2fafc7984588adadc990a. Build with `lake exe cache get` and then `lake build` in `lean/`. No theorem is assumed.
+
+- `Defs.lean`: teacher, student, loss, and critical points for rows in the plane, with input uniform on a circle. A critical point is defined by the gradient formula: E[R 1{w_i·x > 0} x] = 0 at every nonzero row, and for a zero row the one-sided first-order condition in every direction. That these are the derivatives of the loss is not part of the formalization.
+- `Main.lean`: `theoremA`, for every width m. At a critical point with a zero row or with two nonparallel rows the student equals the teacher at every point of the plane. `critical_nonparallel` is the case of two nonparallel rows, `Angular.lean` has the case of a zero row (`zero_row`).
+- `FanSwitch.lean` and `FanCases.lean`: `one_switch` shows that at a critical point with D ≠ 0 the rows lie on an arc shorter than π, and `fan_empty`, `fan_one` and `fan_two` exclude the three positions of the teacher neurons. The other modules contain the angular formulas, the gap lemmas and the inequalities.
+- `NonVacuous.lean`: `orthogonal_critical` shows that the teacher itself satisfies all assumptions, `zero_student_not_critical` that the zero student is not critical, and `collapsed_critical`, `collapsed_parallel` and `collapsed_differs` that a critical point with all rows on the bisector differs from the teacher, so the assumption on the rows cannot be dropped.
+
+Not formalized: the description of the splitting in Theorem A, and all other statements of this page.
 
 ## References
 
