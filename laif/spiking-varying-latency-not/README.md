@@ -8,7 +8,7 @@ neurons, and Ω(L) neurons are necessary [1]. The quadratic size is optimal up t
 
 | Result | Previous best bound | Here | Status |
 |---|---|---|---|
-| Neurons for NOT when latencies up to L may change in every round | Ω(L); O(L²) [1] | more than L(L − 18)/256 (Theorem 1) and at most 5L² + L + 5 (Theorem 3), so Θ(L²) | Proof.paper |
+| Neurons for NOT when latencies up to L may change in every round | Ω(L); O(L²) [1] | more than L(L − 18)/256 (Theorem 1) and at most 5L² + L + 5 (Theorem 3), so Θ(L²) | Proof.paper, both bounds also in Lean |
 | Neurons of a synchronizer in this model | Ω(L) [1] | more than L(L − 18)/256, already for a network with one gate (Corollary 2) | Proof.paper |
 | Synchronizer for n threshold gates with m edges, in-degree at most Δ and weights of β bits | Õ(L⁴ · poly(Δ) · n) neurons, Õ(L⁵ log Δ) rounds per simulated round [1] | O(L² + L n + L log(Δβ) + (m + n)(β + log Δ)) neurons, O(L³ + L² log(Δβ)) rounds per simulated round ([SYNCHRONIZER.md](SYNCHRONIZER.md)) | Proof.paper |
 | The same, with k outputs for each pool, 1 ≤ k ≤ n | as above | O(L² (1 + n/k) + L log(Δβ) + (m + n)(β + log Δ)) neurons, O(k (R L³ + L² log(Δβ))) rounds with R = O(1 + log k / log(L + 1)). For bounded Δ, β and k = n this is O(n + L²) neurons, the optimal order ([SHARED_POOL.md](SHARED_POOL.md)) | Proof.paper |
@@ -144,7 +144,16 @@ The gap between Theorem 1 and Theorem 3 is a constant factor. A construction wit
 - The latencies have to change over time: for latencies that are fixed, a NOT gate with Θ(L) neurons exists ([spiking-neural-synchronizer](../spiking-neural-synchronizer/)).
 - The theorems are for threshold gates. The count 5L² + L + 5 leaves out x, as in Theorem 1.
 
-Not formalized: all statements are written proofs.
+## Lean
+
+`lean/VaryingLatencyNot` (Lean 4 with Mathlib) checks Theorem 1, Theorem 3 and the version of Theorem 1 for inputs with incoming edges, with only the standard axioms (`lean/axioms.txt`) and no assumed results.
+
+- `not_needs_quadratic`: Theorem 1, for real weights and thresholds and for each fixed set of rounds in which the input fires when it is on.
+- `network_computes_not`: the network of Theorem 3 computes NOT, for every way in which the input fires when it is on, as long as it fires in round 0.
+- `not_quadratic`: both bounds together, with the count 5L² + L + 5 of the neurons besides x. The first part shows that the hypotheses of `not_needs_quadratic` can be met for every L ≥ 1.
+- `not_needs_quadratic_incoming`, `not_quadratic_incoming`: the bound for a neuron x that holds the input in round 0 and may have incoming edges and a self-loop, and a network with 5L² + L + 6 neurons that meets its hypotheses.
+
+Not formalized: Corollary 2 (the step from the gate to synchronizers), and Theorems 4, 6, 8 and 9 with their corollaries in [SYNCHRONIZER.md](SYNCHRONIZER.md), [PARALLEL.md](PARALLEL.md) and [SHARED_POOL.md](SHARED_POOL.md).
 
 ## Numerical checks
 

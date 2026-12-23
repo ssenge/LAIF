@@ -1,0 +1,13 @@
+name = "varying-latency-not"
+defaultTargets = ["VaryingLatencyNot"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "VaryingLatencyNot"
+
+[[lean_lib]]
+name = "VaryingLatencyNotAxioms"

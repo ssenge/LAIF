@@ -1,0 +1,7 @@
+import VaryingLatencyNot
+
+#print axioms VaryingLatencyNot.not_needs_quadratic
+#print axioms VaryingLatencyNot.network_computes_not
+#print axioms VaryingLatencyNot.not_quadratic
+#print axioms VaryingLatencyNot.not_needs_quadratic_incoming
+#print axioms VaryingLatencyNot.not_quadratic_incoming

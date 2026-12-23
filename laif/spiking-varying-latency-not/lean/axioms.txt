@@ -1,0 +1,5 @@
+'VaryingLatencyNot.not_needs_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingLatencyNot.network_computes_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingLatencyNot.not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingLatencyNot.not_needs_quadratic_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VaryingLatencyNot.not_quadratic_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
