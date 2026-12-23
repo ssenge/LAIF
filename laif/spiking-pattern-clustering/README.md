@@ -1,4 +1,4 @@
-# Clustering of input patterns with O(k log(t_m/δ) + log(1/Δ)) auxiliary spiking neurons
+# Clustering of input patterns with spiking neurons: upper bounds, and a lower bound that depends on n
 
 23 December 2026
 
@@ -7,11 +7,12 @@ In the neural clustering problem of [1], patterns of n input neurons are shown o
 | | Previous best bound [1] | Here (Theorem 1) | Status |
 |---|---|---|---|
 | Auxiliary neurons | O(log³(1/Δ) log(t_m/δ) log(1/δ) / Δ^{3/2}) as stated in Theorem 3; its mapping module alone has Θ̃(r k) by Theorem 14, where r = O(log(1/Δ) log(t_m/δ) / √Δ) | O(k log(t_m/δ) + log(1/Δ)) | Proof.paper |
-| Rounds for which a pattern is shown | O(log²(1/Δ) log(t_m/δ) / Δ) | O(log(t_m/δ) · (log(1/Δ) + log log(t_m/δ))) | Proof.paper |
+| Rounds for which a pattern is shown | O(log²(1/Δ) log(t_m/δ) / Δ) | O(log(t_m/δ) · log(2/Δ)) | Proof.paper |
 | Closeness α: relative distance to the centre at most Δ/α | α = O(log⁴(1/Δ)) | α = 16 | Proof.paper |
 | Numbers of ones in the patterns | all equal, and it is conjectured that this assumption can be removed | arbitrary, with O(log n · log(t_m/δ)) more auxiliary neurons, so not independent of n, and α = 40 (Theorem 5) | Proof.paper |
+| Lower bound for arbitrary numbers of ones, N neurons that are not inputs | none stated | N² log N + N log(2t_p) = Ω(log n), so the neurons and the rounds cannot both be independent of n (Theorem 7) | Proof.paper |
 
-So the dependence on 1/Δ is logarithmic instead of polynomial, and patterns of the same cluster may differ more. For constant Δ the number of rounds is not better than in [1], since it has the additional factor log log(t_m/δ). The bits of the sketch below are parities of random subsets, a known sketch for Hamming distances [2]. To our knowledge the bounds for spiking networks are new.
+So the dependence on 1/Δ is logarithmic instead of polynomial, and patterns of the same cluster may differ more. For constant Δ the number of rounds has the same order as in [1]. The bits of the sketch below are parities of random subsets, a known sketch for Hamming distances [2]. To our knowledge the bounds for spiking networks are new.
 
 The network needs the promise on the input for windows of H = O(t_m) rounds (see below), while Definition 1 in [1] is written with windows of t_m rounds.
 
@@ -27,22 +28,22 @@ For each window of t_m rounds, the following has to hold with probability at lea
 
 ## Theorem 1
 
-*Let t_m ≥ t_p and 0 < δ < 1/2. There is a network with O(k log(t_m/δ) + log(1/Δ)) auxiliary neurons that solves the clustering problem with α = 16 and t_p = O(log(t_m/δ) · (log(1/Δ) + log log(t_m/δ))). The random choices are made once: which inputs have an edge to which gate of the sketch.*
+*Let t_m ≥ t_p and 0 < δ < 1/2. There is a network with O(k log(t_m/δ) + log(1/Δ)) auxiliary neurons that solves the clustering problem with α = 16 and t_p = O(log(t_m/δ) · log(2/Δ)). The random choices are made once: which inputs have an edge to which gate of the sketch.*
 
 ## Sketches
 
-Let q = min(1/2, 1/(2Δp)). For l = 1, ..., L let S_l be a random set that contains each input independently with probability q. The *sketch* of a pattern X is the vector of the bits x_l = |X ∩ S_l| mod 2.
+Let q = min(1/2, 1/(2Δp)). For l = 1, ..., L let S_l be a random set that contains each input independently with probability q. Let B be the smallest integer with 2^B ≥ 16/Δ. The *sketch* of a pattern X is the vector of the bits x_l = min(|X ∩ S_l|, 2^B − 1) mod 2.
 
 **Lemma 2.** *Let X and Y be fixed patterns. If their centres are the same, their sketches differ in more than 5L/32 bits with probability at most e^{−L/60}. If their centres are different, they differ in at most 5L/32 bits with probability at most e^{−L/60}.*
 
-*Proof.* Let D = |X △ Y|. Bit l differs if and only if |(X △ Y) ∩ S_l| is odd, which has probability (1 − (1 − 2q)^D)/2, and the bits are independent.
+*Proof.* The bits are independent. First consider the parities |X ∩ S_l| mod 2, without the cap 2^B − 1. Let D = |X △ Y|. The parities of X and Y differ if and only if |(X △ Y) ∩ S_l| is odd, which has probability (1 − (1 − 2q)^D)/2.
 Let Δp ≥ 1, so q = 1/(2Δp). For the same centre, D ≤ 2Δp/16, and the probability is at most qD ≤ 1/16. For different centres, D ≥ Δp − 2Δp/16 = 7Δp/8, and the probability is at least (1 − e^{−2qD})/2 ≥ (1 − e^{−7/8})/2 > 0.29.
 Let Δp < 1, so q = 1/2. For the same centre, D < 1, so X = Y. For different centres, D ≥ 7Δp/8 > 0, and the probability is 1/2.
-The threshold 5/32 has distance at least 3/32 from both values, and Hoeffding's inequality gives e^{−2L(3/32)²} < e^{−L/60}. ∎
+By Lemma 3 below, the cap changes the bit of X or of Y with probability at most 2 · 2^{−16}. So a bit differs with probability at most 1/16 + 2^{−15} for the same centre, and at least 0.28 for different centres. The threshold 5/32 has distance at least 3/32 − 2^{−15} from both values, and Hoeffding's inequality gives e^{−2L(3/32 − 2^{−15})²} < e^{−L/60}. ∎
 
-**Lemma 3.** *Let 2^B ≥ 3/Δ + log₂ M. For a fixed X, |X ∩ S_l| ≥ 2^B has probability at most 1/M.*
+**Lemma 3.** *Let the mean of |X ∩ S_l| be at most 1/Δ. Then |X ∩ S_l| ≥ 2^B has probability at most 2^{−16}.*
 
-*Proof.* The size is binomial with mean qp ≤ 1/(2Δ). For a ≥ 2e times the mean, the probability of a value of at least a is at most 2^{−a}. ∎
+*Proof.* The size is binomial. For a ≥ 2e times the mean, the probability of a value of at least a is at most 2^{−a}. Here 2^B ≥ 16/Δ ≥ 2e/Δ, and 2^B ≥ 16. In Lemma 2 the mean is qp ≤ 1/(2Δ). ∎
 
 ## The algorithm
 
@@ -60,7 +61,7 @@ Time is divided into *cycles* of C rounds, and a cycle into 2L + 2 slots.
 
 An output that was chosen in a decision keeps occ_j for at least E − C rounds more, since the first end of an epoch only switches fresh_j off. It loses occ_j after at most 2E rounds if it is not chosen again.
 
-Fix a window of t_m rounds, and consider all patterns shown in it or in the 5E + C rounds before. There are at most N₀ = O(t_m/t_p) + 2 of them. By Lemmas 2 and 3 there is a choice L = O(log(t_m/δ)) and B = O(log(1/Δ) + log log(t_m/δ)) such that with probability at least 1 − δ all these sketches are computed correctly and all their pairs are classified correctly by the threshold 5L/32. Assume this, and let H = 6E + t_m + O(t_p), so that all these patterns belong to one set of at most k centres. (E < 2(t_m + 4C + O(1)) gives the bound for H above.)
+Fix a window of t_m rounds, and consider all patterns shown in it or in the 5E + C rounds before. There are at most N₀ = O(t_m/t_p) + 2 of them. By Lemma 2 there is a choice L = O(log(t_m/δ)) such that with probability at least 1 − δ all their pairs are classified correctly by the threshold 5L/32. Assume this, and let H = 6E + t_m + O(t_p), so that all these patterns belong to one set of at most k centres. (E < 2(t_m + 4C + O(1)) gives the bound for H above.)
 
 After the first 2E + C of these rounds, each stored sketch with occ_j on is that of a pattern of the interval, so an output matches a sketch if and only if its stored sketch is from the same cluster. Suppose that after these rounds two outputs j < j' are occupied with sketches of the same cluster. Both were chosen during the last 2E rounds. Then j was chosen last after j', since otherwise the pattern for which j' was last chosen would have matched j first. As long as j is occupied, j' is not chosen again. All outputs have the same ends of epochs, so j' is released no later than j, and at most 2E rounds after it was chosen last. A new pair of this kind never arises, since an unoccupied output is chosen only if none matches. Hence after 4E + C rounds different occupied outputs belong to different clusters. If the present pattern matches no output, the clusters of the occupied outputs are different from its own, so at most k − 1 outputs are occupied, and an output is free.
 
@@ -73,7 +74,7 @@ If the window begins less than 5E + C rounds after the start, the same holds, si
 A stored bit is a neuron with a self-loop of weight 2 and threshold 2. It is switched on by gates with weight 2 to it, and off by gates with weight −2.
 
 - *Clock.* A gate that sees the first spike of an input starts a ring of D = O(B) neurons, which fire one after the other. One turn is a slot. The slots of a cycle are counted by 2L + 2 stored bits I_1, ..., I_{2L+2}, of which exactly one is on. The cycles are counted by W stored bits. A spike of the last neuron of the ring moves the slot counter on.
-- *A bit of the sketch.* A register R with B stored bits is shared by all l. For each l there is one gate g_l with weight 1 from the inputs in S_l, weight |S_l| + 1 from I_l and from I_{L+l}, weight −2^b from bit b of R, and threshold |S_l| + 1. Only the gate of the present slot can fire, and it fires if and only if |X ∩ S_l| ≥ R. The digits of |X ∩ S_l| are found one after the other, from the highest one: a digit of R is switched on, and it is switched off again if no g_l fires. This takes 4 rounds for each digit. At the end the lowest digit of R is x_l.
+- *A bit of the sketch.* A register R with B stored bits is shared by all l. For each l there is one gate g_l with weight 1 from the inputs in S_l, weight |S_l| + 1 from I_l and from I_{L+l}, weight −2^b from bit b of R, and threshold |S_l| + 1. Only the gate of the present slot can fire, and it fires if and only if |X ∩ S_l| ≥ R. The digits of min(|X ∩ S_l|, 2^B − 1) are found one after the other, from the highest one: a digit of R is switched on, and it is switched off again if no g_l fires. This takes 4 rounds for each digit. At the end the lowest digit of R is x_l.
 - *Comparison.* The register x consists of L stored bits, written with two gates for each bit in the first pass. In the second pass one gate for each l reads x_l in its slot, and two gates compare it with the lowest digit of R. They switch on a stored bit `bad`, which blocks the decision and is switched off at the start of each cycle.
 - *Decision.* For each j and l two gates test x_l > s_{jl} and x_l < s_{jl}. A gate with weight L + 1 from occ_j, weight −1 from the 2L test gates and threshold L + 1 − ⌊5L/32⌋ tests whether j matches. The first match and the first free output are found with O(1) gates for each j. The register x is copied to s_j by 2L gates.
 - *Outputs.* Output j is itself a stored bit. It has only positive outgoing weights, and is switched on and off by the decision.
@@ -82,17 +83,17 @@ The number of auxiliary neurons is O(kL) for the stored sketches and the decisio
 
 ## Patterns with different numbers of ones
 
-In [1] it is assumed that all patterns have p ones, with the remark: "We conjecture that this assumption can be easily removed". Here it is removed for the network of this page, at the price of O(log n · log(t_m/δ)) more auxiliary neurons and α = 40. The number of neurons in [1] does not depend on n, so the conjecture is not settled in the form without n.
+In [1] it is assumed that all patterns have p ones, with the remark: "We conjecture that this assumption can be easily removed". Here it is removed for the network of this page, at the price of O(log n · log(t_m/δ)) more auxiliary neurons and α = 40. The bounds in [1] do not depend on n. Theorem 7 below shows that without the assumption some dependence on n is necessary.
 
-**Theorem 5.** *Let the patterns and the centres be arbitrary non-empty sets of inputs. Under the other assumptions of Theorem 1 there is a network with O(k log(t_m/δ) + log n · log(t_m/δ) + log(1/Δ)) auxiliary neurons that solves the clustering problem with α = 40 and t_p = O(log(t_m/δ) · (log(1/Δ) + log log(t_m/δ))).*
+**Theorem 5.** *Let the patterns and the centres be arbitrary non-empty sets of inputs. Under the other assumptions of Theorem 1 there is a network with O(k log(t_m/δ) + log n · log(t_m/δ) + log(1/Δ)) auxiliary neurons that solves the clustering problem with α = 40 and t_p = O(log(t_m/δ) · log(2/Δ)).*
 
-The *class* of a pattern X is s(X) = ⌊log₂ |X|⌋. For each class i = 0, ..., ⌊log₂ n⌋ + 1 and l = 1, ..., L let S_{i,l} be independent random sets that contain each input independently with probability q_i = min(1/2, 1/(2Δ2^i)). Let x^i be the vector of the bits |X ∩ S_{i,l}| mod 2. The sketch of X consists of x^s and x^{s+1} for its class s = s(X), and of s mod 3.
+The *class* of a pattern X is s(X) = ⌊log₂ |X|⌋. For each class i = 0, ..., ⌊log₂ n⌋ + 1 and l = 1, ..., L let S_{i,l} be independent random sets that contain each input independently with probability q_i = min(1/2, 1/(2Δ2^i)). Let x^i be the vector of the bits min(|X ∩ S_{i,l}|, 2^B − 1) mod 2. The sketch of X consists of x^s and x^{s+1} for its class s = s(X), and of s mod 3.
 
 Two sketches, of X with class s and of Y with class s', are compared as follows. If s ≡ s' mod 3, compare x^s with y^{s'}. If s ≡ s' + 1, compare x^s with y^{s'+1}. If s + 1 ≡ s', compare x^{s+1} with y^{s'}. The sketches match if the two vectors differ in at most 5L/32 bits.
 
 **Lemma 6.** *For fixed patterns X and Y, the comparison gives the wrong answer to the question whether X and Y have the same centre with probability at most e^{−L/60}.*
 
-*Proof.* Let m = max(|X|, |Y|) and D = |X △ Y|. A pattern X and its centre C satisfy |X △ C| ≤ (Δ/40) max(|X|, |C|), so max(|X|, |C|) ≤ (40/39)|X| and |X △ C| ≤ Δ|X|/39.
+*Proof.* The mean of |X ∩ S_{i,l}| for i ≥ s(X) is at most 2^{s+1}/(2Δ2^s) = 1/Δ. So by Lemma 3 the cap 2^B − 1 changes the probabilities below by at most 2^{−15}, and we leave it out until the end. Let m = max(|X|, |Y|) and D = |X △ Y|. A pattern X and its centre C satisfy |X △ C| ≤ (Δ/40) max(|X|, |C|), so max(|X|, |C|) ≤ (40/39)|X| and |X △ C| ≤ Δ|X|/39.
 For the same centre this gives D ≤ 2Δm/39. For different centres C and C', max(|C|, |C'|) ≥ (39/40)m, so D ≥ (39/40)Δm − 2Δm/39 > 0.92 Δm.
 
 *Classes that differ by at most 1.* Then both vectors belong to the same class i = max(s, s'), and 2^i ≤ m < 2^{i+1}. A bit differs with probability (1 − (1 − 2q_i)^D)/2.
@@ -101,9 +102,9 @@ Let Δ2^i < 1. Then q_i = 1/2. For the same centre D < 4/39, so X = Y. For diffe
 
 *Classes that differ by 2 or more.* Then min(|X|, |Y|) < m/2 and D > m/2, so the centres are different. The compared vectors belong to two different classes, whatever s and s' are modulo 3: they would belong to the same class only if s = s', s = s' + 1 or s + 1 = s'. So they are independent. A bit of x^i with i = s or i = s + 1 is 1 with probability (1 − (1 − 2q_i)^{|X|})/2. This is 1/2 if q_i = 1/2, and otherwise 2 q_i |X| ≥ 2^s/(Δ2^{s+1}) ≥ 1/2, so it lies between (1 − e^{−1/2})/2 > 0.19 and 1/2. The same holds for Y. Two independent bits that are 1 with probabilities a, b between 0.19 and 1/2 differ with probability a + b − 2ab ≥ 2 · 0.19 · 0.81 > 0.3.
 
-In all cases the threshold 5/32 has distance at least 3/32 from the probability, and Hoeffding's inequality gives the claim. ∎
+In all cases the threshold 5/32 has distance at least 0.1 from the probability, also with the cap, and Hoeffding's inequality gives the claim. ∎
 
-*Proof of Theorem 5.* The algorithm is that of Theorem 1 with these sketches. A pass has 2L slots, L for x^s and L for x^{s+1}, and s mod 3 is stored in the first pass and compared in the second one like the bits of the sketch. The mean of |X ∩ S_{i,l}| for i ≥ s(X) is at most 2^{s+1}/(2Δ2^s) = 1/Δ, so Lemma 3 holds with 2^B ≥ 6/Δ + log₂ M. The rest of the proof of Theorem 1 uses only that the sketches are computed correctly and that all pairs are classified correctly.
+*Proof of Theorem 5.* The algorithm is that of Theorem 1 with these sketches. A pass has 2L slots, L for x^s and L for x^{s+1}, and s mod 3 is stored in the first pass and compared in the second one like the bits of the sketch. The rest of the proof of Theorem 1 uses only that all pairs are classified correctly.
 
 In the network, for each i a gate tests whether |X| ≥ 2^i, and a gate z_i, with weight 1 from this test and weight −1 from the next one, fires if and only if s(X) = i. Instead of the gates g_l there are gates for each class i, each l and each of the two parts of the sketch. Such a gate has weight 1 from the inputs in S_{i,l}, weight n + 1 from its slot, weight n + 1 from z_i or z_{i−1}, weight −2^b from bit b of R, and threshold 2(n + 1). So only the gate for the present slot and the present class can fire. These are O(L log n) gates. The class modulo 3 is stored in three bits, in the register and for each output. For each output three gates compare the pairs of vectors above, and gates that read the classes modulo 3 enable one of them. This needs O(L) gates for each output.
 
@@ -111,24 +112,54 @@ The gates z_i pass on a change of the pattern two rounds later than the inputs d
 
 If it is known in advance that all numbers of ones lie between p_min and p_max, the classes between them are enough, and log n can be replaced by 1 + log(p_max/p_min).
 
+## Some dependence on n is necessary
+
+For patterns with the same number of ones, the bounds of [1] and of Theorem 1 do not depend on n. For patterns with arbitrary numbers of ones, the number of neurons and the persistence time cannot both be independent of n. In this section the neurons are those of the model, with the sigmoid, real weights and any λ > 0. The weights and biases may be random, but the network does not know the input in advance, and it is fixed in advance which inputs are excitatory.
+
+**Theorem 7.** *Let k ≥ 2, 0 < Δ ≤ 3/4, δ ≤ 1/4 and t_m ≥ 2t_p, and let a network with N neurons that are not inputs (auxiliary neurons and outputs) solve the clustering problem for all patterns with arbitrary numbers of ones. Then N² log N + N log(2t_p) = Ω(log n).*
+
+So N = Ω(min(√(log n / log log n), log n / log(2t_p))). This also holds if every pattern is equal to its centre, so for every α. Theorem 3 of [1] is not affected, since it assumes equal numbers of ones. If this assumption is removed, as it is conjectured to be possible in [1], then at least one of the two bounds has to depend on n. Theorem 5 shows that a factor of log n in one term of the number of neurons is enough.
+
+**Lemma 8 (number of scales).** *Let z ∈ ℝ^d, and let v_1, ..., v_r > 0 be numbers of the form v_q = y_q · z with y_q ∈ {−1, 0, 1}^d and v_{q+1} ≤ v_q/2 for all q. Then r = O(d log d) for d ≥ 2.*
+
+*Proof.* This is a standard argument for sequences that decrease geometrically. The vector z/v_r satisfies the linear conditions (y_q − 2y_{q+1}) · x ≥ 0 for q < r, y_r · x = 1, and x_i ≥ 0 or x_i ≤ 0 for each i, with the sign of z_i. These conditions define a non-empty polyhedron without lines, so it has a vertex x. The vertex is the solution of d independent equations with integer coefficients of absolute value at most 3 and right sides 0 or 1. By Cramer's rule |x_i| ≤ 3^d d!. Hence 2^{r−1} ≤ y_1 · x ≤ d · 3^d · d!. ∎
+
+At least n/2 inputs are all excitatory or all inhibitory. We use only these, and we assume that they are excitatory. The other case is the same with the signs changed. Let m = ⌊log₄(n/2)⌋, take a uniformly random order of these inputs, and let X_i be the set of the first 4^i of them, i = 0, ..., m. Then X_0 ⊂ X_1 ⊂ ... ⊂ X_m, and X_i and X_{i+1} have the relative distance 3/4.
+
+For a neuron u let W_i ≥ 0 be the sum of the weights from X_i to u. For an integer d we say that i < m *hits* the scale d at u if W_i < 2^{d+1} and W_{i+1} ≥ 2^d.
+
+**Lemma 9.** *For every u and d the expected number of i that hit d is less than 3.*
+
+*Proof.* Let i₁ be the largest i with W_i < 2^{d+1}. (If there is none, no i hits d.) An i hits d only if i ≤ i₁ and W_{i+1} ≥ 2^d. So the number of hits is at most 1 plus the number of i ≤ i₁ with W_i ≥ 2^d. For each t the event i₁ = t is determined by the sets X_t, ..., X_m. Given these sets and i₁ = t, the set X_{t−r} is a uniformly random subset of X_t with the fraction 4^{−r} of its elements. So its weight has the mean 4^{−r} W_{i₁} < 4^{−r} 2^{d+1}, and by Markov's inequality it is at least 2^d with probability less than 2 · 4^{−r}. The expected number of hits is less than 1 + 1 + Σ_{r ≥ 1} 2 · 4^{−r} = 8/3. ∎
+
+*Proof of Theorem 7.* Fix the weights. Let T = 2t_p, γ = λ ln(32NT) and θ = λ/(8NT). For a neuron u with bias b and a set F of neurons that are not inputs, let c_F = b − Σ_{v ∈ F} w(v, u). If F and X_i fired in the round before, the potential of u is W_i − c_F.
+
+*Good indices.* We call i *good* for u if W_{i+1} ≤ θ, or if for every F we have W_{i+1} ≤ c_F − γ or W_i ≥ c_F + γ. If i is good for u, then for every F the probabilities that u fires after F and X_i, and after F and X_{i+1}, differ by at most 1/(32NT). In the first case this holds since the function 1/(1 + e^{−x/λ}) has slope at most 1/(4λ). In the second case both probabilities are at most e^{−γ/λ}, or both are at least 1 − e^{−γ/λ}.
+
+*There are few bad indices.* Let i be bad for u. Then W_{i+1} > θ, and there is an F with W_{i+1} > c_F − γ and W_i < c_F + γ. If c_F ≤ 3γ, then W_i < 4γ and W_{i+1} > θ, so i hits a scale d of a number in [θ, 4γ], that is, with 2^d ≤ 4γ and 2^{d+1} > θ. If c_F > 3γ, let a = c_F + γ. Then c_F − γ > a/2, so W_i < a and W_{i+1} > a/2, and i hits the scale ⌊log₂ a⌋ or the one below.
+The numbers a = b + γ − Σ_{v ∈ F} w(v, u) have the form of Lemma 8 with d = N + 2. If they had r different scales, every second one of them would give a sequence as in Lemma 8. So they have O(N log N) scales. The interval [θ, 4γ] has O(log(NT)) scales, since γ/θ = 8NT ln(32NT). By Lemma 9 the expected number of indices that are bad for u is O(N log N + log(NT)), and the expected number of indices that are bad for some neuron is at most C(N² log N + N log T) with a constant C. (Let N ≥ 2, which holds since k ≥ 2.)
+
+*Conclusion.* Suppose that this is less than m/4. For a uniformly random i < m, the probability over i and the order that i is bad for some neuron is then less than 1/4. This holds for every choice of the weights, so also on average over them. Consider two inputs: X_i for T rounds, and X_i for t_p rounds followed by X_{i+1} for t_p rounds. In both cases at most two centres occur. If i is good for all neurons, the two runs can be coupled such that they are equal with probability at least 1 − NT/(32NT) = 31/32, since in every round every neuron has almost the same probability to fire in both runs as long as the runs were equal before. In the first run the output after t_p rounds and the output after T rounds are the same with probability at least 1 − δ. In the second run they are different with probability at least 1 − δ. These probabilities are taken also over i and the order. So 1 − 2δ ≤ 1/4 + 1/32, which is false for δ ≤ 1/4. Hence C(N² log N + N log T) ≥ m/4 = Ω(log n). ∎
+
 ## Scope
 
 - In Theorem 1, as in [1], all patterns have the same number p of ones. The numbers k, Δ, t_m and δ, and in Theorem 1 also p, are known when the network is built. The input is fixed independently of the random sets S_l.
 - An output of the pattern before may go on firing until the new pattern has been shown for t_p rounds.
 
-Not formalized: Theorems 1 and 5.
+Not formalized: Theorems 1, 5 and 7.
 
 ## Numerical check
 
 `sim/cluster.py <seed> <seconds>` builds the network from threshold gates, checks that no bias is negative and that every neuron has one sign, starts with all neurons off, and tests the conditions of the problem on the outputs in every round after the first 2C + 20 rounds of a pattern. The centres have the smallest relative distance that is allowed (for p = 16 the smallest one that is possible), and more than k clusters occur over time, so that outputs are released and used again.
 
-| n | p | Δ | k | L | Auxiliary neurons | C | Patterns shown | Right |
-|---|---|---|---|---|---|---|---|---|
-| 700 | 128 | 1/2 | 3 | 64 | 2,028 | 2,860 | 870 | 869 |
-| 1,500 | 512 | 1/8 | 4 | 64 | 2,432 | 3,380 | 570 | 567 |
-| 300 | 16 | 1/16 | 3 | 40 | 1,315 | 2,132 | 1,140 | 1,140 |
+| n | p | Δ | k | L | B | Auxiliary neurons | C | Patterns shown | Right |
+|---|---|---|---|---|---|---|---|---|---|
+| 700 | 128 | 1/2 | 3 | 64 | 4 | 2,028 | 2,860 | 1,260 | 1,258 |
+| 1,500 | 512 | 1/8 | 4 | 64 | 5 | 2,432 | 3,380 | 780 | 777 |
+| 300 | 16 | 1/16 | 3 | 40 | 5 | 1,315 | 2,132 | 1,560 | 1,560 |
+| 700 | 128 | 1/2 | 3 | 96 | 2 | 2,976 | 3,104 | 240 | 240 |
 
-In every run with a wrong pattern the sketches of two patterns were misclassified. This is the error event of Lemma 2, and the values of L here are smaller than the proof needs for a small δ. Without the second pass of the sketch the same test finds wrong patterns. Exact gates are used in place of the sigmoid.
+In every run with a wrong pattern the sketches of two patterns were misclassified. This is the error event of Lemma 2, and the values of L and B here are smaller than the proof needs. In the last row the cap 2^B − 1 = 3 on the size of an intersection is often reached. Without the second pass of the sketch the same test finds wrong patterns. Exact gates are used in place of the sigmoid.
 
 `sim/sizes.py <seed> <seconds>` does the same for the network of Theorem 5. The centres have between 1 and 329 ones, many of them are nested in each other, and many pairs have a relative distance close to Δ.
 
@@ -139,6 +170,8 @@ In every run with a wrong pattern the sketches of two patterns were misclassifie
 | 400 | 1/2 | 3 | 64 | ≤ Δ/16 | 5,478 | 5,676 | 100 | 100 |
 
 For small patterns Δ/40 allows no difference to the centre at all, and the last row therefore uses larger differences than Theorem 5 allows.
+
+`sim/scales.py <seed>` estimates the expected number of hits in Lemma 9 for nine distributions of weights and n = 4⁷. The largest value is 2.0, and the bound is 3.
 
 ## References
 

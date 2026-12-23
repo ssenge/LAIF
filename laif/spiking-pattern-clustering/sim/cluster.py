@@ -58,7 +58,7 @@ def run(n, p, Delta, k, L, B, W, shows, check=True):
     for _ in range(shows):
         act = [c for c in last if now - last[c] <= free]; new = [c for c in range(len(centres)) if c not in act]
         c = random.choice(new) if new and len(act) < k and random.random() < .5 else random.choice(act or new); Z = close(centres[c], dp // 16, n); inp = np.zeros(n, dtype=np.int64); inp[list(Z)] = 1
-        v = [len(Z.intersection(S)) & 1 for S in sets]; slip |= any((sum(a != b for a, b in zip(u, v)) <= 5 * L // 32) != (d == c) for d, u in seen); seen.append((c, v))
+        v = [min(len(Z.intersection(S)), 2 ** B - 1) & 1 for S in sets]; slip |= any((sum(a != b for a, b in zip(u, v)) <= 5 * L // 32) != (d == c) for d, u in seen); seen.append((c, v))
         dur = tp + random.randrange(C); ok = True; first = None
         for t in range(dur + 1):
             x[:n] = inp; y = G.M @ x >= G.t
@@ -75,11 +75,11 @@ def run(n, p, Delta, k, L, B, W, shows, check=True):
     return G.size, C, tp, E, good, bad * (not slip), bad * slip, again, reuse
 
 if __name__ == '__main__':
-    seed, total = int(sys.argv[1]), float(sys.argv[2]); random.seed(seed); cases = [(700, 128, 1 / 2, 3, 64, 4, 3), (1500, 512, 1 / 8, 4, 64, 5, 3), (300, 16, 1 / 16, 3, 40, 5, 3)]
+    seed, total = int(sys.argv[1]), float(sys.argv[2]); random.seed(seed); cases = [(700, 128, 1 / 2, 3, 64, 4, 3), (1500, 512, 1 / 8, 4, 64, 5, 3), (300, 16, 1 / 16, 3, 40, 5, 3), (700, 128, 1 / 2, 3, 96, 2, 3)]   # in the last case the cap 2^B - 1 is reached often
     for case in cases:
-        stop = time.time() + total / 4; tot = np.zeros(5, dtype=int)
+        stop = time.time() + total / 5; tot = np.zeros(5, dtype=int)
         while time.time() < stop: r = run(*case, 30); tot += r[4:]
-        print('n=%d p=%d Delta=%.4f k=%d L=%d: ' % case[:5] + '%d auxiliary neurons, cycle %d, persistence %d, epoch %d rounds; ' % r[:4] + 'patterns right %d, wrong %d, wrong with an error of the sketches in the run %d, shown again %d, outputs reused %d' % tuple(tot))
-    stop = time.time() + total / 4; tot = np.zeros(5, dtype=int)
+        print('n=%d p=%d Delta=%.4f k=%d L=%d B=%d: ' % case[:6] + '%d auxiliary neurons, cycle %d, persistence %d, epoch %d rounds; ' % r[:4] + 'patterns right %d, wrong %d, wrong with an error of the sketches in the run %d, shown again %d, outputs reused %d' % tuple(tot))
+    stop = time.time() + total / 5; tot = np.zeros(5, dtype=int)
     while time.time() < stop: tot += run(*cases[0], 30, False)[4:]
     print('control without the second pass: right %d, wrong %d' % tuple(tot[:2]))

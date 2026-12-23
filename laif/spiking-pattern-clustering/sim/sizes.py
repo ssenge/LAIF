@@ -56,7 +56,7 @@ def run(n, Delta, k, H, B, W, shows, alpha=40):
         if m < .7: h = math.ceil(Delta * len(Y) / (1 - Delta) + 1) if m < .35 else math.ceil(Delta * len(Y)); Y = Y | set(random.sample(sorted(set(range(n)) - Y), min(h, n - len(Y)))) if m < .35 else Y - set(random.sample(sorted(Y), min(h, len(Y) - 1)))
         if Y and all(rd(Y, c) >= Delta for c in cen): cen.append(Y)
     E = C << W; tp = 2 * C + 20; keep = E - 4 * C; free = 2 * E + 3 * C; x = np.zeros(len(G.t), dtype=np.int64); now = 0; last = {}; name = {}; seen = []; slip = False; tot = np.zeros(5, dtype=int)
-    def sketch(Z): s = len(Z).bit_length() - 1; return s, [[len(Z.intersection(S)) & 1 for S in sets[i]] for i in (s, s + 1)]
+    def sketch(Z): s = len(Z).bit_length() - 1; return s, [[min(len(Z.intersection(S)), 2 ** B - 1) & 1 for S in sets[i]] for i in (s, s + 1)]
     def same(a, b):
         d = (a[0] - b[0]) % 3; u, v = (a[1][0], b[1][0]) if d == 0 else (a[1][0], b[1][1]) if d == 1 else (a[1][1], b[1][0]); return sum(p != q for p, q in zip(u, v)) <= 5 * H // 32
     for _ in range(shows):
