@@ -40,6 +40,8 @@ with μ ≥ 0 and h continuous and bounded on [0, ∞), as for SIGReg, also for 
 3. If γ'ᵢ = γᵢ for i ≤ K, then for every weight μ the minima agree, and the embedding covariances at the minimizers of L and of L_S have the same spectra.
 4. Let r be the smallest number of nonzero entries of a minimizer of F_γ. Then min L_S > min L if and only if γ'ᵢ > γᵢ for some i ≤ r.
 
+**Relation to earlier results.** The inequality in item 1 is eigenvalue interlacing; for canonical correlations under linear maps of the views it is stated in [7]. There it is also shown that for VICReg with linear encoders the optimal loss depends on the views only through the K largest canonical correlations and does not increase when one of them grows. The reduction (R) is the counterpart for the regularizer S_h. Items 2 to 4 add the bound on the gap, the agreement of the spectra at every weight, and the exact condition for a gap.
+
 So the image size matters at the optimum only through the costs of the r features that are learned. If the small images keep them, the optimum and its dependence on the weight are unchanged and only the training step is cheaper. If not, small images lose at the optimum, and more steps cannot make up for it.
 
 *Proof.* Put U = WΣ^{1/2} and Γ = Σ^{−1/2}ΔΣ^{−1/2}, so L = tr(ΓUᵀU) + μS_h(UUᵀ). S_h depends only on the spectrum n₁ ≥ … ≥ n_K of UUᵀ, since a is rotation invariant. With orthonormal eigenvectors uⱼ of UᵀU, tr(ΓUᵀU) = Σⱼ nⱼuⱼᵀΓuⱼ ≥ Σⱼ γⱼnⱼ, by Σ_{j≤k} uⱼᵀΓuⱼ ≥ Σ_{j≤k} γⱼ for all k and summation by parts. Equality holds for eigenvectors of Γ, and every n occurs because K ≤ d. For given entries F_γ is smallest in decreasing order. Hence (R): min L = min F_γ, and the spectra at the minimizers of L are the decreasing minimizers of F_γ. As γ₁ > 0 and h is continuous and bounded, L and F_γ are continuous and tend to infinity, so minimizers exist. By the first part, the same holds for L_S and F_γ', since K ≤ m.
@@ -71,3 +73,4 @@ So the image size matters at the optimum only through the costs of the r feature
 4. Y.-H. Cao, J. Wu. Rethinking self-supervised learning: small is beautiful. arXiv:2103.13559, 2021.
 5. J. Zhang, J. Wang, Z. Sun, J. Zou, R. Balestriero. FastDINOv2: frequency based curriculum learning improves robustness and training speed. NeurIPS 2025. doi:10.52202/085713-1147
 6. H. Touvron, A. Vedaldi, M. Douze, H. Jégou. Fixing the train-test resolution discrepancy. NeurIPS 2019, arXiv:1906.06423.
+7. J. Chapman, L. Wells, A. Lawry Aguila. Unconstrained stochastic CCA: unifying multiview and self-supervised learning. ICLR 2024, arXiv:2310.01012.
