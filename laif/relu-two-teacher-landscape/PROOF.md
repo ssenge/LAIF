@@ -852,9 +852,9 @@ Finally the flow in the plane is $`W_d(t)=W(\rho t)`$ for the normalized planar 
 
 ## 17. Local minima with rows in $`\mathbb R^d`$
 
-**Corollary D.** Let $`d\ge2`$, $`m\ge2`$ and let the rows be arbitrary vectors in $`\mathbb R^d`$. Every local minimum $`W`$ of $`L`$ satisfies $`f_W=f^*`$.
+**Corollary D.** Let the input be standard Gaussian in $`\mathbb R^d`$ or uniform on the unit sphere, let $`d\ge2`$, $`m\ge2`$ and let the rows be arbitrary vectors in $`\mathbb R^d`$. Every local minimum $`W`$ of $`L`$ satisfies $`f_W=f^*`$.
 
-The proof uses the following statement of [3] (Proposition 8, for the feature $`[z]_+`$), as stated there: for standard Gaussian input and any student width, at a local minimum of the loss in the masses $`s_i\in\mathbb R`$ and the unit directions $`v_i`$ with all $`s_i\ge0`$, every $`v_i`$ with $`s_i>0`$ lies in the span of the teacher directions.
+The proof uses the following statement of [3] (Proposition 8, for the feature $`[z]_+`$), as stated there: for standard Gaussian input and any student width, at a local minimum of the loss over all real masses $`s_i`$ and unit directions $`v_i`$ that has all $`s_i\ge0`$, every $`v_i`$ with $`s_i>0`$ lies in the span of the teacher directions.
 
 Proof. The loss for uniform input on the sphere is a constant multiple of the Gaussian loss, since $`(f_W-f^*)^2`$ is homogeneous of degree two. So let the input be standard Gaussian. If all rows are zero they lie in $`P_0`$. Otherwise keep the zero rows fixed. The nonzero rows form a local minimum of the loss of the smaller width. Near a nonzero row $`w_i`$ the map $`(s,v)\mapsto s v`$ is continuous, with $`s>0`$ near $`|w_i|`$, so $`(|w_i|,w_i/|w_i|)_i`$ is a local minimum in masses and directions. By the cited statement all nonzero rows lie in $`P_0`$, hence all rows of $`W`$ do.
 
