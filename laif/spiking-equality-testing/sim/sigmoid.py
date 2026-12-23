@@ -24,7 +24,10 @@ def equality():
     def case(n, G, z, T):
         def one(): X, Y = e.pairs(n); assert e.run(G, z, X + Y, T) == (X != Y)
         return 'n = %d, %d auxiliary neurons, %d rounds' % (n, G.size, T), one, T + 1
-    return [case(*c) for c in nets]
+    n, b, M = 64, 8, 128; R = [[random.randrange(2 ** b) for _ in range(n)] for _ in range(M)]; H, u, P = e.build(n, R, b + 6, True); H.t.count[H.coins] = False
+    def drawn():                                                     # one cycle with one random function, which may not see a difference
+        X, Y = e.pairs(n); out = e.run(H, u, X + Y, P + 6); assert not (out and X == Y); return 'sketch' if X != Y and not out else None
+    return [case(*c) for c in nets] + [('random functions, n = %d, %d auxiliary neurons, %d rounds' % (n, H.size, P + 6), drawn, P + 7)]
 
 def winner():
     import winner as w, k_winners as kw; noisy(w)
@@ -75,4 +78,4 @@ if __name__ == '__main__':
                 except AssertionError: ok = s = False
                 right += ok; clean += Sigmoid.errors == before
                 assert ok or s or Sigmoid.errors > before             # without a gate error every run is right
-            print('%s: 1/lam = %d: %d runs, %d right, %d with an error of the sketches, %d without any gate error, %d gate errors in all' % (name, Sigmoid.beta, runs, right, sketch, clean, Sigmoid.errors), flush=True)
+            print('%s: 1/lam = %d: %d runs, %d right, %d with an error of the random choices, %d without any gate error, %d gate errors in all' % (name, Sigmoid.beta, runs, right, sketch, clean, Sigmoid.errors), flush=True)
