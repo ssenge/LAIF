@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,calc,enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcounter{none}
+\allowdisplaybreaks
+\emergencystretch=3em
+
+\title{Two ReLU teacher neurons need one extra student neuron,\\ three can trap a student of any width}
+\author{Sebastian Senge\\Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the population squared loss of a student $\sum_{i\le m}\sigma(w_i\cdot x)$ with $\sigma=\mathrm{ReLU}$ and output weights $1$ that learns a teacher of the same form with two or three neurons, for rotation-invariant input in $\R^d$, $d\ge2$.
+\begin{itemize}[nosep]
+\item Two teacher neurons of any lengths at an angle below $\pi$: for every width $m\ge3$, every local minimum is a global minimum. For $m=2$ this fails at every such angle when one neuron is short enough.
+\item Two opposite teacher neurons with length ratio $\rho\le1$: for $m\ge2$, a local minimum with positive loss exists if and only if $\rho<2/m$.
+\item Two teacher neurons of equal length: every local minimum is global, for every angle and every $m\ge2$. We give all critical points with rows in the teacher plane.
+\item Three unit teacher neurons at angles $-a,0,a$ in a plane: for every $0<a<2\pi/3$ and every $m\ge3$ there is a local minimum with positive loss. This is stable under small changes of the teacher, and every open cone contains such teachers.
+\item Three teacher neurons of lengths $1,\rho,1$ at angles $-a,0,a$ with $a$ small: if $\rho<(2+4\sqrt7)/3\approx4.194$, there is a local minimum with positive loss at every width $m\ge3$. Otherwise every local minimum is global for every $m\ge4$. We also give a criterion for any number of neurons in a narrow cone.
+\end{itemize}
+So one additional neuron removes all bad local minima for two teacher neurons below angle $\pi$, and for three teacher neurons no width does in general. Parts of the proofs are finite sets of inequalities, verified with exact rational interval arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+A student network that is wider than its teacher is easier to train. Experiments with small ReLU networks show that a few additional neurons make bad local minima rare \cite{common,mild}. How many neurons are needed so that no bad local minimum is left at all? We answer this for the smallest teachers in the standard model with fixed output weights.
+
+\paragraph{Model.} Let $\sigma(t)=\max(t,0)$. The teacher has neurons $v_1,\dots,v_k\in\R^d$ and the student has rows $w_1,\dots,w_m\in\R^d$, with $d\ge2$. The loss is
+\[
+ L(W)=\tfrac12\,\E\bigl(f^*(x)-f_W(x)\bigr)^2,\qquad
+ f^*(x)=\sum_{j\le k}\sigma(v_j\cdot x),\quad f_W(x)=\sum_{i\le m}\sigma(w_i\cdot x),
+\]
+where the law of $x$ is rotation invariant with $\E|x|^2=d$, for example standard Gaussian. Since the integrand is homogeneous of degree two, all these laws give the same loss. For $m\ge k$ the minimum of $L$ is $0$. A local minimum with positive loss is called \emph{spurious}. Local minima need not be strict.
+
+\paragraph{Previous results.} For orthonormal teachers with $6\le k\le20$ neurons and $m=k$ there are spurious local minima \cite{common}. If the row lengths of a non-global minimum of width $m\le k$ sum to at most $k$, some row can be divided into two parallel rows so that the result is a saddle \cite{mild}. For larger orthonormal teachers and one or two additional neurons, families of local minima with several neurons pointing against the teacher were found to persist in \cite{sharp}, by numerical solution of the critical point equations under a symmetry assumption and by simulation. For symmetric spurious minima with orthonormal teachers it was proved in \cite{annihilation} that additional neurons can turn them into saddles, and that less symmetric minima need more additional neurons. For monomial activations of even degree and trained output weights there are bad local minima at every sufficiently large width \cite{poly}. For ReLU networks of width $m$ with biases and signed output weights there is a strongly convex polynomial target on a box for which minima with any number of distinct hinge planes from $1$ to $m$ attract open sets of starts \cite{effective}. For smooth activations, the critical points that arise when a neuron is split into parallel copies were classified in \cite{plateau}. For $k=m=2$, the absence of spurious local minima for unit teachers was conjectured in \cite{tian} and proved in \cite{two} for angles up to $\pi/2$ and nonzero rows, with a complete list of the critical points. For rows in the teacher plane, the list in \cite{two} extends up to the angle $\alpha_c\approx127.52^\circ$ defined below, and further critical points above $\alpha_c$ are given there. For teachers with any number of neurons, all rows at a local minimum lie in the span of the teacher \cite{skip}. For planar teachers, a learned linear skip connection removes all spurious local minima with non-negative output weights, and without it the teacher with unit neurons at angles $0,5\pi/6,4\pi/3$ has a spurious local minimum at every width $m\ge3$ \cite{skip}.
+
+\paragraph{Results.} Table~\ref{tab:main} summarizes the paper. The first theorem is about two teacher neurons of equal length. Let $\alpha_c\approx127.52^\circ$ be the solution of $\tan(\alpha/2)=\pi-\alpha/2$ in $(\pi/2,\pi)$.
+
+\begin{table}[t]
+\centering
+\caption{Existence of spurious local minima. For two neurons $\rho\le1$ is the ratio of the lengths. In the last two rows $\rho_*=(2+4\sqrt7)/3$.}
+\label{tab:main}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Teacher & Student width & Spurious local minimum\\
+\midrule
+two neurons, $\rho=1$, any angle & every $m\ge2$ & none\\
+two neurons, angle $<\pi$ & $m=2$ & exists for small $\rho$\\
+two neurons, angle $<\pi$ & every $m\ge3$ & none, for every $\rho$\\
+two neurons, angle $\pi$ & every $m\ge2$ & exists if and only if $\rho<2/m$\\
+three unit neurons at $-a,0,a$, $0<a<2\pi/3$ & every $m\ge3$ & exists\\
+lengths $1,\rho,1$ at $-a,0,a$, small $a$, $\rho<\rho_*$ & every $m\ge3$ & exists\\
+lengths $1,\rho,1$ at $-a,0,a$, small $a$, $\rho\ge\rho_*$ & every $m\ge4$ & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[equal lengths]\label{thm:angle}
+Let the teacher consist of two unit vectors at angle $0<\alpha\le\pi$ and let $m\ge2$. Then every local minimum of $L$ is a global minimum. The critical points with all rows nonzero and in the teacher plane that are not global minima are the following, up to splitting the length on a ray among parallel rows.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For every $\alpha<\pi$ there are three families with all rows on the line of the bisector: on its ray, on the opposite ray, or on both.
+\item For $\alpha_c<\alpha<\pi$ there are in addition two families on a single ray strictly between the bisector and a teacher neuron, and two families on two non-parallel rays with different lengths. The two members of each pair are mirror images.
+\item For $\alpha=\pi$ there are the three families on the line perpendicular to the teacher and the points with all rows on one teacher neuron.
+\end{enumerate}
+All of them are saddles.
+\end{theorem}
+
+\begin{theorem}[different lengths]\label{thm:lengths}
+Let the teacher consist of two vectors of lengths $1$ and $\rho$, $0<\rho\le1$, at angle $0<\alpha\le\pi$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For every $\alpha<\pi$ there is $\rho_0(\alpha)>0$ such that for $m=2$ and all $0<\rho<\rho_0(\alpha)$ the loss has a strict spurious local minimum.
+\item For every $\alpha<\pi$, every $\rho$ and every $m\ge3$, every local minimum of $L$ is a global minimum.
+\item For $\alpha=\pi$ and $m\ge2$ there is a spurious local minimum if and only if $\rho<2/m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[three neurons]\label{thm:three}
+Let the teacher consist of three unit vectors in a plane at angles $-a,0,a$ with $0<a<2\pi/3$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For $m=3$ there is a strict spurious local minimum with a positive definite Hessian. Two rows have length $s$ and angles $\pm b$, the third has length $r<1$ and angle $\pi$.
+\item For every $m\ge3$ there is a spurious local minimum with the same loss, given by any division of the third row into $m-2$ parallel rows of positive lengths.
+\item There is a neighbourhood of the teacher in $(\R^d)^3$ in which every teacher has a spurious local minimum at every width $m\ge3$.
+\item For every $k\ge3$, every open cone contains $k$ distinct teacher neurons for which $L$ has a spurious local minimum at every width $m\ge k$.
+\end{enumerate}
+As $a\to0$ we have $b/a\to4/5$, $s\to3/2$ and $r\sim58a^3/(375\pi)$.
+\end{theorem}
+
+The next theorem decides, for teachers in a narrow cone, which of them trap students of every width. For fixed $x_1<\dots<x_k$ and $p_1,\dots,p_k>0$ let the teacher neurons have lengths $p_j$ and angles $ax_j$ in a plane. Put $f_\mu(x)=\sum_jp_j(x-x_j)_+$. As $a\to0$ the student rows in the cone fit $f_\mu$ in the least-squares sense by a convex broken line $f_\nu$ with fewer kinks and the same two outer lines. For a critical point of this fit, with a fixed number of kinks, let
+\[
+ u=f_\nu-f_\mu,\qquad h(z)=-6\int_{\R}|z-t|\,u(t)\,dt .
+\]
+
+\begin{theorem}[narrow cones]\label{thm:cone}
+All statements hold for $0<a<a_0$, where $a_0$ depends on the $x_j$ and $p_j$ but not on the width $m$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Let $k=3$ with lengths $1,\rho,1$ at angles $-a,0,a$, and let $\rho_*=(2+4\sqrt7)/3$. If $\rho<\rho_*$, there is a spurious local minimum at every width $m\ge3$. If $\rho\ge\rho_*$, every local minimum is a global minimum for every $m\ge4$. For large $\rho$ there is a spurious local minimum at $m=3$.
+\item Let $k\ge2$. Suppose that every critical fit with $u\ne0$ and positive semidefinite Hessian has a positive definite Hessian and no common zero of $h'$ and $u$. If $h$ has a strict local maximum for one of these fits, there is a spurious local minimum at every width $m\ge k$. If not, every local minimum is a global minimum for every $m\ge k+1$.
+\end{enumerate}
+\end{theorem}
+
+For the lengths in (i) we also give explicit angles.
+
+\begin{theorem}[explicit angles]\label{thm:explicit}
+Let the teacher have lengths $1,\rho,1$ at angles $-a,0,a$ in radians. A spurious local minimum exists at every width $m\ge3$ if
+\begin{itemize}[nosep]
+\item $0<a\le10^{-2}$ and $0.1\le\rho\le4.16$, or
+\item $0<a\le10^{-3}$ and $0.1\le\rho\le4.19$, or
+\item $0<a\le10^{-5}$ and $0.1\le\rho\le4.194$.
+\end{itemize}
+If $0<a\le2\cdot10^{-5}$ and $4.195\le\rho\le4.8$, every local minimum is a global minimum for every $m\ge4$.
+\end{theorem}
+
+For $k=3$ the critical fits with two kinks are the roots of a cubic, and both conditions in Theorem~\ref{thm:cone}(ii) are explicit rational inequalities (statement H2 in Appendix~\ref{app:cone}). It is not enough to look at the local minima of the fit there (statement H5).
+
+Theorems~\ref{thm:lengths} and~\ref{thm:three} together show that the number of teacher neurons matters, and not only the difference of the widths. The spurious minima of Theorem~\ref{thm:three} are shallow for small $a$ (Figure~\ref{fig:three}). The theorem makes no statement on how often gradient descent reaches them.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\node[font=\bfseries] at (-2.3,2.45) {a};
+\foreach \t in {30,90,150} \draw[->,line width=1.1pt,black] (0,0)--(\t:1.55);
+\draw[->,line width=1.1pt,dashed,blue!70!black] (0,0)--(44.16:2.27);
+\draw[->,line width=1.1pt,dashed,blue!70!black] (0,0)--(135.84:2.27);
+\draw[->,line width=1.1pt,dashed,blue!70!black] (0,0)--(270:0.45);
+\node[font=\small] at (90:1.8) {$v_2$};
+\node[font=\small] at (22:1.75) {$v_1$};
+\node[font=\small] at (158:1.75) {$v_3$};
+\node[font=\small,blue!70!black] at (44.16:2.55) {$w_1$};
+\node[font=\small,blue!70!black] at (135.84:2.55) {$w_2$};
+\node[font=\small,blue!70!black] at (270:0.7) {$w_3$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{semilogyaxis}[width=7.6cm,height=5.4cm,xlabel={angle $a$ in degrees},ylabel={$L/L(0)$},xmin=15,xmax=120,ymin=1e-5,ymax=1e-1,xtick={20,40,60,80,100,120},tick label style={font=\small},label style={font=\small}]
+\addplot[blue!70!black,line width=1.1pt] table[col sep=comma,x=a,y=loss] {three.csv};
+\end{semilogyaxis}
+\node[font=\bfseries] at (-1.2,4.0) {b};
+\end{tikzpicture}
+\caption{(a) The local minimum of Theorem~\ref{thm:three} for $m=3$ and $a=60^\circ$: teacher neurons (solid) and student rows (dashed). The angle of $w_1$ and $w_2$ to $v_2$ is $b=45.8^\circ$. The row $w_3$ has length $0.069$ and is drawn longer for visibility. (b) Its loss relative to $L(0)$ as a function of $a$, numerical values.}
+\label{fig:three}
+\end{figure}
+
+\section{Ideas of the proofs}\label{sec:ideas}
+
+Take $d=2$, write $u(t)=(\cos t,\sin t)$, $R=f^*-f_W$, and let $w_i=r_iu(t_i)$. The gradient with respect to a nonzero row is $-F(t_i)$ with $F(t)=\E[R(x)\mathbf 1_{u(t)\cdot x>0}\,x]$, and $F'(t)=q(t)u'(t)/\pi$, where
+\begin{equation}\label{eq:q}
+ q(t)=\sum_j|v_j|\,|\sin(t-\beta_j)|-\sum_i r_i|\sin(t-t_i)|
+\end{equation}
+and $\beta_j$ is the angle of $v_j$. On the circle of lines, $q''+q$ is a sum of point masses, positive at the teacher lines and negative at the row lines. This function decides everything that follows.
+
+\begin{lemma}[splitting]\label{lem:split}
+Let $W$ be a critical point with nonzero rows, and let $t$ be the angle of one of its rays.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If two rows lie on this ray and $q(t)>0$, then $W$ is not a local minimum.
+\item If one row lies on this ray, $q(t)<0$ and the Hessian of $L$ at $W$ is positive definite, then replacing this row by any number of parallel rows with the same sum gives a local minimum with the same loss.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let the two rows have lengths $r_1,r_2$ and move them to $r_1u(t)+\varepsilon u'(t)$ and $r_2u(t)-\varepsilon u'(t)$. To first order the output of the network does not change. The second-order term comes only from the change of the gates and equals $-\frac{\varepsilon^2}{2\pi}q(t)\bigl(\frac1{r_1}+\frac1{r_2}\bigr)$, which is negative.
+
+(ii) Write nearby rows as $p_iy+z_i$, where $y$ is their sum, $p_i>0$, $\sum p_i=1$, and the $z_i$ are orthogonal to $u(t)$ with $\sum z_i=0$. At $z=0$ the loss is that of the configuration with the single row $y$ and has a strict minimum in the remaining variables. Its first derivative in $z$ vanishes there, since all these rows have the same gate. By the computation in (i) the second derivative in $z$ is positive definite at the given point, and by continuity also near it. The orthogonal directions outside the plane have the same sign. Hence the loss does not decrease nearby.
+\end{proof}
+
+So the sign of $q$ at the rows decides whether additional width helps.
+
+\paragraph{Two teachers.} At a critical point $F$ vanishes at all rows, so between two neighbouring rows the integral of $q\,u'$ is zero. This forces $q$ to vanish there or to change its sign at least twice, and the second case needs a teacher line between the rows. With two teacher lines only few configurations remain. At a critical point with positive loss at most three rays are occupied, and $q>0$ on each of them. If $m\ge3$ and at most two rays are occupied, two rows share a ray and Lemma~\ref{lem:split}(i) gives a direction of descent. Three distinct rays are excluded by a curvature argument whose last step is one inequality on a bounded box. This proves Theorem~\ref{thm:lengths}(ii). For $m=2$ and $\rho\to0$, the rescaled loss reduces to a function of one angle, which has a nondegenerate minimum with positive value. For $\alpha=\pi$ the second-order test is degenerate, and a third-order test gives the threshold $2/m$. For Theorem~\ref{thm:angle}, matching the values of $q$ at the ends of the arc that contains all rays leaves two equations for two non-parallel rays. They have no solution for $\alpha\le\alpha_c$ and one solution, up to reflection, for $\alpha_c<\alpha<\pi$.
+
+\paragraph{Three teachers.} With a third teacher line, $q$ can be negative at a row. For the symmetric teacher of Theorem~\ref{thm:three} the symmetric critical points reduce to one scalar equation for $b/a$. We show for all $a$ that it has a solution at which the Hessian is positive definite and $q(\pi)=2\sin a-2s\sin b<0$. Lemma~\ref{lem:split}(ii) carries this minimum to every width. Only the third row can be divided, since $q>0$ at the other two. All conditions are imposed at width three and are open, so one neighbourhood of the teacher serves all widths, and short additional teacher neurons can be added.
+
+\paragraph{Narrow cones.} The number of distinct rays at a critical point with nonzero rows in the plane and positive loss is at most $4k$ for every width, so a sequence of spurious minima with $a\to0$ has a limit after rescaling. At most $k-1$ rows stay in the cone. They converge to a critical fit, and $q>0$ on them. The other rows are either a single row at an angle strictly between the cone and its opposite, again with $q>0$, or rows opposite to the cone at stationary points of $h$. Only rows of the last kind can be divided, and only at a local maximum of $h$. Conversely, a strict local maximum of $h$ gives a minimum for small $a$ by the implicit function theorem. For lengths $1,\rho,1$ the critical fits are explicit. The symmetric fit loses stability at $\rho=4$, where two asymmetric fits branch off, and these lose the maximum of $h$ at $\rho_*$. At $\rho=4$ and $\rho=\rho_*$ the next order in $a$ decides.
+
+\paragraph{Higher dimension.} At a local minimum all rows lie in the span of the teacher \cite{skip}. We give a short proof for output weights $1$ in Section~B.7: along a family of linear changes of the rows the loss solves an elliptic equation, and the strong minimum principle excludes a local minimum with a row outside the span. For the minima of Theorems~\ref{thm:lengths}(i) and~\ref{thm:three} the Hessian in the directions orthogonal to the plane is computed directly.
+
+\section{The threshold for small angles}\label{sec:threshold}
+
+We derive the number $\rho_*=(2+4\sqrt7)/3$ of Theorem~\ref{thm:cone}(i). Let the lengths be $1,\rho,1$ and the angles $-a,0,a$, so $f_\mu$ has kinks at $-1,0,1$.
+
+\paragraph{The limit problem.} For small angles $g$ the correlation of two unit neurons is $\cos g+|g|^3/(3\pi)$ up to a constant factor and terms of order $|g|^5$. The cosine part fixes the vector sum of the rows in the cone, that is, the two outer lines of $f_\nu$. The cubic part gives the loss $\frac{a^3}{\pi}\int u^2$ to leading order. So the rows in the cone solve a least-squares problem for broken lines. A fit with one kink has $u\le0$ and no maximum of $h$, and a fit with $u\neq0$ has at most two kinks. Let it have two, at $y_1<y_2$. Criticality means that on $[y_1,y_2]$ the line $f_\nu$ is the least-squares fit of $f_\mu$ by an affine function.
+
+\paragraph{The critical fits.} Map $[y_1,y_2]$ to $[0,1]$, let $\tau$ be the image of the middle kink and $w=1-\tau$. The least-squares fit of $(x-\tau)_+$ on $[0,1]$ is $w^2(1+2\tau)x-w^2\tau$, which lies below $(x-\tau)_+$ by $w^2\tau$ at $0$ and by $w\tau^2$ at $1$. The outer lines must meet these values, so the outer kinks of $f_\mu$ lie at distance $\rho w^2\tau$ to the left of $0$ and $\rho w\tau^2$ to the right of $1$. Both have the same distance to the middle kink, hence $\tau+\rho w^2\tau=w+\rho w\tau^2$, or
+\begin{equation}\label{eq:roots}
+ (\tau-w)(1-\rho\tau w)=0 .
+\end{equation}
+The symmetric fit $\tau=w=\frac12$ exists for every $\rho$. For $\rho>4$ there are two more, with $\tau w=1/\rho$. The Hessian of the fit is positive definite if and only if the derivative of the left side of \eqref{eq:roots} in $\tau$ is positive. This holds for the symmetric fit if and only if $\rho<4$, and for the other two whenever they exist.
+
+\paragraph{The row opposite to the cone.} A row at angle $\pi+az$ has correlation $a^3h(z)/(3\pi)$ with the remaining error. It is stationary if $h'(z)=0$ and then has length $a^3h(z)/(3\pi)$, where $h>0$ always holds. Since $h''=-12u$, and $q$ is $-2au$ at this row to leading order, we have $q<0$ exactly at strict local maxima of $h$. By Lemma~\ref{lem:split} these are the rows that can be divided. The function $u$ is positive exactly between $\tau/(1+2\tau)$ and $1-w/(1+2w)$, and $h$ has a maximum there if $h'$ is positive at the first of these points and negative at the second. Integrating $-12u$ gives the condition
+\begin{equation}\label{eq:median}
+ -\frac2{1+2\tau}<\rho(w-\tau)<\frac2{1+2w} .
+\end{equation}
+
+\paragraph{The threshold.} For $\rho<4$ the symmetric fit satisfies \eqref{eq:median}. For $\rho>4$ let $v=w-\tau=\sqrt{1-4/\rho}$, up to reflection. Then $\rho=4/(1-v^2)$ and $w=(1+v)/2$, and \eqref{eq:median} becomes
+\[
+ \frac{4v}{1-v^2}<\frac2{2+v}\quad\Longleftrightarrow\quad 3v^2+4v-1<0\quad\Longleftrightarrow\quad v<\frac{\sqrt7-2}3 ,
+\]
+which is $\rho<\rho_*$. Figure~\ref{fig:fit} shows both sides of the threshold. Appendix~\ref{app:cone} proves that no other local minima with positive loss survive at width four or more, and treats $\rho=4$ and $\rho=\rho_*$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=7.4cm,height=5.2cm,xlabel={$x$},ylabel={$u(x)$},xmin=-1.2,xmax=1.2,tick label style={font=\small},label style={font=\small},extra y ticks={0},extra y tick style={grid=major},scaled y ticks=false,yticklabel style={/pgf/number format/fixed}]
+\addplot[blue!70!black,line width=1.1pt] table[col sep=comma,x=x,y=ua] {fit.csv};
+\addplot[orange!85!black,line width=1.1pt,dashed] table[col sep=comma,x=x,y=ub] {fit.csv};
+\end{axis}
+\node[font=\bfseries] at (-1.0,3.8) {a};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[baseline=(current bounding box.south)]
+\begin{axis}[width=7.4cm,height=5.2cm,xlabel={$z$},ylabel={$h(z)$},xmin=-1.2,xmax=1.2,ymin=0,tick label style={font=\small},label style={font=\small},legend style={font=\small,draw=none,at={(0.5,0.97)},anchor=north},legend cell align=left]
+\addplot[blue!70!black,line width=1.1pt] table[col sep=comma,x=x,y=ha] {fit.csv};
+\addplot[orange!85!black,line width=1.1pt,dashed] table[col sep=comma,x=x,y=hb] {fit.csv};
+\legend{$\rho=2$,$\rho=6$}
+\end{axis}
+\node[font=\bfseries] at (-1.0,3.8) {b};
+\end{tikzpicture}
+\caption{The stable broken-line fits for lengths $1,\rho,1$. For $\rho=6$ one of the two mirror images is shown. (a) The error $u=f_\nu-f_\mu$. (b) The function $h$. For $\rho=2$ it has a local maximum at $z=0$, where an opposite row can sit and be divided. For $\rho=6$ it has none.}
+\label{fig:fit}
+\end{figure}
+
+\paragraph{Explicit angles.} For the first part of Theorem~\ref{thm:explicit} we minimize the loss over a compact box of configurations with two rows in the cone and one opposite row, and show with exact rational checks that the minimum is not on the boundary. This also works where the fit degenerates at $\rho=4$. For the second part, estimates at fixed $a$ show that a spurious local minimum of width $m\ge4$ would have exactly two rays in the cone and all other rows nearly opposite to it. Either this pair has a direction of negative curvature or the equation for the angle of the opposite rows has no solution, as in \eqref{eq:median}. The proof is in Appendix~\ref{app:explicit}.
+
+\section{Interval arithmetic and scope}
+
+The finite inequalities are verified by programs that use only integers with a common denominator and outward rounding. Floating-point numbers play no role in their decisions. The appendices state every inequality and the subdivision rules. The programs and floating-point comparisons of the formulas are in the repository \cite{repo}. For two orthogonal unit teachers and rows in the teacher plane, we proved in Lean 4 with Mathlib that every critical point with two nonparallel rows or with a zero row represents the teacher exactly, for every width. There a critical point is defined by the gradient formula. The Lean files are in the repository \cite{repo}. The other proofs are not formalized.
+
+The output weights are fixed to $1$ and the loss is the population loss. The value of $\rho$ up to which the local minimum of Theorem~\ref{thm:lengths}(i) exists is known only numerically: about $0.116$, $0.110$, $0.113$, $0.125$, $0.149$ and $0.175$ for $\alpha=30^\circ,60^\circ,90^\circ,120^\circ,150^\circ$ and $170^\circ$. Theorem~\ref{thm:three} gives one family of local minima and does not list the others. Theorem~\ref{thm:cone} is about small $a$, and explicit angles are known only in the ranges of Theorem~\ref{thm:explicit}. Outside narrow cones it is open which teachers with three neurons have no spurious local minimum at large width.
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content.
+
+\begin{thebibliography}{99}
+\bibitem{two} B. Li, M. Li, D. Wu, T. Wang. Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics. arXiv:2610.42118.
+\bibitem{skip} J. P. Zimmermann, A. Balakin, M. Grillo, G. Loho. Removing spurious minima for planar features by skip connections. arXiv:2610.01728.
+\bibitem{tian} Y. Tian. An Analytical Formula of Population Gradient for Two-Layered ReLU Network and Its Applications in Convergence and Critical Point Analysis. ICML 2017, arXiv:1703.00560.
+\bibitem{common} I. Safran, O. Shamir. Spurious Local Minima are Common in Two-Layer ReLU Neural Networks. ICML 2018, arXiv:1712.08968.
+\bibitem{mild} I. Safran, G. Yehudai, O. Shamir. The Effects of Mild Over-parameterization on the Optimization Landscape of Shallow ReLU Neural Networks. COLT 2021, arXiv:2006.01005.
+\bibitem{sharp} J. Huang, B. Loureiro, S. Sarao Mannelli. Sharp Description of Local Minima in the Loss Landscape of High-Dimensional Two-Layer ReLU Neural Networks. ICML 2026, arXiv:2604.09412.
+\bibitem{annihilation} Y. Arjevani, M. Field. Annihilation of Spurious Minima in Two-Layer ReLU Networks. NeurIPS 2022, arXiv:2210.06088.
+\bibitem{poly} Y. Arjevani, J. Bruna, J. Kileel, E. Polak, M. Trager. Geometry and Optimization of Shallow Polynomial Networks. SIAM Journal on Applied Algebra and Geometry, 2026, arXiv:2501.06074.
+\bibitem{effective} L. Huang, L. Pang, T. Wang, J. Lin. Local Attraction to Every Effective Width in Shallow ReLU Regression. arXiv:2612.36301, 2026.
+\bibitem{plateau} T. Ding, D. Li, R. Sun. A Geometric Characterization of the Stationary Plateau for Two-Layer Neural Networks. arXiv:2606.04327, 2026.
+\bibitem{repo} S. Senge. LAIF, topic relu-two-teacher-landscape. \url{https://github.com/ssenge/LAIF}.
+\end{thebibliography}
+
+\appendix
+\noindent Each appendix is self-contained and fixes its own coordinates.
+\input{appA}
+\input{appB}
+\input{appC}
+\input{appD}
+\input{appE}
+\end{document}

@@ -2,6 +2,8 @@
 
 Written 22 Dec 2026, Theorems E, F, G, H, R and S added 23 Dec 2026.
 
+**Paper:** [`paper/main.pdf`](paper/main.pdf), with its source in [`paper/`](paper/).
+
 A student of m ReLU neurons with output weights 1 learns a teacher of two ReLU neurons, of any lengths and at any angle below π. For m = 2 it can have a local minimum with positive loss when one teacher neuron is much shorter than the other. For every m ≥ 3 it has none (Theorem F). At angle π such minima remain exactly when the length ratio ρ ≤ 1 is below 2/m. For teacher neurons of equal length there are none for any m ≥ 2 and any angle (Theorem E).
 
 For three teacher neurons this is different: for unit neurons at angles −a, 0, a in a plane, with any 0 < a < 2π/3, there is a local minimum with positive loss at every width m ≥ 3 (Theorem G). If the middle neuron has length ρ and a is small, this happens exactly for ρ < (2 + 4√7)/3 ≈ 4.194; from this value on, every local minimum at every width m ≥ 4 is a global minimum (Theorem H).
