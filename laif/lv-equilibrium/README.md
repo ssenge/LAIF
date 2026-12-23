@@ -71,7 +71,16 @@ For $K\ge1.2$ these sizes are too small to show the limit.
 
 ## Scope
 
-Gaussian interactions with mean 0, independent except for the correlation $\gamma$ within a pair (the self-interaction includes the Gaussian term $KG_{ii}$), equal self-regulation, and growth rates that do not depend on the interactions. The theorems are about $S\to\infty$ for fixed $K$, with no uniformity as $K\to\sqrt2/(1+\gamma)$ or $|\gamma|\to1$. The constants of the proofs are extremely small and give no useful size of $S$. In small communities several uninvadable equilibria or none are common for $K\ge1.2$, see the table of `sim/count.py`. Local stability means that all eigenvalues have negative real part; no bound on their distance from 0 that is free of $S$ is given. A basin of attraction whose size grows with $S$ is given in the whole range, with a constant $r_*$ that is not explicit and very small. Not formalized: all statements.
+Gaussian interactions with mean 0, independent except for the correlation $\gamma$ within a pair (the self-interaction includes the Gaussian term $KG_{ii}$), equal self-regulation, and growth rates that do not depend on the interactions. The theorems are about $S\to\infty$ for fixed $K$, with no uniformity as $K\to\sqrt2/(1+\gamma)$ or $|\gamma|\to1$. The constants of the proofs are extremely small and give no useful size of $S$. In small communities several uninvadable equilibria or none are common for $K\ge1.2$, see the table of `sim/count.py`. Local stability means that all eigenvalues have negative real part; no bound on their distance from 0 that is free of $S$ is given. A basin of attraction whose size grows with $S$ is given in the whole range, with a constant $r_*$ that is not explicit and very small. Not formalized: all probability estimates, so the theorem and every row of the table; what is in Lean is the deterministic counting step below.
+
+## Lean
+
+`lean/LVUnique/`, built against Mathlib, standard axioms only (`lean/axioms.txt`). The files treat one fixed matrix $G$ and equal rates $r=1$.
+
+- `Defs.lean`: the equation $x=(1+KGx)_+$ (`IsSol`), the homogeneous problem $x=(sKGx)_+$, $x\ne0$, $s\in[0,1]$ (`Homog`), the determinant of $I-KG$ on the support of $x$ (`detSupp`), and functions for the exponent of the first moment.
+- `Count.lean`: assume that the homogeneous problem has no solution, and that at every equilibrium the determinant on the support is not 0 and $1+K(Gx)_i\ne0$ for all $i$. Then the number of uninvadable equilibria is finite and equals $1+2N_-$, where $N_-$ counts those with negative determinant (`count_solutions`). If all determinants are positive, there is exactly one (`existsUnique_solution`). For a $2\times2$ matrix with $K=1$ all assumptions hold (`count_nonvacuous`).
+
+Assuming: homotopy invariance of the Brouwer degree, with its value at regular zeros as the sum of the signs of the Jacobians (`DegreeInvariance`), a classical theorem.
 
 ## References
 

@@ -1,0 +1,3 @@
+'LVUnique.count_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LVUnique.existsUnique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LVUnique.count_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
