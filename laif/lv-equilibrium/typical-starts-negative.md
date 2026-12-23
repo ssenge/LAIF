@@ -26,10 +26,14 @@ For r = 1 take 𝒦 = {δ_1} (Section 7). Let K_loc and K_typ be the solutions o
 
 The proof combines an energy inequality for a capped system (Theorem A) with a tail bound that is free of the cap. Let x^M solve x_i' = x_i(r_i-x_i+K min((Gx)_i,M)), x^M(0) = x(0), and E_M(t) = S^{-1/2}|(Gx^M(t)-M)_+|.
 
-**Theorem 2 (tail bound).** Under (H), for all T ≥ 1, λ ≥ 1 there is C(T,λ), depending on (γ,K,a,b,R_0,m_0,T,λ) only, such that for each fixed M ≥ 1 e.l.
+**Theorem 2 (tail bound).** Let γ ∈ (-1,1) and 0 < K < √2/(1+γ). Suppose that there are κ > 0 and C_E, not depending on M, T, S, r, x(0), such that for all fixed M, T ≥ 1 it is e.l. that for all t ≤ T
+ S^{-1}(V^0(x^M))' ≤ -(κ/2)|x^M-x*|²/S+C_E.   (E)
+Then for all T ≥ 1, λ ≥ 1 there is C(T,λ), depending on (γ,K,a,b,R_0,m_0,κ,C_E,T,λ) only, such that for each fixed M ≥ 1 e.l.
  sup_{t≤T}E_M(t)² ≤ C(T,λ)e^{-λM}.   (3)
 
-Sections 1-5 prove Theorem 2, Section 6 deduces Theorem 1. The idea: remove species i. Then (Gx)_i is a Gaussian term plus a memory term γK∫R(t,s)x_i(s)ds, where R is the mean linear response. R is bounded free of M through a closed inequality for R itself, solved window by window in time. The factor x_i(t) in R(t,s) enters only through its mean over i, and the response of one species is bounded pathwise because its dissipation -x_i|η| has the same weight x_i as its memory force. The sign of γ is not used in Sections 1-5; it enters through Theorem A only.
+Under (H), (E) is the second bound of Theorem A. So for γ ≤ 0 and (H) the tail bound holds with C(T,λ) depending on (γ,K,a,b,R_0,m_0,T,λ) only.
+
+Sections 1-5 prove Theorem 2, Section 6 deduces Theorem 1. The idea: remove species i. Then (Gx)_i is a Gaussian term plus a memory term γK∫R(t,s)x_i(s)ds, where R is the mean linear response. R is bounded free of M through a closed inequality for R itself, solved window by window in time. The factor x_i(t) in R(t,s) enters only through its mean over i, and the response of one species is bounded pathwise because its dissipation -x_i|η| has the same weight x_i as its memory force. Sections 1-5 use |γ| < 1, but neither the sign of γ nor (H). The size of K and the equilibrium x* enter only in Lemma 1, through (E) and the bound |x*|² ≤ CS, e.l. [LS, Theorem 1].
 
 *Notation.* a, b are the ends of the interval of starts; in Sections 1 to 3 the vectors a, b are row and column i of G. In Lemmas 6 and 7 a, b are again the ends of the interval. C, c > 0 are constants, and c(·) is the smoothed cap of Section 1.
 
@@ -39,14 +43,14 @@ Fix T, M ≥ 1 and ϖ ∈ (0,1]. Let c be the convolution of min(·,M) with a sm
  x_i' = x_i(r_i-x_i+Kc((Gx)_i)), x(0) as given.   (4)
 0 < x_i ≤ R_M := b+R_0+K(M+1). Put g_i = (Gx)_i, c'_i(t) = c'(g_i(t)).
 
-*Constants.* C_M depends on (γ,K,a,b,R_0,m_0,T,M,ϖ). C_T depends on (γ,K,a,b,R_0,m_0,T), never on M, ϖ. o(1) → 0 as S → ∞ for fixed T, M, ϖ, uniformly in r, x(0), i and times in [0,T]. 𝒢 = {‖G‖ ≤ 3}, a convex set of matrices. It is e.l.: G = pΓ+p'Γᵀ with (|p|+|p'|)² ≤ 2 [UG, (Q1)] and ‖Γ‖ ≤ 2.1 e.l. E[Z;𝒢] = E[Z1_𝒢].
+*Constants.* All constants may depend on κ and C_E of (E). C_M depends on (γ,K,a,b,R_0,m_0,T,M,ϖ). C_T depends on (γ,K,a,b,R_0,m_0,T), never on M, ϖ. o(1) → 0 as S → ∞ for fixed T, M, ϖ, uniformly in r, x(0), i and times in [0,T]. 𝒢 = {‖G‖ ≤ 3}, a convex set of matrices. It is e.l.: G = pΓ+p'Γᵀ with (|p|+|p'|)² ≤ 2 [UG, (Q1)] and ‖Γ‖ ≤ 2.1 e.l. E[Z;𝒢] = E[Z1_𝒢].
 
 On 𝒢: |x| ≤ R_M√S, |x'| ≤ C_M√S.
 
 **Lemma 1 (a priori bounds).** There are D = D_T ≥ 1 of the type C_T and ϖ_0(M,T) > 0 such that for ϖ ≤ ϖ_0 and S ≥ S_0(M,T,ϖ)
  sup_{t≤T}E[S^{-1}Σx_i(t);𝒢] ≤ D, ∫_0^TE[S^{-1}|x(t)|²;𝒢]dt ≤ D.   (5)
 Also |x-x^M| ≤ C'_{M,T}ϖ√S on 𝒢 for t ≤ T, with C'_{M,T} free of ϖ.
-*Proof.* For Δ = log x-log x^M: min(·,M) is 1-Lipschitz, so |Δ|' ≤ (1+3K)R_M|Δ|+Kϖ√S, Δ(0) = 0, and |x-x^M| ≤ R_M|Δ|. By the second bound of Theorem A, e.l. S^{-1}V^0(x^M(t))+(κ/2)S^{-1}∫_0^t|x^M-x*|² ≤ S^{-1}V^0(x(0))+CT ≤ C(1+T) for t ≤ T, C free of M, T. As log(ξ/s) ≤ ξ/(2s)+log 2-1, h(ξ,s) ≥ ξ/2-s log 2, and |x*|² ≤ CS e.l.; so e.l. S^{-1}Σx^M_i ≤ C(1+T), S^{-1}∫_0^T|x^M|² ≤ C(1+T). Choose ϖ_0 with C'_{M,T}ϖ_0 ≤ 1. The exceptional event contributes ≤ C_MCe^{-cS} = o(1), as x_i ≤ R_M. ∎
+*Proof.* For Δ = log x-log x^M: min(·,M) is 1-Lipschitz, so |Δ|' ≤ (1+3K)R_M|Δ|+Kϖ√S, Δ(0) = 0, and |x-x^M| ≤ R_M|Δ|. By (E), e.l. S^{-1}V^0(x^M(t))+(κ/2)S^{-1}∫_0^t|x^M-x*|² ≤ S^{-1}V^0(x(0))+CT ≤ C(1+T) for t ≤ T, C free of M, T. As log(ξ/s) ≤ ξ/(2s)+log 2-1, h(ξ,s) ≥ ξ/2-s log 2, and |x*|² ≤ CS e.l.; so e.l. S^{-1}Σx^M_i ≤ C(1+T), S^{-1}∫_0^T|x^M|² ≤ C(1+T). Choose ϖ_0 with C'_{M,T}ϖ_0 ≤ 1. The exceptional event contributes ≤ C_MCe^{-cS} = o(1), as x_i ≤ R_M. ∎
 
 From now on ϖ ≤ ϖ_0(M,T).
 

@@ -101,8 +101,8 @@ K²φ(v_*) = β_*, and φ is Lipschitz near v_*, uniformly on 𝒦. So for ε' s
 *All times.* On ‖G‖ ≤ 3, |x^M(t)-x̂(t_m)| ≤ C_{M,T}ϑ√S for t ∈ [t_m,t_{m+1}] by the proof of [P, Lemma 5], and |𝖥(p)-𝖥(p')| ≤ C_M√S|p-p'|, ||p-x*|²-|p'-x*|²| ≤ C_M√S|p-p'|. Choose ϑ small depending on M, T, ε. This gives the first bound. For the second, E_M ≤ 3|x^M|/√S ≤ 3|y|/√S+C, so CE_M ≤ κ|y|²/S+C'. ∎
 
 *Proof of Theorem 1.* It is the proof in [N] with Theorem A⁺ in place of [N, Theorem A]. In detail:
-- [N, Lemma 1] uses only the second bound in (9), so it gives the a priori bounds [N, (5)] with D free of M.
-- [N, Sections 2 to 5] use no condition on γ or K besides [N, (5)] (stated in [N, Section 7]). So the tail bound [N, Theorem 2] holds: for T, λ ≥ 1 and each M ≥ 1, e.l. sup_{t≤T}E_M² ≤ C(T,λ)e^{-λM}, C(T,λ) free of M.
+- [N, Lemma 1] uses only the second bound in (9), which is (E) of [N] and was proved above for every fixed M ≥ 1, and |x*|² ≤ CS, e.l. [LS, Theorem 1]. So it gives the a priori bounds [N, (5)] with D free of M.
+- So the tail bound [N, Theorem 2], stated there for all γ ∈ (-1,1) under (E), holds: for T, λ ≥ 1 and each M ≥ 1, e.l. sup_{t≤T}E_M² ≤ C(T,λ)e^{-λM}, C(T,λ) free of M.
 - [N, Section 6] uses the first bound in (9), this tail bound, ‖G‖ ≤ 3 and ‖KG_JJ‖ ≤ 1/8 for |J| ≤ ηS (both e.l. for all γ, by G = pΓ+p'Γᵀ, |p|+|p'| ≤ √2), and [CG, Theorem 2] for all γ ∈ (-1,1), K < √2/(1+γ). ∎
 
 ## 4. Scope
