@@ -133,7 +133,7 @@ where $h(u)$ is the inner product of the residual with the unit $|u^TX|$ and $\n
 \end{equation}
 Rows close to a teacher direction stay close, and by \eqref{eq:central} their mass grows by a factor of $\exp(\frac8k\int E\,dt)$, up to a bounded factor. The total mass is bounded. The integral of $E$ is therefore finite, so the loss tends to zero. This proves Theorem~\ref{thm:inf}(i). Part (ii) compares the finite network with this limit over a time of order $\log d+k^{O(1)}$. The error grows exponentially in time, which gives the factor $\exp(k^{O(1)})$ in the width.
 
-\paragraph{Polynomial width.} To avoid this factor, the finite network has to be followed through the breaking of the symmetry. With $\delta=\pi-3$, a coordinate $u_j$ of a direction in the teacher span grows at the relative rate
+\paragraph{Polynomial width.} To avoid this factor, the finite network has to be followed through the breaking of the symmetry. With $\delta=\pi-3$, a coordinate $z_j=\sqrt r\,u_j$ of a row in the teacher span grows at the relative rate
 \begin{equation}\label{eq:rates}
  2(k-S)+1-X_j+\tfrac16u_j^2(1-a_j)+\text{smaller terms},
 \end{equation}
