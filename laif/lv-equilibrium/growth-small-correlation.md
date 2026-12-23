@@ -7,7 +7,7 @@ Setting: x_i' = x_i(1-x_i+K(Gx)_i), Var G_ij = 1/S, Cov(G_ij,G_ji) = γ/S, Var G
 **Theorem.** There is an absolute constant γ_0 > 0 such that for all γ ∈ (0,γ_0], all K ≥ K_c = √2/(1+γ), and all B ≥ 1 there is T = T(B,γ,K,a,b) such that
 e.l. |x(t)|² > BS at some t ≤ T before the end of the interval of existence.
 
-γ_0 is not computed. With γ ≤ 0 ([C]) the full range K ≥ K_c is then covered for γ ∈ (-1,γ_0]. For equal rates and K < K_c solutions from such starts converge to the equilibrium if γ ≤ 0 ([N]).
+γ_0 is not computed. With γ ≤ 0 ([C]) the full range K ≥ K_c is then covered for γ ∈ (-1,γ_0]. For equal rates and K < K_c solutions from such starts converge to the equilibrium if γ ≤ 0 ([typical-starts-full.md](typical-starts-full.md), Corollary 1).
 For K > K_+(γ), in particular K ≥ √2, this is [C, Theorem]. So let K_c ≤ K ≤ √2, and γ ≤ 1/20, so 4K²γ ≤ 2/5.
 
 *Idea.* The memory at time t is a nonnegative combination of the past states X(u), u ≤ t, of total mass ≤ 2K. Testing the inequality X(u) ≥ u+K(Z(u)+γM(u)) at ALL past times u with the one vector Z(t)_+ gives a linear recursion that loses only the overlap m(t) of X(t) with Z(t)_- (abundant in the time mean, now with negative field).
