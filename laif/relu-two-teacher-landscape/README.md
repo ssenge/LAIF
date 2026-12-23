@@ -1,6 +1,6 @@
 # The loss landscape of a ReLU student of any width with two orthogonal teacher neurons
 
-Written 22 Dec 2026, Theorem R added 23 Dec 2026.
+Written 22 Dec 2026, Theorems R and S added 23 Dec 2026.
 
 ## Setting
 
@@ -36,9 +36,16 @@ Each of them has a direction in which the second derivative of L is strictly neg
 - With probability at least 1 − C e^{−cm} every row of the limit has length between 1/m and 5/m and lies on the axis given by the sign of its label.
 - If the labels are ±1 with probability 1/2 each, then m E 𝓑 tends to (π − 2)/(4(π + 1)) ≈ 0.0689.
 
+**Theorem S (a small share of arbitrary labels).** In the setting of Theorem R let each label come with probability 1 − p from a symmetric law supported within a of ±1, as before, and with probability p from any symmetric law on [−1, 1], for example the uniform law. There are absolute constants a₀, p₀, C > 0 such that for 0 ≤ a ≤ a₀ and 0 ≤ p ≤ p₀:
+
+- E 𝓑 ≤ C (1/m + p²) for every m ≥ 1.
+- For every fixed K ≥ 0 there are constants 0 < c_K < C_K with c_K/m ≤ E 𝓑 ≤ C_K/m for every m ≥ 3 with p ≤ K/√m.
+
+So the order 1/m persists when up to about √m rows start anywhere, including next to the bisector. The two laws may depend on m.
+
 For comparison, the expected barrier is of order m^(−2) when the global minima are drawn from the distribution assumed in [3], in which the masses on each axis are uniform on the simplex ([permuted-barrier-rate](../permuted-barrier-rate/)). In Theorem R the numbers of rows on the two axes differ between the runs by about √m, and with high probability no row is much shorter than the average.
 
-The complete proofs are in [PROOF.md](PROOF.md) and, for Theorem R, in [PROOF_RATE.md](PROOF_RATE.md) and [PROOF_WIDE.md](PROOF_WIDE.md). The first of these treats a ≤ 10⁻¹⁷ with the explicit failure probability 2 exp(−2·10⁻⁴⁸ m) in the second item and contains the barrier calculation; the second extends the three statements to a ≤ 0.13.
+The complete proofs are in [PROOF.md](PROOF.md) and, for Theorem R, in [PROOF_RATE.md](PROOF_RATE.md) and [PROOF_WIDE.md](PROOF_WIDE.md). The first of these treats a ≤ 10⁻¹⁷ with the explicit failure probability 2 exp(−2·10⁻⁴⁸ m) in the second item and contains the barrier calculation; the second extends the three statements to a ≤ 0.13. Theorem S is proved in [PROOF_MIX.md](PROOF_MIX.md).
 
 ## Idea of the proofs
 
@@ -54,6 +61,8 @@ For Theorem B the flow has finite length by the gradient inequality for analytic
 
 For Theorem R the flow is first studied for the label law itself in place of a sample. By symmetry this is the flow of one group and its mirror image. The rows of the group form a curve parametrized by the label, and its length relative to the mean distance from the bisector stays below 0.212 until the group is close to its axis. After that the ranges of the two coordinates stay bounded, and the mean distance to the axis tends to zero. For large m a sample follows this flow up to any fixed time, outside an event of exponentially small probability. From there the residual is split into its projection onto the four features 1{e_j·x > 0} x_k and the rest. The projection decays exponentially, the rest pulls every row to its axis, and together they bound the remaining path of each row. So the final lengths stay between 1/m and 5/m. The numbers of rows on an axis are binomial, and every permutation leaves at least |k − k'| pairs on different axes, each with a contribution of order 1/m to the residual.
 
+For Theorem S the rows with arbitrary labels act as a perturbation of size p on the other rows. These settle near their axes up to an error of order p, so the loss falls to order p². From then on an estimate for the time integral of the loss, which needs no lower bound on the lengths of the rows, shows that only a share of order p of the rows can still change its axis.
+
 ## Script
 
 `sim/landscape.py` (numpy and scipy, fixed seeds, asserts): the closed form of the loss against numerical integration, and the closed form of the gradient against difference quotients of the loss; roots of the gradient from 1200 random starts for m = 2 to 5, where every root found (residual below 10⁻¹⁰, all rows longer than 10⁻³) is a global minimum or one of the three families above; the negative second derivatives for m = 2, 3, 5; and the flow out of the collapsed saddle for m = 2, 3, 5, 8, 16, which reaches a relative loss below 10⁻⁶ in all 20 runs with no increase of the relative loss above 10⁻⁹ between time steps.
@@ -67,7 +76,7 @@ For Theorem R the flow is first studied for the label law itself in place of a s
 - The teacher neurons are orthogonal and of equal length, and the output weights are fixed to 1.
 - For d ≥ 3, Theorems A and B and Proposition C are about rows in the teacher plane; Corollary D has no such condition. Critical points with rows outside this plane exist already for m = 2 ([1], Theorem 3.5) and are not covered.
 - Theorem B starts at the collapsed saddle. The way from a small random initialization to this saddle is not covered here; for m = 2 it is treated in [1].
-- The constants c and C in Theorem R are not explicit for a up to 0.13 and not optimized for a ≤ 10⁻¹⁷, so the general bounds are asymptotic statements. At small m a row can end on the axis opposite to the sign of its label. The value 0.13 comes from the proof and is not claimed to be optimal. Theorem R does not cover laws with mass near zero.
+- The constants c and C in Theorem R are not explicit for a up to 0.13 and not optimized for a ≤ 10⁻¹⁷, so the general bounds are asymptotic statements. At small m a row can end on the axis opposite to the sign of its label. The value 0.13 comes from the proof and is not claimed to be optimal. Theorem R does not cover laws with mass near zero. Theorem S allows such mass only in a small share p of the labels, and its thresholds a₀ ≤ 10⁻¹⁷ and p₀ are not explicit. For a fixed p > 0 it bounds the barrier by a multiple of p² and gives no decay in m.
 - The proofs are written out in full and are not formalized in Lean.
 
 ## References
