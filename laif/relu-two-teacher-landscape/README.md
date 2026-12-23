@@ -10,9 +10,11 @@ For three teacher neurons this is different: for unit neurons at angles −a, 0,
 
 Unless stated otherwise the teacher is f*(x) = σ(x₁) + σ(x₂) with σ = ReLU, and the student with m ≥ 2 hidden units is f_W(x) = Σ_{i≤m} σ(w_i·x), with output weights fixed to 1 and loss L(W) = ½ E (f_W − f*)². The input x is standard Gaussian in R^d or uniform on the unit sphere, d ≥ 2, and the rows w_i lie in the plane of the two teacher neurons e₁ and e₂. Only the distribution of x in this plane matters. For d = 2 the condition on the rows is empty.
 
-For width m = 2 the critical points were classified in [1], for every teacher angle up to π/2 with rows in R^d, and up to the threshold α_c ≈ 127.52° defined below with rows in the teacher plane. The results below are for every width m. Theorem E is for every teacher angle and Theorem F for every teacher angle and all teacher lengths, the others are for orthogonal teacher neurons of equal length. The rows lie in the teacher plane, except in Corollary D, Theorem F and the last statement of Theorem E, which allow rows in R^d.
+For width m = 2 the critical points were classified in [1], for every teacher angle up to π/2 with rows in R^d, and up to the threshold α_c ≈ 127.52° defined below with rows in the teacher plane. The results below are for every width m. Theorem E is for every teacher angle, Theorem F for every teacher angle and all teacher lengths, and Theorems G and H for three or more teacher neurons in a plane. The others are for two orthogonal teacher neurons of equal length. The rows lie in the teacher plane, except in Corollary D, Theorem F and the last statement of Theorem E, which allow rows in R^d.
 
 Related results for teachers with any number of neurons in a plane and students of any width are in [2]. At a local minimum with non-negative output weights, every student neuron that contributes lies in the span of the teacher neurons. For d = 2, a critical point with positive masses has at most twice as many distinct directions as the teacher has neurons, so at most four here. A teacher with three neurons can have spurious local minima at every student width m ≥ 3. For a teacher with positive output weights whose neurons span at most a plane, and a student with a learned linear skip connection that is at least as wide as the teacher, every local minimum with non-negative output weights fits the teacher exactly.
+
+For k orthonormal teacher neurons and a non-global minimum of width m ≤ k whose row lengths sum to at most k, some row can be divided into two parallel rows so that the result is a saddle [6]. For the local minima in Theorem G the third row can be divided and the result is again a local minimum, so there the choice of the row matters. For orthonormal teachers with, for example, 17 neurons and one or two additional student neurons, families of local minima with several neurons pointing against the teacher were found to persist in [7], by numerical solution of the critical point equations under a symmetry assumption and by simulation.
 
 Let e = (e₁ + e₂)/√2 be the bisector, s₀ = √2 (3/4 + 1/π) ≈ 1.511 and s₋ = s₀ − √2 ≈ 0.097. The mass on a ray is the sum of the lengths of the rows on it.
 
@@ -62,7 +64,7 @@ In the local minimum of width 2 one row is close to v₁, and the other has leng
 |---|---|---|---|---|---|---|
 | Largest ρ (numerical, rounded down) | 0.116 | 0.110 | 0.113 | 0.125 | 0.149 | 0.175 |
 
-It was shown in [6] that one additional neuron turns a non-global minimum into a saddle, under technical conditions on the minimum. Theorem F shows for two teacher neurons that no local minimum with positive loss is left at any width m ≥ 3, except for α = π.
+Theorem F shows for two teacher neurons that no local minimum with positive loss is left at any width m ≥ 3, except for α = π.
 
 **Theorem G (three teacher neurons).** Let the teacher have three unit neurons in a plane of R^d, d ≥ 2, at angles −a, 0, a with 0 < a < 2π/3.
 
@@ -172,3 +174,4 @@ For Theorem S the rows with arbitrary labels act as a perturbation of size p on 
 4. S. Łojasiewicz. Ensembles semi-analytiques. Institut des Hautes Études Scientifiques, 1965.
 5. Y. Tian. An Analytical Formula of Population Gradient for Two-Layered ReLU Network and Its Applications in Convergence and Critical Point Analysis. ICML 2017, arXiv:1703.00560.
 6. I. Safran, G. Yehudai, O. Shamir. The Effects of Mild Over-parameterization on the Optimization Landscape of Shallow ReLU Neural Networks. COLT 2021, arXiv:2006.01005.
+7. J. Huang, B. Loureiro, S. Sarao Mannelli. Sharp description of local minima in the loss landscape of high-dimensional two-layer ReLU neural networks. ICML 2026, arXiv:2604.09412.
