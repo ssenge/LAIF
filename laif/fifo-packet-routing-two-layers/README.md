@@ -83,7 +83,8 @@ n = 4j² − 2j − 1 has OPT = 3j − 1, and for j ≤ 7 a UFR equilibrium with
   brute force over all states of 40 small instances, the one-step inequality on 4000 random cases, the level and
   backlog lemmas and the theorem on every tie choice of 250 small instances and on 1500 random instances with
   n ≤ 100, and the family above for j = 2 to 7.
-- **Not formalized:** the family of the remark, which is checked numerically for j ≤ 7.
+- **Not formalized:** the case OPT = 2 of step 6, which is needed to pass from 3C ≤ 4·OPT + 1 to C ≤ (7/5)·OPT, and
+  the family of the remark, which is checked numerically for j ≤ 7.
 
 ## Files
 
