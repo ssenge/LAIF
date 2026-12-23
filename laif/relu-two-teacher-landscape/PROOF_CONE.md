@@ -28,7 +28,10 @@ The Hessian is positive definite exactly when $`1+(w-\tau)d-AB>0`$. The function
 
 **H4.** For all sufficiently large fixed $`\rho`$ there is a spurious minimum at width three.
 
-**H5.** The hypothesis of H1 cannot be restricted to spline minima. A counterexample has $`P=32/75`$, $`R=21/475`$ and $`t=21/85`$.
+**H5.** Eligible splines cannot be replaced by local minima of $`J`$ at fixed $`n`$ in H1.
+
+- If the replacement is made in the hypothesis and in the maximum test, the statement is false for $`P=32/75`$, $`R=21/475`$, $`t=21/85`$.
+- If it is made in the hypothesis only, the statement is false for $`P=64/75`$, $`R=27/725`$, $`t=27/155`$.
 
 ## Lemma 1. Reduction and curvature
 
@@ -76,11 +79,13 @@ Merging coincident rays preserves minimality by embedding changes at fixed propo
 
 ## Lemma 2. A uniform bound on distinct rays
 
-At positive loss there are at most $`4k`$ distinct stationary rays for a narrow teacher arc. With at least two student lines no antipodal pair can occur.
+At positive loss there are at most $`4k`$ distinct stationary rays for a narrow teacher arc. If there are at least two student lines and one of them lies in the closed sector complementary to the open teacher arc, then $`D_0\ne0`$ and no antipodal pair occurs.
 
 **Proof.** Count lines modulo $`\pi`$. On an interval of length below $`\pi`$ centred at $`c`$, plotting $`q/\cos(t-c)`$ against $`\tan(t-c)`$ makes sinusoids affine. Teacher corners jump upwards and student corners downwards. Equal forces at endpoints imply $`\int qv=0`$. A positive centred cosine excludes one sign and a sine through a single sign transition excludes just one change. Consequently a gap between consecutive student lines with equal forces vanishes or has positive endpoints and an interior teacher line, by convexity.
 
-In the closed sector complementary to the open teacher arc, $`q\le |D_0\cdot v|`$ since one lift has all teacher projections nonnegative. For at least two lines, if $`D_0=0`$ all lifts have zero force. A vanishing gap propagates by continuity and gives exactness. Otherwise every gap needs an interior teacher line, forcing a student line in the complementary sector since the gap around the outside of the teacher arc would otherwise contain no teacher. This contradicts positivity. An antipodal pair forces $`D_0=0`$. A single line has at most two rays and needs no such exclusion.
+In the closed sector complementary to the open teacher arc, $`q\le |D_0\cdot v|`$ since one lift has all teacher projections nonnegative. A single line has at most two rays.
+
+Suppose there are at least two lines and $`D_0=0`$. Then both lifts of every line have zero force. A vanishing gap propagates by continuity and gives exactness. Otherwise every gap contains an interior teacher line, distinct gaps contain distinct ones, and $`q`$ is positive at every student line. Hence there are at most $`k`$ lines and at most $`2k`$ rays. No student line lies in the closed complementary sector, where $`q\le0`$. This settles the case $`D_0=0`$. In the rest of the proof there are at least two lines and $`D_0\ne0`$. Then no antipodal pair occurs, since it would give $`D_0=0`$.
 
 Mark the lifts occupied or vacant. Their forces are respectively zero and $`D_0/2`$. Marks reverse after $`\pi`$, so there are oddly many switches per period. We derive the local comparison of PROOF_LENGTHS.md §3. Start a switching gap at the occupied lift of its initial line, with orthonormal axes pointing along that ray and towards the gap. This works in either sense of rotation by reflection. Write $`(d_0,p_0)`$ for the components of $`D_0`$. For gap length $`g`$ set $`s=\sin g,c=\cos g,\Delta=g^2-s^2`$. Subtract the sinusoid $`v^TM^{-1}D_0`$, where
 ```math
@@ -108,15 +113,15 @@ In a consecutive triple in a teacher-free sector, a nonswitch gap would vanish. 
 
 Along any sequence of positive-loss minima with $`a\downarrow0`$, the limiting positive mass is exactly the total teacher mass at angle zero.
 
-**Proof.** With just one switch, cut at it and choose the occupied lift $`[l,r]`$ of length below $`\pi`$. On $`E=[r,l+\pi]`$ all student gates at $`v(t)`$ are inactive, so
+**Proof.** Suppose there are at least two lines, $`D_0\ne0`$ and just one switch. Cut at it and choose the occupied lift $`[l,r]`$ of length below $`\pi`$. On $`E=[r,l+\pi]`$ all student gates at $`v(t)`$ are inactive, so
 ```math
  q=2f^*(v)-D_0\cdot v,\qquad D_0=(2/\pi)\int_E qv .
 ```
-For at least two lines an inner zero gap propagates through the occupied arc. Convexity on $`E`$ then gives $`q\le0`$ there and $`|D_0|^2=(2/\pi)\int_E q(2f^*(v)-q)\le0`$, impossible. All occupied values are therefore positive. Also the arc cannot contain all teacher rays, since then $`f^*(v)=0`$ on $`E`$, again forcing $`D_0=0`$.
+An inner zero gap propagates through the occupied arc. Convexity on $`E`$ then gives $`q\le0`$ there and $`|D_0|^2=(2/\pi)\int_E q(2f^*(v)-q)\le0`$, impossible. All occupied values are therefore positive. Also the arc cannot contain all teacher rays, since then $`f^*(v)=0`$ on $`E`$, again forcing $`D_0=0`$.
 
 Merge copies. By radial stationarity $`\|f_W\|_2\le\|f^*\|_2`$, and the Gaussian mean $`\sum r_i/\sqrt{2\pi}`$ bounds total length. Lemma 2 permits subsequences of fixed merged size with convergent lengths and directions. Positive limiting rows are stationary for a single teacher $`T=(\sum p_j)e(0)`$ by continuity of force. Suppose these rows are nonempty and the limiting fit is nonexact. One ray is excluded by $`K'<0`$ on $`(0,\pi)`$ and radial stationarity at either endpoint. Antipodal rays alone would give $`D_0=0`$, hence collinearity with $`T`$ and zero length on the backward ray by radial stationarity.
 
-For several lines the complementary sector now covers the entire line circle. If a line is at the teacher, include that endpoint just once, so the extreme lines still span less than $`\pi`$. Lemma 2 gives at most two lines, hence one switch. The inner gap must contain the teacher line, with the teacher reversed. Consequently $`f^*(v)=T\cdot v`$ on $`E`$, so with $`M_E=(2/\pi)\int_E vv^T`$ one has
+For several lines $`D_0\ne0`$, since by the proof of Lemma 2 zero mismatch would need two distinct teacher lines. The complementary sector now covers the entire line circle. If a line is at the teacher, include that endpoint just once, so the extreme lines still span less than $`\pi`$. Lemma 2 gives at most two lines, hence one switch. The inner gap must contain the teacher line, with the teacher reversed. Consequently $`f^*(v)=T\cdot v`$ on $`E`$, so with $`M_E=(2/\pi)\int_E vv^T`$ one has
 ```math
  D_0=2(I+M_E)^{-1}M_E T .
 ```
@@ -244,7 +249,7 @@ Indeed the right and left teacher tails have areas $`a^2 R_0/2+o(a^2)`$ and $`a^
 ```
 Here the horizontal mismatch adds $`a^2H_0/2`$ when converted into a mass mismatch, and the second angular moment difference is $`a^2H_0+o(a^2)`$. The expansion holds locally uniformly, contradicting radial stationarity. Reflection handles a left ray.
 
-If only finite rays occur outside, at most two lie in the complementary sector by Lemma 2. On the lift from $`r`$ to $`l+\pi`$ the endpoint marks are occupied and vacant. Two equal intermediate marks would give one switch and a teacher-free nonswitch gap, impossible by Lemma 3. Two differing marks must have nonswitching outside edges by Lemma 2. The actual rays then flank the core on an occupied arc shorter than $`\pi`$ containing all teachers, again impossible. With one intermediate mark there is one switch, so the finite ray has $`q>0`$ by Lemma 3. These arguments include a single core ray, with its two lifts as endpoints.
+If only finite rays occur outside, their lines lie in the complementary sector and differ from the core lines, so $`D_0\ne0`$ and at most two of them occur by Lemma 2. On the lift from $`r`$ to $`l+\pi`$ the endpoint marks are occupied and vacant. Two equal intermediate marks would give one switch and a teacher-free nonswitch gap, impossible by Lemma 3. Two differing marks must have nonswitching outside edges by Lemma 2. The actual rays then flank the core on an occupied arc shorter than $`\pi`$ containing all teachers, again impossible. With one intermediate mark there is one switch, so the finite ray has $`q>0`$ by Lemma 3. These arguments include a single core ray, with its two lifts as endpoints.
 
 For opposite angles $`\pi+\eta`$ suppose $`|\eta|/a\to\infty`$. In the derivative of $`C_*`$, expand $`\operatorname{sgn}(\eta-t)B_0'(|\eta-t|)/\pi`$ in the forward angle $`t`$. The constant and linear coefficients tend to zero and the quadratic coefficient tends to $`\operatorname{sgn}(\eta)/\pi`$ along a fixed side, since $`B_0'(x)=x\sin x`$. The Taylor remainder is $`O(a^3)`$ on that side. Thus the derivative divided by $`a^2`$ tends to $`\operatorname{sgn}(\eta)H_0/\pi`$, contradicting angular stationarity since the outside lengths are $`o(a^2)`$. For bounded $`z`$, $`C_*(\pi+az)/a^3\to h(z)/(3\pi)`$ with two scaled derivatives by the cubic expansion. Outside mutual kernels tend to one. The radial equations give the claimed common level and total length of order $`a^3`$. Their scaled angular derivatives contribute $`O(a^2)`$ times total length, giving $`h'=0`$. Lemma 1 gives $`q/a\le O(a^2)`$ there, hence $`u\ge0`$ by periodicity.
 
@@ -431,9 +436,9 @@ The bracket decreases from $`2\pi`$ to $`-\pi`$ with derivative $`-(2\pi-g)\sin 
 
 ## Lemma 14. The double root and H5
 
-The data in H5 satisfy the regularity conditions at all nonexact spline minima but admit persistent spurious minima.
+For both data in H5 every nonexact spline minimum satisfies the regularity conditions and gives no maximum of $`h`$. The first data admit spurious minima at every width $`m\ge3`$. For the second the double root is eligible and gives a strict maximum of $`h`$, but every local minimum at every width $`m\ge4`$ is global.
 
-**Proof.** Substitution gives
+**Proof.** For the first data substitution gives
 ```math
  g(\tau)=\left((1-t)/P+t/R\right)(\tau-1/5)^2(\tau-21/25).
 ```
@@ -444,5 +449,11 @@ At $`\tau_0=1/5`$ one has $`A=3/2,B=19/21,d=25/42`$, strictly between the two bo
  \tfrac12g''(\tau_0)v^2+
  \lambda_0 C_0(\tau_0)d(\tau_0)((1-t)/P+t/R).
 ```
-The quadratic coefficient is negative and the constant is positive. The negative zero is simple with positive derivative. The resulting minimum has positive definite planar Hessian by the two eliminations of Lemma 11, positive loss by its limiting spline and strictly negative $`q`$ at the opposite ray. Lemma 1 gives a strict width-three minimum in every dimension and a minimum at each larger width by splitting. This proves H5. $`\square`$
+The quadratic coefficient is negative and the constant is positive. The negative zero is simple with positive derivative. The resulting minimum has positive definite planar Hessian by the two eliminations of Lemma 11, positive loss by its limiting spline and strictly negative $`q`$ at the opposite ray. Lemma 1 gives a strict width-three minimum in every dimension and a minimum at each larger width by splitting.
+
+For the second data
+```math
+ g(\tau)=\tfrac{175}{31}(\tau-1/5)^2(\tau-27/35).
+```
+At $`27/35`$ one has $`d=-780/49`$ and the crossing test fails strictly. As before, the centroid and this root are all the nonexact minima. At $`1/5`$ one has $`A=3/4,B=29/27,d=-35/108`$, strictly between the two bounds in H2. Consider a sequence of positive-loss minima at widths at least four. By Lemmas 6 and 8 it has an opposite ray, since the core rays and a finite ray are unrepeated. The ray can only occur at the double root, and it is unique after merging. Near this root $`g\le0`$, while the second term in (8) is at most $`-c\epsilon`$ with $`c>0`$. Thus (8) fails for small $`a`$. This proves H5. $`\square`$
 
