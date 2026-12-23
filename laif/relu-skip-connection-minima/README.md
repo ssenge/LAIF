@@ -10,7 +10,7 @@ The teacher is f*(x) = Σ_{j≤k} σ(v_j·x) with σ = ReLU, the student is f(x)
 
 For the best b the loss is ⅛ E (Σ_i |w_i·x| − Σ_j |v_j·x|)², so the question is one about sums of absolute values ([1], and PROOF.md).
 
-For this absolute-value model with d orthonormal teacher neurons in R^d and positive output weights of comparable size, training a ReLU network of polynomial width by truncated gradient descent from random initialization reaches a small population loss with high probability [2]. The theorems below are about local minima and hold for every width in the stated range.
+For this absolute-value model with d orthonormal teacher neurons in R^d and positive output weights of comparable size, training a ReLU network of polynomial width by truncated gradient descent from random initialization reaches a small population loss with high probability [2]. For any teacher with sufficiently separated directions and every student width at least that of the teacher, gradient descent converges to zero loss once the loss is below a threshold [3]. The theorems below are about local minima and hold for every width in the stated range.
 
 ## Theorem 1
 
@@ -80,3 +80,4 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 
 1. J. P. Zimmermann, A. Balakin, M. Grillo, G. Loho. Removing spurious minima for planar features by skip connections. arXiv:2610.01728.
 2. Y. Li, T. Ma, H. R. Zhang. Learning Over-Parametrized Two-Layer Neural Networks beyond NTK. COLT 2020, PMLR 125, 2613-2682.
+3. M. Zhou, R. Ge, C. Jin. A Local Convergence Theory for Mildly Over-Parameterized Two-Layer Neural Network. arXiv:2102.02410.
