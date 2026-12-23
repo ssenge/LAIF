@@ -19,7 +19,7 @@ C(γ) is the constant of [T, proof of Proposition 2], taken for ‖G‖ ≤ 5.
 
 **Theorem 2.** For every γ ∈ (0,1) with K_1(γ) > K_c there is K_2(γ) < K_1(γ) such that the conclusion of Theorem 1 holds for all K > K_2(γ).
 
-(If K_1(γ) = K_c, [P] already gives the whole range.) There is no smallness condition on γ. In the proof the memory kernel is only bounded from below, so no bound on its mass is needed.
+(If K_1(γ) = K_c, [P] already gives the whole range K > K_c.) There is no smallness condition on γ. In the proof the memory kernel is only bounded from below, so no bound on its mass is needed.
 K_2(γ) = K_c is not claimed. The numbers in Section 6 are floating point.
 
 *Idea.* The energy inequality x·V' = 0 says that at each time the present x has to be close to a multiple of the positive part of its own field, if K is near K_c. So a definite share α* of all species is growing now. A species that is growing now remembers all earlier fields with weight ≥ K. So the memory of X(t) is at least Kα* times the X of a short time before.
@@ -118,7 +118,7 @@ For given K take ℓ(r) = α*(K,0)-βr, β the smallest slope with ℓ ≤ α*(K
 Last two rows rounded up. In these computations about 12 to 26 percent of the interval (K_c,K_1) is gained. The step of the scan is 0.02 with four bisections, so the error is about 0.002, with more from the grids in s and ρ, on which feasible points can be missed.
 
 ## 7. Scope
-- Not covered: K_c < K ≤ K_2(γ) for γ above the γ_0 of [S]. For γ ≤ γ_0 the full range K > K_c is proved in [S]; γ_0 is not computed there.
+- Not covered: K = K_c and K_c < K ≤ K_2(γ) for γ above the γ_0 of [S]. For γ ≤ γ_0 the full range K ≥ K_c is proved in [S]; γ_0 is not computed there.
 - K_2 < K_1 comes from a compactness argument in Theorem 2; no explicit gain is proved, the table is numerical.
 - T is not explicit.
 - Quoted: [C, Lemmas 2 to 4], [T, Lemma 3 and proof of Proposition 2], [P, (4), (7), Sections 2, 3, 5, Theorem 2], [S, (2)] (elementary).

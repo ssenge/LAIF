@@ -51,7 +51,7 @@ Finally ∫w(t,dv)X̂(v) = ∫_0^tw(t,[v,t])x̂_{⌊v/ϑ⌋}dv, so it differs fr
 *Notation from here on.* Suppose the Theorem is false for (γ,K), with level Λ = B. Then for each T, ε there are arbitrarily large S, an x(0), and a G with T admissible for which the objects of Proposition 1 exist (the event is not exponentially small). Fix such objects; T large and ε small are chosen at the end.
 σ_t = ‖X̂(t)‖ (continuous, nondecreasing), p_t = X̂(t)/σ_t, Y_t = Z(t)/σ_t ~ N(0,1), ρ_t = t/σ_t, φ_0 = (2π)^{-1/2},
  m(t) = E p_t(Y_t)_-, e(t) = 1-√2E p_t(Y_t)_+ ≥ 0 (Cauchy-Schwarz), so ‖p_t-√2(Y_t)_+‖² = 2e(t). (5)
-*Size.* 0 < t ≤ X-KGX+log_+(x/a) and ‖log_+(x(t)/a)‖ ≤ C_Λ, ‖G‖ ≤ 5, so σ_t ≥ c_1t for t ≥ C; also σ_t ≤ √Λt+ε. So each fixed error, also C_Λ and log(2+bt), divided by σ_t is ≤ μ for t ≥ t_1, where μ > 0 is as small as we like (t_1 large, then T, then ε small). C, c > 0 are absolute constants below. They do not depend on Λ, γ, K.
+*Size.* 0 < t ≤ X-KGX+log_+(x/a) and ‖log_+(x(t)/a)‖ ≤ C_Λ, ‖G‖ ≤ 5, so σ_t ≥ c_1t for t ≥ C'_Λ (which depends on Λ and a); also σ_t ≤ √Λt+ε. So each fixed error, also C_Λ and log(2+bt), divided by σ_t is ≤ μ for t ≥ t_1, where μ > 0 is as small as we like (t_1 large, then T, then ε small). C, c > 0 are absolute constants below. They do not depend on Λ, γ, K.
 
 ## 2. The basic inequality
 
