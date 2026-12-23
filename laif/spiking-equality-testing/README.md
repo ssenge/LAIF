@@ -2,21 +2,23 @@
 
 23 December 2026
 
-Two groups of n input neurons show the patterns X and Y. Are they equal? In spiking networks every neuron is excitatory or inhibitory, and the inputs are excitatory. So a neuron cannot subtract Y from X. In [1] this problem is relaxed: the network has to tell X = Y from patterns that differ in at least εn places. For exact equality, [1] names a test with O(n) auxiliary neurons. A smaller one follows from the neuro-RAM of [1], a network of O(√n) auxiliary neurons that reads the input with a given index in O(√n) rounds and can be used again and again: one for X and one for Y compare the patterns place by place, in O(n^{3/2}) rounds. The networks below test exact equality with O(√n) auxiliary neurons in O(n) rounds, or in O(√n log n) rounds with random choices.
+Two groups of n input neurons show the patterns X and Y. Are they equal? In spiking networks every neuron is excitatory or inhibitory, and the inputs are excitatory. So a neuron cannot subtract Y from X directly. In [1] this problem is relaxed: the network has to tell X = Y from patterns that differ in at least εn places.
 
-| Problem | Previous best bound [1] | Here | Status |
+A test of exact equality follows from the construction in [1] too. Its neuro-RAM reads one bucket of √n inputs digit by digit, and after O(√n) rounds its decoding neurons hold all bits of this bucket [1, Appendix A, Lemmas 29 and 30]. Two such networks, one for X and one for Y, can compare the patterns bucket by bucket. The result here is a faster test: with fair coins, exact equality needs O(√n) auxiliary neurons and O(√n log n) rounds.
+
+| Problem | Previous best bound | Here | Status |
 |---|---|---|---|
-| Exact equality, O(√n) auxiliary neurons | O(n^{3/2}) rounds, implied by [1, Theorem 6 and Observation 7] | O(n) rounds without random choices (Theorem 1); O(√n log n) rounds with high probability (Corollary 3) | Proof.paper |
-| Exact equality, O(√n) rounds | O(n) auxiliary neurons | O(n^{3/4}) without random choices (Theorem 1); O(√n log n) with high probability (Corollary 3) | Proof.paper |
-| X = Y against at least εn differences, with high probability | O(√n · log n / ε) auxiliary neurons, O(√n) rounds | Exact equality with O(√n log n) auxiliary neurons in O(√n) rounds, for every ε (Corollary 3) | Proof.paper |
+| Exact equality, O(√n) auxiliary neurons | O(n) rounds, implied by the construction of [1] | O(√n log n) rounds with high probability (Corollary 3) | Proof.paper |
+| Exact equality, O(√n) rounds | O(n^{3/4}) auxiliary neurons, implied by the construction of [1] | O(√n log n) auxiliary neurons with high probability (Corollary 3) | Proof.paper |
+| X = Y against at least εn differences, with high probability, O(√n) rounds | O(√n · log n / ε) auxiliary neurons [1] | Exact equality with O(√n log n) auxiliary neurons, for every ε (Corollary 3) | Proof.paper |
 
-To our knowledge the bounds are new.
+To our knowledge the bounds of Corollary 3 are new. Theorem 1 is a test without random choices, with the read-out idea of [1] and an explicit number of neurons, and it is the basis for Theorem 2.
 
 ## Model
 
 The model is that of [1]. The network works in rounds. All neurons except the inputs are off in round 0, and the inputs show X and Y in every round. A neuron u with bias b(u) ≥ 0 has the potential s = Σ w(v, u) − b(u) over the neurons v that fired in the round before, and it fires with probability 1/(1 + e^{−s/λ}), where λ = Θ(1/log n). Every neuron has only outgoing weights ≥ 0 or only outgoing weights ≤ 0, and inputs and outputs are excitatory. *Auxiliary* neurons are all neurons except the inputs and the output. "With high probability" means with probability at least 1 − n^{−c} for a constant c of choice.
 
-**Gates.** We use neurons with integer weights and an integer threshold T ≥ 1, which fire if and only if the weighted sum is at least T. With doubled weights and the bias 2T − 1 the potential is an odd integer, which is positive if and only if the gate has to fire. So a gate is wrong with probability at most n^{−c'}, where c' grows with the constant in λ. So over any fixed polynomial number of rounds no gate of a network of polynomial size is wrong, with high probability. The theorems below are stated for exact gates and fair coins. In the model with the sigmoid they hold for every polynomial number of rounds up to an additional error probability of n^{−c}. A *coin* is a neuron with bias 0 and no incoming edges. It fires with probability 1/2 in every round.
+**Gates.** We use neurons with integer weights and an integer threshold T ≥ 1, which fire if and only if the weighted sum is at least T. With doubled weights and the bias 2T − 1 the potential is an odd integer, which is positive if and only if the gate has to fire. So a gate is wrong with probability at most n^{−c'}, where c' grows as the constant in λ gets smaller. So over any fixed polynomial number of rounds no gate of a network of polynomial size is wrong, with high probability. The theorems below are stated for exact gates and fair coins. In the model with the sigmoid they hold for every polynomial number of rounds up to an additional error probability of n^{−c}. A *coin* is a neuron with bias 0 and no incoming edges. It fires with probability 1/2 in every round.
 A neuron that would need outgoing weights of both signs is replaced by two copies with the same incoming edges. This is never done with inputs, outputs or coins.
 
 ## Theorem 1
