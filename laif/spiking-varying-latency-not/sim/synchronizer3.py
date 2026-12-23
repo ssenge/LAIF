@@ -5,16 +5,30 @@ from collections import defaultdict
 from synchronizer import step_sync, lats
 from synchronizer2 import rnd
 
-def build(L, n, layers, h, k, broken=''):
-    q = 2 * L + 1; p = next(p for p in range(q, 9 * q) if all(p % a for a in range(2, p))); assert k <= p * p
-    word = [[(c, (i // p * c + i) % p) for c in range(q)] for i in random.sample(range(p * p), k)]
+def code(p, q, k, R):
+    """k polynomials of degree < R at the points 0, ..., q - 1; half of the time all pairs agree in exactly R - 1 points"""
+    if k <= p and random.random() < .5:
+        f = [random.randrange(p) for _ in range(R)]; roots = random.sample(range(q), R - 1); words = []
+        for a in random.sample(range(p), k):
+            word = []
+            for c in range(q):
+                g = a
+                for x in roots: g = g * (c - x) % p
+                word.append((c, (sum(b * c ** i for i, b in enumerate(f)) + g) % p))
+            words.append(word)
+    else: words = [[(c, sum(i // p ** e % p * c ** e for e in range(R)) % p) for c in range(q)] for i in random.sample(range(p ** R), k)]
+    assert all(len(set(a) & set(b)) < R for i, a in enumerate(words) for b in words[:i])
+    return words
+
+def build(L, n, layers, h, k, broken='', R=2):
+    q = R * L + 1; p = next(p for p in range(q, 9 * q) if all(p % a for a in range(2, p))); word = code(p, q, k, R)
     if broken == 'code': word = [word[0]] * k
     out = defaultdict(list); thr = {}; resets = defaultdict(list)
     def edge(a, b, w): out[a].append((b, w))
     def gate(g, inputs, tap, reset):
         thr[g] = 1; edge(g, g, 1); edge(('c', tap), g, 1); thr['r', g] = 1; edge(('r', g), g, -2); resets[reset].append(g)
         for a in inputs: edge(a, ('r', g), 1)
-    d = len(layers); e = 2 + d; X = 6 * L * (e + 2); W = 30 * L; H = W + 5 * L * (q - 1) + 2 * L * L + 2 * L; Y = max(H, X + 9 * L) + 3 * L; D = Y + 7 * L
+    d = len(layers); e = 2 + d; X = 6 * L * (e + 2); W = 30 * L; H = W + 5 * L * (q - 1) + R * L * L + 2 * L; Y = max(H, X + 9 * L) + 3 * L; D = Y + 7 * L
     for a in range(D): thr['c', a] = 1; edge(('c', a), ('c', (a + 1) % D), 1)
     f = lambda a: ('c1', a[1]) if a[0] == 'u' else a
     for j in range(k):
@@ -56,15 +70,16 @@ def run(net, n, init, lat, k, phases):
         t += 1; x = arr.pop(t, {}); S = [a for a in x if x[a] >= thr[a]]
 
 if __name__ == '__main__':
-    random.seed(int(sys.argv[1])); end = time.time() + float(sys.argv[2]); broken = sys.argv[3] if len(sys.argv) > 3 else ''
+    random.seed(int(sys.argv[1])); end = time.time() + float(sys.argv[2]); broken = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != 'large' else ''
+    large = 'large' in sys.argv; sizes = defaultdict(int)
     runs = bad = flips = 0; ks = defaultdict(int)
     while time.time() < end:
-        L = random.choice([2, 2, 3]); n, layers, h, init = rnd(5); k = random.randint(1, n); P = 4; want = [init]
+        L, R = random.choice([(2, 3), (3, 3), (4, 2), (5, 2), (4, 3)] if large else [(2, 2), (2, 2), (3, 2)]); n, layers, h, init = rnd(5); k = random.randint(1, n); P = 4; want = [init]
         for _ in range(P - 1): want.append(step_sync(want[-1], layers, h))
-        flips += sum(a != b for a, b in zip(want, want[1:])); net = build(L, n, layers, h, k, broken); ks[k] += 1
+        flips += sum(a != b for a, b in zip(want, want[1:])); net = build(L, n, layers, h, k, broken, R); ks[k] += 1
         for name, f in [('pile', lambda a, b, t: L - t % L if b[0] == 'u' else random.randint(1, L)), *lats(L)]:
             got = run(net, n, init, f, k, P); ok = got == [{v for v in range(n) if w[v]} for w in want]
             assert ok or broken, (name, L, k, layers, h, init, got, want)
-            runs += 1; bad += not ok
+            runs += 1; bad += not ok; sizes[L, R] += 1
             if time.time() > end + 20: break
-    print(broken or 'full', runs, 'runs,', bad, 'wrong;', flips, 'phase changes; networks for each k:', dict(ks))
+    print(broken or 'full', runs, 'runs,', bad, 'wrong;', flips, 'phase changes; networks for each k:', dict(ks), 'runs for each (L, R):', dict(sizes))

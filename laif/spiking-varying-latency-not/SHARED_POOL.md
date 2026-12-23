@@ -96,7 +96,7 @@ The new content of st_v is the next state if j = k − 1, and the old state othe
 
 ## Numerical check
 
-`sim/synchronizer3.py <seed> <seconds>` builds the network for random Boolean networks with up to 5 neurons, L = 2 and 3, R = 2 and random k, checks the number of neurons, and compares four phases with the synchronous run, for nine latency functions.
+`sim/synchronizer3.py <seed> <seconds>` builds the network for random Boolean networks with up to 5 neurons, L = 2 and 3, R = 2 and random k (with the option `large` also R = 3 and L ≤ 5), checks the number of neurons, and compares four phases with the synchronous run, for nine latency functions.
 With the option `code` (all slots use the same pool neurons) or `stagger` (all columns start together) the outputs are wrong in a part of the runs.
 
 Not formalized: Theorem 9 and Corollary 10.
