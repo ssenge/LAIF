@@ -113,7 +113,8 @@ The constants, both tables, the exponentials and the last integral are computed 
 
 ## 7. Scope
 - K = K_c is included. T is not explicit.
-- 1/8 enters through 4K²γ < 1 for all K < √2 (mass of the memory kernel), and through the numbers. Not covered: K_c ≤ K ≤ K_2(γ) for γ > 1/8, with K_2(γ) of [growth-lower-threshold.md](growth-lower-threshold.md).
+- The range γ ≤ 0.163, and for γ < 3-2√2 also for K_c ≤ K < 1/(2√γ), is proved in [growth-memory-identity.md](growth-memory-identity.md), with Sections 3 to 5 of this file and another form of Section 2.
+- 1/8 enters through 4K²γ < 1 for all K < √2 (mass of the memory kernel), and through the numbers.
 - Sections 3 to 5 hold for every γ ∈ (0,1) and K ≥ K_c in a limit system with kernel mass D and KγD < 1, from (3.6) on for q̂ so small that a d ∈ (0,1) with d > 2c_ω* exists. Only Section 2 and the numbers use that γ is small.
 - Quoted: [C, Theorem, Lemma 0], [S, Proposition 1], [W, Section 10] with [M, Section 6] for the passage to the limit system. The layer analysis of [W] is not used.
 - Computer-assisted: (N1), (N2).

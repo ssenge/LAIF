@@ -16,7 +16,7 @@ As u ≤ √Λ and σ_t ≥ c_1t, this is impossible. So no (LS)+(L5) has e+m �
 
 **Theorem 3 (finite systems).** Let 0 < γ < 3-2√2, K_c ≤ K ≤ K_c(1+κ_0), x(0) ∈ [a,b]^S independent of G. For each Λ there are τ, L (depending on Λ, γ, a, b) such that for each T e.l.: if T is admissible (|x|² ≤ ΛS on [0,T]), then |X(t)| < U_0t√S for all t ∈ [τ,T/L].
 It follows that e.l.: if the time mean satisfies |X(t)|/(t√S) ≥ U_0(γ) at one time t ≥ τ with 2Lt ≤ T, then |x|² > ΛS before the time 2Lt. (Use the first part for the finitely many T_j = 2^jLτ ≤ T. The time t lies in some [T_j/(2L),T_j/L], so T_j is not admissible, and T_j ≤ 2Lt.)
-For γ ≤ 1/8 ([growth-velocity-comparison.md](growth-velocity-comparison.md)) and for K > K_2(γ) ([L]) growth is proved without the condition on the time mean. The new content of Theorem 3 is 1/8 < γ < 3-2√2, K_c ≤ K ≤ min(K_2(γ),K_c(1+κ_0)).
+Growth without the condition on the time mean is proved for γ < 3-2√2 and K_c ≤ K < 1/(2√γ) in [growth-memory-identity.md](growth-memory-identity.md), whose passage to the limit system uses Section 6 of this file, and for K > K_2(γ) in [L]. Theorem 2 holds for all γ ∈ (0,1).
 
 **Proposition 4 (the static problems do not exclude a large time mean).** For every γ ∈ (0,1) there are c, ε_1 > 0 such that for 0 < ε ≤ ε_1 every K with K_c ≤ K ≤ K_c(1+cε) is ℓ-feasible in the sense of [L, Section 0], with drift ρ = cε, for every ℓ ≤ α*(K,·). So max F_2 > K_c for each such ℓ: the K_1- and K_2-type problems are feasible at K_c with every small drift r > 0, and there is no gap proportional to r.
 
