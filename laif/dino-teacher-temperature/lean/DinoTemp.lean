@@ -1,3 +1,4 @@
+import DinoTemp.Rest
 import DinoTemp.GradFlow
 import DinoTemp.TwoProto
 import DinoTemp.Linearize

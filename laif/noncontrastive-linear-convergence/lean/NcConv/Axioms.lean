@@ -144,3 +144,4 @@ import NcConv.Ema
 #print axioms NcConv.ema_converges_nonvacuous
 #print axioms NcConv.ema_planar_nonvacuous
 #print axioms NcConv.prop5_nonvacuous
+#print axioms NcConv.Rest.gap_C

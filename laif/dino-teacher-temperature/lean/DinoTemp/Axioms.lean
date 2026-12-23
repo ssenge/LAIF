@@ -1,3 +1,4 @@
+import DinoTemp.Rest
 import DinoTemp.GradFlow
 import DinoTemp.TwoProto
 import DinoTemp.Linearize
@@ -148,3 +149,19 @@ import DinoTemp.Symm
 #print axioms DinoTemp.GradFlow.spike_fourth_nonvacuous
 #print axioms DinoTemp.GradFlow.F_nonvacuous
 #print axioms DinoTemp.GradFlow.Phi_coercive_needs_rho
+#print axioms DinoTemp.Rest.two_proto_reduction
+#print axioms DinoTemp.Rest.ema_two_reduction
+#print axioms DinoTemp.Rest.ema_k2_stable
+#print axioms DinoTemp.Rest.forms_are_derivatives
+#print axioms DinoTemp.Rest.ema_count
+#print axioms DinoTemp.Rest.ema_count_charpoly
+#print axioms DinoTemp.Rest.ema_block_count
+#print axioms DinoTemp.Rest.dampedInstability
+#print axioms DinoTemp.Rest.rank_one_invariant
+#print axioms DinoTemp.Rest.pencil_eq_iff
+#print axioms DinoTemp.Rest.teacher_centre_zero
+#print axioms DinoTemp.Rest.instance_nonvacuous
+#print axioms DinoTemp.Rest.forms_nonvacuous
+#print axioms DinoTemp.Rest.ema_count_nonvacuous
+#print axioms DinoTemp.Rest.pencil_eq_nonvacuous
+#print axioms DinoTemp.GradFlow.no_collapse

@@ -336,16 +336,27 @@ views with finite second moments on any probability space:
   same for every start with Φ(W₀) > Φ(0).
 - `hysteresis_nonvacuous`: for K = 5 and ρ = 4/5 such solutions exist throughout the window.
 
-`lean/axioms.txt` lists the axioms of the main theorems: only `propext`, `Classical.choice` and `Quot.sound`. The only
-assumed classical theorem is `DampedInstability`, used in `ema_unstable`. The convergence statements are about given
+`lean/DinoTemp/Rest.lean` connects these statements and adds the exact count:
+
+- `two_proto_reduction`: for Gaussian whitened views and K = 2, along the head flow w₁ + w₂ is constant and (w₁ − w₂)/2
+  solves the flow of w.
+- `ema_k2_stable`: for τ_t < ρ₁τ_s and a simple top eigenvalue ρ₁ < 1, the derivative of the EMA flow of (w, w̄) at
+  (r* e₁, r* e₁) has only eigenvalues with negative real part, for every EMA rate.
+- `forms_are_derivatives`: at every head and for all views with finite second moments, A_s and A_t are the derivatives of
+  the flow, with and without the EMA teacher.
+- `ema_count`, `ema_block_count`: the number of eigenvalues with positive real part, with multiplicity, equals the number
+  of negative eigenvalues of A_s − A_t. `dampedInstability` proves the classical theorem assumed in `ema_unstable`.
+- `rank_one_invariant`: for any R and a unit eigenvector e₁, the heads with rows v_k e₁ stay in this form, and the flow on
+  them is the gradient flow of the isotropic case with ρ = ρ₁.
+- `pencil_eq_iff`: for ρ₁ > 0, ρ̃₁ = ρ₁ exactly when m is orthogonal to some top eigenvector of R.
+- `instance_nonvacuous`, `forms_nonvacuous`, `ema_count_nonvacuous` and `pencil_eq_nonvacuous` give examples.
+
+`lean/axioms.txt` lists the axioms of the main theorems: only `propext`, `Classical.choice` and `Quot.sound`. No classical
+theorem is assumed without proof. The convergence statements are about given
 solutions; global existence of solutions is not formalized.
 
-Not formalized (Claim): the reduction of the K = 2 head flow to w; the EMA local stability of r* e₁ for K = 2; for any K,
-the identification of A_s and A_t as the second-derivative forms of the flow and the exact count of unstable
-eigenvalues (Lean gives the dichotomy: stable for H ≤ 0, unstable otherwise); the coexistence of stable states for every
-EMA rate; the expansion of F_τ beyond the spike, the bifurcation type for K ≤ 4 and the values c_K; the invariant set for a
-general R; the convergence to critical points; the condition for equality ρ̃₁ = ρ₁
-and the reversed inequality for ρ₁ < 0; that the condition for the mean direction holds for every τ_t < τ_s once |m| is large;
+Not formalized (Claim): the coexistence of stable states for every
+EMA rate; the expansion of F_τ beyond the spike, the bifurcation type for K ≤ 4 and the values c_K; the convergence to critical points; the reversed inequality for ρ₁ < 0; that the condition for the mean direction holds for every τ_t < τ_s once |m| is large;
 and, for the hysteresis, that a near-uniform start collapses (Lean gives the linear stability of the uniform state).
 
 ## References
