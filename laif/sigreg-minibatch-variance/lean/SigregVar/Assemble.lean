@@ -292,9 +292,9 @@ lemma epB'_lip_one {s : ℝ} (hs : 0 ≤ s) : |epB' s - epB' 1| ≤ 8 * |s - 1| 
   simpa [Real.norm_eq_abs] using this
 
 /-- **The preferred scale.** Every minimizer of `N D + B` over `[1/2, ∞)` equals `1 - 2/N` up to `C/N²`. -/
-theorem argmin_expand : ∃ C N0 : ℝ, ∀ N : ℝ, N0 ≤ N → ∀ s : ℝ, 1 / 2 ≤ s →
+theorem argmin_expand : ∃ C : ℝ, ∀ N : ℝ, 16 ≤ N → ∀ s : ℝ, 1 / 2 ≤ s →
     (∀ x, 1 / 2 ≤ x → hN N s ≤ hN N x) → |s - (1 - 2 / N)| ≤ C / N ^ 2 := by
-  refine ⟨352 / epD'' 1, 16, fun N hN16 s hs hmin => ?_⟩
+  refine ⟨352 / epD'' 1, fun N hN16 s hs hmin => ?_⟩
   have hN0 : 0 < N := by linarith
   have hD := epD''_one_pos
   obtain ⟨h1, h2⟩ := argmin_mem (by linarith : (8 : ℝ) ≤ N) hs hmin
