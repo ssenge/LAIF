@@ -9,7 +9,7 @@ def run(N, th, R, Lam, m, K, tuned, U0=None, check=False, goal=None):
     heard = exact(N, th, lam)[1]; own, s, worst, ch = heard, [], 0.0, np.zeros(M, int)
     for k in range(K):
         if k % m == 0: heard = own
-        F, own = rnd(N, th, lam, heard); Mx = np.maximum(F, np.abs(F - R)); up = Mx > U
+        F, own = rnd(N, th, lam, heard); Mx = np.maximum(F + np.maximum(0, -R), np.abs(F - R)); up = Mx > U
         if up.any(): last = k
         U = np.where(up, 2 * Mx, U); ch += up
         nU = lambda d: np.sqrt((U * d * d).sum())

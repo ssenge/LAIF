@@ -16,9 +16,8 @@ for case in range(8):
         if k % m == 0: heard = own
         F, own = rnd((lay, ro, c, ws[k]), th, lam, heard)
         assert np.abs(F - Rs[k]).max() <= G
-        if k % 10 == 0:  # the optimum in every tenth round is enough for the average
-            opt = linprog(np.r_[c, np.full(M, Lam)], np.c_[np.eye(M), -np.eye(M)], Rs[k], A, np.r_[ws[k][0], np.zeros(n * (h - 1))]).fun
-            ex.append(c @ F + Lam * np.maximum(0, F - Rs[k]).sum() - opt)
+        opt = linprog(np.r_[c, np.full(M, Lam)], np.c_[np.eye(M), -np.eye(M)], Rs[k], A, np.r_[ws[k][0], np.zeros(n * (h - 1))]).fun
+        ex.append(c @ F + Lam * np.maximum(0, F - Rs[k]).sum() - opt)
         lam = np.clip(lam + gam * (F - Rs[k]), 0, Lam)
     Vm = 8 + h * Lam  # roads cost at most 4
     Var = sum(Vm * np.abs(ws[k + 1] - ws[k]).sum() + Lam * np.abs(Rs[k + 1] - Rs[k]).sum() for k in range(K - 1))
