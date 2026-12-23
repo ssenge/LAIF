@@ -9,6 +9,7 @@ In the neural clustering problem of [1], patterns of n input neurons are shown o
 | Auxiliary neurons | O(log³(1/Δ) log(t_m/δ) log(1/δ) / Δ^{3/2}) as stated in Theorem 3; its mapping module alone has Θ̃(r k) by Theorem 14, where r = O(log(1/Δ) log(t_m/δ) / √Δ) | O(k log(t_m/δ) + log(1/Δ)) | Proof.paper |
 | Rounds for which a pattern is shown | O(log²(1/Δ) log(t_m/δ) / Δ) | O(log(t_m/δ) · (log(1/Δ) + log log(t_m/δ))) | Proof.paper |
 | Closeness α: relative distance to the centre at most Δ/α | α = O(log⁴(1/Δ)) | α = 16 | Proof.paper |
+| Numbers of ones in the patterns | all equal, and it is conjectured that this assumption can be removed | arbitrary, with O(log n · log(t_m/δ)) more auxiliary neurons, so not independent of n, and α = 40 (Theorem 5) | Proof.paper |
 
 So the dependence on 1/Δ is logarithmic instead of polynomial, and patterns of the same cluster may differ more. For constant Δ the number of rounds is not better than in [1], since it has the additional factor log log(t_m/δ). The bits of the sketch below are parities of random subsets, a known sketch for Hamming distances [2]. To our knowledge the bounds for spiking networks are new.
 
@@ -18,7 +19,7 @@ The network needs the promise on the input for windows of H = O(t_m) rounds (see
 
 The model is that of [1]. A neuron u with bias β(u) ≥ 0 has the potential Σ w(v, u) − β(u) over the neurons v that fired in the round before, and it fires with probability 1/(1 + e^{−pot/λ}). Every neuron has only outgoing weights ≥ 0 or only outgoing weights ≤ 0, and inputs have no incoming edges. All neurons except the inputs are off in round 0. Neurons that are neither inputs nor outputs are *auxiliary*, and they are counted.
 
-All patterns have p ones, as in [1]. The relative distance of X and Y is |X △ Y| / p. Let 0 < Δ ≤ 1. The input is *well-behaved* if every pattern is shown for at least t_p consecutive rounds, and if for every window of H rounds there are centres X_1, ..., X_k with pairwise relative distance at least Δ such that each pattern shown in the window has relative distance at most Δ/α from one of them. Here H = 13 t_m + O(t_p). In [1] the introduction speaks of windows of Θ(t_m) rounds and Definition 1 of windows of t_m rounds. A longer window is needed here, since outputs may be occupied for longer than t_m rounds. The centres may differ from window to window. The input does not depend on the random choices of the network.
+The relative distance of two patterns X and Y is |X △ Y| / max(|X|, |Y|), where |X| is the number of ones. Up to Theorem 5 all patterns and centres have p ones, as in [1], so this is |X △ Y| / p. Let 0 < Δ ≤ 1. The input is *well-behaved* if every pattern is shown for at least t_p consecutive rounds, and if for every window of H rounds there are centres X_1, ..., X_k with pairwise relative distance at least Δ such that each pattern shown in the window has relative distance at most Δ/α from one of them. Here H = 13 t_m + O(t_p). In [1] the introduction speaks of windows of Θ(t_m) rounds and Definition 1 of windows of t_m rounds. A longer window is needed here, since outputs may be occupied for longer than t_m rounds. The centres may differ from window to window. The input does not depend on the random choices of the network.
 
 For each window of t_m rounds, the following has to hold with probability at least 1 − δ. When a pattern has been shown for t_p rounds, exactly one output fires, and it goes on alone as long as the pattern stays. Close patterns (relative distance at most 2Δ/α, so with the same centre) in the window get the same output, and patterns with different centres get different outputs. An output that has not been used for c t_m rounds is free for other clusters.
 
@@ -79,12 +80,43 @@ A stored bit is a neuron with a self-loop of weight 2 and threshold 2. It is swi
 
 The number of auxiliary neurons is O(kL) for the stored sketches and the decision, O(L + B) for the sketch and the slots, and W = O(log t_m) for the epochs. In total this is O(k log(t_m/δ) + log(1/Δ)). A cycle has C = O(LB) rounds, and this gives t_p. ∎
 
+## Patterns with different numbers of ones
+
+In [1] it is assumed that all patterns have p ones, with the remark: "We conjecture that this assumption can be easily removed". Here it is removed for the network of this page, at the price of O(log n · log(t_m/δ)) more auxiliary neurons and α = 40. The number of neurons in [1] does not depend on n, so the conjecture is not settled in the form without n.
+
+**Theorem 5.** *Let the patterns and the centres be arbitrary non-empty sets of inputs. Under the other assumptions of Theorem 1 there is a network with O(k log(t_m/δ) + log n · log(t_m/δ) + log(1/Δ)) auxiliary neurons that solves the clustering problem with α = 40 and t_p = O(log(t_m/δ) · (log(1/Δ) + log log(t_m/δ))).*
+
+The *class* of a pattern X is s(X) = ⌊log₂ |X|⌋. For each class i = 0, ..., ⌊log₂ n⌋ + 1 and l = 1, ..., L let S_{i,l} be independent random sets that contain each input independently with probability q_i = min(1/2, 1/(2Δ2^i)). Let x^i be the vector of the bits |X ∩ S_{i,l}| mod 2. The sketch of X consists of x^s and x^{s+1} for its class s = s(X), and of s mod 3.
+
+Two sketches, of X with class s and of Y with class s', are compared as follows. If s ≡ s' mod 3, compare x^s with y^{s'}. If s ≡ s' + 1, compare x^s with y^{s'+1}. If s + 1 ≡ s', compare x^{s+1} with y^{s'}. The sketches match if the two vectors differ in at most 5L/32 bits.
+
+**Lemma 6.** *For fixed patterns X and Y, the comparison gives the wrong answer to the question whether X and Y have the same centre with probability at most e^{−L/60}.*
+
+*Proof.* Let m = max(|X|, |Y|) and D = |X △ Y|. A pattern X and its centre C satisfy |X △ C| ≤ (Δ/40) max(|X|, |C|), so max(|X|, |C|) ≤ (40/39)|X| and |X △ C| ≤ Δ|X|/39.
+For the same centre this gives D ≤ 2Δm/39. For different centres C and C', max(|C|, |C'|) ≥ (39/40)m, so D ≥ (39/40)Δm − 2Δm/39 > 0.92 Δm.
+
+*Classes that differ by at most 1.* Then both vectors belong to the same class i = max(s, s'), and 2^i ≤ m < 2^{i+1}. A bit differs with probability (1 − (1 − 2q_i)^D)/2.
+Let Δ2^i ≥ 1. For the same centre the probability is at most q_i D ≤ m/(39 · 2^i) < 2/39. For different centres it is at least (1 − e^{−2 q_i D})/2 ≥ (1 − e^{−0.92})/2 > 0.3.
+Let Δ2^i < 1. Then q_i = 1/2. For the same centre D < 4/39, so X = Y. For different centres D > 0, and the probability is 1/2.
+
+*Classes that differ by 2 or more.* Then min(|X|, |Y|) < m/2 and D > m/2, so the centres are different. The compared vectors belong to two different classes, whatever s and s' are modulo 3: they would belong to the same class only if s = s', s = s' + 1 or s + 1 = s'. So they are independent. A bit of x^i with i = s or i = s + 1 is 1 with probability (1 − (1 − 2q_i)^{|X|})/2. This is 1/2 if q_i = 1/2, and otherwise 2 q_i |X| ≥ 2^s/(Δ2^{s+1}) ≥ 1/2, so it lies between (1 − e^{−1/2})/2 > 0.19 and 1/2. The same holds for Y. Two independent bits that are 1 with probabilities a, b between 0.19 and 1/2 differ with probability a + b − 2ab ≥ 2 · 0.19 · 0.81 > 0.3.
+
+In all cases the threshold 5/32 has distance at least 3/32 from the probability, and Hoeffding's inequality gives the claim. ∎
+
+*Proof of Theorem 5.* The algorithm is that of Theorem 1 with these sketches. A pass has 2L slots, L for x^s and L for x^{s+1}, and s mod 3 is stored in the first pass and compared in the second one like the bits of the sketch. The mean of |X ∩ S_{i,l}| for i ≥ s(X) is at most 2^{s+1}/(2Δ2^s) = 1/Δ, so Lemma 3 holds with 2^B ≥ 6/Δ + log₂ M. The rest of the proof of Theorem 1 uses only that the sketches are computed correctly and that all pairs are classified correctly.
+
+In the network, for each i a gate tests whether |X| ≥ 2^i, and a gate z_i, with weight 1 from this test and weight −1 from the next one, fires if and only if s(X) = i. Instead of the gates g_l there are gates for each class i, each l and each of the two parts of the sketch. Such a gate has weight 1 from the inputs in S_{i,l}, weight n + 1 from its slot, weight n + 1 from z_i or z_{i−1}, weight −2^b from bit b of R, and threshold 2(n + 1). So only the gate for the present slot and the present class can fire. These are O(L log n) gates. The class modulo 3 is stored in three bits, in the register and for each output. For each output three gates compare the pairs of vectors above, and gates that read the classes modulo 3 enable one of them. This needs O(L) gates for each output.
+
+The gates z_i pass on a change of the pattern two rounds later than the inputs do. Between the last test of a digit in one slot and the first one in the next slot there are more than two rounds, so a change of the pattern affects the computation of at most one bit. The class modulo 3 is written and compared in the first slot of the passes together with the first bit. So one of the two passes gives all bits and the class of the same pattern, and since the decision takes place only if the passes agree in all of them, Lemma 4 holds here too. ∎
+
+If it is known in advance that all numbers of ones lie between p_min and p_max, the classes between them are enough, and log n can be replaced by 1 + log(p_max/p_min).
+
 ## Scope
 
-- As in [1], all patterns have the same number p of ones, and p, k, Δ, t_m and δ are known when the network is built. The input is fixed independently of the random sets S_l.
+- In Theorem 1, as in [1], all patterns have the same number p of ones. The numbers k, Δ, t_m and δ, and in Theorem 1 also p, are known when the network is built. The input is fixed independently of the random sets S_l.
 - An output of the pattern before may go on firing until the new pattern has been shown for t_p rounds.
 
-Not formalized: Theorem 1.
+Not formalized: Theorems 1 and 5.
 
 ## Numerical check
 
@@ -97,6 +129,16 @@ Not formalized: Theorem 1.
 | 300 | 16 | 1/16 | 3 | 40 | 1,315 | 2,132 | 1,140 | 1,140 |
 
 In every run with a wrong pattern the sketches of two patterns were misclassified. This is the error event of Lemma 2, and the values of L here are smaller than the proof needs for a small δ. Without the second pass of the sketch the same test finds wrong patterns. Exact gates are used in place of the sigmoid.
+
+`sim/sizes.py <seed> <seconds>` does the same for the network of Theorem 5. The centres have between 1 and 329 ones, many of them are nested in each other, and many pairs have a relative distance close to Δ.
+
+| n | Δ | k | L | Relative distance to the centre | Auxiliary neurons | C | Patterns shown | Right |
+|---|---|---|---|---|---|---|---|---|
+| 400 | 1/2 | 3 | 48 | ≤ Δ/40 | 4,166 | 4,268 | 720 | 720 |
+| 600 | 1/8 | 3 | 48 | ≤ Δ/40 | 4,279 | 5,820 | 280 | 280 |
+| 400 | 1/2 | 3 | 64 | ≤ Δ/16 | 5,478 | 5,676 | 100 | 100 |
+
+For small patterns Δ/40 allows no difference to the centre at all, and the last row therefore uses larger differences than Theorem 5 allows.
 
 ## References
 
