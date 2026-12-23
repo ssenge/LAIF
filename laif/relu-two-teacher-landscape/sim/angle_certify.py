@@ -1,4 +1,4 @@
-"""Finite rational inequality checks for PROOF_ANGLE.md, Section 7. Run with assertions enabled."""
+"""Finite rational inequality checks for PROOF_ANGLE.md, Section 7, and PROOF_LENGTHS.md, Sections 2 and 5. Run with assertions enabled."""
 from math import factorial
 from functools import lru_cache
 
@@ -267,9 +267,51 @@ def check(f,*bounds):
     print(f.__name__,count,flush=True)
 
 
+# Additional tests for unequal teacher lengths
+def triple(b,f):
+    if (b.a>=2*S and f.a>=49*S//100) or (b.a>=3*S//2 and f.a>=3*S//4):
+        return True
+    d=1-f
+    a=b*d
+    y=b*f
+    def U(t):
+        return fun(t,2)+fun(t)*fun(t/2)*fun(t/2)/2
+    def D(t):
+        return fun(t,2)*(1+fun(t))
+    N=f*f*fun(y,3)+d*d*D(a)*fun(y,0)+d*f*U(a)*fun(y)
+    P=d*U(a)*fun(y)*fun(y)+f*fun(a)*fun(a)*U(y)
+    return (2*U(b)*N*fun(y)-P*D(b)).a>0
+
+
+def unequal_constants():
+    # bounds used in excluding two rectangles for triple()
+    x = 49*one/50
+    assert (x-x*x*x/6-4*one/5).a>0
+    for lower, target in [(2*one,51*one/50),(3*one/2,one/2)]:
+        k = 2*pi-lower
+        assert (2*pi*(k-5*one/4)/(k*k)-target).a>0
+
+    # quantitative right angle construction
+    l, h = 115*one/100, 116*one/100
+    def root(t):
+        return 1/(2*pi-t)+fun(t,0)/sin(t)-2/pi
+    assert root(l).a>0 and root(h).b<0
+    t = Box(l.a,h.b)
+    s,c,k = sin(t),fun(t,0),2*pi-t
+    N = pi*pi-(pi-t)*(pi-t)-s*s-2*(pi-t)*s*c
+    M = pi/2*t*s-s+t*c
+    r = M/N
+    det = pi/2*s*k*(t*t-s*s)*(1/(s*s)-1/(k*k))/(16*pi*pi*pi*pi*r)
+    assert r.a>3*S//10 and r.b<2*S//5 and det.a>S//200
+    print("unequal constants passed")
+
+
 if __name__ == '__main__':
     assert __debug__
     check(exterior,pi)
     check(three,3*pi/4,one)
     check(equations,pi,one/4,7*one)
     check(negative,pi,one/2,7*one)
+    unequal_constants()
+    check(triple,pi,one)
+
