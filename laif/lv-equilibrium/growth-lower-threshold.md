@@ -118,7 +118,7 @@ For given K take ℓ(r) = α*(K,0)-βr, β the smallest slope with ℓ ≤ α*(K
 Last two rows rounded up. In these computations about 12 to 26 percent of the interval (K_c,K_1) is gained. The step of the scan is 0.02 with four bisections, so the error is about 0.002, with more from the grids in s and ρ, on which feasible points can be missed.
 
 ## 7. Scope
-- Not covered: K = K_c and K_c < K ≤ K_2(γ) for γ above the γ_0 of [S]. For γ ≤ γ_0 the full range K ≥ K_c is proved in [S]; γ_0 is not computed there.
+- Not covered: K = K_c and K_c < K ≤ K_2(γ) for γ > 1/60. For γ ≤ 1/60 the full range K ≥ K_c is proved in [growth-explicit-range.md](growth-explicit-range.md).
 - K_2 < K_1 comes from a compactness argument in Theorem 2; no explicit gain is proved, the table is numerical.
 - T is not explicit.
 - Quoted: [C, Lemmas 2 to 4], [T, Lemma 3 and proof of Proposition 2], [P, (4), (7), Sections 2, 3, 5, Theorem 2], [S, (2)] (elementary).
