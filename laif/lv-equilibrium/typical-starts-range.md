@@ -3,7 +3,7 @@
 [E] = typical-starts-energy.md, [F] = typical-starts-full.md, [N] = typical-starts-negative.md, [P] = typical-starts-exponential.md, [CG] = convergence-general.md, [LS] = law-stability-general.md, [UG] = uniqueness-general.md. Notation of [F, Section 0], q = 1+γ,
 star quantities at ν: v_*, α_*, β_* = K²α_*, z_*, k_* = β_*/z_*, a_* = 1-qk_*. σ always denotes |y|/√S, y = x-x*.
 
-Theorem A gives convergence from starts that do not depend on G under an explicit condition (S), which is implied by the condition (H⁺) of [F]. Theorem B is a criterion for convergence in the whole range K < √2/(1+γ). Theorem C is about the one-species limit equations only: they have no fluctuating stationary state and no fluctuating state that depends on ratios of times.
+Theorem A gives convergence from starts that do not depend on G under an explicit condition (S), which is implied by the condition (H⁺) of [F]. Theorem B is a criterion for convergence in the whole range K < √2/(1+γ). Theorem C is about the one-species limit equations only: within the class of states defined in Section 4 (one clock, continuous correlations, finite nonnegative response, no species with a positive average growth rate for ever) every state is constant in time.
 
 ## 1. Condition (S)
 
@@ -87,7 +87,7 @@ So a typical trajectory that does not converge spends an unbounded time at dista
 
 This section is about the one-species limit equations. That the finite system follows these equations on time scales that grow after S → ∞ is not proved here, so Theorem C says nothing about the finite system.
 
-**Definition.** Let γ ∈ [0,1), 0 < K < √2/(1+γ), ν ≠ δ_0 a law on [0,R_0], ρ ~ ν. An *ageing state* consists of processes ξ_t ≥ 0, ω_t (t > 0), with E ξ_t², E ω_t² bounded, and a finite
+**Definition.** Let γ ∈ [0,1), 0 < K < √2/(1+γ), ν ≠ δ_0 a law on [0,R_0], ρ ~ ν. An *ageing state* consists of jointly measurable processes ξ_t ≥ 0, ω_t (t > 0), with E ξ_t², E ω_t² bounded, and a finite
 measure r ≥ 0 on [0,∞), such that with Ξ(t) = ∫_0^tξ, W(t) = ∫_0^tω:
  (i) W(t) ≥ 0 and ξ_tW(t) = 0, for a.e. t (so ξ_tω_t = 0 for a.e. t, because W' = 0 a.e. on {W = 0});
  (ii) ξ_t-ω_t = ρ+Kζ_t+γK²∫r(dℓ)ξ_{te^{-ℓ}}; ζ is a centred Gaussian process independent of ρ with E ζ_tζ_s = E ξ_tξ_s;
@@ -96,12 +96,12 @@ measure r ≥ 0 on [0,∞), such that with Ξ(t) = ∫_0^tξ, W(t) = ∫_0^tω:
 Meaning: -ω is the averaged growth rate, W = -log x on the scale t, r ≥ 0 because for γ ≥ 0 equation (10) of [N] has a nonnegative kernel. Drift on a
 logarithmic time scale, with species that become rare and return for ever, is allowed. A *stationary state* is the same for t ∈ R with te^{-ℓ} replaced by t-ℓ, C a function of t-s, and (i) replaced by
 
- (i') E ξ_tω_t = 0, and ω̄ := lim_T T^{-1}∫_0^Tω_s ds ≥ 0 almost surely.
+ (i') E ξ_tω_t = 0, and ω̄ ≥ 0 almost surely, where ω̄ is the limit in L² of T^{-1}∫_0^Tω_s ds.
 
-Here -ω_t is the growth rate at time t. The limit exists in L² by the mean ergodic theorem, as ξ and ζ have a stationary continuous covariance. (i') says that no species grows on average for ever; ω_t itself may change sign, also chaotically.
-Both definitions are satisfied by the law of x*: ξ = (ρ+Kζ)_+/z_*, ω = (ρ+Kζ)_-, r = (α_*/z_*)δ_0, with ζ constant in time. They are restrictive in these points: one clock, t or log t; C is continuous at 0, so in the ageing case there are no fluctuations on the scale of t itself on top of the drift; r is a finite measure, so there is no lasting response to times of smaller order; γ ≥ 0.
+Here -ω_t is the growth rate at time t. The limit exists: ξ and ζ have covariances that are continuous and depend on t-s only, so their time means converge in L² to some ξ̄, ζ̄ by the mean ergodic theorem. The time mean of ξ_{·-ℓ} has the same limit ξ̄ for each ℓ, and by dominated convergence in ℓ (r is finite) ω̄ = (1-γK²r([0,∞)))ξ̄-ρ-Kζ̄. (i') says that no species grows on average for ever; ω_t itself may change sign, also chaotically.
+Both definitions are satisfied by the law of x*: ξ = (ρ+Kζ)_+/z_*, ω = (ρ+Kζ)_-, r = (α_*/z_*)δ_0, with ζ constant in time. They are restrictive in these points: one clock, t or log t; C is continuous at 0, so in the ageing case there are no additional fluctuations on time scales shorter than order t; in the stationary case (i') is an assumption for species with ξ = 0: a state seen only on a time window in which rare species are still growing back need not satisfy it; r is a finite measure, so there is no lasting response to times of smaller order; γ ≥ 0.
 
-**Theorem C (limit equations).** Let γ ∈ [0,1), 0 < K < √2/(1+γ). In an ageing or stationary state in the sense of the definition ξ_t = ξ does not depend on t, ξ = (ρ+Kζ)_+/z with ζ ~ N(0,E ξ²) independent of ρ, and the law of (ρ,ξ) is the star law at ν, i.e. that of
+**Theorem C (limit equations).** Let γ ∈ [0,1), 0 < K < √2/(1+γ). In an ageing or stationary state in the sense of the definition ξ_t = ξ does not depend on t (up to a modification), ξ = (ρ+Kζ)_+/z with ζ ~ N(0,E ξ²) independent of ρ, and the law of (ρ,ξ) is the star law at ν, i.e. that of
 x* in the limit.
 *Proof.* Put X = K²r([0,∞)). By (ii), (iii), for all t, s with h = log(t/s) (h = t-s in the stationary case)
  -E ξ_tω_s = R-C(h)+K²∫r(dℓ)C(h-ℓ)+γK²∫r(dℓ)C(h+ℓ), (4)
@@ -117,11 +117,11 @@ So F is concentrated at 0, C is constant, E(ξ_t-ξ_s)² = 0, and μ = 0. Then �
 ξ = (ρ+Kζ)_+/z. In the stationary case ω = ω̄ ≥ 0, and E ξω = 0 gives ξω = 0, with the same conclusion. With s² = E ξ², u = 1/(Ks), (iii) gives X s² = K E ξζ = K²s²P_ν(u)/z, so z²-z+γK²P_ν(u) = 0, and E ξ² = s² gives
 z² = K²F_ν(u). So K(F_ν(u)+γP_ν(u)) = √F_ν(u), that is κ_ν(u) = K, and u = u_*(ν) by [UG, Lemma 5]. ∎
 
-Remark. K < √2/(1+γ) enters only in the last line (existence of u_*).
+Remark. The proof does not use K < √2/(1+γ). As κ_ν(u) < κ_ν(0) = √2/(1+γ) for u > 0, it also shows that no ageing or stationary state in the sense of the definition exists for K ≥ √2/(1+γ).
 
 ## 5. Scope
 
 - Theorem A: γ ∈ (-1,1), under (S). For r = 1 the range of K given by (S) is evaluated in floating point only. Theorem B: the whole range, with a hypothesis on the trajectory. For γ > 0 convergence in the whole range without a hypothesis is not proved.
-- Theorem C: limit equations only, in the sense of the definition in Section 4.
+- Theorem C: limit equations only, in the sense of the definition in Section 4. It is not proved that solutions approach such a state.
 - Constants are not explicit.
 - Quoted: [F, (0), (7), (8), Lemma 4, proofs of Theorems A⁺ and 1]; [E, Theorems 2 and 3]; [N, (10)]; [UG, Lemma 5].
