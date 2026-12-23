@@ -10,7 +10,7 @@ same firing pattern phase by phase for all round lengths. The known construction
 | Neurons, for n threshold gates, m edges, in-degree at most Δ, integer weights of β bits | Õ(T⁸ · poly(Δ) · n) | O(T³ + T² n + T log(Δβ) + (m + n)(β + log Δ)) | Proof.paper |
 | Seconds per simulated round | Õ(T¹⁰ log Δ) | O(T⁴ + T² log(Δβ)) | Proof.paper |
 
-With edge latencies up to L in addition, O(T(T + L)² + T(T + L)n + (T + L) log(Δβ) + (m + n)(β + log Δ)) neurons and O(T(T + L)³ + (T + L)² log(Δβ)) seconds are enough ([BOTH_DELAYS.md](BOTH_DELAYS.md)). To our knowledge the bounds are new. The bound of [1] does not name β. Every threshold gate of in-degree Δ has equivalent integer weights of O(Δ log Δ) bits (classical), so β = O(Δ log Δ) can be assumed in the comparison.
+With edge latencies up to L in addition, O(T(T + L)² + T(T + L)n + (T + L) log(Δβ) + (m + n)(β + log Δ)) neurons and O(T(T + L)³ + (T + L)² log(Δβ)) seconds are enough ([BOTH_DELAYS.md](BOTH_DELAYS.md)). If k outputs take turns and share a pool of neurons, 1 ≤ k ≤ n, the term T(T + L)n becomes T²(T + L)²n/k for phases that are longer by a factor of O(k(1 + log k / log(T + L))); for bounded Δ, β and k = n this gives O(n + T²(T + L)²) neurons ([SHARED_POOL.md](SHARED_POOL.md)). To our knowledge the bounds are new. The bound of [1] does not name β. Every threshold gate of in-degree Δ has equivalent integer weights of O(Δ log Δ) bits (classical), so β = O(Δ log Δ) can be assumed in the comparison.
 
 ## Model
 
