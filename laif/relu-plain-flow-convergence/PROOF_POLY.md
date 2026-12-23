@@ -469,18 +469,24 @@ The additional output error is at most $C(\sqrt k J_0+M+N)=o(k^{-100})$. Since $
 
 ## ReLU rows in opposite pairs
 
-**Corollary.** Let $x_+=\max(x,0)$, $V=\sum_{j\le k}e_j$ and let $b_*\in\mathbb R^d$ be arbitrary. Consider the student $b^TX+\sum_{i=1}^{2m}|z_i|(z_i^TX)_+$, the teacher $b_*^TX+\sum_{j=1}^k(e_j^TX)_+$, and Euclidean gradient flow of half the mean squared error in $b$ and all the rows jointly. Start with $b(0)=b_*+V/2$, with independent rows $z_1,\ldots,z_m$ of law $N(0,S_0I_d/(2md))$, and with $z_{m+i}=-z_i$. Under the hypotheses of the theorem on $k,m,d,S_0$ its conclusions hold for this flow, with the loss sublevel divided by four and the time multiplied by four.
+**Corollary.** Let $e_1,\ldots,e_k$ be orthonormal as in the theorem, $x_+=\max(x,0)$, $V=\sum_{j\le k}e_j$ and let $b_*\in\mathbb R^d$ be arbitrary. Consider the student $b^TX+\sum_{i=1}^{2m}|z_i|(z_i^TX)_+$, the teacher $b_*^TX+\sum_{j=1}^k(e_j^TX)_+$, and Euclidean gradient flow of half the mean squared error in $b$ and all the rows jointly. Start with $b(0)=b_*+V/2$, with independent rows $z_1,\ldots,z_m$ of law $N(0,S_0I_d/(2md))$, and with $z_{m+i}=-z_i$. Under the hypotheses of the theorem on $k,m,d,S_0$ its conclusions hold for this flow, with the loss sublevel divided by four and the time multiplied by four. Here $m\ge d^P$ is the number of independent draws, and the student has $2m$ rows.
 
-Proof. The loss is unchanged when the rows $z_i$ and $z_{m+i}$ are exchanged. For rows in opposite pairs, $x_+=(|x|+x)/2$ gives the residual
+Proof. We first check that the joint gradient is locally Lipschitz, including at zero rows. The derivative of $|u|(u^Tx)_+$ in $u$ is $J_u(x)=(u^Tx)_+u/|u|+|u|1_{u^Tx>0}x$ for almost every $x$, with $J_0=0$, since the function is at most $|u|^2|x|$. On bounded parameter sets the residual and its difference quotients are at most $C|x|$, so the gradient in a row is the mean of the residual times $J_u(X)$ by dominated convergence. For $|u|\ge|v|>0$ with angle $\theta$ between $u$ and $v$ we have $|v|\,|u/|u|-v/|v||\le|u-v|$ and hence
+$$
+ |J_u(x)-J_v(x)|\le|x|\,(3|u-v|+|v|\,1_{(u^Tx)(v^Tx)<0})
+$$
+almost surely. The signs disagree with probability $\theta/\pi$ independently of $|X|$, and $|v|\theta/\pi\le|v|\,|u/|u|-v/|v||/2\le|u-v|/2$. For $v=0$ use $|J_u(x)|\le2|u||x|$. Thus the gradient is locally Lipschitz and the flow is unique. It exists for all times, since the integrated squared speed is at most the initial loss.
+
+For rows in opposite pairs, $x_+=(|x|+x)/2$ gives the residual
 $$
  (b-b_*-V/2)^TX+\tfrac12 G_1,\qquad
  G_1=\sum_{i\le m}|y_i|\,|y_i^TX|-\sum_{j\le k}|e_j^TX|,\qquad y_i=\sqrt2\,z_i .
 $$
-At $b=b_*+V/2$ the residual is the even function $G_1/2$. The gradient in $b$ is the mean of the residual times $X$ and vanishes. Write $\sigma$ for the sign function. The gradient in the row $z$ is the mean of $\tfrac12G_1$ times
+At $b=b_*+V/2$ the residual is the even function $G_1/2$. The gradient in $b$ is the mean of the residual times $X$ and vanishes. Write $\sigma$ for the sign function. The gradient in a single row $z$, with its partner held fixed, is the mean of $\tfrac12G_1$ times
 $$
  (z^TX)_+\,z/|z|+|z|\,1_{z^TX>0}X ,
 $$
-and only the even part $\tfrac12(|z^TX|\,z/|z|+|z|\sigma(z^TX)X)$ of the second factor contributes. This part is odd in $z$, so opposite rows have opposite velocities. By uniqueness of the flow the pairs and the value of $b$ persist. With $L$ the loss of the theorem for the rows $y_1,\ldots,y_m$, the gradient in $z_i$ is
+and only the even part $\tfrac12(|z^TX|\,z/|z|+|z|\sigma(z^TX)X)$ of the second factor contributes. This part is odd in $z$, so opposite rows have opposite velocities. The gradient field is therefore tangent to the affine space of paired rows with $b=b_*+V/2$, and by uniqueness the flow stays in it. A row that is nonzero initially stays nonzero, again by uniqueness. With $L$ the loss of the theorem for the rows $y_1,\ldots,y_m$, the gradient in $z_i$ is
 $$
  \tfrac14\,\mathbb E\,G_1(|z_i^TX|\,z_i/|z_i|+|z_i|\sigma(z_i^TX)X)=\nabla_{y_i}L/(4\sqrt2).
 $$

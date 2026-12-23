@@ -4,7 +4,9 @@ Written 23 Dec 2026.
 
 A two-layer student is trained on a teacher with k orthonormal neurons in R^d, with Gaussian inputs and the population squared loss. For a student with absolute-value units and random Gaussian initial rows, unmodified gradient flow converges to an exact fit with high probability once the width is at least d^(O(1)) · exp(k^(O(1))). For every fixed k, and more generally for k up to a small power of log d, this width is polynomial in d. In the limit of infinite width the flow converges for all k ≤ d. The same holds for ReLU students with a learned linear term that starts at the best linear fit of the teacher.
 
-For growing k, a width polynomial in d is enough whenever k log(2k) ≤ (log d)³. This is proved for absolute-value students, and for ReLU students whose initial rows come in opposite pairs.
+For growing k, a width polynomial in d is enough whenever k log(2k) ≤ (log d)³, with probability 1 − o(1) as d grows. This is proved for absolute-value students, and for ReLU students only if their initial rows come in opposite pairs.
+
+All results are for the population loss. Training on finitely many samples is not covered.
 
 | Convergence to zero loss, k orthonormal teacher neurons, square loss | Start | Training | Width | Range of k |
 |---|---|---|---|---|
@@ -57,7 +59,7 @@ New here, to our knowledge, are convergence from a random start for every fixed 
 - For ReLU students, Theorem III assumes opposite initial pairs. Independent ReLU rows are covered by Theorem II.
 - Theorem III is asymptotic in d, and its constants P and C are not explicit.
 - The training is continuous-time gradient flow on the population loss. The result in [1] covers finite samples.
-- The teacher rows are orthonormal with equal weights.
+- The teacher rows are orthonormal with equal weights. For positive combinations of arbitrary ReLU units there is a different learning algorithm, not gradient training of a network, with polynomially many samples and polynomial time [6].
 - For ReLU students the linear term has to start at the best linear fit. Other starting values are not covered.
 - For k = d, truncated gradient descent reaches a small loss at polynomial width [2], which is smaller than the width here.
 - The proofs are written out in full and are not formalized in Lean.
@@ -69,3 +71,4 @@ New here, to our knowledge, are convergence from a random start for every fixed 
 3. M. Zhou, R. Ge, C. Jin. A Local Convergence Theory for Mildly Over-Parameterized Two-Layer Neural Network. COLT 2021, PMLR 134. arXiv:2102.02410.
 4. Z. Zhu, F. Liu, V. Cevher. How Gradient Descent Balances Features: A Dynamical Analysis For Two-Layer Neural Networks. ICLR 2025.
 5. W. Xu, S. S. Du. Over-Parameterization Exponentially Slows Down Gradient Descent for Learning a Single Neuron. COLT 2023. arXiv:2302.10034.
+6. I. Diakonikolas, J. Diakonikolas, P. Wang, N. Zarifis. Learning Positive Linear Combinations of ReLUs in Fully Polynomial Time. arXiv:2610.32940, 2026.
