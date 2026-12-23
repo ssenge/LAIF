@@ -67,7 +67,7 @@ It was shown in [6] that one additional neuron turns a non-global minimum into a
 **Theorem G (three teacher neurons).** Let the teacher have three unit neurons in a plane of R^d, d ≥ 2, at angles −a, 0, a with 0 < a < 2π/3.
 
 - For width m = 3 there is a strict local minimum with positive loss and a positive definite Hessian. Two rows have the same length s and lie at angles ±b, the third has length r < 1 and lies opposite to the middle teacher neuron.
-- For every width m ≥ 3 there is a local minimum with the same positive loss. It is obtained by dividing the third row into m − 2 parallel rows with positive lengths of sum r.
+- For every width m ≥ 3 there is a local minimum with the same positive loss. It is obtained by dividing the third row into m − 2 parallel rows with positive lengths of sum r. Only this row can be divided: dividing one of the other two gives a saddle, since q > 0 there.
 - Both statements remain true, for all widths at once, when the three teacher neurons are changed slightly, in length and in direction in R^d.
 - For every k ≥ 3 and every open cone there are teachers with k distinct neurons in the cone that have a local minimum with positive loss at every width m ≥ k. For k > 3 the additional neurons are short.
 
