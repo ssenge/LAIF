@@ -11,7 +11,7 @@ where p is the probability of a connection. Above β\*, up to any constant multi
 | Plasticity | Previous best bound [1] | Here |
 |---|---|---|
 | (1 + δ)β\* ≤ β ≤ Bβ\* | support at most k/(1 − e^{−(β/β_0)²}) for β ≥ β_0, so k + o(k) if β/β_0 → ∞ | support at most k(1 + (k/n)^c), and A_t is one fixed set from some t ≤ ln n on (Theorem 1) |
-| β ≤ (1 − δ)β\* | upper bounds only | almost all neurons that fire in one of the first T steps fire for the first time, so the support has at least (1 − o(1))Tk = ω(k) elements (Theorem 2) |
+| β ≤ (1 − δ)β\* | upper bounds only | almost all neurons that fire in one of the first T steps fire for the first time, so the support has at least (1 − o(1))Tk = ω(k) elements, where T is a power of n/k if pk is large enough (Theorem 2) |
 
 Here δ > 0 and B are constants. The proof in [1] uses β_0 = ((√2 − 1)√(2 ln(n/k)) + √2)/(√(pk) + √(2 ln(n/k))), which is (1 + o(1))β\*/√(1 − p) for pk ≫ ln n. (The statement of the theorem in [1] has ln n in place of 2 ln(n/k).) So the threshold in the proof in [1] has the right order, and for small p also the right constant. In [2] it is stated that the process converges exponentially fast for high enough plasticity, in the sense that no new neurons fire after some time. To our knowledge the lower bound and the sharp threshold are new.
 
@@ -23,7 +23,9 @@ This is the model of [1] for one stimulus and one area. There are k stimulus neu
 
 **Theorem 1.** *Let δ > 0 and B > 1 be constants and (1 + δ)β\* ≤ β ≤ Bβ\*. There is a constant c > 0, which depends on c_0, δ and B, such that whp there is a set A of k neurons with A_t = A for all t ≥ ln n, and the support has at most k(1 + (k/n)^c) elements.*
 
-**Theorem 2.** *Let 0 < δ ≤ 1 be a constant and 0 ≤ β ≤ (1 − δ)β\*. There is a constant c > 0 such that whp the support after T steps has at least (1 − (k/n)^c)Tk elements for T = ⌊min((n/k)^c, (pk)^{1/5})⌋.*
+**Theorem 2.** *Let 0 < δ ≤ 1 and 0 < α < (√2 − 1)²δ²/2 be constants and 0 ≤ β ≤ (1 − δ)β\*. Then whp the support after T steps has at least (1 − o(1))Tk elements for T = ⌊min((n/k)^{(√2−1)²δ²/2 − α}, (pk)^{1/5})⌋.*
+
+If pk ≥ √(n/k), the first number is the smaller one. So then the support has at least k(n/k)^{(√2−1)²(1−β/β\*)²/2 − o(1)} elements for every constant value of β/β\* < 1.
 
 In Theorem 2 T goes to infinity, so the support is ω(k). The case β = 0 without plasticity is included.
 
@@ -69,29 +71,46 @@ for large n, since d_t/k ≤ r^{−c/2} and (ln n)²/√(pk) → 0. By induction
 
 ## Proof of Theorem 2
 
-Let g = √2 − 1 − b ≥ (√2 − 1)δ > 0 and ε = (√2 − 1)δ/12, so ε ≤ g/12. Let F_t = A_1 ∪ ... ∪ A_t, and let O_t = A_t ∩ F_{t−1} be the set of neurons of A_t that fired before (O_1 = ∅). Let Z_t be the set of neurons that fired at least twice in the first t steps, so O_t ⊂ Z_t. Let c be a small constant, η = r^{−4c}, and T as in the theorem. We show by induction that whp |Z_t| ≤ ηk for all t ≤ T. Then the support after T steps has at least Σ_t(k − |O_t|) ≥ (1 − η)Tk elements.
+Let g = √2 − 1 − b, so g ≥ (√2 − 1)δ. Let T = ⌊min(r^{g²/2−α}, (pk)^{1/5})⌋, which is at least the number in the theorem. We prove a bound for every t ≤ T, so it holds for the number in the theorem too. Note that g²/2 < 0.09. Let ε be a small constant that depends on α and δ. Below C_0 is a constant that does not depend on ε. All estimates are uniform in b.
 
-Whp at most kr^{−ε} neurons have x_j > 1 + ε, and at least n r^{−(1−ε)²/2−o(1)} neurons have x_j ≥ (1 − ε)/√2. Let these statements and Lemma 1 with this ε hold. (The probabilities below are computed without a condition on Lemma 1, and the small probability that the lemma fails is added.)
+Let F_t = A_1 ∪ ... ∪ A_t, and let O_t = A_t ∩ F_{t−1} be the set of neurons of A_t that fired before (O_1 = ∅). Let Z_t be the set of neurons that fired at least twice in the first t steps, so O_t ⊂ Z_t. Let ζ = r^{−g²/2}. We show by induction that whp |Z_t| ≤ ζk for all t ≤ T. Then the support after any number t ≤ T of steps has at least Σ_{q≤t}(k − |O_q|) ≥ (1 − ζ)tk elements.
 
-**The new input.** Let t < T and |Z_t| ≤ ηk. We look at the edges out of a neuron only after it has fired for the first time. The edges out of the neurons of A_t \ O_t are independent of A_1, ..., A_t and of all X_j. So the numbers Y_j of edges from A_t \ O_t to j are independent binomial variables with parameters k − |O_t| and p, and independent of the past. Let y_j = (Y_j − p(k − |O_t|))/(λs).
+Whp all |x_j| are at most a constant C, because r ≥ n^{c_0}, and at least n r^{−(1−ε)²/2−o(1)} neurons have x_j ≥ (1 − ε)/√2, and for every x ≥ 0 in a finite grid at most n r^{−x²+C_0ε} neurons have x_j ∈ [x, x + ε]. Let these statements and Lemma 1 with this ε hold. (The probabilities below are computed without a condition on Lemma 1, and the small probability that the lemma fails is added.)
 
-**Many new neurons have a large input.** Consider the neurons j ∉ F_t with x_j ≥ (1 − ε)/√2 and y_j ≥ (1 − ε)/√2 that are not exceptional for O_t. Before the condition on y_j there are at least n r^{−(1−ε)²/2−o(1)} − Tk ≥ n r^{−(1−ε)²/2−o(1)} of them, since T ≤ r^c. Each fulfils the condition on y_j with probability r^{−(1−ε)²/2+o(1)}, independently. So whp (with failure probability at most e^{−k}) there are at least k r^{1−(1−ε)²−o(1)} ≥ 2k of them, and less than k are exceptional. Their weights are still 1. So at least k neurons have an input of at least
+**The new input.** Let t < T and |Z_t| ≤ ζk. We look at the edges out of a neuron only after it has fired for the first time. The edges out of the neurons of A_t \ O_t are independent of A_1, ..., A_t and of all X_j. So, given the past, the numbers Y_j of edges from A_t \ O_t to j are independent binomial variables with parameters k − |O_t| and p. Let y_j = (Y_j − p(k − |O_t|))/(λs).
 
- X_j + Y_j + p|O_t| − ελs ≥ 2pk + (√2(1 − ε) − ε)λs ≥ 2pk + (√2 − 3ε)λs,
+**Many new neurons have a large input.** Consider the neurons j ∉ F_t with x_j ≥ (1 − ε)/√2 and y_j ≥ (1 − ε)/√2 that are not exceptional for O_t. Before the condition on y_j there are at least n r^{−(1−ε)²/2−o(1)} − Tk ≥ n r^{−(1−ε)²/2−o(1)} of them, since n r^{−1/2} = kr^{1/2} and T ≤ r^{0.09}. Each fulfils the condition on y_j with probability r^{−(1−ε)²/2+o(1)}, independently. So with a failure probability of at most e^{−k}, which is o(1) also after summing over all T steps, there are at least k r^{1−(1−ε)²−o(1)} ≥ 2k of them, and less than k are exceptional. Their weights are still 1. So at least k neurons have an input of at least
+
+ X_j + Y_j + p|O_t| − ελs ≥ 2pk + (√2(1 − ε) − ε)λs ≥ 2pk + (√2 − 3ε)λs, (4)
 
 and all neurons of A_{t+1} have at least this input.
 
-**Few old neurons have a large input.** Let j ∈ F_t \ Z_t. This neuron fired exactly once, so the weights of its edges are 1 or 1 + β. If x_j ≤ 1 + ε and j is not exceptional for O_t, then its input in step t + 1 is at most
+**Which old neurons fire again.** Let j ∈ F_t \ Z_t. This neuron fired exactly once, so the weights of its edges are 1 or 1 + β. If j is not exceptional for O_t, then its input in step t + 1 is at most
 
- (1 + β)X_j + Y_j + (1 + β)(p|O_t| + ελs) ≤ 2pk + (1 + ε + b + y_j + ε + ε)λs for large n,
+ (1 + β)X_j + Y_j + (1 + β)(p|O_t| + ελs) ≤ 2pk + (x_j + b + y_j + 2ε)λs for large n,
 
-because βX_j = bλs + o(λs) and βp|O_t| ≤ ηbλs. If j ∈ A_{t+1}, then this is at least 2pk + (√2 − 3ε)λs, so y_j ≥ √2 − 1 − b − 6ε ≥ g/2. This has probability r^{−g²/4+o(1)} for each j ∈ F_t, and |F_t| ≤ Tk. So the expected number of such j is at most Tk r^{−g²/5}.
+because βX_j = bλs + o(λs) and βp|O_t| ≤ ζbλs. If j ∈ A_{t+1}, then (4) gives
 
-**Sum.** So Z_{t+1} \ Z_t consists of neurons with x_j > 1 + ε, of neurons with y_j ≥ g/2 in this step, and of exceptional ones. By Markov's inequality the numbers of the second kind add up to at most T²k r^{c−g²/5} for all steps t < T whp. By Lemma 1 the numbers of the third kind add up to at most T·Cηk(η + ln n/√(pk)). Hence
+ y_j ≥ √2 − b − x_j − C_0ε. (5)
 
- |Z_{t+1}| ≤ kr^{−ε} + k r^{3c−g²/5} + ηk · CT(η + ln n/√(pk)).
+Given the past this has probability at most r^{−h(x_j)²+C_0ε}, where h(x) = max(1 + g − x, 0) and 1 + g = √2 − b. We count these j.
 
-If c is small enough, the first two terms are at most ηk/4 each. In the third term Tη ≤ r^{−3c} → 0 and T ln n/√(pk) ≤ (pk)^{−3/10} ln n → 0, since pk ≥ (ln n)^5. So |Z_{t+1}| ≤ ηk. ∎
+- *Neurons of A_1.* We use the bound above for the number of j with x_j ∈ [x, x + ε], and |A_1| = k. For x ≤ 1 we have h(x) ≥ g, and for x ≥ 1 we have x² + h(x)² ≥ 1 + g², since the derivative of the left side is positive for x ≥ 1 (because g < 1). So the expected number of j ∈ A_1 with (5) is at most k r^{−g²+C_0ε}.
+- *Neurons that fired for the first time in step q + 1, where 1 ≤ q < t.* All their weights were 1 then. If such a neuron was not exceptional for O_q, its input was at most 2pk + (x_j + y'_j + ε)λs, where y'_j belongs to the edges from A_q \ O_q. By (4) for step q this gives y'_j ≥ √2 − x_j − C_0ε. The numbers y'_j are independent of the x_j, and the new numbers y_j are independent of both. So for each q the expected number of these j with (5) is at most n r^{−m+C_0ε}, where m is the minimum over x of x² + max(√2 − x, 0)² + h(x)². For x ≤ 1 + g this is at least the minimum without the maxima, which is
+
+ 2 + (1 + g)² − (√2 + 1 + g)²/3 = 1 + φ(g),
+
+ and for larger x the function increases. We have φ(g) − 3g²/2 = (√2 − 1)²/3 + (4 − 2√2)g/3 − 5g²/6 > 0 for 0 ≤ g ≤ √2 − 1. So the expected number is at most k r^{−3g²/2+C_0ε} for each q.
+
+**Sum.** Z_{t+1} consists of neurons that fulfilled (5) in one of the steps up to t + 1, and of neurons that were exceptional for one of the sets O_1, ..., O_t. We count the neurons of the first kind in step q + 1 only if |Z_q| ≤ ζk. By Markov's inequality these numbers, for all steps up to T together, add up whp to at most
+
+ k r^{(C_0+1)ε}(T r^{−g²} + T² r^{−3g²/2}) ≤ k r^{(C_0+1)ε}(r^{−g²/2−α} + r^{−g²/2−2α}) ≤ ζk/2,
+
+if (C_0 + 1)ε ≤ α/2. By Lemma 1 there are at most
+
+ T · Cζk(ζ + ln n/√(pk)) = ζk · C(Tζ + T ln n/√(pk))
+
+of the second kind. Here Tζ ≤ r^{−α} → 0, and T ln n/√(pk) ≤ (pk)^{−3/10} ln n → 0, since pk ≥ (ln n)^5. So |Z_{t+1}| ≤ ζk. ∎
 
 ## Simulations
 
@@ -102,7 +121,7 @@ If c is small enough, the first two terms are at most ηk/4 each. In the third t
 | n = 20,000 | 10.77 | 1.86 | 1.43 | 1.22 | 1.13 | 1.08 | 1.01 | 1.00 |
 | n = 200,000 | 13.20 | 1.59 | 1.28 | 1.13 | 1.07 | 1.02 | 1.01 | 1.00 |
 
-For β > 0 the support did not grow after step 5 in these runs, also below β\*. This does not contradict Theorem 2, which is a statement about very large n/k: the part of A_1 that fires again is only small if (n/k)^{((√2−1)δ)²} is large, and for δ = 1/2 the exponent is about 0.04. Also λs/(pk) is not small here (0.65 and 0.78), while the proof uses that it goes to 0. And pk = 20 is far below (ln n)^5. In these runs the support changes gradually with β.
+For β > 0 the support did not grow after step 5 in these runs, also below β\*. This does not contradict Theorem 2, which is a statement about very large n/k: the part of A_1 that fires again in step 2 is only small if (n/k)^{(√2−1)²δ²} is large, and for δ = 1/2 the exponent is about 0.04. Also λs/(pk) is not small here (0.65 and 0.78), while the proof uses that it goes to 0. And pk = 20 is far below (ln n)^5. In these runs the support changes gradually with β.
 
 Run: `python sim/support.py`
 
@@ -111,7 +130,7 @@ Run: `python sim/support.py`
 - Both theorems are asymptotic in n, with k ≤ n^{1−c_0}. Since δ can be any positive constant, their conclusions, a support of k + o(k) and of ω(k), also hold for some δ that goes to 0 slowly enough. In this sense the window around β\* has a width of o(β\*).
 - Theorem 1 is stated up to a constant multiple of β\*. For β/β\* → ∞ the bound in [1] gives a support of k + o(k).
 - One stimulus fires in every step into one area. All weights start at 1 and grow without a bound, as in [1].
-- Theorem 2 covers a number of steps that goes to infinity with n. It does not say how large the support is in the end for β < β\*.
+- Theorem 2 covers a number of steps that goes to infinity with n and gives a lower bound for the support. It does not say how large the support is in the end for β < β\*.
 
 ## References
 
