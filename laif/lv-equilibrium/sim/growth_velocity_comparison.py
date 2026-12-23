@@ -1,6 +1,6 @@
 """Rigorous upper bounds for the inequalities (N1), (N2) of growth-velocity-comparison.md, gamma <= 1/8. Constants, the tables of
 J(w) = (1+w^2) arctan w - w and j(t) = t - sin t cos t, and the exponentials are computed in ball arithmetic (python-flint) and
-rounded outward. What remains (+, *, /, sqrt in double precision, relative error <= 2^-53 each) is covered by the factors UP, LO."""
+rounded outward. What remains (+, -, *, /, cubes and sqrt in double precision, relative error below 1e-15 each) is covered by the factors UP, LO."""
 import numpy as np
 from math import nextafter,inf
 from flint import arb,ctx
@@ -51,10 +51,10 @@ def const():
 if __name__=="__main__":
     import sys
     print('c0 <=',const()); qs=C0*C0/(4*P1); assert qs<arb('0.0309'); q0=.005
-    m=M(q0,.7,.08,True); R=up(C0*arb(m)/(P1*arb(q0))); print('(N1) c0 M\'(q0)/(phi1 q0) <= %.4f'%R,flush=True); assert R<.98
+    m=M(q0,.7,.08,True); R=up(C0*arb(m)/(P1*arb(q0))); print('(N1) c0 M\'(q0)/(phi1 q0) <= %.4f'%(R+5e-5),flush=True); assert R<.98
     qb=.0309; k=1; w=0
     while qb>q0:
         m=M(qb,.7,round(.05+3.5*qb,4),False); assert m<dn(C0/2); F=up((C0*arb(m)-arb(m)**2)/P1); w=max(w,F/qb)
-        print('(N2) q_%d = %.5f  M <= %.5f  F/q <= %.4f'%(k,qb,m,F/qb),flush=True); assert F<qb*.99
+        print('(N2) q_%d = %.5f  M <= %.5f  F/q <= %.4f'%(k,qb,m+5e-6,F/qb+5e-5),flush=True); assert F<qb*.99
         nq=round(F*1.002+5e-6,5); assert F<nq<qb; qb=nq; k+=1
-    print('all inequalities hold, points:',k-1,' last bound below q0, largest F/q <= %.4f'%w)
+    print('all inequalities hold, points:',k-1,' last bound below q0, largest F/q <= %.4f'%(w+5e-5))

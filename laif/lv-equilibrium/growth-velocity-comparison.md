@@ -96,7 +96,7 @@ where 𝓜(q̂) is the supremum of this integral over all such functions S. 𝓜
 
 F(q) := (c_0𝓜(q)-𝓜(q)²)/φ_1, c_0 = 0.264.
  **(N1)** With q_0 = 0.005, λ = 0.7, d = 0.08, and 𝓜' defined as 𝓜 with (2/3)θ̃³ for j(θ̄) and θ̃ = hG(S/h) (no minimum with π/2) for θ̄: c_0𝓜'(q_0) ≤ 0.98 φ_1q_0.
- **(N2)** There are 0.0309 = q_1 > q_2 > … > q_16 > q_0, λ = 0.7 and d_i, with 𝓜(q_i) < c_0/2, F(q_i) < q_{i+1} for i < 16 and F(q_16) < q_0. The points are 0.03090, 0.02627, 0.02314, 0.02071, 0.01869, 0.01694, 0.01537, 0.01394, 0.01261, 0.01137, 0.01020, 0.00910, 0.00807, 0.00711, 0.00621, 0.00538, with d_i = 0.05+3.5q_i rounded to four digits. (The largest ratio F(q_i)/q_i is at most 0.906.)
+ **(N2)** There are 0.0309 = q_1 > q_2 > … > q_16 > q_0, λ = 0.7 and d_i, with 𝓜(q_i) < c_0/2, F(q_i) < q_{i+1} for i < 16 and F(q_16) < q_0. The points are 0.03090, 0.02627, 0.02314, 0.02071, 0.01869, 0.01694, 0.01537, 0.01394, 0.01261, 0.01137, 0.01020, 0.00910, 0.00807, 0.00711, 0.00621, 0.00538, with d_i = 0.1582, 0.1419, 0.1310, 0.1225, 0.1154, 0.1093, 0.1038, 0.0988, 0.0941, 0.0898, 0.0857, 0.0819, 0.0782, 0.0749, 0.0717, 0.0688. (All decimal parameters q_i, d_i, λ, q_0, d stand for the nearest double precision numbers.) (The largest ratio F(q_i)/q_i is at most 0.906.)
 *Small q.* 𝓜 ≤ 𝓜', as j(θ) ≤ (2/3)θ³. For fixed λ, d the ratio 𝓜'(q)/q is nondecreasing: put S = √q S̃. Then S*_q/√q is nondecreasing in q, and Ψ'²/q is nondecreasing for fixed (h,S̃): b/q (b = φ_0r̄/λ) is constant, θ̃ and r̄ are nondecreasing, and θ̃³/q = hS̃²G(y)³/y² with y = √qS̃/h, where G(y)³/y² = πξ³/J(ξ), ξ = G(y).
  ξ³/J is nondecreasing: 3J-ξJ' = (3+ξ²)arctan ξ-3ξ vanishes at 0 and has the derivative 2ξ(arctan ξ-ξ/(1+ξ²)) ≥ 0. So 𝓜'(q)/q ≤ 𝓜'(q_0)/q_0 for q ≤ q_0, and (N1) gives c_0𝓜(q) < φ_1q for 0 < q ≤ q_0.
 
@@ -108,8 +108,8 @@ Both are contradictions. So there is no system as in Proposition 1, and the Theo
 *How the program bounds 𝓜.* Let 0 = h_0 < … < h_n = 14, S_i = S(h_i). As Ψ is nondecreasing in h,
  ∫_0^{14}e^{-h}Ψ dS ≤ Σ_ie^{-h_{i-1}}∫_{S_{i-1}}^{S_i}Ψ(h_i,s)ds = Σ_{i<n}∫_0^{S_i}[e^{-h_{i-1}}Ψ(h_i,s)-e^{-h_i}Ψ(h_{i+1},s)]ds+e^{-h_{n-1}}∫_0^{S_n}Ψ(h_n,s)ds.
 Replace the bracket by its positive part and S_i by S*_q(h_i). On each cell in s take the first term at the right end and the second at the left end (Ψ is nondecreasing in S). G is replaced by neighbouring values of a table that satisfy J(ξ) ≥ πy² or J(ξ) ≤ πy², j by neighbouring values of a table, and v_d by a one-sided supremum on a grid, with J(ξ) ≥ (π/2-2/ξ)ξ² for ξ > 60.
-For h > 14: S* ≤ a_q(1+h) with a_q = √(cE q)+s'q, so θ̃ ≤ hG(15a_q/14), and the remainder is ≤ a_q(g³/(3π)+b(g²+2r̄²))^{1/2}∫_{14}^∞h^{3/2}(1+h)e^{-h}dh, g = G(15a_q/14).
-The constants, both tables, the exponentials and the last integral are computed in ball arithmetic and rounded outward. The other operations are sums, products, quotients and square roots in double precision, with outward margins of relative size at least 10^{-11}. The left side of (N1) divided by φ_1q_0 is at most 0.973.
+For h > 14: S* ≤ a_q(1+h) with a_q = √(cE q)+s'q, so θ̃ ≤ hG(15a_q/14), and the remainder is ≤ a_q(g³/(3π)+b(g²+2r̄²))^{1/2}∫_{14}^∞h^{3/2}(1+h)e^{-h}dh (integrate by parts and use -(h^{3/2}e^{-h})' ≤ h^{3/2}e^{-h}), g = G(15a_q/14).
+The constants, both tables, the exponentials and the last integral are computed in ball arithmetic and rounded outward. The other operations are sums, differences, products, quotients, cubes and square roots in double precision, with outward margins of relative size at least 10^{-11}. The left side of (N1) divided by φ_1q_0 is at most 0.973.
 
 ## 7. Scope
 - K = K_c is included. T is not explicit.
