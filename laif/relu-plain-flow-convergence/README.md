@@ -53,7 +53,7 @@ For Theorem III, the teacher directions acquire their mass at different times. T
 
 **Growing k [1, Theorem 3.1].** The theorem covers |x| and a class of smooth even activations in the range of k shown in the table, with d³ ≤ m ≤ poly(d) and about d^(3+c) samples. It also describes the order in which the parts of the teacher are learned. The lower limit on k excludes every fixed k. For d large, its range of k lies inside the range k log(2k) ≤ (log d)³ of Theorem III, which has a width polynomial in d and also covers smaller k. It treats finite samples and smooth activations, which Theorem III does not. For ReLU, [1] uses rows in opposite pairs, as Theorem III does.
 
-New here, to our knowledge, is convergence of a single run of the unmodified gradient flow from a random start to an exact fit: at a width polynomial in d for every fixed k ≥ 3, and for k = 2 beyond two student neurons, at a width polynomial in d whenever k log(2k) ≤ (log d)³, and at a finite width for every k ≤ d. Learning such teachers from a random start with modified training was known in the ranges shown in the table.
+New here, to our knowledge, is convergence of a single run of the unmodified gradient flow from a random start to an exact fit: at a width polynomial in d for every fixed k ≥ 3, and for k = 2 beyond two student neurons, at a width polynomial in d whenever k log(2k) ≤ (log d)³, and at a finite width for every k ≤ d. Learning such teachers from a random start with modified training was known in the ranges shown in the table. ReLU teachers have also been learned with a specific regularization and a step size that depends on the norms [10], and by noisy gradient descent followed by gradient descent [11].
 
 ## Numerical illustration
 
@@ -87,3 +87,5 @@ New here, to our knowledge, is convergence of a single run of the unmodified gra
 7. B. Li, M. Li, D. Wu, T. Wang. Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics. arXiv:2610.42118, 2026.
 8. M. Zhou, R. Ge. How Does Gradient Descent Learn Features: A Local Analysis for Regularized Two-Layer Neural Networks. NeurIPS 2024. arXiv:2406.01766.
 9. Y. Ren, J. D. Lee. Learning Orthogonal Multi-Index Models: A Fine-Grained Information Exponent Analysis. NeurIPS 2025. arXiv:2410.09678.
+10. S. Akiyama, T. Suzuki. On Learnability via Gradient Method for Two-Layer ReLU Neural Networks in Teacher-Student Setting. ICML 2021. arXiv:2106.06251.
+11. S. Akiyama, T. Suzuki. Excess Risk of Two-Layer ReLU Neural Networks in Teacher-Student Settings and its Superiority to Kernel Methods. arXiv:2205.14818, 2022.
