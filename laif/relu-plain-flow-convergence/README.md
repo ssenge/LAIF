@@ -2,6 +2,8 @@
 
 Written 23 Dec 2026.
 
+**Paper:** [`paper/main.pdf`](paper/main.pdf), with its source in [`paper/`](paper/).
+
 A two-layer student is trained on a teacher with k orthonormal neurons in R^d, with Gaussian inputs and the population squared loss. From independent Gaussian initial rows, unmodified gradient flow converges to an exact fit at a width polynomial in d, for every number 1 ≤ k ≤ d of teacher neurons, with probability 1 − o(1) as d grows. The degree of the polynomial does not depend on k. This is proved for students with absolute-value units, and for ReLU students with a learned linear term whose initial rows come in opposite pairs. The linear term starts at the best linear fit of the teacher.
 
 For ReLU students with independent initial rows, a width polynomial in d is enough for k ≤ (log d)², and the width d^(O(1)) · exp(k^(O(1))) is enough for every k ≤ d. In the limit of infinite width the flow converges for all k ≤ d.

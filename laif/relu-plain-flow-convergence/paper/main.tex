@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array,calc,enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\newcounter{none}
+\allowdisplaybreaks
+\emergencystretch=3em
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okorange}{HTML}{D55E00}
+\definecolor{okgreen}{HTML}{009E73}
+
+\title{Gradient flow from a random start learns any number of\\ orthonormal neurons exactly at polynomial width}
+\author{Sebastian Senge\\Independent Researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A two-layer student network is trained on a teacher with $k$ orthonormal neurons in $\R^d$, $1\le k\le d$, with Gaussian inputs and the population squared loss. Training is gradient flow in all student parameters, with no regularization, no separate stages and no change of the gradient. All statements are for the population loss, and probabilities are $1-o(1)$ as $d\to\infty$.
+\begin{itemize}[nosep]
+\item From independent Gaussian rows the flow converges to an exact fit at a width polynomial in $d$. The exponent does not depend on $k$, and the result holds for every $1\le k\le d$. It covers absolute-value units, and ReLU units with a trained linear term when the initial rows come in opposite pairs.
+\item For ReLU units with independent initial rows, a width polynomial in $d$ is enough for $k\le(\log d)^2$.
+\item At infinite width the loss tends to zero for every $k\le d$ and every initial scale, with a time bound.
+\item Once the loss is below a threshold polynomial in $1/k$, it decays at least as fast as $1/t^2$.
+\end{itemize}
+The proof follows the order in which the teacher neurons are learned. One common clock and the largest initial coordinate of the rows in a teacher direction determine when that direction is learned.
+\end{abstract}
+
+\section{Introduction}
+
+A wide two-layer network that is trained by gradient descent can learn a smaller network of the same kind. Local convergence near a fit is well understood \cite{local,rate}. How a single run gets from a random start to that neighbourhood is harder to describe, since the student neurons interact during the whole run and the teacher neurons are learned at different times. For teachers with orthonormal neurons we follow the run from the start to the fit and prove that it converges.
+
+\paragraph{Model.} Let $e_1,\dots,e_k$ be orthonormal in $\R^d$, $1\le k\le d$, and let $X$ be standard Gaussian in $\R^d$. The student has rows $z_1,\dots,z_m\in\R^d$. For absolute-value units the loss is
+\begin{equation}\label{eq:loss}
+ L(Z)=\tfrac12\,\E\Bigl(\sum_{i=1}^m|z_i|\,|z_i^TX|-\sum_{j=1}^k|e_j^TX|\Bigr)^2 .
+\end{equation}
+The factor $|z_i|$ is the output weight. This is the parametrization of \cite{many,local,incremental}, up to a normalization by the width in \cite{incremental}. We train by the gradient flow $z_i'=-\nabla_{z_i}L$ and start with independent rows of law $N(0,S_0I_d/(md))$. The number $S_0$ is the expected total squared length at the start. We assume $d^{-B}\le S_0\le Bd$ for a fixed $B\ge1$, so the start can be small or large.
+
+For ReLU units, $x_+=\max(x,0)$, the student and the teacher are
+\begin{equation}\label{eq:relu}
+ b^TX+\sum_i|z_i|\,(z_i^TX)_+,\qquad b_*^TX+\sum_{j=1}^k(e_j^TX)_+ ,
+\end{equation}
+with an arbitrary $b_*\in\R^d$. The linear term $b$ is trained together with the rows and starts at the best linear fit of the teacher, $b(0)=b_*+\frac12\sum_je_j$.
+
+\paragraph{Results.} Our main theorem covers all numbers of teacher neurons. Put
+\[ \epsilon_0=2^{-584}k^{-110}. \]
+
+\begin{theorem}[polynomial width]\label{thm:main}
+For every $B\ge1$ there are constants $P,C$ depending only on $B$ such that the following holds for all integers $1\le k\le d$, all orthonormal $e_1,\dots,e_k$ and all $d^{-B}\le S_0\le Bd$. Let $m=\lceil d^P\rceil$. With probability $1-o(1)$ as $d\to\infty$, uniformly in $k$, $S_0$ and the $e_j$, the gradient flow of \eqref{eq:loss} reaches a loss of at most $\epsilon_0$ by time $d^C$, and the rows converge to an exact fit.
+
+The same holds for the ReLU model \eqref{eq:relu} if the student has $2m$ rows $z_1,\dots,z_m,-z_1,\dots,-z_m$ at the start.
+\end{theorem}
+
+\begin{theorem}[independent ReLU rows]\label{thm:indep}
+For every $B\ge1$ there are constants $P,C,A$ depending only on $B$ such that the following holds for the ReLU model \eqref{eq:relu} with independent rows of law $N(0,S_0I_d/(md))$, $d^{-B}\le S_0\le Bd$. Let $k\log(2k)\le(\log d)^3$, $m\ge d^P$ and
+\[
+ \log m\ge\sqrt{3(\pi-3)k}+A\,k^{1/4}\sqrt{\log(2k)} .
+\]
+With probability $1-o(1)$ as $d\to\infty$, uniformly over these data, the loss is at most $\epsilon_0$ by time $d^C$ and all parameters converge to an exact fit. In particular, for one $P$ the width $\lceil d^P\rceil$ is enough for every $k\le(\log d)^2$.
+\end{theorem}
+
+\begin{theorem}[infinite width, and larger finite width]\label{thm:inf}
+Let $1\le k\le d$. The statements hold for both models.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Start the flow at infinite width from the uniform distribution on the sphere of radius $\sqrt{S_0}$, for any $S_0>0$. The loss tends to zero. If $d^{-B}\le S_0\le Bd$, it is below $\epsilon\in(0,1)$ after a time of at most $C_B\log(2d)+C_B(k/\epsilon)^{C_B}$.
+\item Let $d^{-B}\le S_0\le Bd$ and $0<\xi<1$, with independent initial rows, either Gaussian as above or uniform on the sphere of radius $\sqrt{S_0/m}$. If $m\ge\xi^{-1}(2d)^{C_B}\exp(C_Bk^{C_B})$, then all parameters converge to an exact fit with probability at least $1-\xi$.
+\end{enumerate}
+\end{theorem}
+
+The last step of each proof is a local statement. From any time $t_0$ with loss at most $\epsilon_0$, at every width,
+\begin{equation}\label{eq:rate}
+ \mathcal L(t)\le\bigl(\mathcal L(t_0)^{-1/2}+c(t-t_0)\bigr)^{-2},\qquad c>0\text{ depending only on }k,
+\end{equation}
+and the parameters converge. This rate is proved in \cite{rate} for general teachers, where it is also shown that $1/t^2$ is optimal as a guarantee for $m\ge k+1$ and $d\ge2$. Appendix~\ref{app:A} contains the proof for orthonormal teachers, so this paper is self-contained.
+
+\begin{table}[t]
+\centering\small
+\caption{Convergence from the stated start to loss zero, or to the loss in the second column. The teachers have $k$ orthonormal neurons unless stated otherwise.}
+\label{tab:prior}
+\smallskip
+\begin{tabular}{@{}>{\raggedright}p{2.3cm}>{\raggedright}p{2.0cm}>{\raggedright}p{5.6cm}>{\raggedright}p{2.0cm}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+ & Loss & Start and training & Width & Range of $k$\\
+\midrule
+Previous best bound \cite{single} & $0$ & random; gradient descent, population loss, ReLU & every $m\ge2$ & $k=1$\\
+Previous best bound \cite{two} & $0$ & almost every start; gradient flow, population loss, ReLU, teacher angle at most $\pi/2$ & $m=2$ & $k=2$\\
+Previous best bound \cite{features} & any $\epsilon>0$ & random; one gradient step, a convex fit of the norms, then gradient descent with decreasing weight decay. Teacher neurons need not be orthogonal & independent of $d$, $\epsilon$ & bounded\\
+Previous best bound \cite{balance} & $0$ & small Gaussian start, assuming that each student neuron has a constant correlation with exactly one teacher neuron; gradient descent, population loss, ReLU & constant & constant\\
+Previous best bound \cite{incremental} & small & random; gradient flow with weight decay and a modified step size in one stage, polynomially many samples & $\mathrm{poly}(d)$ & $\log^2d<\frac{k}{\log^2k}$, $k\log^2k<\log^3d$\\
+Previous best bound \cite{many} & $O(d^{-1-Q})$, small $Q>0$ & random; truncated gradient descent in two stages, polynomially many samples, teacher weights of order $1/d$ & $\mathrm{poly}(d)$ & $k=d$\\
+Previous best bound \cite{ortho} & any $\epsilon>0$ & random; spherical gradient steps on the correlation loss, then ridge regression, finitely many samples; other link functions, see text & $k$ up to log factors & $(\log d)^C\le k\le d$\\
+\midrule
+Theorem~\ref{thm:main} & $0$ & random; gradient flow, population loss, absolute value or ReLU in opposite pairs & $\mathrm{poly}(d)$ & all $k\le d$\\
+Theorem~\ref{thm:indep} & $0$ & random; gradient flow, population loss, ReLU with independent rows & $\mathrm{poly}(d)$ & $k\le(\log d)^2$\\
+Theorem~\ref{thm:inf}(ii) & $0$ & as in Theorems~\ref{thm:main} and \ref{thm:indep}, without pairs & $d^{O(1)}e^{k^{O(1)}}$ & all $k\le d$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Earlier results.} Table~\ref{tab:prior} lists the closest results. They fall into three groups.
+
+For few teacher neurons, convergence of unmodified training was known for $k=1$ \cite{single}, with the exact rate $T^{-3}$, and for $k=2$ with two student neurons \cite{two}. For $k$ orthonormal ReLU neurons that form a basis and a student of equal width, the population gradient flow converges from starts with a special symmetry \cite{tian}. For constant $k$, the convergence at rate $T^{-3}$ in \cite{balance} assumes a start in which each student neuron already prefers one teacher neuron. Independent Gaussian rows in high dimension are nearly orthogonal to all teacher neurons. For bounded $k$, the procedure in \cite{features} reaches every $\epsilon>0$ at a width that does not depend on $d$, for teachers whose neurons are only separated by an angle. It has three stages, one of them a convex program.
+
+For many teacher neurons, truncated gradient descent on polynomially many samples was analysed in \cite{many} for $k=d$. In \cite{ortho} the student neurons are trained on the correlation loss, in which they do not interact, and the output weights are fitted afterwards. The link functions there have positive Hermite coefficients of degree $2$ and some degree $\ell\ge3$ and none in between, while $|x|$ has a positive coefficient of degree $2$ and a negative one of degree $4$. Under the correlation loss, about $k\log k$ separate unit rows find all $k$ orthogonal directions, also for $|x|$ \cite{directions}. That result is about directions and does not give a fit in the squared loss.
+
+The work closest to ours in the choice of the loss is \cite{incremental}. It treats $|x|$ and a class of smooth activations with finitely many samples, for $k$ in a window around powers of $\log d$, and describes the order in which parts of the teacher are learned. ReLU teachers have also been learned with a specific regularization and a step size that depends on the norms \cite{reg}, and by noisy gradient descent followed by gradient descent \cite{noisy}. Positive combinations of arbitrary ReLU units can be learned in polynomial time by an algorithm that is not gradient training \cite{positive}.
+
+To our knowledge, Theorem~\ref{thm:main} is the first proof that a single run of unmodified gradient flow on the squared loss goes from a random start to an exact fit at polynomial width for growing $k$. For fixed $k$ this is new for $k\ge3$, and for $k=2$ beyond two student neurons. The results in \cite{incremental,many,ortho} cover finite samples, which we do not.
+
+\section{Ideas of the proofs}\label{sec:ideas}
+
+We describe the absolute-value model. Write $r=|z|^2$ for the mass of a row, $u=z/|z|$ for its direction, $S=\sum_ir_i$, and $E$ for the loss divided by $2/\pi$. In a rescaled time the flow is
+\[
+ u'=-\nabla h(u),\qquad (\log r)'=-4h(u),
+\]
+where $h(u)$ is the inner product of the residual with the unit $|u^TX|$ and $\nabla$ is the spherical gradient. A row gains mass where $h<0$ and moves towards smaller $h$.
+
+\paragraph{Why there is no other limit.} Suppose the rows have the symmetry of the teacher, as at infinite width. Then $h$ has the same value $h_0$ at all teacher directions, and
+\begin{equation}\label{eq:central}
+ -h_0=\frac{2E}{k}+\frac{S'}{4k}.
+\end{equation}
+Rows close to a teacher direction stay close, and by \eqref{eq:central} their mass grows by a factor of $\exp(\frac8k\int E\,dt)$, up to a bounded factor. The total mass is bounded. The integral of $E$ is therefore finite, so the loss tends to zero. This proves Theorem~\ref{thm:inf}(i). Part (ii) compares the finite network with this limit over a time of order $\log d+k^{O(1)}$. The error grows exponentially in time, which gives the factor $\exp(k^{O(1)})$ in the width.
+
+\paragraph{Polynomial width.} To avoid this factor, the finite network has to be followed through the breaking of the symmetry. With $\delta=\pi-3$, a coordinate $u_j$ of a direction in the teacher span grows at the relative rate
+\begin{equation}\label{eq:rates}
+ 2(k-S)+1-X_j+\tfrac16u_j^2(1-a_j)+\text{smaller terms},
+\end{equation}
+where $a_j$ is the mass that already sits on the $j$th teacher line and $X_j$ is $a_j$ plus the second moment of all other rows in that direction. After a time of order $\log d$ the network has fitted the second moment of the teacher, $S\approx k$ and $X_j\approx1$. The linear part of \eqref{eq:rates} then nearly vanishes, and the slow cubic term decides which rows approach which line. A row with a large initial coordinate in direction $j$ arrives first. Once it is close to the line, its mass grows by the factor $e^{2\delta t}$ until $a_j\approx1$ and the line is learned.
+
+\paragraph{A comparison with separate masses.} Rows that are far from all lines are compared with a symmetric distribution, the background. When a row enters a small neighbourhood of a line, its real mass is added to a separate mass on that line in the comparison. The flow itself is not changed. Between two such events the comparison error grows only by polynomial factors, because the curvature of $h$ along the comparison is integrable up to logarithms. A width $d^P$ absorbs these factors.
+
+\paragraph{The order of learning.} For many teacher neurons the lines are learned at clearly different times, and the error estimates need the set of lines that are still waiting. If $x$ is a coordinate measured in units of the typical size, the cubic term gives
+\[
+ \frac{d}{dt}\,\frac1{x^2}\approx-\frac1{3B(t)},
+\]
+where $B(t)$ is the sum of the background moments over the teacher directions. The right-hand side is the same for all rows and all lines. Hence $\int dt/B$ is a common clock, and line $j$ is learned when the clock has consumed $1/x^2$ for the largest initial coordinate $x$ in direction $j$. These maxima are independent Gaussian maxima, and the set of waiting lines is almost a prefix in their order.
+
+This prediction holds for all rows up to a small number of exceptions. An exceptional row can disturb only one line that matters. The waiting set therefore differs from a prefix by a narrow band and a few arbitrary lines, and Gaussian concentration, uniform over such sets, controls every row, including those with an inaccurate clock. The last lines are treated without the order, by keeping the moments of a whole group of recently waiting lines. The proof separates three ranges of $k$, namely $k\log(2k)\le(\log d)^3$ in Appendix~\ref{app:B}, and an intermediate and a large range in Appendix~\ref{app:C}.
+
+\paragraph{ReLU.} Since $x_+=(|x|+x)/2$, the ReLU model splits into an even part, which is the absolute-value model, and a linear part. For opposite pairs the linear part vanishes along the whole flow, and the ReLU flow is the absolute-value flow at a quarter of the speed. For independent rows the masses that arrive at the two poles $\pm e_j$ of a line have to be nearly equal. The width condition in Theorem~\ref{thm:indep} ensures that many rows contribute to each pole. Their random signs then balance.
+
+\section{Numerical illustration}\label{sec:num}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a,width=0.47\textwidth,height=5.6cm,xlabel={time $t$},ylabel={mass near a teacher line},xmin=0,xmax=40,ymin=0,ymax=1.3,tick label style={font=\footnotesize},label style={font=\footnotesize},axis lines=left,title={\textbf{a}},title style={at={(-0.12,1.0)},anchor=south west}]
+\foreach \i in {0,...,11}{\addplot[okblue,line width=0.6pt,opacity=.75] table[x=t,y=a\i,col sep=comma]{mass.csv};}
+\addplot[black,dashed,line width=0.5pt,domain=0:40]{1};
+\end{axis}
+\begin{axis}[at={(a.outer south east)},anchor=outer south west,xshift=4mm,width=0.47\textwidth,height=5.6cm,xmode=log,ymode=log,xlabel={time $t$},ylabel={normalized loss divided by $k$},xmin=0.05,xmax=70,ymin=1e-5,ymax=2,tick label style={font=\footnotesize},label style={font=\footnotesize},axis lines=left,title={\textbf{b}},title style={at={(-0.12,1.0)},anchor=south west},legend style={font=\footnotesize,draw=none,at={(0.05,0.05)},anchor=south west}]
+\addplot[okblue,line width=0.9pt] table[x=t,y=L,col sep=comma]{loss1.csv};\addlegendentry{$k=1$}
+\addplot[okorange,dashed,line width=0.9pt] table[x=t,y=L,col sep=comma]{loss6.csv};\addlegendentry{$k=6$}
+\addplot[okgreen,dash dot,line width=0.9pt] table[x=t,y=L,col sep=comma]{loss12.csv};\addlegendentry{$k=12$}
+\end{axis}
+\end{tikzpicture}
+\caption{One run each of absolute-value students with $m=400$ rows in dimension $d=12$, from a Gaussian start with $S_0=1$. Time is the rescaled time of Section~\ref{sec:ideas}, and the flow is discretized by small gradient steps. \textbf{a}: $k=12$. Each curve is the total squared length of the rows with squared cosine above $0.9$ to one teacher line. The dashed line is the value of an exact fit. \textbf{b}: normalized loss $E/k$ for three values of $k$.}
+\label{fig:runs}
+\end{figure}
+
+Figure~\ref{fig:runs} shows small runs. The teacher lines are learned at different times, and afterwards the loss decreases by a power law. These sizes are far too small to test the exponents of Theorem~\ref{thm:main}. The scripts in \cite{repo} also check the formula for the kernel, the gradients, identity \eqref{eq:central}, the coordinate rates and the scalar constants of the proofs numerically.
+
+\section{Scope}\label{sec:scope}
+
+The theorems concern continuous time and the population loss. Finite samples and discrete steps are not covered. The teacher neurons are orthonormal with equal weights. In the ReLU model the linear term starts at the best linear fit. The constants $P$, $C$ and $A$ are not explicit, and the widths of Theorems~\ref{thm:main} and \ref{thm:indep} are far larger than the number of neurons that small experiments need. For ReLU students with independent rows and $k$ beyond the range of Theorem~\ref{thm:indep} we have only the width of Theorem~\ref{thm:inf}(ii). The proofs are written out in full in the appendices and are not formalized.
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content. The scripts that check parts of the results are in the repository \cite{repo}.
+
+\begin{thebibliography}{99}
+\bibitem{incremental} M. Zhou, W. Xu, S. S. Du, M. Fazel. Learning Orthogonal Multi-Index Models Beyond Small Initialization: Incremental Learning, Competitive Dynamics and Symmetry. arXiv:2609.10879, 2026.
+\bibitem{many} Y. Li, T. Ma, H. R. Zhang. Learning Over-Parametrized Two-Layer Neural Networks beyond NTK. COLT 2020, PMLR 125, 2613--2682. arXiv:2007.04596.
+\bibitem{local} M. Zhou, R. Ge, C. Jin. A Local Convergence Theory for Mildly Over-Parameterized Two-Layer Neural Network. COLT 2021, PMLR 134. arXiv:2102.02410.
+\bibitem{balance} Z. Zhu, F. Liu, V. Cevher. How Gradient Descent Balances Features: A Dynamical Analysis for Two-Layer Neural Networks. ICLR 2025.
+\bibitem{single} W. Xu, S. S. Du. Over-Parameterization Exponentially Slows Down Gradient Descent for Learning a Single Neuron. COLT 2023. arXiv:2302.10034.
+\bibitem{positive} I. Diakonikolas, J. Diakonikolas, P. Wang, N. Zarifis. Learning Positive Linear Combinations of ReLUs in Fully Polynomial Time. arXiv:2610.32940, 2026.
+\bibitem{two} B. Li, M. Li, D. Wu, T. Wang. Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics. arXiv:2610.42118, 2026.
+\bibitem{features} M. Zhou, R. Ge. How Does Gradient Descent Learn Features: A Local Analysis for Regularized Two-Layer Neural Networks. NeurIPS 2024. arXiv:2406.01766.
+\bibitem{ortho} Y. Ren, J. D. Lee. Learning Orthogonal Multi-Index Models: A Fine-Grained Information Exponent Analysis. NeurIPS 2025. arXiv:2410.09678.
+\bibitem{reg} S. Akiyama, T. Suzuki. On Learnability via Gradient Method for Two-Layer ReLU Neural Networks in Teacher-Student Setting. ICML 2021. arXiv:2106.06251.
+\bibitem{noisy} S. Akiyama, T. Suzuki. Excess Risk of Two-Layer ReLU Neural Networks in Teacher-Student Settings and its Superiority to Kernel Methods. arXiv:2205.14818, 2022.
+\bibitem{tian} Y. Tian. An Analytical Formula of Population Gradient for Two-Layered ReLU Network and Its Applications in Convergence and Critical Point Analysis. ICML 2017. arXiv:1703.00560.
+\bibitem{directions} B. \c{S}im\c{s}ek, A. Bendjeddou, D. Hsu. Learning Gaussian Multi-Index Models with Gradient Flow: Time Complexity and Directional Convergence. AISTATS 2025. arXiv:2411.08798.
+\bibitem{rate} S. Senge. Gradient training near an exact fit has loss of order $1/t^2$, and no faster guarantee is possible with an extra neuron. LAIF, topic relu-local-rate. \url{https://github.com/ssenge/LAIF}, 2026.
+\bibitem{repo} S. Senge. LAIF, topic relu-plain-flow-convergence. \url{https://github.com/ssenge/LAIF}, 2026.
+\end{thebibliography}
+
+\appendix
+\noindent Each appendix fixes its own notation and constants. The letters $C$, $c$ and $\kappa$ can change between inequalities.
+\input{appA}
+\input{appB}
+\input{appC}
+\input{appD}
+\end{document}
