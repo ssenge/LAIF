@@ -10,7 +10,7 @@ So y solves the replicator equation of M exactly, whatever ρ and θ are. Nash p
  (Mp)_i > p·Mp with p_i = 0 is impossible, since then y_i would grow exponentially. So p is a Nash point and Q → λ > 0. If the solution were global,
  θ ≥ ce^{λσ/2} and t = ∫dσ/θ < ∞, a contradiction. ∎
 Quoted: [E, Theorem 1] (γ ∈ (-1,1], K > √2/(1+γ)): e.l. all Nash points of M have value ≥ μ/S, μ = μ(γ,K) > 0. For γ = 1 its proof uses an inequality that is computer assisted in exact arithmetic.
-The convergence of symmetric replicator equations, the averaging of replicator orbits, attracting cycles of three species and the theorem of the alternative are classical; they are proved or recalled here where they are used.
+The convergence of symmetric replicator equations ([16, 17] in the [README](README.md)), the averaging of replicator orbits, attracting cycles of three species and the theorem of the alternative are classical; they are proved or recalled here where they are used.
 
 ## Theorem 1 (γ = 1: every positive start explodes)
 Let γ = 1, K > 1/√2. E.l. EVERY positive start, for every ρ ≥ 0, ceases to exist in finite time.
