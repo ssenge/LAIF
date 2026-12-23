@@ -19,9 +19,9 @@ All other neurons, including the outputs, are counted. For a fixed stream and a 
 
 ## Theorem 1
 
-*For all n ≥ 2 and 0 < ε < 1 there is a network with O(ε⁻² + log n) neurons and persistence time O(log(1/ε) + log log n) that solves the problem with error ε. For n^{-1/2} ≤ ε ≤ 1/2 every such network needs Ω(ε⁻² + log n) neurons.*
+*For all n ≥ 2 and 0 < ε < 1 there is a network with O(ε⁻² + log n) neurons and persistence time O(1 + log(1/ε) + log log n) that solves the problem with error ε. For n^{-1/2} ≤ ε ≤ 1/2 every such network needs Ω(ε⁻² + log n) neurons.*
 
-The lower bound has two parts. The term ε⁻² is the communication bound of [1, Lemma 25], where the random weights are public coins; its streams need about ε⁻² different items, hence the condition on ε. The term log n comes from the output: for F = n the number F̂ is at least n/2 and needs at least log₂ n − 1 binary digits.
+The lower bound has two parts. The term ε⁻² is the communication bound of [1, Lemma 25], where the random weights are public coins; its streams need Cε⁻² different items for a constant C, hence the condition on ε. If this exceeds n, the bound is used for the error √(C/n) = O(ε), and for constant ε the term is constant. The term log n comes from the output: for F = n the number F̂ is at least n/2 and needs at least log₂ n − 1 binary digits.
 
 With O(log(1/δ)) independent copies and the median of their outputs the error probability is at most δ, as in [1].
 
@@ -80,7 +80,7 @@ Fix a time, with F ≥ 1 different items. Put p_t = 2^{−t}/r and G_t(y) = ln(1
 *Variance.* (1) Var T_t ≤ E T_t ≤ r x_t for all t, by negative association. (2) Var T_0 ≤ F²/r: by the Efron-Stein inequality Var T_0 ≤ ½ Σ_i E(T_0 − T_0^{(i)})², where item i gets a new cell in T_0^{(i)}. The difference is at most 1, and it is 0 if neither the old nor the new cell of i contains another item. So the expectation is at most 2F/r.
 
 *Range of the base.* Let t_1 be the smallest t ≥ 0 with x_t ≤ 0.6. If t_1 > 0, then x_{t_1} > 0.3. By (1) and Chebyshev's inequality we have, except with probability O(1/r), T_{t_1} < r/2, since E T_{t_1} ≤ 0.4512 r + 1. In the same way T_t ≥ r/2 for the largest t with x_t ≥ 0.8, if there is one: then x_t < 1.6, so Var T_t ≤ 1.6 r, and E T_t ≥ r(1 − e^{−x_t}) ≥ 0.55 r.
-The T_t decrease in t. So the base a satisfies a ≤ t_1 and x_a < 0.8. There are at most two such levels: t_1, and t_1 − 1 if x_{t_1−1} < 0.8.
+The T_t decrease in t. So the base a satisfies a ≤ t_1 and x_a < 0.8. There are at most two such levels: t_1, and t_1 − 1 if x_{t_1−1} < 0.8. Both are at most Λ, since x_Λ ≤ 1/r.
 
 *Error.* Let t be one of these levels. Then E T_t ≤ r(1 − e^{−0.8}) + 1 ≤ 0.56 r. For y ≤ 0.56 r we have |G_t'(y)| = 1/((r − y)|ln(1 − p_t)|) ≤ 2.3 · 2^t. With probability at least 1 − 1/s² the number T_t differs from its mean by at most s times the bound on the standard deviation. If t = a, then T_t < r/2, and so
 
@@ -126,7 +126,9 @@ Not formalized: Theorem 1.
 
 ## Numerical check
 
-`sim/distinct.py <seed> <seconds>` runs the registers with codes and tags for streams with up to 2^17 different items and repetitions, for r = 240, 960, 2400 and g = 24, compares the base and all counters with values computed from the full numbers m_j, and measures the error of the estimate. The gates of the network are not simulated.
+`sim/distinct.py <seed> <seconds>` runs the registers with codes and tags for streams with up to 2^17 different items and repetitions, for r = 240, 960, 2400 and g = 24, compares the base and all counters with values computed from the full numbers m_j, and measures the error of the estimate.
+
+`sim/gates.py <seed> <seconds>` builds the network from threshold gates that are all excitatory or inhibitory, for n = 64 and (r, g) = (4, 2), (8, 4), (12, 4), with 1,374 to 3,681 neurons. In 256 streams with 37,120 cycles, all memory bits, tags, counters and the base agreed with the registers after every cycle, and 15,271 outputs at the end of a presentation were right. Another 89 outputs were not compared: there the base had to grow twice in a row, which Lemma 2 (i) excludes for large r. The output part alone was checked for all values of C_0 and bases up to 40. These sizes test the wiring and the timing, not the error ε or the asymptotic number of neurons.
 
 ## References
 
