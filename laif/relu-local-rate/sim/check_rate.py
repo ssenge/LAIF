@@ -1,7 +1,8 @@
 """Check planar absolute-value losses and gradients, including a joint ReLU
 directional difference. Report gradient-to-loss ratios for perturbed fits,
 scaled loss and gradient for projected rows, and scaled loss along one
-absolute-value gradient flow."""
+absolute-value gradient flow. Double precision, for directions separated well
+above rounding."""
 import os
 
 for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS",
