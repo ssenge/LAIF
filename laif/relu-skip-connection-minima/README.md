@@ -2,7 +2,7 @@
 
 Written 23 Dec 2026.
 
-A two-layer ReLU student with a learned linear term b·x is trained on a ReLU teacher. For teacher neurons in a plane, every local minimum of the population loss with non-negative output weights is an exact fit once the student is as wide as the teacher [1]. This statement does not extend to dimension three: there is a teacher with five neurons in R³ for which a local minimum with positive loss exists at every student width m ≥ 5 (Theorem 1). In training with random starts the learned skip still helps a lot, and more than one additional neuron with the same number of parameters (see Experiment).
+A two-layer ReLU student with a learned linear term b·x is trained on a ReLU teacher. For teacher neurons in a plane, every local minimum of the population loss with non-negative output weights is an exact fit once the student is as wide as the teacher [1]. This statement does not extend to dimension three: there is a teacher with five neurons in R³ for which a local minimum with positive loss exists at every student width m ≥ 5 (Theorem 1). For three orthonormal teacher neurons and three student neurons every local minimum is an exact fit, in every dimension (Theorem 3). In training with random starts the learned skip still helps a lot, and more than one additional neuron with the same number of parameters (see Experiment).
 
 ## Setting
 
@@ -29,6 +29,16 @@ Let the teacher rows be orthonormal, k ≤ d and m ≥ k. A local minimum is an 
 
 The proof is in PROOF.md.
 
+## Theorem 3
+
+Let the teacher rows be orthonormal, k ≤ d and m ≥ k.
+
+- **Rank:** at every local minimum the student rows span exactly the space of the teacher rows. So there are at least k distinct student lines, and no local minimum with positive loss arises from a narrower network by dividing rows.
+- **Three neurons:** for k = 3 every local minimum with at most three distinct student lines is an exact fit. This includes every local minimum for k = m = 3.
+- **Symmetric configurations:** for 3 ≤ k ≤ 8, a local minimum with k distinct lines is an exact fit if, up to signs and order of the rows, its coordinates along the teacher rows form a matrix with equal diagonal entries and equal off-diagonal entries.
+
+The proof is in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md). The second and third part use finite calculations in integer arithmetic with outward rounding, checked by [`sim/certify_orthonormal.py`](sim/certify_orthonormal.py) and [`sim/certify_symmetric.py`](sim/certify_symmetric.py).
+
 ## Experiment
 
 Teachers with k unit rows in R^k, orthonormal or drawn uniformly at random (a new teacher for every start), are learned with Adam and the exact population gradient: 10000 steps, step size 0.01 with linear decay over the second half, output weights 1, student rows drawn from N(0, I/k), b = 0 at the start. A run counts as solved if the final loss is below 10⁻⁶ times the variance of the teacher output. The skip has k parameters, as many as one additional neuron. Number of solved runs out of 50:
@@ -50,7 +60,8 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 
 ## Files
 
-- [PROOF.md](PROOF.md): proofs of both theorems.
+- [PROOF.md](PROOF.md): proofs of Theorems 1 and 2.
+- [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md): proof of Theorem 3, with `sim/certify_orthonormal.py` and `sim/certify_symmetric.py` (standard library only).
 - [`sim/certify.py`](sim/certify.py), `center.txt`, `split_center.txt`: the certificate for Theorem 1. Run `python3 certify.py`, standard library only.
 - [`sim/skip_experiment.py`](sim/skip_experiment.py), `skip_experiment.json`: the experiment with fixed seeds and all final losses.
 - [`sim/trap_training.py`](sim/trap_training.py), `trap_training.txt`: end points of training for the teachers of Theorem 1.
@@ -58,7 +69,7 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 ## Scope
 
 - Theorem 1 gives teachers with five neurons. It makes no statement about typical teachers or about fewer than five neurons.
-- For orthonormal teachers only the two conditions of Theorem 2 are covered.
+- For orthonormal teachers only the cases of Theorems 2 and 3 are covered. In particular k = 3 with four or more distinct student lines is not.
 - The experiment uses the population gradient, output weights 1 and k ≤ 32.
 - The proofs are written out in full and are not formalized in Lean.
 
