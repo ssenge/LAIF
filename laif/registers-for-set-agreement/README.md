@@ -1,6 +1,6 @@
 # Two, three and four registers for set agreement: how many processes are too many
 
-Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md), Theorem 7 in [four-registers-identifiers.md](four-registers-identifiers.md).
+Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md), Theorem 7 in [four-registers-identifiers.md](four-registers-identifiers.md), Theorem 8 in [five-processes.md](five-processes.md).
 
 ## Result
 
@@ -24,7 +24,13 @@ For 1 ≤ k < n, the general lower bound of [1, Corollary 33] is ⌊(n − 1)/k�
 | 6 | 13 | 10 | 9 | 8 |
 | 12 | 25 | 19 | 17 | 14 |
 
-Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2 registers are enough for n = k + 1, and 3 registers are enough for n = k + 2. Hence, for input sets as large as in the theorems, the exact number is 3 for n = 4, k = 2 (with at least 4 input values), and for anonymous processes also for n = 5, k = 3. In [1, Section 6] it is conjectured that n − k + 1 is the right number for all n and k, which would put the threshold for 3 registers at n = k + 2.
+Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2 registers are enough for n = k + 1, and 3 registers are enough for n = k + 2. Hence the exact number is 3 for n = 4, k = 2 with at least 4 input values, and for anonymous processes also for n = 5, k = 3, where 9 input values are enough:
+
+**Theorem 8.** Let the input set have at least 9 values. Every deterministic anonymous obstruction-free protocol for 3-set agreement among 5 processes uses at least 3 registers.
+
+The main step of its proof also holds for processes with identifiers: in every deterministic obstruction-free protocol with 2 registers whose outputs are always inputs, 5 processes with different inputs, which all write to the same register first when each runs alone from the start, can output 4 different values. The proof is in [five-processes.md](five-processes.md), and [sim/winners.py](sim/winners.py) confirms its counting step by listing all 2^20 cases.
+
+In [1, Section 6] it is conjectured that n − k + 1 is the right number for all n and k, which would put the threshold for 3 registers at n = k + 2.
 
 ### Three registers
 
@@ -69,7 +75,7 @@ For ε < 1/2, Theorem 7 improves the bound n ≥ 4k + 1 of [1, Corollary 33] for
 
 **Corollary (with [1, Section 5]).** The bounds of Theorems 1, 3, 5 and 7 also hold for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. By [1, Section 5], each such protocol can be turned into a deterministic obstruction-free protocol for the same task with the same number of registers.
 
-**Limits.** Theorems 1 to 3 exclude 2 registers, Theorems 4 and 5 exclude 3, Theorems 6 and 7 exclude 4, and none of them excludes 5 or more. Theorems 1, 3, 5 and 7 need as many input values as processes. If n is larger than the smallest number of processes allowed by one of these theorems, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorems 2, 4 and 6 need larger ones.
+**Limits.** Theorems 1 to 3 and 8 exclude 2 registers, Theorems 4 and 5 exclude 3, Theorems 6 and 7 exclude 4, and none of them excludes 5 or more. Theorems 1, 3, 5 and 7 need as many input values as processes. If n is larger than the smallest number of processes allowed by one of these theorems, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorems 2, 4, 6 and 8 need larger ones. Processes with identifiers are not covered for n = 5, k = 3.
 
 ## Model
 
