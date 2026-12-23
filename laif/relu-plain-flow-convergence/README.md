@@ -6,7 +6,7 @@ Written 23 Dec 2026.
 
 A two-layer student is trained on a teacher with k orthonormal neurons in R^d, with Gaussian inputs and the population squared loss. From independent Gaussian initial rows, unmodified gradient flow converges to an exact fit at a width polynomial in d, for every number 1 ≤ k ≤ d of teacher neurons, with probability 1 − o(1) as d grows. The degree of the polynomial does not depend on k. This is proved for students with absolute-value units, and for ReLU students with a learned linear term whose initial rows come in opposite pairs. The linear term starts at the best linear fit of the teacher.
 
-For ReLU students with independent initial rows, a width polynomial in d is enough for k ≤ (log d)², and the width d^(O(1)) · exp(k^(O(1))) is enough for every k ≤ d. In the limit of infinite width the flow converges for all k ≤ d.
+For ReLU students with independent initial rows, a width polynomial in d is enough for k ≤ (log d)², and the width d^(O(1)) · exp(k^(O(1))) is enough for every k ≤ d. In a range of k somewhat above (log d)², stated in Theorem VI, a polynomial width still suffices to learn all k teacher neurons at the same time, up to a loss that is small compared with k. In the limit of infinite width the flow converges for all k ≤ d.
 
 All results are for the population loss. Training on finitely many samples is not covered.
 
@@ -22,6 +22,7 @@ All results are for the population loss. Training on finitely many samples is no
 | Here | random | unmodified gradient flow, population loss, absolute value or ReLU with opposite initial pairs | polynomial in d | every 1 ≤ k ≤ d |
 | Here | random | unmodified gradient flow, population loss, ReLU with independent initial rows and a learned linear term | polynomial in d | k ≤ (log d)² |
 | Here | random | the same as in the previous row | d^(O(1)) · exp(k^(O(1))) | every 1 ≤ k ≤ d |
+| Here, loss O(k/(log k)²) and mass 1 − O(1/log k) near every teacher line | random | the same as in the previous row | polynomial in d | log log k ≤ k/(log m)² ≤ c log k/log log k, with m the width |
 
 ## Setting
 
@@ -36,9 +37,10 @@ In the ReLU model the student is b·x + Σ_i ‖z_i‖ σ(z_i·x), the teacher i
 - **Theorem III (polynomial width).** For every B there are P and C such that the following holds for centred Gaussian initial rows with d^(−B) ≤ S₀ ≤ B d. If k log(2k) ≤ (log d)³ and m ≥ d^P, then with probability 1 − o(1) as d → ∞ the loss falls below ε₀ by time d^C and the parameters converge to an exact fit. The same holds for ReLU students with b(0) as above whose rows start in opposite pairs z, −z.
 - **Theorem IV (independent ReLU rows).** Let the ReLU student start from independent centred Gaussian rows with d^(−B) ≤ S₀ ≤ B d and b(0) as above. There is a P depending only on B such that for k ≤ (log d)² and width d^P the conclusions of Theorem III hold. More generally, for k log(2k) ≤ (log d)³ it is enough that m ≥ d^P and log m ≥ (3(π − 3)k)^(1/2) + A k^(1/4) (log(2k))^(1/2), with A depending only on B.
 - **Theorem V (polynomial width for every k).** For every B there are P and C such that the following holds for every 1 ≤ k ≤ d, for d^(−B) ≤ S₀ ≤ B d and for independent centred Gaussian initial rows at width m = ⌈d^P⌉. With probability 1 − o(1) as d → ∞, uniformly in k and S₀, the loss falls below ε₀ by time d^C and the parameters converge to an exact fit. The same holds for ReLU students with b(0) as above that start from ⌈d^P⌉ independent opposite pairs z, −z.
+- **Theorem VI (all teacher neurons at once, independent ReLU rows).** For every B there are P₀ and c, C > 0 such that the following holds for every fixed P ≥ P₀. Let the ReLU student start from m = ⌈d^P⌉ independent centred Gaussian rows with d^(−B) ≤ S₀ ≤ B d and b(0) as above, and let log log k ≤ k/(log m)² ≤ c log k/log log k, with k → ∞. With probability 1 − o(1) as d → ∞ there is a time interval of length c log k, in the clock of the proof, on which for all teacher neurons at the same time the rows within distance k^(−1/10) of the line of e_a have total squared length at least 1 − C/log k. From the start of this interval on, the loss is at most C k/(log k)², so the loss divided by k tends to zero as d grows. An example is k = ⌊(log d)² (log log d)^(1/3)⌋. During the interval the loss is still at least c k/(log k)^(2π−4). The theorem does not state convergence to an exact fit.
 - **Rate.** Once the loss is below ε₀ = 2⁻⁵⁸⁴ k⁻¹¹⁰, it decays at least as fast as 1/t², as in [relu-local-rate](../relu-local-rate/).
 
-The proofs of Theorems I and II are in [PROOF.md](PROOF.md), the proof of Theorem III is in [PROOF_POLY.md](PROOF_POLY.md), the proof of Theorem IV in [PROOF_RELU.md](PROOF_RELU.md) and the proof of Theorem V in [PROOF_ALL.md](PROOF_ALL.md). The central identity compares the total mass S = Σ ‖z_i‖² with the potential h₀ at a teacher direction. For a distribution of rows with the symmetry of the teacher, and with E the normalized loss and S′ the time derivative, −h₀ = 2E/k + S′/(4k). Rows near a teacher direction therefore gain mass at a rate controlled by the loss, and since the total mass is bounded, the loss has to become small.
+The proofs of Theorems I and II are in [PROOF.md](PROOF.md), the proof of Theorem III is in [PROOF_POLY.md](PROOF_POLY.md), the proof of Theorem IV in [PROOF_RELU.md](PROOF_RELU.md) the proof of Theorem V in [PROOF_ALL.md](PROOF_ALL.md) and the proof of Theorem VI in [PROOF_PARTIAL.md](PROOF_PARTIAL.md). The central identity compares the total mass S = Σ ‖z_i‖² with the potential h₀ at a teacher direction. For a distribution of rows with the symmetry of the teacher, and with E the normalized loss and S′ the time derivative, −h₀ = 2E/k + S′/(4k). Rows near a teacher direction therefore gain mass at a rate controlled by the loss, and since the total mass is bounded, the loss has to become small.
 
 For Theorem III, the teacher directions acquire their mass at different times. The network is compared with a symmetric distribution of rows that carries one separate mass per teacher direction. During the interval in which these masses arrive, the remaining rows keep a sufficient second moment in many teacher directions, which prevents them from concentrating too early. For Theorem IV, the masses that arrive at the two opposite poles of a teacher direction have to be nearly equal. The width condition ensures that many rows contribute to each pole, and the random signs of these rows then balance.
 
@@ -82,8 +84,8 @@ These sizes illustrate the statement. They are far too small to test the exponen
 
 ## Scope
 
-- For ReLU students, Theorems III and V assume opposite initial pairs. Independent ReLU rows are covered by Theorem IV for k ≤ (log d)² at polynomial width, and by Theorem II for all k at a width that is exponential in a power of k.
-- Theorems III to V are asymptotic in d, and their constants are not explicit. Theorem V is stated for the width ⌈d^P⌉, Theorem III for every width m ≥ d^P.
+- For ReLU students, Theorems III and V assume opposite initial pairs. Independent ReLU rows are covered by Theorem IV for k ≤ (log d)² at polynomial width, and by Theorem II for all k at a width that is exponential in a power of k. In the range of Theorem VI the loss is shown to be small compared with k, not to tend to zero.
+- Theorems III to VI are asymptotic in d, and their constants are not explicit. Theorems V and VI are stated for the width ⌈d^P⌉, Theorem III for every width m ≥ d^P.
 - The training is continuous-time gradient flow on the population loss. The result in [1] covers finite samples.
 - The teacher rows are orthonormal with equal weights. For positive combinations of arbitrary ReLU units there is a different learning algorithm, not gradient training of a network, with polynomially many samples and polynomial time [6].
 - For ReLU students the linear term has to start at the best linear fit. Other starting values are not covered.
