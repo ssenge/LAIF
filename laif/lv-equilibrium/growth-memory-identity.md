@@ -82,6 +82,7 @@ If K > K_s(γ), then K > K_+(γ) by the Corollary and [C, Theorem] applies. In a
 So beyond 3-2√2, up to 0.185, and for K ≤ K_s(γ), what is missing are two things: (1) the passage to a limit system, and (2) the property (P): a species whose own field KZ_t is below -t does not grow.
 
 ## 6. Scope
+- The range γ ≤ 0.175, K ≥ K_c is proved in [growth-discounted-memory.md](growth-discounted-memory.md), with Lemma A and Lemma 2 of this file. There the passage to a limit system is proved for all γ ∈ (0,1), and (P) is replaced by a small error.
 - Not covered: 1/(2√γ) ≤ K ≤ K_s(γ) for 0.163 < γ < 3-2√2 (empty for γ close to 0.163; for K > K_2(γ) see [growth-lower-threshold.md](growth-lower-threshold.md); there the bound for the kernel mass is lost), and K_c ≤ K ≤ K_2(γ) for γ ≥ 3-2√2. Proposition 3 is a statement on limit systems only.
 - Lemma A and Lemma 2 hold for every γ ∈ (0,1); Lemma 2(b) is empty if c ≤ 0, that is for γ above about 0.29.
 - T is not explicit. K = K_c is included.

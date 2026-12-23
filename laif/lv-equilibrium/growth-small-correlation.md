@@ -7,7 +7,7 @@ Setting: x_i' = x_i(1-x_i+K(Gx)_i), Var G_ij = 1/S, Cov(G_ij,G_ji) = γ/S, Var G
 **Theorem.** There is an absolute constant γ_0 > 0 such that for all γ ∈ (0,γ_0], all K ≥ K_c = √2/(1+γ), and all B ≥ 1 there is T = T(B,γ,K,a,b) such that
 e.l. |x(t)|² > BS at some t ≤ T before the end of the interval of existence.
 
-γ_0 is not computed. The range γ ≤ 1/60 is proved in [growth-explicit-range.md](growth-explicit-range.md), with this structure and explicit constants, the range γ ≤ 1/8 in [growth-velocity-comparison.md](growth-velocity-comparison.md), with a different second half, and the range γ ≤ 0.163 in [growth-memory-identity.md](growth-memory-identity.md). With γ ≤ 0 ([C]) the full range K ≥ K_c is then covered for γ ∈ (-1,0.163]. For equal rates and K < K_c solutions from such starts converge to the equilibrium if γ ≤ 0 ([typical-starts-full.md](typical-starts-full.md), Corollary 1).
+γ_0 is not computed. The range γ ≤ 1/60 is proved in [growth-explicit-range.md](growth-explicit-range.md), with this structure and explicit constants, the range γ ≤ 1/8 in [growth-velocity-comparison.md](growth-velocity-comparison.md), with a different second half, the range γ ≤ 0.163 in [growth-memory-identity.md](growth-memory-identity.md), and the range γ ≤ 0.175 in [growth-discounted-memory.md](growth-discounted-memory.md). With γ ≤ 0 ([C]) the full range K ≥ K_c is then covered for γ ∈ (-1,0.175]. For equal rates and K < K_c solutions from such starts converge to the equilibrium if γ ≤ 0 ([typical-starts-full.md](typical-starts-full.md), Corollary 1).
 For K > K_+(γ), in particular K ≥ √2, this is [C, Theorem]. So let K_c ≤ K ≤ √2, and γ ≤ 1/20, so 4K²γ ≤ 2/5.
 
 *Idea.* The memory at time t is a nonnegative combination of the past states X(u), u ≤ t, of total mass ≤ 2K. Testing the inequality X(u) ≥ u+K(Z(u)+γM(u)) at ALL past times u with the one vector Z(t)_+ gives a linear recursion that loses only the overlap m(t) of X(t) with Z(t)_- (abundant in the time mean, now with negative field).
@@ -104,7 +104,7 @@ Choose γ_0 ≤ 1/20 with 4C_1C_2γ_0 ≤ ½ (and as required after (10)). C_1, 
 By (6) and δ ≥ 0, φ_0ρ_t ≤ Kγm(t)+Cμ ≤ C(2^{-J}+(¾)^k+μ). On the other hand σ_t ≤ √Λt+ε gives ρ_t = t/σ_t ≥ 1/(2√Λ) for t ≥ 1, ε ≤ 1. Take J, k large, depending on Λ, then μ small (t_1 large), then T large, then ε small: a contradiction. ∎
 
 ## 6. Scope
-- γ_0 is absolute, positive, and not computed; see [growth-memory-identity.md](growth-memory-identity.md) for γ ≤ 0.163. The constants of Lemmas 3 to 5 enter.
+- γ_0 is absolute, positive, and not computed; see [growth-discounted-memory.md](growth-discounted-memory.md) for γ ≤ 0.175. The constants of Lemmas 3 to 5 enter.
 - K = K_c is included: the proof uses δ ≥ 0 only. T depends on B, a, b, γ, K. It is not explicit.
 - Where γ enters: 4K²γ < 1 for the bound of the memory mass (Proposition 1(e)), and 4C_1C_2γ ≤ ½ in Section 5.
 - Quoted: [C, Theorem, Lemmas 2 to 4, Section 1], [T, Lemma 3], Dudley's entropy bound, Gaussian concentration of suprema.

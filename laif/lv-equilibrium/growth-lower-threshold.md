@@ -118,7 +118,7 @@ For given K take ℓ(r) = α*(K,0)-βr, β the smallest slope with ℓ ≤ α*(K
 Last two rows rounded up. In these computations about 12 to 26 percent of the interval (K_c,K_1) is gained. The step of the scan is 0.02 with four bisections, so the error is about 0.002, with more from the grids in s and ρ, on which feasible points can be missed.
 
 ## 7. Scope
-- Not covered: K = K_c and K_c < K ≤ K_2(γ) for γ > 0.163. For γ ≤ 0.163 the full range K ≥ K_c is proved in [growth-memory-identity.md](growth-memory-identity.md), and for γ < 3-2√2 also for K_c ≤ K < 1/(2√γ).
+- Not covered: K = K_c and K_c < K ≤ K_2(γ) for γ > 0.175. For γ ≤ 0.175 the full range K ≥ K_c is proved in [growth-discounted-memory.md](growth-discounted-memory.md).
 - K_2 < K_1 comes from a compactness argument in Theorem 2; no explicit gain is proved, the table is numerical.
 - T is not explicit.
 - Quoted: [C, Lemmas 2 to 4], [T, Lemma 3 and proof of Proposition 2], [P, (4), (7), Sections 2, 3, 5, Theorem 2], [S, (2)] (elementary).
