@@ -77,14 +77,15 @@ n = 4j² − 2j − 1 has OPT = 3j − 1, and for j ≤ 7 a UFR equilibrium with
     of players, and `three_mul_makespan_le`, 3C ≤ 4·OPT + 1 when all transit times are at least 1.
   - `Tight.lean`: every state of the instance above has makespan at least 5, so OPT = 5 and the ratio 7/5 is attained
     (`poa_eq_seven_fifths`).
+  - `Ratio.lean`: the case OPT = 2 (`makespan_le_two`) and with it `five_mul_makespan_le`, 5C ≤ 7·OPT for every UFR
+    equilibrium when all transit times are at least 1.
 - **Scripts** (`sim/`): `pr.py` is the exact simulator (loading, UFR test, worst equilibrium over all tie choices,
   optimum by successive shortest paths and by a time-expanded maximum flow). `proof2_check.py` tests every step of the
   proof with asserts in exact arithmetic: the cut formula for OPT on 300 instances, the structure of equilibria by
   brute force over all states of 40 small instances, the one-step inequality on 4000 random cases, the level and
   backlog lemmas and the theorem on every tie choice of 250 small instances and on 1500 random instances with
   n ≤ 100, and the family above for j = 2 to 7.
-- **Not formalized:** the case OPT = 2 of step 6, which is needed to pass from 3C ≤ 4·OPT + 1 to C ≤ (7/5)·OPT, and
-  the family of the remark, which is checked numerically for j ≤ 7.
+- **Not formalized:** the family of the remark, which is checked numerically for j ≤ 7.
 
 ## Files
 

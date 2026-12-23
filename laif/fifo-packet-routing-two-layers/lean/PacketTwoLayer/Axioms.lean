@@ -1,4 +1,5 @@
 import PacketTwoLayer.Tight
+import PacketTwoLayer.Ratio
 
 open PacketTwoLayer
 
@@ -47,3 +48,5 @@ open PacketTwoLayer
 #print axioms poa_ge_seven_fifths
 #print axioms opt₀_ge
 #print axioms poa_eq_seven_fifths
+#print axioms makespan_le_two
+#print axioms five_mul_makespan_le

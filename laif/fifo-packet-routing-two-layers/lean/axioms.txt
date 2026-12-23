@@ -43,3 +43,5 @@
 'PacketTwoLayer.poa_ge_seven_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PacketTwoLayer.opt₀_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PacketTwoLayer.poa_eq_seven_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwoLayer.makespan_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PacketTwoLayer.five_mul_makespan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
