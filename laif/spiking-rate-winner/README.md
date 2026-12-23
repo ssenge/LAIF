@@ -10,8 +10,9 @@ Two points differ from [1]. The networks here start with all neurons off, while 
 |---|---|---|---|
 | Auxiliary neurons for an input with a rate within a constant factor of the highest rate r* | O(n log n) [1, 2], rounds not stated in [1] | O(A log log n + log n + log(1/r_min)) with O((n/A) · log n / r*) rounds, for every 1 ≤ A ≤ n (Theorem 1) | Proof.paper |
 | Choice of input i with probability r_i / Σ r_j, a variant suggested in [1] | none stated | O(log n) auxiliary neurons and O(n / Σ r_j) expected rounds (Theorem 2) | Proof.paper |
+| Choice of k inputs whose rates are at least a quarter of the k-th highest rate r_(k), a variant suggested in [1] | none stated | O(log n + log(1/r_min)) auxiliary neurons for every k, O(n log n / r_(k)) rounds (Theorem 4) | Proof.paper |
 
-Here r_min is a known lower bound for r*. Let r_min be at least 1/poly(n). Then A = 1 gives O(log n) auxiliary neurons with O(n log n / r*) rounds, and A = n / log n gives a sublinear number, O(n log log n / log n), with only O(log² n / r*) rounds. To our knowledge the bounds are new.
+Here r_min is a known lower bound for r*, and in Theorem 4 for r_(k). Let r_min be at least 1/poly(n). Then A = 1 gives O(log n) auxiliary neurons with O(n log n / r*) rounds, and A = n / log n gives a sublinear number, O(n log log n / log n), with only O(log² n / r*) rounds. To our knowledge the bounds are new.
 
 *Remark (one counter for each input).* For O(log n / r*) rounds a simple race is enough. Every input has its own binary counter up to h = Θ(log n), and the first input that reaches h wins, with the smallest index in case of a tie. By Chernoff's bound the input with rate r* reaches h within 2h/r* samples, and no input with a rate of at most r*/4 does, with high probability. This takes O(n log log n) auxiliary neurons and no r_min.
 
@@ -21,7 +22,7 @@ The model is that of [1]. The network works in rounds. A neuron u with bias b(u)
 
 Input i fires in every round with probability r_i, independently of all other inputs and rounds [1, Section 6.1.2]. Let r* = max r_i > 0. The network has *selected* input i in round t if from round t on output i fires in every round and no other output fires.
 
-**Gates.** We use neurons with integer weights and an integer threshold T ≥ 1, which fire if and only if the weighted sum is at least T. With doubled weights and the bias 2T − 1 the potential is an odd integer, positive if and only if the gate has to fire. So a gate is wrong with probability at most n^{−c'}, where c' grows as the constant in λ gets smaller. A *coin* is a neuron with bias 0 and no incoming edges, which fires with probability 1/2 in every round. The theorems are stated for exact gates and fair coins. In the model with the sigmoid, let r* (in Theorem 2 the sum Σ r_j) be at least 1/poly(n). Then the theorems hold up to an additional error probability of n^{−c}, and the selected output stays the only one for every polynomial number of rounds.
+**Gates.** We use neurons with integer weights and an integer threshold T ≥ 1, which fire if and only if the weighted sum is at least T. With doubled weights and the bias 2T − 1 the potential is an odd integer, positive if and only if the gate has to fire. So a gate is wrong with probability at most n^{−c'}, where c' grows as the constant in λ gets smaller. A *coin* is a neuron with bias 0 and no incoming edges, which fires with probability 1/2 in every round. The theorems are stated for exact gates and fair coins. In the model with the sigmoid, let r* (in Theorem 2 the sum Σ r_j, in Theorem 4 the rate r_(k)) be at least 1/poly(n). Then the theorems hold up to an additional error probability of n^{−c}, and the selected outputs stay the only ones for every polynomial number of rounds.
 A neuron that would need outgoing weights of both signs is replaced by two copies with the same incoming edges. This is never done with inputs, outputs or coins.
 
 ## Theorem 1
@@ -70,17 +71,40 @@ In every slot the network draws a uniform position i from log₂ n coins, reads 
 
 The network has the start, a ring of nine neurons, the position register, `done`, S and the outputs as above, with `done` in place of F_a. An OR gate of the outputs switches `done` on. If `done` is off, each bit of the register is overwritten once in every slot by a coin, which is first repeated by a gate, so that only this gate and never the coin is split into two copies. This needs O(log n) auxiliary neurons. The start depends on the first spike of any input, but the first sample is taken in a later round, so the samples are independent of it. The start takes 1/(1 − Π_j(1 − r_j)) rounds on average, which is O(1 + 1/Σ_j r_j). ∎
 
+## Selecting k inputs
+
+In [1, Section 6.1.2] it is called interesting to understand the network size and the time for selecting k inputs with the highest or near-highest rates. Let r_(k) be the k-th highest rate. The network has *selected* a set W of inputs in round t if from round t on exactly the outputs of W fire in every round.
+
+**Theorem 4.** *Let n ≥ 2 be a power of two, 1 ≤ k ≤ n, c > 0 and 2^{−n} ≤ r_min ≤ 1. There is a network with O(log n + log(1/r_min)) auxiliary neurons that for all rates with r_(k) ≥ r_min selects k inputs with rates above r_(k)/4 within O(n log n / r_(k)) rounds, with probability at least 1 − n^{−c}.*
+
+The number of auxiliary neurons does not grow with k. The set of the winners is stored by the outputs themselves, which have self-loops. The inputs are tested one after the other, which gives the factor n in the number of rounds.
+
+*Algorithm.* It is that of Theorem 1 with A = 1, with two changes. An input that reaches 3m/4 spikes in its window is a winner, and the algorithm goes on until there are k winners. Later windows of a winner are passed without counting.
+
+*Correctness.* Let k₀ = ⌈log₂(1/r_(k))⌉ ≤ K. As in Lemma 3, with probability at least 1 − n^{−c} there is no error in the stages 0, ..., k₀. Then each of the at least k inputs with a rate of at least r_(k) ≥ 2^{−k₀} becomes a winner in stage k₀ at the latest, unless there are k winners before. A winner of a stage k' ≤ k₀ has a rate above 2^{−k'−1} ≥ 2^{−k₀−1} > r_(k)/4. The number of samples is at most 2nm2^{k₀} < 4nm/r_(k).
+
+*Network.* The start, the ring, the position register with ν = log₂ n bits, the time in the window, the stages and the counter are those of Theorem 1. A register with ⌊log₂ k⌋ + 1 bits holds the number w of winners. While w < k, the following happens in each slot. The outputs have the threshold 2ν + 1.
+
+- *Reading.* For each bit of the position register one of two gates fires, one for the value 1 and one for the value 0. Output i has weight 2 from the ν gates that agree with the digits of i, weight 1 from input i, and weight 2ν + 1 from itself. So an output that is off goes on if and only if it is the output of the present position and its input has fired, since all others get at most 2(ν − 1) + 1. An output that is on stays on.
+- *Counting.* One gate with weight 1 from all outputs, weight −2^b from bit b of the register for w, and threshold 1 tests whether more than w outputs are on. This is the case if and only if the present position belongs to no winner and its input has fired. We call this a hit. At a hit the counter is increased by 1.
+- *Switching off.* If the counter was below 3m/4 − 1 at a hit, the output of the present position is switched off again. For this, 2ν gates with the position and one more gate fire in the same round. Output i has weight −2 from the ν gates that agree with the digits of i, and weight 2(ν − 1) from the additional gate. An output that is on and does not belong to the present position gets at least 2ν + 1 − 2(ν − 1) + 2(ν − 1) = 2ν + 1 and stays on. The output of the present position gets at most 2ν + 1 + 1 − 2ν + 2(ν − 1) = 2ν and goes off. An output that is off gets at most 2(ν − 1) + 1 and stays off.
+- *A new winner.* If the counter was 3m/4 − 1 at a hit, nothing is switched off, and w is increased by 1. So the output of the present position stays on, and there are no more hits in its later samples.
+
+The spikes of the inputs in other rounds do no harm, since an output that is off then gets at most 1 or 2(ν − 1) + 1. When w = k, one gate that tests this blocks all reading, and the k outputs of the winners stay on. The outputs have only positive outgoing weights, to themselves and to the counting gate. All parts together have O(ν + log m + K + log k) = O(log n + log(1/r_min)) auxiliary neurons, and a slot takes 13 rounds. ∎
+
 ## Scope
 
-- In these networks the product of the number of blocks and the number of rounds is of the order n log n / r*. No lower bound is claimed.
+- In these networks the product of the number of blocks and the number of rounds is of the order n log n / r*, and in Theorem 4 the number of rounds is of the order n log n / r_(k). No lower bound is claimed.
 - The rates do not change over time.
 - The networks do not recover from arbitrary initial states.
 
-Not formalized: Theorems 1 and 2.
+Not formalized: Theorems 1, 2 and 4.
 
 ## Numerical check
 
 `sim/winner.py <seed> <seconds>` builds the networks from threshold gates, checks that no bias is negative and that every neuron has one sign, and starts with all neurons off. For Theorem 1 with (A, n) = (1, 8), (2, 8), (8, 8), (1, 32), (4, 32), (32, 32) the network chose the same winner as the algorithm on the same spikes in each of 1,572 runs, with 96, 115, 245, 105, 178 and 922 auxiliary neurons. The algorithm alone was run 116,969 times for n = 256 and m = 256, with all rates except the highest one below a quarter of it, and always chose the right input. The windows of the networks (m = 8 and 16) are shorter than Lemma 3 asks for, so these runs test the wiring and not the error probability. For Theorem 2 with n = 8 the frequencies of the winners were compared with r_i / Σ r_j by a chi-square test. The sigmoid of the model is replaced by its limit: exact gates and fair coins.
+
+`sim/k_winners.py <seed> <seconds>` does the same for Theorem 4. For (n, k) = (8, 2), (8, 5), (16, 3), (32, 4) the network with 107, 111, 122 and 135 auxiliary neurons selected the same k winners as the algorithm on the same spikes in each of 1,769 runs, and they stayed the only outputs that fired. The algorithm alone, with n = 256, k = 10, windows of m = 512 and all other rates equal to a quarter of the k highest ones, was right in each of 4,976 runs.
 
 ## References
 
