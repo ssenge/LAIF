@@ -1,0 +1,13 @@
+name = "spiking"
+defaultTargets = ["KHop"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "KHop"
+
+[[lean_lib]]
+name = "KHopAxioms"

@@ -17,7 +17,7 @@ The earlier numbers of neurons and time steps are from [1, Section 4.1]. It is a
 
 So up to a constant factor the bound on the number of edges costs no time, compared with the bound for ordinary shortest paths in [1, 2]. For edge lengths up to U a second network of [1, 2] takes time O(m log(nU)), which is faster if L is larger than about m log(nU). A conventional algorithm for this problem takes O(km) steps [2], and this is optimal up to subpolynomial factors under common hypotheses of fine-grained complexity [3]. This does not conflict with the bound here, which depends on L. To our knowledge the bound is new.
 
-Status: Proof.paper, with a simulation of the network. Not formalized in Lean.
+Status: Proof.Lean.main. The theorem below, with all firing times, and the numbers of neurons and synapses are proved in Lean 4 with the standard axioms only. There is also a simulation of the network.
 
 ## Model
 
@@ -74,6 +74,20 @@ by the recursion D_h(v) = min_{e=(u,v)} (D_{h−1}(u) + ℓ_e) for h ≥ 1 and v
 ## Scope
 
 The time counts the set-up (one step per neuron and synapse) and the steps until the target fires, as in [1, 2] without the costs of moving data. Synapses with long delays and neurons without leak (τ = 0) are part of the model of [2]. The delays are proportional to the edge lengths, so the time depends on L, as for the bound O((m + L) log k).
+
+## Lean
+
+`lean/KHop/Main.lean` holds the proof in Lean 4 with Mathlib. `Net` and `Net.Run` are the neuron model above for general networks, and `net g k` is the network of this page for a directed graph `g` with positive integer edge lengths and a source that no edge enters.
+
+- `fires_iff`: in every run the neuron of a vertex v fires exactly at the times 4ρ + 8d, where ρ ≤ k and d is the least length of a walk from the source to v with at most k − ρ edges.
+- `first_spike`: the first spike is at time 8·D_k(v). `never_fires`: without such a walk the neuron never fires.
+- `exists_run`: the network has a run. `Net.Run.unique`: a network with positive delays has at most one.
+- `card_neuron`, `card_syn`: n + m + 2 neurons and 5m + 3 synapses.
+- `demo`: a graph with three vertices in which the bound on the number of edges changes the answer, so the statement has content.
+
+`lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: the total time O(n + m + L), which adds the size of the network to the 8L steps as in [1, 2], the bounds for the number of spikes and the voltages, and the earlier bounds in the table.
 
 ## Numerical check
 
