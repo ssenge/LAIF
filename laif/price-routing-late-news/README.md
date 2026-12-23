@@ -12,10 +12,12 @@ Posted 2026-12-23.
 | Reacting demand, background traffic and capacities that change from round to round, unknown to the nodes | As above | If γθh²mG ≤ 1/8, with G ≥ W a bound on the imbalance of a road in one round, the average excess over the optimum of each single round is at most W log(Π)/θ plus a term of order at most ((constant + total weighted change) / number of rounds)^{1/2} for a fixed step (Theorem 4) | Proof.paper |
 | For constant demand, the same rule when each road chooses its own step from the flow it sees, without knowing the total demand | As above | With γ_a = 1/(5θh²mU_a), where U_a follows the largest flow or imbalance seen on road a, the rule converges to the same limit from every start of U (Theorem 5) | Proof.paper |
 | For constant demand, price = g times the expected waiting time in a virtual queue of the road | As above | Converges if gθhκτ ≤ 1/5, with τ the largest age (min) of news from h hops away and κ ≥ 1 the largest ratio of possible demand to capacity ρC_a; for m = 1 and every h ≥ 2 a network with κ = 2 is linearly unstable above gθhτ = π² (Corollary of Theorems 2 and 5) | Proof.paper |
+| Regions that pass combined road prices up and down a tree, so that all nodes use the prices of one same round; any two regions exchange a message in one round, whatever the distance | As above; to our knowledge no bound for prices combined over nested regions | Same limit whenever γθWh(2⌈log_q h⌉ + 1/2) < 1, with at most q parts per region (Theorem 6), against at most order 1/(θWh²) hop by hop; an instability threshold for prices of one common age A; a bound on the average excess when demand and capacities change (Theorem 7). In the network of Theorem 2 with q = 4 the threshold is about half the hop-by-hop one for h = 4, equal for h = 16 and 3.1 times higher for h = 64 | Proof.paper |
+| Every routing rule, also randomized and with unlimited messages, when news travels one road per round; one origin and destination, changing capacities | To our knowledge no bound of this kind | On a network of two routes of h roads, every rule loses at least (h − 1)/4 times the total weighted change of the capacities on some sequence, and one rule never loses more than h − 1 times it; regions lose at most 2⌈log₂ h⌉ + 2 times it, which is less on that sequence for all h ≥ 66 (Theorem 8) | Proof.paper |
 
 In words: road prices and local splits reach a routing that is near-optimal in free-flow time, even though every node works with old numbers, if prices move slowly
 enough. The guaranteed step shrinks with the square of the route length and inversely with the time between messages, and it grows
-when fewer vehicles react.
+when fewer vehicles react. On long routes, combining prices over regions keeps the news fresher than passing it from node to node, provided that messages between regions do not take longer with the distance.
 
 ## Model
 
@@ -183,9 +185,105 @@ In the network of Theorem 2 with equal U_a(0) ≤ 2W on route A, for m = 1 and w
 
 So the step and the number of roads drop out, and for given g, h and κ only the age of the news counts: news that is twice as fast allows drivers to react twice as sharply. The condition compares the drivers' reaction with the age of the news, and the bound in 2 is one on the order; its constant is large.
 
+## Regional tables
+
+So far each node knew only its neighbours' values, and the price of a road j hops away was j rounds old. Now regions pass on combined prices, so that all nodes decide on the prices of one same round.
+
+*Regions.* Fix a destination b. The rank of a node is the largest number of roads on an allowed route from it to b. It lies between 1 and h for the nodes other than b that have an allowed route, and it falls along every allowed road. For q ≥ 2 split the ranks 1, ..., h into at most q intervals, each of these again, and so on, evenly, until every interval
+is a single rank. This tree has depth ℓ = ⌈log_q h⌉. The region of an interval I is the set of nodes with rank in I. An allowed route visits the nodes of a region in one stretch, if at all.
+
+*Tables.* An entry of a region is a node of it where trips can start in some round or that an allowed road from outside leads to. An exit is a node outside that an allowed road from inside leads to; b counts as an exit. The table of a region gives for an entry p and an exit x
+
+    M_I(p, x) = −(1/θ) log Σ exp(−θ Σ_a (c_a + λ_a)),
+
+where the sum is over the allowed routes from p to x that have all nodes except x in I, and is +∞ if there is none. A region of a single rank reads its table from its nodes' own roads.
+
+*One pass.* (up) A region gets the tables of its parts and combines them, from low rank to high, by sums and soft minima. (down) From the values V of its own exits, a region computes with the tables of its parts the values V of all their exits and sends them on. The whole tree starts from V(b) = 0. Parts that are single ranks at a smaller depth wait, so that all of them act in the same round, and all destinations use the same ranks 1, ..., h. After ℓ messages up and ℓ messages down every node has the values
+V of the ends of its roads. A new pass starts in every round, and a message takes one round.
+
+*Splits.* In round k all nodes use the prices and values of the pass that started in round k − A: node v gives road a the weight exp(−θ(c_a + λ_a(k − A) + V(head of a))), also with its own prices from round k − A. So A = 2ℓ = 2⌈log_q h⌉. A message sent in round k can be used from round k + 1 on. If messages leave only in every m-th round, for all regions together, a node uses the newest pass that has reached it, and its age d_k varies from round to round and is at most A = 2ℓm. Before round 0 all prices are 0, and the nodes start with the values for these prices.
+The prices are updated by (1) as before. This assumes that the regions can exchange a message in one round whatever their distance, for example over the internet, that a region at depth j keeps the tables of its parts for 2j rounds, and that nodes keep their prices of the last A rounds. The regions are sets of ranks, not areas on a map, and each destination has its own.
+
+## Theorem 6 (safe step with regional tables)
+
+*Let all nodes use, in each round k, the consistent splits for the prices λ(k − d_k) of one common round, with 0 ≤ d_k ≤ A.*
+
+1. *If γθWh(A + 1/2) < 1, then F(k) converges to the same F\* as in Theorem 1. With regional tables and a message in every round, γθWh(2⌈log_q h⌉ + 1/2) < 1 is enough.*
+2. *If d_k = A in every round, the equilibrium of the network of Theorem 2 is linearly unstable as soon as γθWh > 8 sin(π/(4A + 2)), and this is at most 4π/(2A + 1). Below this value small disturbances of the flow decay geometrically.*
+
+*Proof.* **Tables.** An allowed route from an entry of I to an exit of I splits in exactly one way into its stretches in the parts of I, and each stretch starts at an entry of its part and ends at an exit of it. The terms exp(−θ·) multiply along the stretches and add over the routes. So the way up gives exactly M_I, and the way down gives
+exactly V(v) = −(1/θ) log Σ exp(−θ·), the sum over all allowed routes from v to b, at the prices of the round in which the pass started. Every exit of a part of I is a node of another part of I or an exit of I, so its value is known when it is needed.
+
+**1.** All nodes use the same prices, so F(k) = F(λ(k − d_k)) for the flow F(λ) of Theorem 1. By (3) the map F has Lipschitz constant L = θhW, so e(k) = F(k) − F(λ(k)) satisfies
+
+    |e(k)| ≤ L Σ_{i=1..A} |s(k − i)|.
+
+As in step 7 of the proof of Theorem 1, g(λ(k+1)) − g(λ(k)) ≥ (1/γ − L/2)|s(k)|² − (L/2) Σ_{i=1..A} (|s(k)|² + |s(k − i)|²). Summed over k, each |s(k)|² has a factor of at least 1/γ − L(A + 1/2) > 0. The end of that proof applies word for word, and different steps are treated as there.
+
+**2.** Let y(k) be the flow on the first of the two routes minus W/2 and κ = γθWh/4. Each of the h prices moves by γy(k), and the origin sees all of them A rounds late, so y(k+1) = y(k) − κ·y(k − A) and the modes satisfy z^A(z − 1) = −κ. On z = e^{iω} this means 2|sin(ω/2)| = κ and, for 0 < ω ≤ π, (2A + 1)ω = π plus a multiple of 4π.
+The smallest such κ is 2 sin(π/(4A + 2)). For small κ > 0 all modes lie inside the unit circle, one near 1 − κ and the others near 0. At a crossing the derivative z′ of z in κ satisfies Re(z′/z) = (2A + 1)(1 − cos ω)/(κ|(A + 1)z − A|²) > 0, so modes only move outwards. ∎
+
+## Theorem 7 (changing demand with regional tables)
+
+*Setting of Theorem 4, with the splits of Theorem 6. If γθWh(A + 1/2) ≤ 1/2, then for every K ≥ 1*
+
+    average of excess(k) over k < K  ≤  W log(Π)/θ + ( √n (Λ + γG) + 1/θ ) ( 2 (D + Var) / (γK) )^{1/2}.
+
+*Proof.* Put λ′ = λ(k − d_k). The route law of round k minimizes, for each trip, the expected c + λ′ minus entropy/θ. So for every route flow x of the same demand cost(F) + λ′·F ≤ cost(x) + λ′·x + W log(Π)/θ. Replacing λ′ by λ(k) changes the two sides by at most 2Wh max_a |λ′_a − λ_a(k)| together, and as in part a of the proof of Theorem 4,
+
+    excess(k) ≤ W log(Π)/θ + 2Wh Σ_{i=1..A} |s(k − i)| + √n (Λ/γ + G)|s(k)|.
+
+Part 1 of Theorem 6, applied to g_k as in part b there, gives (1/γ − L(A + 1/2)) Σ|s(k)|² ≤ D + Var, and the bracket is at least 1/(2γ). So the average of |s(k)| is at most S = (2γ(D + Var)/K)^{1/2}. With 2WhA ≤ 1/(θγ) the claim follows. ∎
+
+*What the regions give.* For fixed q and routes of h roads the guaranteed safe step is of order 1/(θWh log h). With hop-by-hop news no guarantee for all networks can exceed order 1/(θWh²) (Theorem 2).
+The advantage grows with the length of the routes and is absent on short ones: in the network of Theorem 2, with q = 4 and equal rounds, the instability threshold with regions is about half the one hop by hop for h = 4, about the same for h = 16, 3.1 times higher for h = 64 and more than 9.5 times higher for h = 256.
+The gain comes only from messages that reach any distance in one round. If a message needed one round per road, A would be at least of order h, and the regions would gain nothing.
+If every node could send its prices to every other node in one round, this would give A = 1, but each node would then receive the prices of the whole network. The regions stand between the two. When a node may receive at most q messages per round, on a schedule fixed in advance, news from at most (q + 1)^a nodes reaches it within a rounds,
+so no such scheme brings the prices of h successive nodes to the origin with an age below log h / log(q + 1), and the age 2⌈log_q h⌉ has the best possible order for fixed q.
+A table has one number per entry and exit, for each destination. Where every rank has few nodes and few roads skip ranks it is small; in general it can have more numbers than the network has roads, so the regions save time and messages per node, not always work.
+
+## Any rule with hop-by-hop news against regions
+
+Theorems 1 to 7 are about price rules. In this section the total loss is compared for every rule, and only the age of the news matters.
+
+*Setting.* One origin s with constant demand W and one destination. Only the R_a(k) change, with R_a(k) ≥ 0, and the node at the start of road a sees R_a(k) in round k. As in Theorem 4, excess(k) = cost(F(k)) + Λ Σ_a (F_a(k) − R_a(k))⁺ − OPT(k) ≥ 0, and Var = Λ Σ_a Σ_{k≥1} |R_a(k) − R_a(k − 1)|. All nodes know the values R(0) from the start, and R(j) = R(0) for j < 0.
+*Hop-by-hop news* means that in round k a node knows, about a road whose start is j hops away from it, only R(0) and the values up to round k − j. News may cross a road in both directions. Message lengths, memory, computation and random choices are not limited, and the rule may know the network, W and Λ.
+
+*Regions on a series-parallel network.* A series-parallel network is built from single roads by series and parallel composition. Let it have n roads and let d be the largest number of nested compositions, alternately series and parallel, around one road. Order the regions as a binary tree: every road is a region, and the parts of each composition are merged in pairs, in their order, along an alphabetic code tree
+weighted by numbers of roads. A region I keeps one curve, f_I(y): the least cost plus Λ times overload of sending y through it. For a road f_a(y) = c_a y + Λ(y − R_a)⁺; in series f = f_1 + f_2, in parallel f(y) = min { f_1(u) + f_2(y − u) : 0 ≤ u ≤ y }. Curves go up the tree. On the way down each region is told its flow and divides it among its two parts in the best way,
+with the curves of the same pass, which it has kept. Each message goes one level per round, whatever the distance, a new pass starts in every round, and every node splits by the flows of the pass that started A rounds ago.
+
+## Theorem 8 (loss and age of the news)
+
+1. *(Hop by hop, every rule.) For all h ≥ 2, W, Λ > 0 and N ≥ 1 there are a series-parallel network of two disjoint routes of h roads each and, for every rule with hop-by-hop news, a sequence R of (N + 1)(h − 1) rounds with*
+
+       expected total excess ≥ N(h − 1)WΛ/4    *and*    Var ≤ NWΛ,    *so*    expected total excess ≥ ((h − 1)/4) · Var.
+
+   *On this network the rule that splits by R(k − h + 1) uses hop-by-hop news only and has total excess ≤ (h − 1) · Var for every R, so the order is right up to a factor of 4.*
+
+2. *(Regions.) On every series-parallel network the regions give, for every sequence R, total excess ≤ A · Var with A ≤ 2(log₂ n + 2d). On the network of part 1, A = 2⌈log₂ h⌉ + 2.*
+3. *(Rounded curves.) Let S ≥ 1 be an integer, and let each road first replace its curve by the linear interpolation between the points 0, W/S, 2W/S, ..., W. Then every message up the tree has S + 1 numbers, and total excess ≤ A · Var + MΛW/(4S), where M counts the pairs of a road and a round in which R_a < W is not a multiple of W/S. On the sequence of part 1, M = 0 already for S = 1.*
+
+*So on the sequence of part 1 the regions lose at most a fraction 4A/(h − 1) = O(log h / h) of the expected loss of the rule with hop-by-hop news.*
+
+*Proof.* **1.** Route A is shorter than route B by Λ/2. All R_a are W except that of the last road z of A. The rounds are cut into epochs 0, ..., N of h − 1 rounds; in epoch n, R_z = W·S_n with S_0 = 1 and independent fair coins S_1, ..., S_N ∈ {0, 1}. The start of z is h − 1 hops from s along A and h + 1 hops the other way round. So in every round of an epoch n ≥ 1 the origin knows
+only S_0, ..., S_{n−1}, which are independent of S_n. No other node has a choice, and the origin sees no flow but its own. Let x be the flow it sends into A. If S_n = 1 all of W fits on A and the excess is (W − x)Λ/2. If S_n = 0 the best is to send everything to B, and the excess is xΛ − xΛ/2 = xΛ/2. Given what the origin knows, the mean is WΛ/4 whatever x is.
+Summed over the N(h − 1) rounds of the epochs 1, ..., N the mean over the coins and the rule is N(h − 1)WΛ/4, so some sequence reaches it. Every sequence has at most N changes, each of WΛ. The origin is at most h − 1 hops from the start of every road, so it knows all of R(k − h + 1); the loss step of part 2 with h − 1 in place of A gives the upper bound.
+
+**2.** *Exactness.* The curves are convex and the recursions are the definition of the least cost of a composition, so the root knows the least cost for W and the way down gives an optimal flow for the values R′ = R(k − A). So F(k) minimizes cost + ΛΣ(F_a − R′_a)⁺.
+*Loss.* Let F° be optimal for R = R(k). Going over from R′ to R changes the total of F(k) minus the total of F° by the sum over a of φ_a(F_a(k)) − φ_a(F°_a), where φ_a(y) = Λ(y − R_a)⁺ − Λ(y − R′_a)⁺. The values of φ_a lie in an interval of length Λ|R_a − R′_a|, and for R′ the difference is at most 0. So
+excess(k) ≤ Λ Σ_a |R_a(k) − R_a(k − A)| ≤ Λ Σ_a Σ_{i=0..A−1} |R_a(k − i) − R_a(k − i − 1)|, and summed over k each change counts at most A times.
+*Age.* An alphabetic code gives a part with w of the w′ roads of its composition a depth of at most ⌈log₂(w′/w)⌉ + 1 < log₂(w′/w) + 2, in the given order. Along the at most d compositions around a road the logarithms telescope to at most log₂ n. So the tree has height at most log₂ n + 2d, and A is twice the height. In part 1 a balanced tree over the h roads of each route has height ⌈log₂ h⌉, and one more level joins the routes.
+
+**3.** The interpolated curve is convex, equals the old one except on the interval with the kink, and is above it by at most ΛW/(4S); it equals the old one everywhere on [0, W] if R_a ≥ W or R_a is a grid point. Sums of convex functions that are linear between the grid points are of the same kind, and so is their minimum in the parallel rule. So S + 1 numbers are enough. The flow F(k) minimizes the interpolated total for R′, so its true total for R′ is above the least one by at most ΛW/(4S) for each road with a kink between grid points.
+With this number in place of 0, the loss step of part 2 gives the claim. ∎
+
+*Scope.* The gain comes only from the age of the news: a region is assumed to reach its parts and its parent in one round, whatever the distance. If a message needed one round per road, the regions would not be faster in order. If every node could send to every other node in one round, sending all R_a everywhere would give an age of 1, and one centre that hears all roads an age of 2; with regions, no region receives more than three messages per round.
+The lower bound of part 1 exceeds the upper bound of part 2 for all h ≥ 66; the news of the regions is younger than the hop-by-hop news, A < h − 1, from h = 12 on. The comparison is for the sequence of part 1: if the capacities change completely in every round, no news is of use to either side. On other networks regions can have older news than hop-by-hop messages, for example with many nested compositions. Part 2 is for one origin and one destination on series-parallel networks, which general road networks are not.
+
 ## Scope
 
-- Theorems 1 to 3 and 5 and the Corollary: constant demand and background traffic. Theorem 4: changes from round to round, not within a round, and the bound says something only when the change per round is small. All: fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
+- Theorems 1 to 3 and 5 and the Corollary: constant demand and background traffic. Theorem 6: constant demand and background traffic. Theorems 4, 7 and 8: changes from round to round, not within a round, and the bounds say something only when the change per round is small. All: fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
 - The constants 1/4 and 2π² differ by a factor of about 80. No condition in terms of h, W and θ alone can allow more than γθW = 8 sin²(π/(2h)), which is 0.54 for h = 6, by the network of Theorem 2. Many networks tolerate more: in `sim/local_limit.py`, on 30 random layered networks (seed 1) with h from 2 to 6, the computed limit of local stability for m = 1 is at least 1.4, with medians between 2.1 and 3.0 for each h. For linear stability of the equilibrium the order in h is matched for m = 1 and the order in m for h = 2; the product h²m is not shown to be necessary for both large.
 - The limit is in terms of free-flow time. Queues on the way to the limit are not bounded here, and Theorem 4 prices overload at Λ per vehicle instead of turning it into waiting time.
 - The method, dual ascent with delayed gradients, is standard [1, 2, 7]. The new parts, to our knowledge, are steps 3 to 6 of the proof of Theorem 1, which treat news that travels inside the values, and instability thresholds of matching order in h (m = 1) and in m (h = 2).
@@ -196,6 +294,8 @@ So the step and the number of roads drop out, and for given g, h and κ only the
 - `sim/check_step.py`: error bound (2), convergence at the step 1/4 to the capped optimum with background traffic (against a linear program), and the thresholds of Theorems 2 and 3, on random layered networks.
 - `sim/check_changing.py`: Theorem 4 with periodically changing demand and capacities, against the linear-programming optimum.
 - `sim/check_own_step.py`: Theorem 5, its error bound, and rounds to the limit for copies of a network.
+- `sim/check_regions.py`: Theorems 6 and 7. Tables passed up and down the regions against direct values, convergence to the capped optimum, the instability threshold, and the average excess against a linear program.
+- `sim/check_any_rule.py`: Theorem 8. Curves passed up and down on random series-parallel networks against a linear program, and the network of part 1 with six hop-by-hop rules.
 - `sim/check_waiting.py`: the Corollary, convergence at gθhκτ = 1/5 on random networks and the swings of the network of Theorem 2 just below and above the threshold.
 - `sim/local_limit.py 1 30` (seed, number of networks): limit of local stability on random networks, from the eigenvalues of the delayed linear system.
 
