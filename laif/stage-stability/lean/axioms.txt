@@ -1,0 +1,7 @@
+'StageStability.critInvSq_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageStability.critInvSq_cycle_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageStability.critInvSq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageStability.critInvSq_twoStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageStability.critInvSq_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageStability.slow_cycles_destabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageStability.twoStage_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]

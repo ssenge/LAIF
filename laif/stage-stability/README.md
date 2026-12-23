@@ -14,10 +14,10 @@ communities with several patches coupled by dispersal, a related block structure
 | Result | Statement | Status |
 |---|---|---|
 | Theorem 1 | The exact critical complexity $K_c$ for any number of stages, any stable life cycles with bounded rates (different for each species) and Gaussian interactions with any nondegenerate covariance across stages | Claim |
-| Theorem 2 (i) | For equal correlation $\rho$ and competition $c$ between the stages, $K_c\le(1+(L-1)c)/\sqrt{1+(L^2-1)\rho}$ for every life cycle, and this is sharp. For $L=2$, $c=1$ it is the limit of [1] for equal maturation and reproduction rates tending to infinity, so no life cycle in this setting is more stable. Fast life cycles with unequal rates stay below the bound | Claim |
-| Theorem 2 (ii) | For $\rho\ge0$ and nonnegative off-diagonal entries of the life cycle matrices, $K_c^{-2}$ is the largest eigenvalue of an explicit 2×2 matrix | Claim |
-| Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Claim |
-| Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$. Implied by [4] | Claim |
+| Theorem 2 (i) | For equal correlation $\rho$ and competition $c$ between the stages, $K_c\le(1+(L-1)c)/\sqrt{1+(L^2-1)\rho}$ for every life cycle, and this is sharp. For $L=2$, $c=1$ it is the limit of [1] for equal maturation and reproduction rates tending to infinity, so no life cycle in this setting is more stable. Fast life cycles with unequal rates stay below the bound | Lean: the formula for $K_c$. Claim: that $K_c$ is the stability limit (Theorem 1) |
+| Theorem 2 (ii) | For $\rho\ge0$ and nonnegative off-diagonal entries of the life cycle matrices, $K_c^{-2}$ is the largest eigenvalue of an explicit 2×2 matrix | Lean: the formula for $K_c$. Claim: that $K_c$ is the stability limit (Theorem 1) |
+| Theorem 2 (iii) | The same for two stages with $0\le c\le1$ and every $\rho$ | Lean: the formula for $K_c$. Claim: that $K_c$ is the stability limit (Theorem 1) |
+| Theorem 2 (iv) | Two stages, $c=1$, $\rho=0$, equal maturation and reproduction rate $\Delta$: $K_c=2/\sqrt{1+\Delta^{-2}}$. Slow life cycles can lower the limit: it is below the one-stage value 1 exactly for $\Delta<1/\sqrt3$. Implied by [4] | Lean: the formula for $K_c$. Claim: that $K_c$ is the stability limit (Theorem 1) |
 | Theorem 3 | Two stages, equal correlation $\rho\in(-1/3,1)$, $0\le c\le1$, rates that are functions of the row sums of the interactions with at most linear growth and $\kappa$ bounded below, which includes the rule used in [1] for $\Delta>0$: the limit is given by the same 2×2 matrix with the law of the rates that the row sums induce. The dependence adds a term of rank 1, which never causes the instability first | Claim |
 | Theorem 4 | Any number of stages, equal correlation, bounded rates that are functions of the row sums: stable if $r_K<1$, with the law of the rates that the row sums induce, and the term of rank 1 satisfies $h(z)\ne1$ for $\mathrm{Re}\,z\ge0$; unstable if $r_K>1$ or $h(z)=1$ for some $\mathrm{Re}\,z>0$. For $L\ge4$ and $\rho=0$ there are such rates and values of $K$ for which the community is unstable through the term of rank 1, while with rates from an independent copy of the row sums it is stable | Claim |
 
@@ -229,6 +229,16 @@ Simulated example (`sim/outlier.py`): $c=1$, $\rho=0$, rate $R\,e^{-tZ_a}$ in ro
 | 8, 60, 0.8 | 4.3; 6.0 | 5.08 | 1.2 | 75 | 0.45 ± 0.45 | −1.78 ± 0.19 |
 | | | | | 150 | 0.88 ± 0.37 | −1.42 ± 0.12 |
 
+## Lean
+
+`lean/StageStability/`, Lean 4 with Mathlib, only the standard axioms (`lean/axioms.txt`):
+
+- `Basic.lean`: the map $T_z$ for $K=1$ and equal correlation $\rho$ (`transfer`) and `critInvSq`, the supremum of its spectral radius over $\mathrm{Re}\,z\ge0$. This is $K_c^{-2}$ by the definition of $K_c$ after Theorem 1. Also the life cycle matrices of Theorem 2.
+- `Main.lean`: Theorem 2. `critInvSq_ge` (the bound (i) for every stable life cycle, any number of species and stages), `critInvSq_cycle_tendsto` (its sharpness, for cycles with $L\ge2$ stages), `critInvSq_eq` (ii), `critInvSq_twoStage` (iii), `critInvSq_equal` and `slow_cycles_destabilize` (iv, with the threshold $\Delta<1/\sqrt3$).
+- `twoStage_nonvacuous`: a community of two species with unequal rates that satisfies the hypotheses of (i), (ii) and (iii), with a nonzero value of `critInvSq`.
+
+The theorems have no unproved premises. They are about the spectral radius of $T_z$; the random matrix $J$ does not appear in them.
+
 ## Simulations
 
 - `sim/logdet.py`: $\frac1n\log|\det(J-z)|$ of sampled matrices against $U_0$ from the Dyson formula, two and three stages, general covariance, 12 cases, difference below 0.02; $U_0>U^0$ exactly in the cases with $r(z)>1$.
@@ -243,7 +253,7 @@ Simulated example (`sim/outlier.py`): $c=1$, $\rho=0$, rate $R\,e^{-tZ_a}$ in ro
 ## Scope
 
 The equilibrium with all species present is prescribed, as in [1], and stability is local. Theorems 1 and 2 are for rates that do not depend on the random interactions, Theorem 3 for two stages with equal correlation, $0\le c\le1$ and rates given by the row sums, Theorem 4 for any number of stages with equal correlation and bounded rates given by the row sums. All interactions are present (connectance 1), and $\Delta=0$ in the rule of [1] is not covered. All statements are limits for $S\to\infty$; for small rates they need large $S$, see Theorem 3. The degenerate correlations $\rho=1$ and
-$\rho=-1/(L^2-1)$ are covered only by part (a) of Theorem 1. Not formalized: all statements.
+$\rho=-1/(L^2-1)$ are covered only by part (a) of Theorem 1. Not formalized: Theorem 1, which connects $K_c$ with the eigenvalues of the random matrix, and Theorems 3 and 4.
 
 ## References
 

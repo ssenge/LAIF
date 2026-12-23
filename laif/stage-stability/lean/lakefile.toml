@@ -1,0 +1,13 @@
+name = "stagestability"
+defaultTargets = ["StageStability"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "StageStability"
+
+[[lean_lib]]
+name = "StageStabilityAxioms"
