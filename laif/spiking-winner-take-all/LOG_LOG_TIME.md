@@ -50,7 +50,7 @@ outputs, and a, s for the states of the inhibitors. The potentials are as follow
 
     11 gamma x + 7 gamma y - 4 gamma a - 5 gamma s - 10 gamma + (sum of e over the firing special outputs).
 
-Here e = gamma/2 in layer 1, e = (gamma + ln(q/(1 - q)))/4 in layer 2i + 1 for the q of level i, and e = 0 otherwise. Since theta <= n, every level has
+Here e = gamma/2 in layer 1, e = (gamma + ln(q/(1 - q)))/4 in layer 2i + 1 for the q of level i, i = 1, ..., I, and e = 0 otherwise. Since theta <= n, every level has
 q >= K/(2n) >= 6/n, so e >= 0.
 
 *Special output* with own state z and c firing outputs in the layer before:
@@ -69,7 +69,7 @@ All thresholds are at most n, so E >= 2 gamma in every case, and all signs are a
 
 ## 2. Rules without errors
 
-The following rules are read off from the potentials. "On" and "off" mean a potential of at least gamma and at most -gamma. A neuron makes an *error* if it does not follow a rule that
+The following rules are read off from the potentials. In the layers 2i and 2i + 1 the index i runs from 1 to I. "On" and "off" mean a potential of at least gamma and at most -gamma. A neuron makes an *error* if it does not follow a rule that
 applies. This has probability at most e^{-gamma}.
 
 *Ordinary outputs*, if at most one special output fires, or all firing special outputs lie in layers 0 and 1, or all lie in one layer:
@@ -126,11 +126,11 @@ Proof. One ordinary output: it stays on by (Y2), the others are off by (Y0) and 
 Proof. *(i) Leaving s = 1.* While s = 1, by (S1) the lowest layer with a firing output increases in every step. So after at most 2I + 3 such steps no
 special output fires, and s is off in the next step by (I0). Hence, if s = 1 at some time, there is a first later time t with s = 0, at most 2I + 5 steps later, and s = 1 at time t - 1. By (I1), at time t - 1 at most one special
 output fired, and k = 0 at time t - 1 or no special output fired or the only one was U and k = 1. By (S1) and (S3) no special output fires at time t: one that fired at time t - 1 has no firing output in the layer before. By (A1) a is off at time t, unless U fired and
-k = 1 at time t - 1. If a is off, the state is fresh. Otherwise, if a = 0 at time t - 1 and the input of the firing ordinary output fires, this output stays on by (Y2), and the state at time t is stable. If a = 1 at time t - 1, or if its input
-is silent (which is possible only if t - 1 = 0), it is switched off by (Y3) or (Y0), so no output fires at time t, and (a, s) = (1, 0). By (S6), (Y1), (A0) and (I0) the state at time t + 1 is fresh.
+k = 1 at time t - 1. If a is off, the state is fresh. Otherwise, if a = 0 at time t - 1 and the input of the firing ordinary output fires, this output stays on by (Y2), and the state at time t is stable. If its input is silent,
+it is switched off by (Y0), and if its input fires and a = 1 at time t - 1, by (Y3). In both cases no output fires at time t, and (a, s) = (1, 0). By (S6), (Y1), (A0) and (I0) the state at time t + 1 is fresh.
 
 *(ii) s = 0 at the start.* If s = 1 at time 1, then (i) applies from there. Let s = 0 at times 0 and 1. By (I1) at most one special output fires at time 0. By (Y0) only
-ordinary outputs with firing input fire at time 1. If no output fires at time 0, then a = 0 at time 1 by (A0). For a = 0 the state at time 0 is fresh. For a = 1 no output is switched on by (Y1) and (S6), and
+ordinary outputs with firing input fire at time 1. If no output fires at time 0, then a = 0 at time 1 by (A0). If a = 0 at time 0, the state at time 0 is fresh. If a = 1 at time 0, no output is switched on by (Y1) and (S6), and
 the state at time 1 is fresh. If some output fires at time 0, then (a, s) = (1, 0) at time 1 by (A0). If at time 1 two special outputs fire, or one other than U and
 k >= 1, or U and k >= 2, then s = 1 at time 2 by (I1). The remaining cases at time 1 are:
 - k = 0 and no special output: at time 2 no output fires and (a, s) = (0, 0), a fresh state.
