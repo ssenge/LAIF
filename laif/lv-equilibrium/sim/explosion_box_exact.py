@@ -1,4 +1,4 @@
-"""Exact rational proof of case (c) of Proposition 6: gamma in (0,1], alpha in [1/2,1], y in [1/10, 1-c0].
+"""Exact rational proof of case (c) of Proposition 6 of explosion.md: gamma in (0,1], alpha in [1/2,1], y in [1/10, 1-c0].
 Uses only a step bound of Q'' (giving Ilow), log 2-H(1/2+x) >= 2x^2+4x^4/3+32x^6/15 (truncated positive series), rho >= 1-c^2/2.
 Also proves Q''(0.405) < 0.462, the numeric input of the bound on I. No floating point decides anything."""
 from fractions import Fraction as Fr
