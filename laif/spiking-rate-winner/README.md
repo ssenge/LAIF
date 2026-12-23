@@ -4,7 +4,7 @@
 
 In a non-binary winner-take-all problem, n input neurons fire at random with different rates, and a spiking network has to select an input whose rate is within a constant factor of the highest one. In [1, Section 6.1.2] a solution with O(n log n) auxiliary neurons is stated [2], and it is said that Ω(n log n) may in fact be necessary in the basic model, since a short firing history has to be recorded for each input. The networks below need fewer auxiliary neurons. They test groups of inputs in turns with common clocks, and for each group they keep only the binary number of spikes.
 
-Two points differ from [1]. The networks of Theorems 1, 2 and 4 start with all neurons off, while [1] asks for convergence from every initial state. For inputs with firing rates, no network of any size can, from every initial state, reach a winner within a bounded time and then keep it (Theorem 5). A network with O(log n + log(1/r_min)) auxiliary neurons works from every initial state for polynomially many rounds, if the winner may change once (Theorem 6). Its winner is at first only known to have a rate above r*/64, and the outputs do not show the winner in two of every D rounds, unless n more neurons are used. And the n output neurons, which are not counted as auxiliary, also read the inputs during the computation, so outputs fire before a winner is selected.
+Two points differ from [1]. The networks of Theorems 1, 2 and 4 start with all neurons off, while [1] asks for convergence from every initial state. For inputs with firing rates, no network of any size can, from every initial state, reach a winner within a bounded time and then keep it (Theorem 5). A network with O(log n + log(1/r_min)) auxiliary neurons works from every initial state for polynomially many rounds, if the winner may change once (Theorem 6). Its winner is at first only known to have a rate above r*/64, and the outputs need not show the winner in two of every D rounds, unless n more neurons are used. And the n output neurons, which are not counted as auxiliary, also read the inputs during the computation, so outputs fire before a winner is selected.
 
 | | Previous best bound | Here | Status |
 |---|---|---|---|
@@ -124,18 +124,18 @@ Now consider the number of spikes of h in the window with stage k and any positi
 - *Ring.* The ring has D neurons. Its first neuron has weight 1 from `on`, weight −1 from the ring neurons ρ_0, ..., ρ_{D−2}, and threshold 1. So it fires only if no other spike is on its way. Spikes that are in the ring at the beginning have left it after D rounds. Once the first neuron has fired in a round t ≥ 2, exactly one spike runs around the ring, and this is the case at most D + 2 rounds after `on` fires.
 - *Lines.* For each digit q of a position there are two neurons, one for the value 1 and one for the value 0, and exactly one of them fires. In one round of each slot they show the position p, and in all other rounds they show h. A neuron e fires in all rounds except two rounds of each slot: the one in which the lines show p, and the one after it.
 - *Outputs.* Output i has weight 2 from the ν lines that agree with the digits of i, weight 1 from e, weight 1 from input i, and threshold 2ν + 1. So it fires if and only if the lines show i, and e or input i has fired. If e is on, exactly output h fires. In the other two rounds output p or output h fires if its input has fired, and no other one. One OR gate of the outputs is used at these two times to increase the two counters.
-- *Registers.* All registers consist of stored bits, and every combination of their values is allowed. The counters are increased only as long as they are below 3m/4 and m/16. The decision is made in round D − 3 of a slot, and all stored bits have their new values when the next slot begins.
+- *Registers.* All registers consist of stored bits, and every combination of their values is allowed. The stage is increased by switching on s_1 and every s_{q+1} for which s_q is on. The counters are increased only as long as they are below 3m/4 and m/16. The decision is made in round D − 3 of a slot, and all stored bits have their new values when the next slot begins.
 - *With n more neurons.* The outputs have weight 1 from the ν lines for h alone and threshold ν. The lines for the two reading rounds are separate, and n auxiliary neurons with weight 2 from them, weight 1 from one input each and threshold 2ν + 1 read the inputs.
 
-*Proof of Theorem 6.* The two copies of a gate that needs weights of both signs have the same incoming edges, so they agree after one round. From the all-off state `on` fires O(log n / r\*) rounds after the start, with probability at least 1 − n^{−c}/4, and from then on it stays on. O(D) rounds later the ring has one spike, and the network carries out the algorithm from some values of the registers.
+*Proof of Theorem 6.* The two copies of a gate that needs weights of both signs have the same incoming edges, so they agree after one round. From every initial state `on` fires within O(log n / r\*) rounds, with probability at least 1 − n^{−c}/4, and from then on it stays on. O(D) rounds later the ring has one spike, and the network carries out the algorithm from some values of the registers.
 
 *The first epoch.* The end of a window is tested by comparing the number of ones of T with μ plus the number l of ones among s_1, ..., s_K. T is increased by 1 in each slot, and if all its bits are 1, the test is true. So every window ends after at most m2^K samples, also the first one, and all later ones start with T = 0 and take m2^l samples. After each pass through the positions, s_1 and all s_{q+1} with s_q on are switched on, so l grows unless it is K. So the first, incomplete pass, all passes with l < K and one complete pass with l = K take at most 3nm2^K < 6nm/r_min samples. In the last of these passes an input with rate r\* ≥ 2^{−K} passes its test with probability at least 1 − e^{−m/32}. So the first epoch has ended by then.
 
-*Later epochs.* They begin with all registers except H at 0. Let t_0 be a bound for the end of the second epoch, which is O(nm/r_min) by the first step and Lemma 7. There are at most t_0 + n^c epochs up to round t_0 + n^c. Let m be a large enough multiple of log n + log(1/r_min). Then Lemma 7 holds for all these epochs with probability at least 1 − n^{−c}/2, and the counters still have O(log m) bits. Consider any round from t_0 to t_0 + n^c. Then h has a rate above r\*/64. If its rate is above r\*/4, it is never replaced. Otherwise it may be replaced at the end of some epoch, by a winner of rate above r\*/4, which is then never replaced.
+*Later epochs.* They begin with all registers except H at 0. Let t_0 be a bound for the end of the second epoch, which is O(nm/r_min) by the first step and Lemma 7. There are at most t_0 + n^c epochs up to round t_0 + n^c. Let m ≥ 32 be the smallest power of two that is at least a large enough multiple of log n + log(1/r_min). This is not circular, since log t_0 = O(log(n/r_min) + log m). Given the rounds before the j-th epoch begins, h is fixed and the later spikes of the inputs are independent of them, so Lemma 7 applies to it. By the union bound over all j ≤ t_0 + n^c it holds for all these epochs with probability at least 1 − n^{−c}/2, and the counters still have O(log m) bits. Consider any round from t_0 to t_0 + n^c. Then h has a rate above r\*/64. If its rate is above r\*/4, it is never replaced. Otherwise it may be replaced at the end of some epoch, by a winner of rate above r\*/4, which is then never replaced.
 
 *Size.* Each register has O(ν + μ + K) bits with O(1) gates for each bit, and there are 2ν lines and D ring neurons. ∎
 
-With the sigmoid and r_min ≥ 1/poly(n), a gate error brings the network into some state, and from every state it is right again t_0 rounds later with high probability. So the network of Theorem 6 also recovers from gate errors.
+With the sigmoid and r_min ≥ 1/poly(n), a gate error brings the network into some state, and from every state it is right again t_0 rounds later with high probability, which includes that no further gate error occurs in between. So the network of Theorem 6 also recovers from gate errors.
 
 ## Scope
 
@@ -162,8 +162,20 @@ Not formalized: Theorems 1, 2, 4, 5 and 6.
 | Theorem 4, n = 8, k = 5 | 44, 31 | 133, 133 | 167, 167 | 118, 3, 0 |
 | Theorem 4, n = 16, k = 3 | 83, 66 | 243, 243 | 500, 500 | 121, 1, 0 |
 | Theorem 2, n = 8 | 11,537, 11,526 | 8,757, 8,757 | 8,349, 8,349 | 132, 1, 0 |
+| Theorem 6, n = 8 | 267, 1 | 48, 44 | 48, 48 | 395, 4, 0 |
 
-Every wrong run had a gate error. The other tests on this page use exact gates and fair coins.
+Every wrong run had a gate error. For Theorem 6 a run has 20,000 rounds from a random initial state and counts as right only if every register and every output agrees with the algorithm in all rounds, so almost every gate error makes a run wrong.
+
+The network of Theorem 6 continues after a gate error. The next table is for one run of 400,000 rounds from a random state for each λ, with n = 8 and n more neurons, so that the outputs are read in every round. It counts the rounds after the first 20,000 in which it is not true that exactly one output fires and that its input has a rate above r\*/64.
+
+| 1/λ | Gate errors | Rounds without exactly one right output | Phases of such rounds |
+|---|---|---|---|
+| 8 | 9,967 | 2,078 | 2,048 |
+| 10 | 1,367 | 275 | 273 |
+| 12 | 188 | 47 | 47 |
+| 16 | 3 | 0 | 0 |
+
+The other tests on this page use exact gates and fair coins.
 
 ## References
 

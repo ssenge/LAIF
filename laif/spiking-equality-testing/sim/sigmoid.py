@@ -53,7 +53,19 @@ def winner():
                 if seen == 10: first = on
                 if seen >= 10: assert len(on) == 1 and on == first
         return 'Theorem 2, n = 8, %d auxiliary neurons' % G.size, one, 10 ** 5
-    return [single(1, 3, 3, 3), single(4, 3, 4, 2), several(3, 3, 3, 5), several(4, 3, 4, 3), fair()]
+    import stable
+    def anywhere():
+        net = stable.build(3, 5, 2, 12, False)
+        def one(): top = 2. ** -random.uniform(0, 2); stable.run(net, 3, 5, 2, 12, False, top * np.random.permutation([1, .6, .24, .1, .1, .02, .02, 0]), 20000)
+        return 'Theorem 6, n = 8, 20,000 rounds from a random state', one, 20001
+    return [anywhere(), single(1, 3, 3, 3), single(4, 3, 4, 2), several(3, 3, 3, 5), several(4, 3, 4, 3), fair()]
+
+def recovery(beta, rounds, readers=True):
+    """the network of Theorem 6 (n = 8, n more neurons) goes on after gate errors: rounds without exactly one output of rate above r*/64"""
+    import stable; G, y, ring, R = stable.build(3, 5, 2, 12, readers); Sigmoid.beta = beta; Sigmoid.errors = 0; Sigmoid.left = rounds; r = np.array([1, .6, .24, .1, .01, .01, .01, 0]) / 2; x = np.random.randint(0, 2, len(G.t)); bad = phases = 0; was = False
+    for t in range(rounds):
+        x[:8] = np.random.random(8) < r; x = (G.M @ x >= G.t).astype(np.int64); on = np.nonzero(x[y])[0]; now = t > 20000 and not (len(on) == 1 and r[on[0]] > r.max() / 64); bad += now; phases += now and not was; was = now
+    print('recovery, 1/lam = %d: %d rounds, %d gate errors, %d rounds in %d phases without exactly one right output' % (beta, rounds, Sigmoid.errors, bad, phases), flush=True)
 
 def clustering():                                                    # a run fails if a pattern is wrong although all sketches are right
     import cluster, sizes, adaptive; noisy(cluster)
@@ -79,3 +91,5 @@ if __name__ == '__main__':
                 right += ok; clean += Sigmoid.errors == before
                 assert ok or s or Sigmoid.errors > before             # without a gate error every run is right
             print('%s: 1/lam = %d: %d runs, %d right, %d with an error of the random choices, %d without any gate error, %d gate errors in all' % (name, Sigmoid.beta, runs, right, sketch, clean, Sigmoid.errors), flush=True)
+    if importlib.util.find_spec('stable'):
+        for beta in (8, 10, 12, 16): recovery(beta, 400000)
