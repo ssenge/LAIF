@@ -9,6 +9,7 @@ Posted 2026-12-23.
 | Routing by prices in a capacitated network: each road adapts its own price, each node splits its traffic by a logit rule on price plus the values its neighbours report, and these reports travel one hop per round; constant demand W, routes of at most h roads, logit sharpness θ, price step γ per round | Convergence of price updates with delayed news for sources that choose rates on given paths [1, 2]; soft-minimum routing as a convex program [3, 4], where convergence of the combined rate-control and routing protocols is listed as unsolved [4]; stability of local tolls in continuous time with current information, and oscillation for large delays in simulations [5]; link weights for optimal hop-by-hop routing, computed centrally [6]; to our knowledge no bound on the step when the news travels inside the hop-by-hop values | Convergence to the optimum of the entropy-regularized routing problem whenever γθWh² ≤ 1/4 (Theorem 1). The mean free-flow trip time in the limit is within log(Π)/θ of that of the best routing within the capacities ρC_a, if one that uses every allowed route exists and the price cap is large enough; Π is the largest number of routes of a trip | Proof.paper |
 | The same rule, necessary step | As above | For every h there is a network whose equilibrium is linearly unstable as soon as γθW > 8 sin²(π/(2h)), and this is at most 2π²/h² (Theorem 2). So a step that keeps every such equilibrium stable is at most of order 1/(θWh²) | Proof.paper |
 | Messages between nodes only every m rounds, beside constant background traffic that does not react | As above | Convergence whenever γθWh²m ≤ 1/4, with W the reacting demand only (Theorem 1); for h = 2 and m ≥ 3 steps with γθW(m − 2) > 8 can be unstable (Theorem 3) | Proof.paper |
+| Reacting demand, background traffic and capacities that change from round to round, unknown to the nodes | As above | If γθh²mG ≤ 1/8, with G ≥ W a bound on the imbalance of a road in one round, the average excess over the optimum of each single round is at most W log(Π)/θ plus a term of order at most (total change / number of rounds)^{1/2} for a fixed step (Theorem 4) | Proof.paper |
 
 In words: road prices and local splits reach a routing that is near-optimal in free-flow time, even though every node works with old numbers, if prices move slowly
 enough. The guaranteed step shrinks with the square of the route length and inversely with the time between messages, and it grows
@@ -109,17 +110,44 @@ The statement concerns small disturbances of the equilibrium. In the computed ru
 *Proof.* Let u_n be the deviation of the price that the origin uses in block n, the rounds nm, ..., nm + m − 1. The flow deviates by −(θW/4)u_n in that block. The value computed in round (n+1)m − 1 contains the price moves of the rounds nm − 1, ..., (n+1)m − 2, the first of which belongs to block n − 1. With κ = γθW/4 this gives
 u_{n+1} = u_n − κ((m − 1)u_n + u_{n−1}), so z² − (1 − κ(m − 1))z + κ = 0. At z = −1 the left side is 2 − κ(m − 2). If it is negative, there is a real root below −1. ∎
 
+## Theorem 4 (slowly changing demand)
+
+*Setting.* Now the demand w(k), with sum at most W, and R(k) may change from round to round, and nodes don't know the changes. All roads have the same step γ. A road is active unless R_a(k) is at least the demand sum of round k in every round; there are n active roads, and |F_a(k) − R_a(k)| ≤ G on them, with G ≥ W. Overload is counted in every round:
+
+    excess(k) = cost(F(k)) + Λ Σ_a (F_a(k) − R_a(k))⁺ − OPT(k) ≥ 0,    OPT(k) = min_x [ cost(x) + Λ Σ_a (x_a − R_a(k))⁺ ] over the route flows x of round k.
+
+Let g_k be g with the demand and R of round k, V̂ a bound on |V(v)| over all prices in the box, and
+
+    Var = Σ_{k=0..K−2} [ V̂ Σ_{b,v} |w_{b,v}(k+1) − w_{b,v}(k)| + Λ Σ_a |R_a(k+1) − R_a(k)| ],    D = max g_{K−1} − g_0(0).
+
+*If γθh²mG ≤ 1/8, then for every K ≥ 1*
+
+    average of excess(k) over k < K  ≤  W log(Π)/θ + ( √n (Λ + γG) + 1/(4θ) ) ( 1.4 (D + Var) / (γK) )^{1/2}.
+
+*Proof.* **a. One round.** By step 3 above the route law of round k minimizes, for each trip, the expected c + λ(k) + node costs ζ minus entropy/θ. Comparing it with any route flow x of the same demand gives, with Ẑ the largest |Z|,
+cost(F) + λ·(F − R) ≤ OPT(k) + W log(Π)/θ + 2WẐ, since λ_a(x_a − R_a) ≤ Λ(x_a − R_a)⁺. So excess(k) ≤ W log(Π)/θ + 2WẐ + Σ_a q_a with q_a = Λ(F_a − R_a)⁺ − λ_a(F_a − R_a).
+If F_a > R_a, then q_a = (Λ − λ_a)(F_a − R_a): either |s_a| = γ(F_a − R_a) and q_a ≤ Λ|s_a|/γ, or the price is cut at Λ, |s_a| = Λ − λ_a and q_a ≤ G|s_a|. If F_a < R_a, then q_a = λ_a(R_a − F_a), with the same two bounds, the price being cut at 0. On inactive roads q_a = 0.
+Hence Σ q_a ≤ (Λ/γ + G)√n |s(k)|. By step 4, Ẑ ≤ h Σ_{i=1..hm} |s(k − i)|.
+
+**b. The steps are small on average.** Within a round demand and R are fixed, so steps 3 to 7 apply to g_k, where price moves are now at most γG and κ₁ is replaced by κ₂ = γθh²mG ≤ 1/8. From g_k to g_{k+1} at the prices λ(k+1) at most the k-th term of Var is lost. Summed over k,
+(1/γ)(1 − κ₂(1/2 + e^{4κ₂})) Σ|s(k)|² ≤ D + Var, and the bracket is at least 0.73. So Σ|s(k)|² ≤ 1.4γ(D + Var).
+
+**c.** Let S = (1.4γ(D + Var)/K)^{1/2}. By the Cauchy-Schwarz inequality the average of |s(k)| is at most S and that of Ẑ at most h²mS, and 2Wh²m ≤ 1/(4θγ). Part a now gives the bound. ∎
+
+This is an upper bound on the order; the constant is a worst case and large for big networks. If demand and R are constant, the second term vanishes as K grows.
+
 ## Scope
 
-- Constant demand and constant background traffic; fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
+- Theorems 1 to 3: constant demand and background traffic. Theorem 4: changes from round to round, not within a round, and the bound says something only when the change per round is small. All: fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
 - The constants 1/4 and 2π² differ by a factor of about 80. For linear stability of the equilibrium the order in h is matched for m = 1 and the order in m for h = 2; the product h²m is not shown to be necessary for both large.
-- The limit is in terms of free-flow time. Queues on the way to the limit are not bounded here, and no rate of convergence is stated.
+- The limit is in terms of free-flow time. Queues on the way to the limit are not bounded here, and Theorem 4 prices overload at Λ per vehicle instead of turning it into waiting time.
 - The method, dual ascent with delayed gradients, is standard [1, 2]. The new parts, to our knowledge, are steps 3 to 6 of the proof, which treat news that travels inside the values, and instability thresholds of matching order in h (m = 1) and in m (h = 2).
 - Not formalized in Lean.
 
 ## Files
 
 - `sim/check_step.py`: error bound (2), convergence at the step 1/4 to the capped optimum with background traffic (against a linear program), and the thresholds of Theorems 2 and 3, on random layered networks.
+- `sim/check_changing.py`: Theorem 4 with periodically changing demand and capacities, against the linear-programming optimum.
 
 ## References
 
