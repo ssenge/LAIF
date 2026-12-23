@@ -1,17 +1,17 @@
-# Growth from typical starts in the whole range above the limit, for weak positive correlation
+# Growth from typical starts at and above the limit, for weak positive correlation
 
 Quoted: [C] [unbounded-growth-correlated.md](unbounded-growth-correlated.md), [T] [growth-in-bounded-time.md](growth-in-bounded-time.md), [N] [typical-starts-negative.md](typical-starts-negative.md); compared with [P] [growth-positive-correlation.md](growth-positive-correlation.md).
 Setting: x_i' = x_i(1-x_i+K(Gx)_i), Var G_ij = 1/S, Cov(G_ij,G_ji) = γ/S, Var G_ii = q/S, q = 1+γ, K_c = √2/q, x(0) ∈ [a,b]^S independent of G, 0 < a ≤ min(1,b).
 "e.l.": with probability ≥ 1-C'e^{-c'S}, C', c' free of S and x(0); they may depend on Λ, γ, K, a, b, T, ε. T is *admissible* (level Λ) if x exists on [0,T] and |x|² ≤ ΛS there; then every t ≤ T is admissible.
 
-**Theorem.** There is an absolute constant γ_0 > 0 such that for all γ ∈ (0,γ_0], all K > K_c = √2/(1+γ), and all B ≥ 1 there is T = T(B,γ,K,a,b) such that
+**Theorem.** There is an absolute constant γ_0 > 0 such that for all γ ∈ (0,γ_0], all K ≥ K_c = √2/(1+γ), and all B ≥ 1 there is T = T(B,γ,K,a,b) such that
 e.l. |x(t)|² > BS at some t ≤ T before the end of the interval of existence.
 
-γ_0 is not computed. With γ ≤ 0 ([C]) the full range K > K_c is then covered for γ ∈ (-1,γ_0].
-For K > K_+(γ), in particular K ≥ √2, this is [C, Theorem]. So let K_c < K ≤ √2, and γ ≤ 1/20, so 4K²γ ≤ 2/5.
+γ_0 is not computed. With γ ≤ 0 ([C]) the full range K ≥ K_c is then covered for γ ∈ (-1,γ_0]. For equal rates and K < K_c solutions from such starts converge to the equilibrium if γ ≤ 0 ([N]).
+For K > K_+(γ), in particular K ≥ √2, this is [C, Theorem]. So let K_c ≤ K ≤ √2, and γ ≤ 1/20, so 4K²γ ≤ 2/5.
 
 *Idea.* The memory at time t is a nonnegative combination of the past states X(u), u ≤ t, of total mass ≤ 2K. Testing the inequality X(u) ≥ u+K(Z(u)+γM(u)) at ALL past times u with the one vector Z(t)_+ gives a linear recursion that loses only the overlap m(t) of X(t) with Z(t)_- (abundant in the time mean, now with negative field).
-Its gain is the distance e(t) of X(t) from the ray of Z(t)_+. If e is small at all times, the direction of X turns slowly, by O(e^{1/3}) per doubling of |X|, and then m = O(e). The recursion says δ+c·e ≤ √2γm with δ > 0 fixed: a contradiction for small γ.
+Its gain is the distance e(t) of X(t) from the ray of Z(t)_+. If e is small at all times, the direction of X turns slowly, by O(e^{1/3}) per doubling of |X|, and then m = O(e). The recursion says δ+cρ+c·e ≤ √2γm with δ ≥ 0, where ρ(t) = t/|X(t)| up to normalization. For small γ this forces e, m and ρ to 0. But ρ is bounded below as long as |x|² ≤ ΛS: a contradiction.
 
 ## 1. One-species description
 
@@ -55,7 +55,7 @@ Finally ∫w(t,dv)X̂(v) = ∫_0^tw(t,[v,t])x̂_{⌊v/ϑ⌋}dv, so it differs fr
 
 ## 2. The basic inequality
 
-**Lemma 2.** With δ = Kq/2-1/√2 > 0, for t_1 ≤ t ≤ T:
+**Lemma 2.** With δ = Kq/2-1/√2 ≥ 0, for t_1 ≤ t ≤ T:
  δ+φ_0ρ_t+(1-Kγ/√2)e(t)/√2 ≤ Kγm(t)+Cμ. (6)
 *Proof.* Fix t, n = (Y_t)_+, f(u) = E X̂(u)n/σ_t ≥ 0, R(u) = E X̂(u)X̂(t)/σ_t², u ≤ t, and (wf)(u) = ∫w(u,dv)f(v).
 By (c) and X = F-log(x/x(0)): X̂(u) ≥ u+K(Z(u)+γM(u))-log_+(x(u)/a)-small. Multiply by n ≥ 0. As (Z(u),Y_t) is Gaussian, E Z(u)n/σ_t = ½R(u). With (e)
@@ -101,10 +101,10 @@ Let k, J be integers, s_1 = t_1 and σ_{s_{i+1}} = 2^kσ_{s_i} for i = 1..J (the
 For t ∈ I_{i+1} apply Lemma 5 k times on I_i (the halving times stay in I_i): m(t) ≤ (¾)^k+4C_2E_i. With (10)
  E_{i+1} ≤ C_1γ(4C_2E_i+(¾)^k)+Cμ.
 Choose γ_0 ≤ 1/20 with 4C_1C_2γ_0 ≤ ½ (and as required after (10)). C_1, C_2 are absolute, so γ_0 is absolute. Then E_{J+1} ≤ 2^{-J}E_1+C((¾)^k+μ), E_1 ≤ 2, and for t ∈ I_{J+1}: m(t) ≤ C(2^{-J}+(¾)^k+μ).
-By (6) δ ≤ Kγm(t)+Cμ ≤ C(2^{-J}+(¾)^k+μ). δ = δ(γ,K) > 0 is fixed. Take J, k large, then μ small (t_1 large), then T large, then ε small: a contradiction. ∎
+By (6) and δ ≥ 0, φ_0ρ_t ≤ Kγm(t)+Cμ ≤ C(2^{-J}+(¾)^k+μ). On the other hand σ_t ≤ √Λt+ε gives ρ_t = t/σ_t ≥ 1/(2√Λ) for t ≥ 1, ε ≤ 1. Take J, k large, depending on Λ, then μ small (t_1 large), then T large, then ε small: a contradiction. ∎
 
 ## 6. Scope
 - γ_0 is absolute, positive, and not computed. The constants of Lemmas 3 to 5 enter.
-- K = K_c is not covered (δ = 0). T depends on B, a, b, γ, K. It is not explicit.
+- K = K_c is included: the proof uses δ ≥ 0 only. T depends on B, a, b, γ, K. It is not explicit.
 - Where γ enters: 4K²γ < 1 for the bound of the memory mass (Proposition 1(e)), and 4C_1C_2γ ≤ ½ in Section 5.
 - Quoted: [C, Theorem, Lemmas 2 to 4, Section 1], [T, Lemma 3], Dudley's entropy bound, Gaussian concentration of suprema.
