@@ -75,6 +75,8 @@ Let t₀ ≥ 4. The noise for the rounds t > t₀ comes from the coins in the ro
 
 `sim/noise.py` builds the noise circuit of one neuron, checks for random coins that the layers compute Z̃, computes the distribution of Z̃ exactly for small m, and compares the firing probability with σ for all x at which the difference can be largest. The difference stays below 2^{−m}.
 
+`sim/start.py` runs a network of 53 neurons for which the first four rounds matter. Without the chain of the corollary a neuron with a strong self-loop gets stuck in a state that the sigmoid network does not reach. With the chain the mean activities of both networks agree.
+
 ## References
 
 1. N. Lynch, C. Musco, M. Parter. Neuro-RAM unit with applications to similarity testing and compression in spiking neural networks. arXiv:1706.01382, 2017.
