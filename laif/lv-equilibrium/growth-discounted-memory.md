@@ -69,7 +69,7 @@ Put r_t = ρ_t/K, χ_t = (Kγ𝓂_t-p_t)_+/K, δ_t = ‖χ_t1{Y_t<0}‖. As c_0 
 Write b(δ) = (3δ²/φ_0)^{1/3}, b'(δ) = 4φ_0(3δ²/(2φ_0²))^{1/3}.
 
 ## 4. Speed and overlap with positive widths
-This is [V, Sections 3 to 5] with three changes. At a.e. t let x = X', z = Z', μ = M', a = ‖z‖. All statements are for a.e. t.
+This is [V, Sections 3 to 5] with three changes. At a.e. t let x = X', z = Z', μ = M', a = ‖z‖ (in this section only). All statements are for a.e. t.
 *Energy.* xV = xV' = 0 and V' = x-1-K(z+γμ) give E x(x-Kγμ) = E x+KE xz. (l3) for increments gives a² = E x(x-Kγμ)+KγE xz. So a² = E x+K(1+γ)E xz, and ‖x‖ ≤ a by (l2). These are [V, (3.1)] and an inequality in place of ‖x‖ = ‖z‖.
 If σ' = 0, then E xX ≤ E zZ = 0 by (l2), so x = 0 and a = 0. Let z = σ'Y+v, ω = ‖v‖, N = x-√2z1{Z>0}, H = ‖N1{Z>0}‖², L = ‖x1_A‖², n = E x. As E z²1{Z>0} = a²/2:
  H+L = ‖x‖²+a²-2√2E xz1{Z>0} ≤ 2κ'a²+2(1-κ')n+2√2E xz1_A. (4.1)
@@ -95,11 +95,11 @@ For a ∈ (0,1) put P_a := ½+∫_0^∞ae^{-ah}𝒫(h)dh. (5.1)
 **Proposition 2 (kernel on bounded times, all γ).** Let 𝒮 be one of the finite systems on [0,T]. There are a random path f ≥ 0, ‖sup_t|∫_0^tf-X_t|‖ small, nonnegative measures R_t(·) (random) and w(t,·) = E R_t(·) on [0,t], with X^f = ∫f, π_t(s) = f(s)e^{-(X^f_t-X^f_s)} and
  R_t(A) = ∫_0^tπ_t(s)K[1_A(s)+γ∫w(s,du)R_u(A)]ds, M_t ≤ ∫w(t,dv)X_v+small. (6.1)
 There is h_0 = h_0(Λ,K,γ,b) such that for every interval I of length ≤ h_0: w(s,I) ≤ 1/(4Kγ) for s ∈ I, and sup_{s∈I}R_s(I) ≤ 2Kmin(1,∫_If), E[2K∫_If] ≤ 1/(4Kγ). And all masses R_t([0,t]) are ≤ C(T), C(T) = C(T,Λ,K,γ,b) free of the cap, the grid and S.
-*Proof.* f is the path of [S, proof of Proposition 1]; ‖f_s‖ ≤ C_1(Λ,b)+small [L, Section 1]. (6.1), left, is [S, (4)], a Volterra equation with bounded kernels (f ≤ C_{M_0}, M_0 the cap): the solution exists, and is continuous, as long as the masses stay bounded. ∫_0^tπ_t ≤ 1 and π_t ≤ f.
+*Proof.* f is the path of [S, proof of Proposition 1]; ‖f_s‖ ≤ C_1(Λ,b)+small by the a priori bound in [C, Section 1]. (6.1), left, is [S, (4)], a Volterra equation with bounded kernels (f ≤ C_{M_0}, M_0 the cap): the solution exists, and is continuous, as long as the masses stay bounded. ∫_0^tπ_t ≤ 1 and π_t ≤ f.
 *One cell.* I = [α,α+h_0], h_0 = 1/(8K²γC_1)(1-small). As long as sup_{s'≤s,s'∈I}w(s',I) ≤ 1/(2Kγ): sup_{u≤s}R_u(I) ≤ K∫_αsf∧1·[1+½K^{-1}sup_{u≤s}R_u(I)], so sup_{u≤s}R_u(I) ≤ 2Kmin(1,∫_If), and w(s,I) ≤ 2KC_1h_0 ≤ 1/(4Kγ). By continuity this holds on all of I.
 *Several cells.* Divide [0,T] into cells I_1 < I_2 < … of length ≤ h_0. We show by induction on i-j that A_{ij} := ess sup sup_{s∈I_i}R_s(I_j) is bounded by constants. For i = j it is ≤ 2K. Let i > j, s ∈ I_i, 𝒴 = sup_{u≤s}R_u(I_j), w̄ = sup_{r≤s,r∈I_i}w(r,I_j). The parts u ∈ I_l, j < l < i, in (6.1) are bounded by Σ_lA_{il}A_{lj} ≤ C, the part u ∈ I_i by 𝒴/(4Kγ), the part u ∈ I_j by w̄·2Kmin(1,∫_{I_j}f). Times s before I_i contribute ≤ C. So 𝒴 ≤ C+K+KγC+¼𝒴+Kγw̄·2Kmin(1,∫_{I_j}f). Take E: w̄ ≤ E𝒴 ≤ (4/3)(C'+w̄/4), so w̄ ≤ 2C', and then 𝒴 ≤ C''.
 *Comparison with the capped pulses.* Let P^j(t) = δ_jX^f(t), β(t,l) be as in [S]. There M_t = ϑΣ_lβ(t,l)x̂_l+small, β(t,l) = E P^l(t)+O(C_Mϑ), δ_jf ≥ 0, and, as 0 ≤ c' ≤ 1, P^j(t) ≤ ∫_{t_j}^tπ_t(s)[K+KγϑΣ_lβ(s,l)δ_jf(t_l)]ds+C_Mϑ. Put R^j(t) = R_t([t_j,t]) and let ȳ(s) be the supremum of (P^j(u)-R^j(u))_+ over j, u ≤ s and the probability space.
-By Fubini ∫_0^sw(s,[v,s])dP^j_v = ∫w(s,du)P^j(u). So ϑΣ_lβ(s,l)δ_jf(t_l)-∫w(s,du)R^j(u) ≤ ȳ(s)P^j(s)+C(T)ȳ(s)+C_Mϑ, with P^j ≤ C(T)+ȳ. Hence ȳ(t) ≤ C_M∫_0^t(ȳ²+C(T)ȳ)ds+C_Mϑ, and ȳ ≤ C(T,M_0)ϑ for small ϑ (ϑ is chosen after M_0). So β(t,l) ≤ w(t,[t_l,t])+small, and M_t ≤ ∫_0^tw(t,[v,t])x̂_vdv+small = ∫w(t,dv)X_v+small. ∎
+By Fubini ∫_0^sw(s,[v,s])dP^j_v = ∫w(s,du)P^j(u). So ϑΣ_lβ(s,l)δ_jf(t_l)-∫w(s,du)R^j(u) ≤ ȳ(s)P^j(s)+C(T)ȳ(s)+C_Mϑ, with P^j ≤ C(T)+ȳ. Hence ȳ(t) ≤ C_M∫_0^t(ȳ²+C(T)ȳ)ds+C_Mϑ, as long as ȳ ≤ 1, and ȳ ≤ C(T,M_0)ϑ, which confirms ȳ ≤ 1 for small ϑ (ϑ is chosen after M_0). So β(t,l) ≤ w(t,[t_l,t])+small, and M_t ≤ ∫_0^tw(t,[v,t])x̂_vdv+small = ∫w(t,dv)X_v+small. ∎
 
 **Proposition 3.** Suppose that for all systems in 𝔏 and all t the bounds that enter (5.1) hold (that is ρ̂, the pairs (r_t,δ_t), Θ), let a ∈ (0,1) and
  4K²γP_a < 1. (6.2)
@@ -121,7 +121,7 @@ The weights are deterministic, so the norm on {Y_t<0} is ≤ KγD_ε sup ψ_ε(h
 Put γ̄ = 0.175. For fixed κ all bounds used are nondecreasing in γ ≤ γ̄: the right side of (2.2), 1/K = (1+γ)/(√2(1+κ)), 4K²γ = 8γ(1+κ)²/(1+γ)², (√3/2)γτ, A. So they are evaluated at γ̄, for all γ ≤ γ̄.
 *Stage.* Given bounds m ≤ m̂, δ ≤ δ̂ in 𝔏 for κ in a cell [κ_1,κ_2]: (2.2) with (2.1) gives a finite list of pairs that dominate all (ρ_t,τ_t), and δ_t ≤ min(δ̂,(√3/2)γτ_t). Section 4 gives new bounds S*, Θ, m̂; Lemma 3 and Proposition 3 a new δ̂. The parameters λ, d, a may differ from use to use. The first stage has no bound m̂, δ̂.
 **(I1)** (2.2) with B ≥ max(0,B_*) excludes κ ≥ 0.01905 for all γ ≤ γ̄.
-**(I2)** For each of 60 cells that cover [0,0.01905], after at most a few stages either no pair satisfies (2.2), or ρ̂+κ_2/φ_1 ≤ q_0 := 0.01 and δ̂ ≤ δ_0 := 3·10^{-6}.
+**(I2)** For each of 60 cells that cover [0,0.01905], after at most 8 stages either no pair satisfies (2.2), or ρ̂+κ_2/φ_1 ≤ q_0 := 0.01 and δ̂ ≤ δ_0 := 3·10^{-6}.
 **(I3)** Put q = q_0, δ = δ_0 in the following forms of the bounds. r̂ = q/K_c, b = b(δ), b' = b'(δ), c_ω = max(2φ_1,φ_0/(K_c(1-λ)))q+φ_0b'/(1-λ), E = 1+v_dmax(1,φ_0/(K_cφ_2(1-λ)))+v_dφ_0b'/(φ_2(1-λ)q), S*_q(h) = √(φ_2Eqh(1+h)/(1-d))+ŝq(1+h)/(1-d).
  (a) With λ = 0.7, d = 0.09, and 𝓜' the functional 𝓜 with (2/3)θ̃³ for j(θ̄), θ̃ = h𝒢(S/h): A𝓜'(q_0) ≤ 0.947φ_1q_0, and c > 0 in (2.3).
  (b) With λ = 0.2, d = 0.09, a_0 = 0.07, H_0 = 3, and 𝒫_0(h) the bound of Lemma 3 with Θ_{q_0}(h) := h𝒢(S*_{q_0}(h)/h) for Θ: 4K²γ(1-∫_0^{H_0}a_0e^{-a_0h}(½-𝒫_0(h))dh) ≤ 0.976 for K ≤ K_c(1+φ_1q_0); and (a_0/K_c)2^{-1/a_0} ≤ 2.92·10^{-6} < δ_0.
@@ -142,5 +142,5 @@ If q_* = q̂, (7.1) says q̂ ≤ 0.947q̂. If q_* > q̂, then δ_* = δ̂ > 0, a
 - Sections 1 to 6 hold for every γ ∈ (0,1), K_c ≤ K ≤ √2. Only (2.3) and Section 7 use that γ is small.
 - (P) itself is not proved. It is replaced by δ_t ≤ δ̂, which is as small as the stages make it.
 - T is not explicit. K = K_c is included.
-- Quoted: [S, Proposition 1 (a) to (d), (1), (2), (4)], [C, Theorem, Lemmas 3, 4], [L, Section 1] (bound for the grid vectors), [W, Section 10] (Laplace step), [V, Sections 3 to 6], [I, Lemma A, Lemma 2, Proposition 3].
+- Quoted: [S, Proposition 1 (a) to (d), (1), (2), (4)], [C, Theorem, Lemmas 3, 4], [C, Section 1] (bound for the grid vectors), [W, Section 10] (Laplace step), [V, Sections 3 to 6], [I, Lemma A, Lemma 2, Proposition 3].
 - Computer-assisted: (I1), (I2), (I3).
