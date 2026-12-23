@@ -4,12 +4,15 @@ Written 23 Dec 2026.
 
 A two-layer student is trained on a teacher with k orthonormal neurons in R^d, with Gaussian inputs and the population squared loss. For a student with absolute-value units and random Gaussian initial rows, unmodified gradient flow converges to an exact fit with high probability once the width is at least d^(O(1)) · exp(k^(O(1))). For every fixed k, and more generally for k up to a small power of log d, this width is polynomial in d. In the limit of infinite width the flow converges for all k ≤ d. The same holds for ReLU students with a learned linear term that starts at the best linear fit of the teacher.
 
+For growing k, a width polynomial in d is enough whenever k log(2k) ≤ (log d)³. This is proved for absolute-value students, and for ReLU students whose initial rows come in opposite pairs.
+
 | Convergence to zero loss, k orthonormal teacher neurons, square loss | Start | Training | Width | Range of k |
 |---|---|---|---|---|
 | Previous best bound, k = 1 [5] | random | gradient descent, population loss, ReLU | every m ≥ 2 | k = 1 |
 | Previous best bound, constant k [4] | small Gaussian, assuming that every student neuron already has a constant correlation with exactly one teacher neuron | gradient descent, population loss, ReLU | constant | constant k |
 | Previous best bound, growing k [1] | random | gradient flow with weight decay and a modified step size in one short stage, polynomially many samples | polynomial in d | log² d < k / log² k and k log² k < log³ d |
 | Here | random | unmodified gradient flow, population loss, absolute value or ReLU with a learned linear term | d^(O(1)) · exp(k^(O(1))) | every 1 ≤ k ≤ d |
+| Here | random | unmodified gradient flow, population loss, absolute value or ReLU with opposite initial pairs | polynomial in d | k log(2k) ≤ (log d)³ |
 
 ## Setting
 
@@ -21,9 +24,12 @@ In the ReLU model the student is b·x + Σ_i ‖z_i‖ σ(z_i·x), the teacher i
 
 - **Theorem I (infinite width).** From a uniform start with any S₀ > 0 the loss tends to zero, for all k ≤ d. If d^(−B) ≤ S₀ ≤ B d, the loss is below ε after time at most C_B log(2d) + C_B (k/ε)^(C_B).
 - **Theorem II (finite width).** Let d^(−B) ≤ S₀ ≤ B d. If m ≥ ξ⁻¹ (2d)^(C_B) exp(C_B k^(C_B)), the parameters converge to an exact fit with probability at least 1 − ξ.
+- **Theorem III (polynomial width).** For every B there are P and C such that the following holds for centred Gaussian initial rows with d^(−B) ≤ S₀ ≤ B d. If k log(2k) ≤ (log d)³ and m ≥ d^P, then with probability 1 − o(1) as d → ∞ the loss falls below ε₀ by time d^C and the parameters converge to an exact fit. The same holds for ReLU students with b(0) as above whose rows start in opposite pairs z, −z.
 - **Rate.** Once the loss is below ε₀ = 2⁻⁵⁸⁴ k⁻¹¹⁰, it decays at least as fast as 1/t², as in [relu-local-rate](../relu-local-rate/).
 
-The proofs are in [PROOF.md](PROOF.md). The central identity compares the total mass S = Σ ‖z_i‖² with the potential h₀ at a teacher direction. For a distribution of rows with the symmetry of the teacher, and with E the normalized loss and S′ the time derivative, −h₀ = 2E/k + S′/(4k). Rows near a teacher direction therefore gain mass at a rate controlled by the loss, and since the total mass is bounded, the loss has to become small.
+The proofs of Theorems I and II are in [PROOF.md](PROOF.md), the proof of Theorem III is in [PROOF_POLY.md](PROOF_POLY.md). The central identity compares the total mass S = Σ ‖z_i‖² with the potential h₀ at a teacher direction. For a distribution of rows with the symmetry of the teacher, and with E the normalized loss and S′ the time derivative, −h₀ = 2E/k + S′/(4k). Rows near a teacher direction therefore gain mass at a rate controlled by the loss, and since the total mass is bounded, the loss has to become small.
+
+For Theorem III, the teacher directions acquire their mass at different times. The network is compared with a symmetric distribution of rows that carries one separate mass per teacher direction. During the interval in which these masses arrive, the remaining rows keep a sufficient second moment in many teacher directions, which prevents them from concentrating too early.
 
 ## Relation to earlier theorems
 
@@ -31,9 +37,9 @@ The proofs are in [PROOF.md](PROOF.md). The central identity compares the total 
 
 **One teacher neuron [5].** For k = 1, randomly initialized gradient descent converges at rate T^(−3), with a matching lower bound. The content of Theorem II for fixed k is therefore the case k ≥ 2.
 
-**Growing k [1, Theorem 3.1].** The theorem covers |x| and a class of smooth even activations in the range of k shown in the table, with d³ ≤ m ≤ poly(d) and about d^(3+c) samples. It also describes the order in which the parts of the teacher are learned. The lower limit on k excludes every fixed k. In its range of k, its width is polynomial in d, which is smaller than the width in Theorem II.
+**Growing k [1, Theorem 3.1].** The theorem covers |x| and a class of smooth even activations in the range of k shown in the table, with d³ ≤ m ≤ poly(d) and about d^(3+c) samples. It also describes the order in which the parts of the teacher are learned. The lower limit on k excludes every fixed k. For d large, its range of k lies inside the range k log(2k) ≤ (log d)³ of Theorem III, which has a width polynomial in d and also covers smaller k. It treats finite samples and smooth activations, which Theorem III does not. For ReLU, both use rows in opposite pairs.
 
-New here, to our knowledge, are convergence from a random start for every fixed k ≥ 2 at a width polynomial in d, convergence for every k ≤ d at a finite width, and both for the unmodified flow.
+New here, to our knowledge, are convergence from a random start for every fixed k ≥ 2 at a width polynomial in d, convergence for every k ≤ d at a finite width, and a polynomial width for the unmodified flow whenever k log(2k) ≤ (log d)³.
 
 ## Numerical illustration
 
@@ -43,9 +49,13 @@ New here, to our knowledge, are convergence from a random start for every fixed 
 |---|---|---|---|---|---|---|
 | Loss | 0.0585 | 0.0059 | 0.0023 | 0.0012 | 0.0008 | 0.0005 |
 
+[`sim/check_pairs.py`](sim/check_pairs.py) checks numerically that a ReLU student with opposite pairs has the same velocities as the absolute-value student, up to the factor 1/4.
+
 ## Scope
 
-- For general k the width is exponential in a power of k. A width polynomial in k and d jointly is not covered.
+- Beyond k log(2k) ≤ (log d)³ the width is exponential in a power of k. A width polynomial in k and d jointly for all k ≤ d is not covered.
+- For ReLU students, Theorem III assumes opposite initial pairs. Independent ReLU rows are covered by Theorem II.
+- Theorem III is asymptotic in d, and its constants P and C are not explicit.
 - The training is continuous-time gradient flow on the population loss. The result in [1] covers finite samples.
 - The teacher rows are orthonormal with equal weights.
 - For ReLU students the linear term has to start at the best linear fit. Other starting values are not covered.
