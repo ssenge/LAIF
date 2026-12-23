@@ -28,7 +28,7 @@ The Hessian is positive definite exactly when $`1+(w-\tau)d-AB>0`$. The function
 
 **H4.** For all sufficiently large fixed $`\rho`$ there is a spurious minimum at width three.
 
-**H5.** Eligible splines cannot be replaced by local minima of $`J`$ at fixed $`n`$ in H1.
+**H5.** Eligible splines cannot be replaced by nonexact local minima of $`J`$ at fixed $`n`$ in H1.
 
 - If the replacement is made in the hypothesis and in the maximum test, the statement is false for $`P=32/75`$, $`R=21/475`$, $`t=21/85`$.
 - If it is made in the hypothesis only, the statement is false for $`P=64/75`$, $`R=27/725`$, $`t=27/155`$.
@@ -77,9 +77,11 @@ The gate term follows by Gaussian independence. For the frozen term, tilting one
 
 Merging coincident rays preserves minimality by embedding changes at fixed proportions. A repeated ray with positive $`q`$ has a negative direction by opposite tangent variations. For negative $`q`$ any positive split preserves minimality, as in PROOF_THREE.md §5. Indeed write nearby parts as $`p_i y+z_i`$ with sum $`y`$, $`p_i`$ the ratios of projections onto the original direction, and $`z_i`$ perpendicular to it with zero sum. At $`z=0`$ the loss is the merged loss and the first variation in $`z`$ vanishes identically. The gate square cancels and the frozen terms give positive definite curvature in $`z`$ at the split. Continuity and integration twice give the assertion locally for each fixed split. For a strict merged minimum only the proportions remain free. $`\square`$
 
+From here on, statements on stationary points and their rays are about planar configurations with nonzero rows. Lemmas 3, 5, 6 and 8 are about sequences of local minima with positive loss as $`a\downarrow0`$, with coincident rays merged, and limits are taken along subsequences. Lemma 4 needs only planar stationarity and its stated separation.
+
 ## Lemma 2. A uniform bound on distinct rays
 
-At positive loss there are at most $`4k`$ distinct stationary rays for a narrow teacher arc. If there are at least two student lines and one of them lies in the closed sector complementary to the open teacher arc, then $`D_0\ne0`$ and no antipodal pair occurs.
+A planar stationary configuration with nonzero rows and positive loss has at most $`4k`$ distinct rays, for a narrow teacher arc. If there are at least two student lines and one of them lies in the closed sector complementary to the open teacher arc, then $`D_0\ne0`$ and no antipodal pair occurs.
 
 **Proof.** Count lines modulo $`\pi`$. On an interval of length below $`\pi`$ centred at $`c`$, plotting $`q/\cos(t-c)`$ against $`\tan(t-c)`$ makes sinusoids affine. Teacher corners jump upwards and student corners downwards. Equal forces at endpoints imply $`\int qv=0`$. A positive centred cosine excludes one sign and a sine through a single sign transition excludes just one change. Consequently a gap between consecutive student lines with equal forces vanishes or has positive endpoints and an interior teacher line, by convexity.
 
@@ -406,7 +408,7 @@ By (8),
 ```math
  \tau-\tau_0=-\epsilon\,\rho_* C_0(\tau_0)d(\tau_0)/g'(\tau_0)+O(\epsilon^2).
 ```
-The leading coefficient is negative. The derivative of $`d-2/(1+2w)`$ is $`-2\rho_*-4/(1+2w)^2<0`$. Thus the shift raises the minimum by a strictly positive multiple of $`\epsilon`$, and the explicit correction in (12) also raises it. No opposite ray is stationary. This argument also excludes a repeated ray with zero $`q`$. With at most two unrepeated core rays and one unrepeated finite ray, widths at least four are excluded along every positive-loss sequence. $`\square`$
+The leading coefficient is negative. The derivative of $`d-2/(1+2w)`$ is $`-2\rho_*-4/(1+2w)^2<0`$. Thus the shift raises the minimum by a strictly positive multiple of $`\epsilon`$, and the explicit correction in (12) also raises it. So no opposite ray near this crossing is stationary, which excludes the remaining candidate. This argument also excludes a repeated ray with zero $`q`$. With at most two unrepeated core rays and one unrepeated finite ray, widths at least four are excluded along every positive-loss sequence. $`\square`$
 
 ## Lemma 13. A finite-angle minimum and H4
 
