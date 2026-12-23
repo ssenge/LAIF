@@ -1,6 +1,7 @@
 import LVUnique.Exponent
 import LVUnique.Homog
 import LVUnique.Count
+import LVUnique.DetFull
 
 #print axioms LVUnique.count_solutions
 #print axioms LVUnique.existsUnique_solution
@@ -14,3 +15,10 @@ import LVUnique.Count
 #print axioms LVUnique.exponent_nonvacuous
 #print axioms LVUnique.homog_prob
 #print axioms LVUnique.homog_nonvacuous
+#print axioms LVUnique.norm_bound
+#print axioms LVUnique.chi_square_tails
+#print axioms LVUnique.gordon_shift_finite
+#print axioms LVUnique.det_prob_full
+#print axioms LVUnique.det_prob_full_nonvacuous
+#print axioms LVUnique.homog_small_full
+#print axioms LVUnique.homog_small_full_nonvacuous
