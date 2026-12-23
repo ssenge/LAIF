@@ -11,6 +11,7 @@ Posted 2026-12-23.
 | Messages between nodes only every m rounds, beside constant background traffic that does not react | As above | Convergence whenever γθWh²m ≤ 1/4, with W the reacting demand only (Theorem 1); for h = 2 and m ≥ 3 steps with γθW(m − 2) > 8 can be unstable (Theorem 3) | Proof.paper |
 | Reacting demand, background traffic and capacities that change from round to round, unknown to the nodes | As above | If γθh²mG ≤ 1/8, with G ≥ W a bound on the imbalance of a road in one round, the average excess over the optimum of each single round is at most W log(Π)/θ plus a term of order at most ((constant + total weighted change) / number of rounds)^{1/2} for a fixed step (Theorem 4) | Proof.paper |
 | For constant demand, the same rule when each road chooses its own step from the flow it sees, without knowing the total demand | As above | With γ_a = 1/(5θh²mU_a), where U_a follows the largest flow or imbalance seen on road a, the rule converges to the same limit from every start of U (Theorem 5) | Proof.paper |
+| For constant demand, price = g times the expected waiting time in a virtual queue of the road | As above | Converges if gθhκτ ≤ 1/5, with τ the largest age (min) of news from h hops away and κ ≥ 1 the largest ratio of possible demand to capacity ρC_a; for m = 1 and every h ≥ 2 a network with κ = 2 is linearly unstable above gθhτ = π² (Corollary of Theorems 2 and 5) | Proof.paper |
 
 In words: road prices and local splits reach a routing that is near-optimal in free-flow time, even though every node works with old numbers, if prices move slowly
 enough. The guaranteed step shrinks with the square of the route length and inversely with the time between messages, and it grows
@@ -164,9 +165,27 @@ Compared with Theorem 1, W is replaced by at most the larger of U_a(0) and twice
 In `sim/check_own_step.py` one example network comes within 1% of the limit after 1441 rounds with own steps, for any number of copies of the network side by side, since the copies share no road. With the step of Theorem 1, which depends on the total demand of all copies, it takes 1143, 4569 and 18272 rounds for 1, 4 and 16 copies.
 In the network of Theorem 2 with equal U_a(0) ≤ 2W on route A, for m = 1 and without background traffic, a constant c > 4π² makes the equilibrium unstable, so the order 1/h² is needed here as well.
 
+## Corollary (price = expected waiting time)
+
+*Setting of Theorem 5. Let the price of road a be g > 0 times the waiting time in a virtual queue that is served at ρC_a and never longer than Λ/g: with a price round every T min and flows in vehicles per min, γ_a = gT/(ρC_a). Put*
+
+    τ = h·m·T,    κ = max(1, max_a (W + B_a)/(ρC_a)).
+
+*τ is the largest age, in min, of news that has crossed h hops.*
+
+1. *If gθhκτ ≤ 1/5, then F(k) converges to the same F\* as in Theorem 1.*
+2. *If B = 0, some route flow that is positive on every allowed route meets the capacities ρC_a, θ = 1/(5ghκτ) and Λ is large enough, then the mean free-flow trip time in the limit is within 5ghκτ log(Π) min of that of the best routing within the capacities ρC_a.*
+3. *For m = 1 and every h ≥ 2 there is a network with κ = 2 whose equilibrium is linearly unstable if gθhτ > π².*
+
+*Proof.* 1. In every round T_a ≤ κρC_a and |T_a − ρC_a| ≤ κρC_a. So with the fixed values U_a = κρC_a the proof of Theorem 5 applies from the first round on. The steps are γ_a = c′/(θh²mU_a) with c′ = gTκθh²m = gθhκτ, the same for all roads. That proof uses c only through e^{3c}, e^{2c}, e^{4c}, e^{5c} and the condition c(e^{4c}/2 + e^{5c}) < 1, whose left side increases in c, so it holds for every c′ ≤ 1/5.
+2. This is Theorem 1 with log(Π)/θ; κ does not depend on θ, T or Λ, so θ can be chosen first and Λ after it.
+3. Take the network of Theorem 2 with ρC_a = W/2 and no background on route A, a road with ρC ≥ W as route B, and Λ > D/h. Then γθW = 2gθT, and instability starts at gθT = 4 sin²(π/(2h)) ≤ π²/h². Since τ = hT, this is reached if gθhτ > π². ∎
+
+So the step and the number of roads drop out, and for given g, h and κ only the age of the news counts: news that is twice as fast allows drivers to react twice as sharply. The condition compares the drivers' reaction with the age of the news, and the bound in 2 is one on the order; its constant is large.
+
 ## Scope
 
-- Theorems 1 to 3 and 5: constant demand and background traffic. Theorem 4: changes from round to round, not within a round, and the bound says something only when the change per round is small. All: fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
+- Theorems 1 to 3 and 5 and the Corollary: constant demand and background traffic. Theorem 4: changes from round to round, not within a round, and the bound says something only when the change per round is small. All: fluid; flow crosses its route within a round; planned inflow, no hold-ups; fixed acyclic next roads.
 - The constants 1/4 and 2π² differ by a factor of about 80. No condition in terms of h, W and θ alone can allow more than γθW = 8 sin²(π/(2h)), which is 0.54 for h = 6, by the network of Theorem 2. Many networks tolerate more: in `sim/local_limit.py`, on 30 random layered networks (seed 1) with h from 2 to 6, the computed limit of local stability for m = 1 is at least 1.4, with medians between 2.1 and 3.0 for each h. For linear stability of the equilibrium the order in h is matched for m = 1 and the order in m for h = 2; the product h²m is not shown to be necessary for both large.
 - The limit is in terms of free-flow time. Queues on the way to the limit are not bounded here, and Theorem 4 prices overload at Λ per vehicle instead of turning it into waiting time.
 - The method, dual ascent with delayed gradients, is standard [1, 2]. The new parts, to our knowledge, are steps 3 to 6 of the proof of Theorem 1, which treat news that travels inside the values, and instability thresholds of matching order in h (m = 1) and in m (h = 2).
@@ -177,6 +196,7 @@ In the network of Theorem 2 with equal U_a(0) ≤ 2W on route A, for m = 1 and w
 - `sim/check_step.py`: error bound (2), convergence at the step 1/4 to the capped optimum with background traffic (against a linear program), and the thresholds of Theorems 2 and 3, on random layered networks.
 - `sim/check_changing.py`: Theorem 4 with periodically changing demand and capacities, against the linear-programming optimum.
 - `sim/check_own_step.py`: Theorem 5, its error bound, and rounds to the limit for copies of a network.
+- `sim/check_waiting.py`: the Corollary, convergence at gθhκτ = 1/5 on random networks and the swings of the network of Theorem 2 just below and above the threshold.
 - `sim/local_limit.py 1 30` (seed, number of networks): limit of local stability on random networks, from the eigenvalues of the delayed linear system.
 
 ## References
