@@ -11,6 +11,7 @@ Posted 2026-12-23.
 | News that travels one road per round for everybody; each junction divides the flow that reaches it by the values inside its own region of the series-parallel network | As above | Loss at most the sum over the regions of the age of their news times the change that still matters at that level; on networks of nested detours with capacities that change at random within a factor of 2 of every rule, and optimal in expectation if every detour costs half of the overload price (Theorem 2) | Proof.paper |
 | The same news, but all splits are computed at one centre; M networks with one detour each in series | As above | Expected loss at least (M − 1)²/(2M) times that of the nested regions, wherever the centre is (Theorem 2) | Proof.paper |
 | News that travels one road per round for everybody, on any connected network with any number of origins and destinations; nested regions, each of which plans only the flow over the borders of its parts, with news as old as the region is large | As above | Loss at most the sum over the regions of the age of their news times the change of the cost of their parts that depends on the plan; at most twice the largest age times the total weighted change if the ages at least double from level to level; on the nested detours above within a factor of 4 of every rule, if no detour starts at the changing road (Theorem 3) | Proof.paper |
+| Queues with storage that block the road behind them (simplified kinematic wave model, jam wave speed w); one corridor with a closing road, junctions that turn traffic off, news with speed v | Speed of news against speed of the jam wave in simulations [4]; delays that favour controllers with few links in linear consensus systems [5]; to our knowledge no condition for junctions that share the traffic | For v ≥ w a junction that turns off all excess traffic itself is never blocked, at any distance and for every sequence of capacities; for v < w and one closure it is blocked if and only if the tail of the queue is faster than the news; an exact condition for several junctions that share the traffic; a split that changes only after a time T, as with a far centre, costs passing traffic a waiting time that grows with the square of T beyond the arrival of the queue (Theorem 4) | Proof.paper |
 
 In words: what a rule loses when capacities change is governed by the age of the news at the junction that has to react. Regions with fast messages keep the news young on long routes. If messages need time for the distance, one centre for a long row of networks loses more than junctions that watch only the roads up to the point where their own alternatives meet again.
 
@@ -143,14 +144,70 @@ Unrolled from the root, where f is OPT(k), the excess of the planned flow is the
 *What this says.* Every region, large or small, plans only the flow over the borders of its parts, with news as old as the region is large, and leaves the rest to its parts, which use news that is at least as recent. By consequence 2 a change that a part can absorb costs little at the levels above it. By consequence 1 the bound for all levels together is at most twice the bound A_{I_0} · Var for a single plan of the whole network at the age A_{I_0}, if the ages at least double from level to level. This compares the bounds: on some sequences the single plan loses less.
 
 *Scope.* The bound holds for every tree of regions; which tree is best for a given road network is not answered, and the bound can be far above the least possible loss. That regions lose less than a single plan is shown for the nested detours of consequence 3 only, there for detours of different length, and not for general networks. When capacities change often and in step with the ages, the single plan can lose much less. Every node solves the plans of the regions it belongs to, so the largest one is a problem of the size of the whole network, with old values. Demand is constant, flow crosses the network within a round, and there are no hold-ups. The rule of Theorem 2 needs only the inflow and the news of one region at each junction; on general networks a junction has to know the plans of the regions above it.
+## Queues that block the road behind them
+
+Theorems 1 to 3 price overload and let every flow cross the network within a round. Here vehicles need time, wait in queues, and a queue that reaches a junction also holds up those who want to go elsewhere.
+
+*Setting.* Time is continuous. Free traffic moves one road per time unit. Each road follows the simplified kinematic wave model [3]: at most J vehicles fit on a road, a jam starts to dissolve from its head with a wave that moves backwards at w > 0 roads per time unit, and the capacity is q = Jw/(1 + w). Write A(t) and D(t) for the numbers of vehicles that have entered a stretch of d roads and left it up to time t, counted so that D(t) = A(t − d) in free flow.
+Then D(t) ≤ A(t − d) and
+
+    A(t) ≤ D(t − d/w) + Jd.                                                                  (4)
+
+If (4) holds with equality, the stretch takes in no more than leaves it d/w earlier. A junction at its start is *blocked* when more wants to enter than the stretch takes in. The point z is the start of the closing road. The point z at its end lets through at most R(t) ≤ x per time unit, x ≤ q the flow that wants to go there. News of R travels v roads per time unit. At the junction s at the start of the stretch, traffic can turn off into a detour with enough room.
+Vehicles pass s in the order in which they arrive. Before time 0 all is free, R = x and A' = x.
+
+If R falls from x to c < x and nobody turns off, the tail of the queue moves backwards at
+
+    u = (x − c)/(J − x − c/w) ≤ w    roads per time unit.                                      (5)
+
+## Theorem 4 (news against queues)
+
+1. *(Near junction.) Let s send on, at time t, the flow R(t − d/v) and turn off the rest. If v ≥ w, the stretch always takes in this flow, so s is never blocked, for every d and every sequence R with values in [0, x]. If v < w and R falls once from x to c, s is blocked if and only if u > v, again for every d.*
+2. *(Several junctions.) Take junctions and detours placed as in part 2 of Theorem 2, with 0 < d_1 < ... < d_m and room for b_i > 0 on the detour of s_i. Let R fall once from x to c = x − Σ_i b_i ≥ 0, and let s_i turn off b_i from time d_i/v on. No junction is ever blocked if and only if*
+
+       Σ_i b_i ( d_i/v + d_i − d_1 ) ≤ (d_1/u) Σ_i b_i.
+
+3. *(Late decision, for example by a far centre.) Let other traffic with constant flow y > 0, x + y ≤ q, also pass s without entering the stretch. If R falls from x to c and the split at s stays as it was until a time T > d/u, this traffic loses at least*
+
+       (y/2)(1 − c/x)(T − d/u)²
+
+   *in waiting time up to T, while it loses nothing with the junction of part 1 if v ≥ u. If the split is computed at a centre from which z and s are ℓ_z and ℓ_s roads away, T = (ℓ_z + ℓ_s)/v, and the bound applies if this is more than d/u. A centre near z and s, or one with very fast news, loses nothing here.*
+
+*Proof.* **(5).** In the queue the flow is c and the density J − c/w, upstream of it they are x and x. The tail moves at the difference of the flows over that of the densities. As x ≤ q means x(1 + w) ≤ Jw, we have x − c ≤ w(J − x − c/w).
+
+**1.** Let G(t) be the integral of R from 0 to t, with G(t) = xt for t < 0. If s is not blocked, A(t) = G(t − d/v) up to a constant that is chosen as 0. The end z lets through all that has arrived, up to R, so D(t) = min over r ≤ t of A(r − d) + G(t) − G(r) = G(t) − max_{r ≤ t} ( G(r) − G(r − d − d/v) ) ≥ G(t) − x(d + d/v). So
+
+    A(t) − D(t − d/w) ≤ G(t − d/v) − G(t − d/w) + x(d + d/v).
+
+For v ≥ w the difference of the first two terms is at most x(d/w − d/v), so the right side is at most xd(1 + 1/w) = Jdx/q ≤ Jd, and (4) never stops the flow R(t − d/v).
+Now let v < w and let R fall at time 0. Count from A(0) = 0. Then A(t) = xt up to d/v and xd/v + c(t − d/v) later, D(t) = −xd + ct for t ≥ 0, and for t ≥ d/v > d/w
+
+    A(t) − D(t − d/w) = (x − c)d/v + xd + cd/w,
+
+which is at most Jd if and only if (x − c)/v ≤ J − x − c/w, that is u ≤ v; before d/v the left side is smaller.
+
+**2.** As long as s_1 is not blocked, all is free upstream of it, and the flow past s_1 falls by b_i at the time τ_i = d_i/v + d_i − d_1: the news needs d_i/v to s_i, and the gap moves on with the traffic. So the number that has passed s_1 less ct grows until the last τ_i and is then Σ_i b_i τ_i. Up to d_1/w, (4) for the d_1 roads before z holds as x ≤ q. From then on its left side less its right side does not fall, so it holds for all t if and only if Σ_i b_i τ_i ≤ d_1 (J − x − c/w) = (d_1/u) Σ_i b_i. If all τ_i < d_1/w, both are true, as u ≤ w.
+
+**3.** Up to d/u the stretch takes in x. At d/u (4) becomes an equality, since then (x − c)t = d(J − x − c/w), and d/u ≥ d/w. From then on it takes in c. As vehicles pass s in order and a share x/(x + y) of them still wants to go to z, the others pass s at the rate cy/x instead of y. At time t up to T, y(1 − c/x)(t − d/u) of them are late. The integral is the waiting time. With the junction of part 1 and v ≥ u the stretch takes in all that is sent, so nobody waits at s. The centre hears of the change after ℓ_z/v, and its answer needs ℓ_s/v. ∎
+
+*What this says.* Whether a junction can turn traffic off before the queue blocks it does not depend on how far it is from the closure, only on whether news is at least as fast as the tail of the queue. A queue never grows faster than w, so news that travels at least that fast always comes in time, if one junction acts on it itself and its detour has room for all that has to turn off. If several junctions have to share this traffic, the stretch between the nearest one and z has to hold the queue until the gap made by the furthest one has arrived, and this can fail even for fast news. For a centre the way there and back counts, and from T = d/u on its lateness is paid also by traffic that has nothing to do with the closure.
+The speed of news and that of the jam wave have been compared in simulations of messages between vehicles [4], and for linear consensus systems it is known that delays which grow with the number of links can favour controllers with few links [5].
+
+For one fall, part 1 with v ≥ w follows from the known fact that no wave in this model moves backwards faster than w; the other parts and the case of changing R need the counts.
+
+*Scope.* One corridor, one closing road, traffic that passes a junction in order, detours without queues of their own. Part 1 for v ≥ w allows every sequence with values in [0, x]; everything else is for one fall. In part 3 the split at s is fixed until T: a centre that has told s in advance what to do when z closes, or a junction that watches the queue in front of it, is not covered. The waiting time of the traffic to z itself is not compared: a queue between s and z that has formed before the news arrives stays until R rises above the flow that is sent.
 
 ## Files
 
 - `sim/check_any_rule.py`: Theorem 1. Curves passed up and down on random series-parallel networks against a linear program, and the network of part 1 with six hop-by-hop rules.
 - `sim/check_nested.py`: Theorem 2. The bound of part 1 on random series-parallel networks and a case where it is nearly reached; the exact mean on nested detours against the least possible one from a linear program; one common age against ages by level; the ages at a centre in every place.
 - `sim/check_general.py`: Theorem 3, by linear programs. The bridge with one and two destinations, random networks with two destinations, a ladder whose ages at least halve, nested detours, and changes in step with the largest age.
+- `sim/check_spillback.py`: Theorem 4, by cumulative counts on roads with storage: random sequences of capacities, one closure on both sides of the threshold, several junctions, and the waiting time of passing traffic.
 
 ## References
 
 1. S. Moeller, B. Krishnamachari. A theory of information architecture for networked decisions: freshness, locality, and coordination. arXiv:2609.06351, 2026.
 2. B. Bamieh, P. G. Voulgaris. A convex characterization of distributed control problems in spatially invariant systems with communication constraints. Systems & Control Letters, 2005.
+3. G. F. Newell. A simplified theory of kinematic waves in highway traffic, part I: general theory. Transportation Research Part B, 27(4), 281-287, 1993.
+4. Y. H. Kim, S. Peeta. Modeling of the dynamic flow propagation of multiple units of information under vehicle-to-vehicle communications based advanced traveler information systems. 2017.
+5. L. Ballotta, M. R. Jovanović, L. Schenato. Can decentralized control outperform centralized? The role of communication latency. IEEE Transactions on Control of Network Systems, 2023. doi:10.1109/tcns.2023.3237483.
