@@ -49,7 +49,7 @@ So the image size matters at the optimum only through the costs of the r feature
 (3) Then F_γ' = F_γ; use (R).
 (4) If γ'ᵢ = γᵢ for i ≤ r, take a minimizer of F_γ with r nonzero entries, in decreasing order; (2) gives equality. Conversely let the minima agree and let n' be a decreasing minimizer of F_γ'. Then F_γ(n') ≤ F_γ'(n') = min L, so n' minimizes F_γ and Σ(γ'ᵢ − γᵢ)n'ᵢ = 0. It has at least r nonzero entries, the first ones, so γ'ᵢ = γᵢ for i ≤ r. ∎
 
-**Observation 5 (the costs on CIFAR-10).** For linear features of the pixels under the views of the recipe, `sim/costs.py` fits the directions with the smallest costs on 40000 images and evaluates their costs on views of 10000 others. The sum of the K = 16 smallest costs is 25.64 at 16 px and 25.62 at 32 px at the ridge 0.1 (relative to the mean variance), the best of the four values tried at both sizes. With less ridge the 32 px directions are overfitted and the estimate at 32 px is the higher one: the ratio of the sums is 0.99, 0.95 and 0.92 at 10⁻², 10⁻³ and 10⁻⁴. So for linear features 32 px gives no measurable advantage over 16 px here. These costs lie between 1.14 and 1.82, where 2 means unrelated views: linear features of pixels are poor, and the theorem and this observation do not cover the ResNet of the table.
+**Observation 5 (the costs on CIFAR-10).** For linear features of the pixels under the views of the recipe, `sim/costs.py` fits the directions with the smallest costs on 40000 images and evaluates their costs on views of 10000 others. The sum of the K = 16 smallest costs is 25.64 at 16 px and 25.62 at 32 px at the ridge 0.1 (relative to the mean variance), the best of the four values tried at both sizes. With less ridge the 32 px directions are overfitted and the estimate at 32 px is the higher one: the ratio of the sums is 0.99, 0.95 and 0.92 at 10⁻², 10⁻³ and 10⁻⁴. So for linear features 32 px gives no measurable advantage over 16 px here. The same holds almost unchanged for much smaller images (`sim/costs_sizes.py`): at the ridge 0.1 the sum is 25.73 at 8 px and 26.05 at 4 px, only 0.4 % and 1.7 % above 32 px. The costs of linear pixel features therefore hardly react to the image size at all, and they do not explain the result at 16 px for the network or show which size is small enough. These costs lie between 1.14 and 1.82, where 2 means unrelated views: linear features of pixels are poor, and the theorem and this observation do not cover the ResNet of the table.
 
 | Main result | Status |
 |---|---|
@@ -61,7 +61,7 @@ So the image size matters at the optimum only through the costs of the r feature
 
 ## Files
 
-`sim/costs.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the table, the untrained network and the two short runs).
+`sim/costs.py` and `sim/costs_sizes.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the table, the untrained network and the two short runs).
 
 ## References
 
