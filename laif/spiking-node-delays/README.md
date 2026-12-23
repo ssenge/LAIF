@@ -10,7 +10,7 @@ same firing pattern phase by phase for all round lengths. The known construction
 | Neurons, for n threshold gates, m edges, in-degree at most Δ, integer weights of β bits | Õ(T⁸ · poly(Δ) · n) | O(T³ + T² n + T log(Δβ) + (m + n)(β + log Δ)) | Proof.paper |
 | Seconds per simulated round | Õ(T¹⁰ log Δ) | O(T⁴ + T² log(Δβ)) | Proof.paper |
 
-With edge latencies up to L in addition, O(T(T + L)² + T(T + L)n + (T + L) log(Δβ) + (m + n)(β + log Δ)) neurons and O(T(T + L)³ + (T + L)² log(Δβ)) seconds are enough ([BOTH_DELAYS.md](BOTH_DELAYS.md)). If k outputs take turns and share a pool of neurons, 1 ≤ k ≤ n, the term T(T + L)n becomes T²(T + L)²n/k for phases that are longer by a factor of O(k(1 + log k / log(T + L))); for bounded Δ, β and k = n this gives O(n + T²(T + L)²) neurons ([SHARED_POOL.md](SHARED_POOL.md)). To our knowledge the bounds are new. The bound of [1] does not name β. Every threshold gate of in-degree Δ has equivalent integer weights of O(Δ log Δ) bits (classical), so β = O(Δ log Δ) can be assumed in the comparison.
+With edge latencies up to L in addition, O(T(T + L)² + T(T + L)n + (T + L) log(Δβ) + (m + n)(β + log Δ)) neurons and O(T(T + L)³ + (T + L)² log(Δβ)) seconds are enough ([BOTH_DELAYS.md](BOTH_DELAYS.md)). If k outputs take turns and share a pool of neurons, 1 ≤ k ≤ n, the terms T(T + L)² + T(T + L)n become T²(T + L)²(1 + n/k) for phases that are longer by a factor of O(k(1 + log k / log(T + L))); for bounded Δ, β and k = n this gives O(n + T²(T + L)²) neurons ([SHARED_POOL.md](SHARED_POOL.md)). For networks of probabilistic gates, n(β + log Δ) log(rn/ε) further neurons give the right joint distribution of r rounds up to an error ε ([PROBABILISTIC.md](PROBABILISTIC.md)). To our knowledge the bounds are new. The bound of [1] does not name β. Every threshold gate of in-degree Δ has equivalent integer weights of O(Δ log Δ) bits (classical), so β = O(Δ log Δ) can be assumed in the comparison.
 
 ## Model
 
@@ -93,7 +93,7 @@ These u_v and c_0 fire for the first time in some of the seconds 1, ..., T. So e
 
 ## Scope
 
-- N is deterministic, and the simulation is exact for any number of rounds. The theorem of [1] also covers networks with probabilistic gates, up to a small error, and its Õ hides factors polylogarithmic in n and in the number of simulated rounds.
+- In Theorem 1 N is deterministic, and the simulation is exact for any number of rounds. Networks with probabilistic gates, which [1] covers up to a small error, are treated in [PROBABILISTIC.md](PROBABILISTIC.md). The Õ of [1] hides factors polylogarithmic in n and in the number of simulated rounds.
 - In both constructions the network depends on N and on the bound T, and the round lengths are unknown.
 - Edges have no further latency, as in the node-delay model of [1].
 - The constant 10 is not optimized.
