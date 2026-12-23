@@ -12,7 +12,7 @@ In the neural clustering problem of [1], patterns of n input neurons are shown o
 | Rounds for which a pattern is shown | O(log²(1/Δ) log(t_m/δ) / Δ) | O(log(t_m/δ) · log(2/Δ)) | Proof.paper |
 | Closeness α: relative distance to the centre at most Δ/α | α = O(log⁴(1/Δ)) | α = 16 | Proof.paper |
 | Numbers of ones in the patterns | all equal, and it is conjectured that this assumption can be removed | arbitrary, with O(log n · log(t_m/δ)) more auxiliary neurons, so not independent of n, and α = 40 (Theorem 5); or with O(√(log n · log(t_m/δ) · log(2/Δ)) + log²(2/Δ)) more, α = 80 and O(log(t_m/δ) · log²(2/Δ)) rounds (Theorem 10) | Proof.paper |
-| Lower bound for arbitrary numbers of ones, N neurons that are not inputs | none stated | N² log N + N log(2t_p) = Ω(log n), so the neurons and the rounds cannot both be independent of n (Theorem 7, for k ≥ 2, Δ ≤ 3/4, δ ≤ 1/4, t_m ≥ 2t_p) | Proof.paper |
+| Lower bound for arbitrary numbers of ones, N neurons that are not inputs | none stated | N² log N + N log(2t_p) = Ω(log n), so the neurons and the rounds cannot both be independent of n (Theorem 7, for k ≥ 2, Δ ≤ 3/4, δ ≤ 1/4, t_m ≥ 2t_p) | Proof.paper; for fixed weights also in Lean |
 
 So the dependence on 1/Δ is logarithmic instead of polynomial, and patterns of the same cluster may differ more. For constant Δ the number of rounds has the same order as in [1]. The bits of the sketch below are parities of random subsets, a known sketch for Hamming distances [2]. To our knowledge the bounds for spiking networks are new.
 
@@ -182,7 +182,15 @@ The result is right if N_i = 0 for all i > f + R and N_i < 2^B for all i ≥ f. 
 - In Theorem 1, as in [1], all patterns have the same number p of ones. The numbers k, Δ, t_m and δ, and in Theorem 1 also p, are known when the network is built. The input is fixed independently of the random choices of the network, which are the sets S_l and S_{i,l}, the levels h_l and the hash values.
 - An output of the pattern before may go on firing until the new pattern has been shown for t_p rounds.
 
-Not formalized: Theorems 1, 5, 7 and 10.
+**Lean.** `lean/PatternClustering/` holds a proof of the lower bound (Theorem 7) in Lean 4 with Mathlib, for networks with fixed weights.
+
+- `Run.lean`: the network model `Net` with the sigmoid, its transition probabilities and the expected value of a function of the state after t rounds.
+- `LowerBound.lean`: `Separates` states the two properties that the proof uses: after a pattern X has been shown for t rounds, the output stays the same with probability at least 1 − δ if X is shown for t' more rounds, and it is different with probability at least 1 − δ if a pattern Y at relative distance at least Δ is shown for t' rounds. The theorem `PatternClustering.lower_bound` says: if a network with N > 0 neurons, in which all outgoing weights of each input have one sign, has these properties for some start state, some output function of the state, Δ ≤ 3/4, δ ≤ 1/4 and t' > 0, then every m with 2 · 4^m ≤ n satisfies m ≤ (8/3)N(2⌈log₂(16Nt')⌉ + 2 · scales(N)), where scales(N) = 2(N + 1)(⌊log₂(N + 1)⌋ + 3). This is the bound N² log N + N log(2t_p) = Ω(log n) with explicit constants.
+- `exists_separates`: for every n there is a network with these properties, so the statement has content.
+
+`lean/axioms.txt` lists the axioms of these theorems: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: Theorems 1, 5 and 10, and in Theorem 7 the average over random weights.
 
 ## Numerical check
 

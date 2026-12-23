@@ -1,0 +1,6 @@
+import PatternClustering.Good
+import PatternClustering.Hits
+import PatternClustering.Scales
+import PatternClustering.Run
+import PatternClustering.Cover
+import PatternClustering.LowerBound

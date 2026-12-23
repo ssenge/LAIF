@@ -1,0 +1,2 @@
+'PatternClustering.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PatternClustering.exists_separates' depends on axioms: [propext, Classical.choice, Quot.sound]

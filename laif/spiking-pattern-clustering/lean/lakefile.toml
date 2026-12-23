@@ -1,0 +1,13 @@
+name = "spiking"
+defaultTargets = ["PatternClustering"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "PatternClustering"
+
+[[lean_lib]]
+name = "PatternClusteringAxioms"
