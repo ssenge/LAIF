@@ -1,4 +1,5 @@
 import LVUnique.Exponent
+import LVUnique.Homog
 import LVUnique.Count
 
 #print axioms LVUnique.count_solutions
@@ -11,3 +12,5 @@ import LVUnique.Count
 #print axioms LVUnique.exponent_neg
 #print axioms LVUnique.exponent_large
 #print axioms LVUnique.exponent_nonvacuous
+#print axioms LVUnique.homog_prob
+#print axioms LVUnique.homog_nonvacuous
