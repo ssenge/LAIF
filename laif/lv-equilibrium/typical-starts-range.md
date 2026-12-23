@@ -66,11 +66,11 @@ part of [E, Theorem 3]. ∎
 |---|---|---|---|---|---|---|---|---|---|---|
 | K_loc | 0.771 | 0.754 | 0.723 | 0.697 | 0.674 | 0.655 | 0.640 | 0.628 | 0.622 | 0.626 |
 | K_new of [F] | 1.314 | 1.227 | 1.081 | 0.963 | 0.867 | 0.786 | 0.717 | 0.659 | 0.608 | 0.565 |
-| (S) holds up to | 1.342 | 1.273 | 1.146 | 1.035 | 0.940 | 0.858 | 0.787 | 0.726 | 0.673 | 0.626 |
+| largest K at which (S) was found to hold | 1.342 | 1.273 | 1.146 | 1.035 | 0.940 | 0.858 | 0.787 | 0.726 | 0.673 | 0.626 |
 | √2/(1+γ) | 1.346 | 1.285 | 1.178 | 1.087 | 1.010 | 0.942 | 0.883 | 0.831 | 0.785 | 0.744 |
 
-Monotonicity of (S) in K is not proved. Below K_new (S) follows from Lemma 2; between K_new and the listed value it was evaluated at the listed value and at 0.98, 0.95,
-0.92, 0.9, 0.88 times it. For γ = 0.3, 0.5, 0.8 (S) fails numerically at 1.02 times the listed value, for γ = 0.1 at 1.005 times. The row on (S) is numerical and is not part of Theorem A.
+Monotonicity of (S) in K is not proved. Below K_new (S) follows from Lemma 2; above K_new it was evaluated only at the listed value and at those of its multiples by 0.98, 0.95,
+0.92, 0.9, 0.88 that exceed K_new. For γ = 0.3, 0.5, 0.8 (S) fails numerically at 1.02 times the listed value, for γ = 0.1 at 1.005 times. The row on (S) is numerical and is not part of Theorem A.
 
 ## 3. Theorem B (whole range): only the shell matters
 
