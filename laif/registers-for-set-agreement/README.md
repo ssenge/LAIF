@@ -1,6 +1,6 @@
-# Two and three registers for set agreement: how many processes are too many
+# Two, three and four registers for set agreement: how many processes are too many
 
-Posted 22 Dec 2026, three registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md).
+Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md).
 
 ## Result
 
@@ -30,24 +30,30 @@ Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2
 
 **Theorem 4.** Let k ≥ 1, let n ≥ 5k/2 + 1 for even k and n ≥ 5(k + 1)/2 for odd k, and let the input set have at least 10(n − 1) + 1 values. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 4 registers.
 
-**Theorem 5.** Let k ≥ 1 and 2n ≥ 5k + 19, and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes, with or without identifiers, uses at least 4 registers.
+**Theorem 5.** Let k ≥ 1 and 2n ≥ 5k + 5, and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes, with or without identifiers, uses at least 4 registers.
 
-The general bound of [1, Corollary 33] gives at least 4 registers exactly when n ≥ 3k + 1. Theorem 4 improves this for every even k and for every odd k ≥ 5, and Theorem 5 improves it for every k ≥ 19.
+The general bound of [1, Corollary 33] gives at least 4 registers exactly when n ≥ 3k + 1. Theorem 4 improves this for every even k and for every odd k ≥ 5, and Theorem 5 improves it for every k ≥ 5. For odd k the two thresholds are equal, and Theorem 5 needs neither anonymity nor more than n input values.
 
 | k | [1]: n at least | Theorem 4 (anonymous): n at least | Theorem 5: n at least | k + 3 |
 |---|---|---|---|---|
-| 2 | 7 | 6 | | 5 |
-| 4 | 13 | 11 | | 7 |
-| 5 | 16 | 15 | | 8 |
-| 12 | 37 | 31 | | 15 |
-| 20 | 61 | 51 | 60 | 23 |
-| 100 | 301 | 251 | 260 | 103 |
+| 2 | 7 | 6 |  | 5 |
+| 4 | 13 | 11 | 13 | 7 |
+| 5 | 16 | 15 | 15 | 8 |
+| 12 | 37 | 31 | 33 | 15 |
+| 20 | 61 | 51 | 53 | 23 |
+| 100 | 301 | 251 | 253 | 103 |
 
-An empty cell means that the bound of [1] is at least as good. The last column is the threshold that the conjecture of [1, Section 6] would give. The script [sim/packing.py](sim/packing.py) checks the counting step in the proof of Theorem 5 on random cases.
+The empty cell means that the bound of [1] is better. The last column is the threshold that the conjecture of [1, Section 6] would give. The script [sim/packing.py](sim/packing.py) checks the counting step in the proof of Theorem 5 for all small type counts.
+
+### Four registers
+
+**Theorem 6.** Let k ≥ 1 and n ≥ 7k/2 + 19, and let the input set be large enough as a function of n, possibly infinite. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 5 registers.
+
+The general bound of [1, Corollary 33] gives at least 5 registers exactly when n ≥ 4k + 1. Theorem 6 improves this for every k ≥ 38. For k = 100 the thresholds are 369 and 401, and the conjecture would give k + 4 = 104. The proof gives an explicit sufficient size of the input set in terms of Ramsey numbers.
 
 **Corollary (with [1, Section 5]).** The bounds of Theorems 1, 3 and 5 also hold for protocols with nondeterministic solo termination, which include randomized wait-free protocols. This condition means that from every reachable configuration every undecided process has some finite solo execution in which it outputs a value. By [1, Section 5], each such protocol can be turned into a deterministic obstruction-free protocol for the same task with the same number of registers.
 
-**Limits.** Theorems 1 to 3 exclude 2 registers, Theorems 4 and 5 exclude 3, and none of them excludes 4 or more. Theorems 1, 3 and 5 need as many input values as processes. If n is larger than the smallest number of processes allowed by one of these theorems, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorems 2 and 4 need larger ones.
+**Limits.** Theorems 1 to 3 exclude 2 registers, Theorems 4 and 5 exclude 3, Theorem 6 excludes 4, and none of them excludes 5 or more. Theorems 1, 3 and 5 need as many input values as processes. If n is larger than the smallest number of processes allowed by one of these theorems, then that smallest number of input values is enough, since the other processes can stay idle. Smaller input sets are not covered, and Theorems 2, 4 and 6 need larger ones.
 
 ## Model
 
@@ -117,7 +123,7 @@ since h ≥ 1. If all processes are immediate, there are n outputs. ∎
 
 ## Not covered
 
-- New lower bounds of 5 or more registers, the values of n between the conjectured thresholds and the bounds of the theorems, and input sets smaller than described above.
+- New lower bounds of 6 or more registers, the values of n between the conjectured thresholds and the bounds of the theorems, and input sets smaller than described above.
 - There is no Lean formalization.
 
 ## References

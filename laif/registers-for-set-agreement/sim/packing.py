@@ -1,86 +1,246 @@
-"""Check the block choice of Theorem 5 (three-registers.md, Section 8) on random cases.
+"""Exhaustive block choice for Theorem 5.
 
-A process is a triple (id, first component, second component or None). Which component supplies the winner
-of a clean block, which side of a five-process block has three writers, and which processes are used are
-chosen at random or by a fixed rule. The script checks that all candidates exist, that all five-process blocks
-use one pair, that at most nine processes are discarded and that 5D - 2n >= -18.
+Enumerate all nine non-immediate type counts with total at most 12.
+Immediate decisions independently add 3 each to 5D - 2n.
+
+Every recursive function returns the minimum contribution to 5D - 2n
+over all subsequent winner choices. Five-process blocks contribute zero,
+clean blocks contribute 2 and individual decisions contribute 3.
+
+Candidate selection uses a fixed order within each row. The minimum
+is taken over every clean winner and every five-process majority side.
+
+The final assertion also requires coverage of all 76 terminal count
+combinations permitted by the proof.
 """
-import random
 
-def pick(rng, pool, m):
-    c = rng.sample(pool, m)
-    return c
+from functools import lru_cache
 
-def run(procs, imm, rng, bias):
-    free = {c: [p for p in procs if p[1] == c] for c in range(3)}
-    out = imm; used = imm; disc = 0; pairs = []; clean = 0
-    def take_clean(cands):               # cands: component -> two candidates
-        nonlocal clean
-        w = rng.randrange(3) if bias is None else bias(cands)
-        chosen = [cands[c][0] for c in range(3)] + [cands[w][1]]
-        assert len({p[0] for p in chosen}) == 4
-        clean += 1
-        return chosen
-    while all(len(free[c]) >= 2 for c in range(3)):
-        for p in take_clean({c: pick(rng, free[c], 2) for c in range(3)}): free[p[1]].remove(p)
-    C = min(range(3), key=lambda c: len(free[c])); assert len(free[C]) <= 1
-    disc += len(free[C]); A, B = [c for c in range(3) if c != C]
-    prov = []
-    while len(free[A]) >= 3 and len(free[B]) >= 3:
-        ka = rng.choice((2, 3))
-        blk = pick(rng, free[A], ka) + pick(rng, free[B], 5 - ka)
-        for p in blk: free[p[1]].remove(p)
-        prov.append(blk)
-    if len(free[B]) > 2: A, B = B, A
-    assert len(free[B]) <= 2
-    cls = lambda t: [p for p in free[A] if p[2] == t]
-    while len(cls(C)) >= 2 and len(free[A]) >= 4:
-        if len(free[B]) <= 1:
-            if not prov: break
-            for p in prov.pop(rng.randrange(len(prov))): free[p[1]].append(p)
-        assert 2 <= len(free[B]) <= 4
-        cc = pick(rng, cls(C), 2)
-        aa = pick(rng, [p for p in free[A] if p not in cc], 2)
-        for p in take_clean({C: cc, A: aa, B: pick(rng, free[B], 2)}): free[p[1]].remove(p)
-    assert len(free[B]) <= 3; disc += len(free[B])
-    if prov:
-        pairs += [frozenset((A, B))] * len(prov)
-        if len(free[A]) <= 3: disc += len(free[A])
-        else:
-            assert len(cls(C)) <= 1
-            out += len(cls(None)); used += len(cls(None))
-            q, r = divmod(len(cls(B)), 5); disc += len(cls(C)) + r; pairs += [frozenset((A, B))] * q
+N = 12
+memo = lru_cache(maxsize=None)
+seen = set()
+
+
+def counts(n, d):
+    """All ordered d-tuples of non-negative integers summing to n."""
+    if d == 1:
+        yield (n,)
     else:
-        out += len(cls(None)); used += len(cls(None))
-        U, V = cls(B), cls(C)
-        while len(U) >= 2 and len(V) >= 2 and len(U) + len(V) >= 6:
-            bb = pick(rng, U, 2); cc = pick(rng, V, 2)
-            aa = pick(rng, [p for p in U + V if p not in bb + cc], 2)
-            for p in take_clean({A: aa, B: bb, C: cc}): (U if p in U else V).remove(p)
-        if len(U) + len(V) <= 5: disc += len(U) + len(V)
-        else:
-            s, l, t = (U, V, C) if len(U) <= len(V) else (V, U, B)
-            assert len(s) <= 1
-            q, r = divmod(len(l), 5); disc += len(s) + r; pairs += [frozenset((A, t))] * q
-    f = len(pairs); n = len(procs) + imm
-    assert len(set(pairs)) <= 1 and disc <= 9
-    assert n == 5 * f + 4 * clean + used + disc
-    D = 2 * f + 2 * clean + out
-    assert 5 * D - 2 * n >= -18
-    return 5 * D - 2 * n
+        for i in range(n + 1):
+            for rest in counts(n - i, d - 1):
+                yield (i,) + rest
+
+
+def drop(row, k):
+    """Consume the first k members in a fixed order of types."""
+    out = []
+    for x in row:
+        y = min(k, x)
+        out.append(x - y)
+        k -= y
+    assert k == 0
+    return tuple(out)
+
+
+def sub(x, y):
+    return tuple(a - b for a, b in zip(x, y))
+
+
+def add(x, y):
+    return tuple(a + b for a, b in zip(x, y))
+
+
+def terminal(key, n, t):
+    seen.add(key)
+    return 5*t - 2*n
+
+
+@memo
+def finish(u, v, b, c):
+    """The individual decisions on A have already been counted."""
+    assert min(u, v, b, c) >= 0
+    assert v <= 1 and b <= 3 and c <= 1
+
+    if u >= 3 and u + b >= 5:
+        # Four fixed writers and an available fifth writer on either side.
+        assert u - 2 - max(0, 2-b) >= 1
+        scores = []
+        for x in (2, 3):                 # writers on A
+            y = 5 - x                   # writers on B
+            fixed = min(b, y)
+            need = x + y - fixed
+            assert need <= u and b - fixed <= 1
+            scores.append(finish(u - need, v, b - fixed, c))
+        return min(scores)
+
+    a = u + v
+    t = min(2, a, (a + b)//2)
+    prepared = max(0, t - b)
+
+    assert a + b <= 6
+    assert prepared <= u
+    assert a - prepared >= t
+    assert min(b, t) + prepared == t
+
+    return terminal(("pair", u, v, b, c), a + b + c, t)
+
+
+@memo
+def pack(row, b, c, stack):
+    """Row is (h,u,v). Stack entries give the A part of each
+    provisional block, with the last block at the end.
+    """
+    h, u, v = row
+    p = sum(row)
+    assert min(row) >= 0 and 0 <= b <= 3 and 0 <= c <= 1
+
+    if v <= 1:
+        return 3*h + finish(u, v, b, c)
+
+    if b < 2 and stack:
+        back = stack[-1]
+        assert sum(back) in (2, 3)
+        row = add(row, back)
+        b += 5 - sum(back)
+        stack = stack[:-1]
+        p = sum(row)
+        assert p >= 4 and 2 <= b <= 4
+        assert row[2] >= 2
+
+    if b >= 2:
+        if p < 4:
+            assert 2 <= p <= 3 and b <= 3
+            return terminal(("AB", p, b, c), p + b + c, 2)
+
+        # Reserve two A starters for C. The B candidates start on B.
+        reserve = (0, 0, 2)
+        mixed = True
+    else:
+        assert not stack
+
+        if u <= 1:
+            # Exchange the components and both pairs of counts.
+            return 3*h + finish(v, u, c, b)
+
+        if p < 6:
+            assert 4 <= p <= 5
+            return terminal(("A", p, b, c), p + b + c, 2)
+
+        # Both sets of second-component candidates start on A.
+        reserve = (0, 2, 2)
+        mixed = False
+
+    # Select the A candidates after reserving the other candidates.
+    pool = sub(row, reserve)
+    assert min(pool) >= 0 and sum(pool) >= 2
+
+    scores = []
+    for w in range(3):
+        x, y, z = (1 + (w == i) for i in range(3))
+        assert x + y + z == 4
+
+        # Return unused candidates to the pool.
+        left = add(drop(pool, x), (0, 0 if mixed else 2-y, 2-z))
+        new_b = b-y if mixed else b
+
+        assert min(left) >= 0 and 0 <= new_b <= 3
+        assert sum(left) + new_b == p + b - 4
+        if mixed:
+            assert sum(left) >= 1
+
+        scores.append(pack(left, new_b, c, stack))
+
+    return 2 + min(scores)
+
+
+@memo
+def provisional(left, right, c, stack):
+    """Each row is ordered by none, the opposite side, C.
+    Keep both parts of every provisional block until A is known.
+    """
+    if min(sum(left), sum(right)) < 3:
+        if sum(left) < sum(right):
+            return pack(right, sum(left), c,
+                        tuple(y for x, y in stack))
+        return pack(left, sum(right), c,
+                    tuple(x for x, y in stack))
+
+    scores = []
+    for x in (2, 3):
+        a = drop(left, x)
+        b = drop(right, 5-x)
+        block = (sub(left, a), sub(right, b))
+        assert sum(block[0]) + sum(block[1]) == 5
+        scores.append(provisional(a, b, c, stack + (block,)))
+
+    return min(scores)
+
+
+@memo
+def start(rows):
+    """Row i gives counts with first component i and second
+    component None, (i+1) mod 3, (i+2) mod 3, in that order.
+    """
+    c = min(range(3), key=lambda i: sum(rows[i]))
+
+    if sum(rows[c]) >= 2:
+        scores = []
+        for w in range(3):
+            rest = tuple(drop(row, 1 + (i == w))
+                         for i, row in enumerate(rows))
+            scores.append(start(rest))
+        return 2 + min(scores)
+
+    # Reorder the two remaining rows as (none, opposite side, C).
+    left = rows[(c+1) % 3]
+    h, v, u = rows[(c+2) % 3]
+    return provisional(left, (h, u, v), sum(rows[c]), ())
+
 
 def main():
-    rng = random.Random(1); worst = 99; types = [(c, s) for c in range(3) for s in (None, 0, 1, 2) if s != c]
-    small = lambda c: min(range(3), key=lambda i: c[i][0][0])
-    N = 200000
-    for i in range(N):
-        w = [rng.choice((0, 0, 1, 3, 10)) for _ in types]
-        if not any(w): continue
-        n = rng.randrange(1, 70)
-        procs = [(j, *t) for j, t in enumerate(rng.choices(types, w, k=n))]
-        worst = min(worst, run(procs, rng.choice((0, 0, 1)), rng, None if i % 2 else small))
-    print("cases", N, "minimum of 5D-2n:", worst)
-    need = lambda k: (5 * k + 19 + 1) // 2
-    assert all(need(k) <= 3 * k for k in range(19, 5000)) and not any(need(k) <= 3 * k for k in range(1, 19))
-    print("Theorem 5 improves n >= 3k+1 exactly for k >= 19")
-main()
+    worst = 0
+    number = 0
+
+    for n in range(N + 1):
+        for q in counts(n, 9):
+            score = start((q[:3], q[3:6], q[6:]))
+            assert score >= -4, (q, score)
+            worst = min(worst, score)
+            number += 1
+
+    # All terminal count combinations allowed by the inequalities.
+    # In a pair remainder u <= 2 or u+b <= 4, hence u <= 4.
+    expected = {
+        ("pair", u, v, b, c)
+        for u in range(5)
+        for v in range(2)
+        for b in range(4)
+        for c in range(2)
+        if u <= 2 or u + b <= 4
+    }
+    expected |= {
+        ("AB", p, b, c)
+        for p in (2, 3)
+        for b in (2, 3)
+        for c in (0, 1)
+    }
+    expected |= {
+        ("A", p, b, c)
+        for p in (4, 5)
+        for b in (0, 1)
+        for c in (0, 1)
+    }
+
+    assert len(expected) == 76
+    assert seen == expected, (expected - seen, seen - expected)
+    assert number == 293930
+    assert worst == -4
+
+    print("Maximum number of non-immediate processes:", N)
+    print("Type count vectors:", number)
+    print("Terminal count combinations:", len(seen))
+    print("Minimum of 5D - 2n:", worst)
+
+
+if __name__ == "__main__":
+    main()

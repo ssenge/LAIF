@@ -221,52 +221,147 @@ Any unused processes remain idle after their initial scans. This contradicts agr
 
 ## 8. Processes with identifiers
 
-**Theorem 5.** Let $k\ge 1$. No deterministic obstruction-free protocol with three registers solves $k$-set agreement among $n$ processes with identifiers when $2n\ge 5k+19$ and there are at least $n$ input values.
+**Theorem 5.** Let $k\ge1$. No deterministic obstruction-free protocol with three registers solves $k$-set agreement among $n$ processes with identifiers when $2n\ge5k+5$ and there are at least $n$ input values.
 
-**Proof.** Fix distinct inputs. The code of a process may now depend on its identifier, so the types of Section 3 differ between processes. All choices below are made before the execution starts. Section 2 does not use anonymity.
+**Proof.** Fix distinct inputs. Classify each process by its solo execution as in Section 3. The types may differ between processes. Lemma $U_m$ does not require anonymity.
+
+All choices of blocks, their members and their preparations are made before the execution starts. A process is free until assigned to a block or an individual decision. A process starts on a component if its first update is to that component.
 
 ### Blocks
 
-*Five-process block on a pair of components.* Section 4 uses only that $a,x$ are ready on one component of the pair, $b,y$ on the other, that $t$ can be chosen ready on either, that all five have seen only themselves, and that the third component is empty during the virtual prefix. It needs no assumption on types. It consumes three writers of one component and two of the other, and which of the two has three writers is determined by the calculation.
+In the following descriptions every writer is undecided, ready to update the specified component and has seen only itself. A writer may have made its initial scan only, or have been prepared on its second distinct component.
 
-*Clean block.* Let $x,y,z$ be ready on the three components, having seen only themselves. Their updates give $(x_0,y_0,z_0)$. The solo output of $x$ from this configuration is then the input of one of them. Let $t$ be a fourth process, ready on the component written by that process, having seen only itself. Its first update erases the only record carrying this input, so its solo output differs. All four are undecided, and Lemma $U_3$ gives two distinct outputs. Two available candidates on each component suffice for the choice. The block starts by overwriting all three components.
+*Clean block.* Take writers $x,y,z$ on the three components. Their updates replace the entire memory by $(x_0,y_0,z_0)$. The solo output of $x$ belongs to $\lbrace x,y,z\rbrace$. Call the component written by the owner of this output the winning component.
+
+Take a fourth writer $t$ on the winning component. Its first update erases the only record carrying the winning input. The other two records contain no information about that input, so $t$'s solo output differs from $x$'s. All four processes are undecided. Lemma $U_3$ gives two distinct outputs.
+
+Two candidates on each component suffice. Choose the first three writers before calculating the winner and take the fourth writer from the two candidates on the winning component. The unused candidates remain free.
+
+*Five-process block.* Use components $A,B$ with $C$ empty. Take $a,x$ on $A$ and $b,y$ on $B$. The fifth writer $t$ must be available on either component, with the choice made after the calculation of Section 4. Different candidates may supply the two choices.
+
+We recall why this works with identifiers. The updates of $a,b$ give $(a_0,b_0,\bot)$. In the virtual protocol on $A,B$, supply $\bot$ for $C$. Replace the first pending update of a process $u$ to $C$ by its provisional decision $F(u)$, its solo output after the hypothetical updates of $x,y,u$ giving $(x_0,y_0,u_C)$. Leave the real process suspended. A real decision is also a virtual decision.
+
+The virtual protocol is deterministic and obstruction-free. The virtual solo output $w$ of $a$ belongs to $\lbrace a,b,x,y\rbrace$ and is independent of the choice of $t$.
+
+If $w\in\lbrace a,b\rbrace$, choose $t$ on the component holding $w$. Its first update erases the only record carrying $w$. Neither its virtual execution nor its hypothetical completion can observe $w$. The three undecided virtual processes $a,b,t$ therefore have different solo outputs among them. Lemma $U_2$ gives two distinct virtual decisions.
+
+Two real decisions suffice. For one real and one provisional decision by $u$, perform the updates of $x,y,u$ and finish $u$ alone. For two different provisional decisions by $u,v$, perform the updates of $x,y,u$. The four processes $x,y,u,v$ are undecided. The solo output of $u$ is $F(u)$, and $v$ first overwrites $C$, so its solo output is $F(v)$. Apply Lemma $U_3$.
+
+If $w\in\lbrace x,y\rbrace$, it is provisional. Execute $a$'s virtual solo prefix and perform the updates of $x,y,a$, giving $(x_0,y_0,a_C)$. Choose $t$ on the component holding $w$. Its first update erases the only record carrying $w$, since $a$ has not observed either reserve. The four undecided processes $a,x,y,t$ have different solo outputs among them. Apply Lemma $U_3$.
+
+Thus the block uses three writers on one component and two on the other. The calculation determines which component has three writers. Its virtual prefix leaves $C$ empty. Every required completion starts with three consecutive updates replacing the entire memory.
+
+### Terminal blocks
+
+We use at most one terminal block. The following three possibilities suffice.
+
+*Two writers on each of $A,B$.* Memory is $(*,*,\bot)$. Take $a,x$ on $A$ and $b,y$ on $B$. Perform the updates of $a,b$, giving $(a_0,b_0,\bot)$. The solo output of $a$ belongs to $\lbrace a,b\rbrace$. If it is $a$, the first update of $x$ erases its only record. If it is $b$, the first update of $y$ does so. In either case the erasing writer has seen only itself and cannot output the erased input in its solo execution. All four processes are undecided. Lemma $U_3$ gives two distinct outputs.
+
+*One writer on each of $A,B$.* Memory is $(*,*,\bot)$. Perform the updates of the two writers $a,b$, giving $(a_0,b_0,\bot)$. Run $a$ alone to decision. Its output belongs to $\lbrace a,b\rbrace$.
+
+*Four processes starting on $A$.* Memory is $(*,\bot,\bot)$. Take four processes $a,x,y,z$ that have made only their initial scans. Perform the update of $a$, giving $(a_0,\bot,\bot)$. Its solo output is $a$. The first update of $x$ erases the only record of $a$, giving $(x_0,\bot,\bot)$, so its solo output is $x$. All four processes are undecided. Lemma $U_3$ gives two distinct outputs.
+
+In each case no preceding record is visible after the indicated initial updates. The outputs belong to the inputs of the terminal block.
 
 ### Choice of the blocks
 
-Processes that decide in their first scan give individual outputs. Sort the others by their first updated component, and call a process free while it is not assigned.
+Assign individual decisions to the processes that decide in their initial scans.
 
-1. While every component has at least two free processes that update it first, take a clean block of such processes. Then some component, called $C$, has at most one. Discard that process. Call the other components $A,B$.
-2. While $A$ and $B$ both have at least three free processes that update them first, take a five-process block on $A,B$. Call these blocks *provisional*. Exchange the names $A,B$ if necessary, so that at most two free processes start on $B$.
-3. Let $b$ be the number of free processes that start on $B$. Among the free processes that start on $A$, let $h$ be the number of those that update only $A$ in their solo runs, and $u$, $v$ the numbers of those whose second distinct component is $B$, $C$. Repeat the following while $v\ge2$ and $h+u+v\ge4$. If $b\le1$, dissolve one provisional block and return its five processes to the free ones, or leave the loop if there is none. Then take a clean block with two processes counted by $v$ as candidates for $C$, two other processes that start on $A$ as candidates for $A$, and two that start on $B$ as candidates for $B$. Unused candidates stay free.
-4. If provisional blocks remain, discard the free processes that start on $B$. If at most three free processes start on $A$, discard them. Otherwise $v\le1$. Discard the process counted by $v$, let the $h$ processes decide individually, and divide the $u$ processes into five-process blocks on $A,B$, discarding at most four.
-5. If no provisional block remains, discard the free processes that start on $B$ and let the $h$ processes decide individually. While $u\ge2$, $v\ge2$ and $u+v\ge6$, take a clean block with two candidates for $B$ counted by $u$, two for $C$ counted by $v$ and two others counted by $u$ or $v$ for $A$. Afterwards at most five of these processes remain, or one of the two classes has at most one process. In the first case discard them. In the second case discard the small class and divide the other into five-process blocks on $A$ and its second component, discarding at most four.
+1. While every component has at least two free processes starting on it, take a clean block using such processes. Call a component with the fewest remaining starters $C$. Let $c\le1$ be their number. Keep them free.
+2. While each of the other two components has at least three free processes starting on it, take a five-process block using such processes. Call these blocks *provisional*. Name the two components $A,B$ so that at least as many free processes start on $A$ as on $B$.
 
-Dissolving a provisional block changes $(h+u+v,b)$ by $(2,3)$ or $(3,2)$. It happens only for $b\le1$ and leaves $2\le b\le4$, while $v$ and $h+u+v$ do not decrease. So the clean block of the same round exists. It uses at least one process that starts on $B$. Each round assigns four processes to a clean block for good, so the loop ends, and then $b\le3$.
+Write $b$ for the number of free processes starting on $B$. Among the free processes starting on $A$, let $h$ count those updating only $A$ solo, and let $u,v$ count those whose second distinct component is $B,C$, respectively. Put $p=h+u+v$. Initially $p\ge b$ and $b\le2$.
 
-The discarded processes are at most one in step 1, at most three that start on $B$, and at most five that start on $A$, together at most nine. All five-process blocks use the same pair of components, one of which is $A$: if a provisional block remains, the pair is $A,B$, and otherwise all of them come from step 5.
+Repeat the following while $v\ge2$.
+
+- If $b<2$ and a provisional block remains, dissolve the last such block, return its five processes to the free ones and continue with the cases below.
+- If $b\ge2$ and $p\ge4$, take a clean block. Use two processes counted by $v$ as candidates for $C$, two other processes starting on $A$ as candidates for $A$, and two starting on $B$ as candidates for $B$. Repeat the loop.
+- If $b\ge2$ and $p<4$, take the terminal block with two writers on each of $A,B$, using their starting components. End the choice.
+- Otherwise $b\le1$ and no provisional block remains. If $u\le1$, exchange $B,C$, exchanging also $u,v$ and $b,c$. Leave the loop.
+- If $u\ge2$ and $p\ge6$, take a clean block. Use two processes counted by $u$ as candidates for $B$, two counted by $v$ as candidates for $C$, and two other processes starting on $A$ as candidates for $A$. Repeat the loop.
+- In the remaining case $u,v\ge2$ and $4\le p\le5$. Take the terminal block of four processes starting on $A$. End the choice.
+
+A dissolution adds $(2,3)$ or $(3,2)$ to $(p,b)$. Before it, $p\ge v\ge2$ and $b\le1$. Afterwards $p\ge4$, $v\ge2$ and $2\le b\le4$. Hence the next clean block exists and uses at least one process starting on $B$. Each repetition assigns four processes permanently to a clean block. The loop terminates, and $b\le3$ at the end of every repetition.
+
+The exchange of $B,C$ is made only when no provisional block remains and both $b,c$ are at most one. Earlier clean blocks keep their actual components and preparations.
+
+If a terminal block has already been chosen, leave all other free processes unused. Otherwise $v\le1$. Assign the $h$ processes individual decisions.
+
+While $u\ge3$ and $u+b\ge5$, take a five-process block on $A,B$. Use processes starting on $B$ in preference to preparing processes counted by $u$ on $B$.
+
+Indeed, for the four fixed writers take two processes counted by $u$ on $A$ and two writers on $B$, using $\min(b,2)$ starters on $B$. A fifth writer on $A$ is available since
+
+```math
+u-2-\max(0,2-b)\ge1.
+```
+
+For the fifth writer on $B$ use another starter on $B$ if available, or prepare the same remaining candidate on $B$. Thus either choice is possible. If the block uses $j$ writers on $B$, it consumes $\min(b,j)$ starters on $B$ and $5-\min(b,j)$ processes counted by $u$.
+
+All remaining five-process blocks now use the same pair $A,B$.
+
+For the last remainder put $a=u+v$ and $r=a+b$. Take
+
+```math
+t=\min\bigl(2,a,\lfloor r/2\rfloor\bigr)
+```
+
+outputs. For $t=2$ take the terminal block with two writers on each of $A,B$. For $t=1$ take the terminal block with one writer on each. For $t=0$ take no terminal block.
+
+To supply the $t$ writers on $B$, use $\min(b,t)$ starters on $B$ and prepare $\max(0,t-b)$ processes counted by $u$. If $b<t$, then $a\ge2t-b$ and $v\le1$, so $u\ge t-b$. At least $t$ processes starting on $A$ remain available for $A$. Leave all unused processes idle.
 
 ### Execution
 
-Name the pair of the five-process blocks $X,Y$ with $X=A$, and the third component $Z$. If there is no such block, take $X=A$.
+Write memory in the final order $A,B,C$. The only preparations needed are of processes starting on $A$ for their second distinct component. This holds also for clean blocks chosen before an exchange of $B,C$.
 
-1. All processes scan the empty memory.
-2. Advance those processes that start on $X$ and are needed on their second component. Each first overwrites $X$ and stops before its first update to another component. Memory is $(*,\bot,\bot)$.
-3. Run the $h$ processes that decide individually by step 4 or 5 of the choice, one after the other. Each first overwrites $X$, updates only $X$ and decides its own input. Memory is $(*,\bot,\bot)$.
-4. Execute the virtual prefixes of all five-process blocks. Each starts with the updates of $a,b$ and leaves $Z$ empty.
-5. Execute the clean blocks.
-6. Execute the deferred completions of the five-process blocks. Each starts by overwriting all three components.
+1. All processes scan $(\bot,\bot,\bot)$. Those deciding immediately give their own inputs. Memory is $(\bot,\bot,\bot)$.
+2. Make all required preparations successively. Each process first overwrites $A$, sees only itself and stops before its first update to another component. Memory after each preparation is $(*,\bot,\bot)$. In particular, preparing a writer on $C$ does not write $C$.
+3. Run the processes assigned individual decisions on $A$ successively. Each first overwrites $A$, sees only itself and decides its own input. Memory after each is $(*,\bot,\bot)$.
+4. Execute the virtual prefixes of all five-process blocks successively. Each starts with the updates of $a,b$, giving $(a_0,b_0,\bot)$, and leaves $(*,*,\bot)$. Suspend every provisional decision without performing its pending update.
+5. Execute the terminal block, if present. A block using $A,B$ starts with its two updates giving $(a_0,b_0,\bot)$. A block of four processes starting on $A$ occurs only when no provisional block remains and no further five-process block was chosen. Its starting memory is therefore $(*,\bot,\bot)$, and its first update gives $(a_0,\bot,\bot)$. After the terminal execution memory may be arbitrary.
+6. Execute the clean blocks successively. Each starts with three updates giving $(x_0,y_0,z_0)$ in the order of its components. Memory after each block may be arbitrary.
+7. Execute every required five-process completion. Each starts with three updates giving $(x_0,y_0,u_C)$. Memory after each completion may be arbitrary.
 
-As in Section 6, no process sees a record of another block, so outputs of different blocks are distinct.
+Every block reproduces its independent states and observations. No process scans a record of another block. By validity and the omission argument of Section 1, outputs of different blocks belong to disjoint sets of inputs.
 
 ### Count
 
-Let $f,g,s,d$ be the numbers of five-process blocks, clean blocks, individual decisions and discarded processes. The number of processes is $n=5f+4g+s+d$ and the number of distinct outputs is $D=2f+2g+s$. Hence
+Let $f,g,s$ count the retained five-process blocks, clean blocks and individual decisions. Let $m$ count all remaining processes, including the terminal block and unused processes. Let $t$ be the number of outputs taken from the terminal block, or zero if there is none.
+
+The number of processes and the guaranteed number of distinct outputs are
 
 ```math
-5D-2n=2g+3s-2d\ge-18.
+n=5f+4g+s+m,\qquad D=2f+2g+s+t.
 ```
 
-For $2n\ge5k+19$ this gives $5D\ge5k+1$, so $D\ge k+1$. Surplus processes are allowed, since the choice of the blocks uses all $n$ processes. ∎
+Put $P=2g+3s$. Then
+
+```math
+5D-2n=P+5t-2m.
+```
+
+For either early termination of the loop, $m=p+b+c$. In the first case $2\le p\le3$, $2\le b\le3$ and $c\le1$. In the second case $4\le p\le5$ and $b,c\le1$. Thus $4\le m\le7$ in both cases.
+
+For the last remainder $m=r+c$. Since $u\le2$ or $u+b\le4$, and $v\le1$, we have $r\le6$.
+
+Two observations give the extra terms needed in the count.
+
+- If $b=3$, a clean block following a dissolution must have been taken, since initially $b\le2$. Thus $g\ge1$.
+- If $b\ge2$ in the last remainder, no five-process block was taken after the loop, since such a block leaves at most one starter on $B$. No exchange was made either. Before the individual decisions there was at least one free process starting on $A$. Indeed, initially $p\ge b$, and each clean block in the loop using starters on $B$ takes at most three of at least four starters on $A$. The other kind of clean block requires $b\le1$ and no provisional block. Hence if $a=0$ and $b\ge2$, then $s\ge1$.
+
+The table gives all terminal cases.
+
+| Case | $m$ | $t$ | Lower bound on $P$ | $5D-2n$ | Lower bound |
+|---|---:|---:|---:|---:|---:|
+| Early termination with two writers on each of $A,B$ | $p+b+c$ | $2$ | $0$ | $P+10-2m$ | $-4$ |
+| Early termination with four starters on $A$ | $p+b+c$ | $2$ | $0$ | $P+10-2m$ | $-4$ |
+| $r\le1$ | $r+c$ | $0$ | $0$ | $P-2r-2c$ | $-4$ |
+| $a=0,\ b=2$ | $2+c$ | $0$ | $3$ | $P-4-2c$ | $-3$ |
+| $a=0,\ b=3$ | $3+c$ | $0$ | $5$ | $P-6-2c$ | $-3$ |
+| $a\ge1,\ 2\le r\le3$ | $r+c$ | $1$ | $0$ | $P+5-2r-2c$ | $-3$ |
+| $a=1,\ b=3$ | $4+c$ | $1$ | $2$ | $P-3-2c$ | $-3$ |
+| $a\ge2,\ 4\le r\le6$ | $r+c$ | $2$ | $0$ | $P+10-2r-2c$ | $-4$ |
+
+Consequently $5D-2n\ge-4$. For $2n\ge5k+5$ this gives $5D\ge5k+1$, so $D\ge k+1$, contradicting agreement. ∎
 
 ## 9. Comparison and limits
 
@@ -283,15 +378,15 @@ The general lower bound of [1, Corollary 33] is $\lfloor(n-1)/k\rfloor+1$ regist
 
 Theorem 4 improves this threshold for every positive even $k$ and every odd $k\ge5$. It matches it for $k=3$ and is weaker for $k=1$.
 
-Theorem 5 improves the threshold $3k+1$ exactly for $k\ge19$, for processes with identifiers and with only $n$ input values. For example, it excludes three registers from $n=57$ on for $k=19$, and from $n=260$ on for $k=100$, where the general bound gives $n=58$ and $n=301$.
+Theorem 5 improves the threshold $3k+1$ exactly for $k\ge5$, for processes with identifiers and with only $n$ input values. For example, it excludes three registers from $n=15$ on for $k=5$, and from $n=253$ on for $k=100$, where the general bound gives $n=16$ and $n=301$.
 
-The improvement for smaller $k$ in Theorem 4 uses anonymity and the stated size of the input set. If $N$ is the minimum number of processes in Theorem 4, then $10(N-1)+1$ input values suffice for every $n\ge N$, by leaving surplus processes idle.
+The stronger bounds of Theorem 4 for even $k$ use anonymity and the stated size of the input set. If $N$ is the minimum number of processes in Theorem 4, then $10(N-1)+1$ input values suffice for every $n\ge N$, by leaving surplus processes idle.
 
 For these $n$ and input sets the theorem gives a lower bound of four registers. It does not settle the exact space requirement in general. Anonymous protocols with $n-k+1$ registers are known [2], so three registers suffice when $n=k+2$. The intervening cases remain outside this proof.
 
 ## 10. Script
 
-`sim/packing.py` checks the choice of the blocks in Section 8 on 200 000 random cases with up to 70 processes, with random or rule-based choices of the winning components: all candidates exist, all five-process blocks use one pair, at most nine processes are discarded, and $5D-2n\ge-18$. It does not check the lemmas.
+`sim/packing.py` checks the choice of the blocks in Section 8 for all 293 930 vectors of type counts with at most 12 processes that do not decide immediately, and for all choices of the winning components and of the majority sides. All 76 combinations of terminal counts allowed by the proof occur, and the minimum of $5D-2n$ is $-4$. The candidates are selected in one fixed order. The script does not check the lemmas, and larger counts rest on the table in Section 8.
 
 ## References
 
