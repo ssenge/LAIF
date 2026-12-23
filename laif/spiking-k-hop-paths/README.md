@@ -8,14 +8,14 @@ Let the graph have n vertices and m edges, and let L be the length that is asked
 
 | | Previous best bound [1, 2] | Here |
 |---|---|---|
-| Total time | O((m + L) log k) | O(n + m + L) |
-| Neurons | O(m log k) [3] | n + m + 2 |
-| Time steps after the set-up | O(L log k) [3] | 8L |
+| Total time | O((m + L) log k) [1, Thm. 4.2] | O(n + m + L) |
+| Neurons | O(m log k) | n + m + 2 |
+| Time steps after the set-up | O(L log k); O(L) with many more neurons | 8L |
 | Total time without the bound k on the edges | O(m + L) [1, 2] | |
 
-The earlier numbers of neurons and time steps are taken from the slides [3] of the talk on [1].
+The earlier numbers of neurons and time steps are from [1, Section 4.1]. It is also noted there that O(L) steps are enough if O(m(Δ² + poly(n))) neurons are used, where Δ is the largest degree. The set-up time of that network is proportional to this larger size. Here O(L) steps are reached with n + m + 2 neurons, so the total time is linear in n + m + L.
 
-So up to a constant factor the bound on the number of edges costs no time, compared with the bound for ordinary shortest paths in [1, 2]. For edge lengths up to U a second network of [1, 2] takes time O(m log(nU)), which is faster if L is larger than about m log(nU). A conventional algorithm for this problem takes O(km) steps [2]. To our knowledge the bound is new.
+So up to a constant factor the bound on the number of edges costs no time, compared with the bound for ordinary shortest paths in [1, 2]. For edge lengths up to U a second network of [1, 2] takes time O(m log(nU)), which is faster if L is larger than about m log(nU). A conventional algorithm for this problem takes O(km) steps [2], and this is optimal up to subpolynomial factors under common hypotheses of fine-grained complexity [3]. This does not conflict with the bound here, which depends on L. To our knowledge the bound is new.
 
 Status: Proof.paper, with a simulation of the network. Not formalized in Lean.
 
@@ -87,4 +87,4 @@ Run: `python sim/khop.py`
 
 [2] O. Parekh, Y. Wang, Y. Ho, C. A. Phillips, A. Pinar, J. B. Aimone, W. Severa. Neuromorphic graph algorithms. Report SAND2021-14142, 2021. doi:10.2172/1829422
 
-[3] Provable advantages for graph algorithms in spiking neural networks. Slides of the talk on [1], 2021. doi:10.2172/1890920
+[3] T. Kociumaka, A. Polak. Bellman-Ford is optimal for shortest hop-bounded paths. ESA 2023. doi:10.4230/LIPIcs.ESA.2023.72
