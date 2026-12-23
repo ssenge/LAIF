@@ -62,7 +62,7 @@ For $K\ge1.2$ these sizes are too small to show the limit.
 - `sim/global_check.py`: the threshold $K_{\rm loc}$, the constants of the convergence proof for $\gamma\le0$, and a local search for the minimum of the quadratic form of that proof in samples with $S=200$ and $800$, $\gamma=0,-0.5$: positive in all samples at $0.95\,K_{\rm loc}$, negative at $1.2\,K_{\rm loc}$. For smaller $S$ or closer to $K_{\rm loc}$ single samples with a negative value occur.
 - `sim/typical_check.py`: the Gaussian identity in the proof for typical starts, and the function $V$ along the dynamics for $\gamma=0$, $S=1500$, $K=0.75,0.9,1.1,1.25$ from two starts each, one sample per $K$: $V$ decreased at every step and fell below $0.001\,S$ by time 40.
 - `sim/convergence_check.py`: distance to the equilibrium along the dynamics for $S=600$, one matrix per case: half of the rates 0 with $K=1.2$; $\gamma=-0.1$ with $K=1.15$; $\gamma=0$ and $-0.5$ with $K=1.03\,K_{\rm loc}$ and starts chosen from $G$. The distance per species decreased at all recorded times and was below 0.01 at time 400. For $\gamma=0.1$, $K=1.15$ the iteration found no equilibrium at this size.
-- `sim/decay_curves.py`: $V(x(t))/S$ for $\gamma=0$, $K=1.1$, start $x=1$ and $S=200,800,3200$, one matrix each. The three curves nearly coincide up to $t\approx20$, where $V/S$ is about 0.001 to 0.002.
+- `sim/decay_curves.py`: $V(x(t))/S$ for $\gamma=0$, $K=1.1$, start $x=1$ and $S=200,800,3200$, one matrix each. Up to $t=150$ the three values differ by a factor of at most 2.6, while $V/S$ falls from about 1.5 to below $10^{-4}$; at $t=300$ the factor is 6.6. No systematic slowing with $S$ is visible.
 
 ## Scope
 
