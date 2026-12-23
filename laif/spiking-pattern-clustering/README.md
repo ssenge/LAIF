@@ -122,7 +122,7 @@ So N = Ω(min(√(log n / log log n), log n / log(2t_p))). This also holds if ev
 
 **Lemma 8 (number of scales).** *Let z ∈ ℝ^d, and let v_1, ..., v_r > 0 be numbers of the form v_q = y_q · z with y_q ∈ {−1, 0, 1}^d and v_{q+1} ≤ v_q/2 for all q. Then r = O(d log d) for d ≥ 2.*
 
-*Proof.* This is a standard argument for sequences that decrease geometrically. The vector z/v_r satisfies the linear conditions (y_q − 2y_{q+1}) · x ≥ 0 for q < r, y_r · x = 1, and x_i ≥ 0 or x_i ≤ 0 for each i, with the sign of z_i. These conditions define a non-empty polyhedron without lines, so it has a vertex x. The vertex is the solution of d independent equations with integer coefficients of absolute value at most 3 and right sides 0 or 1. By Cramer's rule |x_i| ≤ 3^d d!. Hence 2^{r−1} ≤ y_1 · x ≤ d · 3^d · d!. ∎
+*Proof.* For a set I ⊆ {1, ..., r} let Y(I) = Σ_{q ∈ I} y_q, a vector with integer entries between −r and r. If 2^r > (2r + 1)^d, then Y(I) = Y(J) for two different sets I and J, so Σ_{q ∈ I} v_q = Σ_{q ∈ J} v_q. Let a be the smallest index that is in only one of the two sets. On one side the sum over the indices from a on that are not in both sets is at least v_a, and on the other side it is at most v_{a+1} + ... + v_r ≤ v_a − v_r < v_a. This is a contradiction. So 2^r ≤ (2r + 1)^d, and hence r = O(d log d). ∎
 
 At least n/2 inputs are all excitatory or all inhibitory. We use only these, and we assume that they are excitatory. The other case is the same with the signs changed. Let m = ⌊log₄(n/2)⌋, take a uniformly random order of these inputs, and let X_i be the set of the first 4^i of them, i = 0, ..., m. Then X_0 ⊂ X_1 ⊂ ... ⊂ X_m, and X_i and X_{i+1} have the relative distance 3/4.
 
