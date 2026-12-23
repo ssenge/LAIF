@@ -8,7 +8,7 @@ The model is CONGEST: synchronous rounds, messages of B bits on every edge, unbo
 
 **Theorem.** Let A be a randomized algorithm that, on every connected unweighted planar network, lets some vertex output the diameter with probability at least 2/3. For all D and n with n ≥ 4D there are planar networks with n vertices and hop diameter Θ(D) on which A takes Ω(min(n, D²)/B) rounds.
 
-**Corollary.** The same bound holds when every vertex must learn its eccentricity. A (1 + ε)-approximation of the diameter takes Ω(min(n, 1/ε²)/B) rounds, on networks of hop diameter Θ(1/ε).
+**Corollary.** The same bound holds when every vertex must learn its eccentricity. A (1 + ε)-approximation of the diameter takes Ω(min(n, 1/ε²)/B) rounds, on networks of hop diameter Θ(1/ε) with n ≥ 1/ε vertices.
 
 | Problem | Previous best lower bound | Here |
 |---|---|---|
@@ -46,9 +46,9 @@ The network is planar: two lattice triangles joined by three disjoint paths betw
 
 Two vertices of one triangle with its pendants are at most s + 4 apart. A vertex x of a joining path at distance t from its corner c_k is within t + s + 2 of every vertex of Δ_A with pendants and within L − t + s + 2 of every vertex of Δ_B with pendants. Two vertices of joining paths are within L + s of each other. All of these are below θ. ∎
 
-The hop diameter is θ − 1 or θ.
+The hop diameter is between θ − 2 and θ, and it is θ − 2 for S = T = ∅.
 
-**Sizes.** The network has (s + 1)(s + 2) + 3(L − 1) + 4N vertices. Given D and n ≥ 4D, take s the largest multiple of 3 with s ≤ min(D, √n)/3, L = D, and add leaves at c_3 up to n vertices. A leaf at c_3 is within s + 1 of Δ_A and within L + s + 3 < θ − 1 of every vertex across, so Lemma 3 still holds. The hop diameter is Θ(D) and N = Θ(min(n, D²)).
+**Sizes.** The network has (s + 1)(s + 2) + 3(L − 1) + 4N vertices. Given D and n ≥ 4D with min(D, √n) ≥ 18, take s the largest multiple of 3 with s ≤ min(D, √n)/6, L = D, and add leaves at c_3 up to n vertices. A leaf at c_3 is within s + 1 of Δ_A and within L + s + 3 < θ − 1 of every vertex across, so Lemma 3 still holds. The hop diameter is Θ(D) and N = Θ(min(n, D²)).
 
 ## Proof of the theorem
 
@@ -56,7 +56,7 @@ Alice and Bob decide whether S ∩ T = ∅ with public randomness. Identifiers, 
 
 **Eccentricities.** If every vertex learns its eccentricity, one convergecast of O(D) rounds gives the diameter, so the bound is Ω(min(n, D²)/B) − O(D).
 
-**(1 + ε).** If S ∩ T ≠ ∅, an approximation Δ̃ with Δ ≤ Δ̃ ≤ (1 + ε)Δ is at least θ. Otherwise it is at most (1 + ε)(θ − 1), which is below θ when ε < 1/(θ − 1). Take L = s with s the largest multiple of 3 such that 7s/3 + 3 < 1/ε, and pad. Then N = Θ(min(n, 1/ε²)).
+**(1 + ε).** If S ∩ T ≠ ∅, an approximation Δ̃ with Δ ≤ Δ̃ ≤ (1 + ε)Δ is at least θ. Otherwise it is at most (1 + ε)(θ − 1), which is below θ when ε < 1/(θ − 1). For small ε and n ≥ 1/ε take L = ⌈1/(8ε)⌉ and s the largest multiple of 3 with s ≤ min(1/(8ε), √n/6), and pad. Then θ − 1 = L + 4s/3 + 3 < 1/ε, the hop diameter is Θ(1/ε), and N = Θ(min(n, 1/ε²)) when n ≥ 324.
 
 ## Checks
 
