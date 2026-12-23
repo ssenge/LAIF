@@ -20,7 +20,7 @@ Known before: for $K<1/\sqrt2$ there is, almost surely for all large $S$, exactl
 | Law of the abundances | In the setting of the theorem, for each $\varepsilon>0$ with probability at least $1-C_\varepsilon e^{-c_\varepsilon S}$: the empirical joint law of $(r_i,x_i)$ is within $\varepsilon$, in the distance of weak convergence with second moments, of the law of $(\rho,\sigma(g+\rho u_*)_+)$, where $\rho$ has the law of the growth rates, $g$ is an independent standard normal variable, and $u_*,\sigma$ solve the cavity equations [1, 2]. The fraction of surviving species is within $\varepsilon$ of $\mathbb E\,\Phi(\rho u_*)$ ([proof](law-stability-general.md), Theorem 1) | Claim; simulations |
 | Local stability | In the setting of the theorem, with probability at least $1-Ce^{-cS}$ all eigenvalues of the linearization at the uninvadable equilibrium have negative real part ([proof](law-stability-general.md), Theorem 2; it uses the matrix concentration theorem [14, Theorem 2.1]). For $\gamma=0$ there is a second proof of law and local stability by an iteration ([proof](local-stability.md)) | Claim; simulations |
 
-If culling lowers growth rates but keeps them nonnegative and is fixed in advance, the second row applies to it: many plans can be compared, and each has exactly one uninvadable outcome.
+If culling lowers growth rates but keeps them nonnegative and is fixed in advance, the second row applies to it: many plans can be compared, and with high probability each has exactly one uninvadable outcome.
 
 Not covered: convergence of the dynamics to the equilibrium from every start when $K\ge1/\sqrt{2(1+\gamma)}$, $|\gamma|=1$, culling that reacts to the abundances, and $K\ge\sqrt2/(1+\gamma)$.
 
