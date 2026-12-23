@@ -70,6 +70,14 @@ New here, to our knowledge, is that a single run of the unmodified gradient flow
 
 [`sim/check_pairs.py`](sim/check_pairs.py) checks numerically that a ReLU student with opposite pairs has the same velocities as the absolute-value student, up to the factor 1/4.
 
+[`sim/check_all_k.py`](sim/check_all_k.py) checks the formula for the potential, the coordinate rates, the mass inequality and the constants of PROOF_ALL.md for k between 1 and d. It also follows absolute-value students with m = 400 rows in dimension d = 12 from a Gaussian start with S₀ = 1. All k teacher directions are learned in each case:
+
+| k | 1 | 6 | 12 |
+|---|---|---|---|
+| Normalized loss divided by k at time 60 | 1.8·10⁻⁵ | 7.2·10⁻⁵ | 9.9·10⁻⁵ |
+
+These sizes illustrate the statement. They are far too small to test the exponents of Theorem V.
+
 ## Scope
 
 - For ReLU students, Theorems III and V assume opposite initial pairs. Independent ReLU rows are covered by Theorem IV for k ≤ (log d)² at polynomial width, and by Theorem II for all k at a width that is exponential in a power of k.

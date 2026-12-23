@@ -209,7 +209,7 @@ Their other teacher coordinates satisfy $\sqrt{k}|w_i|=|q_i|(1+o(h^{-10}))+O(e^{
 
 A fixed relative chi-square deviation has probability $\le 2e^{-\kappa n}$ in dimension $n$ by the moment generating function $(1-2t)^{-n/2}$. Applied to $|q_T|^2$ and $|q|^2$ this gives the projection cut and $U_0^{\rm rad}\in[1/2,2]$ simultaneously by a union bound, since $k\gg D$. For $j=\lceil\gamma k/h\rceil$, the chance of $j/2$ or more teacher normals below $\kappa j/k$ in modulus is $\le (C \kappa )^{\lfloor j/2\rfloor}$ by the subset union bound. Otherwise each $j$-set carries $\gtrsim(j/k)^3$ of the normalized square when the full squared norm is at most $2k$. This gives the stated $c_{\rm sub}/h^3$ with failure $Ce^{-\kappa k/h}$, negligible over $m$ labels.
 
-Integrating the remaining Gaussian squares, or normalizing independent gamma variables of shape $1/2$, gives for $1\le j\le k-2$ designated scores (only $j\le\lceil2D/s_0\rceil$ is used) the density
+Integrating the remaining Gaussian squares, or normalizing independent gamma variables of shape $1/2$, gives for $1\le j\le k-2$ designated scores (only $j\le\lceil2D/s_0\rceil$ is used, which is at most $k-2$ for all sufficiently large $d$, uniformly in the intermediate range) the density
 $$
  \frac{\Gamma(k/2)(2/k)^{j/2}}{\Gamma((k-j)/2)\pi^{j/2}}
  \prod y_i^{-1/2}(1-2\sum y_i/k)^{(k-j-2)/2}
