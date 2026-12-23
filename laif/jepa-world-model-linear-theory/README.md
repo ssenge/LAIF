@@ -118,6 +118,25 @@ A second set of runs varies the weight of T, with the settings fixed before any 
 
 With the weight 0.03, or 0.1 falling to 0, the variant keeps the gain under the distractor and nearly matches LeWM on the clean task: 86 % and 84 % with the distractor, 98 % without it, against 34 % and 100 % for LeWM. At μ = 0.01 the gain under the distractor is smaller (66 %). These runs use one training seed. The runs with μ = 0.03 and μ = 0.01 were trained and evaluated on the CPU, the others on the laptop GPU.
 
+### Share of the encoder output that varies between frames
+
+[14] measures the share f_H = tr Cov(H)/E‖H‖² of the encoder output H (the class token before the projector) that varies between inputs, and labels a training seed as collapsed when f_H is below 0.05 at the end of training. The label describes the representation. We measured f_H on 1024 frames of the TwoRoom data without the distractor for 16 models trained on them: 12 LeWM models with 200 to 4000 steps and SIGReg weight 0.02, 0.09 or 0.4, and the 4 variants with T above.
+
+| Model (4000 steps) | f_H | Effective rank of H | Planning success, two sets of 50 episodes |
+|---|---|---|---|
+| LeWM | 0.19 % | 10.9 | 100 %, 98 % |
+| LeWM, SIGReg weight 0.02 | 0.06 % | 5.5 | 100 %, 100 % |
+| LeWM, SIGReg weight 0.4 | 0.21 % | 26.5 | 94 %, 92 % |
+| μ = 0.1, falling to 0 | 0.43 % | 33.4 | 98 %, 98 % |
+| μ = 0.03 | 0.48 % | 37.0 | 98 %, 100 % |
+| μ = 0.01 | 0.19 % | 18.9 | 98 %, 100 % |
+| μ = 0.1 | 0.93 % | 52.8 | 70 %, 62 % |
+| all 16 models, range | 0.01 to 0.93 % | 2.1 to 52.8 | 26 to 100 % |
+
+All 16 models lie below 5 %, and five of them reach at least 98 % on both sets of episodes. The rank correlation of f_H with the mean success is 0.12 over the 16 models, which differ in length of training, weight and extra terms; over the 7 models with 4000 steps it is −0.74 (p = 0.06). So in this setting a small f_H goes together with good planning in several models. The planner uses the projected latent, of which about 96 % or more varies between frames in every model.
+
+This is one task with 64 × 64 pixels, at most 4000 steps at batch size 64 and one training seed per model, and the comparison was made after the models had been trained for other purposes. [14] trains on four tasks together at 224 × 224 pixels and for more steps, so these numbers do not test its rule there. Other measures of a latent world model are compared with planning success in [15], which proposes a score that covers the encoder, the predictor and the planner.
+
 ## Proofs
 
 **Theorem 1.** Let s̃ = Σ^{−1/2}s, which has covariance I, and split s̃_t = Uz_t + s̃⊥ with s̃⊥ = (I − UUᵀ)s̃_t, uncorrelated with z_t. Then z_{t+1} = Uᵀ(Ãs̃_t + B̃a_t + w̃_t) = Mz_t + Ga_t + η_t with η_t = UᵀÃs̃⊥ + Uᵀw̃_t. All variables are jointly normal and η_t is uncorrelated with (z_t, a_t), so Mz + Ga is the conditional mean and L(E) = E|η_t|² = tr(UᵀÃ(I − UUᵀ)ÃᵀU) + tr(UᵀQ̃U). The second form follows from Uᵀ(ÃÃᵀ + B̃B̃ᵀ + Q̃)U = I_K. The bound is the extremal property of the trace for the K smallest eigenvalues. For decoupled modes Ã and Q̃ are diagonal and the coordinate subspace of the K smallest qᵢ attains the bound. L(E) = 0 means UᵀQ̃U = 0, that is EQEᵀ = 0 and hence EQ = 0, and (I − UUᵀ)ÃᵀU = 0, which says that the row space Σ^{−1/2} span(U) of E is invariant under Aᵀ.
@@ -141,8 +160,9 @@ With the weight 0.03, or 0.1 falling to 0, the variant keeps the gain under the 
 | Theorem 5 | (a) any differentiable encoder, population or batch covariances; (b) the world of Theorem 3(c); (c) as Theorem 1, the formula for one scalar mode | Lean: (a) (`zero_grad_blind_matrix`), one column turned towards one mode and the local minima in (b) (`rotation_objective`, `thm5b_local_min`), (c) (`thm5c`, and `unsquared_not_min` for the scalar objective f); the rest: Claim; checked numerically | 2026-11-24 |
 | Pixel test | The world above, K = 4, 3 seeds, 3000 steps; not the architecture or the tasks of [1] | Numerical only | 2026-11-25 |
 | Test with the code of [1] | TwoRoom of [1] with the static distractor above, 64 × 64 pixels, 4000 steps, three training seeds, 50 evaluation episodes; the weight of T for one seed | Numerical only | 2026-11-30 |
+| Share of the encoder output | TwoRoom of [1] without the distractor, 64 × 64 pixels, 16 models with one training seed each, 100 evaluation episodes per model | Numerical only | 2026-12-23 |
 
-Not covered: nonlinear worlds and encoders, actions chosen by a policy that depends on the state, predictors that see a window of past latents, finite samples and the dynamics of training, and experiments beyond the two tests above, in particular other tasks of [1], other distractors and full image size. With a policy that depends on the state, the covariance in T_H is to be taken after removing from a_t its regression on z_t.
+Not covered: nonlinear worlds and encoders, actions chosen by a policy that depends on the state, predictors that see a window of past latents, finite samples and the dynamics of training, and experiments beyond the tests above, in particular other tasks of [1], other distractors and full image size. With a policy that depends on the state, the covariance in T_H is to be taken after removing from a_t its regression on z_t.
 
 Relation to other work, to our knowledge: linear results with the controllability matrix for an inverse-dynamics term are in [5], conditions under which the full state and transition are identified at full latent dimension in [9, 10], and a split of the latent into controllable and uncontrollable parts in [11]. The formulas of Theorems 1 to 4 for K below the state dimension, the bound of Theorem 2, the small-component solution of Theorem 3, the term T_H and the stationarity of Theorem 5 are, to our knowledge, not in these works.
 
@@ -169,7 +189,7 @@ Scripts in [`sim/`](sim/), run with NumPy, SciPy and PyTorch, with asserts, on o
 - `action_blind.py`: Theorem 3(a) against a regression (within 2 %). Three static modes and two scalar modes with actuator noise σ = 0.5: at λ = 0 the minimizer has loss and action response 0 (Theorem 2); for λ on both sides of the thresholds λᵢ = 0.75 and 0.95, the infimum and the action response against Theorem 3(c) (to 3·10⁻⁴).
 - `action_covariance.py`: Theorem 4(a) on simulated data (within 3 %), (b) against a numerical maximization (to 10⁻⁵), and (d) on the same world as above with H = 4: thresholds μᵢ = 0.083 and 0.188, value and action response on both sides (to 10⁻⁴).
 - `saddle.py`: Theorem 5 on the same world: the gradient on the manifold of orthonormal frames at the static latent is 0 for μ = 0.1, 1 and 10; the second variation along each mode matches qᵢ + (1 − αᵢ)² − μwᵢ (local thresholds 0.105 and 0.502); at μ = 0.094, between the global and the local threshold of mode 0, 300 random small perturbations of the static latent raise the objective, while keeping mode 0 lowers it below 0. For the unsquared term with one scalar mode the minimum over frames matches min f and the action response b²s* for μ = 0.002, 0.01, 0.05 and 0.5 (s* = 0.0008, 0.020, 1, 1).
-- [`lewm/`](lewm/): the test with the code of [1]. `train_b2.py` adds the two terms to the training code of [1] (options `+b2.lam_inv`, `+b2.mu` and `+b2.mu_anneal=1`, which lets the weight fall linearly to 0), `distract.py` adds the distractor in training and evaluation (`B2_DISTRACT=1.0`), `eval_b2.py` runs the planning evaluation of [1], `run.sh` trains and evaluates one variant (about 45 minutes on a laptop GPU, or about 2 hours on one CPU core with `DEV=cpu`), and `results.jsonl` holds the success counts of both tables.
+- [`lewm/`](lewm/): the test with the code of [1]. `train_b2.py` adds the two terms to the training code of [1] (options `+b2.lam_inv`, `+b2.mu` and `+b2.mu_anneal=1`, which lets the weight fall linearly to 0), `distract.py` adds the distractor in training and evaluation (`B2_DISTRACT=1.0`), `eval_b2.py` runs the planning evaluation of [1], `run.sh` trains and evaluates one variant (about 45 minutes on a laptop GPU, or about 2 hours on one CPU core with `DEV=cpu`), `results.jsonl` holds the success counts of both tables, and `encoder_share.py` with `encoder_share.jsonl` gives the share of the encoder output for the 16 models.
 - `pixel_toy.py`, `run_pixel.sh`, `pixel_table.py`, `pixel_runs.jsonl`: the pixel test. `run_pixel.sh` runs the 12 runs of the table and the 2 runs with T_H alone (about 4 minutes each on 2 CPU threads), and `pixel_table.py` prints the table from the results.
 
 ## References
@@ -187,7 +207,9 @@ Scripts in [`sim/`](sim/), run with NumPy, SciPy and PyTorch, with asserts, on o
 11. M. Byrd, R. Wright, S. Ha. CF-JEPA: improving robustness of JEPA world models via controllability factorization. arXiv:2610.00727, 2026.
 12. M. Karmann, S. Li, C. Internò, B. Andreis, D. Klindt, R. Balestriero. MotionJEPA: preventing temporal feature collapse by capturing visual changes in latent space. arXiv:2609.23881, 2026.
 13. R. A. Horn, C. R. Johnson. Matrix Analysis, second edition. Cambridge University Press, 2013.
+14. J. Sun, Y. Feng, M. Liu, H. Xu, L. Ye, Z. Han, et al. SADL: on the demand-supply geometry of representation collapse. arXiv:2611.21596, 2026.
+15. H. Wu, R. Balestriero, M. Levine. VIScore: diagnosing planning-relevant quality in latent world models. arXiv:2608.11174, 2026.
 
 ## Use of AI
 
-Claude Fable 5.2 and Claude Opus 5.5 (Anthropic) were used throughout this research: to explore approaches, to develop and check the derivations, to write the simulation scripts, and to draft the text.
+Claude Fable 5.2, Claude Opus 5.5 and Claude Opus 5.6 (Anthropic) were used throughout this research: to explore approaches, to develop and check the derivations, to write the simulation scripts, and to draft the text.
