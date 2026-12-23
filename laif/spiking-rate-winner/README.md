@@ -102,9 +102,21 @@ Not formalized: Theorems 1, 2 and 4.
 
 ## Numerical check
 
-`sim/winner.py <seed> <seconds>` builds the networks from threshold gates, checks that no bias is negative and that every neuron has one sign, and starts with all neurons off. For Theorem 1 with (A, n) = (1, 8), (2, 8), (8, 8), (1, 32), (4, 32), (32, 32) the network chose the same winner as the algorithm on the same spikes in each of 1,572 runs, with 96, 115, 245, 105, 178 and 922 auxiliary neurons. The algorithm alone was run 116,969 times for n = 256 and m = 256, with all rates except the highest one below a quarter of it, and always chose the right input. The windows of the networks (m = 8 and 16) are shorter than Lemma 3 asks for, so these runs test the wiring and not the error probability. For Theorem 2 with n = 8 the frequencies of the winners were compared with r_i / Σ r_j by a chi-square test. The sigmoid of the model is replaced by its limit: exact gates and fair coins.
+`sim/winner.py <seed> <seconds>` builds the networks from threshold gates, checks that no bias is negative and that every neuron has one sign, and starts with all neurons off. For Theorem 1 with (A, n) = (1, 8), (2, 8), (8, 8), (1, 32), (4, 32), (32, 32) the network chose the same winner as the algorithm on the same spikes in each of 1,572 runs, with 96, 115, 245, 105, 178 and 922 auxiliary neurons. The algorithm alone was run 116,969 times for n = 256 and m = 256, with all rates except the highest one below a quarter of it, and always chose the right input. The windows of the networks (m = 8 and 16) are shorter than Lemma 3 asks for, so these runs test the wiring and not the error probability. For Theorem 2 with n = 8 the frequencies of the winners were compared with r_i / Σ r_j by a chi-square test.
 
 `sim/k_winners.py <seed> <seconds>` does the same for Theorem 4. For (n, k) = (8, 2), (8, 5), (16, 3), (32, 4) the network with 107, 111, 122 and 135 auxiliary neurons selected the same k winners as the algorithm on the same spikes in each of 1,769 runs, and they stayed the only outputs that fired. The algorithm alone, with n = 256, k = 10, windows of m = 512 and all other rates equal to a quarter of the k highest ones, was right in each of 4,976 runs.
+
+`sim/sigmoid.py <seed> <seconds>` repeats these tests with the sigmoid of the model: a neuron with threshold T and weighted sum s has the potential 2s − 2T + 1 and fires with probability 1/(1 + e^{−pot/λ}), independently in every round. A gate error is a neuron that does not do what the exact gate does. A run is right if the outputs are those of the algorithm on the same spikes (Theorems 1 and 4), or if exactly one output fires and stays the only one (Theorem 2).
+
+| Network | Runs, right for 1/λ = 12 | 1/λ = 16 | 1/λ = 20 | Gate errors for 1/λ = 12, 16, 20 |
+|---|---|---|---|---|
+| Theorem 1, A = 1, n = 8 | 92, 74 | 257, 255 | 254, 254 | 174, 3, 0 |
+| Theorem 1, A = 4, n = 32 | 65, 58 | 106, 105 | 103, 103 | 65, 2, 0 |
+| Theorem 4, n = 8, k = 5 | 44, 31 | 133, 133 | 167, 167 | 118, 3, 0 |
+| Theorem 4, n = 16, k = 3 | 83, 66 | 243, 243 | 500, 500 | 121, 1, 0 |
+| Theorem 2, n = 8 | 11,537, 11,526 | 8,757, 8,757 | 8,349, 8,349 | 132, 1, 0 |
+
+Every wrong run had a gate error. The other tests on this page use exact gates and fair coins.
 
 ## References
 

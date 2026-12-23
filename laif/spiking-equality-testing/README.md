@@ -96,7 +96,20 @@ Not formalized: Theorems 1 and 2.
 
 ## Numerical check
 
-`sim/equality.py <seed> <seconds>` builds the networks from threshold gates, checks that no bias is negative, that every neuron has one sign and that the inputs have no inhibitory edges, and starts with all neurons off. For n = 4 all 256 pairs were tested. For n = 36, 100 and 400 with b = √n, 2,140 pairs were tested, most of the different ones with one or two differences, and all answers were right, with 94, 146 and 276 auxiliary neurons. For random functions with n = 64 and 128 functions, one of 703 different pairs was not seen in one cycle, and there was no wrong alarm. The sigmoid of the model is replaced by its limit: exact gates and fair coins.
+`sim/equality.py <seed> <seconds>` builds the networks from threshold gates, checks that no bias is negative, that every neuron has one sign and that the inputs have no inhibitory edges, and starts with all neurons off. For n = 4 all 256 pairs were tested. For n = 36, 100 and 400 with b = √n, 2,140 pairs were tested, most of the different ones with one or two differences, and all answers were right, with 94, 146 and 276 auxiliary neurons. For random functions with n = 64 and 128 functions, one of 703 different pairs was not seen in one cycle, and there was no wrong alarm.
+
+`sim/sigmoid.py <seed> <seconds>` repeats these tests with the sigmoid of the model: a neuron with threshold T and weighted sum s has the potential 2s − 2T + 1 and fires with probability 1/(1 + e^{−pot/λ}), independently in every round. A gate error is a neuron that does not do what the exact gate does. The networks are those that take the blocks one after the other.
+
+| n | 1/λ | Pairs | Right | Gate errors in all runs |
+|---|---|---|---|---|
+| 36 | 12 | 1,266 | 1,264 | 90 |
+| 36 | 16 | 1,298 | 1,298 | 2 |
+| 36 | 20 | 1,262 | 1,262 | 0 |
+| 100 | 12 | 172 | 167 | 31 |
+| 100 | 16 | 171 | 171 | 0 |
+| 100 | 20 | 172 | 172 | 0 |
+
+Every wrong answer came in a run with a gate error. The network with random functions was simulated with exact gates and fair coins only.
 
 ## References
 
