@@ -37,8 +37,10 @@ Let the teacher rows be orthonormal, k ≤ d and m ≥ k.
 
 - **Rank:** at every local minimum the student rows span exactly the space of the teacher rows. So there are at least k distinct student lines, and no local minimum with positive loss arises from a narrower network by dividing rows.
 - **Matched width:** every local minimum with at most k distinct student lines is an exact fit. This includes every local minimum for m = k, for all k and d.
+- **One more line, rows on few coordinates:** for every k and every m > k, no local minimum has exactly k + 1 distinct student lines if each of them has at most two nonzero coordinates along the teacher rows. For k = 3 there is also none with four lines if the set of lines is invariant under all changes of coordinate signs.
+- **Blocks:** if the teacher rows split into groups of one or two and each student row lies in the span of one group, every local minimum is an exact fit.
 
-The proof of the second part is in [PROOF_MATCHED.md](PROOF_MATCHED.md), with finite inequalities checked in rational arithmetic by [`sim/certify_matched.py`](sim/certify_matched.py). The first part is proved in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md), which also has separate proofs of the second part for k = 3 and for symmetric configurations with 3 ≤ k ≤ 8. Its finite calculations use integer arithmetic with outward rounding, in [`sim/certify_orthonormal.py`](sim/certify_orthonormal.py) and [`sim/certify_symmetric.py`](sim/certify_symmetric.py).
+The proof of the second part is in [PROOF_MATCHED.md](PROOF_MATCHED.md), with finite inequalities checked in rational arithmetic by [`sim/certify_matched.py`](sim/certify_matched.py). The first part is proved in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md), which also has separate proofs of the second part for k = 3 and for symmetric configurations with 3 ≤ k ≤ 8. The last two parts are proved in [PROOF_EXTRA_LINES.md](PROOF_EXTRA_LINES.md). The finite calculations of PROOF_ORTHONORMAL.md use integer arithmetic with outward rounding, in [`sim/certify_orthonormal.py`](sim/certify_orthonormal.py) and [`sim/certify_symmetric.py`](sim/certify_symmetric.py).
 
 ## Experiment
 
@@ -64,6 +66,7 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 - [PROOF.md](PROOF.md): proofs of Theorems 1 and 2.
 - [PROOF_MATCHED.md](PROOF_MATCHED.md): proof of Theorem 3 at matched width, with `sim/certify_matched.py` (standard library only).
 - [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md): proof of the first part of Theorem 3 and of two special cases of the second, with `sim/certify_orthonormal.py` and `sim/certify_symmetric.py` (standard library only).
+- [PROOF_EXTRA_LINES.md](PROOF_EXTRA_LINES.md): proof of the last two parts of Theorem 3.
 - [`sim/certify.py`](sim/certify.py), `center.txt`, `split_center.txt`: the certificate for Theorem 1. Run `python3 certify.py`, standard library only.
 - [`sim/skip_experiment.py`](sim/skip_experiment.py), `skip_experiment.json`: the experiment with fixed seeds and all final losses.
 - [`sim/trap_training.py`](sim/trap_training.py), `trap_training.txt`: end points of training for the teachers of Theorem 1.
@@ -71,7 +74,7 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 ## Scope
 
 - Theorem 1 gives teachers with five neurons. It makes no statement about typical teachers or about fewer than five neurons.
-- For orthonormal teachers only the cases of Theorems 2 and 3 are covered. Local minima with more than k distinct student lines, which need m > k, are not covered beyond the conditions of Theorem 2.
+- For orthonormal teachers only the cases of Theorems 2 and 3 are covered. Local minima with more than k distinct student lines, which need m > k, are covered only under the conditions of Theorem 2 and of the last two parts of Theorem 3.
 - The experiment uses the population gradient, output weights 1 and k ≤ 32.
 - The proofs are written out in full and are not formalized in Lean.
 
