@@ -40,6 +40,9 @@ auxiliary neuron and a stability time ts > 5 tc ln(2 tc) ([ONE_NEURON_GENERAL.md
 period of two steps one inhibitor is enough for every stability time, in O(log n log(1/delta)) steps
 ([ONE_NEURON.md](ONE_NEURON.md)).
 
+Two auxiliary neurons with edges between outputs: a network with two inhibitors solves winner-take-all in O((log log n)^2 log(1/delta)) steps for every
+stability time ([LOG_LOG_TIME.md](LOG_LOG_TIME.md)). So the lower bounds for two auxiliary neurons on this page depend on the restrictions on the wiring.
+
 ## 1. Model and statement
 
 Model of [1], Section 2. Time is discrete. A network has input neurons x_1..x_n, output neurons y_1..y_n and
