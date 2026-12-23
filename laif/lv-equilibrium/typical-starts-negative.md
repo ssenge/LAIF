@@ -4,11 +4,11 @@
 
 ## 0. Statement
 
-G is elliptic: Var G_ij = 1/S, Cov(G_ij,G_ji) = γ/S, Var G_ii = (1+γ)/S, different pairs independent, γ ∈ (-1,0]. a, b, R_0, m_0, 𝒦, the rates r ∈ [0,R_0]^S with |r|² ≥ m_0S, the deterministic start x(0) ∈ [a,b]^S, the systems (B,r̃), x*, x*(B,r̃), V, V^0, h and "e.l." are as in [P, Section 0]. α_*(ν) = EΦ(ρu_*(ν)) with u_* from [LS]; it is the limiting proportion of surviving species. Assume
+G is elliptic: Var G_ij = 1/S, Cov(G_ij,G_ji) = γ/S, Var G_ii = (1+γ)/S, different pairs independent, γ ∈ (-1,0]. a, b, R_0, m_0, 𝒦, the rates r ∈ [0,R_0]^S with |r|² ≥ m_0S, the deterministic start x(0) ∈ [a,b]^S, the systems (B,r̃), x*, x*(B,r̃), V, V^0, h and "e.l." are as in [P, Section 0]. α_*(ν) = EΦ(ρu_*(ν)) with u_* from [LS], for 0 < K < √2/(1+γ); it is the limiting proportion of surviving species. Assume
  (1+γ)K²α_*(ν) < 1 for all ν ∈ 𝒦.   (H)
-As α_* ≥ 1/2, (H) implies K < (2/(1+γ))^{1/2} ≤ √2/(1+γ), so [CG], [LS], [UG] apply. As α_* ≤ 1, (H) holds for all rates if K < 1/√(1+γ).
+In this range [CG], [LS], [UG] apply. As α_* ≤ 1, (H) holds for all rates if K < 1/√(1+γ).
 
-**Theorem 1.** Let γ ∈ (-1,0], K > 0 and (H). There are ε_0, C, c > 0 depending on (γ,K,a,b,R_0,m_0) only such that for each such r and x(0), with probability ≥ 1-Ce^{-cS} the following holds for all (B,r̃) and X(0) ∈ (0,∞)^S with
+**Theorem 1.** Let γ ∈ (-1,0], 0 < K < √2/(1+γ) and (H). There are ε_0, C, c > 0 depending on (γ,K,a,b,R_0,m_0) only such that for each such r and x(0), with probability ≥ 1-Ce^{-cS} the following holds for all (B,r̃) and X(0) ∈ (0,∞)^S with
  ‖B-KG‖ ≤ ε_0, |r̃-r| ≤ ε_0√S, |X(0)-x(0)|+|log X(0)-log x(0)| ≤ ε_0√S   (1)
 at once: the solution X of (B,r̃) from X(0) is global, X(t) → x*(B,r̃), and for all t ≥ 0
  V(X(t))+∫_t^∞|X-x*(B,r̃)|²ds ≤ CS/log(2+t).   (2)
@@ -47,6 +47,8 @@ On 𝒢: |x| ≤ R_M√S, |x'| ≤ C_M√S.
  sup_{t≤T}E[S^{-1}Σx_i(t);𝒢] ≤ D, ∫_0^TE[S^{-1}|x(t)|²;𝒢]dt ≤ D.   (5)
 Also |x-x^M| ≤ C'_{M,T}ϖ√S on 𝒢 for t ≤ T, with C'_{M,T} free of ϖ.
 *Proof.* For Δ = log x-log x^M: min(·,M) is 1-Lipschitz, so |Δ|' ≤ (1+3K)R_M|Δ|+Kϖ√S, Δ(0) = 0, and |x-x^M| ≤ R_M|Δ|. By the second bound of Theorem A, e.l. S^{-1}V^0(x^M(t))+(κ/2)S^{-1}∫_0^t|x^M-x*|² ≤ S^{-1}V^0(x(0))+CT ≤ C(1+T) for t ≤ T, C free of M, T. As log(ξ/s) ≤ ξ/(2s)+log 2-1, h(ξ,s) ≥ ξ/2-s log 2, and |x*|² ≤ CS e.l.; so e.l. S^{-1}Σx^M_i ≤ C(1+T), S^{-1}∫_0^T|x^M|² ≤ C(1+T). Choose ϖ_0 with C'_{M,T}ϖ_0 ≤ 1. The exceptional event contributes ≤ C_MCe^{-cS} = o(1), as x_i ≤ R_M. ∎
+
+From now on ϖ ≤ ϖ_0(M,T).
 
 *Linearization.* D_v is the diagonal matrix of a vector v. U(t,s), s ≤ t, is the propagator of L(t) = -D_{x(t)}+K D_{c'(t)}G D_{x(t)}: ∂_tU = L(t)U, U(s,s) = I. It is the linearization of (4) in the variables log x_i. On 𝒢, ‖L‖, ‖U‖ ≤ C_M. Put
  Q(t,s) = D_{x(t)}U(t,s)D_{c'(s)}, R(t,s) = S^{-1}tr Q(t,s), R̄(t,s) = E[R(t,s);𝒢].
