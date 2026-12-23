@@ -1,3 +1,4 @@
+import LejepaDyn.Minimizers
 import LejepaDyn.Moments
 import LejepaDyn.Gram
 import LejepaDyn.Growth

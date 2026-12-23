@@ -1,3 +1,4 @@
+import LejepaDyn.Minimizers
 import LejepaDyn.NullBias
 import LejepaDyn.Ident
 
@@ -45,3 +46,26 @@ import LejepaDyn.Ident
 #print axioms LejepaDyn.crit_stat
 #print axioms LejepaDyn.invc_eq
 #print axioms LejepaDyn.M_eq
+#print axioms LejepaDyn.cor3_ratio
+#print axioms LejepaDyn.cor3_faster
+#print axioms LejepaDyn.cor9_exists
+#print axioms LejepaDyn.exists_min_of_coercive
+#print axioms LejepaDyn.cor9_cheapest
+#print axioms LejepaDyn.cor9_reduced
+#print axioms LejepaDyn.cor9_attained
+#print axioms LejepaDyn.exists_cheapest
+#print axioms LejepaDyn.loss_sub
+#print axioms LejepaDyn.isGlobalMin_sub
+#print axioms LejepaDyn.cor9_general
+#print axioms LejepaDyn.cor9_general_cheapest
+#print axioms LejepaDyn.exists_root_eig
+#print axioms LejepaDyn.prop4_R
+#print axioms LejepaDyn.prop4_bound
+#print axioms LejepaDyn.RotInv.iso4
+#print axioms LejepaDyn.RotInv.sphereLike
+#print axioms LejepaDyn.rotInv_uniLaw
+#print axioms LejepaDyn.iso4_uniLaw
+#print axioms LejepaDyn.cor3_nonvacuous
+#print axioms LejepaDyn.cor9_nonvacuous
+#print axioms LejepaDyn.cor9_general_nonvacuous
+#print axioms LejepaDyn.prop4_nonvacuous

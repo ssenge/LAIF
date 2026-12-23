@@ -1,3 +1,4 @@
+import LewmLinear.MinimizerSets
 import LewmLinear.Basic
 import LewmLinear.ZeroLoss
 import LewmLinear.InverseDyn
@@ -83,3 +84,24 @@ import LewmLinear.Stationary
 #print axioms LewmLinear.rotation_objective_nonvacuous
 #print axioms LewmLinear.unsquared_not_min
 #print axioms LewmLinear.unsquared_not_min_nonvacuous
+#print axioms LewmLinear.trace_extremal
+#print axioms LewmLinear.trace_eq_smallest_iff
+#print axioms LewmLinear.trace_eq_largest_iff
+#print axioms LewmLinear.T_max_iff
+#print axioms LewmLinear.decoupled_minimizers
+#print axioms LewmLinear.thm4d
+#print axioms LewmLinear.static_mode_value
+#print axioms LewmLinear.mode_beats_static
+#print axioms LewmLinear.thm5b_local_min
+#print axioms LewmLinear.thm5c
+#print axioms LewmLinear.thm3c_simplex
+#print axioms LewmLinear.thm3c_static_limit
+#print axioms LewmLinear.thm3c
+#print axioms LewmLinear.thm3c_two_modes
+#print axioms LewmLinear.decoupled_minimizers_nonvacuous
+#print axioms LewmLinear.T_max_iff_nonvacuous
+#print axioms LewmLinear.thm4d_nonvacuous
+#print axioms LewmLinear.thm5b_nonvacuous
+#print axioms LewmLinear.thm5c_nonvacuous
+#print axioms LewmLinear.thm3c_nonvacuous
+#print axioms LewmLinear.thm3c_mixture_beats
