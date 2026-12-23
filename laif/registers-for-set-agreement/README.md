@@ -28,28 +28,40 @@ Protocols with n − k + 1 registers are known, and they are anonymous [2]. So 2
 
 ### Three registers
 
-**Theorem 4.** Let k ≥ 1, let n ≥ 5k/2 + 1 for even k and n ≥ 5(k + 1)/2 for odd k, and let the input set have at least 10(n − 1) + 1 values. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 4 registers.
+**Theorem 4.** Let k ≥ 1, let n ≥ 5k/2 + 1 for even k and n ≥ (5k + 3)/2 for odd k, and let the input set have at least 6(n − 1) + 3k + 1 values. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 4 registers.
 
-**Theorem 5.** Let k ≥ 1 and 2n ≥ 5k + 5, and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes, with or without identifiers, uses at least 4 registers.
+**Theorem 5.** Let k ≥ 1 and 2n ≥ 5k + 4, and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes, with or without identifiers, uses at least 4 registers.
 
-The general bound of [1, Corollary 33] gives at least 4 registers exactly when n ≥ 3k + 1. Theorem 4 improves this for every even k and for every odd k ≥ 5, and Theorem 5 improves it for every k ≥ 5. For odd k the two thresholds are equal, and Theorem 5 needs neither anonymity nor more than n input values.
+The general bound of [1, Corollary 33] gives at least 4 registers exactly when n ≥ 3k + 1. Theorem 4 improves this for every k ≥ 2, and Theorem 5 improves it for every k ≥ 4. The two thresholds differ by at most one, and Theorem 5 needs neither anonymity nor more than n input values.
 
 | k | [1]: n at least | Theorem 4 (anonymous): n at least | Theorem 5: n at least | k + 3 |
 |---|---|---|---|---|
 | 2 | 7 | 6 |  | 5 |
-| 4 | 13 | 11 | 13 | 7 |
-| 5 | 16 | 15 | 15 | 8 |
-| 12 | 37 | 31 | 33 | 15 |
-| 20 | 61 | 51 | 53 | 23 |
-| 100 | 301 | 251 | 253 | 103 |
+| 3 | 10 | 9 |  | 6 |
+| 4 | 13 | 11 | 12 | 7 |
+| 5 | 16 | 14 | 15 | 8 |
+| 12 | 37 | 31 | 32 | 15 |
+| 20 | 61 | 51 | 52 | 23 |
+| 100 | 301 | 251 | 252 | 103 |
 
-The empty cell means that the bound of [1] is better. The last column is the threshold that the conjecture of [1, Section 6] would give. The script [sim/packing.py](sim/packing.py) checks the counting step in the proof of Theorem 5 for all small type counts.
+An empty cell means that Theorem 5 does not improve the bound of [1]. The last column is the threshold that the conjecture of [1, Section 6] would give. The script [sim/packing.py](sim/packing.py) checks the counting step in the proof of Theorem 5 for all small type counts.
 
 ### Four registers
 
-**Theorem 6.** Let k ≥ 1 and n ≥ 7k/2 + 19, and let the input set be large enough as a function of n, possibly infinite. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 5 registers.
+**Theorem 6.** Let k ≥ 1, let n ≥ 7k/2 + 2 for even k and n ≥ (7k + 3)/2 for odd k, and let the input set have at least 17(16⌊k/2⌋ + 300) + 1 values. Every deterministic anonymous obstruction-free protocol for k-set agreement among n processes uses at least 5 registers.
 
-The general bound of [1, Corollary 33] gives at least 5 registers exactly when n ≥ 4k + 1. Theorem 6 improves this for every k ≥ 38. For k = 100 the thresholds are 369 and 401, and the conjecture would give k + 4 = 104. The proof gives an explicit sufficient size of the input set in terms of Ramsey numbers.
+The general bound of [1, Corollary 33] gives at least 5 registers exactly when n ≥ 4k + 1. Theorem 6 improves this for every k ≥ 3.
+
+| k | [1]: n at least | Theorem 6 (anonymous): n at least | k + 4 |
+|---|---|---|---|
+| 3 | 13 | 12 | 7 |
+| 4 | 17 | 16 | 8 |
+| 5 | 21 | 19 | 9 |
+| 10 | 41 | 37 | 14 |
+| 20 | 81 | 72 | 24 |
+| 100 | 401 | 352 | 104 |
+
+The last column is the threshold that the conjecture of [1, Section 6] would give.
 
 **Theorem 7.** For every ε > 0 there is a constant C(ε) with the following property. Let k ≥ 1 and n ≥ (7/2 + ε)k + C(ε), and let the input set have at least n values. Every deterministic obstruction-free protocol for k-set agreement among n processes, with or without identifiers, uses at least 5 registers.
 

@@ -56,7 +56,7 @@ We construct blocks with at most $M$ processes and at most $d$ processes per gua
 
 ## 3. Covers and virtual decisions
 
-We recall the arguments of [four-registers.md](four-registers.md), Sections 4 and 5.
+The arguments of this section use no equality of programmes.
 
 A preparation group consists of a singleton or a pair prepared together. Identify the inputs of each pair in the output alphabet, giving each group its own label. Different labels guarantee different real outputs.
 
@@ -104,9 +104,9 @@ Open a pair $x,y$ by their consecutive updates, giving
 
 Neither writer has observed the other before the opening.
 
-Apply [four-registers.md](four-registers.md), Section 3. If either next scan gives a decision, take it. Otherwise, if a writer becomes ready on an inside component $I$, stop it there. Run the other to decision or first readiness outside $XY$. In the latter case the stopped writer can likewise be advanced to decision or first readiness outside $XY$.
+Consider their next scans. If either next scan gives a decision, take it. Otherwise, if a writer becomes ready on an inside component $I$, stop it there. Run the other to decision or first readiness outside $XY$. In the latter case the stopped writer can likewise be advanced to decision or first readiness outside $XY$.
 
-Thus the alternatives are a decision, writers covering different outside components, or two writers capable of covering the same outside component $Z$. In the last case they either leave immediately on their opening scans or one is a secondary writer selectable on $I$ or $Z$. Advancing the secondary does not change the primary's state.
+Thus the alternatives are a decision, writers covering different outside components, or two writers capable of covering the same outside component $Z$. In the last case either both leave immediately on their opening scans, or one of them, the *secondary*, has stopped on an inside component $I$ and can be left there or advanced to $Z$. The other is the *primary*. Advancing the secondary does not change the primary's state.
 
 All preparation writes are confined to $XY$. Both writers have seen information from at most their pair.
 
@@ -118,9 +118,9 @@ Colour each increasing pair of indices by its alternative, component names and a
 
 A decision gives one output with two processes.
 
-For different outside components use Section 5 of [four-registers.md](four-registers.md). Take a full cover with singleton writers on $X,Y$ and outside writers from distinct pairs. The erasing spare needs at most one further pair or singleton. This uses at most three pair roles and three singleton roles.
+For different outside components take a full cover with singleton writers on $X,Y$ and outside writers from distinct pairs, as in Section 3. The erasing spare needs at most one further pair or singleton. This uses at most three pair roles and three singleton roles.
 
-For a selectable secondary use Section 6 there. Write $J$ for the other inside component. The opening and reserve covers of $IJZ$ use two primary $Z$ writers and two secondary $I$ writers from four distinct pairs, and two singleton $J$ writers.
+For a selectable secondary write $J$ for the other inside component. The opening and reserve covers of $IJZ$ use two primary $Z$ writers and two secondary $I$ writers from four distinct pairs, and two singleton $J$ writers.
 
 Calculate the opening $I$ writer's virtual solo label. A winner on $I$ or $J$ is handled by a singleton spare on its component, as in Section 3 above.
 
@@ -132,7 +132,7 @@ This uses four pair roles and three singleton roles.
 
 ### Immediate common exit
 
-We give the adaptation of Section 7 of [four-registers.md](four-registers.md) explicitly.
+The argument is that of [four-registers.md](four-registers.md), Section 5. We give it here for writers with different programmes.
 
 Take two singleton covers $A,R$ of $XY$ and an increasing triple of other columns $i<j<l$. Let $a$ be the $X$ candidate of $i$, $b'$ the $Y$ candidate of $l$, and $t_X,t_Y$ the two candidates of $j$. Only one spare candidate participates.
 
@@ -168,7 +168,7 @@ Thus seven processes give two outputs.
 
 ### Packing the pair roles
 
-For the different-exit and selectable-secondary cases apply Section 8 of [four-registers.md](four-registers.md) to column indices.
+For the different-exit and selectable-secondary cases we pack the roles by column indices.
 
 On eleven increasing columns use the first eight for four successive ordered pairs and the last three for singleton positions, choosing the appropriate candidate of each column. Allow dummy positions. Colour by a successful assignment of roles, secondary preparations and two winning labels, recording positions only. The execution witnessing the assignment is kept separately.
 
@@ -388,7 +388,7 @@ Throughout the proof Ramsey colours describe actual candidates and finite assign
 
 ## 10. Scope
 
-The constant $C_\varepsilon$ depends only on $\varepsilon$. It comes from Ramsey numbers and from the partition of Section 7, is very large, and no explicit value is given. The theorem improves the threshold $n\ge4k+1$ of [1, Corollary 33] for $\varepsilon<1/2$ and all sufficiently large $k$. It needs only $n$ input values and covers processes with and without identifiers. For anonymous processes with large input sets, Theorem 6 in [four-registers.md](four-registers.md) has the threshold $7k/2+19$. Protocols with $n-k+1$ registers are known [2], so four registers suffice for $n=k+3$.
+The constant $C_\varepsilon$ depends only on $\varepsilon$. It comes from Ramsey numbers and from the partition of Section 7, is very large, and no explicit value is given. The theorem improves the threshold $n\ge4k+1$ of [1, Corollary 33] for $\varepsilon<1/2$ and all sufficiently large $k$. It needs only $n$ input values and covers processes with and without identifiers. For anonymous processes and input sets of size linear in $k$, Theorem 6 in [four-registers.md](four-registers.md) has the threshold $7k/2+2$ for even $k$ and $(7k+3)/2$ for odd $k$. Protocols with $n-k+1$ registers are known [2], so four registers suffice for $n=k+3$.
 
 ## References
 

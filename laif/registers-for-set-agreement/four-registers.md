@@ -1,323 +1,310 @@
 # Set agreement among anonymous processes with four registers
 
-**Theorem 6.** Let $k\ge1$. No deterministic anonymous obstruction-free protocol with four registers solves $k$-set agreement among $n$ processes when
+**Theorem 6.** No deterministic anonymous obstruction-free protocol with four registers solves $k$-set agreement among $n\ge N_4(k)$ processes, where
 
 ```math
-n\ge 7k/2+19
+N_4(2h)=7h+2\quad(h\ge1),\qquad
+N_4(2h+1)=7h+5\quad(h\ge0),
 ```
 
-and the input set is sufficiently large as a function of $n$.
+provided the input set has at least $17(16\lfloor k/2\rfloor+300)+1$ values.
 
-## 1. Model and conventions
+## 1. Model and univalence
 
-The processes are asynchronous, have no identifiers and run the same deterministic code. Each starts with one input. Validity requires every output to be an input. Agreement permits at most $k$ distinct outputs in an execution. Obstruction-freedom requires every undecided process running alone from a reachable configuration eventually to decide.
+The processes are asynchronous, have no identifiers and run the same code. Each starts with one input. Every output must be an input and at most $k$ different outputs may occur in one execution. From every reachable configuration an undecided process running alone eventually decides.
 
-Replace the four multi-writer registers of unbounded size by a snapshot object with four components. A scan returns all components atomically. An update replaces one component without reading memory. This suffices to simulate registers. Initially every component contains $\bot$.
+Four initially empty multi-writer registers of unbounded size can be simulated by a snapshot object. A scan reads all four components atomically. An update blindly replaces one component. We can start with a scan, alternate scans and updates and decide only after scans. Insert ignored scans and simulate consecutive scans locally from the same view. This preserves correctness and solo termination.
 
-We may assume that scans and updates alternate, that processes start with a scan and that decisions occur only after scans. Insert ignored scans where necessary and simulate consecutive scans locally using the same view.
+A process *covers* a component when its next step is an update there. Its record is already determined. A cover writes the indicated components consecutively without intervening scans. We denote empty entries by $\bot$, arbitrary entries by $*$ and records by their writers with subscripts.
 
-A process *covers* a component if its next step is an update to that component. A pending update has its component and contents determined. Consecutive updates displayed together have no intervening scans. Subscripts denote actual written records.
+Use distinct inputs and name processes by their inputs. If some processes can be omitted without changing the others' observations, leave them idle and give them inputs of the others. Validity then confines the others' outputs to their own inputs. In particular a solo execution from the start returns the process's input.
 
-We use distinct inputs and identify processes with their inputs.
+**Lemma $U_m$** ([three-registers.md](three-registers.md), Section 2). From a reachable configuration of a deterministic obstruction-free protocol on $m$ components, consider continuations by $m+1$ specified undecided processes. If each continuation produces at most one distinct output during that continuation, all outputs in all such continuations coincide.
 
-Suppose some processes can be omitted from an execution without changing the states and observations of the others. Leave the omitted processes idle and give them inputs of the others. By validity every output of the others belongs to their inputs. We call this the omission argument.
+The lemma requires neither anonymity nor validity. We use $m=3,4$.
 
-In particular, a process running alone from the start decides its own input.
+## 2. Preparation
 
-## 2. Univalence
+Classify a solo execution from empty memory by immediate decision or by its first updated component and its second distinct updated component, if any. There are $1+4\cdot4=17$ types. Put $h=\lfloor k/2\rfloor$. We have $16h+301$ candidate inputs of one type. We select the actual inputs before execution.
 
-**Lemma $U_m$.** Let $H$ be a reachable configuration of a deterministic obstruction-free protocol with $m$ components. Suppose that in every continuation by specified $m+1$ undecided processes at most one distinct value is output during the continuation. Then every output in every such continuation has the same value.
+All selected processes first scan empty memory. Immediate decisions give individual outputs. If the type uses only $X$, run the processes successively. Each overwrites $X$ before scanning again and decides its own input.
 
-This is Lemma $U_m$ of [three-registers.md](three-registers.md), Section 2. Its proof there works for every $m\ge1$ and uses neither anonymity nor validity. We use $m=3,4$, also after identifying some outputs.
+Otherwise let $X,Y$ be the first two distinct components. Prepare all required $Y$ writers successively up to their first pending update there. Each first overwrites $X$ and sees only itself. Memory remains $(*,\bot,\bot,\bot)$. The rest still cover $X$. Call these independent writers singletons.
 
-## 3. Preparation
-
-Classify inputs by their solo executions from empty memory. There are $1+4\cdot4=17$ types, according to immediate decision or the first updated component and the second distinct updated component, if any.
-
-Take inputs of one type. All processes first scan empty memory.
-
-Immediate decisions give individual outputs. If the common type uses only $X$, run the processes successively. Each first overwrites $X$, sees only itself and decides its input.
-
-Otherwise name the first two distinct components $X,Y$. Prepare any required singleton writers on $Y$ successively until their first pending update there. Each first overwrites $X$ and sees only itself. Memory remains $(*,\bot,\bot,\bot)$, where $*$ denotes an arbitrary entry. The remaining writers cover $X$.
-
-Take an ordered pair $x,y$, where $x$ still covers $X$ and $y$ has been prepared on $Y$ as above. Open the pair by the consecutive updates of $x$ and $y$, giving
+Order the candidates arbitrarily. Open an increasing pair $x,y$ by their singleton updates on $X,Y$ respectively, giving
 
 ```math
 (x_0,y_0,\bot,\bot).
 ```
 
-Neither has seen the other. Consider their next scans of this memory.
+Consider their next scans. Use fixed tie breaking throughout.
 
-**Case 1.** If either decides, execute that scan. Its output belongs to $\lbrace x,y\rbrace$. This costs two processes.
+* A decision gives a *cheap decision* belonging to the pair by omission.
+* If both scans lead outside $X,Y$, take both scans. They give either *different exits* on the two outside components or an *immediate common exit* on one component $Z$.
+* If neither decides and at least one stays inside, freeze one such writer, the secondary, after its scan leaves it covering an inside component $I$. Call the other inside component $J$. Run the other writer, the primary, to decision or first readiness outside. In the latter case call its target $Z$. Now advance the secondary to decision or first readiness outside. Either decision is cheap. Different targets give different exits. Two targets $Z$ give a *convertible pair*. Here we may also leave the secondary on $I$ throughout, with exactly the same primary state on $Z$.
 
-**Case 2.** Suppose neither decides and one becomes ready on $X$ or $Y$. Call this component $I$ and the other original component $J$. Execute that scan and stop its owner.
+Solo termination justifies the stopping rules. Preparation leaves $(*,*,\bot,\bot)$ and exposes only pair inputs. In common and convertible cases call the remaining component $W$.
 
-Run the other process until decision or first readiness outside $X,Y$. A decision costs two processes. Otherwise call its target $Z$ and the remaining component $W$.
+## 3. Selecting inputs
 
-Memory is $(*,*,\bot,\bot)$. Both writers have seen at most their pair's information. We have an $I,Z$ pair.
+Colour increasing pairs by cheap decision, different exits, immediate common exit with its $Z$, or convertible pair with its $I,Z$ and primary position. This takes at most $1+1+2+8=12$ colours.
 
-Alternatively advance the stopped writer until decision or first readiness outside $X,Y$. This gives a cheap decision, a $Z,W$ pair or a $Z,Z$ pair. Memory remains $(*,*,\bot,\bot)$.
+Among any 301 candidates take the first 24 as rows and the last 277 as columns. In each column at least 12 row pairs have equal colours, since a colour occurring $d>0$ times gives at least $d-1$ pairs. There are only $12\binom{24}{2}$ choices of row pair and colour. Two columns therefore repeat a choice. These two rows and two columns give four cross pairs of one colour.
 
-In the last alternative call the original $Z$ writer *primary* and the other *secondary*. The primary state is unchanged whether the secondary stops on $I$ or advances to $Z$.
+Remove such quartets successively $4h+1$ times. At least $h+1$ quartets have the same alternative when we group cheap decisions together, different exits together, and both kinds of common target by $Z$ alone.
 
-**Case 3.** If both next scans leave $X,Y$ for different components, execute both scans. They give a $Z,W$ pair with memory $(x_0,y_0,\bot,\bot)$.
+Use one quartet per block and a separate one for the extra pair when needed. Unused candidates supply all additional singletons. Only cross pairs within a quartet need the same colour. No Ramsey bound is needed.
 
-**Case 4.** If both leave for the same component $Z$, execute both scans. They give two $Z$ writers with the same unchanged memory.
+## 4. Two outputs with a common target
 
-Both writers in Cases 3 and 4 have scanned the opening pair and nothing foreign.
+An ordinary block has seven processes. A terminal block for two outputs has five. All preparations finish with $Z,W$ empty. At execution only $W$ need be empty.
 
-Fix the choices in Case 2 deterministically, preferring a cheap decision whenever available. By Ramsey's theorem we may assume that every increasing pair has the same alternative, including the component names and the assignments of writers. The input bound is given in Section 8.
-
-## 4. Labels and virtual decisions
-
-For a preparation pair identify its two inputs in the output alphabet. Its label is the pair itself. Each singleton has its own label. The protocol and all written records remain unchanged.
-
-Different labels have disjoint sets of real inputs. Thus two decisions with different labels are different real decisions. Decisions with the same label may coincide or differ.
-
-Initially consider blocks in which every writer comes from a different preparation group. A writer may have seen both inputs of its own group. Consequently its pending record carries information from at most that group.
-
-Let $A$ and $R$ be opening and reserve covers of $X,Y,Z$. Write their updates as $A_X,A_Y,A_Z$ and $R_X,R_Y,R_Z$. Let $t$ be a spare.
-
-Perform $A$, giving
+Write triples in $I,J,Z$ order, taking $I=X,J=Y$ for immediate exits. An opening triple $A=(a,b,c)$ gives memory
 
 ```math
-(A_X,A_Y,A_Z,\bot).
+(a_I,b_J,c_Z,\bot).
 ```
 
-Run the three opening writers and $t$ virtually on $X,Y,Z$, supplying $\bot$ for $W$.
+The terminal block runs directly on four components. The ordinary block has a reserve triple $R=(d,e,f)$ and a spare $v$. Run $a,b,c,v$ virtually on three components, supplying $\bot$ for $W$.
 
-A real decision gives its label. At first readiness on $W$ freeze $u$ and give it the provisional label $F(u)$ of its solo output after the hypothetical consecutive updates of $R,u$, giving
+A real decision counts as a virtual decision. At first readiness on $W$ freeze the writer $u$ and count as its provisional decision $F(u)$ its solo output after the hypothetical cover $R,u$ giving
 
 ```math
-(R_X,R_Y,R_Z,u_W).
+(d_I,e_J,f_Z,u_W).
 ```
 
-The calculation depends only on the frozen state and the fixed reserve updates. It is reachable and terminates. The virtual protocol is deterministic and obstruction-free.
+This continuation is reachable. The calculation uses only the frozen state and fixed reserve records. The virtual protocol is deterministic and obstruction-free, since a solo run reaches decision or readiness on $W$.
 
-The four virtual participants are initially undecided. Different virtual solo outputs therefore give two different virtual decisions by Lemma $U_3$.
+Stop at two different virtual decisions.
 
-Stop at two different labels.
+* Two real decisions suffice.
+* For one real and one provisional decision perform the defining cover and solo for the provisional one.
+* For two provisional values $F(u)\ne F(w)$ perform $R,u$. The five processes $d,e,f,u,w$ are undecided. The solo of $w$ begins by overwriting $W$, so the two solos give $F(u),F(w)$. Lemma $U_4$ gives two different real outputs.
 
-- Two real decisions suffice.
-- For one real and one provisional decision perform the defining completion of the latter.
-- For two provisional decisions by $u,v$ perform $R,u$. The five processes $R_X,R_Y,R_Z,u,v$, named here by their updates, are undecided. The solo output of $u$ has label $F(u)$. The solo execution of $v$ first overwrites $W$ and gives $F(v)$. Lemma $U_4$ gives two different real labels.
+Every completion starts with a full cover and can be deferred.
 
-Every required completion overwrites all four components before scanning.
+### Comparisons
 
-The same argument applies when opening and reserve writers have shared preparation histories, provided the indicated frozen states coexist. Independence is needed for the omission arguments below.
+For each block size separately suppose no allowed execution gives two different outputs. All writers below are undecided after preparation and after the opening updates.
 
-## 5. Pairs supplying different components
+In an ordinary block $U_3$ gives a common virtual output for the opening writers and spare. In a terminal block $U_4$ gives a common real output for all five. Denote an opening writer's solo value by $D$. It depends only on the indicated opening and reserve states. We can change preparations of unused writers between calculations.
 
-Suppose preparation supplies $Z,W$ pairs.
+* To displace an opening writer, let the spare overwrite its component and run an unchanged opening writer alone. The memory is the displayed opening memory with just that entry replaced. Univalence equates the two calculations. In the terminal case the fifth writer may stay idle throughout the comparison.
+* To displace a reserve writer, follow the same opening solo. A real decision already gives equality. Otherwise perform $R,u$ at the freeze. The undecided five are $d,e,f,u,v$. Compare $u$ alone with $v$ overwriting the displaced entry followed by $u$ alone. The second memory is the displayed completion memory with that one substitution. Lemma $U_4$ gives equality.
 
-Take singleton writers on $X,Y$ and writers on $Z,W$ from different pairs. Their updates give
+If all inside positions are independent singletons and both $Z$ positions come from one pair (just one position for the terminal block), $D$ belongs to that pair.
+
+Indeed, omission leaves only these inputs. For any winning inside singleton prepare a further singleton on its component. For an opening winner the spare's solo first erases the only record carrying the winner, even allowing for a provisional completion.
+
+For a reserve winner the calculation must be provisional. After $R,u$ the spare's solo erases the winner before scanning, and $u$ had seen no reserves before freezing. Either solo differs by omission, contradicting the corresponding univalence.
+
+The terminal five include the unused partner. These eraser preparations are chosen before execution.
+
+## 5. Immediate common exit
+
+Take a row $a$, a column $b$ and a spare $t$ from the quartet. The remaining four processes (two terminally) are fixed inside singletons. Write $D(p,q)$ for the calculation with $p$ opening and $q$ reserved on $Z$, or $D(p)$ terminally.
+
+For three coexisting $Z$ writers all six ordered choices give equal values. We may change either position to the unused writer by Section 4, for instance
 
 ```math
-(x_0,y_0,z_0,w_0).
+(p,q),(r,q),(r,p),(q,p),(q,r),(p,r).
 ```
 
-Calculate $x$'s solo output label. It belongs to one of these four groups by omission.
+Terminally all three single choices agree by opening replacement.
 
-Choose a fifth writer from another group covering the winning component. Its first update erases the only record carrying the winning label. Its solo output differs.
+Freeze $a,b$ after their opening scans. By Section 4 the winner is $a$ or $b$. We may choose $t$ after calculating it since $t$ was unused.
 
-All five are undecided. Lemma $U_4$ gives two different real labels.
+If $a$ wins, take the other row as $t$. Freeze $a$, let $t$ overwrite $X$ and freeze $t$. Freeze $b$ either just before the overwrite or just after it, calling the latter state $b'$.
 
-This uses at most three pair roles and three singleton roles.
-
-## 6. A convertible secondary writer
-
-Suppose preparation supplies a primary $Z$ writer and a secondary writer selectable on $I$ or $Z$.
-
-Use four different pairs for the two primary $Z$ writers and the two secondary $I$ writers of $A,R$. Supply both $J$ writers individually. Keep a third singleton available.
-
-Calculate the virtual solo output label $v$ of the opening $I$ writer. By omission it belongs to one of the six groups.
-
-If $v$ belongs to an opening writer on $I$ or $J$, prepare the singleton spare there. Its first update erases the only record carrying $v$. Its virtual solo output differs, including any hypothetical completion. Apply Section 4.
-
-If $v$ belongs to a reserve writer on $I$ or $J$, the decision is provisional. Execute the calculated prefix and then the cover $R,u_W$ with the frozen writer $u$, which has not scanned since and has seen no reserve information. Prepare the spare on the winning component. Its solo execution from this configuration begins by erasing the only record carrying $v$. Apply Lemma $U_4$ to the three reserve writers, the frozen writer and the spare, all undecided after the cover.
-
-### The winner is on $Z$
-
-Replace the opening $I$ writer $a$ by the fresh singleton $s$ on $I$. Keep all other writers and reserves fixed. Calculate $s$'s virtual solo label $v'$ after the modified opening.
-
-If $v'\ne v$, retain the original opening and use $s$ as spare. Its first update overwrites $a$'s record. The resulting memory and its own state are exactly those of the modified calculation. Hence its virtual solo label is $v'$. Apply Section 4.
-
-Suppose $v'=v$. Use the modified opening. In the preparation of its own pair, before any other pair is opened, advance the displaced secondary writer $a$ to $Z$.
-
-This changes neither its primary partner's state nor any other selected writer's state. Its preparation writes only to $X,Y$, which the opening replaces. The calculation of $v'$ is therefore unchanged.
-
-The spare $a$ knows at most its own pair. Its label differs from the winning $Z$ label, since the four pair roles are distinct.
-
-If the opening $Z$ writer wins, $a$ first erases its record and has a different virtual solo label. Apply Section 4.
-
-If the reserve $Z$ writer wins, execute $s$'s calculated prefix and the reserve cover with $s_W$. Neither $s_W$ nor the other reserve records carries the winning label. The solo execution of the spare from this configuration begins by erasing it. Apply Lemma $U_4$ to the three reserve writers, $s,a$, all undecided.
-
-Thus four pair roles and three singletons suffice in every case.
-
-## 7. Both scans immediately cover $Z$
-
-Here use seven distinct inputs without identifying any outputs.
-
-Take singleton covers $A,R$ of $X,Y$, a pair $a,b$ on $X,Y$ and a seventh singleton $t$ selectable on either component.
-
-Suppose no such preparation and execution gives two different real outputs.
-
-For two coexisting frozen $Z$ writers $p,q$ perform $A,p$, giving
+Memory changes from $(a_0,b_0,\bot,\bot)$ to $(t_0,b_0,\bot,\bot)$. The states of $a,t$ coincide across histories. Thus
 
 ```math
-(A_X,A_Y,p_Z,\bot).
+a=D(a,b)=D(a,t)=D(b',t),
+\qquad\text{or terminally}\qquad a=D(a)=D(t).
 ```
 
-Run the opening $X$ writer alone virtually. Use $R,q$ as reserve. Call the resulting real or provisional value $D(p,q)$.
+The last calculation excludes $a$ by omission.
 
-A real decision ends the calculation. Otherwise freeze the opening writer $u$ on $W$, perform the hypothetical cover
-
-```math
-(R_X,R_Y,q_Z,u_W)
-```
-
-and take $u$'s solo output.
-
-Thus $D$ depends only on the two frozen states and the fixed singleton covers. Earlier memory is overwritten. The unused frozen writers take no steps. Obstruction-freedom gives existence and determinism gives uniqueness.
-
-### Three coexisting frozen writers
-
-Let $p,q,r$ coexist on $Z$.
-
-After $A,p$ the four undecided virtual participants are the two opening writers, $p,r$. The reserves are the two reserve writers and $q$.
-
-Two different virtual decisions would give two real outputs by Section 4. Lemma $U_3$ therefore gives virtual univalence.
-
-Compare the opening $X$ writer's solo execution with the continuation in which $r$ first overwrites $p_Z$ and the opening $X$ writer then runs alone. Hence
-
-```math
-D(p,q)=D(r,q).
-```
-
-Next compare $D(r,q)$ and $D(r,p)$. Their calculations up to decision or readiness on $W$ coincide.
-
-A real decision gives equality immediately. Otherwise perform $R,q,u$, where $u$ is the frozen opening writer. Select the following five undecided processes: the two reserve writers, $q,u,p$.
-
-Lemma $U_4$ gives univalence. Compare $u$'s solo execution with $p$ overwriting $q_Z$ followed by $u$ running alone. Thus $D(r,q)=D(r,p)$.
-
-Permuting the three writers gives
-
-```math
-D(p,q)=D(r,q)=D(r,p)=D(q,p)
-=D(q,r)=D(p,r).
-```
-
-### The original pair
-
-Choose $a<t<b$ in the homogeneous input order. Open $a,b$ on $X,Y$ and freeze both by their next scans.
-
-By omission $D(a,b)$ belongs to these two inputs or the four singleton cover inputs.
-
-An opening singleton winner can be erased by preparing $t$ on its component. Apply Section 4 with the two opening writers, $a,t$ active and the two reserve writers and $b$ reserved.
-
-A reserve singleton winner requires a provisional decision. Execute the prefix and its defining cover, and no further scan. From this configuration the solo execution of $t$ begins by erasing the winning record. Apply Lemma $U_4$ to the two reserve writers, $b$, the frozen opening writer and $t$.
-
-Both alternatives contradict the supposition. Hence $D(a,b)\in\lbrace a,b\rbrace$.
-
-Suppose it equals $a$. The calculation is independent of the unused $t$.
-
-Freeze $a$. Compare two histories.
-
-1. Freeze $b$, then let $t$ overwrite $X$ and freeze by its next scan.
-2. Let $t$ overwrite $X$, then freeze $b$ and $t$ by their next scans.
-
-Before the overwrite memory is $(a_0,b_0,\bot,\bot)$. Afterwards it is $(t_0,b_0,\bot,\bot)$.
-
-Homogeneity makes all three writers cover $Z$. The frozen states of $a,t$ coincide across histories. Write $b'$ for the second state of $b$.
-
-The triple equality gives
-
-```math
-a=D(a,b)=D(a,t)=D(b',t).
-```
-
-Neither $b'$ nor $t$ has observed $a$. Omission excludes $a$ from the last calculation.
-
-If $b$ wins, use $t$ on $Y$, freeze $b$ first and compare freezing $a$ before and after $t$ overwrites $Y$. Write $a'$ for the second state of $a$. Then
+If $b$ wins, take the other column as $t$. Freeze $b$, overwrite $Y$ with $t$ and freeze $t$. Freeze $a$ before or after the overwrite, giving $a$ or $a'$. The new memory is $(a_0,t_0,\bot,\bot)$. Now
 
 ```math
 b=D(a,b)=D(t,b)=D(t,a'),
+\qquad\text{or terminally}\qquad b=D(a)=D(t).
 ```
 
-and neither $a'$ nor $t$ has observed $b$. Omission excludes $b$ from the last calculation.
+Again the last calculation excludes the winner. This proves both block sizes.
 
-This contradiction gives two real outputs with seven processes.
+## 6. Convertible pairs
 
-## 8. Ramsey selection and packing
+Name the two primaries $p,q$ and the two secondaries $s,t$ according to the quartet colour. Each primary can be paired with either secondary. Write $P=(p,s)$ and $Q=(q,t)$ in role order.
 
-Put $B=\lceil(k+1)/2\rceil$.
+Use $p,q$ for the prepared primary states, $s_i,t_i$ for the stopped secondaries on $I$ and $s_z,t_z$ for the advanced states on $Z$. Write $j,d,e$ for independent singletons, normally on $J,I,J$ respectively.
 
-For Section 7 take $B$ disjoint seven-process blocks, choosing three increasing inputs for $a,t,b$ in each.
+Every ordinary comparison in this section uses exactly $p,s,q,t,j,d,e$. Every terminal comparison uses $p,s,q,t,j$.
 
-For Sections 5 and 6 consider eleven increasing inputs. Use the first eight as four successive preparation pairs and the last three as singletons. Unused roles are allowed.
+For every row read an opening $a,b,c$ as memory $(a_I,b_J,c_Z,\bot)$ and a reserve $d,e,f$ as completion memory $(d_I,e_J,f_Z,u_W)$. The replacement column names the spare and the writer it displaces. The overwrite changes just the displaced entry.
 
-A template is a finite assignment of roles. The execution itself is kept separately for each tuple and is not part of the template. Fix a successful template for each tuple, including the assignment of component roles, secondary preparations and two distinct winning labels. Choose witnesses deterministically. Only the roles of the winners matter, not which member of a pair decides which real value.
+All seven or five are undecided at opening. In ordinary reserve comparisons the five at the full cover are precisely the listed reserve, the frozen opening writer and the incoming spare.
 
-There are finitely many colours, bounded independently of $n$ and the protocol, since there are eleven positions and finitely many component assignments, preparation alternatives and winning roles. Let $L$ be the number of these templates, including dummy roles. Let $P$ be the finite number of pair alternatives in Section 3, including orientations.
+### Exchanging the pairs
 
-Writing $R_j(s;c)$ for the ordinary finite Ramsey number, a sufficient input bound is
+Prepare $P$ then $Q$ independently before opening. The table specifies both secondary stops, including the spare's preparation.
+
+| Stops | Opening | Reserve | Replacement |
+|---|---|---|---|
+| $s_z,t_i$ | $t_i,j,p$ | $d,e,s_z$ | $q$ displaces $s_z$ |
+| $s_i,t_i$ | $t_i,j,p$ | $d,e,q$ | $s_i$ displaces $t_i$ |
+| $s_i,t_z$ | $s_i,j,p$ | $d,e,q$ | $t_z$ displaces $p$ |
+
+Between successive rows only the unused secondary changes preparation. The primary is unchanged.
+
+Terminally prepare both with stops $s_i,t_i$.
+
+| Opening | Replacement | Idle |
+|---|---|---|
+| $t_i,j,p$ | $q$ displaces $p$ | $s_i$ |
+| $t_i,j,q$ | $s_i$ displaces $t_i$ | $p$ |
+
+It remains to show that the first calculation belongs to $P$ and the last, after replacement, to $Q$.
+
+### Removing the outside secondary
+
+We give the comparisons for the first endpoint. For the last exchange $p,s$ with $q,t$ throughout, including preparation order, and interchange the two ordinary $Z$ positions. Inside positions stay fixed. The target $K$ below is determined separately for each endpoint.
+
+Thus for the last endpoint the ordinary opening ends in $t_z$ and the reserve in $q$. When a mixed writer replaces $t_z$, it replaces the opening $Z$ entry.
+
+Use two preparations, called $B$ and $C$. Write $[q,t]$ for the memory with their singleton records in their original $X,Y$ positions and both outside components empty, irrespective of role order.
+
+* In $B$ open $[q,t]$ and let only $t$ scan, giving $t_i$. Overwrite $t$'s original component with $s$, giving $[q,s]$.
+* In $C$ start directly with $[q,s]$. Keep $t$ as an independent singleton on the component indicated below.
+
+In both preparations let $q$ scan $[q,s]$ and stop immediately. Call this state $r$ and its target $K$. It covers $I,J$ or $Z$, since the primary of this cross pair either stays inside on its first scan or immediately covers $Z$.
+
+Now overwrite $q$'s original component with $p$, giving $[p,s]$. Neither $p$ nor $s$ has scanned a foreign record. Finish $P$ normally with the indicated stop.
+
+All these scans precede every block opening. In particular $r$ is identical in $B,C$ and has never seen $t$.
+
+For the next tables the ordinary reserve is always $d,e,s_z$ unless explicitly changed. Terminally omit the reserve, stop $s$ on $I$ and include it as the idle fifth writer unless otherwise specified. A singleton subscript indicates its chosen component.
+
+If $K=I$ or $K=J$ use the following rows for that target in order.
+
+| Target | Preparation | Opening | Replacement |
+|---|---|---|---|
+| $I$ | $B$ | $t_i,j,p$ | $r$ displaces $t_i$ |
+| $I$ | $C$ | $r,j,p$ | $t_I$ displaces $r$ |
+| $J$ | $B$ | $t_i,j,p$ | $r$ displaces $j$ |
+| $J$ | $B$ | $t_i,r,p$ | $j_I$ displaces $t_i$ |
+| $J$ | $C$ | $j_I,r,p$ | $t_J$ displaces $r$ |
+
+Here $t_I$ is a singleton, distinct in state from $t_i$. In the $J$ case the displaced $j$ is prepared afresh on $I$ in the second calculation.
+
+If $K=Z$ use these ordinary comparisons.
+
+| Preparation | Opening | Reserve | Replacement |
+|---|---|---|---|
+| $B$ | $t_i,j,p$ | $d,e,s_z$ | $r$ displaces $s_z$ |
+| $B$ | $t_i,j,p$ | $d,e,r$ | $s_i$ displaces $t_i$ |
+| $C$ | $s_i,j,p$ | $d,e,r$ | $t_I$ displaces $s_i$ |
+| $C$ | $t_I,j,p$ | $d,e,r$ | $s_z$ displaces $r$ |
+
+Terminally use the following comparisons for $K=Z$.
+
+| Preparation | Opening | Replacement | Idle |
+|---|---|---|---|
+| $B$ | $t_i,j,p$ | $r$ displaces $p$ | $s_i$ |
+| $B$ | $t_i,j,r$ | $s_i$ displaces $t_i$ | $p$ |
+| $C$ | $s_i,j,r$ | $t_I$ displaces $s_i$ | $p$ |
+| $C$ | $t_I,j,r$ | $p$ displaces $r$ | $s_i$ |
+
+In every table the next calculation uses exactly the states left in the indicated positions by the comparison. Switching to $C$ occurs only once $t_i$ has disappeared. Changing the stop of $s$ occurs only while its state is unused.
+
+At the end prepare $P$ alone, with the same inside singletons and $q$ free as the singleton eraser of Section 4. This preserves the calculation and forces its value into $P$.
+
+The exchanged tables force the other endpoint into $Q$, a contradiction since the pairs are disjoint.
+
+## 7. Other alternatives and terminal reserves
+
+### Different exits
+
+An ordinary block uses two disjoint cross pairs and singleton writers $x,y$ on $X,Y$. Prepare both pairs. Open with $x,y$ and the first pair $z,w$ on $Z,W$, giving
 
 ```math
-17\bigl(R_2(R_{11}(n;L);P)-1\bigr)+1.
+(x_X,y_Y,z_Z,w_W).
 ```
 
-First select the solo type, then the pair alternative, then the block template. In cases needing no further selection use a constant colouring.
+The solo of $x$ returns one of these four inputs.
 
-Number the four pair roles in tuple order. Give opposite parities to two roles that use the same member of a pair. In Section 6 these are the two primary roles and the two secondary roles. In Section 5 these are two $Z$ roles or two $W$ roles. All blocks use the same template, hence the same roles and the same winning roles.
+If the first pair wins, overwrite both outside records with the second pair and run $x$ alone. The result excludes the first pair. Apply $U_4$ to the five undecided processes $x,y,z$ and both second-pair writers, leaving $w$ idle after opening.
 
-If both winners are pair roles give them opposite parities too. These constraints form a matching with at most one additional edge, so are consistent.
+If an inside singleton wins, use a fresh singleton on its component in place of the second pair. The solo of this fresh singleton erases the winner and differs. Use $x,y,z,w$ and the singleton for $U_4$. The original calculation is independent of the second pair.
 
-Choose strictly increasing offsets $e_1,\ldots,e_4$ of the prescribed parities between $0$ and $7$.
+Thus at most six processes suffice.
 
-Prepare a pool of $2B+6$ successive ordered pairs. In block $i$, for $0\le i<B$, use pair
+For two terminal outputs take five singletons, two on $X$, two on $Y$ and one more on $X$. Before any full cover, open with one on each inside component, giving $(x_X,y_Y,\bot,\bot)$. The solo of $x$ returns $x$ or $y$. The corresponding spare erases the winner and solos differently. Apply $U_4$ to all five.
 
-```math
-2i+e_j
-```
+For three outputs prepare an additional cross pair on $Z,W$ and two singletons on $X,Y$. After the five run, execute this four-process cover and finish its $X$ writer alone.
 
-for role $j$, numbering pairs from zero. Give each block three private singleton inputs above the entire pool.
+### Immediate common exit or convertible pair
 
-Every tuple has the required order. Each supplied writer is used at most once. In particular each secondary writer has at most one required preparation. Primary states are independent of that choice.
+For two terminal outputs use the five of Section 5 or 6.
 
-Winning pair indices are distinct across blocks by the parity constraint. Singleton winners are private. Consequently the selected $2B$ real outputs are distinct, even though different blocks may use different writers of the same preparation pair.
+For three add two singletons on $X,Y$ and a disjoint pair prepared last with both writers on $Z$, advancing the convertible secondary during preparation.
 
-The cost is at most
+Immediately run one pair member alone to decision or first readiness on $W$. Its first update is on $Z$. It sees only pair information and leaves $(*,*,*,\bot)$.
 
-```math
-2(2B+6)+3B=7B+12.
-```
+A decision supplies the extra output. Otherwise its partner still covers $Z$. After the five run, execute the two singleton updates, the partner's $Z$ update and the pending $W$ update before any scan. Finish the singleton $X$ writer alone.
 
-## 9. Order of execution and count
+In either case omission confines the extra output to the four additional inputs.
 
-Choose all preparations and witnesses beforehand.
+### Cheap decisions
 
-1. All processes scan $(\bot,\bot,\bot,\bot)$.
-2. Perform all required $Y$ preparations. Memory is $(*,\bot,\bot,\bot)$.
-3. Perform all pair preparations, including the selected histories of Section 7. Each opens by replacing $X,Y$ and leaves $(*,*,\bot,\bot)$.
-4. Execute all required virtual prefixes. Each opens by replacing $X,Y,Z$ and leaves $(*,*,*,\bot)$.
-5. Execute all full-cover blocks and deferred completions. Each replaces all four components before any scan.
+Each ordinary or two-output terminal block uses two disjoint cross pairs. For three terminal outputs use a third pair from the extra quartet. Run each pair through its cheap decision before opening the next. No reserve is needed.
 
-A prefix already giving two real outputs needs no completion. Every selected history reproduces its independent observations.
+## 8. Execution and count
 
-If the common type decides immediately or updates only $X$, Section 3 gives $n>k$ distinct outputs. If the homogeneous alternative is a cheap decision, then $k+1$ disjoint pairs give $k+1$ outputs with $2(k+1)$ processes. Otherwise the blocks cost at most
+Choose the witnessing schedules in advance.
 
-```math
-7\left\lceil\frac{k+1}{2}\right\rceil+12
-\le 7k/2+19.
-```
+1. All selected processes scan empty memory.
+2. Perform all singleton preparations on $Y$, including those for pair members.
+3. Perform the pair and mixed preparations of every block, each starting by replacing $X,Y$.
+4. For three terminal outputs prepare the extra reserve last, including the advance towards $W$ when required.
+5. Run all ordinary virtual prefixes, each replacing $X,Y,Z$ before scanning and leaving $W$ empty.
+6. Execute the terminal opening and its continuation, then the extra full reserve if pending.
+7. Run all deferred completions and ordinary full covers. Each begins by replacing all four entries.
 
-Processes outside all selected preparations remain idle after their initial scans. We obtain at least $k+1$ distinct real outputs, contradicting agreement. ∎
+In the different-exit case there are no virtual prefixes. Cheap decisions follow their separate order above.
 
-## 10. Comparison and limits
+Thus each block reproduces its independent observations. By omission its outputs belong to its own inputs. The blocks and extra reserve are disjoint.
 
-The general lower bound of [1, Corollary 33] is $\lfloor(n-1)/k\rfloor+1$ registers. It excludes four registers precisely when $n\ge4k+1$. Theorem 6 improves this threshold exactly for $k\ge38$. For example, it excludes four registers from $n=152$ on for $k=38$, and from $n=369$ on for $k=100$, where the general bound gives $n=153$ and $n=401$.
+| $k$ | Ordinary blocks | Terminal outputs | Processes at most |
+|---|---|---|---|
+| $2h$ | $h-1$ | $3$ | $7(h-1)+9=7h+2$ |
+| $2h+1$ | $h$ | $2$ | $7h+5$ |
 
-Theorem 6 uses anonymity and a large input set. The Ramsey number of Section 8 is a sufficient size. The input set may be infinite. Anonymous protocols with $n-k+1$ registers are known [2], so four registers suffice when $n=k+3$. The values of $n$ between these bounds are not covered by Theorem 6.
+At most $h+1$ quartets are needed, and the candidate pool more than covers the singleton positions. Surplus processes stay idle.
+
+The resulting $k+1$ distinct outputs contradict agreement. ∎
+
+## 9. Comparison and limits
+
+The general lower bound of [1, Corollary 33] is $\lfloor(n-1)/k\rfloor+1$ registers. It excludes four registers precisely when $n\ge4k+1$.
+
+| $k$ | [1], minimum $n$ | Theorem 6, minimum $n$ |
+|---|---:|---:|
+| 1 | 5 | 5 |
+| 2 | 9 | 9 |
+| 3 | 13 | 12 |
+| 4 | 17 | 16 |
+| 5 | 21 | 19 |
+| 6 | 25 | 23 |
+| 8 | 33 | 30 |
+| 10 | 41 | 37 |
+| 20 | 81 | 72 |
+| 100 | 401 | 352 |
+
+Theorem 6 improves this threshold for every $k\ge3$ and matches it for $k\le2$. It uses anonymity and the stated size of the input set, which may be infinite. For processes with identifiers and $n$ input values see [four-registers-identifiers.md](four-registers-identifiers.md).
+
+Anonymous protocols with $n-k+1$ registers are known [2], so four registers suffice when $n=k+3$. The intervening cases remain outside this proof.
 
 ## References
 
