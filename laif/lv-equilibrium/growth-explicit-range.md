@@ -112,5 +112,5 @@ So E_{J'+1} ≤ Q_1^{J'}+26(0.57^n+C_4μ). On the other hand E_{J'+1} ≥ √2φ
 
 ## 7. Scope
 - 1/60 is not optimal. K = K_c is included. T is not explicit.
-- Not covered: K_c ≤ K ≤ K_2(γ) for γ > 1/60, with K_2(γ) of [growth-lower-threshold.md](growth-lower-threshold.md).
+- The range γ ≤ 1/8 is proved with another method in [growth-velocity-comparison.md](growth-velocity-comparison.md).
 - Computer-assisted: (N). Quoted: [S, Proposition 1], [C, Theorem], the Sudakov-Fernique inequality, Gaussian concentration of maxima.

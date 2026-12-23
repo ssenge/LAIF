@@ -107,7 +107,7 @@ Suppose T from Lemma 6 is admissible (Λ = B), with κ, 1/t_1 small depending on
 With D from (2), W+D ∈ 𝒜_W, D symmetric, |D|_HS ≤ 30√2β. The Cameron-Martin norm for W is (S/2)^{1/2}|D|_HS ≤ 30β√S. As in (3), such W have probability ≤ Ce^{-c_KS/8} if 30β ≤ ½√c_K, i.e. 1-γ ≤ c_K/1800 (and β ≤ 1/4 is 1-γ ≤ 1/8). So T is not admissible e.l. ∎
 
 ## 7. Scope
-- Not covered here: K_c < K ≤ K_1(γ) for fixed γ ∈ (0,1), and K = K_c. A lower threshold than K_1 is proved in [growth-lower-threshold.md](growth-lower-threshold.md). For all γ ≤ 1/60 the range K ≥ K_c is covered in [growth-explicit-range.md](growth-explicit-range.md).
+- Not covered here: K_c < K ≤ K_1(γ) for fixed γ ∈ (0,1), and K = K_c. A lower threshold than K_1 is proved in [growth-lower-threshold.md](growth-lower-threshold.md). For all γ ≤ 1/8 the range K ≥ K_c is covered in [growth-velocity-comparison.md](growth-velocity-comparison.md).
 - A time free of the level B, as in [T], is not proved here for K ≤ K_+.
 - K_1 values are floating point. γ_0(K) is explicit only through c_K, which is not explicit.
 - Theorems 1, 2, 3 need x(0) independent of G. Theorems 4, 5 do not.

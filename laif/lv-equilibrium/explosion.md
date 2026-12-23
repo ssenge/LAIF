@@ -15,7 +15,7 @@ At least one Nash point exists. So Theorem 1 gives directions y ≥ 0 in which t
 For K < √2/(1+γ), γ ∈ (-1,1), ρ = 1, there is e.l. exactly one uninvadable equilibrium ([U]). So for equal positive rates √2/(1+γ) is a sharp threshold for its existence, for every γ ∈ (-1,1). The value K = √2/(1+γ) itself is not covered.
 [U] = uniqueness-general.md, Theorem.
 
-For γ ∈ (0,1) this covers every K > √2/(1+γ). Growth from typical starts is proved in this whole range for γ ≤ 1/60 ([growth-explicit-range.md](growth-explicit-range.md)); for larger γ see [growth-lower-threshold.md](growth-lower-threshold.md) and [growth-positive-correlation.md](growth-positive-correlation.md).
+For γ ∈ (0,1) this covers every K > √2/(1+γ). Growth from typical starts is proved in this whole range for γ ≤ 1/8 ([growth-velocity-comparison.md](growth-velocity-comparison.md)); for larger γ see [growth-lower-threshold.md](growth-lower-threshold.md) and [growth-positive-correlation.md](growth-positive-correlation.md).
 Not claimed: explosion from starts independent of G, or (for γ < 1) from a nonempty open set of starts with all species present.
 
 ## 1. From Nash points to explosion (deterministic, a.s.)
