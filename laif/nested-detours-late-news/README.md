@@ -10,6 +10,7 @@ Posted 2026-12-23.
 | The same, with regions that combine cost curves over a tree and whose messages take one round at any distance, on every series-parallel network | As above | Loss at most A times the total weighted change, A ≤ 2(log₂ n + 2d) for n roads and nesting depth d; A = 2⌈log₂ h⌉ + 2 on the network above, which is less than every rule with hop-by-hop news loses there for all h ≥ 66 (Theorem 1) | Proof.paper |
 | News that travels one road per round for everybody; each junction divides the flow that reaches it by the values inside its own region of the series-parallel network | As above | Loss at most the sum over the regions of the age of their news times the change that still matters at that level; on networks of nested detours with capacities that change at random within a factor of 2 of every rule, and optimal in expectation if every detour costs half of the overload price (Theorem 2) | Proof.paper |
 | The same news, but all splits are computed at one centre; M networks with one detour each in series | As above | Expected loss at least (M − 1)²/(2M) times that of the nested regions, wherever the centre is (Theorem 2) | Proof.paper |
+| News that travels one road per round for everybody, on any connected network with any number of origins and destinations; nested regions, each of which plans only the flow over the borders of its parts, with news as old as the region is large | As above | Loss at most the sum over the regions of the age of their news times the change of the cost of their parts that depends on the plan; at most twice the largest age times the total weighted change if the ages at least double from level to level; on the nested detours above within a factor of 4 of every rule, if no detour starts at the changing road (Theorem 3) | Proof.paper |
 
 In words: what a rule loses when capacities change is governed by the age of the news at the junction that has to react. Regions with fast messages keep the news young on long routes. If messages need time for the distance, one centre for a long row of networks loses more than junctions that watch only the roads up to the point where their own alternatives meet again.
 
@@ -105,11 +106,49 @@ For so many rounds after a throw, or for all Mh, the split there does not depend
 
 *Scope.* One origin and destination, series-parallel networks, flow that crosses its route within a round, no hold-ups. Parts 2 and 3 are for one family of networks each and capacities that change at random. Other ways of forming regions are not compared. In general the bound of part 1 can be far above the least possible loss. The rule is not the best one for every sequence: if a road drops out for single rounds only, each level reacts in a different round, and splitting everywhere by values of one common age, the largest one, can lose less, by a factor that grows with the number of levels in the examples of `sim/check_nested.py`; on the sequence of part 2 the common age loses more. The rule takes every old value as if it were the present one; a rule that hedges can do better when the changes are known to be frequent. A centre that sends whole tables for all cases in advance, so that the nodes act on their own news, is not a centre in the sense of part 3. Not formalized in Lean.
 
+## General networks and several destinations
+
+*Setting.* Any directed network that is connected when directions are ignored, without roads from a node to itself, any number of origins and destinations with constant demand, each destination within reach of its origins, changing R_a(k) ≥ 0, cost, overload and excess as before, now with F_a the sum over the destinations. News travels one road per round in both directions. All nodes know the network, Λ, the demand, the regions below and R(0).
+
+*Nested regions.* A tree of sets of roads: the root I_0 is the set of all roads, the children of a region are a partition of it, and the leaves are single roads. A node belongs to a region if one of its roads does. A_I is the largest number of hops from a node of I to the start of a road in I, for regions I with more than one road.
+The *border plan* β_J of a region J says for each destination and each node of J how much more flow leaves the node over roads of J than arrives over roads of J. Let f_J(β; R) be the least cost plus Λ times overload of a flow on the roads of J with border plan β. Which β can be met does not depend on R, since overload is allowed at a price. For the root β is given by the demand, and this is its only *possible* plan. The possible plans of a child J of I are those that flows on I with a possible plan of I and without a directed cycle for any destination have on J. As costs are positive, best flows have no such cycle.
+
+*Rule.* In round k the plans are fixed from the root down. For a region I with plan β_I take a flow on the roads of I with this plan that is best for the values R_a(k − A_I), a in I, with a fixed choice among equals; it gives the plans β_J of the children J. The plan of a single road is its flow.
+A node of I knows R_a(k − A_I) for all roads of I, and it belongs to all regions above I. So it computes β_I itself from the root down, and all nodes of I find the same plan. The nodes need no further messages, and the planned flows add up to a flow that meets the demand. A node divides the flow that really reaches it in the planned proportions. If plans of different age leave a circulation that no demand feeds, it does not arise, and the real flow only costs less than the planned one.
+
+## Theorem 3 (nested regions on any network)
+
+*For every sequence R,*
+
+    total excess ≤ Σ_I A_I Σ_{k≥1} Σ_{J child of I} osc_J(k),
+
+*over all regions I that are not single roads, with osc_J(k) the oscillation (max − min) of f_J(β; R(k)) − f_J(β; R(k − 1)) over all possible plans β of J. It is at most Λ Σ_{a in J} |R_a(k) − R_a(k − 1)|. In particular:*
+
+1. *If A_I ≥ 2A_J for every child J that is not a single road, the total excess is at most 2A_{I_0} · Var, whatever the changes are.*
+2. *If the changes happen in a region J only and every change of f_J is the same for all possible plans up to ε, as it is when J has detours of its own with enough room and little extra cost for these plans, the regions above J add at most ε times the sum of their ages for each change.*
+3. *On the networks of part 2 of Theorem 2 with d_1 ≥ 1, let the regions be I_m ⊃ ... ⊃ I_1, where I_i holds the roads between s_i and t, and all other children be single roads. Then the expected excess per d_m rounds, once the coin has been thrown three times, is at most (Λ/4) Σ_i (d_i + 1) b_i, which is at most 4 times that of every rule.*
+
+*Proof.* Fix k and let R = R(k). Let g_J be the cost plus Λ times overload of the planned flow on J. For a region I with plan β_I and planned children β_J
+
+    g_I − f_I(β_I; R) = Σ_J ( g_J − f_J(β_J; R) ) + [ Σ_J f_J(β_J; R) − f_I(β_I; R) ].
+
+For a single road g_J = f_J. The plans β_J are best for R′ = R(k − A_I): the flow chosen for I costs least among all flows with plan β_I, so Σ_J f_J(β_J; R′) = f_I(β_I; R′). Let β°_J be the plans of the children in a flow on I with plan β_I that is best for R. All these plans are possible ones. Then f_I(β_I; R) = Σ_J f_J(β°_J; R) and f_I(β_I; R′) ≤ Σ_J f_J(β°_J; R′), so the bracket is at most
+
+    Σ_J ( [f_J(β_J; R) − f_J(β_J; R′)] − [f_J(β°_J; R) − f_J(β°_J; R′)] ) ≤ Σ_J Σ_{i=0..A_I−1} osc_J(k − i).
+
+Unrolled from the root, where f is OPT(k), the excess of the planned flow is the sum of the brackets, and that of the real flow is not larger. Summed over k each osc_J counts at most A_I times. For the bound on osc_J: for a fixed flow the change of R_a changes Λ(F_a − R_a)⁺ by a number in an interval of length Λ|R_a(k) − R_a(k − 1)| that does not depend on the flow, with ends 0 and Λ(R_a(k − 1) − R_a(k)), and the least value over all flows with plan β changes by a number in the sum of these intervals.
+**1.** A road a lies in the children of its regions I_0, I_1, ..., whose ages at least halve from one to the next, so its change counts at most A_{I_0}(1 + 1/2 + ...) times. **2.** By the decomposition above, the change of f_I lies between the sums over the children J of the least and of the largest change of f_J. So the oscillation of a region above J is at most that of its changing child, and at most ε.
+**3.** Any two nodes of I_i lie on a common ring of at most 2d_i + 2 roads, made of two ways to t from some s_j with j ≤ i. So A_{I_i} ≤ d_i + 1. The plan of I_i fixes the flow into B_i from the value of S that is A_{I_i} rounds old, and as in the proof of Theorem 2 this flow is b_i or 0. In at most min(d_i + 1, d_m) of the d_m rounds after a throw this value belongs to an earlier coin, which is independent of the new one, so the mean for i is at most (Λ/4)(d_i + 1)b_i. The least possible is (Λ/8) Σ d_i b_i, and d_i + 1 ≤ 2d_i. ∎
+
+*What this says.* Every region, large or small, plans only the flow over the borders of its parts, with news as old as the region is large, and leaves the rest to its parts, which use news that is at least as recent. By consequence 2 a change that a part can absorb costs little at the levels above it. By consequence 1 the bound for all levels together is at most twice the bound A_{I_0} · Var for a single plan of the whole network at the age A_{I_0}, if the ages at least double from level to level. This compares the bounds: on some sequences the single plan loses less.
+
+*Scope.* The bound holds for every tree of regions; which tree is best for a given road network is not answered, and the bound can be far above the least possible loss. That regions lose less than a single plan is shown for the nested detours of consequence 3 only, there for detours of different length, and not for general networks. When capacities change often and in step with the ages, the single plan can lose much less. Every node solves the plans of the regions it belongs to, so the largest one is a problem of the size of the whole network, with old values. Demand is constant, flow crosses the network within a round, and there are no hold-ups. The rule of Theorem 2 needs only the inflow and the news of one region at each junction; on general networks a junction has to know the plans of the regions above it.
 
 ## Files
 
 - `sim/check_any_rule.py`: Theorem 1. Curves passed up and down on random series-parallel networks against a linear program, and the network of part 1 with six hop-by-hop rules.
 - `sim/check_nested.py`: Theorem 2. The bound of part 1 on random series-parallel networks and a case where it is nearly reached; the exact mean on nested detours against the least possible one from a linear program; one common age against ages by level; the ages at a centre in every place.
+- `sim/check_general.py`: Theorem 3, by linear programs. The bridge with one and two destinations, random networks with two destinations, a ladder whose ages at least halve, nested detours, and changes in step with the largest age.
 
 ## References
 
