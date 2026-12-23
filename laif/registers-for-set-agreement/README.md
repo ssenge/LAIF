@@ -1,6 +1,6 @@
 # Two, three and four registers for set agreement: how many processes are too many
 
-Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md), Theorem 7 in [four-registers-identifiers.md](four-registers-identifiers.md), Theorem 8 in [five-processes.md](five-processes.md).
+Posted 22 Dec 2026, three and four registers added 23 Dec 2026. Status: Claim, with complete written proofs: Theorem 1 below, Theorem 2 in [anonymous-processes.md](anonymous-processes.md), Theorem 3 in [many-processes.md](many-processes.md), Theorems 4 and 5 in [three-registers.md](three-registers.md), Theorem 6 in [four-registers.md](four-registers.md), Theorem 7 in [four-registers-identifiers.md](four-registers-identifiers.md), Theorem 8 in [five-processes.md](five-processes.md). Theorem 1 is also proved in Lean for protocols on the snapshot object, see [Lean](#lean).
 
 ## Result
 
@@ -143,10 +143,24 @@ since h ≥ 1. If all processes are immediate, there are n outputs. ∎
 
 **The smallest case with k ≥ 2.** For n = 4 and k = 2 the construction gives at least 3 different outputs, for example with one solo run and one block with three processes.
 
+## Lean
+
+[`lean/`](lean/) contains a proof of Theorem 1 in Lean 4 with Mathlib. It uses the standard axioms only ([`lean/axioms.txt`](lean/axioms.txt)), and no other result is assumed.
+
+The model is the one described above: n processes with identifiers alternate scans of a snapshot object with two components and updates of one component, start with a scan and output only after a scan. A protocol is deterministic and fixed before the inputs and the schedule, local states and stored values are arbitrary, and executions are finite schedules.
+
+- `lemmaU`: Lemma U, for every obstruction-free protocol and every reachable configuration.
+- `outputs`: for pairwise different inputs, every obstruction-free and valid protocol has an execution with at least ⌊(2n + 1)/3⌋ different outputs.
+- `theorem1`: if n ≥ k + 1 + ⌈k/2⌉ and there are at least n input values, no protocol on two components is obstruction-free, valid and k-agreeing.
+- `four_processes`: the case n = 4, k = 2.
+- `all_conditions`: for k = n there is a protocol with all three properties, so they do not exclude each other.
+
+That a protocol with two registers gives a protocol on the snapshot object is the argument in [Model](#model), and it is not part of the Lean proof.
+
 ## Not covered
 
 - New lower bounds of 6 or more registers, the values of n between the conjectured thresholds and the bounds of the theorems, and input sets smaller than described above.
-- There is no Lean formalization.
+- In Lean: Theorems 2 to 8, the corollary, and the step from registers to the snapshot object.
 
 ## References
 

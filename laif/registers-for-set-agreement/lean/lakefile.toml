@@ -1,0 +1,10 @@
+name = "SetAgreement"
+defaultTargets = ["SetAgreement"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "SetAgreement"

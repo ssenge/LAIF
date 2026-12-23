@@ -1,0 +1,5 @@
+'SetAgreement.lemmaU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetAgreement.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetAgreement.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetAgreement.four_processes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetAgreement.all_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
