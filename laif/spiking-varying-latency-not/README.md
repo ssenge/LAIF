@@ -11,9 +11,10 @@ neurons, and Ω(L) neurons are necessary [1]. The quadratic size is optimal up t
 | Neurons for NOT when latencies up to L may change in every round | Ω(L); O(L²) [1] | more than L(L − 18)/256 (Theorem 1) and at most 5L² + L + 5 (Theorem 3), so Θ(L²) | Proof.paper |
 | Neurons of a synchronizer in this model | Ω(L) [1] | more than L(L − 18)/256, already for a network with one gate (Corollary 2) | Proof.paper |
 | Synchronizer for n threshold gates with m edges, in-degree at most Δ and weights of β bits | Õ(L⁴ · poly(Δ) · n) neurons, Õ(L⁵ log Δ) rounds per simulated round [1] | O(L² + L n + L log(Δβ) + (m + n)(β + log Δ)) neurons, O(L³ + L² log(Δβ)) rounds per simulated round ([SYNCHRONIZER.md](SYNCHRONIZER.md)) | Proof.paper |
+| The same, with k outputs for each pool, 1 ≤ k ≤ n | as above | O(L² (1 + n/k) + L log(Δβ) + (m + n)(β + log Δ)) neurons, O(k (R L³ + L² log(Δβ))) rounds with R = O(1 + log k / log(L + 1)). For bounded Δ, β and k = n this is O(n + L²) neurons, the optimal order ([SHARED_POOL.md](SHARED_POOL.md)) | Proof.paper |
 | Neurons for n NOT gates in parallel | O(n L²) and Ω(n + L), implied by [1] | Θ(n + L²) ([PARALLEL.md](PARALLEL.md)) | Proof.paper |
 
-To our knowledge the lower bounds, the synchronizer and the bound for parallel gates are new.
+To our knowledge the lower bounds, the synchronizers and the bound for parallel gates are new.
 
 ## Model
 
