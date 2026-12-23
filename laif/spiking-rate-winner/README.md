@@ -16,6 +16,8 @@ Two points differ from [1]. The networks of Theorems 1, 2 and 4 start with all n
 
 Here r_min is a known lower bound for r*, and in Theorem 4 for r_(k). Theorems 1, 2 and 4 are for a start with all neurons off. Let r_min be at least 1/poly(n). Then A = 1 gives O(log n) auxiliary neurons with O(n log n / r*) rounds, and A = n / log n gives a sublinear number, O(n log log n / log n), with only O(log² n / r*) rounds. To our knowledge the bounds are new.
 
+The time that is needed to select the k highest rates from random spike trains was studied in [4]. With a decision error δ every circuit needs at least ((1 − δ) log(k(n − k) + 1) − 1) T_R time slots, where T_R measures the difficulty of the instance, and a circuit with O((log(1/δ) + log k(n − k)) T_R) slots is given there. The theorems on this page are about the number of auxiliary neurons, and their networks with few auxiliary neurons need more rounds, since they test the inputs in turns.
+
 *Remark (one counter for each input).* For O(log n / r*) rounds a simple race is enough. Every input has its own binary counter up to h = Θ(log n), and the first input that reaches h wins, with the smallest index in case of a tie. By Chernoff's bound the input with rate r* reaches h within 2h/r* samples, and no input with a rate of at most r*/4 does, with high probability. This takes O(n log log n) auxiliary neurons and no r_min.
 
 ## Model
@@ -182,3 +184,4 @@ The other tests on this page use exact gates and fair coins.
 1. N. Lynch, C. Musco, M. Parter. Winner-take-all computation in spiking neural networks. arXiv:1904.12591, 2019.
 2. N. Lynch, C. Musco, M. Parter. Spiking neural networks: an algorithmic perspective. Workshop on Biological Distributed Algorithms (BDA), 2017.
 3. L. Lamport. Buridan's principle. Foundations of Physics 42(8), 1056-1066, 2012.
+4. L. Su, C.-J. Chang, N. Lynch. Spike-based winner-take-all computation: fundamental limits and order-optimal circuits. arXiv:1904.10399, 2019.
