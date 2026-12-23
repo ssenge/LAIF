@@ -1,0 +1,331 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\setlist{itemsep=1pt,topsep=3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sd}{\mathbin{\triangle}}
+\newcommand{\occ}{\mathrm{occ}}
+\newcommand{\fresh}{\mathrm{fresh}}
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okverm}{HTML}{D55E00}
+\definecolor{okgreen}{HTML}{009E73}
+
+\title{Clustering Input Patterns with Spiking Neurons:\\ Smaller Networks, and the Price of Unequal Sizes}
+\hypersetup{pdftitle={Clustering Input Patterns with Spiking Neurons: Smaller Networks, and the Price of Unequal Sizes},pdfauthor={Sebastian Senge}}
+\author{Sebastian Senge\\ Independent Researcher}
+\date{}
+
+\addtolength{\textheight}{2\baselineskip}\addtolength{\topmargin}{-\baselineskip}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the neural clustering problem, patterns of $n$ input neurons are shown one after the other to a spiking network. Each of its $k$ outputs has to represent one cluster of similar patterns for a memory time of $t_m$ rounds, with error probability $\delta$. Centres of different clusters have relative distance at least $\Delta$. The known network needs a number of auxiliary neurons and a presentation time that are polynomial in $1/\Delta$, and all patterns must have the same number of ones. It was conjectured that this last assumption can be easily removed. Our results are:
+\begin{itemize}[leftmargin=1.5em]
+\item For patterns with the same number of ones, $O(k\log(t_m/\delta)+\log(1/\Delta))$ auxiliary neurons are enough, and each pattern has to be shown for $O(\log(t_m/\delta)\log(2/\Delta))$ rounds.
+\item For patterns with arbitrary numbers of ones, $O(\log n\cdot\log(t_m/\delta))$ further neurons are enough, with presentation times of the same order.
+\item Some dependence on $n$ is then necessary: a network with $N$ neurons beside the inputs and presentation time $t_p$ satisfies $N^2\log N+N\log(2t_p)=\Omega(\log n)$ for $k\ge 2$, $\Delta\le 3/4$, $\delta\le 1/4$ and $t_m\ge 2t_p$.
+\item The dependence on $n$ can be reduced to $O(\sqrt{\log n})$ neurons for fixed $k,\Delta,\delta,t_m$. The lower bound is $\Omega(\sqrt{\log n/\log\log n})$ if also $k\ge2$, $\Delta\le3/4$, $\delta\le1/4$ and $t_m\ge2t_p$.
+\end{itemize}
+\end{abstract}
+
+\section{Introduction}
+
+A spiking network that groups its inputs has to do two things at once. It must recognize that a pattern is similar to one it saw some time ago, and it must keep a memory of the groups with few neurons. The neural clustering problem of~\cite{HLMP} makes this precise. Patterns of $n$ input neurons are shown one after the other. When a pattern has been shown for $t_p$ rounds, exactly one of $k$ output neurons fires. Similar patterns shown within $t_m$ rounds get the same output, patterns of different clusters get different ones, and an output that was not used for a constant multiple of $t_m$ rounds is free again. No training phase is given, and the clusters may change over time.
+
+The network of~\cite{HLMP} maps a pattern to a short random sketch with a random projection, and then assigns outputs to sketches. Table~\ref{tab} shows its bounds and ours. We use another sketch, the parities of random subsets of the inputs, which is known from nearest neighbour search~\cite{KOR}. A network of threshold gates can compute these bits one after the other with shared neurons, so that only the stored sketches grow with $k$. The dependence on $1/\Delta$ becomes logarithmic, and patterns of one cluster may differ by $\Delta/16$ in place of $\Delta/O(\log^4(1/\Delta))$.
+
+\begin{table}[ht]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.35\textwidth}p{0.38\textwidth}@{}}
+\toprule
+ & Previous best bound~\cite{HLMP} & This paper\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Patterns with the same number of ones}}\\\addlinespace[4pt]
+Auxiliary neurons & $O(\Delta^{-3/2}\log^3\frac1\Delta\log\frac{t_m}\delta\log\frac1\delta)$ as stated in its Theorem 3; the mapping module alone has $\widetilde\Theta(rk)$ for $r=O(\Delta^{-1/2}\log\frac1\Delta\log\frac{t_m}\delta)$ & $O(k\log\frac{t_m}\delta+\log\frac1\Delta)$ (Theorem~\ref{main})\\\addlinespace[4pt]
+Presentation time $t_p$ & $O(\Delta^{-1}\log^2\frac1\Delta\log\frac{t_m}\delta)$ & $O(\log\frac{t_m}\delta\log\frac2\Delta)$\\\addlinespace[4pt]
+Closeness $\alpha$ & $O(\log^4\frac1\Delta)$ & $16$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Patterns with arbitrary numbers of ones}}\\\addlinespace[4pt]
+Further neurons & none stated; conjectured that the assumption can be easily removed & $O(\log n\log\frac{t_m}\delta)$, $\alpha=40$ (Theorem~\ref{sizes})\newline\rule{0pt}{14pt}$O(\sqrt{\log n\log\frac{t_m}\delta\log\frac2\Delta}+\log^2\frac2\Delta)$, $\alpha=80$, with $t_p=O(\log\frac{t_m}\delta\log^2\frac2\Delta)$ (Theorem~\ref{adaptive})\\\addlinespace[4pt]
+Lower bound & none stated & $N^2\log N+N\log(2t_p)=\Omega(\log n)$ (Theorem~\ref{lower})\\
+\bottomrule
+\end{tabular}
+\caption{Bounds for the neural clustering problem. A pattern has relative distance at most $\Delta/\alpha$ to its centre, so a smaller $\alpha$ is better. Theorem~\ref{lower} holds for $k\ge2$, $\Delta\le3/4$, $\delta\le1/4$ and $t_m\ge2t_p$, and $N$ is the number of neurons that are not inputs.}
+\label{tab}
+\end{table}
+
+In~\cite{HLMP} all patterns have the same number of ones, with the remark: ``We conjecture that this assumption can be easily removed''. We show that it can be removed, but not with bounds that are independent of $n$. A neuron with fixed weights reacts to a change of the pattern only at certain sizes of the input. A sequence of nested patterns whose sizes grow by a factor of 4 has $\Theta(\log n)$ members, and a small network treats two neighbours in this sequence almost alike. A number of about $\sqrt{\log n}$ neurons beyond the other terms is sufficient for fixed $k,\Delta,\delta,t_m$, and it is necessary up to a factor $\sqrt{\log\log n}$ if also $k\ge2$, $\Delta\le3/4$, $\delta\le1/4$ and $t_m\ge2t_p$. The bounds in~\cite{HLMP} are not affected, since they are stated for patterns of equal size.
+
+To our knowledge these bounds for spiking networks are new. The upper bounds are stated for threshold gates. With the sigmoid neurons of~\cite{HLMP} they hold for windows up to a time horizon $\tau$, with weights that grow with $\log\tau$, while the number of neurons does not depend on $\tau$. Our networks need the promise on the input for windows of $13t_m+O(t_p)$ rounds (Section~\ref{model}). The scripts of Section~\ref{num} are in~\cite{REPO}. The theorems are proved in this paper and not formalized in a proof assistant.
+
+\paragraph{Outline.} Section~\ref{model} states the problem. Section~\ref{equal} treats patterns of equal size, Section~\ref{unequal} arbitrary sizes, Section~\ref{low} the lower bound, and Section~\ref{sqrt} the network with $O(\sqrt{\log n})$ neurons. Section~\ref{num} describes simulations.
+
+\section{The problem and the model}\label{model}
+
+The model is that of~\cite{HLMP}. The network works in rounds. A neuron $u$ with bias $\beta(u)\ge0$ has the potential $\sum_v w(v,u)-\beta(u)$, where the sum is over the neurons $v$ that fired in the round before, and it fires with probability $1/(1+e^{-\mathrm{pot}/\lambda})$ for a parameter $\lambda>0$. Every neuron has only outgoing weights $\ge0$ (it is excitatory) or only outgoing weights $\le0$ (it is inhibitory), and inputs have no incoming edges. All neurons except the inputs are off in round~0. Neurons that are neither inputs nor outputs are \emph{auxiliary}.
+
+A \emph{pattern} is the set $X$ of the inputs that fire, and $|X|$ is its number of ones. The \emph{relative distance} of $X$ and $Y$ is $|X\sd Y|/\max(|X|,|Y|)$. Let $0<\Delta\le1$. The input is \emph{well-behaved} if every pattern is shown for at least $t_p$ consecutive rounds, and if for every window of $H$ rounds there are centres $X_1,\dots,X_k$ with pairwise relative distance at least $\Delta$ such that each pattern shown in the window has relative distance at most $\Delta/\alpha$ from one of them. The centres may differ from window to window. The input does not depend on the random choices of the network.
+
+For each window of $t_m$ rounds, the following has to hold with probability at least $1-\delta$. When a pattern has been shown for $t_p$ rounds, exactly one output fires, and it goes on alone as long as the pattern stays. Patterns with the same centre in the window get the same output, and patterns with different centres get different outputs. An output that has not been used for $ct_m$ rounds, with a constant $c$, is free for other clusters.
+
+Here $H=13t_m+O(t_p)$. In~\cite{HLMP} the introduction speaks of windows of $\Theta(t_m)$ rounds and Definition~1 of windows of $t_m$ rounds. A longer window is needed for our networks, since their outputs may be occupied for longer than $t_m$ rounds.
+
+\paragraph{Gates.} In the constructions we use neurons with integer weights and an integer threshold $T\ge1$ that fire if and only if the weighted sum is at least $T$. With doubled weights and bias $2T-1$ the potential of such a neuron is an odd integer, and it is positive if and only if the gate has to fire. The upper bounds are stated for exact gates. With the sigmoid they hold for every single window in the first $\tau$ rounds, with $2\delta$ in place of $\delta$, if $1/\lambda$ is a large enough multiple of $\log(\tau N/\delta)$, where $N$ is the number of neurons. The number of neurons does not depend on $\tau$. A gate that needs outgoing weights of both signs is replaced by two copies with the same incoming edges. The lower bound is for the sigmoid with real weights and any $\lambda>0$.
+
+\section{Patterns with the same number of ones}\label{equal}
+
+\begin{theorem}\label{main}
+Let $t_m\ge t_p$ and $0<\delta<1/2$, and let all patterns and centres have $p$ ones. There is a network with $O(k\log(t_m/\delta)+\log(1/\Delta))$ auxiliary neurons that solves the clustering problem with $\alpha=16$ and $t_p=O(\log(t_m/\delta)\log(2/\Delta))$. The numbers $p,k,\Delta,t_m$ and $\delta$ are known when the network is built. Its random choices are made once: which inputs have an edge to which gate of the sketch.
+\end{theorem}
+
+\subsection{Sketches}
+
+Let $q=\min(1/2,1/(2\Delta p))$. For $l=1,\dots,L$ let $S_l$ be a random set that contains each input independently with probability $q$. Let $B$ be the smallest integer with $2^B\ge16/\Delta$. The \emph{sketch} of a pattern $X$ is the vector of the bits $x_l=\min(|X\cap S_l|,2^B-1)\bmod2$.
+
+\begin{lemma}\label{cap}
+Let the mean of $|X\cap S_l|$ be at most $1/\Delta$. Then $|X\cap S_l|\ge2^B$ has probability at most $2^{-16}$.
+\end{lemma}
+\begin{proof}
+The size is binomial. For $a\ge2e$ times the mean, the probability of a value of at least $a$ is at most $2^{-a}$. Here $2^B\ge16/\Delta\ge2e/\Delta$, and $2^B\ge16$.
+\end{proof}
+
+\begin{lemma}\label{sketch}
+Let $X$ and $Y$ be fixed patterns. If their centres are the same, their sketches differ in more than $5L/32$ bits with probability at most $e^{-L/60}$. If their centres are different, they differ in at most $5L/32$ bits with probability at most $e^{-L/60}$.
+\end{lemma}
+\begin{proof}
+The bits are independent. First consider the parities $|X\cap S_l|\bmod2$, without the cap $2^B-1$. Let $D=|X\sd Y|$. The parities of $X$ and $Y$ differ if and only if $|(X\sd Y)\cap S_l|$ is odd, which has probability $(1-(1-2q)^D)/2$.
+
+Let $\Delta p\ge1$, so $q=1/(2\Delta p)$. For the same centre, $D\le2\Delta p/16$, and the probability is at most $qD\le1/16$. For different centres, $D\ge\Delta p-2\Delta p/16=7\Delta p/8$, and the probability is at least $(1-e^{-2qD})/2\ge(1-e^{-7/8})/2>0.29$. Let $\Delta p<1$, so $q=1/2$. For the same centre, $D<1$, so $X=Y$. For different centres, $D\ge7\Delta p/8>0$, and the probability is $1/2$.
+
+The mean of $|X\cap S_l|$ is $qp\le1/(2\Delta)$. By Lemma~\ref{cap} the cap changes the bit of $X$ or of $Y$ with probability at most $2^{-15}$. So a bit differs with probability at most $1/16+2^{-15}$ for the same centre, and at least $0.28$ for different centres. The threshold $5/32$ has distance at least $3/32-2^{-15}$ from both values, and Hoeffding's inequality gives $e^{-2L(3/32-2^{-15})^2}<e^{-L/60}$.
+\end{proof}
+
+\subsection{The algorithm}
+
+Time is divided into \emph{cycles} of $C$ rounds, and a cycle into $2L+2$ slots (Figure~\ref{cyc}).
+
+\begin{itemize}
+\item \emph{Sketch, twice.} In slots $1$ to $L$ the bits $x_1,\dots,x_L$ are computed from the present input and stored in a register $x$. In slots $L+1$ to $2L$ they are computed again and compared with the register. If some bit differs, nothing more is done in this cycle until slot $2L+2$.
+\item \emph{Decision, slot $2L+1$.} Each output $j$ has a bit $\occ_j$ and a stored sketch $\sigma_j$. It \emph{matches} if $\occ_j$ is on and $x$ and $\sigma_j$ differ in at most $5L/32$ bits. The first matching output is chosen. If there is none, the first output with $\occ_j$ off is chosen. The chosen output $j$ is switched on and all others off, and $\sigma_j:=x$, $\occ_j:=1$, $\fresh_j:=1$.
+\item \emph{Forgetting, slot $2L+2$.} A counter counts the cycles modulo $2^W$. When it returns to 0, at the end of an \emph{epoch} of $E=2^WC$ rounds, for each $j$: if $\fresh_j$ is off, $\occ_j$ is switched off, and $\fresh_j$ is switched off in any case.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw[fill=okblue!15] (0,0) rectangle (4.6,.7); \node at (2.3,.35) {first pass: store $x_1,\dots,x_L$};
+\draw[fill=okblue!15] (4.6,0) rectangle (9.2,.7); \node at (6.9,.35) {second pass: compare};
+\draw[fill=okverm!20] (9.2,0) rectangle (11.2,.7); \node at (10.2,.35) {decision};
+\draw[fill=okgreen!20] (11.2,0) rectangle (13.2,.7); \node at (12.2,.35) {forgetting};
+\foreach \x in {.46,.92,...,9} \draw[black!55] (\x,0) -- (\x,.09);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-.12) -- (13.2,-.12) node[midway,below=5pt] {one cycle: $2L+2$ slots, $C$ rounds};
+\draw[very thick,okblue] (0,1.55) -- (6.2,1.55) node[midway,above=1pt,black] {pattern $X$};
+\draw[very thick,okverm,densely dashed] (6.2,1.55) -- (13.2,1.55) node[midway,above=1pt,black] {pattern $Y$};
+\draw[-{Stealth},black!70] (6.2,1.45) -- (6.2,.78);
+\end{tikzpicture}
+\caption{A cycle. A change of the pattern falls into at most one of the two passes. In the example the register holds the sketch of $X$, and the decision takes place only if the second pass gives the same bits.}
+\label{cyc}
+\end{figure}
+
+\begin{lemma}\label{twice}
+Let $t_p\ge2C+O(1)$. A sketch that takes part in a decision is the sketch of the pattern shown at the beginning or at the end of the two passes.
+\end{lemma}
+\begin{proof}
+At most one change of the pattern falls into the $2L$ slots. If it is in the first pass, the second pass gives the sketch of the new pattern. If it is in the second pass, the register holds the sketch of the old one. The decision takes place only if both passes agree. This includes the bit in whose computation the pattern changes, since this bit is computed once more in the other pass.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, correctness]
+Choose $W$ as the smallest number with $E=2^WC\ge t_m+4C+O(1)$. Since $C=O(t_p)$ and $t_p\le t_m$, we have $E=O(t_m)$. An output that was chosen in a decision keeps $\occ_j$ for at least $E-C$ rounds more, since the first end of an epoch only switches $\fresh_j$ off. It loses $\occ_j$ after at most $2E$ rounds if it is not chosen again.
+
+Fix a window of $t_m$ rounds, and consider all patterns shown in it or in the $5E+C$ rounds before. There are at most $O(t_m/t_p)+2$ of them. By Lemma~\ref{sketch} there is a choice $L=O(\log(t_m/\delta))$ such that with probability at least $1-\delta$ all their pairs are classified correctly by the threshold $5L/32$. Assume this, and let $H=6E+t_m+O(t_p)$, so that all these patterns belong to one set of at most $k$ centres. Since $E<2(t_m+4C+O(1))$, this is $H=13t_m+O(t_p)$.
+
+After the first $2E+C$ of these rounds, each stored sketch with $\occ_j$ on is that of a pattern of the interval. So an output matches a sketch if and only if its stored sketch is from the same cluster. Suppose that after these rounds two outputs $j<j'$ are occupied with sketches of the same cluster. Both were chosen during the last $2E$ rounds. Then $j$ was chosen last after $j'$, since otherwise the pattern for which $j'$ was last chosen would have matched $j$ first. As long as both hold sketches of this cluster, $j'$ is not chosen again. All outputs have the same ends of epochs, so $j'$ is released no later than $j$, and at most $2E$ rounds after it was chosen last. A new pair of this kind never arises, since an unoccupied output is chosen only if none matches, and an occupied output is chosen only for a pattern of its own cluster. Hence after $4E+C$ rounds different occupied outputs belong to different clusters. If the present pattern matches no output, the clusters of the occupied outputs are different from its own, so at most $k-1$ outputs are occupied, and an output is free.
+
+Now let a pattern be shown for $t_p=2C+O(1)$ rounds. In this time a whole cycle has begun and has reached its decision, so an output of its cluster was chosen. In all later cycles the pattern matches the same output, and the others stay off. When a pattern of the same cluster is shown again within the window, its last decision was at most $t_m+3C$ rounds before the next one, so its output is still occupied and is chosen again. Patterns of different clusters in the window get different outputs, since an output changes its cluster only after its release, and this takes at least $E-C\ge t_m+3C$ rounds after its last decision.
+
+If the window begins less than $5E+C$ rounds after the start, the same holds, since all outputs are free at the start.
+\end{proof}
+
+\subsection{The network}\label{net}
+
+A \emph{stored bit} is a neuron with a self-loop of weight 2 and threshold 2. It is switched on by gates with weight 2 to it, and off by gates with weight $-2$.
+
+\paragraph{Clock.} A gate that sees the first spike of an input starts a ring of $O(B)$ neurons, which fire one after the other. One turn is a slot. The slots of a cycle are counted by $2L+2$ stored bits $I_1,\dots,I_{2L+2}$, of which exactly one is on. The cycles are counted by $W$ stored bits. A spike of the last neuron of the ring moves the slot counter on.
+
+\paragraph{A bit of the sketch.} A register $R$ with $B$ stored bits is shared by all $l$. For each $l$ there is one gate $g_l$ with weight 1 from the inputs in $S_l$, weight $|S_l|+1$ from $I_l$ and from $I_{L+l}$, weight $-2^b$ from bit $b$ of $R$, and threshold $|S_l|+1$. Only the gate of the present slot can fire, and it fires if and only if $|X\cap S_l|\ge R$. All digits of $R$ are switched off at the start of each slot. The digits of $\min(|X\cap S_l|,2^B-1)$ are found one after the other, from the highest one: a digit of $R$ is switched on, and it is switched off again if no $g_l$ fires. This takes 4 rounds for each digit. At the end the lowest digit of $R$ is $x_l$.
+
+\paragraph{Comparison.} The register $x$ consists of $L$ stored bits, written with two gates for each bit in the first pass. In the second pass one gate for each $l$ reads $x_l$ in its slot, and two gates compare it with the lowest digit of $R$. They switch on one stored bit, which blocks the decision and is switched off at the start of each cycle.
+
+\paragraph{Decision.} For each $j$ and $l$ two gates test $x_l>\sigma_{jl}$ and $x_l<\sigma_{jl}$. A gate with weight $L+1$ from $\occ_j$, weight $-1$ from the $2L$ test gates and threshold $L+1-\lfloor5L/32\rfloor$ tests whether $j$ matches. The first match and the first free output are found with $O(1)$ gates for each $j$. The register $x$ is copied to $\sigma_j$ by $2L$ gates.
+
+\paragraph{Outputs.} Output $j$ is itself a stored bit. It has only positive outgoing weights, and is switched on and off by the decision.
+
+\begin{proof}[Proof of Theorem~\ref{main}, size and time]
+There are $O(kL)$ auxiliary neurons for the stored sketches and the decision, $O(L+B)$ for the sketch and the slots, and $W=O(\log t_m)$ for the epochs. In total this is $O(k\log(t_m/\delta)+\log(1/\Delta))$. A cycle has $C=O(LB)$ rounds, and this gives $t_p$.
+\end{proof}
+
+\section{Patterns with arbitrary numbers of ones}\label{unequal}
+
+\begin{theorem}\label{sizes}
+Let the patterns and the centres be arbitrary non-empty sets of inputs. Under the other assumptions of Theorem~\ref{main} there is a network with $O(k\log(t_m/\delta)+\log n\cdot\log(t_m/\delta)+\log(1/\Delta))$ auxiliary neurons that solves the clustering problem with $\alpha=40$ and $t_p=O(\log(t_m/\delta)\log(2/\Delta))$.
+\end{theorem}
+
+The \emph{class} of a pattern $X$ is $s(X)=\lfloor\log_2|X|\rfloor$. For each class $i=0,\dots,\lfloor\log_2n\rfloor+1$ and $l=1,\dots,L$ let $S_{i,l}$ be independent random sets that contain each input independently with probability $q_i=\min(1/2,1/(2\Delta2^i))$. Let $x^i$ be the vector of the bits $\min(|X\cap S_{i,l}|,2^B-1)\bmod2$, and let $y^i$ be the same vector for a pattern $Y$. The sketch of $X$ consists of $x^s$ and $x^{s+1}$ for its class $s=s(X)$, and of $s\bmod3$.
+
+Two sketches, of $X$ with class $s$ and of $Y$ with class $s'$, are compared as follows. If $s\equiv s'\pmod3$, compare $x^s$ with $y^{s'}$. If $s\equiv s'+1$, compare $x^s$ with $y^{s'+1}$. If $s+1\equiv s'$, compare $x^{s+1}$ with $y^{s'}$. The sketches match if the two vectors differ in at most $5L/32$ bits.
+
+\begin{lemma}\label{classes}
+For fixed patterns $X$ and $Y$, the comparison gives the wrong answer to the question whether $X$ and $Y$ have the same centre with probability at most $e^{-L/60}$.
+\end{lemma}
+\begin{proof}
+The mean of $|X\cap S_{i,l}|$ for $i\ge s=s(X)$ is at most $2^{s+1}/(2\Delta2^s)=1/\Delta$. So by Lemma~\ref{cap} the cap $2^B-1$ changes the probabilities below by at most $2^{-15}$, and we leave it out until the end. Let $m=\max(|X|,|Y|)$ and $D=|X\sd Y|$. A pattern $X$ and its centre $Z$ satisfy $|X\sd Z|\le(\Delta/40)\max(|X|,|Z|)$, so $\max(|X|,|Z|)\le(40/39)|X|$ and $|X\sd Z|\le\Delta|X|/39$. For the same centre this gives $D\le2\Delta m/39$. For different centres $Z$ and $Z'$, $\max(|Z|,|Z'|)\ge(39/40)m$, so $D\ge(39/40)\Delta m-2\Delta m/39>0.92\,\Delta m$.
+
+\emph{Classes that differ by at most 1.} Then both vectors belong to the same class $i=\max(s,s')$, and $2^i\le m<2^{i+1}$. A bit differs with probability $(1-(1-2q_i)^D)/2$. Let $\Delta2^i\ge1$. For the same centre the probability is at most $q_iD\le m/(39\cdot2^i)<2/39$. For different centres it is at least $(1-e^{-2q_iD})/2\ge(1-e^{-0.92})/2>0.3$. Let $\Delta2^i<1$. Then $q_i=1/2$. For the same centre $D<4/39$, so $X=Y$. For different centres $D>0$, and the probability is $1/2$.
+
+\emph{Classes that differ by 2 or more.} Then $\min(|X|,|Y|)<m/2$ and $D>m/2$, so the centres are different. The compared vectors belong to two different classes, whatever $s$ and $s'$ are modulo 3: they would belong to the same class only if $s=s'$, $s=s'+1$ or $s+1=s'$. So they are independent. A bit of $x^i$ with $i=s$ or $i=s+1$ is 1 with probability $(1-(1-2q_i)^{|X|})/2$. This is $1/2$ if $q_i=1/2$, and otherwise $2q_i|X|\ge2^s/(\Delta2^{s+1})\ge1/2$, so it lies between $(1-e^{-1/2})/2>0.19$ and $1/2$. The same holds for $Y$. Two independent bits that are 1 with probabilities $a,b$ between $0.19$ and $1/2$ differ with probability $a+b-2ab\ge2\cdot0.19\cdot0.81>0.3$.
+
+In all cases the threshold $5/32$ has distance at least $0.1$ from the probability, also with the cap, and Hoeffding's inequality gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sizes}]
+The algorithm is that of Theorem~\ref{main} with these sketches. A pass has $2L$ slots, $L$ for $x^s$ and $L$ for $x^{s+1}$, and $s\bmod3$ is stored in the first pass and compared in the second one like the bits of the sketch. The rest of the proof of Theorem~\ref{main} uses only that all pairs are classified correctly.
+
+In the network, for each $i$ a gate tests whether $|X|\ge2^i$, and a gate $z_i$, with weight 1 from this test and weight $-1$ from the next one, fires if and only if $s(X)=i$. Instead of the gates $g_l$ there are gates for each class $i$, each $l$ and each of the two parts of the sketch. Such a gate has weight 1 from the inputs in $S_{i,l}$, weight $n+1$ from its slot, weight $n+1$ from $z_i$ or $z_{i-1}$, weight $-2^b$ from bit $b$ of $R$, and threshold $2(n+1)$. So only the gate for the present slot and the present class can fire. These are $O(L\log n)$ gates. The class modulo 3 is stored in three bits, in the register and for each output. For each output three gates compare the pairs of vectors above, and gates that read the classes modulo 3 enable one of them. This needs $O(L)$ gates for each output.
+
+The gates $z_i$ pass on a change of the pattern two rounds later than the inputs do. Between the last test of a digit in one slot and the first one in the next slot there are more than two rounds, so a change of the pattern affects the computation of at most one bit. The class modulo 3 is written and compared in the first slot of the passes together with the first bit. So one of the two passes gives all bits and the class of the same pattern, and since the decision takes place only if the passes agree in all of them, Lemma~\ref{twice} holds here too.
+\end{proof}
+
+If it is known in advance that all numbers of ones lie between $p_{\min}$ and $p_{\max}$, the classes between them are enough, and $\log n$ can be replaced by $1+\log(p_{\max}/p_{\min})$.
+
+\section{Some dependence on \texorpdfstring{$n$}{n} is necessary}\label{low}
+
+In this section the neurons are those of the model, with the sigmoid, real weights and any $\lambda>0$. The weights and biases may be random, but the network does not know the input in advance, and it is fixed in advance which inputs are excitatory.
+
+\begin{theorem}\label{lower}
+Let $k\ge2$, $0<\Delta\le3/4$, $\delta\le1/4$ and $t_m\ge2t_p$, and let a network with $N$ neurons that are not inputs (auxiliary neurons and outputs) solve the clustering problem for all patterns with arbitrary numbers of ones. Then $N^2\log N+N\log(2t_p)=\Omega(\log n)$.
+\end{theorem}
+
+So $N=\Omega(\min(\sqrt{\log n/\log\log n},\log n/\log(2t_p)))$. This also holds if every pattern is equal to its centre, so for every $\alpha$. If the assumption of equal sizes in~\cite{HLMP} is removed, then for these parameters the number of neurons and the presentation time cannot both be independent of $n$.
+
+\begin{lemma}[number of scales]\label{scales}
+Let $z\in\mathbb R^\nu$, and let $v_1,\dots,v_r>0$ be numbers of the form $v_q=y_q\cdot z$ with $y_q\in\{-1,0,1\}^\nu$ and $v_{q+1}\le v_q/2$ for all $q$. Then $r=O(\nu\log\nu)$ for $\nu\ge2$.
+\end{lemma}
+\begin{proof}
+This is a standard argument for sequences that decrease geometrically. The vector $z/v_r$ satisfies the linear conditions $(y_q-2y_{q+1})\cdot x\ge0$ for $q<r$, $y_r\cdot x=1$, and $x_i\ge0$ or $x_i\le0$ for each $i$, with the sign of $z_i$. These conditions define a non-empty polyhedron without lines, so it has a vertex $x$. The vertex is the solution of $\nu$ independent equations with integer coefficients of absolute value at most 3 and right sides 0 or 1. By Cramer's rule $|x_i|\le3^\nu\nu!$. Hence $2^{r-1}\le y_1\cdot x\le \nu\cdot3^\nu\cdot\nu!$.
+\end{proof}
+
+At least $n/2$ inputs are all excitatory or all inhibitory. We use only these, and we assume that they are excitatory. The other case is the same with the signs changed. Let $\mu=\lfloor\log_4(n/2)\rfloor$, take a uniformly random order of these inputs, and let $X_i$ be the set of the first $4^i$ of them, $i=0,\dots,\mu$. Then $X_0\subset X_1\subset\dots\subset X_\mu$, and $X_i$ and $X_{i+1}$ have relative distance $3/4$.
+
+For a neuron $u$ let $W_i\ge0$ be the sum of the weights from $X_i$ to $u$. For an integer $d$ we say that $i<\mu$ \emph{hits} the scale $d$ at $u$ if $W_i<2^{d+1}$ and $W_{i+1}\ge2^d$.
+
+\begin{lemma}\label{hits}
+For every $u$ and $d$ the expected number of $i$ that hit $d$ is less than 3.
+\end{lemma}
+\begin{proof}
+Let $i_1$ be the largest $i$ with $W_i<2^{d+1}$. (If there is none, no $i$ hits $d$.) An $i$ hits $d$ only if $i\le i_1$ and $W_{i+1}\ge2^d$. So the number of hits is at most 1 plus the number of $i\le i_1$ with $W_i\ge2^d$. For each $t$ the event $i_1=t$ is determined by the sets $X_t,\dots,X_\mu$. Given these sets and $i_1=t$, the set $X_{t-r}$ is a uniformly random subset of $X_t$ with the fraction $4^{-r}$ of its elements. So its weight has the mean $4^{-r}W_t<4^{-r}2^{d+1}$, and by Markov's inequality it is at least $2^d$ with probability less than $2\cdot4^{-r}$. The expected number of hits is less than $1+1+\sum_{r\ge1}2\cdot4^{-r}=8/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Fix the weights. Let $T=2t_p$, $\gamma=\lambda\ln(32NT)$ and $\theta=\lambda/(8NT)$. For a neuron $u$ with bias $b$ and a set $F$ of neurons that are not inputs, let $c_F=b-\sum_{v\in F}w(v,u)$. If $F$ and $X_i$ fired in the round before, the potential of $u$ is $W_i-c_F$.
+
+\emph{Good indices.} We call $i$ \emph{good} for $u$ if $W_{i+1}\le\theta$, or if for every $F$ we have $W_{i+1}\le c_F-\gamma$ or $W_i\ge c_F+\gamma$. If $i$ is good for $u$, then for every $F$ the probabilities that $u$ fires after $F$ and $X_i$, and after $F$ and $X_{i+1}$, differ by at most $1/(32NT)$. In the first case this holds since the function $1/(1+e^{-x/\lambda})$ has slope at most $1/(4\lambda)$. In the second case both probabilities are at most $e^{-\gamma/\lambda}$, or both are at least $1-e^{-\gamma/\lambda}$.
+
+\emph{There are few bad indices.} Let $i$ be bad for $u$. Then $W_{i+1}>\theta$, and there is an $F$ with $W_{i+1}>c_F-\gamma$ and $W_i<c_F+\gamma$. If $c_F\le3\gamma$, then $W_i<4\gamma$ and $W_{i+1}>\theta$, so $i$ hits a scale $d$ with $2^d\le4\gamma$ and $2^{d+1}>\theta$. If $c_F>3\gamma$, let $a=c_F+\gamma$. Then $c_F-\gamma>a/2$, so $W_i<a$ and $W_{i+1}>a/2$, and $i$ hits the scale $\lfloor\log_2a\rfloor$ or the one below.
+
+The numbers $a=b+\gamma-\sum_{v\in F}w(v,u)$ have the form of Lemma~\ref{scales} with $\nu=N+2$. If they had $r$ different scales, every second one of them would give a sequence as in Lemma~\ref{scales}. So they have $O(N\log N)$ scales. The interval $[\theta,4\gamma]$ has $O(\log(NT))$ scales, since $\gamma/\theta=8NT\ln(32NT)$. By Lemma~\ref{hits} the expected number of indices that are bad for $u$ is $O(N\log N+\log(NT))$, and the expected number of indices that are bad for some neuron is at most $c_0(N^2\log N+N\log T)$ with a constant $c_0$. (Here $N\ge2$, since $k\ge2$.)
+
+\emph{Conclusion.} Suppose that this is less than $\mu/4$. For a uniformly random $i<\mu$, the probability over $i$ and the order that $i$ is bad for some neuron is then less than $1/4$. This holds for every choice of the weights, so also on average over them. Consider two inputs: $X_i$ for $T$ rounds, and $X_i$ for $t_p$ rounds followed by $X_{i+1}$ for $t_p$ rounds. In both cases at most two centres occur. If $i$ is good for all neurons, the two runs can be coupled such that they are equal with probability at least $1-NT/(32NT)=31/32$, since in every round every neuron has almost the same probability to fire in both runs as long as the runs were equal before. In the first run the output after $t_p$ rounds and the output after $T$ rounds are the same with probability at least $1-\delta$. In the second run they are different with probability at least $1-\delta$. These probabilities are taken also over $i$ and the order. So $1-2\delta\le1/4+1/32$, which is false for $\delta\le1/4$. Hence $c_0(N^2\log N+N\log T)\ge\mu/4=\Omega(\log n)$.
+\end{proof}
+
+\section{A dependence on \texorpdfstring{$n$}{n} of order \texorpdfstring{$\sqrt{\log n}$}{sqrt(log n)}}\label{sqrt}
+
+\begin{theorem}\label{adaptive}
+Under the assumptions of Theorem~\ref{sizes} there is a network with
+\[O\Bigl(k\log(t_m/\delta)+\sqrt{\log n\cdot\log(t_m/\delta)\cdot\log(2/\Delta)}+\log^2(2/\Delta)\Bigr)\]
+auxiliary neurons that solves the clustering problem for patterns with arbitrary numbers of ones, with $\alpha=80$ and $t_p=O(\log(t_m/\delta)\log^2(2/\Delta))$.
+\end{theorem}
+
+So for fixed $k,\Delta,\delta$ and $t_m$ the number of neurons is $O(\sqrt{\log n})$, and by Theorem~\ref{lower} it is $\Omega(\sqrt{\log n/\log\log n})$ for $k\ge2$, $\Delta\le3/4$, $\delta\le1/4$ and $t_m\ge2t_p$. In terms of all parameters the term with $n$ does not matter as long as $\log n=O(k^2\log(t_m/\delta)/\log(2/\Delta))$.
+
+The network of Theorem~\ref{sizes} has a gate for each size class and each bit of the sketch. Here one gate serves a block of many classes. Its weights have very different sizes, and a register that is shared by all bits of the sketch chooses the class. In the sketch each input gets a random level, which is at least $t+1$ with probability $2^{-(t+1)}$. One weighted sum in base $n+1$ holds the numbers of ones of all levels of a block, and the network reads only the digits it needs. The weights are integers up to $n^{O(\log n)}$. We assume that $\Delta\ge1/n$. This is no restriction: two different sets have relative distance at least $1/n$, so for a smaller $\Delta$ every pattern is equal to its centre, and $\Delta$ can be replaced by $1/n$.
+
+\subsection{Sketches}
+
+Let $\kappa=\lfloor\log_2(1/\Delta)\rfloor$ and $t(X)=\max(\lfloor\log_2|X|\rfloor-\kappa,0)$. For $l=1,\dots,L$ each input $v$ gets an independent random \emph{level} $h_l(v)$ with $\Pr[h_l(v)\ge j]=2^{-j}$ for $j=0,1,2,\dots$. Let $y_l^t(X)$ be the parity of the number of $v\in X$ with $h_l(v)\ge t+1$. For each $l$ and each class $t$ let $c_l(t)$ be a hash value of two bits, described below, such that for $t\ne t'$ at least one of the two bits differs with probability $1/2$, always the same one for all $l$, and independently for different $l$. The sketch of $X$ consists of $y_l^t$ and $c_l(t)$ for the two classes $t=t(X)$ and $t=t(X)+1$ and all $l$.
+
+Two sketches match if there are a class $t$ of the first and a class $t'$ of the second one, not both the upper one of the two, such that the hash values differ in at most $L/4$ of the $2L$ bits and the parities in at most $L/10$ of the $L$ bits.
+
+\begin{lemma}\label{levels}
+For fixed patterns $X$ and $Y$, the comparison gives the wrong answer to the question whether $X$ and $Y$ have the same centre with probability at most $4e^{-L/110}$. This also holds if each parity is replaced by an arbitrary function of $X$, $t$ and the levels $h_l$ in an event that has probability at most $2^{-10}$ for each pattern $X$, each $l$ and $t\in\{t(X),t(X)+1\}$ and depends only on $X$, $t$ and $h_l$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{classes}, with 80 in place of 40, $D\le2\Delta m/79$ for the same centre, and $D>0.96\,\Delta m$ for different centres, where $m=\max(|X|,|Y|)$ and $D=|X\sd Y|$. For the same centre the two numbers of ones differ by a factor below 2, so $t(X)$ and $t(Y)$ differ by at most 1.
+
+\emph{Different classes.} The hash values of two different classes differ in at most $L/4$ bits with probability at most $e^{-L/8}$, by Hoeffding's inequality for the bit that differs with probability $1/2$. There are three pairs of classes to compare.
+
+\emph{The same class.} At most one of the three pairs consists of equal classes, and there is one if $t(X)$ and $t(Y)$ differ by at most 1, namely $t=\max(t(X),t(Y))$. The hash values are then equal. The parities use the rate $q=2^{-(t+1)}$. Put $i=\kappa+t$. Since $1/(2\Delta)<2^\kappa\le1/\Delta$, we have $1/(4\Delta2^i)<q\le1/(2\Delta2^i)$.
+
+If $t=0$, then $m<2^{\kappa+1}\le2/\Delta$ and $q=1/2$. For the same centre $D<4/79$, so $X=Y$. For different centres the parities differ with probability $1/2$. If $t>0$, then $2^i\le m<2^{i+1}$. For the same centre the parities differ with probability at most $qD\le m/(79\cdot2^i)<0.026$. For different centres $2qD>0.48$, and the probability is at least $(1-e^{-0.48})/2>0.19$.
+
+The replaced parities change these probabilities by at most $2^{-9}$. So the threshold $1/10$ has distance at least $0.07$ from them, and Hoeffding's inequality gives $e^{-2L\cdot0.07^2}<e^{-L/110}$.
+\end{proof}
+
+\subsection{The network}
+
+\paragraph{The weights.} Divide the classes into $a$ blocks of $a'$ consecutive classes, so class $t$ has the place $f=t\bmod a'$ in the block $u=\lfloor t/a'\rfloor$. Let $B$ be the smallest integer with $2^B\ge16/\Delta$, and let $\rho=B+6$, $M=n+1$ and $P=a'-1+\rho$. For each $l$ and $u$ there is one gate $g_{l,u}$. Input $v$ has weight 0 to it if $h_l(v)\le ua'$, and otherwise $M^{\min(h_l(v)-ua'-1,\,P)}$. So the weighted sum for $X$ is $\sum_iA_iM^i$, where $A_i$ is the number of $v\in X$ with level $ua'+1+i$ for $i<P$, and at least $ua'+1+P$ for $i=P$. For the class $t$ in block $u$ with the place $f$, the parity $y_l^t$ is that of $A_f+A_{f+1}+\dots+A_P$.
+
+The register has bits $R_{i,b}$ for $0\le i\le P$ and $0\le b<B$, with the weight $-M^i2^b$ to every $g_{l,u}$. The numbers $A_{f+\rho},A_{f+\rho-1},\dots,A_f$ are found in this order, each with its digits from the highest one, as in Section~\ref{net}. The numbers that are already found stay in the register. The sum of the terms with smaller $i$ is at most $nM^{i-1}<M^i$, so it does not disturb the search. A ring of $O(B)$ neurons runs once for each of these $\rho+1$ numbers, a second ring of $O(\rho)$ neurons counts them, and $P+1$ stored bits, of which one is on, hold the present index $i$. The parity is stored in one bit, which is switched over whenever the lowest digit of the number that was just found is 1.
+
+The result is right if $A_i=0$ for all $i>f+\rho$ and $A_i<2^B$ for all $i\ge f$. In every other case it is still a function of $X$, $t$ and $h_l$. For $t\ge t(X)$ the mean of the number of $v\in X$ with level at least $t+1$ is at most $1/\Delta$, as in Lemma~\ref{classes}. So $A_i\ge2^B$ for some $i\ge f$ has probability at most $2^{-16}$ by Lemma~\ref{cap}, since these numbers add up to that number. By Markov's inequality $A_i>0$ for some $i>f+\rho$ has probability at most $2^{-\rho-1}/\Delta\le2^{-11}$. Together these events have probability less than $2^{-10}$, as Lemma~\ref{levels} asks for.
+
+\paragraph{The class.} For each block $u>0$ a gate tests whether $|X|\ge2^{\kappa+ua'}$. The neuron $U_u$ has weight 1 from the test for $u$ and weight $-1$ from the one for $u+1$, as for the gates $z_i$ before, where the test for $u=0$ is always true while a pattern is shown. So exactly the $U_u$ for the block of $t(X)$ fires. For each $f$ with $0<f<a'$ one gate with weight 1 from all inputs, weight $1-2^{\kappa+ua'+f}$ from $U_u$ for all $u$, and threshold 1 tests whether $|X|\ge2^{\kappa+ua'+f}$. In the same way this gives one neuron $F_f$ for each place $f=0,\dots,a'-1$, and exactly the one for the place of $t(X)$ fires. With $O(a+a')$ more gates the block and the place of $t(X)+1$ are found, and one of the two classes is passed on. The class is $t(X)$ in the slots of the first part of the sketch and $t(X)+1$ in those of the second part. The gate $g_{l,u}$ has weight $M^{P+1}$ from the neuron for block $u$ and from each slot of $l$, and threshold $2M^{P+1}$. Its weighted sum from the inputs is at most $nM^P<M^{P+1}$, so only the gate for the present slot and block can fire, and it fires if and only if the sum is at least the value of the register. At the start of a slot the register, the index bits and the parity bit are switched off, and then the neuron for the place $f$ switches on the index bit $f+\rho$, where $f+\rho\le P$. The slot counter moves on when the second ring has finished. The two hash bits for $l$ are the values of two gates. One is the OR over a random half of the neurons $U_u$, where each $u$ is taken with probability $1/2$, and the other one is the OR over the neurons $F_f$ chosen in the same way. If two classes differ, then their blocks or their places differ.
+
+\begin{proof}[Proof of Theorem~\ref{adaptive}]
+The algorithm is that of Theorem~\ref{main} with these sketches, each part of which is computed twice. A change of the pattern reaches the gates through the class with a delay of $O(1)$ rounds. The search in a slot begins only after this delay, and the results of a slot are stored at its end. So the change affects the results of at most one slot, and Lemma~\ref{twice} holds for the slots in place of the bits. By Lemma~\ref{levels} there is an $L=O(\log(t_m/\delta))$ such that all pairs are classified correctly with probability at least $1-\delta$, and the proof of Theorem~\ref{main} applies.
+
+\emph{Size.} The stored sketches and the comparisons need $O(kL)$ neurons, and the slots $O(L)$. The gates $g_{l,u}$ are $La$ neurons. The register and the gates that set it need $O((a'+\rho)B)$, the class $O(a+a')$, and the clock $O(B+\rho+\log t_m)$. Let $K=\lfloor\log_2n\rfloor-\kappa+2=O(\log n)$, so that $t(X)$ and $t(X)+1$ are below $K$ for all $X$. Let $a$ be the smaller one of $K$ and $\lceil\sqrt{KB/L}\,\rceil$, and $a'=\lceil K/a\rceil$. Then $La\le L+\sqrt{LKB}$. If $a=K$, then $a'=1$, and otherwise $a'B\le B+\sqrt{LKB}$. With $B=O(\log(2/\Delta))$ this gives the bound of the theorem. A slot takes $O(\rho B)$ rounds and a cycle $O(L\rho B)$ rounds.
+\end{proof}
+
+\section{Simulations}\label{num}
+
+The scripts in~\cite{REPO} build the three networks neuron by neuron, check that no bias is negative and that every neuron has one sign, start with all neurons off, and test the conditions of the problem on the outputs in every round after the first $2C+O(1)$ rounds of a pattern. The centres are at or close to the smallest relative distance that is allowed. Table~\ref{sim} shows the results for exact gates. The values of $L$, $B$ and $\rho$ are smaller than the proofs need, and in the runs for Theorem~\ref{adaptive} the relative distance to the centre is up to $\Delta/16$, which is more than the theorem allows. In every run with a wrong output the sketches of two patterns were misclassified, which is the error event of Lemmas~\ref{sketch} and~\ref{levels}. In the runs for Theorem~\ref{adaptive} no output was released and used again. This part of the network is the same as in the other two.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Network & $n$ & $\Delta$ & $k$ & $L$ & Auxiliary neurons & $C$ & Patterns shown & Right\\
+\midrule
+Theorem~\ref{main}, $p=128$ & 700 & 1/2 & 3 & 64 & 2{,}028 & 2{,}860 & 1{,}260 & 1{,}258\\
+Theorem~\ref{main}, $p=512$ & 1{,}500 & 1/8 & 4 & 64 & 2{,}432 & 3{,}380 & 780 & 777\\
+Theorem~\ref{main}, $p=16$ & 300 & 1/16 & 3 & 40 & 1{,}315 & 2{,}132 & 1{,}560 & 1{,}560\\
+Theorem~\ref{sizes} & 400 & 1/2 & 3 & 48 & 4{,}166 & 4{,}268 & 720 & 720\\
+Theorem~\ref{sizes} & 600 & 1/8 & 3 & 48 & 4{,}279 & 5{,}820 & 280 & 280\\
+Theorem~\ref{adaptive} & 60 & 1/2 & 2 & 30 & 4{,}444 & 20{,}496 & 193 & 193\\
+Theorem~\ref{adaptive} & 100 & 1/2 & 2 & 30 & 4{,}497 or 4{,}498 & 20{,}496 & 175 & 171\\
+\bottomrule
+\end{tabular}
+\caption{Simulations with exact gates. For small sizes the constants hide the asymptotic order: the network of Theorem~\ref{adaptive} is not smaller than that of Theorem~\ref{sizes} here.}
+\label{sim}
+\end{table}
+
+With the sigmoid in place of exact gates, a neuron does not do what the exact gate does with probability at most $1/(1+e^{1/\lambda})$ in a round. We repeated the test for the networks of Theorems~\ref{main}, \ref{sizes} and~\ref{adaptive} with $n=700,400,60$, $\Delta=1/2$ and $k=3,3,2$. For $1/\lambda=24$ all outputs were right in 13 runs with 310 patterns together, in which one neuron deviated once from the exact gate. For $1/\lambda=16$ between 56 and 118 such deviations occurred for each network, and five of six runs had wrong outputs. So $1/\lambda$ has to grow with the logarithm of the number of neurons times the number of rounds, as stated in Section~\ref{model}.
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{HLMP} Y. Hitron, N. Lynch, C. Musco, M. Parter. Random sketching, clustering, and short-term memory in spiking neural networks. ITCS 2020, LIPIcs 151, article 23. doi:10.4230/LIPIcs.ITCS.2020.23.
+\bibitem{KOR} E. Kushilevitz, R. Ostrovsky, Y. Rabani. Efficient search for approximate nearest neighbor in high dimensional spaces. SIAM Journal on Computing 30(2), 457--474, 2000.
+\bibitem{REPO} S. Senge. LAIF: proofs, Lean files and scripts. \url{https://github.com/ssenge/LAIF}, folder \texttt{laif/spiking-pattern-clustering}.
+\end{thebibliography}
+\end{document}

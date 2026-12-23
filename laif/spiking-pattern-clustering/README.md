@@ -2,6 +2,8 @@
 
 23 December 2026
 
+Paper: [paper/main.pdf](paper/main.pdf) (LaTeX source in `paper/`).
+
 In the neural clustering problem of [1], patterns of n input neurons are shown one after the other, and each of k output neurons has to represent one cluster of similar patterns. The network remembers which output belongs to which cluster for t_m rounds, and it releases an output that has not been used for a constant multiple of this time.
 
 | | Previous best bound [1] | Here (Theorem 1) | Status |
