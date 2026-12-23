@@ -2,6 +2,10 @@
 
 Date: 30 Nov 2026.
 
+Paper: [paper/main.pdf](paper/main.pdf) (LaTeX source in `paper/`), on the results for one auxiliary neuron
+([ONE_NEURON_GENERAL.md](ONE_NEURON_GENERAL.md), [ONE_NEURON.md](ONE_NEURON.md)) and for two auxiliary neurons with edges between outputs
+([LOG_LOG_TIME.md](LOG_LOG_TIME.md)).
+
 ## Result
 
 In the stochastic spiking network model of [1], a symmetric network with two auxiliary neurons that

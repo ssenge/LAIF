@@ -1,0 +1,425 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\WTA}{\mathrm{WTA}}
+\newcommand{\tc}{t_c}
+\newcommand{\ts}{t_s}
+\newcommand{\g}{\gamma}
+
+\title{Winner-Take-All with One or Two Auxiliary Neurons\\ in Stochastic Spiking Networks}
+\hypersetup{pdftitle={Winner-Take-All with One or Two Auxiliary Neurons in Stochastic Spiking Networks},pdfauthor={Sebastian Senge}}
+\author{Sebastian Senge\\ Independent Researcher}
+\date{}
+
+\addtolength{\textheight}{2\baselineskip}\addtolength{\topmargin}{-\baselineskip}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the winner-take-all problem a network of stochastic spiking neurons with $n$ inputs and $n$ outputs has to reach, from every initial state and within a convergence time $\tc$, a state in which exactly one output fires, the output of a firing input, and has to keep it for a stability time $\ts$. For networks without edges between different outputs it is known that one auxiliary neuron is not enough for long stability times, and that networks with two auxiliary neurons and identical outputs need time $\Omega(\log n/\log\log n)$. Both statements were conjectured for all networks. We show:
+\begin{itemize}[leftmargin=1.5em]
+\item One auxiliary neuron is not enough in any network of the model, however it is wired, for all $n\ge 3$, $\ts>5\tc\ln(2\tc)$ and failure probability at most $1/2$. This proves the first of the two conjectures up to a factor $(\ln n)/2$ in the condition on $\ts$. For $n=2$ one auxiliary neuron is enough.
+\item If neurons react to the last two steps instead of one, a single inhibitor is enough for every $n$ and every stability time, with convergence time $O(\log n\cdot\log(1/\delta))$ at failure probability $\delta$. This answers an open question.
+\item Two inhibitors and edges between the outputs reach convergence time $O((\log\log n)^2\log(1/\delta))$ for every stability time and all sufficiently large $n$. So the second conjecture does not extend to networks with edges between outputs.
+\end{itemize}
+The first result is also proved in Lean~4. The networks of the other two results are simulated.
+\end{abstract}
+
+\section{Introduction}
+
+Winner-take-all is a basic form of competition between neurons: many neurons receive input, and the network has to select one of them. In~\cite{LMP19} it is studied as an algorithmic problem for networks of stochastic spiking neurons that work in synchronous steps. The network has $n$ input neurons, $n$ output neurons and a number of auxiliary neurons. It has to converge from every initial state to an output configuration in which exactly one output fires, one with a firing input, and it has to keep this configuration. The two quantities of interest are the convergence time $\tc$ and the number of auxiliary neurons.
+
+Two inhibitors are enough: a network with two inhibitors and convergence time $O(\log n\cdot\log(1/\delta))$ for every stability time is given in~\cite{LMP19}. Its two inhibitors have different tasks. One fires as long as some output fires and keeps silent outputs from starting. The other fires only while several outputs fire, and then each firing output stops with probability $1/2$. Two lower bounds in~\cite{LMP19} show that this is close to the best possible for restricted wirings. In a \emph{simple} network an output has incoming edges only from its own input, from itself and from auxiliary neurons.
+\begin{enumerate}[(a)]
+\item No simple network with one auxiliary neuron solves the problem for $n\ge 20$ and $\delta\le1/2$ if $\ts>10\,\tc\ln(2\tc)/\ln n$ \cite[Thm.~4.3]{LMP19}.
+\item A symmetric network with two auxiliary neurons, which is a simple network with identical outputs and no edges between the auxiliary neurons, needs $\tc\ge \ln n/(30\ln\ln n)$ for long stability times \cite[Thm.~4.14]{LMP19}.
+\end{enumerate}
+Both proofs use restrictions on the network, and it is conjectured in~\cite{LMP19} that both bounds hold without them. For one auxiliary neuron Theorem~\ref{thm:one} proves this, up to a factor in the condition on $\ts$: an input may excite every output, outputs may excite each other, and weights and biases may differ between outputs. It is also asked there whether one auxiliary neuron is enough if neurons can react to more than the last step (a \emph{history period}). Table~\ref{tab:results} lists our answers. Lower bounds on the convergence time for networks with more than two inhibitors, in a similar model, are given in~\cite{LMP17}.
+
+For a subclass of spiking networks with a property called size-independence, $\Omega(n)$ auxiliary neurons are necessary for winner-take-all~\cite{KKS22}. This bound is for that subclass and not for the general model used here, in which two inhibitors are enough by~\cite{LMP19}.
+
+\begin{table}[b]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{3.5cm}>{\raggedright}p{5.6cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+Networks & Previous best bound & Here\\
+\midrule
+One auxiliary neuron, no history & impossible for simple networks, $n\ge20$, $\ts>10\tc\ln(2\tc)/\ln n$ \cite{LMP19}; conjectured for all networks & impossible for all networks, $n\ge3$, $\ts>5\tc\ln(2\tc)$ (Theorem~\ref{thm:one})\\\addlinespace[4pt]
+Auxiliary neurons with a history period of two steps & two, time $O(\log n\log(1/\delta))$, implied by~\cite{LMP19} & one, time $O(\log n\log(1/\delta))$ (Theorem~\ref{thm:hist})\\\addlinespace[4pt]
+Two auxiliary neurons, no history, convergence time & $O(\log n\log(1/\delta))$; at least $\ln n/(30\ln\ln n)$ for symmetric networks and long stability, conjectured for all networks \cite{LMP19} & $O((\log\log n)^2\log(1/\delta))$ with edges between outputs (Theorem~\ref{thm:two})\\
+\bottomrule
+\end{tabular}
+\caption{Results. Here $n$ is the number of inputs, $\tc$ the convergence time, $\ts$ the stability time and $\delta$ the failure probability.}
+\label{tab:results}
+\end{table}
+
+\paragraph{One auxiliary neuron.} The proof of Theorem~\ref{thm:one} rests on monotonicity. Edges from inputs and outputs are excitatory in the model, so for a fixed state of the auxiliary neuron the outputs are monotone in the inputs and in each other. A winner that is kept for a long time must be stable in at least one of the two states of the auxiliary neuron. If it is stable in the adverse state, it is stable in both, and two such winners block each other. If it is stable only in the favourable state, all other outputs are kept silent there, and then one of these other outputs cannot start when only its own input fires. With three inputs one of the two cases gives a contradiction. The proof does not use how the auxiliary neuron is updated.
+
+\paragraph{A history period.} The network of Theorem~\ref{thm:hist} has one inhibitor that inhibits itself. While several outputs fire, it fires in every step. When one output fires, it fires in every second step. Outputs that feel the last two steps see two spikes of the inhibitor in the first case and exactly one in the second, independently of the phase. This replaces the two levels of inhibition of the network with two inhibitors.
+
+\paragraph{Two auxiliary neurons.} In the network of Theorem~\ref{thm:two} some $O(\log\log n)$ outputs serve as a clock while the others compete. The clock tells an inhibitor which threshold to use, so that the number of firing outputs falls from about $K2^{2^{b+1}}$ to about $K2^{2^b}$ for $b$ from about $\log_2\log_2 n$ down to $0$. The neurons of the clock are themselves outputs of the network. They have to win if no other input fires, and otherwise they have to be silent at the end.
+
+\paragraph{What the results leave open.} In Theorem~\ref{thm:one} the condition on $\ts$ is more restrictive than the one for simple networks by the factor $(\ln n)/2$. Theorem~\ref{thm:two} is a statement about large $n$: the lower bound $\ln n/(30\ln\ln n)$ exceeds $1$ only for $n>10^{65}$, and the constants of our network are not optimized. To our knowledge the three results have not been stated before.
+
+\section{Model}\label{sec:model}
+
+We use the model of~\cite[Section~2]{LMP19}. A network has inputs $x_1,\dots,x_n$, outputs $y_1,\dots,y_n$ and auxiliary neurons. Time is discrete. In every step each neuron fires or is silent. The potential of a non-input neuron $u$ at time $t+1$ is the sum of the weights $w(v,u)$ over all neurons $v$ that fired at time $t$, minus the bias $b(u)\ge0$. Given the configuration at time $t$, the non-input neurons fire at time $t+1$ independently, each with probability $f(\text{potential})$. Here $f(z)=1/(1+e^{-z})$. (In Section~\ref{sec:one} every nondecreasing $f$ with values in $[0,1]$ is allowed.) The outgoing weights of a neuron have one sign. Inputs and outputs are excitatory, so their outgoing weights are nonnegative. Inputs have no incoming edges and are fixed over time.
+
+With a \emph{history period} of two steps the potential of $u$ at time $t$ is the sum of $w(v,u,1)$ over the neurons $v$ that fired at time $t-1$ and of $w(v,u,2)$ over those that fired at time $t-2$, minus $b(u)$ \cite[Section~5.1.1]{LMP19}. Then the states at times $0$ and $1$ are arbitrary.
+
+For a set $X$ of firing inputs an output configuration is \emph{valid} if exactly one output fires and its input is in $X$, or if $X=\emptyset$ and no output fires. A network solves $\WTA(n,\tc,\ts,\delta)$ if for every set $X$ and every initial configuration, with probability at least $1-\delta$, there is a time $t\le\tc$ at which the output configuration is valid and from which on it is unchanged at the times $t,\dots,t+\ts$.
+
+\section{One auxiliary neuron is not enough}\label{sec:one}
+
+\begin{theorem}\label{thm:one}
+Let $n\ge3$, $\tc\ge1$, $\ts>5\tc\ln(2\tc)$ and $\delta\le1/2$. No network without history and with exactly one auxiliary neuron solves $\WTA(n,\tc,\ts,\delta)$.
+\end{theorem}
+
+Networks without auxiliary neurons are covered, since an idle one can be added. The proof does not use how the auxiliary neuron is updated. It may follow any rule that gives one bit per step and depends on the past only.
+
+Write $T=\tc$ and $S=\ts$, and suppose that a network with the auxiliary neuron $a$ solves $\WTA(n,T,S,1/2)$. Let $h$ (adverse) and $l$ (favourable) be the two states of $a$: $h=1$ and $l=0$ if the weights from $a$ to the outputs are $\le0$, and $h=0$ and $l=1$ if they are $\ge0$. For a set $X$ of firing inputs, a set $Y$ of firing outputs and a state $s$ of $a$ let $P_i(X,Y,s)$ be the probability that output $i$ fires in the next step. Since $f$ is nondecreasing and the weights from inputs and outputs are nonnegative,
+\begin{equation}\label{eq:mono}
+P_i(X,Y,s)\le P_i(X',Y',s')\quad\text{if } X\subseteq X',\ Y\subseteq Y',\text{ and } s=s' \text{ or } (s,s')=(h,l).
+\end{equation}
+Given $(X,Y,s)$ the outputs fire independently. Let $\varphi_s(X,i)$ be the probability that from the state $(\{i\},s)$ under the input $X$ the set of firing outputs in the next step is not $\{i\}$. So $1-P_i(X,\{i\},s)\le\varphi_s(X,i)$, and the probability that some output $k\ne i$ fires is at most $\varphi_s(X,i)$.
+
+\begin{lemma}\label{lem:stable}
+For every nonempty $X$ there is $i\in X$ with $\varphi_h(X,i)<\frac1{5T}$ or $\varphi_l(X,i)<\frac1{5T}$.
+\end{lemma}
+\begin{proof}
+Start with no output firing, which is not valid. If the output configuration is valid at some $t\le T$ and unchanged up to $t+S$, let $t_0\le t$ be the first time since which it has not changed. Then $1\le t_0\le T$, the configuration at time $t_0$ is some $\{i\}$ with $i\in X$, and it is unchanged at the times $t_0,\dots,t_0+S$. Suppose that $\varphi_s(X,i)\ge\frac1{5T}$ for all $i\in X$ and both $s$. Then a set $\{i\}$ with $i\in X$ that fires at a given time stays unchanged for $S$ steps with probability at most $(1-\frac1{5T})^S$, whatever the states of $a$ are. By the union bound over the $T$ values of $t_0$ the network succeeds with probability at most $Te^{-S/(5T)}<T/(2T)=1/2$, a contradiction.
+\end{proof}
+
+Fix such an $i(X)$ for every nonempty $X$. Call $X$ \emph{hard} if $\varphi_h(X,i(X))<\frac1{5T}$, and \emph{soft} otherwise. For soft $X$ we have $\varphi_l(X,i(X))<\frac1{5T}$.
+
+\begin{lemma}\label{lem:hard}
+All hard sets have the same $i(X)$.
+\end{lemma}
+\begin{proof}
+Let $X,X'$ be hard with $i=i(X)\ne i'=i(X')$. Take the input $X\cup X'$ and start with $i$ and $i'$ firing. As long as both fire, \eqref{eq:mono} shows that output $i$ fires in the next step with probability at least $P_i(X,\{i\},h)>1-\frac1{5T}$, in both states of $a$, and the same holds for $i'$. So both fire at all times $0,\dots,T$ with probability at least $1-T\cdot\frac2{5T}=\frac35$. Then no output configuration up to time $T$ is valid, and the network succeeds with probability at most $\frac25$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+By Lemma~\ref{lem:hard} and $n\ge3$ there are two different indices $j,k$ such that $i(X)\notin\{j,k\}$ for every hard $X$. So the sets $\{j\}$, $\{k\}$ and $\{j,k\}$ are soft. By symmetry let $i(\{j,k\})=j$. By \eqref{eq:mono}, for both states $s$ of $a$,
+\[
+P_k(\{k\},\emptyset,s)\le P_k(\{j,k\},\{j\},l)\le\varphi_l(\{j,k\},j)<\tfrac1{5T}.
+\]
+The set $\{k\}$ is soft and $i(\{k\})=k$. The outputs fire independently, so the probability that at least one of the outputs other than $k$ fires is nondecreasing in each of their firing probabilities. By \eqref{eq:mono} the probability of this event from $(\emptyset,s)$ under the input $\{k\}$ is at most its probability from $(\{k\},l)$, which is at most $\varphi_l(\{k\},k)<\frac1{5T}$.
+
+Now start under the input $\{k\}$ with no output firing. As long as no output fires, some output fires in the next step with probability less than $\frac2{5T}$. So with probability at least $1-T\cdot\frac2{5T}=\frac35$ no output fires up to time $T$, and the network succeeds with probability at most $\frac25$, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:two-inputs}
+For $n=2$, every $\ts\ge1$ and every $\delta\in(0,1/2]$ a network with one inhibitor solves $\WTA(2,2,\ts,\delta)$.
+\end{proposition}
+\begin{proof}
+Let $\g=\ln(3(\ts+2)/\delta)$. Output $y_1$ and the inhibitor $a$ both have the weight $2\g$ from $x_1$ and the bias $\g$. Output $y_2$ has the weight $2\g$ from $x_2$, the weight $-2\g$ from $a$ and the bias $\g$. All other weights are $0$. All potentials have absolute value at least $\g$, so a neuron fires against the sign of its potential with probability at most $e^{-\g}$ per step. If this never happens in the first $\ts+2$ steps, $y_1$ and $a$ copy $x_1$ from time $1$ on, and from time $2$ on $y_2$ fires if and only if $x_2$ fires and $x_1$ does not. So the output is valid from time $2$ on. The probability of an exception is at most $3(\ts+2)e^{-\g}=\delta$.
+\end{proof}
+
+\begin{remark}[Formal proof]\label{rem:lean}
+Theorem~\ref{thm:one} is formalized in Lean~4 with Mathlib, with the proof given above and without unproved assumptions (theorem \texttt{OneAuxiliary.Net.not\_solves}). There $f$ is any nondecreasing function with values in $[0,1]$, and the auxiliary neuron fires with any probability that depends on the input and the configuration of the last step. The other results of this paper are not formalized.
+\end{remark}
+
+\section{One inhibitor with a history period of two steps}\label{sec:hist}
+
+The network has the outputs $y_1,\dots,y_n$ and one inhibitor $a$. Let $\g>0$. All weights that are not listed are $0$:
+\begin{align*}
+&w(x_i,y_i,1)=5\g,\quad w(y_i,y_i,1)=3\g,\quad w(a,y_i,1)=w(a,y_i,2)=-2\g,\quad b(y_i)=4\g,\\
+&w(y_i,a,1)=\g,\quad w(a,a,1)=-\g,\quad b(a)=\g/2.
+\end{align*}
+The network is simple. Only the edges from $a$ to the outputs use the second step of the history (Figure~\ref{fig:hist}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=4pt]},
+  neu/.style={circle,draw,minimum size=6.5mm,inner sep=0pt},
+  exc/.style={->,semithick},inh/.style={-{Circle[length=4pt]},semithick,dashed}]
+\node[anchor=west] at (-0.75,1.65) {\textbf{a}};
+\foreach \i/\x/\l in {1/0/1,2/1.6/2,3/3.9/n}{
+  \node[neu] (x\i) at (\x,0) {$x_{\l}$};
+  \node[neu] (y\i) at (\x,-1.7) {$y_{\l}$};
+  \draw[exc] (x\i)--(y\i);
+  \draw[exc] (y\i) to[out=150,in=205,looseness=6] (y\i);}
+\node at (2.75,0) {$\cdots$}; \node at (2.75,-1.7) {$\cdots$};
+\node[neu] (a) at (1.95,-3.7) {$a$};
+\foreach \i/\b in {1/12,2/14,3/12}{
+  \draw[exc] (y\i) to[bend right=\b] (a);
+  \draw[inh] (a) to[bend right=\b] (y\i);}
+\draw[inh] (a) to[out=-20,in=-75,looseness=7] (a);
+\begin{scope}[shift={(6.6,0)}]
+\node[anchor=west] at (-1.2,1.65) {\textbf{b}};
+\foreach \r/\l in {0/$y_1$,1/$y_2$,2/$y_3$,3/$y_4$,4/$a$}{
+  \node[anchor=east] at (-0.15,-0.7*\r+0.35) {\l};
+  \draw[gray!60] (0,-0.7*\r+0.1)--(6.3,-0.7*\r+0.1);}
+\foreach \r/\ts in {0/{0,1,2,3,4,5,6,7,8},1/{0,1,2},2/{0,1,2,3},3/{0,1},4/{0,1,2,3,4,6,8}}
+  \foreach \t in \ts \draw[line width=1.6pt] (0.35+0.7*\t,-0.7*\r+0.1)--++(0,0.42);
+\draw[densely dotted] (2.8,0.75)--(2.8,-2.85);
+\node at (1.3,1.0) {several outputs fire};
+\node at (4.6,1.0) {one output fires};
+\draw[->] (0,-3.15)--(6.3,-3.15) node[right] {time};
+\end{scope}
+\end{tikzpicture}
+\caption{\textbf{a}~The network of Theorem~\ref{thm:hist}. Solid arrows are excitatory edges, dashed edges with a dot are inhibitory. \textbf{b}~A schematic run with four firing inputs. The inhibitor fires in every step while several outputs fire. When one output is left, the inhibitor soon fires in every second step only, and the outputs see exactly one of its spikes in every window of two steps.}
+\label{fig:hist}
+\end{figure}
+
+\begin{theorem}\label{thm:hist}
+Let $n\ge2$, $\ts\ge1$, $0<\delta\le1/2$, $L=\lceil\log_2 n\rceil$, $\tc\ge 2+(L+8)\lceil3\ln(2/\delta)\rceil$ and $\g\ge2\ln(2(n+1)(\tc+\ts)/\delta)$. Then the network with one inhibitor and history period $2$ solves $\WTA(n,\tc,\ts,\delta)$.
+\end{theorem}
+
+\paragraph{The chain without errors.} Let $m$ be the number of firing inputs. For $t\ge2$ let $k$ be the number of outputs that fire at time $t$, let $a,a'$ be the states of the inhibitor at the times $t$ and $t-1$, and let $\sigma=a+a'$. In units of $\g$ the potentials at time $t+1$ are
+\[
+y_i:\ 5x_i+3y_i-2\sigma-4,\qquad a:\ k-a-\tfrac12 .
+\]
+\begin{itemize}
+\item An output with silent input has potential at most $-1$.
+\item A silent output with firing input has potential $1-2\sigma$, which is $1$ for $\sigma=0$ and at most $-1$ otherwise.
+\item A firing output with firing input has potential $4-2\sigma$, which is at least $2$ for $\sigma\le1$ and $0$ for $\sigma=2$.
+\item The potential of $a$ is at least $\frac12$ if $k\ge2$, or if $k=1$ and $a=0$. Otherwise it is at most $-\frac12$.
+\end{itemize}
+Call a neuron of nonzero potential \emph{wrong} if it fires at negative or is silent at positive potential. The probability of this is at most $e^{-\g/2}$. The neurons of potential $0$ are exactly the firing outputs with firing input at $\sigma=2$, and they fire with probability exactly $\frac12$.
+
+Suppose that no neuron is wrong. From time $2$ on only outputs with firing input can fire, and $(k,a,a')$ is a Markov chain with the following steps. Here $a^+=1$ if $k\ge2$ or $(k,a)=(1,0)$, and $a^+=0$ otherwise.
+\begin{enumerate}[(R1)]
+\item If $\sigma=0$, all $m$ outputs with firing input fire, and $(k,a,a')$ becomes $(m,a^+,a)$.
+\item If $\sigma=1$, the outputs do not change, and $(k,a,a')$ becomes $(k,a^+,a)$.
+\item If $\sigma=2$, every firing output survives independently with probability $\frac12$, no other output fires, and the inhibitor states become $(a^+,a)$.
+\end{enumerate}
+If $m=0$, no output fires from time $2$ on, which is valid. Let $m\ge1$ from now on. A state with $k=1$ and $\sigma=1$ is called \emph{stable}: by (R2) the same output fires in the next step, and the inhibitor fires if and only if $a=0$, so the new sum is $(1-a)+a=1$. So the state stays stable with the same winner as long as no neuron is wrong. A state with $k\ge2$ and $a=a'=1$ is called a \emph{trial} state.
+
+\begin{lemma}\label{lem:trial}
+From every state the chain is in a stable or a trial state after at most $5$ steps.
+\end{lemma}
+\begin{proof}
+We follow $(k,a,a')$.
+\begin{itemize}
+\item $k=1$, $\sigma=1$: the state is stable.
+\item $k\ge2$, $\sigma\ge1$: if $\sigma=2$, this is a trial state. If $\sigma=1$, then $k$ does not change and $a^+=1$, so the state is $(k,1,1)$ after one step from $(k,1,0)$ and after two steps from $(k,0,1)$.
+\item $(k,0,0)$ with $k\ge1$ becomes $(m,1,0)$. For $m=1$ this is stable, and for $m\ge2$ the next state is $(m,1,1)$. These are at most $2$ steps.
+\item $(0,0,0)$ becomes $(m,0,0)$, and then at most $2$ more steps are needed.
+\item $(0,a,a')$ with $\sigma\ge1$ becomes $(0,0,a)$ and, if $a=1$, then $(0,0,0)$. These are at most $5$ steps in total.
+\item $(1,1,1)$ becomes $(1,0,1)$, which is stable, or $(0,0,1)$, which becomes $(0,0,0)$. These are at most $1+1+3=5$ steps.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:tokens}
+Start with $k\ge1$ tokens and let each remaining token survive each step independently with probability $\frac12$. Then exactly one token remains at some time, the start included, with probability $p_k\ge\frac23$.
+\end{lemma}
+\begin{proof}
+We have $p_0=0$ and $p_1=1$. For $k\ge2$ the first step in which some token is lost gives $(2^k-1)p_k=\sum_{j=1}^{k-1}\binom kj p_j$. By induction the sum is at least $k+\frac23(2^k-2-k)$, and this is at least $\frac23(2^k-1)$ if and only if $\frac k3\ge\frac23$.
+\end{proof}
+
+\begin{lemma}\label{lem:block}
+From every state the chain is in a stable state after at most $L+8$ steps with probability at least $\frac3{10}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:trial} the chain is after at most $5$ steps in a stable state or in a trial state with $2\le k\le m$. In a trial state (R3) applies, and since $a^+=1$ as long as $k\ge2$, the sum $\sigma$ stays $2$ up to and including the first time at which fewer than two outputs fire. Until then the number of firing outputs is the number of tokens in Lemma~\ref{lem:tokens}. The expected number of pairs of tokens that survive $L+2$ steps is $\binom k2 4^{-(L+2)}<\frac{n^2}{2}\cdot\frac{n^{-2}}{16}=\frac1{32}$. So with probability at least $\frac23-\frac1{32}$ exactly one output fires at some time within $L+2$ steps, and the state is then $(1,1,1)$. In the next step it survives with probability $\frac12$, and the state is $(1,0,1)$, which is stable. The probability is at least $\frac12(\frac23-\frac1{32})>\frac3{10}$, and the number of steps is at most $5+(L+2)+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hist}]
+At each of the times $2,\dots,\tc+\ts$ at most $n+1$ neurons can be wrong, each with probability at most $e^{-\g/2}$ given the past. So with probability at least $1-(n+1)(\tc+\ts)e^{-\g/2}\ge1-\delta/2$ no neuron is wrong up to time $\tc+\ts$. More exactly, start the chain (R1) to (R3) at time $2$ in the state of the network, or in any state with $k\le m$ if a neuron is wrong at time $2$, and let both use the same fair coins. Then they agree until the first wrong neuron.
+
+If $m=0$, the outputs are silent from time $2$ on. If $m\ge1$, apply Lemma~\ref{lem:block} to $r=\lceil3\ln(2/\delta)\rceil$ consecutive blocks of $L+8$ steps from time $2$ on. A stable state is kept, so the chain is not stable at time $2+r(L+8)\le\tc$ with probability at most $(\frac7{10})^r\le e^{-r/3}\le\delta/2$, since $\ln\frac{10}7>\frac13$. Once the state is stable, one output with firing input is the only firing one up to time $\tc+\ts$. The two failure probabilities add up to at most $\delta$.
+\end{proof}
+
+\section{Two inhibitors and edges between outputs}\label{sec:two}
+
+\begin{theorem}\label{thm:two}
+There is an absolute constant $C$ such that for all sufficiently large $n$, all $\ts\ge1$ and $0<\delta\le1/2$ a network without history and with two inhibitors solves $\WTA(n,\tc,\ts,\delta)$ for $\tc=\lceil C(\log\log n)^2\log(1/\delta)\rceil$. For the same network and a fixed set of $O(\log\log n)$ outputs, $\tc=\lceil C\log\log n\cdot\log(1/\delta)\rceil$ is enough for all sets of firing inputs that are empty or contain the input of an output outside this set.
+\end{theorem}
+
+\subsection{The network}
+
+\paragraph{Levels.} Let $B=\lceil\log_2\log_2 n\rceil$ and $K=8+4\lceil\ln(B+1)\rceil$. For $b=B-1,\dots,0$ with $K2^{2^b}\le n$ the level $b$ has the threshold $\theta=K2^{2^b}$ and the survival probability $q=2^{-2^b}/2$. After them come $\lceil\log_2(2K)\rceil+2$ levels with $\theta=2$ and $q=\frac12$. Number all levels $1,\dots,I$ in this order, so $I=O(\log\log n)$.
+
+\paragraph{Outputs.} There are $S=8I+9$ \emph{special} outputs (in this section $S$ is this number) in the layers $0,\dots,2I+2$: four in each of the layers $0,\dots,2I+1$ and one, called $U$, in layer $2I+2$. The other $N=n-S$ outputs are \emph{ordinary}. We take $n$ so large that $N\ge1$. Layer $1$ is the \emph{start}, layer $2i$ \emph{evaluates} and layer $2i+1$ \emph{applies} level $i$. The two inhibitors are $a$ and $s$.
+
+Let $\g\ge\ln n$, $\lambda=\ln(8S-1)$ and $\tau=7\g$, so that $f(-\lambda)=\frac1{8S}=:p$. We write $x$ for the state of the own input of an output, $k$ for the number of firing ordinary outputs, and $a,s$ for the states of the inhibitors of the same name. The potentials are as follows.
+
+\emph{Ordinary output} with own state $y$:
+\[
+11\g x+7\g y-4\g a-5\g s-10\g+\textstyle\sum e ,
+\]
+where the sum is over the firing special outputs, with $e=\g/2$ in layer $1$, $e=(\g+\ln\frac q{1-q})/4$ in layer $2i+1$ for the $q$ of level $i$, $1\le i\le I$, and $e=0$ otherwise. Since $\theta\le n$, every level has $q\ge K/(2n)\ge6/n$, so $e\ge0$.
+
+\emph{Special output} with own state $z$ and $c$ firing outputs in the layer before:
+\begin{itemize}
+\item layers $r\ge2$: $-(\lambda+\tau)+\tau x+(\lambda+\tau+\g)z+(\lambda+\tau-\g)c-(\tau+2\g)s-\tau a$;
+\item layer $1$: the same with the weight $-(4(\lambda+\tau-\g)+\tau+2\g)$ of $s$;
+\item layer $0$: $-(\lambda+\tau-3\g)+(\tau-3\g)x+(\lambda+\tau+\g)z+Ak-(nA+\lambda+\tau+2\g)s-\tau a$ with $A=\lambda+\tau-\g$.
+\end{itemize}
+
+\emph{Inhibitor $a$}, with $W=(2n+16)\g$: $\;2\g k-Ws-\g+\sum E$ over the firing special outputs, where $E=(W+2\g-2\g\theta)/4$ in layer $2i$ for the threshold of level $i$, $E=W$ for $U$, and $E=2\g$ otherwise.
+
+\emph{Inhibitor $s$}: $\;2\g k+2n\g Z+(2n-1)\g u-(2n+1)\g$, where $Z$ is the number of firing special outputs other than $U$, and $u$ is the state of $U$.
+
+All thresholds are at most $n$, so $E\ge2\g$ in every case, and all signs are as the model demands.
+
+\subsection{Rules without errors}
+
+The following rules are read off from the potentials. In the layers $2i$ and $2i+1$ the index $i$ runs from $1$ to $I$. ``On'' and ``off'' mean a potential of at least $\g$ and at most $-\g$. A neuron makes an \emph{error} if it does not follow a rule that applies. This has probability at most $e^{-\g}$.
+
+\emph{Ordinary outputs}, if at most one special output fires, or all firing special outputs lie in the layers $0$ and $1$, or all lie in one layer:
+\begin{enumerate}[(Y1),start=0]
+\item[(Y0)] $x=0$: off.
+\item[(Y1)] $x=1$, $y=0$: on if $(a,s)=(0,0)$ and no special output of a layer $2i+1$ fires; off if $a=1$ or $s=1$.
+\item[(Y2)] $x=y=1$: on if $a=0$ or $s=0$.
+\item[(Y3)] $x=y=1$, $a=s=1$: on if layer $1$ fires completely; with probability exactly $q$ if all outputs of layer $2i+1$ and no other special ones fire; off if no special output of layer $1$ or of a layer $2i+1$ fires.
+\end{enumerate}
+Indeed, let $e'\le2\g$ be the sum of the $e$. The potential is at most $-10\g+7\g+2\g$ for $x=0$. It is $\g-4\g a-5\g s+e'$ in (Y1) and $8\g-4\g a-5\g s+e'$ in (Y2) and (Y3), which is $-\g+e'$ for $a=s=1$. In (Y3) $e'$ is $2\g$, or $\g+\ln\frac q{1-q}$, or $0$.
+
+\emph{Special outputs} ((S1) and (S3) hold for every configuration):
+\begin{enumerate}
+\item[(S1)] $s=1$: the layers $0$ and $1$ are off, and an output of a layer $r\ge2$ is off if no output of the layer before fires.
+\item[(S2)] A complete layer $r-1\ge1$ switches the complete layer $r$ on, for all values of $x,a,s$. A complete layer $0$ switches layer $1$ on if $s=0$.
+\item[(S3)] $s=1$: an output of a layer $r\ge2$ that is silent is off if exactly one output of the layer before fires.
+\item[(S4)] $(a,s)=(1,0)$, $k=0$, exactly one special output fires: it is on if its $x$ is $1$ and off if its $x$ is $0$. All other special outputs are off.
+\item[(S5)] $(a,s)=(0,0)$: a silent output with $x=0$ of a layer $r\ge1$ is off if at most one output of the layer before fires. A silent output with $x=1$ and no firing output in the layer before (and $k=0$ for layer $0$) fires with probability exactly $p$. With $x=0$ and $k=0$ a silent output of layer $0$ is off. A firing output with $x=1$ is on.
+\item[(S6)] $s=0$: layer $0$ is on if $k\ge2$, or if $k=1$ and $a=0$. If $k\le1$ and $a=1$, a silent output of layer $0$ is off. If $(a,s)=(1,0)$, a silent output of a layer $r\ge1$ with at most one firing output in the layer before is off.
+\end{enumerate}
+
+\emph{Inhibitors}:
+\begin{enumerate}
+\item[(A0)] $s=0$: $a$ is on if $k\ge1$ or some special output fires, and off otherwise.
+\item[(A1)] $s=1$: $a$ is on if layer $2i$ is the only firing layer and complete and $k\ge\theta_i$, or if $U$ fires and $k\ge1$. It is off if layer $2i$ is the only firing layer and complete and $k<\theta_i$, if only special outputs of the layers $0$ and $1$ fire, if only layer $2i+1$ fires, if no special output fires, or if exactly one special output fires and $k=0$.
+\item[(I0)] $s$ is off if no special output fires, or if exactly one fires and $k=0$.
+\item[(I1)] $s$ is on if two special outputs fire, or if one other than $U$ fires and $k\ge1$, or if $U$ fires and $k\ge2$.
+\item[(I2)] If $U$ is the only firing special output and $k=1$, then $s$ fires with probability exactly $\frac12$.
+\end{enumerate}
+The checks are direct. For example, the smallest potential in (S2) for $r\ge2$ has $x=0$ and $a=s=1$ and is $4(\lambda+\tau-\g)-(\lambda+\tau)-(\tau+2\g)-\tau=3\lambda+\tau-6\g\ge\g$. The largest one in (S1) for $r\ge2$ has $x=z=1$ and is $\g+\tau-(\tau+2\g)=-\g$. In (S4) and (S6) with $x=1$, $z=0$ and one firing output in the layer before it is $-\lambda+(\lambda+\tau-\g)-\tau=-\g$. In (S6) a silent output of layer $0$ has potential $\lambda+\g$ for $(k,a,x)=(2,1,0)$, $2\g$ for $(1,0,0)$ and $-\g$ for $(1,1,1)$. In (A1) with complete layers $0$ and $1$ and $k\le n$ the potential is at most $2n\g+16\g-\g-W=-\g$.
+
+\subsection{Behaviour without errors}
+
+Let $M$ be the number of ordinary outputs with firing input. The rules (Y1) to (Y3) are used only for states in which their condition on the special outputs holds. Call a state \emph{fresh} if $a=s=0$, no special output fires, and only outputs with firing input fire. Call it \emph{stable} if $(a,s)=(1,0)$ and exactly one output fires, and it has a firing input. If no input fires, a state in which no output fires and $s=0$ is called stable too.
+
+\begin{lemma}\label{lem:keep}
+A stable state is followed by a stable state with the same firing outputs.
+\end{lemma}
+\begin{proof}
+If one ordinary output fires, it stays on by (Y2), the other ordinary ones are off by (Y0) and (Y1), the special ones by (S6), and $a$ is on by (A0) and $s$ off by (I0). If one special output fires, use (S4), (Y0), (Y1), (A0) and (I0). If no input fires, all outputs stay silent by (Y0), (S5) and (S6), and $s$ by (I0).
+\end{proof}
+
+\begin{lemma}[Recovery]\label{lem:recovery}
+From every state, with probability at least $\frac12$ there is a fresh or a stable state within $2I+12$ steps.
+\end{lemma}
+\begin{proof}
+\emph{(i) Leaving $s=1$.} While $s=1$, by (S1) the lowest layer with a firing output increases in every step. So after at most $2I+3$ such steps no special output fires, and $s$ is off in the next step by (I0). Hence, if $s=1$ at some time, there is a first later time $t$ with $s=0$, at most $2I+5$ steps later, and $s=1$ at time $t-1$. By (I1), at time $t-1$ at most one special output fired, and either $k=0$, or no special output fired, or the only one was $U$ and $k=1$. By (S1) and (S3) no special output fires at time $t$, since one that fired at time $t-1$ has no firing output in the layer before. By (A1) $a$ is off at time $t$, unless $U$ fired and $k=1$ at time $t-1$. If $a$ is off, the state is fresh. Otherwise consider the ordinary output that fired at time $t-1$. If $a=0$ at time $t-1$ and its input fires, it stays on by (Y2), and the state at time $t$ is stable. If its input is silent, it is switched off by (Y0), and if its input fires and $a=1$ at time $t-1$, by (Y3). In both cases no output fires at time $t$ and $(a,s)=(1,0)$. By (S6), (Y1), (A0) and (I0) the state at time $t+1$ is fresh.
+
+\emph{(ii) $s=0$ at the start.} If $s=1$ at time $1$, then (i) applies from there. Let $s=0$ at the times $0$ and $1$. By (I1) at most one special output fires at time $0$. By (Y0) only ordinary outputs with firing input fire at time $1$. Suppose that no output fires at time $0$. If $a=0$ at time $0$, this state is fresh. If $a=1$ at time $0$, no output is switched on by (Y1) and (S6), $a$ is off at time $1$ by (A0), and the state at time $1$ is fresh. If some output fires at time $0$, then $(a,s)=(1,0)$ at time $1$ by (A0). If at time $1$ two special outputs fire, or one other than $U$ and $k\ge1$, or $U$ and $k\ge2$, then $s=1$ at time $2$ by (I1). The remaining cases at time $1$ are:
+\begin{itemize}
+\item $k=0$ and no special output: at time $2$ no output fires and $(a,s)=(0,0)$, a fresh state.
+\item $k=0$ and one special output: the state is stable if its input fires. Otherwise by (S4) no output fires at time $2$, $(a,s)=(1,0)$, and the state at time $3$ is fresh.
+\item $k=1$ and no special output: the state is stable.
+\item $k\ge2$ and no special output: by (S6) layer $0$ fires at time $2$, so $s=1$ at time $3$.
+\item $k=1$ and $U$: by (I2) $s=1$ at time $2$ with probability $\frac12$.
+\end{itemize}
+So with probability at least $\frac12$ there is a fresh or stable state up to time $3$, or $s=1$ at some time up to $3$. In the second case (i) gives a fresh or stable state after at most $2I+6$ more steps.
+\end{proof}
+
+\begin{lemma}[Thinning]\label{lem:thin}
+Let $1\le k\le n$ and apply the levels $1,\dots,I$ in turn: at level $i$, if $k\ge\theta_i$, replace $k$ by a binomial variable with parameters $k$ and $q_i$. Then $k=1$ at the end with probability at least $\frac12$.
+\end{lemma}
+\begin{proof}
+For $k=1$ nothing happens, since $\theta_i\ge2$. Let $k\ge2$. Before level $b$ we have $k<K2^{2^{b+1}}$. This is true for the first level, since either $K2^{2^{b+1}}>n$, or $b=B-1$ and $2^{2^B}\ge n$. If $k<\theta=K2^{2^b}$, then $k$ does not change. Otherwise the new value $k'$ has a mean $\mu=kq$ with $K/2\le\mu<\theta/2$. By Chebyshev's inequality $P(k'\ge\theta)\le\mu/(\theta-\mu)^2\le2/\theta$, and the sum over all levels $b$ is at most $\frac2K(\frac12+\frac14+\frac1{16}+\frac1{256}+\cdots)<1.64/12<0.14$. If $k'<\theta$, the next level starts with the bound that it needs. Since $q\le\frac14$,
+\[
+P(k'\le1)=(1-q)^k+kq(1-q)^{k-1}\le e^{-\mu}\bigl(1+\tfrac43\mu\bigr),
+\]
+which is decreasing in $\mu$ for $\mu\ge1$, so it is at most $e^{-K/2}(1+\frac23K)$. With $8+4\ln(B+1)\le K\le12+4\ln(B+1)$ the sum over the at most $B$ levels is at most $e^{-4}B(B+1)^{-2}(9+\frac83\ln(B+1))<0.06$. So with probability at least $0.8$ we have $2\le k<2K$ before the levels with $\theta=2$.
+
+There each firing output survives with probability $\frac12$ in every level as long as $k\ge2$, and $k=1$ is kept. By Lemma~\ref{lem:tokens} the value $1$ occurs in an unbounded sequence of such steps with probability at least $\frac23$. The expected number of pairs that survive $r=\lceil\log_2(2K)\rceil+2$ steps is less than $\frac12(2K)^24^{-r}\le\frac1{32}$. So $k=1$ after $r$ levels with probability at least $\frac23-\frac1{32}>0.63$, and $0.8\cdot0.63>\frac12$.
+\end{proof}
+
+\begin{lemma}[One pass]\label{lem:pass}
+Let $M\ge1$. From a fresh state, with probability at least $\frac16$ there is a stable state after at most $2I+5$ steps.
+\end{lemma}
+\begin{proof}
+If $k=0$ in the fresh state, then in the next step all $M$ ordinary outputs with firing input fire by (Y1), $(a,s)=(0,0)$, and by (S5) no special output fires with probability at least $(1-p)^S\ge\frac78$. So after one step the state is fresh with $k=M$. Now start at time $0$ in a fresh state with $k\ge1$.
+\begin{itemize}
+\item Time $1$: all $M$ ordinary outputs with firing input fire by (Y1) and (Y2), layer $0$ is complete by (S6), $(a,s)=(1,0)$, and with probability at least $\frac78$ no other special output fires.
+\item Time $2$: the ordinary outputs are unchanged by (Y2). Layer $1$ is complete by (S2), some outputs of layer $0$ may still fire, the layers from $2$ on are silent by (S6), and $a=s=1$ by (A0) and (I1).
+\item Time $3$: the ordinary outputs are unchanged by (Y3). The layers $0$ and $1$ are silent by (S1), layer $2$ is the only firing layer and complete by (S1) and (S2), $a=0$ by (A1), and $s=1$.
+\item For $i=1,\dots,I$, at time $2i+1$ layer $2i$ is the only firing layer and complete, and $(a,s)=(0,1)$. At time $2i+2$ the ordinary outputs are unchanged, layer $2i+1$ is the only firing layer and complete, $s=1$, and $a=1$ if and only if $k\ge\theta_i$. At time $2i+3$, by (Y2) and (Y3), the ordinary outputs are unchanged if $a$ was $0$, and each firing one has survived independently with probability $q_i$ if $a$ was $1$. The next layer is the only firing one and complete, and $(a,s)=(0,1)$ by (A1) and (I1).
+\item At time $2I+3$ the only firing special output is $U$, and $k$ is the result of Lemma~\ref{lem:thin} for the start value $M$. So $k=1$ with probability at least $\frac12$. In this case at time $2I+4$ the firing ordinary output is unchanged, $U$ is silent by (S1), $a=1$ by (A1), and $s=0$ with probability $\frac12$ by (I2). Then the state is stable.
+\end{itemize}
+The probability is at least $(\frac78)^2\cdot\frac12\cdot\frac12>\frac16$.
+\end{proof}
+
+\begin{lemma}[Only special outputs]\label{lem:special}
+Let $M=0$ and let the input of some special output fire. From a fresh state the expected time until a stable state is $O(I^2)$.
+\end{lemma}
+\begin{proof}
+Here $k=0$ in every fresh state. Let $r^*$ be an output with firing input in the highest layer that has one. In a step from a fresh state, $r^*$ is the only output that fires next with probability $p(1-p)^{S'-1}\ge\frac78p$, where $S'\le S$ is the number of special outputs with firing input. Then $(a,s)=(0,0)$. In the next step $r^*$ stays on, the outputs of the layer after it are off by (S5), since their inputs are silent, and each other output with firing input fires with probability $p$, since no output in the layer before it fires. So with probability at least $\frac78$ only $r^*$ fires, and $(a,s)=(1,0)$ by (A0) and (I0): a stable state. With probability at least $\frac78$ no output starts, and the state is fresh again after one step. In all other cases, which have probability at most $\frac18$, Lemma~\ref{lem:recovery} gives a fresh or stable state after an expected number of at most $2(2I+12)+2$ further steps. So each visit to a fresh state costs $O(I)$ expected steps and leads to a stable state with probability at least $(\frac78)^2p\ge\frac3{32S}$, and $S=8I+9$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $\g=\ln(2(n+2)(\tc+\ts)/\delta)$. In each of the at most $\tc+\ts$ steps each of the $n+2$ neurons makes an error with probability at most $e^{-\g}$. So with probability at least $1-\delta/2$ there is no error up to time $\tc+\ts$. More exactly, couple the network with a process that follows the rules and uses the same random choices where the rules leave them open, until the first error.
+
+If $M\ge1$, then by Lemmas~\ref{lem:recovery} and~\ref{lem:pass} from every state there is a stable state within $4I+17$ steps with probability at least $\frac1{12}$. So $O(I\log(1/\delta))$ steps are enough with probability at least $1-\delta/2$. If no input fires, a fresh state is stable, and Lemma~\ref{lem:recovery} is enough. If only inputs of special outputs fire, Lemmas~\ref{lem:recovery} and~\ref{lem:special} and Markov's inequality give a stable state within $O(I^2)$ steps with probability at least $\frac14$ from every state, so $O(I^2\log(1/\delta))$ steps are enough with probability at least $1-\delta/2$. By Lemma~\ref{lem:keep} a stable state keeps its outputs as long as no error occurs. Since $I\le B+\lceil\log_2(2K)\rceil+2=O(\log\log n)$, the bounds follow. The fixed set in the statement is the set of special outputs.
+\end{proof}
+
+The network differs from the symmetric networks of~\cite[Thm.~4.14]{LMP19} in the edges between different outputs, in the edge from $s$ to $a$, and in the different weights of the outputs.
+
+\section{Simulations}\label{sec:sim}
+
+The scripts are in the repository~\cite{REPO}.
+
+\paragraph{One auxiliary neuron.} For small networks the success probability is computed exactly by dynamic programming over all configurations. This confirms the network of Proposition~\ref{prop:two-inputs}. For $n=3$ and $\tc\in\{2,3,4\}$ a local search over the weights and biases of about $58{,}000$ networks, with the smallest $\ts$ of Theorem~\ref{thm:one}, finds no success probability above $0.0096$ for the worst input and initial configuration. The theorem gives less than $\frac12$. The search covers only a small part of the weights.
+
+\paragraph{One inhibitor with history.} The network of Theorem~\ref{thm:hist} was run with $\g=60$ from random initial states for $n=4,\dots,4096$ and $0$, $1$, $2$, $n/2$ and $n$ firing inputs, $300$ runs each. All $8{,}700$ runs reached a valid output that stayed unchanged for the $200$ steps that were checked. For $n=4096$ with all inputs firing the mean time was $41.6$ steps and the largest $269$.
+
+\paragraph{Two inhibitors with edges between outputs.} The network of Theorem~\ref{thm:two} was run with $\g=60$ from random initial states. A run ended when the outputs had been valid and unchanged for $300$ steps. All $1{,}760$ runs ended, $40$ for each entry of the full table in the repository. Table~\ref{tab:sim} shows a part of it. If an ordinary output has a firing input, or if no input fires, the mean time changes little from $n=256$ to $n=65{,}536$. If only special outputs have firing inputs, the times contain the waiting time for a random start with probability $1/(8S)$ per step.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Firing inputs & $n=256$ & $n=1{,}024$ & $n=8{,}192$ & $n=65{,}536$\\
+ & ($S=89$) & ($S=89$) & ($S=97$) & ($S=97$)\\
+\midrule
+none & 15, 24 & 12, 24 & 15, 26 & 16, 26\\
+1 ordinary & 65, 158 & 62, 204 & 63, 136 & 72, 220\\
+half of all & 86, 277 & 71, 231 & 86, 365 & 87, 250\\
+all & 91, 329 & 102, 226 & 106, 255 & 88, 275\\
+1 special & 792, 6165 & 747, 2644 & 755, 3261 & 1047, 3923\\
+all special & 1911, 8545 & 2437, 12079 & 2742, 10334 & 2537, 10731\\
+\bottomrule
+\end{tabular}
+\caption{Mean and largest number of steps until the stable output for the network of Theorem~\ref{thm:two}, over $40$ runs per entry.}
+\label{tab:sim}
+\end{table}
+
+\section{Scope and open questions}
+
+Without history and with the sigmoid $f$, two is the smallest number of auxiliary neurons that allows every stability time at $\tc=O(\log n\log(1/\delta))$, for every $n\ge3$: one is excluded by Theorem~\ref{thm:one}, and two are enough by~\cite[Thm.~3.2]{LMP19}. The proof of Theorem~\ref{thm:one} uses the sign conditions of the model, in particular that the edges between outputs are excitatory.
+
+Three questions remain. Does Theorem~\ref{thm:one} hold for $\ts>c\,\tc\ln(2\tc)/\ln n$ with a constant $c$, as for simple networks? What is the smallest convergence time with two auxiliary neurons and any wiring? Is there a network with two auxiliary neurons that is faster than $O(\log n)$ if all outputs have the same weights and are connected to each other in the same way?
+
+\section*{Use of AI}
+
+The results, the proofs and the text of this paper are products of an autoresearch workflow (LAIF) in which AI models, mostly from OpenAI, Anthropic and Google, searched for, derived, checked and wrote them. The author chose the problems and the checking rules, reviewed the claims, and is responsible for the content.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+\bibitem{LMP19} N.~Lynch, C.~Musco, M.~Parter. Winner-take-all computation in spiking neural networks. arXiv:1904.12591, 2019.
+\bibitem{LMP17} N.~Lynch, C.~Musco, M.~Parter. Computational tradeoffs in biological neural networks: Self-stabilizing winner-take-all networks. ITCS 2017, LIPIcs 67, article 15. \href{https://doi.org/10.4230/LIPIcs.ITCS.2017.15}{doi:10.4230/LIPIcs.ITCS.2017.15}.
+\bibitem{KKS22} M.~Kunev, P.~Kuznetsov, D.~Sheynikhovich. Agreement in spiking neural networks. \emph{Journal of Computational Biology}, 2022. \href{https://doi.org/10.1089/cmb.2021.0365}{doi:10.1089/cmb.2021.0365}.
+\bibitem{REPO} S.~Senge. LAIF: proofs, Lean files and scripts. \url{https://github.com/ssenge/LAIF}, folder \texttt{laif/spiking-winner-take-all}.
+\end{thebibliography}
+
+\end{document}
