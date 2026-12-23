@@ -4,6 +4,7 @@ Setting. x_i' = x_i(r_i-x_i+K(Gx)_i), G an S x S Gaussian elliptic matrix, γ �
 A *Nash point* of M is y ∈ Δ with (My)_i ≤ λ for all i, λ := y·My. Then (My)_i = λ on J = supp y. λ is its value. A Nash point exists for every M (Nash 1951, symmetric games).
 
 **Theorem 1.** Let γ ∈ (-1,1], K > √2/(1+γ). There is μ = μ(γ,K) > 0 such that e.l. every Nash point of M has value λ ≥ μ/S.
+For γ < 1 a second proof of Theorem 1, without the computer-assisted inequality below, is in [no-equilibrium-rates.md](no-equilibrium-rates.md), Section 5; that document also treats unequal rates.
 At least one Nash point exists. So Theorem 1 gives directions y ≥ 0 in which the community grows.
 
 **Theorem 2 (explosion, all species present).** Let γ ∈ (-1,1), K > √2/(1+γ). E.l. the following holds for all r ∈ ℝ^S at once: there are starts x(0) with x_i(0) > 0 for ALL i whose solutions cease to exist in finite time. They contain an injectively immersed manifold of dimension ≥ S-|J|+1, J the support of a Nash point, and along them x(t)(T*-t) → y/λ as t → T*.
