@@ -1,0 +1,8 @@
+e=0.01 width 5, 20000 steps: at the minimum 1, exact fit 0, other 199 of 200; median loss 3.362e-06, median loss / E f*^2 1.5e-07
+e=0.01 width 5, 100000 steps: at the minimum 1, exact fit 2, other 197 of 200; median loss 3.362e-06, median loss / E f*^2 1.5e-07
+e=0.01 width 8, 20000 steps: at the minimum 0, exact fit 18, other 182 of 200; median loss 3.307e-06, median loss / E f*^2 1.4e-07
+e=0.01 width 8, 100000 steps: at the minimum 0, exact fit 52, other 148 of 200; median loss 3.293e-06, median loss / E f*^2 1.4e-07
+e=0.015 width 5, 20000 steps: at the minimum 0, exact fit 0, other 200 of 200; median loss 7.537e-06, median loss / E f*^2 3.3e-07
+e=0.015 width 5, 100000 steps: at the minimum 0, exact fit 13, other 187 of 200; median loss 7.537e-06, median loss / E f*^2 3.3e-07
+e=0.015 width 8, 20000 steps: at the minimum 0, exact fit 33, other 167 of 200; median loss 7.334e-06, median loss / E f*^2 3.2e-07
+e=0.015 width 8, 100000 steps: at the minimum 0, exact fit 97, other 103 of 200; median loss 7.015e-06, median loss / E f*^2 3.0e-07

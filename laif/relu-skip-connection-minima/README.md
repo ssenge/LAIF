@@ -1,0 +1,67 @@
+# With a learned linear skip connection, local minima with positive loss remain possible in dimension three
+
+Written 23 Dec 2026.
+
+A two-layer ReLU student with a learned linear term b·x is trained on a ReLU teacher. For teacher neurons in a plane, every local minimum of the population loss with non-negative output weights is an exact fit once the student is as wide as the teacher [1]. This statement does not extend to dimension three: there is a teacher with five neurons in R³ for which a local minimum with positive loss exists at every student width m ≥ 5 (Theorem 1). In training with random starts the learned skip still helps a lot, and more than one additional neuron with the same number of parameters (see Experiment).
+
+## Setting
+
+The teacher is f*(x) = Σ_{j≤k} σ(v_j·x) with σ = ReLU, the student is f(x) = b·x + Σ_{i≤m} σ(w_i·x) with free b ∈ R^d and w_i ∈ R^d, and the loss is ½ E (f − f*)² for standard Gaussian x. A positive output weight can be absorbed into the length of its row, so the results hold for non-negative output weights and unit directions as in [1]. A linear term in the teacher changes nothing. The statements also hold for every rotation-invariant input with finite nonzero second moment.
+
+For the best b the loss is ⅛ E (Σ_i |w_i·x| − Σ_j |v_j·x|)², so the question is one about sums of absolute values ([1], and PROOF.md).
+
+## Theorem 1
+
+Let the teacher have the five rows (0, 0, 1), (1, −1, 1), (−1, 2, 3), (2, 1, 0), (−2e, e, 0).
+
+- **e = 1/100:** for every width m ≥ 5 the loss has a local minimum with positive loss, about 3.37·10⁻⁶. It comes from a strict local minimum with four rows by dividing the first row into m − 3 parallel rows of any positive lengths with the same sum.
+- **e = 3/200:** at width m = 5 the loss has a strict local minimum with positive loss, about 7.55·10⁻⁶, where no two student rows are parallel.
+- Both statements hold in every dimension d ≥ 3, with the teacher rows extended by zeros. For d ≥ 5 there is also such a teacher with linearly independent rows, which differs from the one above by two entries 10⁻¹⁰⁰.
+
+The proof is in [PROOF.md](PROOF.md). It uses finitely many rational inequalities, which [`sim/certify.py`](sim/certify.py) checks in integer arithmetic with outward rounding in a few seconds.
+
+## Theorem 2
+
+Let the teacher rows be orthonormal, k ≤ d and m ≥ k. A local minimum is an exact fit if one of these conditions holds:
+
+- After changing signs of student rows and of the coordinate axes given by the teacher, all student coordinates along these axes are non-negative.
+- For unit vectors u_1, ..., u_n along the distinct lines of the nonzero student rows, the Gram matrix differs from the identity by at most 10⁻⁵ in operator norm. Several student rows may lie on one line.
+
+The proof is in PROOF.md.
+
+## Experiment
+
+Teachers with k unit rows in R^k, orthonormal or drawn uniformly at random (a new teacher for every start), are learned with Adam and the exact population gradient: 10000 steps, step size 0.01 with linear decay over the second half, output weights 1, student rows drawn from N(0, I/k), b = 0 at the start. A run counts as solved if the final loss is below 10⁻⁶ times the variance of the teacher output. The skip has k parameters, as many as one additional neuron. Number of solved runs out of 50:
+
+| Teacher | k | no skip, m = k | no skip, k + 1 | no skip, k + 2 | learned skip, k | learned skip, k + 1 | fitted skip, k | fitted skip, k + 1 | frozen skip, k | frozen skip, k + 1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| orthonormal | 8 | 44 | 50 | 50 | 50 | 50 | 0 | 0 | 12 | 13 |
+| orthonormal | 16 | 11 | 42 | 50 | 50 | 50 | 0 | 0 | 1 | 3 |
+| orthonormal | 32 | 0 | 8 | 50 | 50 | 50 | 0 | 0 | 0 | 0 |
+| random | 8 | 38 | 44 | 46 | 49 | 50 | 0 | 0 | 2 | 3 |
+| random | 16 | 8 | 34 | 36 | 49 | 50 | 0 | 0 | 0 | 0 |
+| random | 32 | 1 | 12 | 19 | 50 | 50 | 0 | 0 | 0 | 0 |
+
+- Learned skip at width k against no skip at width k + 1, with the same number of parameters: for k = 16 and 32 and both kinds of teachers the 95 % Wilson intervals of the success rates are disjoint, in favour of the skip. For k = 8 they overlap.
+- For orthonormal teachers two additional neurons also solve all runs. For random teachers with k = 32 they solve 19 of 50.
+- "Fitted skip" is the least-squares linear fit of the teacher, held fixed. With it a zero loss would need student rows that sum to zero, which these widths do not allow in general. "Frozen skip" is learned during the first 1000 steps and then held fixed.
+
+The minima of Theorem 1 are shallow, and training rarely ends in them. For the two teachers of the theorem, 200 random starts and 100000 steps at width 5, one run ends at the minimum for e = 1/100 and none at the strict minimum for e = 3/200. Two and 13 runs reach an exact fit. The others are still at a small positive loss, about 1.5·10⁻⁷ and 3.3·10⁻⁷ times E f*² in the median, where the landscape is very flat. These end points are not claimed to be local minima. The numbers for width 8 are in [`sim/trap_training.txt`](sim/trap_training.txt).
+
+## Files
+
+- [PROOF.md](PROOF.md): proofs of both theorems.
+- [`sim/certify.py`](sim/certify.py), `center.txt`, `split_center.txt`: the certificate for Theorem 1. Run `python3 certify.py`, standard library only.
+- [`sim/skip_experiment.py`](sim/skip_experiment.py), `skip_experiment.json`: the experiment with fixed seeds and all final losses.
+- [`sim/trap_training.py`](sim/trap_training.py), `trap_training.txt`: end points of training for the teachers of Theorem 1.
+
+## Scope
+
+- Theorem 1 gives teachers with five neurons. It makes no statement about typical teachers or about fewer than five neurons.
+- For orthonormal teachers only the two conditions of Theorem 2 are covered.
+- The experiment uses the population gradient, output weights 1 and k ≤ 32.
+- The proofs are written out in full and are not formalized in Lean.
+
+## References
+
+1. J. P. Zimmermann, A. Balakin, M. Grillo, G. Loho. Removing spurious minima for planar features by skip connections. arXiv:2610.01728.
