@@ -108,7 +108,7 @@ Along a subsequence the joint laws of (p,ζ,ζ',μ,(p_k)_k) converge weakly and 
 
 ## 6. Numbers (floating point only, not certified)
 
-For given K take ℓ(r) = α*(K,0)-βr, β the smallest slope with ℓ ≤ α*(K,·) on a grid of r ∈ [0,17], and use condition (c) with [P, (a)] only; the gain in the pointwise inequality is not used. The largest feasible K, with ρ ∈ {0, 0.05, 0.15, 0.4}, was at ρ = 0 in each case (`sim/growth_threshold.py`).
+For given K take ℓ(r) = α*(K,0)-βr, β the smallest slope with ℓ ≤ α*(K,·) on a grid of r ∈ [0,17], and use condition (c) with [P, (a)] only; the gain in the pointwise inequality is not used. The largest feasible K, with ρ ∈ {0, 0.05, 0.15, 0.4}, was at ρ = 0 in each case (`sim/growth_lower_threshold.py`).
 | γ | 0.25 | 0.3 | 0.4 | 0.5 | 0.6 | 0.8 | 0.9 | 0.95 |
 |---|---|---|---|---|---|---|---|---|
 | K_c | 1.131 | 1.088 | 1.010 | 0.943 | 0.884 | 0.786 | 0.744 | 0.725 |
