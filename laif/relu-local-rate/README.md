@@ -26,9 +26,10 @@ The student is f(x) = Σ_{i≤m} ‖z_i‖ |z_i·x| and the teacher is Σ_{a≤k
 - **Theorem 3 (optimality).** Let d ≥ 2 and m ≥ k + 1. For every such teacher no exponent below 3/4 is possible, and for each method there are starts arbitrarily close to an exact fit from which the loss stays between two positive multiples of 1/(1 + t)² for all times. In these starts k student rows fit the teacher exactly and one additional row is small.
 - **Theorem 4 (ReLU with a learned linear term).** For the student b·x + Σ_i ‖z_i‖ σ(z_i·x) and the teacher b*·x + Σ_a σ(v_a·x), with σ = ReLU and b trained together with the rows, the conclusions of Theorems 1 to 3 hold for the joint gradient.
 - **Theorem 5 (absolute threshold).** Let the teacher rows v_a be orthonormal, 1 ≤ k ≤ d. There are absolute constants c, c′ > 0 such that at every parameter with L ≤ c the gradient satisfies ‖∇L‖ ≥ c′ k^(−1/4) L^(3/4) for absolute values, and ‖∇L‖ ≥ c′ k^(−3/4) L^(3/4) for ReLU students with a learned linear term. From every start with L ≤ c, gradient flow converges to an exact fit with loss of order at most 1/t². The constants do not depend on k, d or m, and nothing else is assumed about the start.
+- **Theorem 6 (mass near every teacher line).** Take the ReLU model with a learned linear term and orthonormal teacher rows v_a, 1 ≤ k ≤ d. There are absolute constants η, c₁ > 0 such that the following holds for every student width. Suppose that for every a the rows z_i with |cos(z_i, v_a)| ≥ (1 + η²)^(−1/2) have total squared length Σ ‖z_i‖² at least 1 − η, and that ‖∇L‖ ≤ c₁/k. Then L is below the threshold of Theorem 5, and gradient flow converges to an exact fit. In particular, every critical point with this much mass near each teacher line is an exact fit. No upper bound on the mass is assumed, and the mass near a line can be divided between its two directions in any way.
 - **Exact width.** For m = k the optimal exponent is 1/2 and the loss decays exponentially. For d ≥ 2 one additional neuron therefore changes the guaranteed local rate from exponential to 1/t².
 
-The proofs of Theorems 1 to 4 are in [PROOF.md](PROOF.md), the proof of Theorem 5 is in [PROOF_THRESHOLD.md](PROOF_THRESHOLD.md).
+The proofs of Theorems 1 to 4 are in [PROOF.md](PROOF.md), the proof of Theorem 5 is in [PROOF_THRESHOLD.md](PROOF_THRESHOLD.md), and the proof of Theorem 6 is in [PROOF_MASS.md](PROOF_MASS.md).
 
 **The linear term matters for Theorem 5.** For ReLU students and teachers without a linear term, with orthonormal teacher units and k = m = d, there are local minima whose loss is (1/2 − 2/π²)/k + O(k^(−3/2)) [3]. In that model no absolute threshold is possible. In these minima one student row points to the opposite side of its teacher unit. Absolute values do not distinguish the two sides, and in the ReLU model of Theorem 4 the linear term absorbs the difference.
 
@@ -51,7 +52,7 @@ The proofs of Theorems 1 to 4 are in [PROOF.md](PROOF.md), the proof of Theorem 
 ## Scope
 
 - The results are local. They say nothing about reaching the small-loss region. The explicit constants are far from optimal, and the constants of Theorem 3 and of the case m = k are not made explicit. The thresholds of Theorem 1 and of [1] are polynomial in the teacher data. No claim is made about which of the two is larger.
-- Theorem 5 is for orthonormal teacher units of equal weight and for gradient flow. Its constant is not explicit.
+- Theorems 5 and 6 are for orthonormal teacher units of equal weight and for gradient flow. Their constants are not explicit. Theorem 6 does not say when training reaches such a state.
 - The slow starts of Theorem 3 are shown to exist. Their share among all starts near a fit is not determined.
 - For a single ReLU neuron without a linear term, with the rows themselves as trainable variables, randomly initialized training has rate t^(−3) [2]. The parametrization there differs from the one used here and in [1].
 - Inputs are Gaussian, the gradient is the population gradient, and output weights are positive.
