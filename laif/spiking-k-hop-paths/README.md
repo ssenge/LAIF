@@ -9,9 +9,11 @@ Let the graph have n vertices and m edges, and let L be the length that is asked
 | | Previous best bound [1, 2] | Here |
 |---|---|---|
 | Total time | O((m + L) log k) | O(n + m + L) |
-| Neurons | O(m log k) [1] | n + m + 2 |
-| Time steps after the set-up | O(L log k) [1] | 8L |
+| Neurons | O(m log k) [3] | n + m + 2 |
+| Time steps after the set-up | O(L log k) [3] | 8L |
 | Total time without the bound k on the edges | O(m + L) [1, 2] | |
+
+The earlier numbers of neurons and time steps are taken from the slides [3] of the talk on [1].
 
 So up to a constant factor the bound on the number of edges costs no time, compared with the bound for ordinary shortest paths in [1, 2]. For edge lengths up to U a second network of [1, 2] takes time O(m log(nU)), which is faster if L is larger than about m log(nU). A conventional algorithm for this problem takes O(km) steps [2]. To our knowledge the bound is new.
 
@@ -84,3 +86,5 @@ Run: `python sim/khop.py`
 [1] J. B. Aimone, Y. Ho, O. Parekh, C. A. Phillips, A. Pinar, W. Severa. Provable advantages for graph algorithms in spiking neural networks. SPAA 2021. doi:10.1145/3409964.3461813
 
 [2] O. Parekh, Y. Wang, Y. Ho, C. A. Phillips, A. Pinar, J. B. Aimone, W. Severa. Neuromorphic graph algorithms. Report SAND2021-14142, 2021. doi:10.2172/1829422
+
+[3] Provable advantages for graph algorithms in spiking neural networks. Slides of the talk on [1], 2021. doi:10.2172/1890920
