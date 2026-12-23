@@ -42,6 +42,15 @@ Let the teacher rows be orthonormal, k ≤ d and m ≥ k.
 
 The proof of the second part is in [PROOF_MATCHED.md](PROOF_MATCHED.md), with finite inequalities checked in rational arithmetic by [`sim/certify_matched.py`](sim/certify_matched.py). The first part is proved in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md), which also has separate proofs of the second part for k = 3 and for symmetric configurations with 3 ≤ k ≤ 8. The last two parts are proved in [PROOF_EXTRA_LINES.md](PROOF_EXTRA_LINES.md). The finite calculations of PROOF_ORTHONORMAL.md use integer arithmetic with outward rounding, in [`sim/certify_orthonormal.py`](sim/certify_orthonormal.py) and [`sim/certify_symmetric.py`](sim/certify_symmetric.py).
 
+## Theorem 4
+
+Let the teacher rows be orthonormal, 1 ≤ k ≤ d, and let the student have any width. Put τ = 0.234 / max(k, 3). At every stationary point with positive loss, in particular at every local minimum with positive loss,
+
+- the loss is larger than 0.014 τ³, and
+- for some teacher row, every student row makes an angle larger than arctan τ with its line.
+
+For k = 3 the bound on the loss is about 6.6·10⁻⁶. For k ≥ 3 it is about 1.8·10⁻⁴ / k³. So a stationary point below it is an exact fit. The existence of such a threshold, polynomial in k and independent of the student width, follows from [3] for every separated teacher; Theorem 4 gives explicit constants for orthonormal ones. The proof is in [PROOF_GAP.md](PROOF_GAP.md), with scalar inequalities checked in rational arithmetic by [`sim/certify_gap.py`](sim/certify_gap.py).
+
 ## Experiment
 
 Teachers with k unit rows in R^k, orthonormal or drawn uniformly at random (a new teacher for every start), are learned with Adam and the exact population gradient: 10000 steps, step size 0.01 with linear decay over the second half, output weights 1, student rows drawn from N(0, I/k), b = 0 at the start. A run counts as solved if the final loss is below 10⁻⁶ times the variance of the teacher output. The skip has k parameters, as many as one additional neuron. Number of solved runs out of 50:
@@ -67,6 +76,7 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 - [PROOF_MATCHED.md](PROOF_MATCHED.md): proof of Theorem 3 at matched width, with `sim/certify_matched.py` (standard library only).
 - [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md): proof of the first part of Theorem 3 and of two special cases of the second, with `sim/certify_orthonormal.py` and `sim/certify_symmetric.py` (standard library only).
 - [PROOF_EXTRA_LINES.md](PROOF_EXTRA_LINES.md): proof of the last two parts of Theorem 3.
+- [PROOF_GAP.md](PROOF_GAP.md): proof of Theorem 4, with `sim/certify_gap.py` (standard library only).
 - [`sim/certify.py`](sim/certify.py), `center.txt`, `split_center.txt`: the certificate for Theorem 1. Run `python3 certify.py`, standard library only.
 - [`sim/skip_experiment.py`](sim/skip_experiment.py), `skip_experiment.json`: the experiment with fixed seeds and all final losses.
 - [`sim/trap_training.py`](sim/trap_training.py), `trap_training.txt`: end points of training for the teachers of Theorem 1.
