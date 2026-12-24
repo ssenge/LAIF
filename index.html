@@ -20,7 +20,7 @@
   --bg: #0d0b17; --bg2: #151227; --panel: rgba(28,24,48,.72); --panel-solid: #1a1630;
   --text: #ece9fb; --muted: #aaa4c8; --faint: #77729a; --line: rgba(190,180,255,.12);
   --accent: #a78bfa; --accent2: #f472b6; --accent3: #22d3ee; --glow: rgba(167,139,250,.22);
-  --lean: #a78bfa; --assume: #22d3ee; --claim: #fbbf24; --num: #34d399; --minor: #f472b6;
+  --lean: #a78bfa; --assume: #22d3ee; --claim: #fbbf24; --num: #34d399; --proof: #60a5fa; --minor: #f472b6;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 40px rgba(0,0,0,.35);
   color-scheme: dark;
 }
@@ -212,7 +212,8 @@ const BLOB = "https://github.com/ssenge/LAIF/blob/main/";
 const DEF = {
   Lean: "Lean: the theorem is machine-checked in Lean 4 with Mathlib, using only the standard axioms.",
   Assuming: "Assuming: the Lean statement takes a classical, widely accepted theorem as an explicit hypothesis, named in the folder.",
-  Claim: "Claim: a written proof in the folder that is not fully formalized.",
+  "Written proof": "Written proof: a complete proof is given in the folder. It is not machine-checked.",
+  Claim: "Claim: a stated result that is not fully formalized. Older entries with this tag come with a written proof in the folder.",
   Numerical: "Numerical: backed by computation, such as simulations, numerical certificates or sampled instances, with their range stated in the folder.",
   Main: "Main results: the headline results of a folder.",
   Minor: "Minor results: smaller findings.",
@@ -220,8 +221,9 @@ const DEF = {
 const TAGS = [
   ["Lean", /\bLean\b/, "var(--lean)"],
   ["Assuming", /\bassum/i, "var(--assume)"],
+  ["Written proof", /\bProof\.paper\b/, "var(--proof)"],
   ["Claim", /\bClaim\b|on paper/i, "var(--claim)"],
-  ["Numerical", /numeric|simulat|certificate|sampled/i, "var(--num)"],
+  ["Numerical", /empirical|numeric|simulat|certificate|sampled/i, "var(--num)"],
 ];
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -252,7 +254,7 @@ function inline(s) {
     if (!/^https?:/.test(u)) u = (/\/$/.test(u) || !/\.\w+$/.test(u) ? TREE : BLOB) + u.replace(/^\.\//, "");
     return `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
   });
-  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*\w])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>");
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*\p{L}\p{N}_])\*([^*\s][^*]*)\*/gu, "$1<i>$2</i>");
   h = h.replace(/\[(\d+(?:\s*,\s*\d+)*)((?:,\s*[^\]<]*)?)\](?!\()/g, (m, ns, rest) => {
     const first = ns.split(",")[0].trim();
     return refs[first] ? `<span class="ref" data-r="${ns.replace(/\s/g, "")}">[${ns}${rest}]</span>` : m;
@@ -261,6 +263,14 @@ function inline(s) {
 }
 const plain = s => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "");
 function tagsOf(s) { return TAGS.filter(([, re]) => re.test(s)).map(([n]) => n); }
+const WORDS = { "Proof.paper": "written proof", "Proof.Lean.main": "main result in Lean", "Proof.Lean.full": "complete proof in Lean",
+  "Empirical.simulated": "simulations", "Empirical.computed": "computation", "Empirical.exhaustive": "exhaustive check" };
+// Status text below the tags: parts that only repeat a tag are left out, level names become plain words.
+function statusText(s) {
+  const t = s.split(/;\s+/).filter(x => !/^(Proof\.paper|Empirical\.simulated|Claim|Lean|Numerical)\.?$/.test(x.trim())).join("; ")
+    .replace(/\b(?:Proof|Empirical)(?:\.[a-z]+)+\b/gi, m => WORDS[m] || m);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
 function folderOf(s) { const m = s.match(/\]\((laif\/[^)]+)\)/); return m ? m[1] : ""; }
 
 function load(md) {
@@ -372,7 +382,7 @@ function render() {
       <td data-l="Problem"><div class="clamp">${inline(d.problem)}</div></td>
       <td data-l="Previous best"><div class="clamp">${inline(d.before) || '<span style="color:var(--faint)">–</span>'}</div></td>
       <td data-l="Result"><div class="clamp after">${inline(d.after)}</div></td>
-      <td data-l="Status">${d.tags.map(t => `<span class="tag" data-tip="${esc(DEF[t])}" style="--c:${TAGS.find(x => x[0] === t)[2]}">${t}</span>`).join("")}${d.status ? `<div class="stxt clamp">${inline(d.status)}</div>` : d.tags.length ? "" : '<span style="color:var(--faint)">–</span>'}</td>
+      <td data-l="Status">${d.tags.map(t => `<span class="tag" data-tip="${esc(DEF[t])}" style="--c:${TAGS.find(x => x[0] === t)[2]}">${t}</span>`).join("")}${statusText(d.status) ? `<div class="stxt clamp">${inline(statusText(d.status))}</div>` : d.tags.length ? "" : '<span style="color:var(--faint)">–</span>'}</td>
       <td data-l="Score"><span class="date">${isNaN(d.scoreN) ? "–" : esc(d.score)}</span></td>
       <td>${d.folder ? `<a href="${TREE + d.folder}" target="_blank" rel="noopener" title="Open folder" aria-label="Open folder" onclick="event.stopPropagation()">↗</a>` : ""}</td>
     </tr>`).join("") : `<tr><td colspan="8" class="empty">No result matches these filters.</td></tr>`;
@@ -383,7 +393,7 @@ function render() {
       if (nx && nx.classList.contains("detail")) { nx.remove(); tr.classList.remove("open"); tr.setAttribute("aria-expanded", "false"); return; }
       tr.classList.add("open"); tr.setAttribute("aria-expanded", "true");
       tr.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="8"><div class="dgrid">
-        ${d.status ? `<div><h4>Status</h4>${inline(d.status)}</div>` : ""}
+        ${statusText(d.status) ? `<div><h4>Status</h4>${inline(statusText(d.status))}</div>` : ""}
         <div><h4>Folder</h4>${inline(d.details)}</div></div></td></tr>`);
     };
     tr.onclick = e => { if (!e.target.closest("a")) toggle(); };
