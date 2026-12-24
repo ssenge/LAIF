@@ -1,29 +1,35 @@
-# Gap-dependent regret of stochastic bandits with a batch structure fixed in advance: a lower bound with two hidden levels
+# Gap-dependent regret of stochastic bandits with a batch structure fixed in advance: lower bounds approaching α² Σ
 
 _24 December 2026_
 
-Limits: two hidden levels only, large m₀, constants not optimized.
+Limits: the constants m₀ and c depend on the number L of hidden levels and on θ; the bounds are for fixed L and θ and say nothing about L growing with α; the exponent 2 itself is not reached.
 
-In stochastic N-armed bandits with a batch structure b₁, …, b_B fixed in advance, the learner uses one distribution over arms inside each batch and sees the feedback only at the end of the batch. Let α = max_j b_j / t_{j−1} with t_j = b₁ + … + b_j and t₀ = 1, and Σ = Σ_{i: Δᵢ > 0} 1/Δᵢ. For this model [645] gives the gap-dependent regret upper bound O(min{T, α² log(NT) Σ}) and the lower bounds Ω(α Σ) and, for a hard instance with α = Θ(N), Ω(α^(3/2) Σ), and states the gap between the exponents 3/2 and 2 as an open question. This folder gives a hard family with two hidden levels and the lower bound Ω(α^(5/3) Σ / √(ln α)).
+In stochastic N-armed bandits with a batch structure b₁, …, b_B fixed in advance, the learner uses one distribution over arms inside each batch and sees the feedback only at the end of the batch. Let α = max_j b_j / t_{j−1} with t_j = b₁ + … + b_j and t₀ = 1, and Σ = Σ_{i: Δᵢ > 0} 1/Δᵢ. For this model [645] gives the gap-dependent regret upper bound O(min{T, α² log(NT) Σ}) and the lower bounds Ω(α Σ) and, for a hard instance with α = Θ(N), Ω(α^(3/2) Σ), and states the gap between the exponents 3/2 and 2 as an open question. This folder gives hard families with L hidden levels and a prelude of thin batches, with lower bounds of exponent 2 − 2^(−L)(1 + θ).
 
 ## Results
 
-| Quantity | Previous best bound | This folder |
+| Hidden levels L | Exponent e of the lower bound Ω(α^e Σ / √(ln α)) | Reference |
 |---|---|---|
-| Worst-case expected regret of any algorithm for a given fixed batch structure of hardness α, in terms of Σ = Σ 1/Δᵢ | Ω(α^(3/2) Σ) [645]; upper bound O(α² log(NT) Σ) [645] | **Ω(α^(5/3) Σ / √(ln α))**, on a family of N = α + α^(2/3) + 2 arms and four batches |
+| 1 | 3/2 | [645] |
+| 2 | 7/4 − θ/4 | this folder |
+| 3 | 15/8 − θ/8 | this folder |
+| 4 | 31/16 − θ/16 | this folder |
+| general L ≥ 2 | 2 − 2^(−L)(1 + θ) | this folder |
+
+**Theorem.** For every integer L ≥ 2 and every rational θ ∈ (0, 1/2] there are an integer q and constants m₀, c and C₀ (all depending on L and θ only) such that for every integer m ≥ m₀ the following holds with α = m^q. There is a batch structure with hardness at most α and a probability distribution over Bernoulli instances, supported on instances with Σ ≤ C₀ m^(qσ) √(ln m), where σ = L − 1 + 2^(−L) − θ (1 − 2^(−L)), such that every randomized algorithm has expected regret at least c m^(q (L + 1 − θ)) on the random instance. Consequently some instance of the family has regret at least c′ α^e Σ / √(ln α), with e = 2 − 2^(−L)(1 + θ) and c′ depending on L and θ only.
+
+Corollary (the exponent 2 up to α^η on this family). For every η > 0 take L with 2^(−L) · 3/2 ≤ η and θ = 1/2. Then there are m₀ and c depending on η only such that for all m ≥ m₀ and α = m^q (q depending on η), some instance of the family has regret at least c α^(2−η) Σ / √(ln α). Together with the upper bound O(α² log(NT) Σ) of [645], the exponent of α is determined up to α^η on this family. For a given L the case θ = 0 is not covered: the exponents 7/4, 15/8, … are then approached and not attained.
+
+Example (L = 2, θ = 1/16, q = 64, α = m^64): batches m^64, m^73, m^137, m^201, m^265; n₀ = m^77 arms with reward 0, n₁ = m^47 arms with mean 1/2 − ε m^(−30)/√(ln m), and a pair with means 1/2 ± c m^(−77); Σ = Θ(m^77 √(ln m)), regret c m^188, exponent 111/64.
 
 ## The instance family
 
-Let m be a large integer, α = m³, N = m³ + m² + 2, ε = 1/4, κ = ε / (m √(ln m)) and δ = c₂ m⁻³ for a small absolute constant c₂. The batch lengths are (m², m⁵, m⁸, m¹¹); then α = max_j b_j / t_{j−1} = m³. Arms are labelled by a uniformly random partition into a haystack H of m³ arms with deterministic reward 0, a set M of m² arms with Bernoulli(1/2 − κ) rewards, and an ordered pair (u, v) with Bernoulli(1/2 + Sδ) and Bernoulli(1/2 − Sδ) rewards, with a uniform sign S. Every instance has Σ ≤ C₀ m³ √(ln m).
-
-**Theorem.** There are absolute constants m₀, c and C₀ such that for every m ≥ m₀ every algorithm with this batch structure has expected regret at least c m⁸ on this random instance. Hence for every algorithm some instance of the family has regret at least c′ α^(5/3) Σ / √(ln α).
-
-The reason for the exponent 5/3: after the second batch the arms of M are only borderline separated from the pair, and after the third batch the pair itself is only borderline resolved. The last batch has length m¹¹ = α t₃, so a wrong guess of the sign costs b₄ δ = c₂ m⁸, while Σ = Θ(m³ √(ln m)).
+Arms are labelled by a uniformly random chain of nested subsets K₀ ⊃ K₁ ⊃ … ⊃ K_L, with K_L an ordered pair, and a uniform sign. The arms outside K₁ have reward 0; the arms of K_l ∖ K_{l+1} (1 ≤ l ≤ L − 1) have Bernoulli(1/2 − κ_l) rewards with gaps κ_l of decreasing size; the pair has means 1/2 ± δ. The batch lengths grow by the factor α from batch to batch, so that after each batch one more level is only borderline separated from the deeper ones and the pair itself is resolved only by the last batch. A prelude of batches shorter than the number of arms raises the batch scale before the first batch that covers all arms; since each prelude batch is at most α times the previous one, the hardness stays α, and since the prelude pulls only a fraction m^(−qθ) of the arms, the pair is not found in it, also not by strategies that re-pull promising arms.
 
 ## Proof
 
-See [proof.md](proof.md). It follows the one-level argument of [645] (the case without the set M gives its lower bound Ω(α^(3/2) Σ), see the last section of the proof) with two additional steps: the allocation of batch 3 is controlled through a likelihood-ratio comparison with the measure in which all arms of M ∪ {u, v} look alike (this is where κ has the factor 1/√(ln m)), and heavily sampled arms of batch 2 are excluded by a separate event.
+See [proof.md](proof.md). The key points: untouched arms are exchangeable given any history; the allocation of every batch puts at most a bounded multiple of its per-level average on the pair, except on an event of small probability, by a swap argument between an arm of the pair and an arm of one level, in which only two likelihood factors change; arms pulled much more than the scale of their batch are few, by induction over the batches; and the last batch is analysed with the Bretagnolle–Huber inequality on the history stopped before the pair has received more than a constant multiple of the borderline number of pulls.
 
 ## Status and checks
 
-Proof.paper: complete written proof for two hidden levels. No part is formalized in Lean. The constants are not optimized, and m₀ is large.
+Proof.paper: complete written proof for every fixed L ≥ 2 and θ > 0. No part is formalized in Lean. The constants are not optimized and m₀ is large.
