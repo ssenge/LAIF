@@ -22,7 +22,7 @@ The criterion is that $H=\mathrm{diag}(q)-G$ is an M-matrix (all principal minor
 | Theorem D | An extra mortality that hits all ages alike and depends on total numbers, however strong, does not make a community harmless that fails the criterion (linearization) | Claim |
 | Theorem E | A sufficient condition for convergence if mortality also hits classes that go on to act on others | Claim |
 
-Proofs: [proof.md](proof.md) (which also uses [8]). The case of Theorem E is made exact in the next section.
+Proofs: [proof.md](proof.md) (which also uses [8]). For the case of Theorem E the next section gives an exact local criterion.
 
 ## Consequences
 
@@ -42,9 +42,9 @@ If browsed saplings, killed calves or eaten young would later have acted on othe
 | Result | Statement | Status |
 |---|---|---|
 | Theorem 1 | If $\rho(Z)<1$ and $\mathrm{diag}(q)-a(I-Z)^{-1}\gamma$ is a nonsingular M-matrix, the equilibrium is locally stable for every timing with these totals. If the block matrix with rows $(\mathrm{diag}(q),-a)$ and $(-\gamma,I-Z)$ is not an M-matrix, for example if $\rho(Z)>1$, or if $\rho(Z)<1$ and the matrix above is not an M-matrix, some life history with the same totals and the same equilibrium is unstable. Here $q_i=Q_i'(b_i^*)>0$. So the condition of Theorem E, with survival taken at the equilibrium and effects averaged over mothers, is the exact local limit for free timing | Claim |
-| Theorem 3 | Global criterion: upper and lower limits satisfy a doubled system. If it has only the trivial solution, every positive solution converges to the same equilibrium for every timing, provided solutions of the web and increasing iterates of the doubled system are bounded (for example Beverton-Holt contest without survival gains). For yearly classes any other solution of the doubled system is an alternating solution of the web for some timing, possibly with a missing year class | Claim |
+| Theorem 3 | Global criterion: upper and lower limits satisfy a doubled system. If it has only the trivial solution, every positive solution converges to the same equilibrium for every timing that keeps the order and sizes of the events in each life, provided solutions of the web and increasing iterates of the doubled system are bounded (for example Beverton-Holt contest without survival gains). For yearly classes any other solution of the doubled system is an alternating solution of the web for some timing, possibly with a missing year class | Claim |
 | Example 5 | Local stability for every timing does not imply global stability: a predator-prey web satisfies the criterion, but also has an attracting two-year alternation in which every second year class of the prey is missing | Claim |
-| Theorem 4 | If every kill moves reproductive value from prey to predator at a constant rate, through the survival of the predator, and fertility does not depend on food, a Lyapunov functional is nonincreasing for every strength of the interaction. With strictly increasing $Q_i$, births converge to a positive equilibrium for every solution that is bounded and bounded away from 0 | Claim |
+| Theorem 4 | If every kill moves reproductive value from prey to predator at a constant rate, through the survival of the predator, and fertility does not depend on food, a Lyapunov functional is nonincreasing for every strength of the interaction. With strictly increasing $Q_i$ and births spread over ages with a bounded density, births converge to the positive equilibrium for every solution that is bounded and bounded away from 0 | Claim |
 | Theorem 6 | Local and global criterion coincide in three cases. (i) Predator and prey with $Q_i(b)=q_ib$ and food that raises fertility, if all prey that serve as food have suffered the same positive share of the total loss. (ii) Cannibalism with $Q(b)=qb$ and one acting stage after such a loss. (iii) One species with Beverton-Holt contest and losses between cohorts that do not change the survival of the acting classes. In all cases total losses, and in (i) gains, are the same for all mothers | Claim |
 
 Consequences, for contest $Q_i(b)=q_ib$, fixed totals and fixed equilibrium, with food that raises fertility. Limit means: strictly below, locally stable for every timing with these totals and this $p$; strictly above, unstable for some. Let $s_i=q_ib_i^*$. Draw one age from the loss rates per unit pressure of the victim and, independently, one from the ages at which it acts or serves as food (weighted by survival at the equilibrium). Then $p$ is the probability that the first is lower. All losses fall before the first breeding. If food raises the survival of the predator before it hunts, the limits are lower.
@@ -85,7 +85,7 @@ In `sim/`, seconds each:
 
 ## Persistence without stability
 
-Communities that fail the criterion can fluctuate, and may still keep all their species. The page [coexistence.md](coexistence.md) treats this question for the class of Theorem A with contest $Q_i(b)=q_ib$, with all ages and lags below some finite bound, which may be arbitrarily large. Let $C_{ij}$ be the net total effect of species $j$ on species $i$ (gains minus burdens), and assume that $\mathrm{diag}(q)$ minus the matrix of gains is a nonsingular M-matrix. This holds for every web in which gains go only up the web.
+Communities that fail the criterion can fluctuate, and may still keep all their species. The page [coexistence.md](coexistence.md) treats this question for the class of Theorem A with contest $Q_i(b)=q_ib$, with all ages and lags below some finite bound, which may be arbitrarily large. Let $C_{ij}$ be the net total effect of species $j$ on species $i$ (gains minus burdens), and assume that $\mathrm{diag}(q)$ minus the matrix of gains is a nonsingular M-matrix. This holds for every web in which gains go only up the web. *Permanent* means that births of all species finally stay above a positive bound, the same for all starts with all species present; it may depend on the life history.
 
 | Result | Statement | Status |
 |---|---|---|
@@ -106,7 +106,7 @@ If the equilibrium value of the top species is negative, there are chains in whi
 
 ## Constant or time-varying culling
 
-The page [culling.md](culling.md) asks whether a cull that varies in time (pulses, rotation, feedback) can have a larger long-run average yield than the best constant cull at its equilibrium. Culls may select species and ages, but must not hit animals that still act on others; there are prices $p_i$ and no costs. Births are assumed bounded. Let $w_i$ be the price times the share of animals left to breed under the best constant cull (for one breeding age per species and species that are partly culled; the page treats the other cases with shadow prices).
+The page [culling.md](culling.md) asks whether a cull that varies in time (pulses, rotation, feedback) can have a larger long-run average yield than the best constant cull at its equilibrium. Culls may select species and ages, but must not hit animals that still act on others; there are prices $p_i$ and no costs. The contest is $Q_i(b)=q_ib$, the effects on a species do not depend on the age of the mother, and births are bounded. Let $w_i$ be the price times the share of animals left to breed under the best constant cull (for one breeding age per species and species that are partly culled; the page treats the other cases with shadow prices).
 
 | Result | Statement | Status |
 |---|---|---|

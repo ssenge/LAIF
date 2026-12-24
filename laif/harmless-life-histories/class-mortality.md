@@ -63,7 +63,7 @@ If moreover Q_i is strictly increasing, φ_i, l_i are such that births have boun
 Convergence: ∫_0^∞[h(B_i/B_i*) - h(b_i/b_i*)]dt < ∞. B_i(t) = ∫m_il_i(t-s)b_i(s)e^{X(s,t-s)}ds is equicontinuous (translation is continuous in L¹, X is Lipschitz in age), where m_i is the fertility at age and X the accumulated effect of the pressures,, so the integrand tends to 0, and it vanishes only at B_i = B_i* if Q_i is strictly increasing. ∎
 (φ_i with density: smooth V by approximation otherwise.) (R) needs gains in SURVIVAL. If the same food raises only fertility, strong coupling can destabilize even with constant value per kill (numerical, `sim/mortality_tied.py`), because the nutritional state of the hunting classes is then not part of the pressure. The same functional covers n species with signed kernels, (∂_t+∂_a)u_i = -u_i Σ_j ∫κ_ij(a,β)n_j*(β)(u_j-1)dβ, if the quadratic form Σ_ij ∬ θ_iw_i(a)κ_ij(a,β)n_j*(β)x_i(a)x_j(β) is nonnegative.
 
-Reading: if food acts on survival, instability needs kills that move reproductive value at different rates, that is, an age mismatch between the prey whose death costs much reproduction and the prey that feeds the predators well.
+Reading: if food acts on survival only, instability needs kills that move reproductive value at different rates, that is, an age mismatch between the prey whose death costs much reproduction and the prey that feeds the predators well.
 
 ## 3. Theorem 3 (global criterion: the doubled system)
 For y = (b⁺,E⁺;b⁻,E⁻) ≥ 0 define Φ(y) by
@@ -86,7 +86,7 @@ So for yearly classes with given order and sizes of events and under (B): if the
 **Example 5 (criterion satisfied, yet not globally stable).** Q_i(b) = b. Prey: serve as food at age 2 without loss of recruits (food 0.6), killed at age 3 (loss 1), survivors serve as food at age 4, again without loss (food 0.8), breed at 6. Predators act at 2, breed at 4 (fertility gain 1 per unit food at the instant of birth), r₁ = 6, r₂ = 0.66. Then E = b₂, and the doubled system is E⁺ = f(E⁻), E⁻ = f(E⁺), f(E) = r₂ + (6-E)⁺(0.6+0.8e^{-E}).
 Equilibrium b₂* ≈ 2.76, b₁* ≈ 3.24, -f'(b₂*) ≈ 0.81 < 1, so by Theorem 1 it is locally stable for this and every other timing of these totals. But f(0.66) ≈ 6.07 > 6, and f = 0.66 beyond 6: the alternating state (b₁,b₂) = (5.34, 6.07) in even, (0, 0.66) in odd years is a solution, and it attracts all nearby positive solutions.
 *Proof of attraction.* The linearization at this state is triangular: the prey of odd years depend on themselves only, with factor e^{6-6.07} < 1 per generation; predators of odd years on these and on themselves (factor 1/1.66); prey of even years on odd predators and themselves (1/6.34); predators of even years on the rest and themselves (1/7.07). ∎
-So the linear criterion is not sufficient for global convergence. The gap consists exactly of nontrivial solutions of the doubled system.
+So the linear criterion is not sufficient for global convergence. Under (B) a gap requires a nontrivial solution of the doubled system.
 
 ### Classes where local and global coincide
 **Theorem 6.** In each case, if b* > 0 and the criterion stated holds (it is that of Theorem 1, boundary included), every positive solution converges to b* for every timing; if it fails strictly, some timing (at the given totals) is unstable.

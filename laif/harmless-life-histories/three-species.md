@@ -4,7 +4,7 @@ This page continues [coexistence.md](coexistence.md), quoted as [C], and uses th
 
 ## Results in words
 
-Growth rates r, self-limitation q and the total gains and burdens between the species are fixed. Breeding ages and all time lags are free, with yearly time, condition (G) of [C], and *mixing* schedules: the breeding ages of each species have greatest common divisor 1. The question is for which totals a web is permanent for every such life history.
+Growth rates r, self-limitation q and the total gains and burdens between the species are fixed. Breeding ages and all time lags are free, with yearly time, the linear contest and condition (G) of [C], and *mixing* schedules: the breeding ages of each species have greatest common divisor 1. The question is for which totals a web is permanent for every such life history.
 
 - **A necessary condition for any number of species (Theorem 1).** If a set of species can have long-run averages, for some life history, at which all absent species have negative growth rates, then for some life history there are starts with all species present that lose all these absent species.
 - **Three species (Theorem 3).** Assume that no species affects its own other cohorts, that each species has effects of one sign on each other species, and that no relevant growth rate is 0. Then permanence for every life history is decided, up to equality, by conditions on single species, on pairs and on one possible cycle. They agree with those of the Lotka-Volterra system without age classes, with one exception: a coexisting predator and prey with burden times gain at least q_iq_j. For such pairs the condition refers to the set of averages the pair can reach over all life histories.
