@@ -2,18 +2,18 @@
 
 24 December 2026
 
-Networks of integrate-and-fire neurons can solve the LASSO problem with non-negative variables. For exponentially decaying spikes with inhibition only it was shown in [1] that all limit points of the firing rates are solutions, so that the rates converge if the solution is unique. The proof assumes that the time between two spikes of a neuron stays bounded unless it stops spiking. This page removes this assumption, for the network of [1] with threshold and decay time 1 and start potentials 0, and gives rates: after time t the distance of the firing rates to the set of solutions is O(1/t). The error of the objective is at most of order log(t)/t with explicit constants. The same holds for instant spikes and every matrix A with columns of length 1. For decaying spikes the rate O(1/t) holds for every such matrix as well, also if neurons excite each other. With inhibition only the results also hold if the effect of each spike arrives late and spread over time in any way with a finite mean arrival time, and for a simulation in sufficiently small time steps.
+Networks of integrate-and-fire neurons can solve the LASSO problem with non-negative variables. For exponentially decaying spikes with inhibition only it was shown in [1] that all limit points of the firing rates are solutions, so that the rates converge if the solution is unique. The proof assumes that the time between two spikes of a neuron stays bounded unless it stops spiking. In [8] an equation for the firing rates in the long run was derived for networks without leak and any time course of the synapses, under the condition that the potentials of active neurons stay bounded, and an error of about 1/t was observed in simulations, also with delays. This page removes the assumption of [1], for the network of [1] with threshold and decay time 1 and start potentials 0, and gives rates: after time t the distance of the firing rates to the set of solutions is O(1/t). The error of the objective is at most of order log(t)/t with explicit constants. The same holds for instant spikes and every matrix A with columns of length 1. For decaying spikes the rate O(1/t) holds for every such matrix as well, also if neurons excite each other. With inhibition only the results also hold if the effect of each spike arrives late and spread over time in any way with a finite mean arrival time, and for a simulation in sufficiently small time steps.
 
 | Error after time t | Previous best bound | Here, instant spikes | Here, decaying spikes, inhibition only |
 |---|---|---|---|
 | Firing rates, distance of x(t) to the solutions | convergence without a rate, for decaying spikes, if the time between spikes stays bounded [1, Theorem 2 and Appendix C] | O(1/t) for every spike strength α ≤ 2η (Theorem 5) | O(1/t) (Theorem 5) |
 | Objective f(x(t)) − f* | convergence without a rate, as above | ηX(1/2 + ln(t/t₀))/t (Theorem 1) | order log(t)/t, explicit (Theorem 1) |
 | Objective, without the logarithm | none stated | O(1/t), constant depends on the dual slacks and on the spikes up to a time T₁ (Theorem 3) | the same (Theorem 3) |
-| Decaying spikes with excitation, every matrix A with columns of length 1: rates, objective and fit | none stated | | O(1/t) for all three (Theorem 7) |
-| All of the bounds for inhibition only with delays, any time course of the synapses, and time steps | none stated | | the same orders in t, with constants that grow with the mean arrival times (Theorem 6) |
+| Decaying spikes with excitation, every matrix A with columns of length 1: rates, objective and fit | the equation of [8] for the rates, under the same condition | | O(1/t) for all three (Theorem 7) |
+| All of the bounds for inhibition only with delays, any time course of the synapses, and time steps | an error of about 1/t in simulations, and an equation for the rates in the long run if the potentials of active neurons stay bounded [8] | | the same orders in t, with constants that grow with the mean arrival times (Theorem 6) |
 | Fit ‖Ax(t) − Ax*‖ | for the related problem λ = 0 and instant spikes: O(1/t) with an explicit constant, for rows of length 1, a niceness condition on A and small spike strength [2, Theorem 6] | (2ηX/t)^{1/2} explicit (Theorem 2), and O(1/t) for every spike strength α ≤ 2η (Theorem 4) | explicit order t^{−1/2} (Theorem 2), and O(1/t) (Theorem 4) |
 
-Here X = ‖x*‖₁, η is the threshold and t₀ the time of the first spike. All results here are for λ > 0. To our knowledge the rates are new, and so is the convergence for decaying spikes without the assumption on the time between spikes. A generalization of the network of [1] to other neuron models and penalties is studied in [6], also without a rate, and asymptotic convergence for non-convex penalties in [7].
+Here X = ‖x*‖₁, η is the threshold and t₀ the time of the first spike. All results here are for λ > 0. To our knowledge the proofs of the rates are new, and so is the convergence for decaying spikes without the assumption on the time between spikes. A generalization of the network of [1] to other neuron models and penalties is studied in [6], also without a rate, and asymptotic convergence for non-convex penalties in [7].
 
 ## Model
 
@@ -175,6 +175,8 @@ All scripts follow every spike. `sim/gate.py` confirms Theorem 1 for network I i
 [6] X. Du, Z.-Q. K. Tian, S. Li, D. Zhou. A generalized spiking locally competitive algorithm for multiple optimization problems. arXiv:2407.03930
 
 [7] X. Zhang, L. Yu, G. Zheng, Y. C. Eldar. Spiking sparse recovery with non-convex penalties. IEEE Transactions on Signal Processing, 2022. doi:10.1109/TSP.2023.3234460
+
+[8] R. Moreno-Bote, J. Drugowitsch. Causal inference and explaining away in a spiking network. Scientific Reports 5, 17531, 2015. doi:10.1038/srep17531
 
 ## Use of AI
 
