@@ -29,7 +29,7 @@ def ride(n, roads, events, k, s, t, notes=True):
         return a
     while p != t:
         if notes: note |= {i for i, (e, a, _) in enumerate(events) if e + k * min(D[p][roads[a][0]], D[p][roads[a][1]]) <= now}
-        S = state(now, p); fresh = S == state(now); d = dist(n, adj, t, lambda a: a not in S)
+        S = state(now, p); fresh = all(i in note or e + k * min(D[p][roads[a][0]], D[p][roads[a][1]]) <= now for i, (e, a, _) in enumerate(events) if e <= now); d = dist(n, adj, t, lambda a: a not in S)
         nxt = [(T + d[w], w, a, T) for w, a, T in adj[p] if a not in S and w in d]
         if not nxt:  # waits for the next news or change
             new = min(x for e, a, _ in events for x in (e, e + k * min(D[p][roads[a][0]], D[p][roads[a][1]])) if x > now); T, q, a = new - now, p, None
