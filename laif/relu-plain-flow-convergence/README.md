@@ -32,6 +32,18 @@ Theorems I to VIII are for teacher neurons of equal weight. Theorems IX, X and X
 | Here, loss O(k/(log k)²) and mass 1 − O(1/log k) near every teacher line | random | the same as in the previous row | polynomial in d | log log k ≤ k/(log m)² ≤ c log k/log log k, with m the width |
 | Here, loss o(k) and mass 1 + o(1) near k − o(k) of the teacher lines | random | the same as in the previous row | polynomial in d | log log k ≤ k/(log m)² ≤ k^c with a very small absolute constant c > 0 and m the width; includes k = ⌊(log d)^(2+c)⌋ |
 
+The next table shows which theorem covers which case, for absolute-value units and for ReLU units in opposite pairs, at a width m polynomial in d. "Exact fit" stands for the population gradient flow, "samples" for gradient descent on polynomially many noiseless samples with loss at most d^(−A). Unequal weights lie between two fixed positive bounds.
+
+| Range of k | Equal weights, exact fit | Equal weights, samples | Unequal weights, exact fit | Unequal weights, samples |
+|---|---|---|---|---|
+| k = 1, 2 | V | VIII | X | X |
+| fixed k ≥ 3 | V | VIII | XI, if unequal weights differ by at least a fixed amount; open if a gap closes as d grows | XI, with the same condition; open if a gap closes as d grows |
+| k grows with d, k < (log m)² | V | VIII | open | open |
+| (log m)² ≤ k < (log m)^2.99 | V | VIII | IX | open |
+| (log m)^2.99 ≤ k ≤ d | V | VIII | IX | IX |
+
+The degree of the polynomial width does not depend on k, except in Theorem XI. Theorem XI is stated for initial sizes c₁/d ≤ S₀ ≤ c₂ d, the other theorems in the table for d^(−B) ≤ S₀ ≤ B d. For ReLU students with independent initial rows, Theorems II and IV give exact fits with equal weights.
+
 ## Setting
 
 The student is f(x) = Σ_{i≤m} ‖z_i‖ |z_i·x|, the teacher is Σ_{a≤k} |e_a·x| with orthonormal e_a in R^d, x is standard Gaussian and the loss is L = ½ E (f − f*)². This is the parametrization of [1, 2, 3], up to the normalization by the width in [1]. The rows start independent, either Gaussian with covariance S₀ I/(md) or uniform on the sphere of radius (S₀/m)^(1/2), so S₀ is the typical initial value of Σ ‖z_i‖².
