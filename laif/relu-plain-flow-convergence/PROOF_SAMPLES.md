@@ -86,7 +86,7 @@ The data event will be intersected with the initialization event. Both the empir
 
 ### From entry to arbitrary accuracy
 
-Use the pointwise gradient inequality in the theorem of PROOF_THRESHOLD.md with its absolute constants $c,c'>0$. It applies to arbitrary finite configurations, with the coefficient trained for ReLU, and gives $|g|\ge c' k^{-\alpha} L^{3/4}$ for $L\le c$, where $\alpha=1/4$ for absolute values and $\alpha=3/4$ for ReLU. Suppose $L\le c/2$ at some time $t_0$ in the original clock. Set $a=d^{-A}/2<c/2$. On $a\le L\le c$ we have
+Use the pointwise gradient inequality in the theorem of [PROOF_THRESHOLD.md](../relu-local-rate/PROOF_THRESHOLD.md) with its absolute constants $c,c'>0$. It applies to arbitrary finite configurations, with the coefficient trained for ReLU, and gives $|g|\ge c' k^{-\alpha} L^{3/4}$ for $L\le c$, where $\alpha=1/4$ for absolute values and $\alpha=3/4$ for ReLU. Suppose $L\le c/2$ at some time $t_0$ in the original clock. Set $a=d^{-A}/2<c/2$. On $a\le L\le c$ we have
 $$
  |g|\ge c'd^{-3/4}a^{3/4},\qquad
  |\mathfrak e|\le d^{-H}\sqrt{S+1}\le |g|/2
