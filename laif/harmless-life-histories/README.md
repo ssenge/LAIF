@@ -79,10 +79,26 @@ In `sim/`, seconds each:
 - `check_extra.py`, `check_class_mortality.py`: Theorems B and E, the scaling for random webs, and the example with the limit $1/2$.
 - `roots.py`, `check_sim_core.py`: functions used by the others.
 - `mortality_*.py`, for [class-mortality.md](class-mortality.md): the linear criterion against random timings (`local`), the doubled system (`doubled`), Example 5 (`bistable`), one species with Beverton-Holt contest (`scalar`), the Lyapunov functional (`passive`), food from killed prey (`tied`), and the formulas and the culling example (`corollaries`). Up to half a minute each.
+- `persistence_sim.py`, `persistence_check.py`, `persistence_culling.py`, for [coexistence.md](coexistence.md): averages and persistence of chains, pairs and three competitors, the example with a lost year class, and the presence of a top predator at 15 fixed levels of extra mortality.
+
+## Persistence without stability
+
+Communities that fail the criterion can fluctuate, and may still keep all their species. The page [coexistence.md](coexistence.md) treats this question for the class of Theorem A with contest $Q_i(b)=q_ib$. Let $C_{ij}$ be the net total effect of species $j$ on species $i$ (gains minus burdens), and assume that $\mathrm{diag}(q)$ minus the matrix of gains is a nonsingular M-matrix. This holds for every web in which gains go only up the web.
+
+| Result | Statement | Status |
+|---|---|---|
+| Averages | For every life history and every bounded positive solution, each limit $\bar x$ of the time averages of births satisfies $(\mathrm{diag}(q)-C)\bar x=r+J$ with $J\ge0$. If every species reproduces at one age only and births stay bounded away from 0, then $J=0$, also in cycles and chaos | Claim |
+| Food chains | Let no consumer be able to live without its food. If the equilibrium value of the top species is positive, its long-run average is at least that value for every life history and every positive solution, and the averages of all species below have positive lower bounds that depend only on $r$, $q$ and the totals. In yearly time the chain is permanent for all life histories in which the breeding ages of each species have greatest common divisor 1 (breeding at age 1 only is included) exactly if that value is positive | Claim |
+| Two species | In yearly time, with $q_i$ above the total effect of a species on its own other cohorts: if each species can invade the other at equilibrium, both persist for every life history with a mix of breeding ages. If one invasion rate is negative, some positive starts lose that species, for every life history | Claim |
+| General webs | In yearly time: if finitely many linear inequalities, with coefficients computed from $r$, $q$ and the totals, have a common positive solution, the web is permanent for every life history with a mix of breeding ages | Claim |
+
+If the equilibrium value of the top species is negative, some life histories can still keep it from some starts. In one example one of the two year classes of both its prey and the species below dies out, averages move from $(1.25,0.25)$ to $(1,0.5)$, and the top predator survives although it could not invade the equilibrium.
 
 ## Relation to known results
 
 For Lotka-Volterra equations with instantaneous self-limitation and delays between the species, weak diagonal dominance characterizes stability for all delays [1], with extensions to distributed delays, extinctions and all signs of the interactions [2, 3]. For multispecies difference equations with maturation delays a sufficient condition for local stability that depends on the delays only through survival is given in [4]. As described in [4], the results of [5] carry local and global stability of a multispecies system with one maturation delay per species over from the system without delays. For two species with strong enough self-regulation, delays in the other interactions cannot destabilize [10]. Linear difference equations with independent delays are treated in [6], and delay-independent stability of linear difference equations with delays off the diagonal is characterized in [14], with an application to a discrete Lotka-Volterra equation. For one semelparous species the comparison of competition within and between classes decides stability near the extinction threshold [7]. For biennials, either coexistence of the year classes or a two-year cycle with a single year class is found, depending on impact and sensitivity of the age classes [15, 16]. Conditions under which age or stage structure has no effect at all are discussed in [9]. The methods here follow this line. For mixed monotone systems, doubled systems give sufficient conditions for global stability [11, 17]; Volterra-type functionals for age-structured predator-prey models are used in [12, 13]. To our knowledge new are global convergence inside the criterion, with a matching instability result outside it, for communities with arbitrary life histories in the class above, the opposite roles of the two kinds of self-limitation in webs, Theorems C and D, and, for mortality of classes that act on others, the exact local criterion at fixed totals, the converse for the doubled system, the condition on reproductive value and the effect of culling by age.
+
+For persistence, average Lyapunov functions [18], invasion rates of structured populations [19, 20, 21] and results on harmless delays for permanence [22, 23, 24] are the closest results; [coexistence.md](coexistence.md) states the relation. That time averages equal the equilibrium in persistent Lotka-Volterra systems is a classical law of Volterra.
 
 ## References
 
@@ -103,3 +119,10 @@ For Lotka-Volterra equations with instantaneous self-limitation and delays betwe
 15. N. V. Davydova, O. Diekmann, S. A. van Gils. Year class coexistence or competitive exclusion for strict biennials? J. Math. Biol. 46 (2003), 95-131. doi:10.1007/s00285-002-0167-5
 16. O. Diekmann, N. V. Davydova, S. A. van Gils. On a boom and bust year class cycle. J. Difference Equ. Appl. (2005). doi:10.1080/10236190412331335409
 17. H. L. Smith. Global stability for mixed monotone systems. J. Difference Equ. Appl. 14 (2008), 1159-1164. doi:10.1080/10236190802332126
+18. J. Hofbauer, V. Hutson, W. Jansen. Coexistence for systems governed by difference equations of Lotka-Volterra type. J. Math. Biol. 25 (1987), 553-570. doi:10.1007/BF00276199
+19. J. Hofbauer, S. J. Schreiber. Robust permanence for interacting structured populations. J. Differential Equations (2010). doi:10.1016/j.jde.2009.11.010
+20. S. Patel, S. J. Schreiber. Robust permanence for ecological equations with internal and external feedbacks. J. Math. Biol. (2018). doi:10.1007/s00285-017-1187-5
+21. J. Hofbauer, S. J. Schreiber. Permanence via invasion graphs: incorporating community assembly into modern coexistence theory. J. Math. Biol. 85 (2022), 54. doi:10.1007/s00285-022-01815-2
+22. Y. Saito, W. Ma, T. Hara. A necessary and sufficient condition for permanence of a Lotka-Volterra discrete system with delays. J. Math. Anal. Appl. 256 (2001), 162-174. doi:10.1006/jmaa.2000.7303
+23. Y. Saito, T. Hara, W. Ma. Harmless delays for permanence and impersistence of a Lotka-Volterra discrete predator-prey system. Nonlinear Analysis 50 (2002), 703-715. doi:10.1016/S0362-546X(01)00778-7
+24. S. Liu, L. Chen, R. P. Agarwal. Harmless and profitless delays in discrete competitive Lotka-Volterra systems. Applicable Analysis (2004). doi:10.1080/00036810310001643202
