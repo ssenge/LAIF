@@ -1,24 +1,25 @@
-# Gap-dependent regret of stochastic bandits with a batch structure fixed in advance: lower bounds approaching α² Σ
+# Gap-dependent regret of stochastic bandits with a batch structure fixed in advance: lower bounds with exponent 2 − 2^(−L)(1 + θ) in α, on a family of batch structures
 
 _24 December 2026_
 
 Limits: the constants m₀ and c depend on the number L of hidden levels and on θ; the bounds are for fixed L and θ and say nothing about L growing with α; the exponent 2 itself is not reached.
 
-In stochastic N-armed bandits with a batch structure b₁, …, b_B fixed in advance, the learner uses one distribution over arms inside each batch and sees the feedback only at the end of the batch. Let α = max_j b_j / t_{j−1} with t_j = b₁ + … + b_j and t₀ = 1, and Σ = Σ_{i: Δᵢ > 0} 1/Δᵢ. For this model [645] gives the gap-dependent regret upper bound O(min{T, α² log(NT) Σ}) and the lower bounds Ω(α Σ) and, for a hard instance with α = Θ(N), Ω(α^(3/2) Σ), and states the gap between the exponents 3/2 and 2 as an open question. This folder gives hard families with L hidden levels and a prelude of thin batches, with lower bounds of exponent 2 − 2^(−L)(1 + θ).
+In stochastic N-armed bandits with a batch structure b₁, …, b_B fixed in advance, the learner uses one distribution over arms inside each batch and sees the feedback only at the end of the batch. Let α = max_j b_j / t_{j−1} with t_j = b₁ + … + b_j and t₀ = 1, and Σ = Σ_{i: Δᵢ > 0} 1/Δᵢ. For this model [645] gives the gap-dependent regret upper bound O(min{T, α² log(NT) Σ}) and the lower bounds Ω(α Σ) (if t_{j*−1} ≥ CN for a batch j* of maximal ratio) and, for a hard instance with α = Θ(N), Ω(α^(3/2) Σ), and states the gap between the exponents 3/2 and 2 as an open question. This folder gives hard families with L hidden levels and a prelude of thin batches, with lower bounds of exponent 2 − 2^(−L)(1 + θ).
 
 ## Results
 
 | Hidden levels L | Exponent e of the lower bound Ω(α^e Σ / √(ln α)) | Reference |
 |---|---|---|
-| 1 | 3/2 | [645] |
 | 2 | 7/4 − θ/4 | this folder |
 | 3 | 15/8 − θ/8 | this folder |
 | 4 | 31/16 − θ/16 | this folder |
 | general L ≥ 2 | 2 − 2^(−L)(1 + θ) | this folder |
 
-**Theorem.** For every integer L ≥ 2 and every rational θ ∈ (0, 1/2] there are an integer q and constants m₀, c and C₀ (all depending on L and θ only) such that for every integer m ≥ m₀ the following holds with α = m^q. There is a batch structure with hardness at most α and a probability distribution over Bernoulli instances, supported on instances with Σ ≤ C₀ m^(qσ) √(ln m), where σ = L − 1 + 2^(−L) − θ (1 − 2^(−L)), such that every randomized algorithm has expected regret at least c m^(q (L + 1 − θ)) on the random instance. Consequently some instance of the family has regret at least c′ α^e Σ / √(ln α), with e = 2 − 2^(−L)(1 + θ) and c′ depending on L and θ only.
+Previous best bound: Ω(α^(3/2) Σ) [645], on a hard instance with α = Θ(N) and without the factor 1/√(ln α); the upper bound O(α² log(NT) Σ) of [645] has exponent 2.
 
-Corollary (the exponent 2 up to α^η on this family). For every η > 0 take L with 2^(−L) · 3/2 ≤ η and θ = 1/2. Then there are m₀ and c depending on η only such that for all m ≥ m₀ and α = m^q (q depending on η), some instance of the family has regret at least c α^(2−η) Σ / √(ln α). Together with the upper bound O(α² log(NT) Σ) of [645], the exponent of α is determined up to α^η on this family. For a given L the case θ = 0 is not covered: the exponents 7/4, 15/8, … are then approached and not attained.
+**Theorem.** For every integer L ≥ 2 and every rational θ ∈ (0, 1/2] there are an integer q and constants m₀, c and C₀ (all depending on L and θ only) such that for every integer m ≥ m₀ the following holds with α = m^q. There is a batch structure with hardness exactly α, with N and T polynomial in α (so log(NT) = O(log α)), and a probability distribution over Bernoulli instances, supported on instances with Σ ≤ C₀ m^(qσ) √(ln m), where σ = L − 1 + 2^(−L) − θ (1 − 2^(−L)), such that every randomized algorithm has expected regret at least c m^(q (L + 1 − θ)) on the random instance. Consequently, for every randomized algorithm there is an instance in the support whose regret is at least c′ α^e Σ / √(ln α), with e = 2 − 2^(−L)(1 + θ) and c′ depending on L and θ only.
+
+Corollary. For every η > 0 take an integer L ≥ 2 with (3/2)·2^(−L) ≤ η and θ = 1/2. Then there are q and constants m₀, c′ > 0 depending on η only such that for every m ≥ m₀ and α = m^q, for every randomized algorithm some instance of the family has regret at least c′ α^(2−η) Σ / √(ln α). On this family the worst-case regret therefore lies, for these values of α, between c′ α^(2−η) Σ / √(ln α) and O(α² log(NT) Σ) with log(NT) = O(log α); the exponent of α is determined up to α^η and logarithmic factors. This is a statement about the family, not about the minimax regret over all instances. For a given L the case θ = 0 is not covered: the exponents 7/4, 15/8, … are then approached and not attained.
 
 Example (L = 2, θ = 1/16, q = 64, α = m^64): batches m^64, m^73, m^137, m^201, m^265; n₀ = m^77 arms with reward 0, n₁ = m^47 arms with mean 1/2 − ε m^(−30)/√(ln m), and a pair with means 1/2 ± c m^(−77); Σ = Θ(m^77 √(ln m)), regret c m^188, exponent 111/64.
 
