@@ -246,7 +246,7 @@ $$
  \mathcal T_i(v)=\int_0^v\frac{(a_i-p_i(\tau))B_i(\tau)}{B(\tau)}\,d\tau
  \ \ge\ c_{\rm w}v/k . \tag{29}
 $$
-This is the clock in Lemma B11, since the clock measure of Lemma B4 is $d\tau/B$. Its numerator is bounded below by a positive constant by (B25), and $B\le Ck$ by (B10). For the fixed bin margin $0<\delta_1<0.1$ of Lemma B10 the index $j_0=\lfloor 0.8D\rfloor$ lies between $s_c$ and $(1-\delta_1)D$ since $s_c=o(D)$. Put $v=C_2 k/D$. For the fixed tolerance $\epsilon_1$ and square threshold $\rho_1>0$ of Lemma B11 take $c_{\rm w}C_2>3(1+\epsilon_1)/(2\cdot0.79)$. If $t_f>v$, a last line satisfies $\mathcal T_i(v)>(1+\epsilon_1)3/(2j_0)$ eventually. By (B62), with $\beta=\pi/2-3/2>0$,
+This is the clock in Lemma B11, since the clock $\lambda$ defined before Lemma B4 is $\int d\tau/B$. Its numerator is bounded below by a positive constant by (B25), and $B\le Ck$ by (B10). For the fixed bin margin $0<\delta_1<0.1$ of Lemma B10 the index $j_0=\lfloor 0.8D\rfloor$ lies between $s_c$ and $(1-\delta_1)D$ since $s_c=o(D)$. Put $v=C_2 k/D$. For the fixed tolerance $\epsilon_1$ and square threshold $\rho_1>0$ of Lemma B11 take $c_{\rm w}C_2>3(1+\epsilon_1)/(2\cdot0.79)$. If $t_f>v$, a last line satisfies $\mathcal T_i(v)>(1+\epsilon_1)3/(2j_0)$ eventually. By (B62), with $\beta=\pi/2-3/2>0$,
 $$
  4\beta a_i(\tau-v)\le j_0+C_R(H+1/\rho_1+A_c+1)
  \quad(v\le\tau<t_f). \tag{30}
