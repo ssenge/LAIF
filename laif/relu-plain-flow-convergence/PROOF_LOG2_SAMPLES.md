@@ -118,7 +118,7 @@ $$
  R_j(u)&=(a_j-p_j)G_4(u_j)-V_j/u_j+C(u),\qquad z_j'=(l-d_j+R_j)z_j .
 \end{aligned} \tag{11}
 $$
-Here $z_j$ is a coordinate of a background row. The even field on any row is the gradient of $-|z|^2\mathcal H(\widehat z)$ with the reference fixed. We use $0\le J_4(v)\le\beta v^4$, $v^2/6\le G_4(v)\le b_0v^2$ and $6G_4(v)/v^2=1+O(v^2)$ from `PROOF_LISTS_LOG2.md` (5). In particular the direction velocity is $-\nabla_s\mathcal H$ and the log mass rate is $-4\mathcal H$, where $\nabla_s$ is spherical differentiation. Let $f_j$ be the average of $R_j$ weighted by $w_j^2d\nu$ and divided by $b_j$, written $f_o$ off span. Define $f_i^p$ by the pole equation when nonempty and use $-2V(e_i)$ otherwise. Between events
+Here $z_j$ is a coordinate of a background row. The even field on any row is the gradient of $-|z|^2\mathcal H(\widehat z)$ with the reference fixed. We use $0\le J_4(v)\le\beta v^4$, $v^2/6\le G_4(v)\le b_0v^2$ and $6G_4(v)/v^2=1+O(v^2)$ by `PROOF_WEIGHTS.md` (10) in the notation of `PROOF_LISTS_LOG2.md` (5). In particular the direction velocity is $-\nabla_s\mathcal H$ and the log mass rate is $-4\mathcal H$, where $\nabla_s$ is spherical differentiation. Let $f_j$ be the average of $R_j$ weighted by $w_j^2d\nu$ and divided by $b_j$, written $f_o$ off span. Define $f_i^p$ by the pole equation when nonempty and use $-2V(e_i)$ otherwise. Between events
 $$
  b_i'=2b_i(l-d_i+f_i),\quad n_o'=2n_o(l-c_o+f_o),\quad
  p_i'=2p_i(l-Z_i+f_i^p). \tag{12}
@@ -170,7 +170,7 @@ $$
 $$
 Here $h_0>0$ is any fixed small level, $e\ge0$, and missing intervals contribute zero. The backward estimate `PROOF_LISTS_LOG2.md` (29) gives $B\ge4H_*$ for small $c_0$ when $B\le k^{1/4}$, and otherwise this is automatic. Since $B\lesssim n$, $\int F\le CK\eta L_{\rm clk}$.
 
-The support calculation `PROOF_LISTS_LOG2.md` (45), (46) now applies. Indeed subtract half the moment log rates in (11) and integrate using the errors and deletion logs. For every fixed rounded vector the unrestricted Gaussian mass failing its test is at most $e^{-cH_*}$ by (46) there. Thus for the realized vector the continuum loses at most $Ce^{-cH_*/2}$ relatively per coordinate by fourth moments. Even summing over $1+k^8$ cuts improves the grid budget. Rounding and interpolation cost $O(k^{-5})$ by the teacher norm cut and bounded speeds. On unscaled survivors this gives
+The support calculation `PROOF_LISTS_LOG2.md` (45), (46) now applies. Indeed subtract half the moment log rates in (12) from the coordinate log rates in (11) and integrate using the errors and deletion logs. For every fixed rounded vector the unrestricted Gaussian mass failing its test is at most $e^{-cH_*}$ by (46) there. Thus for the realized vector the continuum loses at most $Ce^{-cH_*/2}$ relatively per coordinate by fourth moments. Even summing over $1+k^8$ cuts improves the grid budget. Rounding and interpolation cost $O(k^{-5})$ by the teacher norm cut and bounded speeds. On unscaled survivors this gives
 $$
  z_j^2\asymp b_j q_j^2,\quad L_q\ge .79B,\quad cB\le r\le Ck,\quad
  \max_j u_j^2\le C s_c/B=:Q_b,\qquad
@@ -659,7 +659,7 @@ $$
 $$
 in addition to the entry precisions. Then part 2 of Theorem 1 holds.
 
-**Proof.** The gradient inequality in the proof of `PROOF_WEIGHTS_SAMPLES.md` Lemma 12, (72), holds for arbitrary finite width and $1\le k\le d$ with $\kappa=\max(1,c_+,1/c_-)$. The threshold theorem used there has exactly the models (2) with the linear coefficient trained in the ReLU case. Weakening the absolute exponent $1/4$ to $3/4$ gives $\|\nabla L\|\ge c' k^{-3/4}L^{3/4}$ for $L\le c$ in both models. Entry below $c/2$ occurs within $O(\log d+k^{100})$ by Lemma 10. On $a=d^{-A}/2\le L\le c$, (6), (79) give
+**Proof.** The gradient inequality from the theorem of `PROOF_THRESHOLD_WEIGHTS.md`, used in `PROOF_WEIGHTS_SAMPLES.md` Lemma 12 before (72), holds for arbitrary finite width and $1\le k\le d$ with $\kappa=\max(1,c_+,1/c_-)$. The threshold theorem used there has exactly the models (2) with the linear coefficient trained in the ReLU case. Weakening the absolute exponent $1/4$ to $3/4$ gives $\|\nabla L\|\ge c' k^{-3/4}L^{3/4}$ for $L\le c$ in both models. Entry below $c/2$ occurs within $O(\log d+k^{100})$ by Lemma 10. On $a=d^{-A}/2\le L\le c$, (6), (79) give
 $$
  |\mathfrak e|\le C d^{1/2-H_{\rm err}}\le\tfrac12 c'd^{-3/4}a^{3/4},\qquad
  \dot L\le-\|\nabla L\|^2/2\le-c_1 d^{-3(1+A)/2}. \tag{80}
