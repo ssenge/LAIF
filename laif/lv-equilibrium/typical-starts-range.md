@@ -74,12 +74,13 @@ Monotonicity of (S) in K is not proved. Below K_new (S) follows from Lemma 2; ab
 
 ## 3. Theorem B (whole range): only the shell matters
 
-**Theorem B.** Let γ ∈ (-1,1), 0 < K < √2/(1+γ), σ_0, Σ_0 as in Proposition 4(b). For each C_0 there are T_1 < ∞ and an e.l. event, depending on
+**Theorem B.** Let γ ∈ (-1,1), 0 < K < √2/(1+γ), 0 < σ_0 < Σ_0 the ends of the shell of Proposition 4(b), slightly enlarged; they depend on (γ,K,R_0,m_0) only. For each C_0 there are T_1 < ∞ and an e.l. event, depending on
 (γ,K,a,b,R_0,m_0,C_0) only, on which: if Leb{s ≤ T_1 : σ_0 ≤ |X(s)-x*|/√S ≤ Σ_0} ≤ C_0, then the conclusion of [F, Theorem 1] holds, with ε_0, C, c that depend also on C_0. Also for each T, ε e.l. for all t ≤ T
  S^{-1}V^0(X(t))+κ∫_0^t|X-x*|²/S ≤ S^{-1}V^0(x(0))+C_2 Leb{s ≤ t : σ_0 ≤ |X(s)-x*|/√S ≤ Σ_0}+ε. (3)
-*Proof.* Integrate (2) for x^M. By [E, Theorem 2 and (7), (8)] (valid in the whole range) TsupE_M is small for M large and ∫_0^T|X-x^M|² ≤ ϵS, so the shell time of
-x^M is at most that of X for a shell enlarged by τ on both sides, plus ϵ/τ². Rename σ_0, Σ_0. This is (3). Under the hypothesis (3) gives [E, (9)] with a constant
-free of T_1, and the rest is the sufficiency proof of [E, Theorem 3]. ∎
+*Proof.* Fix τ = σ_0/2, with σ_0 from (2). Given T and ε, integrate (2) for x^M. By [E, Theorem 2 and (7), (8)] (valid in the whole range) TsupE_M is small for M large, and for M large sup_{t≤T}|V^0(X)-V^0(x^M)| ≤ ϵS and ∫_0^T|X-x^M|² ≤ ϵS. So the shell time of
+x^M is at most that of X for a shell enlarged by τ on both sides, plus ϵ/τ², and κ∫|X-x*|² ≤ 2κ∫|x^M-x*|²+2κϵS. Choose ϵ small, then M large, then the ε of (2) small, and rename σ_0, Σ_0 and κ. This is (3).
+Now let C_0 be given. Put C_3 = C_2C_0+1+C, where S^{-1}V^0(x(0)) ≤ C e.l. Under the hypothesis, (3) with T = T_1 and ε = 1 gives [E, (9)] with η = κ and this C_3, which is free of T_1. The sufficiency proof of [E, Theorem 3] from (9) on fixes δ, then T_1 = T_1(δ,C_3,κ), and gives the conclusion.
+[E, Theorem 3] is stated for γ > 0, but this part of its proof does not use the sign of γ; for γ ≤ 0 the conclusion also holds by [F, Corollary 1]. ∎
 
 So a typical trajectory that does not converge spends an unbounded time at distances of order √S from x*, bounded below and above: for each C_0, more than C_0 before the time T_1(C_0), up to an event of exponentially small probability.
 
@@ -98,7 +99,7 @@ logarithmic time scale, with species that become rare and return for ever, is al
 
  (i') E ξ_tω_t = 0, and ω̄ ≥ 0 almost surely, where ω̄ is the limit in L² of T^{-1}∫_0^Tω_s ds.
 
-Here -ω_t is the growth rate at time t. The limit exists: ξ and ζ have covariances that are continuous and depend on t-s only, so their time means converge in L² to some ξ̄, ζ̄ by the mean ergodic theorem. The time mean of ξ_{·-ℓ} has the same limit ξ̄ for each ℓ, and by dominated convergence in ℓ (r is finite) ω̄ = (1-γK²r([0,∞)))ξ̄-ρ-Kζ̄. (i') says that no species grows on average for ever; ω_t itself may change sign, also chaotically.
+Here -ω_t is the growth rate at time t. The limit exists: ξ and ζ have covariances that are continuous and depend on t-s only, so their time means converge in L² to some ξ̄, ζ̄ by the mean ergodic theorem. The time mean of ξ_{·-ℓ} has the same limit ξ̄ for each ℓ, and by dominated convergence in ℓ (r is finite) ω̄ = (1-γK²r([0,∞)))ξ̄-ρ-Kζ̄. The first part of (i') says that the mean abundance is constant, as ξ' = -ξω. The second part says that no species grows on average for ever; ω_t itself may change sign, also chaotically.
 Both definitions are satisfied by the law of x*: ξ = (ρ+Kζ)_+/z_*, ω = (ρ+Kζ)_-, r = (α_*/z_*)δ_0, with ζ constant in time. They are restrictive in these points: one clock, t or log t; C is continuous at 0, so in the ageing case there are no additional fluctuations on time scales shorter than order t; in the stationary case (i') is an assumption for species with ξ = 0: a state seen only on a time window in which rare species are still growing back need not satisfy it; r is a finite measure, so there is no lasting response to times of smaller order; γ ≥ 0.
 
 **Theorem C (limit equations).** Let γ ∈ [0,1), 0 < K < √2/(1+γ). In an ageing or stationary state in the sense of the definition ξ_t = ξ does not depend on t (up to a modification), ξ = (ρ+Kζ)_+/z with ζ ~ N(0,E ξ²) independent of ρ, and the law of (ρ,ξ) is the star law at ν, i.e. that of
