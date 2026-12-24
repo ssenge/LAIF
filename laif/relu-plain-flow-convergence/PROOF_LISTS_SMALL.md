@@ -35,7 +35,7 @@ The supremum of the failure probabilities over deterministic choices tends to ze
 
 ## 2. Units and field
 
-Set $a_*=\min_i\omega_i$, $a_i=\omega_i/a_*$, $R=c_+/c_-$, $A=\sum_i a_i$. Until the last section divide absolute model rows by $\sqrt{a_*}$ and use time $2a_*t_{\rm orig}/\pi$. For a single normalized row $z$ write $r_z=|z|^2$, $u=z/|z|$, $\psi_u=|u^TX|/\sqrt{2/\pi}$ and $\Phi(z)=r_z\psi_u$ with value zero at zero. The normalized residual is the student sum or label integral of $\Phi$ minus $\sum a_i\psi_{e_i}$. Its Gaussian $L^2$ inner product with $\psi_u$ is the potential $\mathcal H(u)$. We use Euclidean lengths, the Frobenius norm for arrays and the Gaussian $L^2$ norm for outputs. Constants $C,c$ may change and depend on the data bounds and previous fixed choices. A polynomial bound means a fixed power of $k$ unless specified otherwise. Empty sums and maxima of nonnegative quantities are zero. Unqualified coordinate sums run over teachers.
+Set $a_*=\min_i\omega_i$, $a_i=\omega_i/a_*$, $R=c_+/c_-$, $A=\sum_i a_i$. Until we return to physical units in the proof of Theorem 1, divide absolute model rows by $\sqrt{a_*}$ and use time $2a_*t_{\rm orig}/\pi$. For a single normalized row $z$ write $r_z=|z|^2$, $u=z/|z|$, $\psi_u=|u^TX|/\sqrt{2/\pi}$ and $\Phi(z)=r_z\psi_u$ with value zero at zero. The normalized residual is the student sum or label integral of $\Phi$ minus $\sum a_i\psi_{e_i}$. Its Gaussian $L^2$ inner product with $\psi_u$ is the potential $\mathcal H(u)$. We use Euclidean lengths, the Frobenius norm for arrays and the Gaussian $L^2$ norm for outputs. Constants $C,c$ may change and depend on the data bounds and previous fixed choices. A polynomial bound means a fixed power of $k$ unless specified otherwise. Empty sums and maxima of nonnegative quantities are zero. Unqualified coordinate sums run over teachers.
 
 **Lemma 2 (field).** With $\nabla_s$ the spherical gradient, the kernel and the motion in the current field are
 $$
@@ -397,7 +397,7 @@ $$
  0\le V_i/u_i\le C b_i b_{\rm peak}/L+k^{-200},\qquad
  |V|+|u\cdot\nabla V|\le C\sum_{\rm all} U_i b_i/L+k^{-200}.       \tag{12}
 $$
-Use (F9) and the coordinate comparison, (1), with the bounded
+Use (F9) and the coordinate comparison following (3) together with the length bound derived there from (1), with the bounded
 Gaussian mixed fourth moments to bound $\int w_i^2w_j^2d\mu$
 by $C b_i b_j/L$. Indeed the mixed moment is the integral of $z_i^2z_j^2/|z|^2$ over retained labels, and $\mathbb E q_i^2q_j^2\le3$. The maximum diffuse square is $O(s/L)$
 (the complementary bound is $O(k(\log d)^3/(d L))$), so the
@@ -413,11 +413,11 @@ $O(k e^{-J/2}+e^{-10J})$ by Lipschitz continuity of
 $v\arcsin v$ in angle for the ambient extension of (F4).
 Evaluating a true assigned rate on its axis costs at most $Ck e^{-J/2}$ by the global gradient bound. In particular $f_i^p=-2V(e_i)+O(k^{-200})$.
 
-On the background $U_i\le Cs b_i/L$ for teachers, so $\sum_i U_i^2\le Cs^2\sum_i b_i^2/L^2$. The common correction $\mathcal C(u)$ in (F7), and hence its average in (2), has modulus at most
+On the background $U_i\le Cs b_i/L$ for teachers, so $\sum_i U_i^2\le Cs^2\sum_i b_i^2/L^2$. The common correction $\mathcal C(u)$ in (F7), and hence its contribution to the averaged background errors in (2) as defined after (F8), has modulus at most
 $$
  C s^2\,{\sum_{\rm all} b_i^2\over L^2}+O(k^{-200})               \tag{13}
 $$
-using (12), (1), and absorbing the exponentially small complementary
+using (12) and the coordinate and length comparisons following (3), and absorbing the exponentially small complementary
 contributions in the remainder. For the own teacher term the
 individual bound is $Cs b_i/L$ and the averaged bound $C b_i/L$.
 By (3),(5),(6), each $\int b_i/L\le 2H^{-25}$.
@@ -441,7 +441,7 @@ separate bounds alone. While any of those lines still waits,
 use the **last** one to hit (or a survivor), with $b_i\ge c$,
 to bound $\int 1/L\le C H^{-25}$ up to that time. Thereafter
 use (5) for the entire set.
-For this fixed set (13) and (14) therefore control the integral of the maximum error, including the own terms. In (9a) discard the nonnegative source to bound the negative part by an exponential convolution with $C(|l|+\max_{\rm set}|f|)$ and deletions, since $2(b_i+gp_i)\ge c$. Take the maximum under this common majorant. For $(p_i-a_i)_+$ the damping on its positive set is at least $2g$ and $-b_i-2V(e_i)\le0$, leaving $Cl_+$, negligible errors and injections. The initial maxima cost $O(1)$. Finally integrate $|a_i-p_i|\le b_i+(d_i)_-+(p_i-a_i)_+$ from each hit. This proves (9). The restriction to $I_v$ matters since each new activation can bring an order-one negative deviation. $\square$
+For this fixed set (13) and (14) control the common term. The preceding last-hit argument and (5) control the maximum of the own terms. In (9a) discard the nonnegative source to bound the negative part by an exponential convolution with $C(|l|+\max_{\rm set}|f|)$ and deletions, since $2(b_i+gp_i)\ge c$. Take the maximum under this common majorant. For $(p_i-a_i)_+$ the damping on its positive set is at least $2g$ and $-b_i-2V(e_i)\le0$, leaving $Cl_+$, negligible errors and injections. The initial maxima cost $O(1)$. Finally integrate $|a_i-p_i|\le b_i+(d_i)_-+(p_i-a_i)_+$ from each hit. This proves (9). The restriction to $I_v$ matters since each new activation can bring an order-one negative deviation. $\square$
 
 **Lemma A6 (forward bounds).** On an interval starting
 at $v$ with $L(v)\le W$,
@@ -869,7 +869,7 @@ $2T+k^{100}$ in place of $2T$, gives $M\ge k^{-C}$ and
 $b_i\ge k^{-C}$ (the $O(H)$ constant increases). In detail,
 use the last crossing of $k/(1+2T+k^{100})$, and
 $b_i(t)\ge c(M(t)/(Ck))^\theta/(1+2T+k^{100})$
-from hit. The remaining estimates up to (11) require only
+from hit. The remaining estimates through (11) and the subsequent truncated-log argument in Lemma A5 require only
 these polynomial bounds, the floors and the separate error
 integrals. Thus $\int |l|\le CH$, and the learned maximum
 bound from (5) gives $\int\max b_i\le CH$ on the extension.
@@ -891,9 +891,7 @@ numerator on a survivor by $C s \mathfrak r b_{\max}/(1+b_{\max}u_{\rm int})$
 and the sum below by $c \mathfrak r B(t_f)/(1+b_{\max}u_{\rm int})$.
 Complement numerators are negligible by the polynomial floors
 and the initial cuts. Thus every background square is
-$\le C H^{-65}$. (F9) now bounds each paired error by
-$C H^{-65} b_i+k^{-200}$ (also off span), and the own
-and common higher teacher terms by $C H^{-65}\max|a_i-p_i|$.
+$\le C H^{-65}$. (F9) now bounds each paired error by $C H^{-65} b_i+k^{-200}$ (also off span). The bounds in (F5) applied to (F7) bound the own and common higher teacher terms by $C H^{-65}\max|a_i-p_i|$.
 The pole and omission discrepancies cost $O(k e^{-J/3})$.
 By (25) this strictly improves both rate tests, including their
 initial values.
@@ -934,8 +932,7 @@ $$
                      C_3(\log d+\sqrt k).                        \tag{27}
 $$
 Before reset use Lemma A1 with $|S-A|+N_{\rm full}+R$ and the covariance
-argument of (26), during learning use (4),(12) or the same
-covariance argument, and on the extension use (25) to (26).
+argument of (26), during learning use (4) and the same covariance argument for the Hessian, with (12) for the lower derivatives, and on the extension use (25) to (26).
 $C_3$ is independent of the upper constant in $k=O((\log d)^2)$.
 For a fixed field the Hessian of $r_z\mathcal H(\widehat z)$ in radial and tangent coordinates is
 $$
@@ -1212,7 +1209,7 @@ The additive error integrates to $O_{\eta_{\rm low},c}(D\log d/k)=O_{\eta_{\rm l
 $$
  O(U_{\rm mass}^{1/4}J_{\rm row}^{3/2}+J_{\rm row}^2). \tag{B40}
 $$
-This is the estimate of Lemma A12, (27b), which is independent of the rank. Indeed the sign change for directions at angle $\vartheta$ restricts the Gaussian to wedges of probability $\vartheta/\pi$, independent of planar radius and orthogonal coordinates. The derivative of $\Phi$ therefore varies by $O(\sqrt{|z||h|}+|h|)$ over displacement $h$, using the size bound for $|h|\ge |z|/2$. Integrate and use Hölder's inequality, equally for integrals over labels.
+This is the estimate (27b) in the proof of Lemma A12, which is independent of the rank. Indeed the sign change for directions at angle $\vartheta$ restricts the Gaussian to wedges of probability $\vartheta/\pi$, independent of planar radius and orthogonal coordinates. The derivative of $\Phi$ therefore varies by $O(\sqrt{|z||h|}+|h|)$ over displacement $h$, using the size bound for $|h|\ge |z|/2$. Integrate and use Hölder's inequality, equally for integrals over labels.
 
 For a fixed comparison residual with potential $\mathcal H$, the row field is the gradient of $-|z|^2\mathcal H(\widehat z)$. The Hessian of $|z|^2\mathcal H(\widehat z)$ in radial and tangent coordinates is
 $$
@@ -1297,13 +1294,13 @@ $$
  (J_F^2)'/2\le G_0 J_F^2+C(\sqrt k J_F^3+J_F^4)
                  +C\sqrt k J_F\sum|\Delta p_i| . \tag{B50}
 $$
-Use the curvature of the first history, with its global bound on the final interval. Indeed the background difference gives the same negative square as (B42) with (B40), and the pole difference contributes the last term by the derivative bound. Common cuts decrease the square. Up to $k^{-110}$ aggregate and individual relative stops, $k^{100}(\sqrt k k^{-110}+k^{-220})=o(1)$. Divide by the norm, regularizing it by $\sqrt{J_F^2+\epsilon^2}$ and taking $\epsilon\downarrow0$. Integration bounds $J_F$ by $k^C\int\sum|\Delta p_i|$. Each absolute row distance satisfies the individual inequality with curvature coefficient and forcing $k^C(J_F+\sum|\Delta p_i|)$ by the derivative bound. Integrate and use polynomial lower lengths to get the same polynomial estimate for relative distances. Thus for exponentially close forcings in integrated norm the stops improve, and both continuum and individual outputs differ by at most a polynomial times that norm.
+Use the curvature of the first history, with its global bound on the final interval. Indeed the background difference gives the same negative square as in the derivation of (B42) from (B40), and the pole difference contributes the last term by the derivative bound. Common cuts decrease the square. Up to $k^{-110}$ aggregate and individual relative stops, $k^{100}(\sqrt k k^{-110}+k^{-220})=o(1)$. Divide by the norm, regularizing it by $\sqrt{J_F^2+\epsilon^2}$ and taking $\epsilon\downarrow0$. Integration bounds $J_F$ by $k^C\int\sum|\Delta p_i|$. Each absolute row distance satisfies the individual inequality with curvature coefficient and forcing $k^C(J_F+\sum|\Delta p_i|)$ by the derivative bound. Integrate and use polynomial lower lengths to get the same polynomial estimate for relative distances. Thus for exponentially close forcings in integrated norm the stops improve, and both continuum and individual outputs differ by at most a polynomial times that norm.
 
 There are at most $1+k^8$ rounded vectors, each with log count $O(k\log k)$. Include the last cut index and endpoint side so that no unmatched deletion is crossed. Record pole values on time cells of length $h_F=e^{-.3D}$, rounding values and endpoints at this precision. On full cells total variation times spacing plus $O(kt h_F)$ bounds the integrated path difference for matching records. Partial cells and unmatched time at the endpoint cost $k^C h_F$ by bounded forces and polynomial speeds. Thus a deterministic representative from each occupied class suffices with interpolation error $k^C h_F$. The log count is at most $O(k^9\log k)+k^C e^{.3D}$. For a fixed representative the sampled background output, zero on exclusions, has expected norm error at most $k^C/\sqrt m$ and changing one label costs $k^C/m$. Bounded differences at $e^{-D/5}/4$ gives negative log failure at least $e^{.6D}/k^C$. This beats the log count and $k^C h_F=o(e^{-D/5})$. Hence the sampled background output differs from its integral by at most $e^{-D/5}$ also on paths selected by the sample.
 
 **Actual distance.** The mean of the sampled output bounds sampled mass, giving total compared mass $O(k)$ and
 $\mathcal E\lesssim\sqrt{k}J_0+M_u+e^{-D/5}$
-by the derivative bound and bounded feature value and spherical derivative in $L^2$. Add to the diffuse output differential the assigned terms $rD\psi_u[(I-uu^T)(u-e)]$. These pair with minus the output discrepancy in the half derivative of the angular distance square. By (B40) the total remainder is $C(k^{1/4}J_0^{3/2}+J_0^2)$ since removing the radial part costs $O(r|u-e|^2)$ per assigned row. Complete the negative square as in (B42), adding $C\mathcal E J_0^2$ for the radial discrepancy. Thus
+by the derivative bound and bounded feature value and spherical derivative in $L^2$. Add to the diffuse output differential the assigned terms $rD\psi_u[(I-uu^T)(u-e)]$. These pair with minus the output discrepancy in the half derivative of the angular distance square. By (B40) the total remainder is $C(k^{1/4}J_0^{3/2}+J_0^2)$ since removing the radial part costs $O(r|u-e|^2)$ per assigned row. Complete the negative square as in the derivation of (B42), adding $C\mathcal E J_0^2$ for the radial discrepancy. Thus
 $$
  (J_0^2)'\le C(G_0+k e^{-A_c/2})J_0^2+
  C(e^{-2D/5}+M_u^2+\sqrt k J_0^3+J_0^4). \tag{B51}
@@ -1490,7 +1487,7 @@ $$
 $$
 Finally the terminal reciprocal is $O_{\upsilon}(D^{2.1}/n+D^2/k^2)$ by (B63), (B66) and $Z^2\gtrsim L_q$ or the modulus stop. Rescalings cost less than any fixed inverse power by the deletion estimate. This proves (B70).
 
-For (B71), (B55), (B63), (B66) give transverse teacher squares $y_j^2=q_j^2(1+O_{\upsilon}((1+\log^2D)/D))+O(k^{-100})$ by upper and lower integration, using the refined start. The complementary contribution divided by $B$ is $O_P(1/D)$ by (B56) and Lemma B6 since $n_o\lesssim n_o(0) B_g^{1/\nu}$ and $B_g\le B/k$, $B_g\ge k^{-C}$. Removing the designated summand costs $O_{\upsilon}(D/B)$ in relative terms. Hence $Z_{-i}^2/B=L_q/B+O_{\upsilon,P}((1+\log^2D)/D)$, bounded above and below by constants. No transverse cap or cutoff can intervene before the designated cap, since $Z^2\le Z_{-i}^2/\gamma$ and $b_i\ge c'$ while waiting. The difference between $B/Z^2$ and $B/Z_{-i}^2$ costs $O_{\upsilon}(D^2(1+H)/n)$ since the difference is $U_i B/Z_{-i}^2$ and $\int U_i\lesssim1+H$ from (B58), also through cap. The other errors are as in (B70), proving (B71). These rows have mass at cap $\ge k^{-C(\upsilon)}/m$ by (B59) as in (B62), since the transverse maximum square integrates to $O_{\upsilon}(\log^2 D/D)$.
+For (B71), (B55), (B63), (B66) give transverse teacher squares $y_j^2=q_j^2(1+O_{\upsilon}((1+\log^2D)/D))+O(k^{-100})$ by upper and lower integration, using the refined start. The complementary contribution divided by $B$ is $O_P(1/D)$ by (B56) and Lemma B6 since $n_o\lesssim n_o(0) B_g^{1/\nu}$ and $B_g\le B/k$, $B_g\ge k^{-C}$. Removing the designated summand costs $O_{\upsilon}(D/B)$ in relative terms. Hence $Z_{-i}^2/B=L_q/B+O_{\upsilon,P}((1+\log^2D)/D)$, bounded above and below by constants. No transverse cap or cutoff can intervene before the designated cap, since $Z^2\le Z_{-i}^2/\gamma$ and $b_i\ge c'$ while waiting. The difference between $B/Z^2$ and $B/Z_{-i}^2$ costs $O_{\upsilon}(D^2(1+H)/n)$ since the difference is $U_i B/Z_{-i}^2$ and $\int U_i\lesssim1+H$ from (B58), also through cap. The other errors are as in (B70), proving (B71). These rows have mass at cap $\ge k^{-C(\upsilon)}/m$ by (B59) as in the proof of (B62), since the transverse maximum square integrates to $O_{\upsilon}(\log^2 D/D)$.
 
 The crucial time error is
 $$
@@ -1516,13 +1513,13 @@ $$
 
 **Proof.** If the first type of date is already past by $\Delta_{\rm tr}$ at time $t\le T_{\rm cr}$, the unrounded passage occurred by its record. The good winner has capped by the record plus $o(\Delta_{\rm tr})$ if still waiting by Lemma B13. Its mass at cap is at least $k^{-C}/m$. The assignment delay $O(A_c+1)$ and Lemma B8 would give $p_i(t)\ge\exp(4\beta a_i(\Delta_{\rm tr}-o(\Delta_{\rm tr}))-O(1+H))$ under continued waiting, a contradiction.
 
-For the other dates take the bin $j=\lceil r_i(w)+D^{.96}\rceil$. By (B63), (B33) the relevant $r_i(w)\gtrsim_{\upsilon} D$. Choose $c$ smaller than this lower coefficient. For every integer bin from $\lceil cD\rceil$ through $D-D^{.96}$ there are at least $m\exp(-j-O(\log D))$ good rows per column with all transverse scores $O(\log^2 D)$. Indeed before discards this follows by independence in a row, normal tails and a binomial lower tail with exponential mean, then subtract polynomially many discards. Increasing the score by $D^{.96}$ lowers the reciprocal threshold by at least a constant times $D^{.96}$ since these scores are $O(D)$. By (B71), since $E(n)=O_{\upsilon}(D^{.51})$, the bin rows have capped by $w$ if still waiting. Sum their cap gains as in (B62). This forces hit by the proposed date plus $O_{\upsilon}(D^{.96}+H+A_c+1)$. Both arguments apply if the deadline with slack is available.
+For the other dates take the bin $j=\lceil r_i(w)+D^{.96}\rceil$. By (B63), (B33) the relevant $r_i(w)\gtrsim_{\upsilon} D$. Choose $c$ smaller than this lower coefficient. For every integer bin from $\lceil cD\rceil$ through $D-D^{.96}$ there are at least $m\exp(-j-O(\log D))$ good rows per column with all transverse scores $O(\log^2 D)$. Indeed before discards this follows by independence in a row, normal tails and a binomial lower tail with exponential mean, then subtract polynomially many discards. Increasing the score by $D^{.96}$ lowers the reciprocal threshold by at least a constant times $D^{.96}$ since these scores are $O(D)$. By (B71), since $E(n)=O_{\upsilon}(D^{.51})$, the bin rows have capped by $w$ if still waiting. Sum their cap gains using Lemma B8 and the good-row count just proved, as in the proof of (B62). This forces hit by the proposed date plus $O_{\upsilon}(D^{.96}+H+A_c+1)$. Both arguments apply if the deadline with slack is available.
 
 For the other inclusion consider a hit at $t$ on a nonexcluded column $i$, and its assigned contributors including incoming ones. Each is good and has an entry on $i$ by assignment, since otherwise it could not reach assignment square. Every competing score is $\le(1-c/2)D$ by the large score sum with $\delta_0<c/4$.
 
 For each competing entry while its own line $j$ waits, apply (B70) to the contributor and (B71) to good rows on that line with bin $\lceil s_j+5D^{.96}\rceil$. This bin lies below $D-D^{.96}$ for large $d$. Its good rows have capped by that entry, since increasing the score decreases the threshold by $\gtrsim D^{.96}$. Thus the charge at rate $4\beta a_j$ from entry through that line's hit or the contributor endpoint, whichever is first, is at most $s_j+O_{\upsilon}(D^{.97})$ in log mass. Indeed once the assignment delay is available the count and Lemma B8 give $C\ge p_j\ge\exp(-\lceil s_j+5D^{.96}\rceil+4\beta a_j\,\text{duration}-O_{\upsilon}(1+H))$ at the waiting endpoint. A shorter duration is covered by $O(1+A_c)$. This uses no winner on the competing column, so also applies there after a column exclusion.
 
-Entries below $cD$ stay bounded multiples plus negligible errors before cutoff and negligible afterwards by (B55), (B66). Their total fourth-order cost in (B60) is $O_{\upsilon}(1)$ by $O_{\upsilon}(D/B)$ for the maximum square and (B63). Each of the bounded number of larger entries costs $O_{\upsilon}(1+H)$ while waiting before entry by (B58) and the cutoff bound, and after its hit by (B25) and the absolute pole deficit integral proved above. A waiting coordinate below both thresholds at cutoff remains negligible.
+For scores below $cD$, the lifted moduli are bounded by constant multiples of $|q_i|$ up to negligible errors before cutoff by Lemma B9 and (B63), (B66). Their direction squares are negligible afterwards by the cutoff assertion of Lemma B9. Their total fourth-order cost in (B60) is $O_{\upsilon}(1)$ by $O_{\upsilon}(D/B)$ for the maximum square and (B63). Each of the bounded number of larger entries costs $O_{\upsilon}(1+H)$ while waiting before entry by (B58) and the cutoff bound, and after its hit by the absolute pole deficit integral in (B23). A waiting coordinate below both thresholds at cutoff remains negligible.
 
 On the destination pay the full rate $4\beta a_i$ from entry $z$ through $t$, including after assignment. Group contributors by the score specifications in (B67). Multiplying the initial mass bound $Ck/m$ by the count cancels the competing charges up to $O_{\upsilon}(D^{.97})$ in the logarithm, since only $O_c(1)$ floors are restored. More explicitly each group contributes at most
 $$
@@ -1530,7 +1527,7 @@ $$
 $$
 The hit mass is at least $.1$, so by the polynomial group count some contributor satisfies $4\beta a_i(t-z)\ge s_i-O_{\upsilon}(D^{.97})$. In particular $t-z\gtrsim_{\upsilon} D$.
 
-For $s_i\ge D-10D^{.96}$ the first recorded passage occurs by $z+o(\Delta_{\rm tr})$ by (B75), since rounding down costs at most $O(D^{-3} k/D^2)$ ordinary time plus two grid steps. Since $D-s_i\le10D^{.96}$ and $4\beta a_i(t-z)\ge s_i-O_{\upsilon}(D^{.97})$, the first date is at most $t+o(\Delta_{\rm tr})$. Otherwise at the next record after $z$, (B70) gives $r_i(w)\le s_i+O_{\upsilon}(D^{.51})\le D-3D^{.96}$, so the second date works. All records used here exist by the lower bound on $t-z$. Nesting extends the assertion to every later test time. At an incoming endpoint use the same bounds with slack or take limits from below. This proves (B76). $\square$
+For $s_i\ge D-10D^{.96}$ the first recorded passage occurs by $z+o(\Delta_{\rm tr})$ by the passage estimate following (B75), since rounding down costs at most $O(D^{-3} k/D^2)$ ordinary time plus two grid steps. Since $D-s_i\le10D^{.96}$ and $4\beta a_i(t-z)\ge s_i-O_{\upsilon}(D^{.97})$, the first date is at most $t+o(\Delta_{\rm tr})$. Otherwise at the next record after $z$, (B70) gives $r_i(w)\le s_i+O_{\upsilon}(D^{.51})\le D-3D^{.96}$, so the second date works. All records used here exist by the lower bound on $t-z$. Nesting extends the assertion to every later test time. At an incoming endpoint use the same bounds with slack or take limits from below. This proves (B76). $\square$
 
 **Lemma B15 (size of the prediction family).** Consider revelations with at least one mark per column, at most one per row and every marked score at most $2D$. Conditional only on such a revelation, all possible prediction sets at test times through $T_{\rm cr}+10\Delta_{\rm tr}$ belong to a family of log count $O_{\upsilon}(D^{.002}\log D+\log k)$. With probability $1-o(1)$ on every sample, for every such set $I$ and each of the two weight vectors $h=(1,\ldots,1)$ and $h=(a_1,\ldots,a_k)$,
 $$
@@ -1551,7 +1548,7 @@ For a fixed family given the marks, the exponential moments in Lemma B12 and a u
 $$
               \mathcal U(t+5\Delta_{\rm tr})\subset \mathcal P(t+3\Delta_{\rm tr})\subset \mathcal U(t+\Delta_{\rm tr}). \tag{B79}
 $$
-All lines hit by $t+5\Delta_{\rm tr}$ have age at least $3\Delta_{\rm tr}$ at $w$ and contribute at most $Ck/\Delta_{\rm tr}\le CD^{1.991}=o(D^2)$ to $B(w)$ by the age bound. Excluded columns cost $O(a\log D)=o(D^2)$ in $B$. Other lines have $b_i(w)\le a_i+E_+(w)$ with $\int E_+\lesssim1$, $0\le E_+\le C$. Indeed $b_i-a_i$ on its positive part has damping at least two and forcing $C(l_++\mathcal F)$, with favourable deletions. The lines in the prediction off exceptions have $b_i(t)\ge c'$ and $b_i(t)\ge a_i-E_b(t)-C e^{-c'\Delta_{\rm tr}}$ by (B24). Thus with $\mathcal P_*=\mathcal P(t+3\Delta_{\rm tr})$,
+All lines hit by $t+5\Delta_{\rm tr}$ have age at least $3\Delta_{\rm tr}$ at $w$ and contribute at most $Ck/\Delta_{\rm tr}\le CD^{1.991}=o(D^2)$ to $B(w)$ by the age bound. Excluded columns cost $O(a\log D)=o(D^2)$ in $B$. Other lines have $b_i(w)\le a_i+E_+(w)$ with $\int E_+\lesssim1$, $0\le E_+\le C$. Indeed $b_i-a_i$ on its positive part has damping at least two and forcing $C(l_++\mathcal F)$, with favourable deletions. The lines in the prediction off exceptions have $b_i(t)\ge c'$ and $b_i(t)\ge a_i-E_b(t)-C e^{-c'\Delta_{\rm tr}}$ by (B10) and (B24), respectively. Thus with $\mathcal P_*=\mathcal P(t+3\Delta_{\rm tr})$,
 $$
  B(w)\le (1+E_+(w))\sum_{\mathcal P_*}a_i+o(D^2),\quad
  \sum_{\mathcal P_*}a_i\le (1+C E_b(t)+C e^{-c'\Delta_{\rm tr}}) L_q(t)+o(|\mathcal P_*|+D^2). \tag{B80}
@@ -1578,7 +1575,7 @@ If the crossing occurs at a cut, use the incoming vector up to that cut and char
 $$
  Z^2\ge(1-O_R(\varepsilon+\varepsilon_s+1/R_{\rm test})-o(1))B \tag{B83}
 $$
-before cutoff. Count the entries in $\mathcal J_q$. Those below $s_c$ remain bounded multiples up to the additive allowance by Lemma B9, $s_c\lambda\le L_0\eta$, and after cutoff are negligible. Together they cost $O_R(1)$ in (B60) by the maximum square bound $C s_c/B$ before cutoff.
+before cutoff. Count the indices in $\mathcal J_q$. Coordinates with scores below $s_c$ remain bounded multiples up to the additive allowance by Lemma B9, $s_c\lambda\le L_0\eta$, and after cutoff are negligible. Together they cost $O_R(1)$ in (B60) by the maximum square bound $C s_c/B$ before cutoff.
 
 On exceptional rows work through $T_{\rm cr}'$. By (B64), (B25), at every waiting endpoint $v\le T_{\rm cr}'$,
 $$
@@ -1617,7 +1614,7 @@ $$
 $$
 Thus the per-entry costs divided by the score are at most $o(1)+C_R\alpha$. On nonexceptional rows $N_q\le w$ and $w\ge s_c/2$ absorbs fixed errors even with an empty counted set. On exceptional rows use the total score bound $(1+\delta_0)D$ for large scores. This leaves a fixed saving $\kappa_R>0$, reserved first with $\alpha,\delta_0$ and lower order losses set to zero and then reduced to allow sufficiently small positive $\alpha,\delta_0$.
 
-The gain is at most $(1-\kappa_R)w$ on nonexceptional rows and $(1-\kappa_R)D$ through $T_{\rm cr}'$ on exceptional rows. The last strip through $T_{\rm cr}$ costs $O_R(\Delta_{\rm tr})=o(D)$, also if $T_{\rm cr}'=0$. After a small crossing it costs at most $C_R\sqrt \upsilon D+o(D)$ by Lemma B11 and the bounded global potential. Choose $\upsilon$ below both $c\eta_{\rm low}$ from (B63) and the bound giving $C_R\sqrt \upsilon<\kappa_R/2$, then choose $\omega,c(\upsilon),\delta_0$ as required above. The leading savings are independent of $\upsilon$.
+The gain is at most $(1-\kappa_R)w$ on nonexceptional rows and $(1-\kappa_R)D$ through $T_{\rm cr}'$ on exceptional rows. The last strip through $T_{\rm cr}$ costs $O_R(\Delta_{\rm tr})=o(D)$, also if $T_{\rm cr}'=0$. After a small crossing it costs at most $C_R\sqrt \upsilon D+o(D)$ by Lemma B11 and the bounded global potential. Choose $\upsilon$ below both $c\eta_{\rm low}$ from the choice preceding (B63) and the bound giving $C_R\sqrt \upsilon<\kappa_R/2$, then choose $\omega,c(\upsilon),\delta_0$ as required above. The leading savings are independent of $\upsilon$.
 
 With reset masses at most $Ck/m$ the sum of all charges is bounded by
 $$
@@ -1630,7 +1627,7 @@ for $2\delta_0<\kappa_R/2$ and $10\alpha<\kappa_R/5$. $\square$
 
 **Proof.** Intersect the simultaneous events above. At reset the initial tail has negligible mass by Lemma B10, the initial grid test and the reset mass bound. There are no caps since the sample squares in direction are $O(D/k)$. The restriction gives the initial moment bounds and diffuse support directly. Sampling and initial distances give the field bound. As in Lemma B7, (F9) then gives the rate bounds with strict slack.
 
-On every continuous prefix allow equality at first contact. Lemmas B3 to B7 improve the moment, support, field and distance estimates under the mass budgets. Lemmas B8 to B11 give the lifts and deadlines. Lemmas B12 to B15 use the projection estimates on good rows before Lemma B16 extends the integral bound to all rows. Lemma B17 now improves both budgets, paying the last strip for this endpoint. All the probability bounds cover the choices on such prefixes without a union over stopping times.
+On every continuous prefix allow equality at first contact. Lemmas B3 to B7 improve the moment, support, field and distance estimates under the mass budgets. Lemmas B8 to B11 give the lifts and deadlines. Lemmas B12 to B15 give good-row projections, passages, predictions and concentration. Lemma B16 then proves (B64) for all rows on the shortened interval. Lemma B17 now improves both budgets, paying the last strip for this endpoint. All the probability bounds cover the choices on such prefixes without a union over stopping times.
 
 At an assignment event include all candidate injections in the single charge sum on the left along with past injections and remaining tails. A hit caused by the jump need not yet be counted. On a simultaneous grid event include sampled survivors failing the proposed test on the incoming vector in that same sum. They qualify by their score or by a bad level at the incoming vector, and their actual trajectories satisfy the estimates from reset even while retained. Thus the budget is available before changing membership.
 
@@ -1656,7 +1653,7 @@ By age and (B23), $\max b_i+n_o+c_o+m_b\lesssim(1+v)^{-1}$ even for $m_b$ initia
 $$
  |l|+\max |d_i|+\max |a_i-p_i|+\max b_i+n_o+c_o\lesssim(1+v)^{-1}. \tag{B92}
 $$
-By (F9) the paired terms are $O(Q_+/(1+v))$ since $k e^{-c/Q_+}$ is smaller than every fixed inverse power of $k$. Higher teacher errors on support in (F7) have the same size by (B92). All constants are independent of fixed $K_+$ for sufficiently large $d$. This improves (B90) for large $K_+$, including at the initial time where (B45) and the bounded moments already give these estimates.
+By (F9) the paired terms are $O(Q_+/(1+v))$ since $k e^{-c/Q_+}$ is smaller than every fixed inverse power of $k$. Higher teacher errors on support in (F7) have the same size by (B92). All constants are independent of fixed $K_+$ for sufficiently large $d$. This improves (B90) for large $K_+$, including at the initial time where (B45), the individual bound in its proof and the bounded moments already give these estimates.
 
 The absolute potential and the upper row curvature of $-|z|^2\mathcal H(\widehat z)$ are $O((1+v)^{-1})$ globally. Indeed for a unit tangent $\xi$, $\xi_i^2\le1-u_i^2$ controls the singular second derivative on the at most four coordinates with $|u_i|>1/2$. On the rest sum bounded multiples of $\xi_i^2$. Values and gradients of the teacher terms are bounded using $|J_4'(x)|\le C|x|$ and (B92). For $-V$ drop the nonpositive projected Hessian and bound values and gradients by $C(\max b_i+c_o)$ by covariance Cauchy-Schwarz with the same derivative estimate. Use (B41), splitting segments at zero where the row gradient is continuous. The integral of the bound is $O(1+H)$, preserving polynomial upper and lower surviving lengths.
 
@@ -1693,13 +1690,13 @@ All choices of fixed constants are independent of $k$. The exponents in the test
 | 2 | $C_{\rm en},K_{\rm rev},c_1$ in Section 4 | Choose the energy bound, then $(1-\theta)\log K_{\rm rev}>C+3$ in (8), then the small active fraction for (11). Use the resulting floors and contraction bounds. |
 | 3 | $s,J,\Delta,\gamma_A,\xi$ in Sections 3 to 6 | Use $H^5,H^2,k^{-6}$. Take $\gamma_A$ small in (23b), then $0<\xi<1/2$ with $(1-\gamma_A)^2(1+4\xi)<1$. |
 | 4 | $\rho,\rho_A,\epsilon,R_0,C_T$ | Choose small squares and tolerance for (20) and (23), then large $R_0$. Take $C_T$ large for activation and (20). The preceding estimates need only $2T\le k/H^{105}$. |
-| 5 | $\kappa_A,\zeta$ in Lemma A9 | Reserve a smaller saving than the leading margin. Take $0<\zeta<\kappa_A/2$ and enlarge $R_0$ if needed for (20a). |
+| 5 | $\kappa_A,\zeta$ in Lemma A9 | Reserve a smaller saving than the leading margin. Take $0<\zeta<\kappa_A/2$ and enlarge $R_0$ if needed for the bad-level estimate in Lemma A9 obtained by applying (20a) to (20b). |
 | 6 | $C_3,C_4,C_5,C_6,\eta_{\rm low}$ | Use (27) through (27d), $C_6>2(C_5+2C_4+6)$, then $C_6\sqrt{\eta_{\rm low}}\le1/2$. |
-| 7 | $D_*,h_0,h$ | For Proposition B1 fix the box and excursion bounds of Lemma B3. Require $2(1+C)h_0<D_*$ in (B19), then $Ch<1/2$ after (B22). Fix the bounds of Lemmas B4 and B5. |
+| 7 | $D_*,h_0,h$ | For Proposition B1 fix the box and excursion bounds of Lemma B3. Require $2(1+C)h_0<D_*$ just after (B19), then $Ch<1/2$ after (B22). Fix the bounds of Lemmas B4 and B5. |
 | 8 | $\gamma_0,\gamma,L_0,c_0$ in Proposition B1 | Use the $.12$ and $.04$ margins in Lemma B8 and fit the smaller cap inside the larger one after propagation. Take $L_0$ large by (B25), (B62) with $\epsilon_1<.1$, then $c_0$ small by (B29). |
-| 9 | $K,\eta,L_{\rm cut}$ in Proposition B1 | Dominate the individual bound in Lemma B7. Take $CK\eta L_0<1/2$ and $\eta L_0$ small for Lemma B9 on regular rows. Take $L_{\rm cut}$ large in (B57). |
+| 9 | $K,\eta,L_{\rm cut}$ in Proposition B1 | Dominate the individual bound in Lemma B7. Take $CK\eta L_0<1/2$ and $\eta L_0$ small for Lemma B9 on regular rows. Take $L_{\rm cut}$ large as specified just after (B57). |
 | 10 | $\eta_o,C',C_b$ | Choose the initial restrictions. Under the coarse ratio and maximum bounds use (B37) and teacher growth to leave half the initial interval. |
-| 11 | $\mu_1,\epsilon_1,\delta_1,\kappa_R$ | Take $R\mu_1<.01$, fit the bin of (B86) and ensure $\chi<1$. Reserve a strictly smaller saving than both leading margins in Lemma B17. |
+| 11 | $\mu_1,\epsilon_1,\delta_1,\kappa_R$ | Take $R\mu_1<.01$, fit the bin chosen just before (B86) into the range of Lemma B10 and ensure $\chi<1$. Reserve a strictly smaller saving than both leading margins in Lemma B17. |
 | 12 | $\rho_1,\varepsilon,\varepsilon_s,R_{\rm test}$ in Proposition B1 | Take the first three small for (B62), (B85), then the last large for (B85) and Lemma B10. |
 | 13 | $\alpha,\upsilon,\omega,c(\upsilon),\delta_0$ | Take $\alpha$ small for per-entry costs and $10\alpha<\kappa_R/5$. Take $\upsilon<c\eta_{\rm low}$ with $C_R\sqrt\upsilon<\kappa_R/2$, then $\omega,c(\upsilon)$ small for cubic bounds and bins. Choose $\delta_0<c(\upsilon)/4$ small for counts and savings with $2\delta_0<\kappa_R/2$. |
 | 14 | $K_+$ | Choose a large constant for (B90) using (B92). |
