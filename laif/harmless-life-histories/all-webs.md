@@ -12,7 +12,7 @@ The question of [culling.md](culling.md) is whether a cull that varies in time c
 - **Two camps (Corollary 2).** If the species split into two groups, with gains only within a group and burdens only between the groups, and (B) holds, V is attained by a constant. The best constant cull is then optimal for every timing if this constant needs no more parents than were born.
 - **The condition on the gains is needed.** If the gains are above the limit in (B), there is a timing for which the average yield can be made as large as one likes by the choice of the cull and the history. At the limit itself this holds if all r_i are positive.
 
-For a given timing the test is sufficient only. A best pulse can be an unstable solution, and its gain can come from year classes that are absent from the start.
+For a given timing the test is sufficient only. The gain of a best pulse can come from year classes that are absent from the start. What its shares yield from other starts is treated in [holding-the-cull.md](holding-the-cull.md).
 
 Status: Proof.paper; the numbers of the examples: Empirical.computed. Script: `sim/all_webs.py` (births of period 3 to 6 in the examples, and of period 2 to 8 in random webs of one to four species, with all lags free, against V).
 

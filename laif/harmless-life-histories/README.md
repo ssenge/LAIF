@@ -2,6 +2,8 @@
 
 24 Dec 2026
 
+A one-page summary of what is proved, assumed and open: [overview.md](overview.md).
+
 ## Result
 
 A community has $n$ species, for example trees, browsers and predators. The individuals of species $i$ are born in cohorts, survive, reproduce at certain ages, and act on other species at certain ages. The question is which communities have a stable equilibrium for **every** life history, that is, for every fertility schedule and every timing of the interactions, with the total effects $q$ and $G$ below held fixed.
@@ -85,6 +87,7 @@ In `sim/`, seconds each:
 - `all_webs.py`, for [all-webs.md](all-webs.md): births of period up to 8 with free lags against the best two-year pulse, in the examples of the page and in random webs of one to four species with any number of influences.
 - `food_species.py`, for [food-species.md](food-species.md): the bound $W$, the best constant cull and the best admissible two-year pulse for the examples of the page.
 - `several_ages.py`, for [several-ages.md](several-ages.md): small pulses with odd periods, the examples of the page, and random checks of its inequalities.
+- `holding.py`, for [holding-the-cull.md](holding-the-cull.md): the rule with and without errors on random webs, the examples of the page, and averages under fixed shares.
 - `three_species_check.py`, for [three-species.md](three-species.md): the threshold example, averages of predator-prey pairs over random life histories, and the invasion conditions at equilibria for random webs with two mutually excluding species (none passes them all).
 
 ## Persistence without stability
@@ -131,6 +134,7 @@ Prices matter: a harmless web can yield more under a time-varying cull. In one h
 | Predator and prey | The test is an inequality in two real numbers, exact under the condition of the first row. In an example constant culling is optimal for every timing up to a burden of 1.894; beyond it a cull that keeps predators only in every second year class yields more for some timing | Proof.paper; numbers of the example: Empirical.computed |
 | Prey that limits the cull | The page [food-species.md](food-species.md) gives a smaller bound $W\le V$, in which each recruit has a value that depends on the size of its year class; for the webs of [two-year-pulses.md](two-year-pulses.md). For a predator and its prey, with lags and breeding ages of two years allowed, $W$ is the largest average yield of mixtures of two-year pulses in which the parents needed by the prey are dominated by its births in the increasing convex order. It is the exact supremum if this maximum is attained by a single pulse that is constant, has a year without births of one of the two species, or needs no more parents of the prey than were born. A value per recruit that does not depend on the year class can give a strictly larger bound, as in a computed example on the page | Proof.paper; numbers of the examples: Empirical.computed |
 | Several breeding ages | The page [several-ages.md](several-ages.md) treats species with a fixed share of births at each of several ages. The two-year bound extends to them, with a shadow price of offspring. For one species with $q$ above the net effect between cohorts, a positive best constant yield and lags of one and two years allowed, in yearly time, constant culling is optimal for every timing if and only if $q\ge g$, unless the best constant cull takes every animal at one point of life. In that case it can be optimal for every history although $q<g$ | Proof.paper; numbers of the examples: Empirical.computed |
+| Holding a best cull | The page [holding-the-cull.md](holding-the-cull.md), in yearly time with one breeding age per species and with the assumption on the gains of [all-webs.md](all-webs.md): leaving the parents needed for the target births, and culling none if there are too few animals, reaches every periodic target whose shares left to breed are at most one from exactly the starts in which the year classes it uses are present, for every timing. Repeating the shares of a best constant cull, with no reaction to the state, gives at least its yield on average, and repeating those of a best two-year pulse with shares of at most one gives exactly $V$, for the timing for which $V$ is exact; numbers can fall very low on the way | Proof.paper; numbers of the examples: Empirical.computed |
 
 ## Relation to known results
 
@@ -174,3 +178,5 @@ For persistence, average Lyapunov functions [18], invasion rates of structured p
 32. A.-A. Yakubu, M. J. Fogarty. Periodic versus constant harvesting of discretely reproducing fish populations. J. Biological Dynamics (2009). doi:10.1080/17513750802454961
 33. A. K. Supriatna, H. P. Possingham. Optimal harvesting for a predator-prey metapopulation. Bull. Math. Biol. (1998). doi:10.1006/bulm.1997.0005
 34. A. O. Belyakov, V. M. Veliov. Constant versus periodic fishing: age structured optimal control approach. Math. Model. Nat. Phenom. (2014). doi:10.1051/mmnp/20149403
+35. A. Farcas, A. G. Rossberg. Maximum sustainable yield from interacting fish stocks in an uncertain world: two policy choices and underlying trade-offs. ICES J. Marine Science (2016). doi:10.1093/icesjms/fsw113
+36. E. Braverman, D. Franco. Stabilization of structured populations via vector target-oriented control. Bull. Math. Biol. (2017). doi:10.1007/s11538-017-0305-2

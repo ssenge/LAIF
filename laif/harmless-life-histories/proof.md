@@ -20,7 +20,7 @@ C = P - M (net), G = P + M (gross; G = |C| if no pair mixes signs). The diagonal
 A saturated equilibrium is b* ≥ 0 with r_i + (Cb*)_i = Q_i(b_i*) if b_i* > 0, ≤ 0 if b_i* = 0.
 A solution: b_i:[0,∞)→(0,∞), bounded and bounded away from 0 on compact intervals, satisfying the equation with the integrals over a ≤ t, σ ≤ t, plus the contribution of individuals present at t = 0:
 a term f_i(t) with 0 ≤ f_i(t) ≤ h_i(t) exp(Σ_j p_ij sup_{[0,t]} b_j) added to ∫φ_i b_i e^{Λ_i}, and ε_i(t,a) added to Λ_i, with h_i and ε_i bounded, h_i → 0 and ε_i(t,a) → 0 for each a. This covers bounded life spans, and stage models with exponential stages if density acts on fertility or on survival before recruitment.
-If the total burden depends on the mother's age, let k^± have mass at most 1 (p, m the suprema over a) and replace r_i + (Cb)_i by r_i + log∫φ_i(da)e^{Λ_i[b](a)}; (a) holds with the same proof. In this case the criterion with the suprema is sufficient; (b) applies with the totals at the age T_i.
+If the total burden depends on the mother's age, let k^± have mass at most 1 (p, m the suprema over a) and replace r_i + (Cb)_i by r_i + log∫φ_i(da)e^{Λ_i[b]\(a)}; (a) holds with the same proof. In this case the criterion with the suprema is sufficient; (b) applies with the totals at the age T_i.
 
 ## 1. Theorem A (exact, global)
 **(a)** If H is a nonsingular M-matrix, then for every r ∈ R^n there is exactly one saturated equilibrium b*, and for every life history of the class of Section 0 (all φ, k^±) every solution converges to b*.
