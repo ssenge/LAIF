@@ -12,6 +12,8 @@ Here a constant number of areas simulates every computation of time T up to orde
 | Space of the machine | O(n/k) bits [4], O(√n) [1], without a bound for the time | up to T cells, for machines of time T ≤ cn²/(k² ln n) (Theorem 1) |
 | Steps of the network | O(T) [2] | O(T ln T) (Theorem 1) |
 
+The result complements the one of [5]: there the weights fade, and the time may be any polynomial in n, but each step of the machine costs a full sweep over the tape; here the weights never fade, the time is limited, and each step of the machine costs O(ln n) steps of the network on average.
+
 The control is different: in [2] it is done by the network itself, here by a program outside of the network, as in [1].
 
 ## Model
@@ -137,3 +139,5 @@ Run: `python sim/stack.py`, `python sim/inner_edges.py`, `python sim/renewal.py`
 [3] The capacity of a brain area for assemblies of neurons. [spiking-assembly-capacity](../spiking-assembly-capacity/)
 
 [4] C. H. Papadimitriou, S. S. Vempala, D. Mitropolsky, M. Collins, W. Maass. Brain computation by assemblies of neurons. PNAS 117 (2020), 14464-14472. doi:10.1073/pnas.2001893117
+
+[5] More memory for assemblies of neurons, with weights that fade. [spiking-assembly-fading](../spiking-assembly-fading/)

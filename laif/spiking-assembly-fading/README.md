@@ -10,7 +10,7 @@ Here a constant number of areas simulates every Turing machine with space up to 
 |---|---|---|
 | Space | O(n/k) bits [2], O(√n) [1] | cn²/k² cells, for time up to n^C with any constant C (Theorem 1) |
 
-For weights that do not fade, space and time of order n²/(k² ln n) are reached in [3].
+The result complements the one of [3]: there the weights never fade, the machine may run for a time of order n²/(k² ln n) only, and each of its steps costs O(ln n) steps of the network on average; here the weights fade, the machine may run for any polynomial time, and each of its steps costs a full sweep over the tape.
 
 As in [1], a program outside of the network does the control.
 
