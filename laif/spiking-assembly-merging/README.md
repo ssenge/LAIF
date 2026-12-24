@@ -2,7 +2,7 @@
 
 24 December 2026
 
-In the assembly model of [1] a stimulus makes a set of k of the n neurons of a brain area fire again and again, its assembly, and connections between neurons that fire one after the other become stronger by a factor 1 + β. Do similar stimuli get similar assemblies? For two stimuli with a share ρ of common neurons it is shown in [1] (Theorem 3) that the first sets that fire, without plasticity, overlap in a share of about (k/n)^{(1−ρ)/(1+ρ)}, up to logarithms. If the stimuli are shown one after the other with plasticity, the stable parts of the two assemblies are stated in [1] to share at least a constant fraction of this overlap, and a large overlap of the assemblies is expected there, in accordance with simulations. In [3] (Theorem 4) stimuli are random samples from two classes whose cores share a fraction ρ. There it is stated that the two assemblies share at most ρk neurons, if the average weight of the strengthened edges is at most 1 + O(√(ln(n/k)/(pk))/ρ). For how many assemblies the overlaps can be maintained is asked in [1] (Section 6, question 7).
+In the assembly model of [1] a stimulus makes a set of k of the n neurons of a brain area fire again and again, its assembly, and connections between neurons that fire one after the other become stronger by a factor 1 + β. Do similar stimuli get similar assemblies? For two stimuli with a share ρ of common neurons it is shown in [1] (Theorem 3) that the first sets that fire, without plasticity, overlap in a share of about (k/n)^{(1−ρ)/(1+ρ)}, up to logarithms. If the stimuli are shown one after the other with plasticity, the stable parts of the two assemblies are stated in [1] to share at least a constant fraction of this overlap, and a large overlap of the assemblies is expected there, in accordance with simulations. In [3] (Theorem 4) stimuli are random samples from two classes whose cores share a fraction ρ. There it is stated that the two assemblies share at most ρk neurons, under a condition on the average weight of the edges from the first stimulus to its assembly. If this average is understood as the mean input from the stimulus divided by pk, then for fixed stimuli, small p and n → ∞ the condition becomes ρ < ρ\* with the threshold ρ\* below. For how many assemblies the overlaps can be maintained is asked in [1] (Section 6, question 7).
 
 We determine the overlap of the two assemblies for two fixed stimuli, when each of them is shown for a constant number of steps. In the limit of large n it is all or nothing. There is a sharp threshold
 
@@ -12,12 +12,12 @@ where T is the number of steps for which each stimulus is shown and β\* is the 
 
 | Two stimuli with a share ρ of common neurons, shown one after the other for T steps each | Previous best bound | Here |
 |---|---|---|
-| Upper bound for the overlap, ρ < ρ\* | ρk common neurons, for random samples from two classes and bounded weights [3] | at most kn^{−c} common neurons, and for the first sets at most k(k/n)^{(1−ρ/ρ\*)²/(1−ρ²) − o(1)} (Theorem 1) |
+| Upper bound for the overlap, ρ < ρ\* | ρk common neurons, for random samples from two classes, under a condition that corresponds to ρ < ρ\* [3] | at most kn^{−c} common neurons, and for the first sets at most k(k/n)^{(1−ρ/ρ\*)²/(1−ρ²) − o(1)} (Theorem 1) |
 | Lower bound for the overlap, ρ > ρ\* | a constant fraction of k(k/n)^{(1−ρ)/(1+ρ)}, up to logarithms [1] | k − kn^{−c} common neurons (Theorem 1) |
 
 Without plasticity ρ\* would be 1, and the exponent (1 − ρ)²/(1 − ρ²) = (1 − ρ)/(1 + ρ) is the one of [1].
 
-To our knowledge the sharp threshold, and the merging above it, are new.
+To our knowledge the merging above ρ\*, which makes the threshold sharp, and the bound kn^{−c} below it are new.
 
 ## Model
 
