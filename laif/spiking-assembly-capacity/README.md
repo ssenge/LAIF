@@ -1,6 +1,6 @@
-# How many assemblies can a brain area store? One, n/k or a constant times (n/k)²
+# How many assemblies can a brain area store? One, n/k or more than (n/k)²
 
-23 December 2026, Theorem 4 added on 24 December 2026
+23 December 2026, Theorems 4 and 5 added on 24 December 2026
 
 In the assembly model of [1] a brain area with n neurons learns a stimulus: the k neurons with the largest input fire in every step, connections between neurons that fire one after the other become stronger by a factor 1 + β, and after some steps one fixed set of k neurons fires, the *assembly* of the stimulus. How many assemblies a brain area can hold is asked in [1] (Section 6, question 7, in terms of overlaps). In [2] up to n/(2k) assemblies of a sequence are stored, with weights that are normalized after each round, and simulations there store more than n/k. A normalization or a slow fading of the weights (*homeostasis*) is part of the model in [1, 2, 3]. It is noted in [1] that the system is severely limited without it, since it cannot erase information, and in [3] that it interferes only minimally with the phenomena studied there.
 
@@ -17,14 +17,15 @@ The number of stimuli that can be stored thus depends on how long each one is sh
 | Stimuli shown for T steps, 2 ≤ T ≤ ln n, B_0β\* ≤ β ≤ Bβ\* | Previous best bound | Here |
 |---|---|---|
 | No normalization | about 0.017(n/k)², measured in simulations [5] | n²/(64Tk²) stimuli get different assemblies, and each is recalled exactly by its stimulus or by half of its neurons (Theorem 4) |
+| No normalization, T ≤ √(ln n), large n | about 0.017(n/k)², measured in simulations [5] | the same for c(n/k)²·min{1/(βT), n/(kT² ln n)} stimuli; for constant T this is of the order (n/k)²·min{√(pk/ln n), n/(k ln n)} (Theorem 5) |
 
-In the simulations of [5] the number of assemblies that can be recalled from half of their neurons grows close to (n/k)², and a rule that inhibits neurons that fired before raises the constant to about 0.40. Theorem 4 is a lower bound of this order for the plain model, for constant T and for β above a large constant times β\*. The simulations of [5] and those below use smaller β, which the theorem does not cover.
+In the simulations of [5] the number of assemblies that can be recalled from half of their neurons grows close to (n/k)², and a rule that inhibits neurons that fired before raises the constant to about 0.40. Theorem 4 is a lower bound of this order for the plain model, for constant T and for β above a large constant times β\*. The simulations of [5] and those below use smaller β, which the theorem does not cover. By Theorem 5 the number grows faster than (n/k)² for n → ∞ and T ≤ √(ln n). This is an asymptotic statement with constants that are not explicit, so there is no contradiction to these simulations.
 
-To our knowledge these statements are new.
+To our knowledge these statements are new for this model.
 
 ## Model
 
-There are n neurons in the area and m stimuli, m ≤ n except in Theorem 4, each with its own k stimulus neurons. Every edge from a stimulus neuron to a neuron of the area and every directed edge between two different neurons of the area is present with probability p, independently. All weights are 1 at the start.
+There are n neurons in the area and m stimuli, m ≤ n except in Theorems 4 and 5, each with its own k stimulus neurons. Every edge from a stimulus neuron to a neuron of the area and every directed edge between two different neurons of the area is present with probability p, independently. All weights are 1 at the start.
 
 The stimuli are shown one after the other, each for T steps. When stimulus a is shown, its neurons fire at the times 0, 1, ..., T − 1, and no other neuron fires at time 0. At time t + 1 the set A_{t+1}^{(a)} of the k neurons of the area with the largest input fires, where the input of j is the sum of the weights of its edges from the stimulus neurons and from A_t^{(a)} (for t ≥ 1). Ties are broken by a uniformly random order of the neurons that is drawn anew in every step, independently of everything else. If i fires at time t and j at time t + 1, the weight of an edge from i to j is multiplied by 1 + β after that. The weights are kept for the next stimulus. We write A^{(a)} = A_T^{(a)} for the final set.
 
@@ -52,7 +53,19 @@ There are at most n/k pairwise disjoint sets of k neurons. So the number of stim
 - *after all m stimuli, with the weights kept fixed, stimulus a alone makes A^{(a)} fire in every step;*
 - *if H_a ⊂ A^{(a)} has at least k/2 elements and is, given A^{(a)}, chosen independently of the edges in the area and of the other stimuli, for example at random, then the firing of H_a makes exactly A^{(a)} fire in the next step and in all later steps, for all a at once.*
 
-For constant T these are of the order (n/k)² assemblies, far more than the n/k disjoint ones.
+For constant T these are of the order (n/k)² assemblies, far more than the n/k disjoint ones. For large n the area holds even more:
+
+**Theorem 5.** *For every c_0 ∈ (0, 1) there is a constant B_0, and for every B ≥ B_0 there is a constant c > 0, such that the following holds. Let m stimuli with new random edges be shown one after the other, each for T steps, without any normalization, where k ≤ n^{1−c_0}, 0 < p ≤ 1/2, pk ≥ (ln n)^5, B_0β\* ≤ β ≤ Bβ\*, 2 ≤ T ≤ √(ln n) and*
+
+ m ≤ c(n/k)² · min{ 1/(βT), n/(kT² ln n) }.
+
+*Then whp the three statements of Theorem 4 hold.*
+
+Since β is of order √(ln(n/k)/(pk)), 1/(βT) is of order √(pk/ln(n/k))/T. So for constant T the bound is larger than the one of Theorem 4 by a factor of order min{√(pk/ln n), n/(k ln n)}, which goes to infinity as a power of n if pk ≥ n^c.
+
+For other models of associative memory it is known that sparse patterns allow a large number of memories. For an additive learning rule, a capacity of order n²/(k ln(n/k)) for patterns with k ≪ n active neurons follows from the methods of statistical physics in [6], and for k of order ln n several models reach the order n²/(ln n)² [7]. In these models the patterns are given. Here the plasticity is multiplicative and weights only grow, and the sets are formed by the network itself.
+
+Theorem 4 is not contained in Theorem 5: it has an explicit constant and covers all T up to ln n.
 
 Status: Proof.paper, with simulations. Not formalized in Lean.
 
@@ -223,13 +236,57 @@ So the number that holds grows like (n/k)², in accordance with [5]. Beyond it a
 
 Run: `python sim/capacity.py`, `python sim/normalized.py` and `python sim/short.py`
 
+## Proof of Theorem 5
+
+The old assemblies raise the inputs of all neurons by nearly the same amount. Only the differences between neurons do harm, so it is enough to bound these.
+
+**The ideal run.** Let A^{(a)} be the set of the k neurons with the most edges from stimulus a. These sets are independent, uniformly random, and independent of the edges in the area. In the ideal run stimulus a makes A^{(a)} fire in all of its T steps. Then the edge from i to j has the weight (1 + β)^{(T−1)c_{ij}}, where c_{ij} is the number of the sets shown so far that contain i and j. We show that whp the ideal run is what happens. Let g = (1 + β)^{T−1} − 1 and M = mk²/n². By pk ≥ (ln n)^5 we have β ≤ C_B(ln n)^{−2}, where C_B depends on B, so βT → 0 and β ≤ g ≤ 2βT for large n, and the condition on m gives
+
+ gM ≤ 2c and g√(M(k/n) ln n) ≤ 2βT·√c/T = 2√c·β. (1)
+
+**Weights are bounded.** For fixed i ≠ j the number c_{ij} is a sum of independent bits with mean at most M. So whp c_{ij} ≤ 8M + C ln n for all i ≠ j. Here (T − 1)ln(1 + β)·C ln n ≤ CβT ln n → 0, since β ≤ C_B(ln n)^{−2} and T ≤ √(ln n), and (T − 1)ln(1 + β)·8M ≤ 8gM ≤ 16c, if ln(1 + g) ≤ g is used. So all weights are at most 2 for small c and large n.
+
+**The main bound.** *Let A be one of the sets A^{(a)}, let O ⊂ A have at least k/2 elements and be chosen, given A, independently of everything else, and let 𝓕 be a subfamily of the other sets, chosen by the numbers of the stimuli. Let w_{ij} = (1 + g)^{c_{ij}}, where c_{ij} counts the sets in 𝓕, and S_j = Σ_{i ∈ O, i ≠ j} E_{ij}w_{ij}, where E_{ij} = 1 if there is an edge from i to j. Then there is a number μ, which depends on |𝓕| and |O| only, such that with probability at least 1 − n^{−K} for all neurons j, for any given constant K,*
+
+ |S_j − μ| ≤ C_1√(pk ln n) + C_1√c·βpk + o(βpk), *and p|O|(1 − o(1)) ≤ μ ≤ 3p|O|.*
+
+*Here C_1 depends on K only.*
+
+Proof. Fix j. The edges and the sets in 𝓕 are independent of the pair (A, O), and their law does not change if the neurons are permuted. So the probability that the bound fails for j, given (A, O), depends only on |O| and on whether j ∈ O. Hence we may assume that O_j = O \ {j} is a uniformly random subset of the other n − 1 neurons with its size, independent of 𝓕 and of the edges. Let 𝓙 be the family of the sets in 𝓕 that contain j, N_j = |𝓙| and q = (k − 1)/(n − 1).
+
+*(i) Edges and the choice of O.* Fix 𝓕. Then the w_{ij} are fixed numbers between 1 and 2. Let Φ_j be the mean of w_{ij} over all i ≠ j. The sum Σ_{i ∈ O_j} E_{ij}w_{ij} has the mean p|O_j|Φ_j. By Bernstein's inequality, first for the E_{ij} and then for the sampling without replacement, it differs from its mean by at most C√(pk ln n), since pk ≥ ln n.
+
+*(ii) The mean Φ_j.* Given N_j, the sets A' \ {j} with A' ∈ 𝓙 are independent uniformly random (k − 1)-subsets of the other neurons. So the expected value of Φ_j is (1 + gq)^{N_j}. Let Φ'_j be the mean of min{w_{ij}, 2} over all i ≠ j. Whp Φ'_j = Φ_j for all j. If one of the N_j sets is changed, Φ'_j changes by at most 2(k/n)·2g. So by McDiarmid's inequality Φ'_j differs from its expected value by at most Cg(k/n)√(N_j ln n). This expected value is smaller than (1 + gq)^{N_j} by at most the expected value of w_{ij}·1[w_{ij} > 2] for one i. If w_{ij} > 2, then c_{ij} ≥ (ln 2)/g, and c_{ij} is binomial with N_j trials and probability q, where gqN_j ≤ 3c + o(1) by (iii). So for small c this expected value is at most 2^{−c'/g} with a constant c' > 0, which is smaller than every power of 1/n, since g ≤ 2βT ≤ 2C_B(ln n)^{−3/2}.
+
+*(iii) The number N_j.* It is binomial with mean ν = |𝓕|k/n ≤ mk/n, so |N_j − ν| ≤ C√(ν ln n) + C ln n. We have gqν ≤ gM ≤ 2c and gq ln n → 0, so (1 + gq)^{N_j} ≤ 2 and
+
+ |(1 + gq)^{N_j} − (1 + gq)^ν| ≤ 2gq|N_j − ν| ≤ Cg(k/n)(√(ν ln n) + ln n).
+
+Now (k/n)√(ν ln n) ≤ √(M(k/n) ln n), so by (1) the terms in (ii) and (iii) with the square root are at most C√c·β. The other terms are at most Cg(k/n) ln n ≤ CβT(ln n)n^{−c_0} = o(β). With μ = p|O|(1 + gq)^ν the bound follows, where |O_j| in place of |O| changes the sum by at most 2. ∎
+
+Since 1/β ≤ √k for large n, m is at most n³. So there are at most n^{C'} choices of j, a and the families 𝓕 that are used below, with an absolute constant C', so the bound holds for all of them whp. Let λ = √(2 ln(n/k)) and s = √(p(1 − p)k). Then βpk = bλs with b = (√2 − 1)β/β\*, and √(pk ln n) ≤ C_2λs with C_2 depending on c_0. So if first B_0 is large and then c is small, we have for all j, with θ = βpk/16,
+
+ |S_j − μ| ≤ θ. (2)
+
+**The sets form.** Suppose that the run was ideal up to step t of stimulus a, with 1 ≤ t < T. Let X_j be the number of edges from stimulus a to j. Every j ∈ A = A^{(a)} has X_j ≥ X_{j'} for j' ∉ A, and whp X_j ≥ pk. We use (2) with O = A and the family of all sets before a. At step t + 1 a neuron j ∈ A has the input
+
+ (1 + β)^t X_j + (1 + β)^{t−1}S_j ≥ X_j + βpk + μ − θ,
+
+and a neuron j' ∉ A has the input X_{j'} + S_{j'} ≤ X_j + μ + θ. So A fires again. In step 1 the area gets input from the stimulus only, so A_1^{(a)} = A. By induction the run is ideal.
+
+**Recall by the stimulus.** After all m stimuli the edges from stimulus a to A have the weight (1 + β)^T, and those to other neurons the weight 1. So A fires in the first step. After that a neuron j ∈ A has the input (1 + β)^T X_j + (1 + g)S_j, and j' ∉ A the input X_{j'} + S_{j'}, now with the family of all sets except A. By (2) A fires in every step.
+
+**Recall from a half.** Let H ⊂ A be as in the theorem. We use (2) with O = H and the same family. Every j ∈ A has the input (1 + g)S_j ≥ (1 + g)(μ − θ), and every j' ∉ A at most μ + θ. The difference is at least gμ − 3θ ≥ βpk/2·(1 − o(1)) − 3βpk/16 > 0. So A fires in the next step. In the later steps the same holds with O = A.
+
+**Overlaps.** |A^{(a)} ∩ A^{(b)}| is hypergeometric with mean k²/n, and there are at most n⁶ pairs. So Chernoff's inequality gives the bound for the overlaps. ∎
+
 ## Scope
 
-- In Theorem 4 the plasticity β is at least B_0β\*, with a constant B_0 that is not optimized. The proof gives a large value, and the theorem is asymptotic: for n up to 8000 and k = 60 the sets often still change and the completion from half is often poor at m = n²/(64Tk²). Then the first set that fires for a stimulus is already its assembly. The constant 1/64 is not optimized either, and no upper bound of the order (n/k)² is proved. The half H_a must not be chosen with knowledge of the edges in the area.
-- T has to be at least a constant times (ln n)/β, which is of order √(k ln n). This is about Theorems 1 to 3. Theorem 4 is about T ≤ ln n, and the range between is not covered.
-- The weights can grow without a bound. The proof of Theorem 1 uses weights of more than 2k, and in Theorem 3 the strong weights are of order n/k. If the weights are capped at a constant, the theorems do not apply.
-- The stimuli have no neurons in common. The probability p and the constants c_0, δ, B are fixed while n grows.
-- Theorem 3 is about disjoint assemblies and long presentations. How many assemblies can be stored if they may overlap is not answered. In [2] simulations go beyond n/k. A slow fading of the weights, as in [1], is not treated.
+- In Theorem 4 the plasticity β is at least B_0β\*, with a constant B_0 that is not optimized. The proof gives a large value, and the theorem is asymptotic: for n up to 8000 and k = 60 the sets often still change and the completion from half is often poor at m = n²/(64Tk²). Then the first set that fires for a stimulus is already its assembly. The constant 1/64 is not optimized either, and the constants in Theorem 5 are not explicit. No upper bound for the number of assemblies is proved. In both theorems the half H_a must not be chosen with knowledge of the edges in the area.
+- T has to be at least a constant times (ln n)/β, which is of order √(k ln n). This is about Theorems 1 to 3. Theorem 4 is about T ≤ ln n and Theorem 5 about T ≤ √(ln n). The range between is not covered.
+- The weights can grow without a bound. The proof of Theorem 1 uses weights of more than 2k, and in Theorem 3 the strong weights are of order n/k. If the weights are capped at a constant, Theorems 1 and 3 do not apply. In the proof of Theorem 5 the weights in the area are at most 2.
+- The stimuli have no neurons in common. The constants c_0, δ and B are fixed while n grows, and in Theorems 1 to 3 also p.
+- Theorem 3 is about disjoint assemblies and long presentations. How many assemblies can be stored for long presentations if they may overlap is not answered. In [2] simulations go beyond n/k. A slow fading of the weights, as in [1], is not treated.
 - The result of [2] is about sequences, in which one assembly brings about the next one, and short presentations. So it is not directly comparable with Theorem 3.
 
 ## References
@@ -243,3 +300,7 @@ Run: `python sim/capacity.py`, `python sim/normalized.py` and `python sim/short.
 [4] Assemblies of neurons: a sharp phase transition in the plasticity. [spiking-assembly-support](../spiking-assembly-support/)
 
 [5] Assemblies: code for NEMO and the assembly calculus. Software repository, https://github.com/Caerii/assemblies, README, section "A refracted area is an associative memory with a capacity law", read in December 2026.
+
+[6] M. V. Tsodyks, M. V. Feigel'man. The enhanced storage capacity in neural networks with low activity level. Europhysics Letters 6 (1988), 101-105. doi:10.1209/0295-5075/6/2/002
+
+[7] V. Gripon, J. Heusel, M. Löwe, F. Vermet. A comparative study of sparse associative memories. Journal of Statistical Physics 164 (2016), 105-129. arXiv:1512.08892
