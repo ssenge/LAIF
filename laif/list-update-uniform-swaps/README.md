@@ -2,7 +2,9 @@
 
 *24 December 2026*
 
-**Problem.** A list of n items receives requests one after the other. A request to the item at position l costs l-1, and swapping two neighbouring items costs 1. An online algorithm decides after each request how to rearrange the list. How close can its cost stay to the cost of an optimal plan that knows all requests in advance? No deterministic algorithm has a ratio below 3 [2]. The best ratio known before was (23+√17)/8 = 3.3904 [1].
+**Model.** All results on this page are for the uniform cost model of [1]: every swap of two neighbouring items costs 1, also for the requested item, the set of items is fixed (no insertions or deletions), and the algorithm is deterministic. They say nothing about the standard model, in which the requested item moves forward for free.
+
+**Problem.** A list of n items receives requests one after the other. A request to the item at position l costs l-1, and swapping two neighbouring items costs 1. An online algorithm decides after each request how to rearrange the list. How close can its cost stay to the cost of an optimal plan that knows all requests in advance? No deterministic algorithm has a ratio below 3 [2]. The best ratio known before was (23+√17)/8 = 3.3904 [1], which also covers insertions and deletions.
 
 **Theorem 1.** The marker rule below has cost at most R times the optimum, for every list length and every request sequence, with
 
@@ -135,7 +137,7 @@ The file `sim/two_markers.json` gives a potential Φ(s) ≥ 0 for each of 49 pai
 
 ## Scope
 
-Theorem 1 is proved above. Theorem 2 is proved above together with the exact computation in `sim/two_markers.py`. Neither is formalized in Lean. The gap between 3 and 3.2297 is open. Insertions and deletions are not treated.
+Theorem 1 is proved above. Theorem 2 is proved above together with the exact computation in `sim/two_markers.py`. Neither is formalized in Lean. The gap between 3 and 3.2297 is open.
 
 ## References
 
