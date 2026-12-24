@@ -19,7 +19,7 @@ G and C are matrices: row i, column j holds the effect of species j on species i
 - Members of the same year class compete at recruitment (contest), and survival falls with their number. The results on coexistence and culling take this effect as linear in the exponent: the survival factor is e^{-qb} for b recruits (linear contest). The first stability result also allows other increasing recruitment curves, if the limitation is everywhere at least as strong as q says.
 - All other effects enter the exponent as well, are proportional to past births, and have the same total for mothers of every age. So the criteria do not cover predators that become satiated, or Allee effects of other forms.
 - The interactions lower or raise fertility, survival before recruitment, or survival after the last age at which an animal itself acts on others (being food counts as acting). So they kill no recruited animal that would still have acted. The results on mortality of classes that still act are the exception.
-- The environment is constant, without random changes, and space is not modelled.
+- The environment is constant, except on [random-environments.md](random-environments.md) and for the errors and random births on [holding-the-cull.md](holding-the-cull.md) and [best-culls-attract.md](best-culls-attract.md). Space is not modelled.
 - For culling: culls may select species and ages, but hit no animal that still acts on others or on its own cohorts. Species that breed at one age are culled just before breeding. Prices are positive and fixed, and there are no costs. The yield is the long-run average.
 
 ## What is proved
@@ -40,7 +40,7 @@ These results assume that the gains are not too strong: diag(q) minus the matrix
 - Two species, each with q above the total effect on its own other cohorts, persist together for every such life history if each can invade the other at equilibrium.
 - For three species, persistence for every such life history is decided, up to equality, by conditions on single species, pairs and one cycle, if no species affects its own other cohorts and each effect has one sign. The conditions are explicit except for strongly coupled predator-prey pairs (burden times gain at least the product of the two values of q), where they involve the averages that the pair can reach.
 
-**Culling** ([culling.md](culling.md), [two-year-pulses.md](two-year-pulses.md), [all-webs.md](all-webs.md), [food-species.md](food-species.md), [several-ages.md](several-ages.md), [holding-the-cull.md](holding-the-cull.md), [best-culls-attract.md](best-culls-attract.md))
+**Culling** ([culling.md](culling.md), [two-year-pulses.md](two-year-pulses.md), [all-webs.md](all-webs.md), [food-species.md](food-species.md), [several-ages.md](several-ages.md), [holding-the-cull.md](holding-the-cull.md), [best-culls-attract.md](best-culls-attract.md), [random-environments.md](random-environments.md))
 
 The question is whether a cull that varies in time can yield more than the best constant cull, for some timing.
 
@@ -51,6 +51,7 @@ The question is whether a cull that varies in time can yield more than the best 
 - A stable community can still yield more under a cull that varies. In one example the gain is 13 %.
 - For species that breed at one age, in yearly time and with gains that are not too strong, a simple rule steers the births to those of a best cull from every start in which the year classes used by that cull are present: leave the parents needed for the target births, and cull none if there are too few. For a best constant cull, or a best pulse that attains the two-year bound, leaving its shares unchanged already gives at least its yield on average, but numbers can fall very low on the way.
 - In the same setting, repeating the shares of a best two-year pulse, if none of them exceeds one, brings the births back to it from every such start, if breeding ages and the lags of gains are even and the lags of burdens odd. The exception is a pulse inside a segment of equally good ones; then the births approach equally good pulses with the same shares, possibly different ones for groups of year classes that do not interact. A constant cull that is best for every timing, compared with all values of the two-year function, is not unstable for any timing. A stable one need not be best.
+- Random growth rates (stationary, ergodic, bounded noise), in the same setting: a manager without a forecast of the growth factor, whose mean is 1, cannot exceed the two-year bound, for any timing. A manager who knows the noise can, up to a larger bound. For noise with mean zero in the growth rates, and if constant culling is best by a strict matrix criterion, the gain from knowing all births and all noise over repeating fixed shares is at most an explicit quadratic form in the standard deviations of the noise.
 
 ## Status
 
@@ -62,4 +63,4 @@ The statements above are Proof.paper: complete written proofs. The numbers of th
 - Coexistence for four or more species, apart from food chains: the known sufficient and necessary conditions need not meet. For three species: which averages a strongly coupled predator-prey pair can reach.
 - The largest yield when every best two-year pulse needs more parents of a food species than were born, outside the cases on [food-species.md](food-species.md).
 - Several breeding ages, outside the cases on [several-ages.md](several-ages.md): the largest yield when odd and even ages occur together, and whether constant culling is best when q is below the gross effect and the best constant cull takes every animal at one point of life.
-- The yield of culls that hit animals that still act, costs of effort, random environments (beyond small random changes of the births, see [holding-the-cull.md](holding-the-cull.md)), satiated predators, coexistence under other forms of competition, and space.
+- The yield of culls that hit animals that still act, costs of effort, the exact largest yield in random environments when species or year classes affect each other, satiated predators, coexistence under other forms of competition, and space.

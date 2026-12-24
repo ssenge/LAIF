@@ -158,4 +158,4 @@ Slack (1.3096, 1.0734), G = (1.4, 2.514), so errors ε ≤ 0.305 are allowed. Co
 ## 4. Not covered
 
 Whether the births approach a best pulse under its fixed shares, outside the cases of [best-culls-attract.md](best-culls-attract.md); continuous time with lags down to 0; which average is best from a start that lacks a class used by every maximizer; census errors in b_i(t-T_i) itself so large that the count left exceeds the animals present; targets with E_i > 1 (V then not known to be attained);
-fixed shares with errors, apart from the bound on the average distance in Theorem 4 of [best-culls-attract.md](best-culls-attract.md); the loss from a target computed with wrong parameters.
+fixed shares with errors, apart from the bound on the average distance in Theorem 4 of [best-culls-attract.md](best-culls-attract.md) and the average yield with random births in Theorem 3 of [random-environments.md](random-environments.md); the loss from a target computed with wrong parameters.
