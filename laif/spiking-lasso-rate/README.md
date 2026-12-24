@@ -2,17 +2,18 @@
 
 24 December 2026
 
-Networks of integrate-and-fire neurons can solve the LASSO problem with non-negative variables. For exponentially decaying spikes with inhibition only it was shown in [1] that all limit points of the firing rates are solutions, so that the rates converge if the solution is unique. The proof assumes that the time between two spikes of a neuron stays bounded unless it stops spiking. This page removes this assumption, for the network of [1] with threshold and decay time 1 and start potentials 0, and gives rates: after time t the distance of the firing rates to the set of solutions is O(1/t). The error of the objective is at most of order log(t)/t with explicit constants. The same holds for instant spikes and every matrix A with columns of length 1. With inhibition only it also holds if the effect of each spike arrives late and spread over time in any way with a finite mean arrival time, and for a simulation in sufficiently small time steps.
+Networks of integrate-and-fire neurons can solve the LASSO problem with non-negative variables. For exponentially decaying spikes with inhibition only it was shown in [1] that all limit points of the firing rates are solutions, so that the rates converge if the solution is unique. The proof assumes that the time between two spikes of a neuron stays bounded unless it stops spiking. This page removes this assumption, for the network of [1] with threshold and decay time 1 and start potentials 0, and gives rates: after time t the distance of the firing rates to the set of solutions is O(1/t). The error of the objective is at most of order log(t)/t with explicit constants. The same holds for instant spikes and every matrix A with columns of length 1. For decaying spikes the rate O(1/t) holds for every such matrix as well, also if neurons excite each other. With inhibition only the results also hold if the effect of each spike arrives late and spread over time in any way with a finite mean arrival time, and for a simulation in sufficiently small time steps.
 
 | Error after time t | Previous best bound | Here, instant spikes | Here, decaying spikes, inhibition only |
 |---|---|---|---|
 | Firing rates, distance of x(t) to the solutions | convergence without a rate, for decaying spikes, if the time between spikes stays bounded [1, Theorem 2 and Appendix C] | O(1/t) for every spike strength α ≤ 2η (Theorem 5) | O(1/t) (Theorem 5) |
 | Objective f(x(t)) − f* | convergence without a rate, as above | ηX(1/2 + ln(t/t₀))/t (Theorem 1) | order log(t)/t, explicit (Theorem 1) |
 | Objective, without the logarithm | none stated | O(1/t), constant depends on the dual slacks and on the spikes up to a time T₁ (Theorem 3) | the same (Theorem 3) |
-| All of these with delays, any time course of the synapses, and time steps | none stated | | the same orders in t, with constants that grow with the mean arrival times (Theorem 6) |
+| Decaying spikes with excitation, every matrix A with columns of length 1: rates, objective and fit | none stated | | O(1/t) for all three (Theorem 7) |
+| All of the bounds for inhibition only with delays, any time course of the synapses, and time steps | none stated | | the same orders in t, with constants that grow with the mean arrival times (Theorem 6) |
 | Fit ‖Ax(t) − Ax*‖ | for the related problem λ = 0 and instant spikes: O(1/t) with an explicit constant, for rows of length 1, a niceness condition on A and small spike strength [2, Theorem 6] | (2ηX/t)^{1/2} explicit (Theorem 2), and O(1/t) for every spike strength α ≤ 2η (Theorem 4) | explicit order t^{−1/2} (Theorem 2), and O(1/t) (Theorem 4) |
 
-Here X = ‖x*‖₁, η is the threshold and t₀ the time of the first spike. All results here are for λ > 0. To our knowledge the rates are new, and so is the convergence for decaying spikes without the assumption on the time between spikes. A generalization of the network of [1] to other neuron models and penalties is studied in [6], also without a rate.
+Here X = ‖x*‖₁, η is the threshold and t₀ the time of the first spike. All results here are for λ > 0. To our knowledge the rates are new, and so is the convergence for decaying spikes without the assumption on the time between spikes. A generalization of the network of [1] to other neuron models and penalties is studied in [6], also without a rate, and asymptotic convergence for non-convex penalties in [7].
 
 ## Model
 
@@ -20,7 +21,7 @@ Here X = ‖x*‖₁, η is the threshold and t₀ the time of the first spike. 
 
  f(x) = xᵀCx/2 − dᵀx = ‖Ax − s‖²/2 + λΣx_i − ‖s‖²/2.
 
-Let x* be a solution, f* = f(x*) and X = ‖x*‖₁. Assume max d_i > 0. Otherwise x* = 0 and no neuron spikes. LASSO with variables of any sign has this form with the columns A_i and −A_i. This doubles the number of neurons, and it needs excitation, so only the results for instant spikes apply to it.
+Let x* be a solution, f* = f(x*) and X = ‖x*‖₁. Assume max d_i > 0. Otherwise x* = 0 and no neuron spikes. LASSO with variables of any sign has this form with the columns A_i and −A_i. This doubles the number of neurons, and it needs excitation, so only the results for instant spikes and Theorem 7 apply to it.
 
 The vector μ = Cx* − d satisfies μ ≥ 0 and μᵀx* = 0. Neither μ nor Ax* depends on the choice of x*. We call μ_i the dual slack of neuron i.
 
@@ -29,6 +30,8 @@ The vector μ = Cx* − d satisfies μ ≥ 0 and μᵀx* = 0. Neither μ nor Ax*
 **Network II, decaying spikes.** This is the network of [1] with threshold and decay time 1 and start potentials 0. Here C has no negative entries, and η = α = 1. A spike of neuron j at time r adds the current −C_ij exp(−(t − r)) to every other neuron i for t ≥ r. The potential v_i integrates d_i plus these currents, and neuron i spikes when v_i reaches 1, which lowers v_i by 1. So with q_j(t) = Σ exp(−(t − r)) over the spikes r ≤ t of j,
 
  v_i′ = d_i − Σ_{j≠i} C_ij q_j between spikes, and x(t) = k(t)/t.
+
+*With excitation.* In Theorem 7 the entries of C may have any sign. Then a spike of neuron j excites neuron i if C_ij < 0. All other rules are the same.
 
 **Network III, any time course.** Again C has no negative entries and η = α = 1. For each pair i ≠ j let g_ij(u) be the part of the effect of a spike of j that has arrived at i after the time u. It is a nondecreasing function with values in [0, 1], and its mean arrival time τ_ij, the integral of 1 − g_ij over all u ≥ 0, is finite. The potentials are
 
@@ -63,9 +66,13 @@ All networks start with v = 0 and have no leak in the potential, and t₀ is the
 
 **Theorem 6.** *Let Q_i = Σ_{j∈P, j≠i} C_ij(1 + d_j(τ_ij + h)). Theorems 1 to 5 hold for network III with these numbers Q_i in the place of those of network II, in continuous time as they stand, with spikes at the same moment counted one after the other. In time steps they hold at the times of the steps with 2X in the place of X in the bounds, and with (1 + d_i h)/t₀ in the place of 1/t₀ in the sum of Theorem 1.*
 
+**Theorem 7.** *Let C have entries of any sign in network II. There is a constant C₃, depending on the problem, such that D(t), ‖Ax(t) − Ax\*‖ and the distance of x(t) to the set of all solutions are at most C₃/t for all t > 0. In particular x(t) converges to the solution if it is unique.*
+
+No assumption on the firing rates or on the times between spikes is needed. LASSO with variables of any sign is the case of the columns A_i and −A_i.
+
 By Theorem 4 and the formula in the proof of Theorem 3, D(t) = μᵀαk(T₁)/t + O(1/t²) for t ≥ T₁. So if no neuron with a positive slack ever spikes, the error of the objective is O(1/t²).
 
-Theorem 4 uses a variant of the perceptron cycling theorem [3], see also [4] for walks whose steps nearly minimize an inner product:
+Theorems 4 and 7 use a variant of the perceptron cycling theorem [3], see also [4] for walks whose steps nearly minimize an inner product:
 
 **Lemma.** *Let V be a finite set of vectors and K ≥ 0. There is a number M such that every finite or infinite sequence w_{t+1} = w_t + v_t with v_t in V and v_tᵀw_t ≤ K satisfies ‖w_t‖ ≤ ‖w₀‖ + M for all t. The same holds, with another M, for steps λ_t v_t with 0 ≤ λ_t ≤ 1.*
 
@@ -117,6 +124,24 @@ Let v be the first step that is not in U, taken at w_t. Then |vᵀn| > ε_j, and
 
 *The proofs of Theorems 1 to 5* use only three facts on the network. First, w grows linearly with slope d between spikes, with w_i ≤ 1 for all i. In time steps we connect the values of w after the spikes of one step and before the spikes of the next step by a line. There w_i ≤ 1 + d_i h ≤ 2, which gives 2X. Second, w_i ≥ 1 − Q_i just before a spike of i. In time steps we count the spikes of one step one after the other. Then v_i ≥ 1 is the value before the own spike of i, and the spikes counted before are still completely on their way, since g_ij(0) = 0. They are included in p_ij. Third, the bound on the number of spikes. The sum of 1/t over the spikes of i between t₀ and t is at most (1 + d_i h)/t₀ + d_i ln(t/t₀), since at most 1 + d_i h + d_i u of them come within the time u after t₀. ∎
 
+**Theorem 7.** Let q_j be as in the model, X = ‖x*‖₁, w = dt − Ck and y = tAx* − Ak, so that A_iᵀy = w_i + tμ_i.
+
+*The network is well defined.* The potential v_i changes continuously except for the own spikes of i, so v_i ≤ 1, and at one moment a neuron spikes at most once. Since v_i′ ≤ |d_i| + Σ_j |C_ij|q_j, the number of spikes grows at most exponentially with time.
+
+*An identity.* We have v = w + Wq, and between spikes v′ = d − Wq. Hence
+
+ w = v + v′ − d between spikes.
+
+Neuron i spikes when v_i reaches 1 from below, so v_i′ ≥ 0 just before. This gives w_i ≥ 1 − d_i before the spikes of this moment. We count these one after the other, and each of the others lowers w_i by at most max(C_ij, 0). So w_i ≥ 1 − Q_i at each spike of i, now with Q_i = max(d_i, 0) + Σ_{j≠i} max(C_ij, 0). A spike of i is a step −A_i of y, and its product with y is −w_i − tμ_i ≤ Q_i.
+
+*Holding back the input.* While time passes, y moves by Σ x*_i A_i dt over the i with x*_i > 0. For these μ_i = 0, so A_iᵀy = w_i. Let K₀ = 2 + X + max|d_i|. While w_i ≤ K₀, the piece x*_i A_i dt is made at once. While w_i > K₀, it is put into a store of size b_i. A spike of i takes min(b_i, 1) from the store, so that only the step −(1 − min(b_i, 1))A_i is made. As soon as w_i ≤ K₀ again, the store is emptied by steps along A_i. Between spikes w is linear in t, so w_i crosses K₀ only finitely often in a bounded time.
+
+*Size of the store.* Fix a time T and let R ≥ 1 be a bound of ‖y‖ up to T. For x*_i > 0 we have v_i′ = −v_i + w_i + d_i ≥ −v_i − R − |d_i|, and a spike sets v_i to 0. So v_i ≥ −R − |d_i|. While w_i > K₀, v_i′ ≥ −v_i + 2 + X ≥ 1 + X. So the first spike comes after a time of at most ln(1 + R + |d_i|) + 2. The later times between spikes are at most 1/(1 + X), and in each of them less than 1 is added to the store. So b_i ≤ x*_i(ln(1 + R + |d_i|) + 2) + 1.
+
+*The walk.* The vector ŷ = y − Σ b_i A_i makes only partial steps along the finitely many vectors A_i and −A_i. Pieces for different i that belong to the same time are made one after the other in short pieces. The products of the steps with y are at most max(K₀, Q_i) plus a constant, and the products with ŷ are larger by at most Σ b_i. So they are at most K = c(1 + ln R), where c ≥ 1 does not depend on T. For K ≥ 1 the number M of the lemma for K is at most K times the one for K = 1: divide the walk by K, and the steps λv become the partial steps (λ/K)v. Hence ‖ŷ‖, and with it ‖y‖, is at most c′(1 + ln R) up to T, where c′ does not depend on T. With R the larger of 1 and the maximum of ‖y‖ up to T this gives R ≤ c′(1 + ln R), so R is bounded by a number C₁ that does not depend on T. This is the bound on ‖Ax(t) − Ax*‖ = ‖y‖/t.
+
+*Objective and rates.* If a neuron with μ_i > 0 spikes at time t, then tμ_i ≤ A_iᵀy + Q_i − 1 ≤ C₁ + Q_i. So these neurons stop after a finite time, and μᵀx(t) = O(1/t). With t²D = ‖y‖²/2 + tμᵀk this gives D(t) = O(1/t) for t ≥ 1. Before the first spike x = 0, and k is bounded for t ≤ 1, so D(t) is bounded there. The distance to the solutions follows as in the proof of Theorem 5. ∎
+
 ## Simulations
 
 All scripts follow every spike. `sim/gate.py` confirms Theorem 1 for network I in 24 random problems with α = 1 and 0.2, up to t = 4000. At the sampled times t = 10, 100, 1000 and 4000 the error is at most 37 % of the bound. `sim/synapse.py` does the same for network II in 12 problems at t = 10, 100 and 1000. There the error is less than 1 % of the bound, so the constants for network II are far from sharp.
@@ -125,12 +150,14 @@ All scripts follow every spike. `sim/gate.py` confirms Theorem 1 for network I i
 
 `sim/delays.py` uses time steps with random delays up to 5 and random decay times up to 3 for each pair of neurons, in 12 problems with h·max d_i = 1 and 0.2, up to t = 3000. At the sampled times the formula for w and the bound on p_ij hold in all runs, and the error is at most 5 % of the bound of Theorem 1 and 12 % of the bound of Theorem 2. In 23 of the 24 runs the largest value of t‖x(t) − x*‖ for t > 1500 is at most 4 % above the one for t ≤ 1500. In the remaining run, a problem with a slack of 0.0005, it still grows from 609 to 726 and reaches its largest value, 974, before t = 20000.
 
+`sim/excitation.py` follows network II with excitation from spike to spike in 58 random problems up to t = 300, a third of them with strongly correlated columns and half of them with the columns A_i and −A_i. The identity for w and the bound w_i ≥ 1 − Q_i hold at all spikes. In five problems in which ‖y‖ = t‖Ax(t) − Ax*‖ grows slowly the script goes on up to t = 2400 to 20000. In four of them ‖y‖ becomes constant, at values from 11 to 1132. In the fifth, with X = 528, it still grows at t = 4800, by 25 % during the last doubling of the time after 51 % and 71 % in the two doublings before. These runs do not test the bound on the store.
+
 ## Scope
 
-- The constants in Theorems 4 and 5 are not explicit. The one in Theorem 4 comes from the lemma and can be very large if vectors in V are nearly opposite to each other.
+- The constants in Theorems 4, 5 and 7 are not explicit. The one in Theorem 4 comes from the lemma and can be very large if vectors in V are nearly opposite to each other.
 - In Theorem 3 the time T₁ grows like 1/m₀², so the bound is weak if a dual slack is close to 0. Theorems 1 and 2 do not depend on the slacks.
 - The results need λ > 0. In [1] λ = 0, other thresholds, other decay times (there a longer decay also makes the effect of a spike larger) and other start potentials are allowed as well.
-- For networks II and III C must have no negative entries, and the threshold and the spike strength are 1.
+- For network III, and for network II in Theorems 1 to 6, C must have no negative entries. Theorem 7 covers exponentially decaying spikes without delays. For networks II and III the threshold, the spike strength and, in network II, the decay time are 1.
 - The potentials have no leak. For network I time is continuous and spikes arrive without delay.
 
 ## References
@@ -146,6 +173,8 @@ All scripts follow every spike. `sim/gate.py` confirms Theorem 1 for network I i
 [5] A. J. Hoffman. On approximate solutions of systems of linear inequalities. Journal of Research of the National Bureau of Standards 49, 1952.
 
 [6] X. Du, Z.-Q. K. Tian, S. Li, D. Zhou. A generalized spiking locally competitive algorithm for multiple optimization problems. arXiv:2407.03930
+
+[7] X. Zhang, L. Yu, G. Zheng, Y. C. Eldar. Spiking sparse recovery with non-convex penalties. IEEE Transactions on Signal Processing, 2022. doi:10.1109/TSP.2023.3234460
 
 ## Use of AI
 
