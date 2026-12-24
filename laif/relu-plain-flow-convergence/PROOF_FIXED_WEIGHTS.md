@@ -574,7 +574,7 @@ $$
 
 **Lemma 18 (deterministic time comparison).** There are $P,H_1$ depending only on $k,\kappa$ such that for $m\ge\lceil d^P\rceil$ and $H_0\ge H_1$ the physical loss at normalized time $t_0$ differs from the continuum loss by $o(1)$ on an event of probability $1-o(1)$ common to all paths (68) and both models. For fixed $d,S_0$ and each fixed finite time, exact finite losses converge in probability to the continuum loss as $m\to\infty$.
 
-*Proof.* PROOF_TWO_WEIGHTS.md, Lemma 15, (35) to (38), uses bounded rank only through the integrated field bound, initial mass bound and (65). We detail a comparison using the first moment of the output error. Let $\overline{\mathcal A}$ denote the continuum output and $\mathcal R_{\rm c}=\overline{\mathcal A}-\mathcal A_*$. Take the reference array $Y$ including its coefficient when present, with the actual initial values and equation
+*Proof.* In PROOF_TWO_WEIGHTS.md, Lemma 15, (35) to (38), the teacher enters through the zero odd continuum residual, the field bound $C(S+\Lambda)$ and its time integral, the target bound $\|\mathcal F_*\|_2\le\Lambda/\mu$ and (65), all available here for fixed $k$. We detail a comparison using the first moment of the output error. Let $\overline{\mathcal A}$ denote the continuum output and $\mathcal R_{\rm c}=\overline{\mathcal A}-\mathcal A_*$. Take the reference array $Y$ including its coefficient when present, with the actual initial values and equation
 $$
  Y'=-D\mathcal A(Y)^*\mathcal R_{\rm c}. \tag{69}
 $$
@@ -623,7 +623,7 @@ $$
 $$
 On the event of Lemma 18, all paths (68) on $[0,d^T]$ have $\mathcal L\le d^{-A}$ throughout $[d^T-1,d^T]$ for large $d$.
 
-*Proof.* Apply the argument of PROOF_TWO_WEIGHTS.md, Lemma 17, using (36) and (39) there. Its inputs here are (66) and Lemma 18. Indeed
+*Proof.* Apply the argument of PROOF_TWO_WEIGHTS.md, Lemma 17, using (36) and (39) there. Use (66) in place of (32) there and use Corollary 16 above at the deterministic time (5) together with Lemma 18 for entry, including the initial mass event in its proof. Indeed
 $$
  \dot{\mathcal L}\le-\tfrac12\|\nabla\mathcal L\|^2+
                        \tfrac12d^{-2H_0}(S_Z+1).                \tag{77}
@@ -655,9 +655,9 @@ $$
  \qquad |g_b-\widetilde g_b|\le Q_2 D_2 .
 \end{aligned}                                                       \tag{80}
 $$
-These arguments show that the estimates in the cited lemmas hold for every fixed $k$, allowing constants depending on $k$.
+Thus the sampling and population gradient estimates (40) and (43) of PROOF_TWO_WEIGHTS.md hold for every fixed $k$ with constants allowed to depend on $k$.
 
-Intersect the sampling event with that of Lemma 18. Up to first exit from the region the flow satisfies (68) by (79). The $O(d)$ bound from (77) excludes exit by continuity. At a descent grid point in the region, (79), (80) and $S_Z\le d^4$ bound total speed, row speed divided by nonzero starting row length and $Q_2$ by $d^{p_0}$ for some fixed $p_0$. Zero rows have zero step. With $C_{\rm s}>2p_0+H_0+4$, segment displacement is at most $h_{\rm step}d^{p_0}$ and row displacement at most this times starting length. Row lengths stay within a factor two of starting lengths. Up to first exit, (80) bounds the row gradient change by $2h_{\rm step}d^{2p_0}$ times starting length, and the coefficient change in gradient by $h_{\rm step}d^{2p_0}$. Combining with (79) gives (68) since
+For the given population data intersect the event of Lemma 18 on the independent starting draws with the single event (79) on the observation sequence, which is independent of the start and covers both models, every indicated prefix and all admissible slope choices. Up to first exit from the region the flow satisfies (68) by (79). The $O(d)$ bound from (77) excludes exit by continuity. At a descent grid point in the region, (79), (80) and $S_Z\le d^4$ bound total speed, row speed divided by nonzero starting row length and $Q_2$ by $d^{p_0}$ for some fixed $p_0$. Zero rows have zero step. With $C_{\rm s}>2p_0+H_0+4$, segment displacement is at most $h_{\rm step}d^{p_0}$ and row displacement at most this times starting length. Row lengths stay within a factor two of starting lengths. Up to first exit, (80) bounds the row gradient change by $2h_{\rm step}d^{2p_0}$ times starting length, and the coefficient change in gradient by $h_{\rm step}d^{2p_0}$. Combining with (79) gives (68) since
 $$
  2d^{-H_0-2}+4h_{\rm step}d^{2p_0}\le d^{-H_0}. \tag{81}
 $$
