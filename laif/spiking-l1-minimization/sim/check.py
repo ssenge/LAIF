@@ -15,10 +15,10 @@ def run(A, b, alpha, T, marks):
 worst = [0, 0]
 for trial in range(30):
     m = int(g.integers(3, 9)); n = int(g.integers(m, 3*m+1)); A = g.normal(size=(m, n)); A /= np.linalg.norm(A, axis=0); b = g.normal(size=m); b /= np.linalg.norm(b)
-    opt = linprog(np.ones(2*n), A_eq=np.c_[A, -A], b_eq=b).fun; s = np.linalg.svd(A, compute_uv=0).min()
+    q = linprog(np.ones(2*n), A_eq=np.c_[A, -A], b_eq=b); opt = q.fun; v = np.linalg.norm(q.eqlin.marginals); s = np.linalg.svd(A, compute_uv=0).min()
     for alpha in (.5, .1):
         for t, r, l1, tot, r2 in run(A, b, alpha, 0, [1, 3, 10, 30, 100, 300]):
-            assert abs(r-r2) < 1e-6; worst[0] = max(worst[0], r*t*s/np.sqrt(n)); worst[1] = max(worst[1], tot*(1-alpha/2)/opt)
+            assert abs(r-r2) < 1e-6 and r*t*s <= np.sqrt(n)+1e-9 and tot*(1-alpha/2) <= opt+1e-9 and l1 >= opt-v*np.sqrt(n)/(s*t)-1e-9; worst[0] = max(worst[0], r*t*s/np.sqrt(n)); worst[1] = max(worst[1], tot*(1-alpha/2)/opt)
 print('residual / bound at most %.3f, total spikes / bound at most %.4f' % tuple(worst))
 w = [0, 0]
 for trial in range(30):
