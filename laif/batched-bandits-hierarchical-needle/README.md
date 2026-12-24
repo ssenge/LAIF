@@ -2,6 +2,8 @@
 
 _24 December 2026_
 
+Limits: two hidden levels only, large m₀, constants not optimized.
+
 In stochastic N-armed bandits with a batch structure b₁, …, b_B fixed in advance, the learner uses one distribution over arms inside each batch and sees the feedback only at the end of the batch. Let α = max_j b_j / t_{j−1} with t_j = b₁ + … + b_j and t₀ = 1, and Σ = Σ_{i: Δᵢ > 0} 1/Δᵢ. For this model [645] gives the gap-dependent regret upper bound O(min{T, α² log(NT) Σ}) and the lower bounds Ω(α Σ) and, for a hard instance with α = Θ(N), Ω(α^(3/2) Σ), and states the gap between the exponents 3/2 and 2 as an open question. This folder gives a hard family with two hidden levels and the lower bound Ω(α^(5/3) Σ / √(ln α)).
 
 ## Results
@@ -24,4 +26,4 @@ See [proof.md](proof.md). It follows the one-level argument of [645] (the case w
 
 ## Status and checks
 
-Proof.paper: complete written proof for two hidden levels. No part is formalized in Lean. The constants are not optimized, and m₀ is large. The bound is for a fixed number of hidden levels.
+Proof.paper: complete written proof for two hidden levels. No part is formalized in Lean. The constants are not optimized, and m₀ is large.
