@@ -184,6 +184,6 @@ For persistence, average Lyapunov functions [18], invasion rates of structured p
 34. A. O. Belyakov, V. M. Veliov. Constant versus periodic fishing: age structured optimal control approach. Math. Model. Nat. Phenom. (2014). doi:10.1051/mmnp/20149403
 35. A. Farcas, A. G. Rossberg. Maximum sustainable yield from interacting fish stocks in an uncertain world: two policy choices and underlying trade-offs. ICES J. Marine Science (2016). doi:10.1093/icesjms/fsw113
 36. E. Braverman, D. Franco. Stabilization of structured populations via vector target-oriented control. Bull. Math. Biol. (2017). doi:10.1007/s11538-017-0305-2
-37. B. S. Goh. Stability in a stock-recruitment model of an exploited fishery. Math. Biosciences (1977). doi:10.1016/0025-5564(77)90149-3
+37. B. S. Goh. Stability in a stock-recruitment model of an exploited fishery. Math. Biosciences 33 (1977), 359-372. doi:10.1016/0025-5564(77)90149-3
 38. J. M. Da Rocha, L. Nøstbakken, M. Pérez. Pulse fishing and stock uncertainty. Environmental and Resource Economics (2013). doi:10.1007/s10640-013-9727-y
 39. A. Hening. Coexistence, extinction, and optimal harvesting in discrete-time stochastic population models. arXiv:1911.08398 (2019).
