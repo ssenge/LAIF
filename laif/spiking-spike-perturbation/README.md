@@ -2,7 +2,7 @@
 
 24 December 2026
 
-A leaky integrate-and-fire neuron turns an input spike train into an output spike train. In [1] distances of spike trains are measured by the largest absolute value of the leaky sum, the Alexiewicz norm with leak. It is shown there that a perturbation ν of the input changes the output by at most ‖ν‖ + 2ϑ, where ϑ is the threshold, and by at most γ⌈‖ν‖/ϑ⌉ϑ with a constant γ between 2 and 3 for every finite leak α > 0. It is conjectured there that γ = 2 [1, Section 5.3]. We show that the output changes by less than ‖ν‖ + ϑ, and that this is the best bound for every ‖ν‖. This gives γ = 2. In a feedforward network each layer then adds one threshold to the error in place of two. This is sharp for chains of neurons of every length if the neurons also have unperturbed side inputs.
+A leaky integrate-and-fire neuron turns an input spike train into an output spike train. In [1] distances of spike trains are measured by the largest absolute value of the leaky sum, the Alexiewicz norm with leak. It is shown there that a perturbation ν of the input changes the output by at most ‖ν‖ + 2ϑ, where ϑ is the threshold, and by at most γ⌈‖ν‖/ϑ⌉ϑ with a constant γ between 2 and 3 for every finite leak α > 0. It is conjectured there that γ = 2 [1, Section 5.3]. We show that the output changes by less than ‖ν‖ + ϑ, and that this is the best bound for every ‖ν‖ > 0 and every finite leak α > 0. This gives γ = 2. In a feedforward network each layer then adds one threshold to the error in place of two. This is sharp for chains of neurons of every length if the neurons also have unperturbed side inputs.
 
 | Quantity, 0 < α < ∞ | Previous best bound | Here |
 |---|---|---|
@@ -26,6 +26,8 @@ By scaling we take ϑ = 1.
 ## Results
 
 **Theorem 1.** *For all α ≥ 0 and all spike trains η and ν ≠ 0, ‖LIF(η + ν) − LIF(η)‖ < ‖ν‖ + 1. For 0 < α < ∞ and every M > 0 the supremum over all η and all ν with ‖ν‖ = M is M + 1.*
+
+For M = 1 the value 2 is already approached in [1, Example 1].
 
 **Corollary.** *The constant γ(α) of [1] is 2 for all 0 < α < ∞.* It is the supremum of ‖LIF(η + ν) − LIF(η)‖/⌈‖ν‖⌉. Since M + 1 ≤ 2⌈M⌉, it is at most 2, and M = 1 gives 2.
 
@@ -72,7 +74,7 @@ At the time T let ν bring p_1 to M, and let every neuron make the jump ⌈c⌉.
 - *Down.* After a time that is as short as we like, let ν bring p_1 to 0. For k < j the number c is close to −N_k, and neuron k makes the jump −N_k by (a). So D_k is close to 0. For neuron j the number c is close to −N_j, and it makes the jump −(N_j − 1) by (b). So D_j is close to 1. The neurons k > j make the jump ⌊c⌋, so D_k = p_k − (c − ⌊c⌋). Since jumps are integers and the time is short, the d_k for k > j change as little as we like. So c − ⌊c⌋ = d_k − w_k d_{k−1}, where d_j is defined by D_j = 1 − d_j and is close to 0. By induction over k this gives D_k = I_k − d_k with I_j = 1 and I_k = w_k I_{k−1} ≥ 1.
 - *Wait.* Let a time s_j pass without events. This multiplies all D_k by the same factor g < 1. For k ≥ j the new value of d_k is g d_k + (1 − g)I_k. With I_k = w_k I_{k−1} the differences d_k − w_k d_{k−1} for k > j are only multiplied by g and stay positive. For neuron j itself d_j becomes positive, if the changes in the steps before are small enough compared with s_j.
 
-*Order of the choices.* First fix the times s_j, for example all equal to one number s that is so small that all d_k stay below δ. Then choose all values τ and all times between *Up* and *Down* so small compared with s that the estimates above hold in every step. In particular the values D_k for k < j that remain after a step are small compared with s, and after the step *Down* for neuron j − 1 we have w_j d_{j−1} < d_j. After neuron 1 we have (1).
+*Order of the choices.* First fix the times s_j, for example all equal to one number s that is so small that all d_k stay below δ. Then choose all values τ and all times between *Up* and *Down* so small compared with s that the estimates above hold in every step. The differences d_k − w_k d_{k−1} stay above a positive bound that depends only on s, L and α, so this is possible. In particular the values D_k for k < j that remain after a step are small compared with s, and after the step *Down* for neuron j − 1 we have w_j d_{j−1} < d_j. After neuron 1 we have (1).
 
 *The side inputs.* All jumps used are possible for all x in an open interval. Neuron k receives a side input with a weight 1/n, which consists of impulses with integer values, at the times of the events. In the layers before, such impulses pass unchanged through neurons with weight 1, since an integer impulse leaves the potential at 0. So for large n the values x can be chosen in the open intervals one after the other. The chain has finitely many events, so one n is enough. Finally ‖ν‖ = M, since p_1 takes only the values τ, 0 and M at the events. ∎
 
@@ -85,7 +87,7 @@ At the time T let ν bring p_1 to M, and let every neuron make the jump ⌈c⌉.
 ## Scope
 
 - The reset is reset-to-mod, for which the potential after each input is below the threshold in absolute value. Other resets are not covered.
-- For α = 0 and one neuron, Theorem 1 gives the bound ⌈‖ν‖⌉, which is known from [1].
+- For α = 0 and one neuron, Theorem 1 gives the bound ⌈‖ν‖⌉, which is known from [1], since D is then an integer.
 - Theorem 3 is about chains with positive integer weights and unperturbed side inputs. The side inputs matter: a chain with weights 1 and no side inputs passes the output of its first neuron on unchanged. For other networks the bound of Theorem 2 can be larger than the largest possible change.
 - The lower bound ‖ν‖ − 2ϑ of [1, Corollary 1] for the change of the output is not improved here.
 - The results are for the worst input. They do not say how large the change is for typical inputs.
