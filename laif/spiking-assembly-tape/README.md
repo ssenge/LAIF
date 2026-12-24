@@ -38,11 +38,11 @@ There is one difficulty. If the machine moves to and fro, many new cells are lin
 
 **One stack.** It has three areas H_0, H_1, H_2, with connections from H_i to H_{i+1} (indices modulo 3) and inside each area. The cell at height h is a set of k neurons in the area H_i with i ≡ −h modulo 3, in the part of its symbol. The set of the top cell fires, and the other areas of the stack are silent. In every step all areas are inhibited that are not mentioned below, and all connections are disabled that are not mentioned.
 
-**Push of a symbol σ.** Let the top set X fire in H_i at time t. A new stimulus with edges to H_{i−1} fires at the times t and t + 1. In H_{i−1}, which is silent at time t, only the part of σ is not inhibited from time t + 1 on; in H_i no part is inhibited. The connections inside H_{i−1} and inside H_i and the one from H_{i−1} to H_i are enabled. At time t + 3 the area H_i is inhibited, and the next operation on this stack starts then. If the stack is empty, there is no set X, and H_i stays inhibited.
+**Push of a symbol σ.** Let the top set X fire in H_i at time t. A new stimulus with edges to H_{i−1} fires at the times t and t + 1. In H_{i−1}, which is silent at time t, only the part of σ is not inhibited from time t + 1 on; in H_i no part is inhibited. The connections from the stimulus to H_{i−1}, inside H_{i−1}, inside H_i and from H_{i−1} to H_i are enabled. At time t + 3 the area H_i is inhibited, and the next operation on this stack starts then. If the stack is empty, there is no set X, and H_i stays inhibited.
 
 **Pop.** Let the top set Y fire in H_{i−1} at time t. The area H_i is not inhibited, with all of its parts, and the connections from H_{i−1} to H_i and inside H_i are enabled. At time t + 1 the area H_{i−1} is inhibited. The program reads the part in which H_i fires, which gives the symbol of the new top cell; it always keeps the symbol of the top cell of each stack in its state. If Y is the only cell of the stack, which the program knows from its counters, H_i stays inhibited, and after time t the stack is silent.
 
-**Four stacks.** The stacks L and R hold the tape to the left and to the right of the head, and the scanned cell is the top of R. The stacks U and U' are used for the renewal. All stacks have their own areas, so there are twelve. In the beginning 6T blank cells are pushed on L and on R at the same time. Then the first min(T + 1, |w|) symbols of the input w are pushed on R, the first symbol last, and at the same time as many blank cells on L. The machine cannot reach more symbols of the input within T steps. While a stack is not used, its top set fires on by its inner edges.
+**Four stacks.** The stacks L and R hold the tape to the left and to the right of the head, and the scanned cell is the top of R. The stacks U and U' are used for the renewal. All stacks have their own areas, so there are twelve. In the beginning 6T blank cells are pushed on L and on R at the same time. Then the first min(T + 1, |w|) symbols of the input w are pushed on R, the first symbol last, and at the same time as many blank cells on L. The machine cannot reach more symbols of the input within T steps. While a stack is not used, the area of its top set is not inhibited and the connections inside this area are enabled, so the top set fires on by its inner edges.
 
 **Step t of the machine.** The program pops the scanned symbol from R and applies the transition of the machine: for a move to the right it pushes the new symbol on L; for a move to the left it pushes the new symbol on R, pops a symbol from L and pushes it on R. So the height of L and of R changes by exactly 1, and each top set waits for a constant number of steps only.
 
@@ -60,7 +60,7 @@ So it remains to count the renewals after which a new set is put on X while X st
 
 We show that whp the ideal run is what really happens.
 
-**Notation.** Let λ = √(2 ln(n/k)), s = √(p(1 − p)k) and β = bλs/(pk), so b = (√2 − 1)β/β\* is at least a large constant, and β ≤ C(ln n)^{−2}. Let e(O, j) be the number of edges from a set O to j. In the ideal run the edges from i to j can be strengthened for two reasons: i and j are in the same set A_l (inner edges), or i ∈ A_l and j ∈ A_{l'}, where A_l is linked to A_{l'} (link edges). By Lemma 1 each pair of sets strengthens an edge at most R times, with an absolute constant R.
+**Notation.** Let λ = √(2 ln(n/k)), s = √(p(1 − p)k) and β = bλs/(pk), so b = (√2 − 1)β/β\* is at least a large constant, and β ≤ C(ln n)^{−2}. Let e(O, j) be the number of edges from a set O to j. In the ideal run the edges from a neuron i of an area to a neuron j can be strengthened for two reasons: i and j are in the same set A_l (inner edges), or i ∈ A_l and j ∈ A_{l'}, where A_l is linked to A_{l'} (link edges). By Lemma 1 each pair of sets strengthens an edge at most R times, with an absolute constant R.
 
 **Bounds.** Whp the following holds for all sets A = A_l of the ideal run and all neurons j, where j is in the area of A or in the next area.
 
@@ -77,7 +77,7 @@ For c_{ij} and Q this is proved in [3] (proof of Theorem 4), with n' in place of
 - *First step of a push.* The new set in H_{i−1} gets input from the new stimulus only, since H_{i−1} was silent. So it is A_l. In H_i the set X gets input from itself only. Its inner edges were strengthened at least once, when X was made. So its neurons have an input of at least (1 + β)(pk − C_1λs), and all others at most pk + C_1λs + βpk/8. Since βpk = bλs with a large b, X fires again.
 - *Second step of a push.* A neuron j of A_l has the input (1 + β)X_j + e(A_l, j) or more, where X_j is the number of its edges from the stimulus, and a neuron outside at most X_{j'} + e(A_l, j') + βpk/8, with X_{j'} ≤ X_j and X_j ≥ pk. So A_l fires again. In H_i the set X has the advantage βpk − O(λs) from its inner edges. The edges from A_l give pk ± C_1λs to every neuron. The old boosts of the edges from X and from A_l give at most βpk/4 more to the neurons outside of X. So X fires again, and the edges from A_l to X are strengthened. The inner edges of A_l are strengthened too. At the end of the push A_l fires once more, by its inner edges.
 - *Pop.* The edges from Y to the set X below were strengthened at least once. So the neurons of X have an input of at least (1 + β)(pk − C_1λs), and all others at most pk + C_1λs + βpk/8. So X fires, and the program reads its part.
-- *Waiting.* The top set of a stack that is not used fires on by its inner edges, as in the first step of a push. This happens in at most C_0 steps for each set, since L and R are used at the same time in the beginning and in the renewals.
+- *Waiting.* The top set of a stack that is not used fires on by its inner edges, as in the first step of a push. This happens in at most C_0 steps for each set, by Lemma 1.
 
 So the real run is the ideal run, and the program reads the right symbols. Each push and pop takes a constant number of steps, so there are O(T ln T) steps. ∎
 
@@ -104,9 +104,22 @@ The second simulation has the full dynamics of a push, with the edges inside the
 | 20000 | 400 | 1.42 | 30 | 25 | 0, 0, 0 of 29 | 0.99 |
 | 20000 | 400 | 1.42 | 60 | 25 | 0, 0, 0 of 59 | 0.97 |
 
-For small k the factor 1 + β is large, and new sets drift to neurons that are in many old sets. The assumption pk ≥ (ln n)^5 is not satisfied at any of these sizes, and they do not show the order of Theorem 1.
+For small k the factor 1 + β is large, and new sets drift to neurons that are in many old sets.
 
-Run: `python sim/stack.py`, `python sim/inner_edges.py` and `python sim/links.py`
+The third simulation has the stacks L and U with the full dynamics, two symbols in two parts, and the renewal of 4·2^{v(t)} cells, for n = 10⁴, k = 250, p = 1/2, b = 3 and 1 + β = 1.52. The operations on L are random pushes and pops, two runs for each row:
+
+| Weights | T | Cells made | Symbols read wrongly |
+|---|---|---|---|
+| as in the model | 2 | 35 | 7, 12 of 35 |
+| as in the model | 4 | 86 | 23, 26 of 86 |
+| each edge strengthened at most once | 2 | 35 | 0, 0 of 35 |
+| each edge strengthened at most once | 4 | 85 | 0, 0 of 85 |
+
+In these runs a set fires in up to 9 steps, so its inner edges get weights up to (1 + β)⁹ ≈ 43. In Theorem 1 this factor goes to 1, since β ≤ C(ln n)^{−2}. If each edge is strengthened at most once, all symbols are read correctly. So at these sizes the errors come from the growth of the weights and not from the program or the timetable.
+
+The assumption pk ≥ (ln n)^5 is not satisfied at any of these sizes, and the simulations do not show the order of Theorem 1.
+
+Run: `python sim/stack.py`, `python sim/inner_edges.py`, `python sim/renewal.py` and `python sim/links.py`
 
 ## Scope
 
