@@ -51,7 +51,7 @@ For Theorem III, the teacher directions acquire their mass at different times. T
 
 For Theorem V, the order in which the teacher directions are learned has to be known when there are many of them. For most rows, the time at which they reach a teacher direction is predicted by one common clock and by the largest initial coordinate of the rows in that direction. The few remaining rows can disturb only few directions. This determines the set of directions that are still to be learned up to a small error, and it controls every row, including those with an inaccurate clock.
 
-For Theorem VIII, the empirical gradient in a row differs from the population gradient by a small multiple of the length of the row, for all networks of bounded size at once. The comparison in the proof of Theorem V tolerates such an error. For ReLU the two rows of a pair drift apart, and the resulting odd part of the network is bounded by adding up the response to each learned teacher direction.
+For Theorem VIII, the empirical gradient in a row differs from the population gradient by a small multiple of the length of the row, for all networks of polynomially bounded size at once. The comparison in the proof of Theorem V tolerates such an error. For ReLU the two rows of a pair drift apart, and the resulting odd part of the network is bounded by adding up the response to each learned teacher direction.
 
 ## Relation to earlier theorems
 
