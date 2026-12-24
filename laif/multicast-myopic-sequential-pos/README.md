@@ -1,4 +1,4 @@
-# Myopic sequential price of stability of multicast games on general graphs
+# Myopic sequential price of stability of broadcast games
 
 Posted 2026-12-24.
 
@@ -6,7 +6,7 @@ Posted 2026-12-24.
 
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Myopic sequential price of stability of the multicast network design game on general graphs, equal cost sharing, even when every node holds a player | 4/3 ≤ PoS ≤ 4 [1, Thm 6.2 of the journal version for the upper bound]; the lower bound 4/3 is the value on rings | At least 2: a family of broadcast instances on which every order of arrival ends in the same network, of cost 2n against OPT = 2 + (n − 1)(1 + η), so the ratio 2n/(2 + (n − 1)(1 + η)) tends to 2 | Proof.paper; exact rational checks for n = 3 to 6 |
+| Myopic sequential price of stability of the broadcast network design game (every node other than the target holds a player), equal cost sharing | 4/3 ≤ PoS ≤ 4 [1, Thm 6.2 of the journal version for the upper bound]; the lower bound 4/3 is the value on rings | At least 2: a family of broadcast instances on which every order of arrival ends in the same network, of cost 2n against OPT = 2 + (n − 1)(1 + η), so the ratio 2n/(2 + (n − 1)(1 + η)) tends to 2 | Proof.paper; exact rational checks for n = 3 to 6 |
 
 The same instances have the optimum itself as a Nash equilibrium, so the ordinary price of stability is 1 there: the loss comes only from the myopic dynamics.
 
@@ -22,7 +22,7 @@ Let n ≥ 3 and 0 < η < 1 − 2/n. The graph H(n, η) has the nodes t, v₁, �
 2. OPT = 2 + (n − 1)(1 + η), attained by the tree with the edges {t, v₁} and {v₁, v_j}.
 3. The star of item 1 and the tree of item 2 are both Nash equilibria of the game with all n players.
 
-Hence the myopic sequential price of stability on general graphs is at least 2n/(2 + (n − 1)(1 + η)), which is increasing in n and tends to 2 when η → 0 and n → ∞. The value 2 is the supremum of the ratios of this family and is not attained by it. The ordinary price of stability of H(n, η) is 1.
+Hence the myopic sequential price of stability of broadcast games is at least 2n/(2 + (n − 1)(1 + η)), which is increasing in n and tends to 2 when η → 0 and n → ∞. The value 2 is the supremum of the ratios of this family and is not attained by it. The ordinary price of stability of H(n, η) is 1.
 
 ### Proof
 
@@ -42,9 +42,13 @@ The numbers n = 3, 4, 5, 6 with η = 1/1000 are 1000/667, 8000/5003, 2500/1501, 
 
 In broadcast games where the star is the outcome in every order, Theorem 1 is therefore the best possible family; the proposition says nothing about other outcomes.
 
+## Remark: multicast games with nodes that hold no player
+
+If one node h holds no player, the same mechanism gives a ratio that tends to 4, which is the upper bound of [1, Thm 6.2]. Let S(n, δ) have the nodes t, v₁, …, v_n (players) and h, the edges {t, v_i} of cost 4, the edges {h, v_i} of cost 1 + δ, and the edge {t, h} of cost 3. In every order every player takes its direct edge {t, v_i}: the direct path has the value 4; the path through h alone has the value 3 + (1 + δ) = 4 + δ, since {t, h} is unused; the path through h and another player's node v_k costs 2(1 + δ) + 4/2 = 4 + 2δ. The outcome costs 4n, while the tree through h costs 3 + n(1 + δ), so the ratio tends to 4n/(n + 3) and then to 4. The bound 4ρ/(ρ + 3) for the price of stability when the knowledge graph is chosen as a function of the instance appears in [2]; players with full knowledge of the earlier arrivals correspond to myopic play. The case of broadcast games, where every node holds a player, cannot use such a hub: Proposition 2 shows that outcomes of the star type are limited to 2 there. `sim/steiner_hub.py` checks S(n, δ) exactly for n = 2, …, 5.
+
 ## Checks
 
-`sim/hub_family.py` (Python 3, standard library only, exact rational arithmetic) builds H(n, η) for n = 3, …, N, plays every order of arrival with every simple path, asserts that the minimiser is unique and is the direct edge at every step, recomputes OPT by Kruskal and, for n ≤ 6, by brute force over all edge subsets, asserts that the star and the tree are Nash equilibria, and asserts the ratio 2n/(2 + (n − 1)(1 + η)). Run with `python hub_family.py 6`.
+`sim/hub_family.py` and `sim/steiner_hub.py` (Python 3, standard library only, exact rational arithmetic) builds H(n, η) for n = 3, …, N, plays every order of arrival with every simple path, asserts that the minimiser is unique and is the direct edge at every step, recomputes OPT by Kruskal and, for n ≤ 6, by brute force over all edge subsets, asserts that the star and the tree are Nash equilibria, and asserts the ratio 2n/(2 + (n − 1)(1 + η)). Run with `python hub_family.py 6`.
 
 ## Not formalized
 
@@ -53,6 +57,7 @@ The statements above are not yet in Lean.
 ## References
 
 1. A. Mamageishvili, M. Mihalák, S. Montemezzani. Improved bounds on equilibria solutions in the network design game. Int. J. Game Theory 47 (2018) 1113–1135; arXiv:1507.04222 (earlier version: Multicast network design game on a ring).
+2. V. Bilò, A. Fanelli, M. Flammini, L. Moscardelli. When ignorance helps: graphical multicast cost sharing games. Theoret. Comput. Sci. 411 (2010) 660–671.
 
 ## Use of AI
 
