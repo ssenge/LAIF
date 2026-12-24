@@ -179,7 +179,7 @@ col.c-date { width: 112px; } col.c-cat { width: 150px; } col.c-st { width: 170px
           <label class="field"><span>Posted until</span><input type="date" id="to"></label>
         </div>
         <div class="chips"><span id="tags" class="grp"></span></div>
-        <p class="legnote">Hover over a tag to see what it means. Several tags on one row refer to different parts of the result. Example: "Lean for the lower bound, assuming a classical theorem; Claim for the upper bound" gets Lean, Assuming and Claim. The status text under the tags says which part is which.</p>
+        <p class="legnote">Hover over a tag to see what it means. Each result has one level: Lean, Written proof, Claim or Numerical. The status text under it says what is assumed or not covered.</p>
       </div>
     </details>
     <div class="meta"><span id="count"></span><button class="linkish" id="reset" type="button">Reset filters</button></div>
@@ -210,20 +210,20 @@ const RAW = "https://raw.githubusercontent.com/ssenge/LAIF/main/README.md";
 const TREE = "https://github.com/ssenge/LAIF/tree/main/";
 const BLOB = "https://github.com/ssenge/LAIF/blob/main/";
 const DEF = {
-  Lean: "Lean: the theorem is machine-checked in Lean 4 with Mathlib, using only the standard axioms.",
+  Lean: "Lean: the main result is machine-checked in Lean 4 with Mathlib, using only the standard axioms. The status text names what is assumed and what is not covered.",
   Assuming: "Assuming: the Lean statement takes a classical, widely accepted theorem as an explicit hypothesis, named in the folder.",
   "Written proof": "Written proof: a complete proof is given in the folder. It is not machine-checked.",
-  Claim: "Claim: a stated result that is not fully formalized. Older entries with this tag come with a written proof in the folder.",
-  Numerical: "Numerical: backed by computation, such as simulations, numerical certificates or sampled instances, with their range stated in the folder.",
+  Claim: "Claim: the statement is given, with at most a sketch. A complete written proof is not yet in the folder.",
+  Numerical: "Numerical: no proof; supported by computation, such as simulations, exact numerics or sampled instances, with their range stated in the folder.",
   Main: "Main results: the headline results of a folder.",
   Minor: "Minor results: smaller findings.",
 };
 const TAGS = [
-  ["Lean", /\bLean\b/, "var(--lean)"],
-  ["Assuming", /\bassum/i, "var(--assume)"],
-  ["Written proof", /\bProof\.paper\b/, "var(--proof)"],
-  ["Claim", /\bClaim\b|on paper/i, "var(--claim)"],
-  ["Numerical", /empirical|numeric|simulat|certificate|sampled/i, "var(--num)"],
+  ["Lean", null, "var(--lean)"],
+  ["Written proof", null, "var(--proof)"],
+  ["Claim", null, "var(--claim)"],
+  ["Numerical", null, "var(--num)"],
+  ["Assuming", null, "var(--assume)"],
 ];
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -262,12 +262,25 @@ function inline(s) {
   return h;
 }
 const plain = s => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "");
-function tagsOf(s) { return TAGS.filter(([, re]) => re.test(s)).map(([n]) => n); }
+// One level per entry: the first word of the status; older wording is mapped to the same levels.
+function levelOf(s) {
+  const t = s.trim();
+  if (/^Proof\.Lean/.test(t)) return "Lean";
+  if (/^Proof\.paper/.test(t)) return "Written proof";
+  if (/^(Empirical|Numerical|Numeric)/i.test(t)) return "Numerical";
+  if (/^Claim/.test(t)) return "Claim";
+  if (/^Part\b.*\bClaim\b|^Upper bounds?: Claim|^Lower bounds?: Claim|; (upper|lower) bounds?: Claim|\bClaim\b.*\bLean\b|\bLean\b.*; part Claim/i.test(t)) return "Claim";
+  if (/\bLean\b/.test(t)) return "Lean";
+  if (/\bClaim\b|on paper/i.test(t)) return "Claim";
+  if (/numeric|simulat|certificate|sampled|empirical/i.test(t)) return "Numerical";
+  return "";
+}
+function tagsOf(s) { const l = levelOf(s); return [l, /\bassum/i.test(s) && l === "Lean" ? "Assuming" : ""].filter(Boolean); }
 const WORDS = { "Proof.paper": "written proof", "Proof.Lean.main": "main result in Lean", "Proof.Lean.full": "complete proof in Lean",
   "Empirical.simulated": "simulations", "Empirical.computed": "computation", "Empirical.exhaustive": "exhaustive check" };
 // Status text below the tags: parts that only repeat a tag are left out, level names become plain words.
 function statusText(s) {
-  const t = s.split(/;\s+/).filter(x => !/^(Proof\.paper|Empirical\.simulated|Claim|Lean|Numerical)\.?$/.test(x.trim())).join("; ")
+  const t = s.trim().replace(/^(?:Proof\.paper|Empirical\.[a-z]+|Claim|Numerical)\b\s*[,;:]?\s*/, "")
     .replace(/\b(?:Proof|Empirical)(?:\.[a-z]+)+\b/gi, m => WORDS[m] || m);
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
