@@ -1,15 +1,15 @@
-# Leaky spiking networks solve quadratic programs with an error of the order of one spike
+# Leaky spiking networks solve quadratic programs with an error proportional to the spike size
 
 24 December 2026
 
-A network of leaky integrate-and-fire neurons can follow the gradient of a quadratic function, while each neuron guards one linear constraint: it spikes when the constraint is reached, and the spike pushes the state back. In [1] this network is derived for general quadratic programs, and it is stated that its output approximates the solution up to an error that depends on the size of the spikes. For the same dynamics with projection steps of a fixed size, the documentation of a solver package states an error of the order of the step size as an informal theorem with a proof sketch [3]. We give a full proof with an explicit form of the bound. The output approaches the solution exponentially fast, up to an error of at most a constant times the spike size. The constant depends only on the directions of the constraints. It is the same for all inputs, all offsets of the constraints and all leaks. Neurons may excite each other.
+A network of leaky integrate-and-fire neurons can follow the gradient of a quadratic function, while each neuron guards one linear constraint: it spikes when the constraint is reached, and the spike pushes the state back. In [1] this network is derived for the objective (λ/2)‖y‖² + bᵀy with general linear constraints, and it is stated that its output approximates the solution up to an error that depends on the size of the spikes. For the same dynamics with projection steps of a fixed size, the documentation of a solver package states an error of the order of the step size as an informal theorem with a proof sketch [3]. We give a full proof with an explicit form of the bound. The output approaches the solution exponentially fast, up to an error of at most a constant times the spike size. The constant depends only on the directions of the constraints. It is the same for all inputs, all offsets of the constraints and all leaks. Neurons may excite each other.
 
 The result needs a strictly feasible point and spikes that are small enough. Inputs are constant or piecewise constant, spikes act without delay, and the constant is not explicit.
 
 | | Previous best bound | Here |
 |---|---|---|
 | Distance of the output y(t) to the solution y*, spike size α | an error that depends on the spike size, not quantified [1]; order α stated as an informal theorem with a proof sketch, for steps of a fixed size [3] | at most e^(−λt)‖y(0) − y*‖ + 4Mα, where M depends only on the constraint directions (Theorem) |
-| Weights between neurons | no excitation, for the guarantee that a spike leads back to the feasible set [1] | any sign |
+| Weights between neurons | no excitation, as a sufficient condition for a spike to lead back to the feasible set, and assumed for the approximation of the solution [1] | any sign |
 
 To our knowledge the full proof is new, and so is the fact that one constant M serves all inputs, offsets and leaks.
 
@@ -33,9 +33,9 @@ The order α is best possible as long as neurons spike: a spike of neuron i move
 
 **Consequences.**
 
-- *Silent neurons.* Neuron i can spike only if ‖y − y*‖ ≥ (G_iᵀy* − h_i)/‖G_i‖. So a neuron whose constraint is not tight at y* stops to spike after some time, if 4Mα‖G_i‖ < G_iᵀy* − h_i.
+- *Silent neurons.* Neuron i can spike only if ‖y − y*‖ ≥ (G_iᵀy* − h_i)/‖G_i‖. So a neuron whose constraint is not tight at y* stops spiking after some time, if 4Mα‖G_i‖ < G_iᵀy* − h_i.
 - *Different spike sizes.* If neuron i has its own spike size α_i < 2s/‖G_i‖², the bound holds with α = max α_i and the same M.
-- *Changing inputs.* If b and h change at some times, finitely often in bounded time, and are constant in between, the bound holds from each change on with the new solution, if α satisfies the condition for each input.
+- *Changing inputs.* Let b and h change at some times, finitely often in bounded time. If each input has a strictly feasible point and α satisfies its condition, then from a change at the time t_k until the next one the bound holds with the new solution, with t − t_k in place of t and y(t_k) in place of y(0).
 - *Linear programs.* For λ = 0 the same proof gives ‖y(t) − y*‖ ≤ ‖y(0) − y*‖ + Mα for every solution y*, if there is one. This is a bound on the state and gives no convergence.
 
 Status: Proof.paper, with numerical tests. Not formalized in Lean.
@@ -66,12 +66,12 @@ Between spikes w′ = −(e^(λu)/(2α)) Σ r_i G_i. A spike of i adds cG_i with
 
 ## Numerical tests
 
-`sim/qp.py` computes the spike times in closed form for 12 random problems with 2 to 4 variables, 3 to 9 neurons, vectors G_i of length 1 and λ = 1. All of these networks have some excitation. The spike size takes four values from 0.2 down to 0.003125. In two problems no constraint is tight at the solution, and the network is silent. In the other ten the largest error in the time from 7 to 14 lies between 1.0α and 2.2α for all four spike sizes.
+`sim/qp.py` computes the spike times in closed form for 12 random problems with 2 to 4 variables, 3 to 9 neurons, vectors G_i of length 1 and λ = 1. All of these networks have some excitation. The spike size takes four values from 0.2 down to 0.003125. In two problems no constraint is tight at the solution, and the network is silent. In the other ten the largest error at the spikes between the times 7 and 14 lies between 1.0α and 2.2α for all four spike sizes.
 
 ## Scope
 
 - The number M is not explicit. It can be large if constraints are nearly opposed: for two constraints with the directions (1, δ) and (−1, δ) the error can be of order α/δ.
-- The condition α < 2s/g² only serves to exclude endless spikes at one moment. The bound holds whenever the network is well defined.
+- The condition α < 2s/g² only serves to exclude endlessly many spikes in bounded time. The bound holds whenever the network is well defined.
 - The spike of neuron i acts along G_i, and spikes act at once. Delays, noise and other directions of the spikes are not covered.
 - The quadratic part of the objective is (λ/2)‖y‖². Inputs that change continuously are not covered.
 
