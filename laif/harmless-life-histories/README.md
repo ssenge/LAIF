@@ -83,6 +83,7 @@ In `sim/`, seconds each:
 - `culling_check.py`, `culling_pairs.py`, for [culling.md](culling.md): the upper bound and the converse on random webs of one to three species, and two pairs in which time-varying culls win.
 - `two_year_pulses.py`, `two_year_examples.py`, for [two-year-pulses.md](two-year-pulses.md): the best two-year pulses against births of period up to 6 with free lags in random pairs and of period 4 in random rings, the thresholds of the example, and a check that the model with the shares of a best pulse returns this pulse.
 - `all_webs.py`, for [all-webs.md](all-webs.md): births of period up to 8 with free lags against the best two-year pulse, in the examples of the page and in random webs of one to four species with any number of influences.
+- `food_species.py`, for [food-species.md](food-species.md): the bound $W$, the best constant cull and the best admissible two-year pulse for the examples of the page.
 - `three_species_check.py`, for [three-species.md](three-species.md): the threshold example, averages of predator-prey pairs over random life histories, and the invasion conditions at equilibria for random webs with two mutually excluding species (none passes them all).
 
 ## Persistence without stability
@@ -127,6 +128,7 @@ Prices matter: a harmless web can yield more under a time-varying cull. In one h
 | Any number of influences | The two-year test holds, with the same condition for exactness, if any number of species act on each species. For webs of burdens only, such as any number of competitors, $V$ is always the exact supremum. If the species split into two groups with gains only within a group and burdens only between them, $V$ is attained by a constant | Proof.paper |
 | Competitors | For two species that burden each other, without effects between cohorts of the same species, the best constant cull is optimal for every timing | Proof.paper |
 | Predator and prey | The test is an inequality in two real numbers, exact under the condition of the first row. In an example constant culling is optimal for every timing up to a burden of 1.894; beyond it a cull that keeps predators only in every second year class yields more for some timing | Proof.paper; numbers of the example: Empirical.computed |
+| Prey that limits the cull | The page [food-species.md](food-species.md) gives a smaller bound $W\le V$, in which each recruit has a value that depends on the size of its year class; for the webs of [two-year-pulses.md](two-year-pulses.md). For a predator and its prey, with lags and breeding ages of two years allowed, $W$ is the exact supremum if it is attained by a single pulse that is constant, has a year without births of one of the two species, or needs no more parents of the prey than were born. A value per recruit that does not depend on the year class does not suffice in general | Proof.paper; numbers of the examples: Empirical.computed |
 
 ## Relation to known results
 

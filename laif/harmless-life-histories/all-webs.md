@@ -140,4 +140,4 @@ So M_X is at most the maximum of Φ over [0,X_0]^{2n}, hence at most V. Converse
 
 ## Not covered
 
-Several breeding ages, culls at other ages, costs of effort, effects that enter the exponent nonlinearly, gains exactly at the limit in (B) when some r_i ≤ 0, and the exact supremum when every maximizer of Φ needs E_i > 1 for a species from which others or its own cohorts gain.
+Several breeding ages, culls at other ages, costs of effort, effects that enter the exponent nonlinearly, gains exactly at the limit in (B) when some r_i ≤ 0, and the exact supremum when every maximizer of Φ needs E_i > 1 for a species from which others or its own cohorts gain (for a predator and its prey see [food-species.md](food-species.md)).

@@ -105,7 +105,7 @@ The sup is attained: maximize Φ over a box [0,X']^{2n}. At a maximizer, with S_
 ## Remarks
 1. *Consistency with condition (N) of culling.md.* Let the matrix K' from the proof of Theorem 2 there be a nonsingular M-matrix. For two competitors or two mutualists (N) is then the second-order condition for a maximum of Y itself. For predator and prey it is the second-order condition for two-year pulses with gains at lag 2 and burdens at lag 1.
 2. *Spreading.* For prescribed births a spread kernel can be better than every single lag (constant b_i and varying food: by Jensen the averaged exposure needs fewer parents). Lemma 1 shows that this gain disappears once the births are chosen best.
-3. *Where E ≤ 1 can fail.* Only for a species from which another one, or its own cohorts, gain: for example, feeding the predator can be worth more than the prey can replace. Then V is an upper bound, and the exact value depends on s_i(t) ≤ b_i(t-T_i), which links different years. This case is not covered.
+3. *Where E ≤ 1 can fail.* Only for a species from which another one, or its own cohorts, gain: for example, feeding the predator can be worth more than the prey can replace. Then V is an upper bound, and the exact value depends on s_i(t) ≤ b_i(t-T_i), which links different years. For this case a sharper bound, exact in some cases for a predator and its prey, is given in [food-species.md](food-species.md).
 4. *Not covered:* species acted on by two or more species, or by another species and their own cohorts, or by a gain and a burden on the same link. There ψ depends on a sum of exposures and does not split into one convex function per source. These cases are treated by another method in [all-webs.md](all-webs.md).
 
 ## Numbers (numerical maximization)
