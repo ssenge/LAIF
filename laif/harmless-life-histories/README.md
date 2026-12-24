@@ -4,55 +4,55 @@
 
 ## Result
 
-A community has $n$ species, for example trees, browsers and predators. The individuals of species $i$ are born in cohorts, survive, reproduce at certain ages, and act on other species at certain ages. The question is which communities have a stable equilibrium for **every** life history, that is, for every fertility schedule and every timing of the interactions.
+A community has $n$ species, for example trees, browsers and predators. The individuals of species $i$ are born in cohorts, survive, reproduce at certain ages, and act on other species at certain ages. The question is which communities have a stable equilibrium for **every** life history, that is, for every fertility schedule and every timing of the interactions, with the total effects $q$ and $G$ below held fixed.
 
 Two kinds of limitation play opposite roles.
 
-- **Within a cohort:** $q_i$ measures how strongly the recruits of one cohort limit each other (contest at recruitment, such as saplings that compete for light).
-- **Between cohorts and species:** $G_{ij}$ is the total effect, gains plus burdens in absolute value, that one unit of recruits of species $j$ has on the log lifetime output of species $i$. The diagonal of $G$ holds the effects of a species on its own other cohorts.
+- **Within a cohort:** $q_i$ measures how strongly recruits of the same moment limit each other (contest at recruitment; with yearly breeding, seedlings of the same year). Competition between recruits of different ages belongs to $G_{ii}$.
+- **Between cohorts and species:** $G_{ij}$ is the total effect, gains plus burdens in absolute value, of one unit of steady recruitment (recruits per unit time) of species $j$ on the log lifetime output of species $i$. $q_i$ is measured per the same unit of recruitment of species $i$. The diagonal of $G$ holds the effects of a species on its own other cohorts.
 
 The criterion is that $H=\mathrm{diag}(q)-G$ is an M-matrix (all principal minors nonnegative).
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem A (a) | If $H$ is a nonsingular M-matrix, then for all growth rates and every life history of the class below, every solution converges to the unique saturated equilibrium. Species that cannot persist die out, all others approach their equilibrium | Claim |
-| Theorem A (b) | If $H$ is not an M-matrix (contest linear in the exponent), every coexistence equilibrium is unstable for every life history in which each species reproduces once, at ages and lags that are rationally independent. The same holds with equal generation times, harm at half a generation and benefit at one generation | Claim |
-| Theorem B | Local version for general recruitment curves: with overcompensation the contribution of a species is $1-\lvert1-S\rvert$, where $S$ is the strength of the limitation within the cohort. It is $S$ up to $S=1$, falls to 0 at $S=2$, and is negative beyond | Claim |
+| Theorem A (a) | If $H$ is a nonsingular M-matrix, then for all growth rates and every life history of the class below, every positive solution (no missing cohorts) converges to the unique saturated equilibrium, the one in which no absent species could invade. Species that cannot persist die out, all others approach their equilibrium | Claim |
+| Theorem A (b) | If $H$ is not an M-matrix (for contest of the form $Q_i(b)=q_ib$, see Setting), every coexistence equilibrium is unstable for every life history in which each species reproduces once, at ages and lags that are rationally independent. The same holds with equal generation times, harm at half a generation and benefit at one generation | Claim |
+| Theorem B | Local version for general recruitment curves. Let $1-S_i$ be the relative change of recruits per relative change of offspring at the equilibrium $b^*$. The criterion becomes that $\mathrm{diag}(1-\lvert1-S_i\rvert)-\mathrm{diag}(\lvert1-S_i\rvert)\,G\,\mathrm{diag}(b^*)$ is an M-matrix. The first term is $S_i$ up to $S_i=1$, falls to 0 at $S_i=2$, and is negative beyond (overcompensation is $S_i>1$) | Claim |
 | Theorem C | The criterion stays exact for the linearization if all fertility schedules are fixed and only the timing of the interactions is free. The timings can be much longer than a generation | Claim |
 | Theorem D | An extra mortality that hits all ages alike and depends on total numbers, however strong, does not make a community harmless that fails the criterion (linearization) | Claim |
 | Theorem E | A sufficient condition for convergence if mortality also hits classes that go on to act on others | Claim |
 
-Proofs: [proof.md](proof.md).
+Proofs: [proof.md](proof.md) (which also uses [8]).
 
 ## Consequences
 
-For pressures of the class of Theorem A, with "harmless" meaning stable for every life history:
+For pressures of the class of Theorem A, with contest linear in the exponent ($Q_i(b)=q_ib$) and no limitation between cohorts of the same species ($G_{ii}=0$; otherwise replace $q_i$ by $q_i-G_{ii}$, which must be positive). "Harmless" means stable for every life history with the given $q$ and $G$. The bounds are exact up to the boundary case of equality, where some life histories allow cycles that do not decay. For other recruitment curves the bounds are sufficient, strictly inside:
 
-- **Predator and prey:** harmless exactly if the product of burden and gain is at most $q_1q_2$. Without age classes such a pair with self-limitation is stable for every strength of the interaction.
+- **Predator and prey:** harmless exactly if the product of burden and gain is at most $q_1q_2$. In continuous time without age structure (constant birth and death rates, no delays) the coexistence equilibrium of such a pair with self-limitation is locally stable for every strength of the interaction.
 - **Predator limited only by its food:** never harmless.
 - **Tree, browser, predator:** harmless exactly if $x_1+x_2\le1$, where $x_k$ is the product of the two effects along link $k$ divided by the two values of $q$.
 - **Food chains:** with $n$ species and equal links the bound is $x\le1/(4\cos^2(\pi/(n+1)))$. If every $x_k\le1/4$, a chain of any length is harmless.
-- **Large random webs:** the limitation within cohorts has to grow like $nCm$ ($C$ connectance, $m$ mean interaction strength), compared with $\sigma\sqrt n$ for the unstructured random community matrix.
-- **Culling:** a constant extra mortality of recruits before the contest, or a constantly reduced fertility, changes only the growth rates, so it neither creates nor destroys harmlessness. Culling at a rate that follows total numbers has, beyond the effect of its mean rate, no stabilizing effect that holds for all life histories.
+- **Large random webs:** for independent random interactions with mean zero the limitation within cohorts has to grow like $nCm$ ($C$ the fraction of nonzero links, $m$ the mean absolute strength of a nonzero link), compared with $\sigma\sqrt n$ for the unstructured random community matrix ($\sigma$ the standard deviation of an entry, zeros included; equal $q$, equilibrium densities 1).
+- **Culling:** a constant extra mortality of recruits before the contest, or a constantly reduced fertility, changes only the growth rates, so it neither creates nor destroys harmlessness. Culling at a rate that follows total numbers has, beyond the effect of its mean rate, no stabilizing effect on the linearization that holds for all life histories.
 
 ## Setting
 
-With $b_i(t)$ the recruits per unit time, the potential offspring are $B_i(t)=e^{r_i}\int\varphi_i(da)\,b_i(t-a)\,e^{\Lambda_i(t,a)}$, where $\varphi_i$ is any probability distribution of the ages at reproduction, and $\Lambda_i$ is linear in the past recruits of all species with arbitrary lags. Recruitment solves $b_ie^{Q_i(b_i)}=B_i$ with $Q_i$ of slope at least $q_i$. Every recruitment curve without overcompensation and without Allee effect has this form, for example Beverton-Holt.
+With $b_i(t)$ the recruits per unit time, the potential offspring are $B_i(t)=e^{r_i}\int\varphi_i(da)\,b_i(t-a)\,e^{\Lambda_i(t,a)}$, where $\varphi_i$ is any probability distribution of the ages at reproduction, and $\Lambda_i$ is linear in the past recruits of all species with arbitrary lags. Recruitment solves $b_ie^{Q_i(b_i)}=B_i$ with $Q_i$ of slope at least $q_i$. Every strictly increasing recruitment curve whose survival fraction falls with density, from a finite positive limit at low density, can be written as $be^{Q(b)}=B$ with $Q$ nondecreasing (the limit is absorbed in $r_i$). The assumption that the slope of $Q_i$ is at least $q_i>0$ is an additional condition. Beverton-Holt with capacity $K_i$ satisfies it with $q_i=1/K_i$.
 
-The exact criterion covers interactions that act on fertility, on survival before recruitment, or on survival after the last age at which the victim itself acts on others. If predators kill young prey that would later have fed predators, $\Lambda_i$ is no longer linear and Theorem E applies. In one example the true limit for the product of the two links is $1/2$, where the direct effects alone would suggest 1.
+The exact criterion covers interactions that act on fertility, on survival before recruitment, or on survival after the last age at which the victim itself acts on any species, its own included. Being food for a predator counts as acting. All pressures must be proportional to past recruits: a predator whose gain comes from prey that it removes over a range of ages, or before recruitment, is in general outside this class. If the total burden depends on the age of the mother, the criterion with the largest burden over these ages is sufficient. If predators kill young prey that would later have fed predators, $\Lambda_i$ is no longer linear and Theorem E applies. In one example the true limit for the product of the two links is $1/2$, where the direct effects alone would suggest 1.
 
 ## Scope
 
 - Global convergence with overcompensation, Allee effects, and a sharp criterion in the setting of Theorem E are not covered.
-- "Not harmless" does not mean that a typical community cycles. Close to the bound only very synchronous life cycles destabilize, in the examples with 128 to 4096 age classes per generation. Far from it a few classes are enough.
+- "Not harmless" does not mean that a typical community cycles. In the examples 2 to 25 % outside the bound, 128 to 4096 age classes per generation were needed for the timing studied (up to 16384 with overcompensation). For a pair with both effects at five times the bound, between 2 and 60 classes were enough, depending on the strength of the limitation.
 - Theorems B, C and D are statements about the linearization.
 
 ## Simulations
 
 In `sim/`, seconds each:
 
-- `check_stages.py`: 1500 random webs with random stage structure inside the criterion are stable; 60 webs 2 to 25 % outside become unstable with enough classes.
-- `check_sim.py`: nonlinear webs inside the criterion converge, extinctions included; a predator-prey pair converges at 0.98 of the bound and cycles at 1.05.
+- `check_stages.py`: 1500 random webs with random stage structure inside the criterion are stable; 60 webs 2 to 25 % outside (measured by the spectral radius of $\mathrm{diag}(q)^{-1}G$ at equilibrium densities 1) become unstable with enough classes.
+- `check_sim.py`: nonlinear webs inside the criterion converge, extinctions included; a predator-prey pair with $q_1=q_2=1$ converges when burden and gain are both 0.98 and cycles when both are 1.05.
 - `check_generic.py`: explicit unstable roots for rationally independent ages, also with strong uniform mortality.
 - `check_fixed.py`: Theorem C for 200 webs with fixed gamma-distributed fertility schedules.
 - `check_extra.py`, `check_class_mortality.py`: Theorems B and E, the scaling for random webs, and the example with the limit $1/2$.
@@ -60,7 +60,7 @@ In `sim/`, seconds each:
 
 ## Relation to known results
 
-For Lotka-Volterra equations with instantaneous self-limitation and delays between the species, weak diagonal dominance characterizes stability for all delays [1], with extensions to distributed delays, extinctions and all signs of the interactions [2, 3]. For multispecies difference equations with maturation delays a sufficient condition for local stability that depends on the delays only through survival is given in [4]; in [5] stability is carried over from undelayed to delayed systems. Linear difference equations with independent delays are treated in [6]. For one semelparous species the comparison of competition within and between classes decides stability near the extinction threshold [7]. Conditions under which age or stage structure has no effect at all are discussed in [9]. The methods here follow this line. To our knowledge new are the exact global criterion for communities with arbitrary life histories in the class above, the opposite roles of the two kinds of self-limitation in webs, and Theorems C and D.
+For Lotka-Volterra equations with instantaneous self-limitation and delays between the species, weak diagonal dominance characterizes stability for all delays [1], with extensions to distributed delays, extinctions and all signs of the interactions [2, 3]. For multispecies difference equations with maturation delays a sufficient condition for local stability that depends on the delays only through survival is given in [4]. As described in [4], the results of [5] carry local and global stability of a multispecies system with one maturation delay per species over from the system without delays. For two species with strong enough self-regulation, delays in the other interactions cannot destabilize [10]. Linear difference equations with independent delays are treated in [6]. For one semelparous species the comparison of competition within and between classes decides stability near the extinction threshold [7]. Conditions under which age or stage structure has no effect at all are discussed in [9]. The methods here follow this line. To our knowledge new are global convergence inside the criterion, with a matching instability result outside it, for communities with arbitrary life histories in the class above, the opposite roles of the two kinds of self-limitation in webs, and Theorems C and D.
 
 ## References
 
@@ -68,8 +68,9 @@ For Lotka-Volterra equations with instantaneous self-limitation and delays betwe
 2. T. Faria, J. J. Oliveira. Local and global stability for Lotka-Volterra systems with distributed delays and instantaneous negative feedbacks. J. Differential Equations (2008). doi:10.1016/j.jde.2007.12.005
 3. T. Faria, Y. Muroya. Global attractivity and extinction for Lotka-Volterra systems with infinite delay and feedback controls. Proc. Roy. Soc. Edinburgh Sect. A (2015). doi:10.1017/S0308210513001194
 4. G. R. Hosack, M. El-Hachem, N. J. Beeton. Stability of difference equations with interspecific density dependence, competition, and maturation delays. Bull. Math. Biol. (2025). doi:10.1007/s11538-025-01515-0
-5. M. E. Fisher. Stability of a class of delay-difference equations. Nonlinear Analysis 8 (1984), 645-654.
+5. M. E. Fisher. Stability of a class of delay-difference equations. Nonlinear Analysis 8 (1984), 645-654. doi:10.1016/0362-546X(84)90009-9
 6. D. Henrion, T. Vyhlídal. Positive trigonometric polynomials for strong stability of difference equations. Automatica (2012). doi:10.1016/j.automatica.2012.06.021
 7. J. M. Cushing, S. M. Henson. Stable bifurcations in semelparous Leslie models. J. Biol. Dynamics (2012). doi:10.1080/17513758.2012.716085
 8. D. Henry. Geometric Theory of Semilinear Parabolic Equations. Lecture Notes in Mathematics 840, Springer, 1981.
 9. A. M. de Roos. When individual life history matters: conditions for juvenile-adult stage structure effects on population dynamics. Theoretical Ecology (2018). doi:10.1007/s12080-018-0374-3
+10. K. Gopalsamy. Delayed responses and stability in two-species systems. ANZIAM Journal (1984). doi:10.1017/S0334270000004227

@@ -25,4 +25,4 @@ def run_depletion(rng,trials=40,L=10,steps=2500):
             # move to the next time: survivors suffer pressure En during the step from age a to a+1
             new=np.zeros_like(N); new[:,1]=b*np.exp(-(dl[:,:,0]@En)); new[:,2:]=N[:,1:-1]*np.exp(-np.einsum('m,ima->ia',En,dl[:,:,1:])); N=new
         mx=max(mx,abs(b-bs).max()); done+=1
-    print("depletion: 40 webs with the criterion of D, rho between",min(rat),max(rat),"largest final deviation",mx); assert mx<1e-3
+    print("depletion: 40 webs with the criterion of Theorem E, rho between",min(rat),max(rat),"largest final deviation",mx); assert mx<1e-3

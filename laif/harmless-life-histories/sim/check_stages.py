@@ -26,7 +26,7 @@ for _ in range(1500):
     W=[rng.dirichlet(np.full(k,.15)) for k in ks]; pick=lambda:np.array([[rng.integers(0,ks[j]) for j in range(n)] for i in range(n)])
     J=jac(s,P,M,ks,lam,W,pick(),pick()); m=np.linalg.eigvals(J).real.max(); worst=max(worst,m)
 assert worst<0; print("1500 random stage-structured webs inside: max Re",worst)
-# 2 sharpness: outside by 25%, equal generation time, harm from half-grown, benefit from adult class; 80 classes
+# 2 sharpness: outside by 2 to 25%, equal generation time, harm from half-grown, benefit from adult class
 ks_=[]
 for _ in range(60):
     n=rng.integers(2,6); s,P,M=web(n,rng.choice([1.02,1.1,1.25])); D=np.where(P>0,1.,.5)

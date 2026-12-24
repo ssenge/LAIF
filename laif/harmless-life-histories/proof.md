@@ -5,7 +5,7 @@ Species i = 1..n. b_i(t) = recruits per unit time, n_i(t,a) = b_i(t-a) l_i(a) fo
   B_i(t) = R_i ∫ φ_i(da) b_i(t-a) exp Λ_i(t,a),   φ_i a probability measure on (0,∞) (net fertility schedule), R_i = e^{r_i} > 0,
   Λ_i(t,a) = Σ_j ∫ b_j(t-σ) [p_ij k⁺_ij(a,dσ) - m_ij k⁻_ij(a,dσ)],   p_ij, m_ij ≥ 0, k^±_ij(a,·) probability measures on (0,∞).
 Λ_i(t,a) is the log change of lifetime output of a mother aged a: density of any classes of j, acting with any lags on the fertility of i, on survival of its offspring before recruitment, or on survival of i at ages after the last age at which i itself exerts pressure.
-Mortality of classes that go on to exert pressure makes Λ nonlinear in recruits and is treated in Theorem E.
+Mortality of classes that go on to exert pressure makes Λ nonlinear in recruits and is treated in Theorem E. Being eaten by j counts as exerting pressure on j. Gains from prey removed before recruitment are not linear in recruits and are not covered.
 p_ij, m_ij = total gain and total burden that one unit of recruits of j brings to the log output of i. The timing k^± (which classes act, which classes suffer) is free.
 Contest inside a cohort: recruits b solve  b e^{Q_i(b)} = B.
 **Lemma 0.** Let g:(0,∞)→(0,∞) be continuous, increasing, with g(B)/B decreasing (compensatory recruitment, no overcompensation, no Allee effect) and g(B)/B → 1 at 0. Then g is given by
@@ -19,8 +19,8 @@ C = P - M (net), G = P + M (gross; G = |C| if no pair mixes signs). The diagonal
 "M-matrix" includes singular ones (all principal minors ≥ 0); H is a nonsingular M-matrix iff H d > 0 for some d > 0.
 A saturated equilibrium is b* ≥ 0 with r_i + (Cb*)_i = Q_i(b_i*) if b_i* > 0, ≤ 0 if b_i* = 0.
 A solution: b_i:[0,∞)→(0,∞), bounded and bounded away from 0 on compact intervals, satisfying the equation with the integrals over a ≤ t, σ ≤ t, plus the contribution of individuals present at t = 0:
-a term f_i(t) ≥ 0 added to ∫φ_i b_i e^{Λ_i}, and ε_i(t,a) added to Λ_i, both bounded, f_i → 0 and ε_i(t,a) → 0 for each a. This covers bounded life spans, and stage models with exponential stages if density acts on fertility or on survival before recruitment.
-If the total burden depends on the mother's age, let k^± have mass at most 1 (p, m the suprema over a) and replace r_i + (Cb)_i by r_i + log∫φ_i(da)e^{Λ_i[b](a)}; (a) holds with the same proof.
+a term f_i(t) with 0 ≤ f_i(t) ≤ h_i(t) exp(Σ_j p_ij sup_{[0,t]} b_j) added to ∫φ_i b_i e^{Λ_i}, and ε_i(t,a) added to Λ_i, with h_i and ε_i bounded, h_i → 0 and ε_i(t,a) → 0 for each a. This covers bounded life spans, and stage models with exponential stages if density acts on fertility or on survival before recruitment.
+If the total burden depends on the mother's age, let k^± have mass at most 1 (p, m the suprema over a) and replace r_i + (Cb)_i by r_i + log∫φ_i(da)e^{Λ_i[b](a)}; (a) holds with the same proof. In this case the criterion with the suprema is sufficient; (b) applies with the totals at the age T_i.
 
 ## 1. Theorem A (exact, global)
 **(a)** If H is a nonsingular M-matrix, then for every r ∈ R^n there is exactly one saturated equilibrium b*, and for every life history of the class of Section 0 (all φ, k^±) every solution converges to b*.
@@ -32,8 +32,8 @@ The criterion does not involve r, b*, the fertility schedules or the lags; survi
 
 **Proof of (a). Equilibrium.** Let S_i(y) = 0 for y ≤ 0, Q_i^{-1}(y) for y > 0; S_i is Lipschitz with constant 1/q_i by (Q) (q_i > 0 since (Hd)_i > 0). Saturated equilibria are the fixed points of
 b ↦ (S_i(r_i + (Cb)_i)). In the norm max|b_i|/d_i its Lipschitz constant is ≤ max (Gd)_i/(q_i d_i) < 1. Banach.
-*Boundedness.* Let β_i(t) = max(1, sup_{[0,t]} b_i). For s ≤ t: log b_i(s) + q_i b_i(s) ≤ log b_i(s) + Q_i(b_i(s)) ≤ const + log β_i(t) + Σ_j g_ij β_j(t) (the f and ε terms are bounded and β ≥ 1). Taking the sup over s
-(or trivially if β_i(t) = 1): (Hβ(t))_i ≤ const. H^{-1} ≥ 0, so β is bounded.
+*Boundedness.* Let β_i(t) = max(1, sup_{[0,t]} b_i). For s ≤ t: log b_i(s) + q_i b_i(s) ≤ log b_i(s) + Q_i(b_i(s)) ≤ const + log β_i(t) + Σ_j g_ij β_j(t) (h and ε are bounded and β ≥ 1, so the initial individuals change only the constant). Taking the sup over s
+(or trivially if β_i(t) = 1): (Hβ(t))_i ≤ const. H^{-1} ≥ 0, so β is bounded. Hence f_i → 0.
 *Convergence.* Let H d > 0, V = max_j limsup|b_j - b_j*|/d_j < ∞, and suppose V > 0. For each fixed A, uniformly in a ≤ A outside a set of small φ_i-measure (Egorov's theorem): limsup_t |Λ_i(t,a) - (Cb*)_i| ≤ Σ_j g_ij limsup|b_j - b_j*| ≤ (Gd)_i V. (*)
 (the kernels are probability measures and b is bounded, so for each a the integral over σ > A' is small for large A'.) Some i attains V.
  - Upper: limsup b_i = b̄ = b_i* + d_i V > 0. Along b_i(t_n) → b̄, by (*) and small tails in a, Q_i(b̄) + log b̄ ≤ r_i + (Cb*)_i + (Gd)_i V + log b̄. (If K_i<∞, b̄<K_i, because B is bounded.) **log b̄ cancels**: the renewal mass is 1.
@@ -90,24 +90,24 @@ Let b* > 0 be an equilibrium, δ̄_ik(a) = ∫_0^aδ_ik, γ_kj = ∫c_kj l_j, Z_
 If ρ(Z) < 1 and diag(q) - a(I-Z)^{-1}γ is a nonsingular M-matrix, every positive solution converges to b*.
 Proof. Only (*) and boundedness are needed in 1(a). For D, D* ≥ 0: |b e^{-D}-b*e^{-D*}| ≤ |b-b*| + b*|D-D*|, so with X_j = limsup|b_j-b_j*| and Y_k = limsup|E_k-E_k*|: Y ≤ γX + ZY, Y ≤ (I-Z)^{-1}γX, and |Λ_i-Λ_i*| has limsup ≤ (a(I-Z)^{-1}γX)_i, which is (*) with G = a(I-Z)^{-1}γ.
 Boundedness: Λ_i ≤ Σ_k|f_ik|E_k and E ≤ γ sup b, and |f|γ ≤ G entrywise. The mother's-age dependence of Λ_i* is absorbed in the probability weights φ_i(da)e^{Λ_i*(a)}/norm. ∎
-Loss: Z enters G with +, in the true net matrix with alternating signs, so the bound is sharp only up to terms of second order in the interactions (Z = 0: exact by Theorem A if burdens do not depend on the mother's age).
+Loss: Z enters G with +, in the true net matrix with alternating signs, so the bound is in general sharp only up to terms of second order in the interactions (Z = 0: exact by Theorem A if burdens do not depend on the mother's age).
 Example: both species breed at age 10, predators aged 7 kill prey aged 2, the survivors are eaten at age 10, q = b* = 1. Theorem E gives stability for g_12 g_21 < 1/2, and the linearization becomes unstable at 1/2.
 Remark (general Q, b* > 0): convergence to b* uses only |Q_i(x)-Q_i(b_i*)| ≥ q_i|x-b_i*|. For convex Q_i with Q_i(0)=0 (Beverton-Holt) one may take q_i = Q_i(b_i*)/b_i*, while the exact local bound (Theorem B) has Q_i'(b_i*), which is larger. The gap is open.
 
 ## 6. Corollaries (LVR; "harmless" = H an M-matrix, up to the boundary)
-These hold for pressures of the class of Section 0; for mortality of classes that go on to exert pressure use Theorem E.
-1. *Pair.* Predator-prey: harmless iff burden × gain ≤ q_1 q_2 (g_12 g_21 ≤ q_1q_2). Without age classes such a pair with self-limitation is locally stable for every strength.
+In 1, 3 and 4 the diagonal of G is zero; otherwise replace q_i by q_i - g_ii > 0. These hold for pressures of the class of Section 0; for mortality of classes that go on to exert pressure use Theorem E.
+1. *Pair.* Predator-prey: harmless iff burden × gain ≤ q_1 q_2 (g_12 g_21 ≤ q_1q_2). In continuous time with exponentially distributed ages and no delays, such a pair with self-limitation is locally stable for every strength.
 2. *Every species on an interaction cycle needs its own cohort limitation* (an irreducible M-matrix of size ≥ 2 has positive diagonal). A predator limited only by its food is never harmless.
 3. *Food chain* with x_k = g_{k,k+1}g_{k+1,k}/(q_kq_{k+1}): (x_k > 0) leading minors D_k = D_{k-1} - x_{k-1}D_{k-2} ≥ 0. Tree-browser-predator: x_1 + x_2 ≤ 1. Equal links: x ≤ 1/(4cos²(π/(n+1))) = 1, 1/2, 0.381..., ... ↓ 1/4. If every x_k ≤ 1/4, a chain of any length is harmless.
    *One consumer with m foods*: Σ_k x_k ≤ 1.
-4. *Large random webs* (off-diagonal entries iid, bounded, mean zero, connectance C, mean modulus m, equal s=q, b*=1): ρ(G)/n → Cm, so harmless needs q ≥ (1+o(1)) nCm, against q ≥ σ√n (σ² = variance of an entry) for the unstructured community matrix. The sign pattern (predation, competition, mutualism) does not matter.
+4. *Large random webs* (off-diagonal entries iid, bounded, mean zero, connectance C, mean modulus m of the nonzero entries, equal s=q, b*=1): ρ(G)/n → Cm, so harmless needs q ≥ (1+o(1)) nCm, against q ≥ σ√n (σ² = variance of an entry, zeros included) for the unstructured community matrix. The sign pattern (predation, competition, mutualism) does not matter.
 5. *Subwebs*: deleting species keeps harmlessness (principal submatrices); by Theorem A(a) extinctions caused by changed r also lead to a globally attracting state.
 6. *Culling.* Constant extra mortality before the contest or reduced fertility changes only r: neither creates nor destroys harmlessness. Constant extra mortality after recruitment lowers l_i, hence can only lower the pressures (column i of G) while q is unchanged: it keeps harmlessness and can create it
-   (if the extra mortality leaves the burdens per unit pressure unchanged). Culling at a rate that follows total numbers has, beyond the effect of its mean rate, no stabilizing effect that holds for all life histories (Theorem D); removal that is density dependent within a cohort at recruitment does.
+   (if the extra mortality leaves the burdens per unit pressure unchanged). Culling at a rate that follows total numbers has, beyond the effect of its mean rate, no stabilizing effect on the linearization that holds for all life histories (Theorem D); removal that is density dependent within a cohort at recruitment does.
 
 ## 7. Scope and relation to known results
 - "Every life history" means every life history of the class of Section 0. Not covered by the exact criterion: density-dependent mortality of classes that go on to exert pressure (Theorem E gives a sufficient condition), Allee effects, and global convergence with overcompensation (Theorem B is local).
-- "Not harmless" does not say that a typical web cycles. Close to the bound only very synchronous life cycles destabilize, in the examples with 128 to 4096 classes per generation.
+- "Not harmless" does not say that a typical web cycles. In the examples 2 to 25 % outside the bound, 128 to 4096 classes per generation were needed for the timing studied (up to 16384 with overcompensation).
 - Theorems B, C and D and the boundary case are statements on the linearization.
 - Related known results: weak diagonal dominance and M-matrices for Lotka-Volterra equations with instantaneous self-limitation and delays between species [1, 2, 3]; a sufficient condition for local stability, free of the delays except through survival, for multispecies difference equations with maturation delays [4], and the transfer of stability from undelayed to delayed systems in [5]; independent delays in linear difference equations [6]; competition within against between classes for one semelparous species [7]. The limsup and liminf argument, the M-matrix form and the choice of phases follow this line.
 - To our knowledge new: global convergence, extinctions included, for all r, all fertility schedules and all timings of the class, with an exact converse; the split of self-limitation into within cohorts (+) and between cohorts (-) for webs; exactness for each fixed set of fertility schedules (Theorem C); Theorem D.
