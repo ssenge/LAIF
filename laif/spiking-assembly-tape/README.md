@@ -11,10 +11,11 @@ Here a constant number of areas simulates every computation of time T up to orde
 | Time of the machine | T ≤ √(n/2) [2] | T ≤ cn²/(k² ln n) (Theorem 1) |
 | Space of the machine | O(n/k) bits [4], O(√n) [1], without a bound for the time | up to T cells, for machines of time T ≤ cn²/(k² ln n) (Theorem 1) |
 | Steps of the network | O(T) [2] | O(T ln T) (Theorem 1) |
+| Control | interneurons that act on areas [2], program outside [1] | program outside (Theorem 1), finite automaton that acts on areas and connections (Theorem 2) |
 
 The result complements the one of [5]: there the weights fade, and the time may be any polynomial in n, but each step of the machine costs a full sweep over the tape; here the weights never fade, the time is limited, and each step of the machine costs O(ln n) steps of the network on average.
 
-The control is different: in [2] it is done by the network itself, here by a program outside of the network, as in [1].
+In Theorem 1 the control is a program outside of the network, as in [1]. In [2] it is done by interneurons in the network. For inputs of length at most T, Theorem 2 gives the same bounds as Theorem 1 with a fixed finite automaton as the control, which can be built from a constant number of interneurons. It needs no clock and no counters outside and does not know T. Different from [2], it also enables and disables connections.
 
 ## Model
 
@@ -28,7 +29,7 @@ The control is different: in [2] it is done by the network itself, here by a pro
 
 **Theorem 1.** *For every one-tape Turing machine there are a constant number of areas, a constant g and a constant c > 0 such that the following holds for all T with 2 ≤ T ≤ cn²/(k² ln n). For every input on which the machine stops within T steps, the network with its program simulates the run in O(T ln T) steps, whp: it reads the right symbol in every step of the machine and reaches the right final state.*
 
-Status: Proof.paper, with simulations of one stack at small sizes. Not formalized in Lean.
+Status: Proof.paper, with simulations of one and two stacks at small sizes and of the schedule of Theorem 2. Not formalized in Lean.
 
 ## Idea
 
@@ -72,7 +73,7 @@ We show that whp the ideal run is what really happens.
 
 For c_{ij} and Q this is proved in [3] (proof of Theorem 4), with n' in place of n. For the links we divide the linked pairs into at most C_0 classes such that in each class every set is the target of at most one pair. Every set is the source of at most one pair, and i and j are in two different areas. So in one class c'_{ij} is a sum of independent bits with probability (k/n')², and its mean is at most M. This gives bound 2. For Q' fix j and one class, and let J be the set of the pairs in it whose target contains j. Whp |J| ≤ 2mk/n' + C ln n. The sources of these pairs are in the area before the one of j, so given J they are still independent uniform sets. So the sum of |A_l ∩ A| over the pairs in J, without A itself, has a mean of at most |J|k²/n' ≤ 2kM + o(k), and by Chernoff's bound it is whp at most 4kM + o(k). The edges are independent of the sets, so by Bernstein's inequality Q' ≤ CpkM + o(pk).
 
-**Old boosts are small.** By bound 2 and β ≤ C(ln n)^{−2} the weight of an edge is at most 1 + 2βR(c_{ij} + c'_{ij}). So by bound 3 the edges from A to j have, without the effect of the set A and its own link, a sum of weights between e(A, j) and e(A, j) + βpk/8, if c is small and n is large.
+**Old boosts are small.** By bound 2 and β ≤ C(ln n)^{−2} the weight of an edge is at most 1 + 2βR(c_{ij} + c'_{ij}). So by bound 3, for every j ∉ A the edges from A to j have, without the effect of the set A and its own link, a sum of weights between e(A, j) and e(A, j) + βpk/8, if c is small and n is large. For j ∈ A only the lower bound is used.
 
 **Induction.** Suppose that up to some step the real run is the ideal run. We look at the next step.
 
@@ -83,7 +84,50 @@ For c_{ij} and Q this is proved in [3] (proof of Theorem 4), with n' in place of
 
 So the real run is the ideal run, and the program reads the right symbols. Each push and pop takes a constant number of steps, so there are O(T ln T) steps. ∎
 
+## Control inside the network
+
+In Theorem 1 the program has a clock and counters, and it knows T. Now we replace it by a fixed finite automaton, as interneurons can form it, and keep all counters in the network.
+
+**Model.** The areas, the parts, the plasticity and the assumptions are as above. The control is a finite automaton which depends on the Turing machine only, not on n, k, p, β, T or the input. In each step it sees for each area which part, if any, contains the majority of the firing neurons, and it inhibits parts of areas and enables or disables the connections between two areas or inside an area. It can be built from a constant number of threshold units with a constant delay, where the thresholds that detect a majority depend on k. In [2] interneurons inhibit and disinhibit areas; that they also act on connections is an additional assumption here.
+
+The stimuli from outside do not depend on the computation. Time is divided into slots of a constant length. In each slot one new stimulus fires, always in the same two steps of the slot, with new random edges to all areas, and an area that does not need it does not get it, since the connection is disabled. In the beginning the symbols of the input w are shown to the automaton, one in each slot, the last symbol first, and then an end mark. We assume |w| ≤ T.
+
+**Theorem 2.** *For every one-tape Turing machine there are a constant number of areas, a constant g, a finite automaton and a constant c > 0 such that the following holds for all T with 2 ≤ T ≤ cn²/(k² ln n). For every input w with |w| ≤ T on which the machine stops within T steps, the network with this automaton as its control simulates the run in O(T ln T) steps, whp.*
+
+**The stacks.** There are eight stacks: L, R, U, U' as before, C and C' for the number t of the step, and D and D' for the length of a renewal. The lowest cell of a stack carries a mark in its symbol. So the automaton knows when a stack becomes empty, and it keeps in its state which stacks are empty, and the symbol and the area of each top cell. The operations are done one after the other, one in each slot. If a symbol is popped from L or R while the stack is empty, nothing fires and the automaton takes a blank. So there are no blank cells in the beginning. While the input is shown, its symbols are pushed on R.
+
+**Step t.** C holds the binary number t − 1 with the lowest bit on top.
+
+1. *Step of the machine*, as in Theorem 1.
+2. *Counting.* All cells of C are moved to C', and on the way 1 is added, with the carry in the state of the automaton. For each bit 1 that becomes 0 a cell 0 is pushed on D. These are v(t) cells. If a carry is left when C is empty, a cell 1 is pushed on C'. Two more cells 0 are pushed on D. Then all cells are moved back to C. So C holds t, and D holds the number 0 with v(t) + 2 bits.
+3. *Renewal.* In each round one cell of L is moved to U and one cell of R to U', and 1 is added to D: the cells 1 on top of D are popped, and for each of them a cell is pushed on D'; the next cell 0 is replaced by 1; then the cells of D' are popped, and for each a cell 0 is pushed on D. If there is no cell 0, then D is empty, D' is emptied, and the rounds end. This happens in round 2^{v(t)+2} = d(t). Then the cells of U and U' are moved back to L and R, one of each in a round, until U and U' are empty. These are also rounds of the renewal.
+4. *Sweep.* In each round of 3 one more operation pair is done for the counter C: its cells are moved one by one to C', and when C is empty, one by one back, and so on. After the renewal the cells of C' are moved back to C.
+
+**Lemma 2.** *Over the whole run at most C_0'T ln T sets are made, with an absolute constant C_0'. Every set gets links from at most C_0' different sets, takes part in at most C_0' pushes and pops, and fires in at most C_0' ln n steps.*
+
+Proof. *Number.* In step t there are O(1) operations in 1, O(ln T) in 2, and O(d(t)) in the moves of 3 and 4 between L, U, R, U', C and C'. The number D goes from 0 to its overflow in d(t) rounds, and the j-th lowest bit changes in at most d(t)/2^{j−1} + 1 of them, so D needs O(d(t)) operations. At the end of 4 there are O(ln T) operations. The sum over t is O(T ln T), since Σ_t d(t) ≤ 4T(log_2 T + 1). Every operation makes at most one set.
+
+*Links.* For L and R think of infinitely many blank cells below the real ones. Then the count in the proof of Lemma 1 holds without change, where a blank cell below becomes a real set when it is moved. While the input is loaded, every set gets at most one link. A set in U, U' or D' gets at most one link, since these stacks are filled and then emptied. The same holds for C', which is filled until C is empty and then emptied; at the end of 4 it is emptied from any state. A set X in C gets one link after it is made. The set on it is popped only when C is swept or counted, and then X is popped next, unless the renewal ends just then. In this case X gets one more link, and then the counting in the next step pops all of C. A set X in D that holds bit j is made when bit j is written, and it is popped when the bits 1, ..., j − 1 are all 1 and the next addition comes, or when the renewal ends. Bit j is written again after at most 2^{j−1} rounds, and bit j − 1 is written once in 2^{j−2} rounds. So X gets at most a constant number of links. The number of pops that lead to a set is at most the number of its links.
+
+*Firing.* It is enough to bound the time in which one stack is not used while it is not empty. For L, R, U and U' this is at most the time of part 2, of the end of part 4, or of one round. Each of these has O(ln T) operations. Each move of the sweep pops a cell from one of C and C' and pushes it on the other one, so both are used in every round of the renewal. Outside of the rounds they wait only during part 1, during part 2 or at the end of part 4, which have O(ln T) operations. D is used in every round until it overflows and is empty after that, and in part 2 it waits for O(ln T) operations at most, and D' is used only within a round. So each time a set becomes a top set, it waits for O(ln T) = O(ln n) steps, and this happens a constant number of times. ∎
+
+**Proof of Theorem 2.** The ideal run is defined as before. The sets A_1, ..., A_m are again independent, uniformly random in their parts, and independent of the edges, and m ≤ 2C_0'T ln n, so M = mk²/n'² is as small as we like. Lemma 2 takes the place of Lemma 1. The number of links is bounded by a constant again. What changes is the number R of times that one set or one link strengthens an edge.
+
+A link strengthens an edge only in the pushes and pops between its two sets, so at most a constant number R_0 of times. Let r_l be the number of steps in which A_l fires, so its inner edges are strengthened at most r_l times. By Lemma 2 r_l ≤ C ln n. In each step at most nine sets fire, one for each stack and the new set of a push, so Σ_l r_l ≤ C T ln n. Let q_{ij} be the sum of r_l over the sets A_l that contain i and j. By bound 2 q_{ij} ≤ C(ln n)²/ln ln n, so β(q_{ij} + R_0c'_{ij}) is at most C/ln ln n, and the weight of an edge is at most 1 + 2β(q_{ij} + R_0c'_{ij}).
+
+It remains to bound the sum Q_r of q_{ij} over the edges from A to j, where j is a fixed neuron outside of A. The numbers r_l are given by the ideal run and do not depend on the sets. The sum of r_l|A_l ∩ A| over the l with j ∈ A_l is a sum of independent terms. The mean of this sum is at most
+
+ Σ_l r_l(k/n')(k²/n') ≤ C(T ln n)k³/n'², which is Cg²·c·k for T ≤ cn²/(k² ln n).
+
+By Chernoff's bound |A_l ∩ A| ≤ 2k²/n' + C ln n whp for all l, so each term is at most C ln n(k²/n' + ln n), and by Bernstein's inequality the sum is whp at most twice its mean plus C(ln n)²(k²/n' + ln n). This is C'ck + o(k), since k ≥ (ln n)^5 and k/n' ≤ gn^{−c_0} up to a constant. The edges are independent of the sets, and q_{ij} ≤ C(ln n)², so Bernstein's inequality gives Q_r ≤ C'cpk + o(pk) + C(ln n)³ whp. This is C'cpk + o(pk), since pk ≥ (ln n)^5. So the old boosts are small as before, if c is small, and the induction in the proof of Theorem 1 holds word for word, with O(ln n) steps of waiting.
+
+By the induction the automaton sees the right symbols, so it does the operations of the ideal run. It needs no number that grows with T. Each slot has a constant length, so there are O(T ln T) steps. ∎
+
 ## Simulations
+
+The schedule of Theorem 2 is executed symbolically, without neurons, for T = 10², 10³, 10⁴ and 10⁵ and five patterns of head moves. In all runs the automaton reads the right symbols and every renewal has 4·2^{v(t)} cells. A set gets at most 2 links, it is a top set for at most 9 log₂ T operations, and there are at most 43·T log₂ T operations, where log₂ T is rounded up.
+
+The other simulations are about Theorem 1.
 
 The first simulation shows the effect of the links alone. It has one stack with three areas of n = 10⁴ neurons, k = 100, p = 1/2, without parts and without edges inside the areas, one run for each row. The machine pushes and pops at random. A pop makes the k neurons with the largest input fire, and errors are carried on. The run stops when a set shares less than half of its neurons with the stored one. The renewal in this simulation is a weaker one, with v(t) + 1 cells.
 
@@ -121,14 +165,14 @@ In these runs a set fires in up to 9 steps, so its inner edges get weights up to
 
 The assumption pk ≥ (ln n)^5 is not satisfied at any of these sizes, and the simulations do not show the order of Theorem 1.
 
-Run: `python sim/stack.py`, `python sim/inner_edges.py`, `python sim/renewal.py` and `python sim/links.py`
+Run: `python sim/automaton.py`, `python sim/stack.py`, `python sim/inner_edges.py`, `python sim/renewal.py` and `python sim/links.py`
 
 ## Scope
 
-- The control is outside of the network, as in [1]. It has a finite number of states, a clock and a constant number of counters.
+- In Theorem 1 the control is outside of the network, with a clock and a constant number of counters. In Theorem 2 it is a finite automaton. The stimuli for new cells come from outside in both.
 - The time of the machine is bounded, since the weights never fade. A machine with small space and a longer running time is not covered.
 - An area has parts that can be inhibited separately but share one selection of the k neurons with the largest input.
-- Every new cell uses a new stimulus from outside. In total these are O(kT ln T) stimulus neurons, which are not counted among the n neurons of the areas. They carry no information about the tape, since their edges are random and each stimulus is used once.
+- Every new cell uses a new stimulus from outside, and in Theorem 2 one is shown in every slot. In total these are O(kT ln T) stimulus neurons, which are not counted among the n neurons of the areas. They carry no information about the tape, since their edges are random and each stimulus is used once.
 
 ## References
 
