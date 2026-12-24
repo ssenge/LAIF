@@ -80,6 +80,7 @@ In `sim/`, seconds each:
 - `roots.py`, `check_sim_core.py`: functions used by the others.
 - `mortality_*.py`, for [class-mortality.md](class-mortality.md): the linear criterion against random timings (`local`), the doubled system (`doubled`), Example 5 (`bistable`), one species with Beverton-Holt contest (`scalar`), the Lyapunov functional (`passive`), food from killed prey (`tied`), and the formulas and the culling example (`corollaries`). Up to half a minute each.
 - `persistence_sim.py`, `persistence_check.py`, `persistence_culling.py`, for [coexistence.md](coexistence.md): averages and persistence of chains, pairs and three competitors, the example with a lost year class, and the presence of a top predator at 15 fixed levels of extra mortality.
+- `culling_check.py`, `culling_pairs.py`, for [culling.md](culling.md): the upper bound and the converse on random webs of one to three species, and two pairs in which time-varying culls win.
 
 ## Persistence without stability
 
@@ -94,11 +95,24 @@ Communities that fail the criterion can fluctuate, and may still keep all their 
 
 If the equilibrium value of the top species is negative, there are chains in which some life histories still keep it from some starts. In one example, with prey and predator breeding at age 2, one of the two year classes of both its prey and the species below dies out, averages move from $(1.25,0.25)$ to $(1,0.5)$, and the top predator survives although it could not invade the equilibrium.
 
+## Constant or time-varying culling
+
+The page [culling.md](culling.md) asks whether a cull that varies in time (pulses, rotation, feedback) can have a larger long-run average yield than the best constant cull at its equilibrium. Culls may select species and ages, but must not hit animals that still act on others; there are prices $p_i$ and no costs. Births are assumed bounded. Let $w_i$ be the price times the share of animals left to breed under the best constant cull (for one breeding age per species and species that are partly culled; the page treats the other cases with shadow prices).
+
+| Result | Statement | Status |
+|---|---|---|
+| Upper bound | If $\mathrm{diag}(w)H+H^{\top}\mathrm{diag}(w)$ is positive semidefinite and the first-order conditions hold, no time-varying cull has a larger average yield, whatever the lags of the interactions | Claim |
+| Converse | Near an interior best constant cull, in yearly time with one breeding age per species, there is a local condition, slightly weaker than the one above and exact up to its boundary case. If it holds strictly, all small pulses lose. If it fails, a small two-year pulse wins for some timing | Claim |
+| One species, one breeding age | Constant culling is optimal for every timing if and only if limitation within a cohort is at least the gross effect between cohorts, $q\ge g$ (with $r>0$ and $q$ above the net effect) | Claim |
+| Weak growth | For $r=\varepsilon\rho$ with small $\varepsilon$, one breeding age per species, an interior optimum and a positive definite symmetric part of $\mathrm{diag}(p)(\mathrm{diag}(q)-C)$, with $C$ the net effects (gains minus burdens): constant culling is optimal for every timing if the symmetric part of $\mathrm{diag}(p)H$ is positive definite, and not if it has a negative eigenvalue | Claim |
+
+Prices matter: a harmless web can yield more under a time-varying cull. In one harmless pair, removing every second year class once and then culling at constant shares yields 13 % more than the best constant cull at its equilibrium, for one timing of the interactions.
+
 ## Relation to known results
 
 For Lotka-Volterra equations with instantaneous self-limitation and delays between the species, weak diagonal dominance characterizes stability for all delays [1], with extensions to distributed delays, extinctions and all signs of the interactions [2, 3]. For multispecies difference equations with maturation delays a sufficient condition for local stability that depends on the delays only through survival is given in [4]. As described in [4], the results of [5] carry local and global stability of a multispecies system with one maturation delay per species over from the system without delays. For two species with strong enough self-regulation, delays in the other interactions cannot destabilize [10]. Linear difference equations with independent delays are treated in [6], and delay-independent stability of linear difference equations with delays off the diagonal is characterized in [14], with an application to a discrete Lotka-Volterra equation. For one semelparous species the comparison of competition within and between classes decides stability near the extinction threshold [7]. For biennials, either coexistence of the year classes or a two-year cycle with a single year class is found, depending on impact and sensitivity of the age classes [15, 16]. Conditions under which age or stage structure has no effect at all are discussed in [9]. The methods here follow this line. For mixed monotone systems, doubled systems give sufficient conditions for global stability [11, 17]; Volterra-type functionals for age-structured predator-prey models are used in [12, 13]. To our knowledge new are global convergence inside the criterion, with a matching instability result outside it, for communities with arbitrary life histories in the class above, the opposite roles of the two kinds of self-limitation in webs, Theorems C and D, and, for mortality of classes that act on others, the exact local criterion at fixed totals, the converse for the doubled system, the condition on reproductive value and the effect of culling by age.
 
-For persistence, average Lyapunov functions [18], invasion rates of structured populations [19, 20, 21] and results on harmless delays for permanence [22, 23, 24] are the closest results, together with work on year classes of interacting species that breed once [25, 26]; [coexistence.md](coexistence.md) states the relation. That time averages equal the equilibrium in persistent Lotka-Volterra systems is a classical law of Volterra.
+For persistence, average Lyapunov functions [18], invasion rates of structured populations [19, 20, 21] and results on harmless delays for permanence [22, 23, 24] are the closest results, together with work on year classes of interacting species that breed once [25, 26]; [coexistence.md](coexistence.md) states the relation. That time averages equal the equilibrium in persistent Lotka-Volterra systems is a classical law of Volterra. For culling, optimality of policies with a constant escapement for one species with a concave stock-recruitment curve [27] and pulse fishing in age-structured fisheries [28] are the closest results; [culling.md](culling.md) states the relation.
 
 ## References
 
@@ -128,3 +142,5 @@ For persistence, average Lyapunov functions [18], invasion rates of structured p
 24. S. Liu, L. Chen, R. P. Agarwal. Harmless and profitless delays in discrete competitive Lotka-Volterra systems. Applicable Analysis (2004). doi:10.1080/00036810310001643202
 25. R. Kon. Age-structured Lotka-Volterra equations for multiple semelparous populations. SIAM J. Appl. Math. (2011). doi:10.1137/100794262
 26. R. Kon. Permanence induced by life-cycle resonances: the periodical cicada problem. J. Biol. Dynamics (2011). doi:10.1080/17513758.2011.594098
+27. A. Hening. Coexistence, extinction, and optimal harvesting in discrete-time stochastic population models. J. Nonlinear Science (2020). doi:10.1007/s00332-020-09667-0
+28. O. Tahvonen. Economics of harvesting age-structured fish populations. J. Environmental Economics and Management (2009). doi:10.1016/j.jeem.2009.02.001
