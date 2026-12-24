@@ -2,14 +2,16 @@
 
 24 December 2026
 
-A network of leaky integrate-and-fire neurons can follow the gradient of a quadratic function, while each neuron guards one linear constraint: it spikes when the constraint is reached, and the spike pushes the state back. In [1] this network is derived for general quadratic programs, and it is stated that its output approximates the solution up to an error that depends on the size of the spikes. We prove a bound for this error. The output approaches the solution exponentially fast, up to an error of at most a constant times the spike size. The constant depends only on the directions of the constraints. It is the same for all inputs, all offsets of the constraints and all leaks. Neurons may excite each other.
+A network of leaky integrate-and-fire neurons can follow the gradient of a quadratic function, while each neuron guards one linear constraint: it spikes when the constraint is reached, and the spike pushes the state back. In [1] this network is derived for general quadratic programs, and it is stated that its output approximates the solution up to an error that depends on the size of the spikes. For the same dynamics with projection steps of a fixed size, the documentation of a solver package states an error of the order of the step size as an informal theorem with a proof sketch [3]. We give a full proof with an explicit form of the bound. The output approaches the solution exponentially fast, up to an error of at most a constant times the spike size. The constant depends only on the directions of the constraints. It is the same for all inputs, all offsets of the constraints and all leaks. Neurons may excite each other.
+
+The result needs a strictly feasible point and spikes that are small enough. Inputs are constant or piecewise constant, spikes act without delay, and the constant is not explicit.
 
 | | Previous best bound | Here |
 |---|---|---|
-| Distance of the output y(t) to the solution y*, spike size α | stated to be small for small spikes, with no bound [1] | at most e^(−λt)‖y(0) − y*‖ + 4Mα, where M depends only on the constraint directions (Theorem) |
+| Distance of the output y(t) to the solution y*, spike size α | an error that depends on the spike size, not quantified [1]; order α stated as an informal theorem with a proof sketch, for steps of a fixed size [3] | at most e^(−λt)‖y(0) − y*‖ + 4Mα, where M depends only on the constraint directions (Theorem) |
 | Weights between neurons | no excitation, for the guarantee that a spike leads back to the feasible set [1] | any sign |
 
-To our knowledge this bound is new.
+To our knowledge the full proof is new, and so is the fact that one constant M serves all inputs, offsets and leaks.
 
 ## Problem and network
 
@@ -79,7 +81,9 @@ Between spikes w′ = −(e^(λu)/(2α)) Σ r_i G_i. A spike of i adds cG_i with
 
 [2] H. D. Block, S. A. Levin. On the boundedness of an iterative procedure for solving a system of linear inequalities. Proceedings of the American Mathematical Society 26, 1970
 
-Related: the firing rates of such networks are predicted with quadratic programs in D. G. T. Barrett, S. Denève, C. K. Machens. Firing rate predictions in optimal balanced networks. NeurIPS 2013. For a network that computes with populations of neurons, a bound in the number of neurons is given in arXiv:2612.06517.
+[3] snn_opt, a spiking neural network solver for constrained convex optimization. Documentation, docs/theory.md, Sections 2.3 to 2.5. https://github.com/ahkhan03/SNN_opt
+
+Related: the firing rates of such networks are predicted with quadratic programs in D. G. T. Barrett, S. Denève, C. K. Machens. Firing rate predictions in optimal balanced networks. NeurIPS 2013. For a network that computes with populations of neurons, a bound in the number of neurons is given in arXiv:2612.06517. Gradient flow with projection spikes is used for portfolio problems in A. H. Khan, M. A. Mirza, S. Li. Portfolio optimization: a neurodynamic approach based on spiking neural networks. Biomimetics 10(12), 808, 2025.
 
 ## Use of AI
 
