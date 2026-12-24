@@ -2,9 +2,9 @@
 
 24 December 2026
 
-In the assembly model of [1] a stimulus makes a set of k of the n neurons of a brain area fire again and again, its assembly, and connections between neurons that fire one after the other become stronger by a factor 1 + β. Do similar stimuli get similar assemblies? For two stimuli with a share ρ of common neurons it is shown in [1] (Theorem 3) that the first sets that fire, without plasticity, overlap in a share of about (k/n)^{(1−ρ)/(1+ρ)}, up to logarithms. If the stimuli are shown one after the other with plasticity, the stable parts of the two assemblies are stated in [1] to share at least a constant fraction of this overlap, and a large overlap of the assemblies is expected there, in accordance with simulations. For how many assemblies the overlaps can be maintained is asked in [1] (Section 6, question 7).
+In the assembly model of [1] a stimulus makes a set of k of the n neurons of a brain area fire again and again, its assembly, and connections between neurons that fire one after the other become stronger by a factor 1 + β. Do similar stimuli get similar assemblies? For two stimuli with a share ρ of common neurons it is shown in [1] (Theorem 3) that the first sets that fire, without plasticity, overlap in a share of about (k/n)^{(1−ρ)/(1+ρ)}, up to logarithms. If the stimuli are shown one after the other with plasticity, the stable parts of the two assemblies are stated in [1] to share at least a constant fraction of this overlap, and a large overlap of the assemblies is expected there, in accordance with simulations. In [3] (Theorem 4) stimuli are random samples from two classes whose cores share a fraction ρ. There it is stated that the two assemblies share at most ρk neurons, if the average weight of the strengthened edges is at most 1 + O(√(ln(n/k)/(pk))/ρ). For how many assemblies the overlaps can be maintained is asked in [1] (Section 6, question 7).
 
-We determine the overlap of the two assemblies when each stimulus is shown for a constant number of steps. In the limit of large n it is all or nothing. There is a sharp threshold
+We determine the overlap of the two assemblies for two fixed stimuli, when each of them is shown for a constant number of steps. In the limit of large n it is all or nothing. There is a sharp threshold
 
  ρ\* = 1/(1 + (√2 − 1)Tβ/β\*),
 
@@ -12,12 +12,12 @@ where T is the number of steps for which each stimulus is shown and β\* is the 
 
 | Two stimuli with a share ρ of common neurons, shown one after the other for T steps each | Previous best bound | Here |
 |---|---|---|
-| Upper bound for the overlap, ρ < ρ\* | none stated with plasticity | at most kn^{−c} common neurons, and for the first sets at most k(k/n)^{(1−ρ/ρ\*)²/(1−ρ²) − o(1)} (Theorem 1) |
+| Upper bound for the overlap, ρ < ρ\* | ρk common neurons, for random samples from two classes and bounded weights [3] | at most kn^{−c} common neurons, and for the first sets at most k(k/n)^{(1−ρ/ρ\*)²/(1−ρ²) − o(1)} (Theorem 1) |
 | Lower bound for the overlap, ρ > ρ\* | a constant fraction of k(k/n)^{(1−ρ)/(1+ρ)}, up to logarithms [1] | k − kn^{−c} common neurons (Theorem 1) |
 
 Without plasticity ρ\* would be 1, and the exponent (1 − ρ)²/(1 − ρ²) = (1 − ρ)/(1 + ρ) is the one of [1].
 
-To our knowledge this threshold is new.
+To our knowledge the sharp threshold, and the merging above it, are new.
 
 ## Model
 
@@ -125,3 +125,5 @@ Run: `python sim/two_stimuli.py` and `python sim/first_step.py`
 [1] C. H. Papadimitriou, S. S. Vempala. Random projection in the brain and computation with assemblies of neurons. ITCS 2019, LIPIcs 124, article 57. doi:10.4230/LIPIcs.ITCS.2019.57
 
 [2] Assemblies of neurons: a sharp phase transition in the plasticity. [spiking-assembly-support](../spiking-assembly-support/)
+
+[3] M. Dabagia, C. H. Papadimitriou, S. S. Vempala. Assemblies of neurons learn to classify well-separated distributions. COLT 2022. arXiv:2110.03171
