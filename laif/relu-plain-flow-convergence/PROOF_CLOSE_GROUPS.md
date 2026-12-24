@@ -1,6 +1,6 @@
 # Learning groups of orthogonal lines with close weights
 
-We consider orthonormal teachers and the activations $|x|$ and ReLU. When several lines arrive together, the mass on lines learned earlier controls the time integral of the excess mass. We use this control to follow a set of incoming rows near each new pole. The mass required of these rows depends on the largest previous differences between certain running maxima. Comparing these maxima on every initial interval gives convergence for up to five new lines when sufficiently many lines have been learned earlier.
+We consider orthonormal teachers and the activations $|x|$ and ReLU. When several lines arrive together, the mass on lines learned earlier controls the time integral of the excess mass. We use this control to follow a set of incoming rows near each new pole. The mass required of these rows depends on the largest previous excesses of one running maximum over a multiple of another. Comparing these maxima on every initial interval gives convergence for up to six new lines when sufficiently many lines have been learned earlier.
 
 We write CW for `PROOF_CLOSE_WEIGHTS.md` and CP for `PROOF_CLOSE_PAIR.md`.
 
@@ -34,7 +34,7 @@ $$
 $$
 In the continuum let $M$ integrate $|z|^2\delta_u$ for $u=z/|z|$, omitting zero rows. Write $u_i=e_i^Tu$, denote the projection to the teacher coordinates by $M_{\rm proj}$ and let $\pi_i$ give equal shares of unit mass to the two poles of line $i$.
 
-**Theorem 1.** Consider orthonormal teachers and either of the activations $|x|$ and ReLU in (1). Fix the constants $K(n,h)\ge1$ of Theorem 2 for $3\le n\le5$ and integers $h\ge0$, increasing them if necessary to be nondecreasing in $h$. For each fixed integer $k\ge1$ and $\kappa\ge1$ there are $0<\rho<G<\infty$ and $0<P<\infty$ depending only on $k,\kappa$ with the following property. Fix $c_1,c_2>0$. Allow deterministic data varying with $D$ such that
+**Theorem 1.** Consider orthonormal teachers and either of the activations $|x|$ and ReLU in (1). Fix the constants $K(n,h)\ge1$ of Theorem 2 for $3\le n\le6$ and integers $h\ge0$, increasing them if necessary to be nondecreasing in $h$. For each fixed integer $k\ge1$ and $\kappa\ge1$ there are $0<\rho<G<\infty$ and $0<P<\infty$ depending only on $k,\kappa$ with the following property. Fix $c_1,c_2>0$. Allow deterministic data varying with $D$ such that
 $$
  1/\kappa\le a_i\le\kappa,\qquad c_1/D\le S_0\le c_2D .
  \tag{4}
@@ -43,7 +43,7 @@ Order the lines by increasing date $t_i$. Require a partition of the whole list 
 
 1. It has at most two members.
 2. Its last date minus its first is at most $\rho$.
-3. It has $n\in\{3,4,5\}$ members. With $a_+,a_-$ its largest and smallest weights, $r$ the number of lines before the piece and $h$ the number after it, require
+3. It has $n\in\{3,4,5,6\}$ members. With $a_+,a_-$ its largest and smallest weights, $r$ the number of lines before the piece and $h$ the number after it, require
 $$
  s_D=a_+(t_{\rm last}-t_{\rm first})
      =\frac{(a_+-a_-)\log D}{2a_-},\qquad
@@ -67,7 +67,7 @@ The asymptotics are uniform over the indicated deterministic data and population
 
 In particular one may split at every gap strictly greater than $G$ if the pieces qualify. Ties are allowed and cannot be split. Several pieces may use (5). For weight diameter at most $C/\log D$ it suffices in (5) to have $r\ge K(n,h)(1+C/(2a_-))^2$, hence also to have $r\ge K(n,h)(1+\kappa C/2)^2$. A radius bound about a common centre gives twice that bound on the diameter. The last piece uses $K(n,0)$. Replacing $h$ by $k$ throughout is sufficient but can make (5) vacuous.
 
-The constant $K$ is not explicit. There is no guarantee that a given small $k$ permits (5). We may enlarge $G$ so that $G>\kappa\sqrt{k}$. Then a piece satisfying (5) has date spread at most $\kappa\sqrt{k}<G$. Split at every adjacent gap at least $G$. No piece of size at least three in any admissible partition can cross such a gap, and splitting a pair leaves two admissible singletons. Thus this split decides admissibility. Among the resulting pieces of spread above $\rho$, those of size three to five must satisfy (5), and those of size at least six are outside the criterion. Only lines in earlier pieces count towards $r$.
+The constant $K$ is not explicit. There is no guarantee that a given small $k$ permits (5). We may enlarge $G$ so that $G>\kappa\sqrt{k}$. Then a piece satisfying (5) has date spread at most $\kappa\sqrt{k}<G$. Split at every adjacent gap at least $G$. No piece of size at least three in any admissible partition can cross such a gap, and splitting a pair leaves two admissible singletons. Thus this split decides admissibility. Among the resulting pieces of spread above $\rho$, those of size three to six must satisfy (5), and those of size at least seven are outside the criterion. Only lines in earlier pieces count towards $r$.
 
 ## 2. Incoming blocks
 
@@ -112,7 +112,7 @@ $$
 $$
 The weight identity holds at every time. Weak convergence uses continuous tests.
 
-**Theorem 2.** For $n\in\{3,4,5\}$ and $0\le b_{\max}<\infty$ there is a finite $K=K(n,b_{\max})\ge1$ such that every incoming block with
+**Theorem 2.** For $n\in\{3,4,5,6\}$ and $0\le b_{\max}<\infty$ there is a finite $K=K(n,b_{\max})\ge1$ such that every incoming block with
 $$
  0\le b\le b_{\max},\qquad d\ge K(1+s)^2
  \tag{11}
@@ -128,7 +128,7 @@ $$
 $$
 The norms use the spherical lift. No upper bound on the old weights or separation of the dates is required.
 
-**Theorem 3.** For $n\in\{3,4,5\}$ and arbitrary fixed block data, put $C(t)=\int_0^t c(v)\,dv$. Then (12) holds if
+**Theorem 3.** For $n\in\{3,4,5,6\}$ and arbitrary fixed block data, put $C(t)=\int_0^t c(v)\,dv$. Then (12) holds if
 $$
  \limsup_{T\to\infty}\left(\min_{0\le t\le T} C(t)+\tfrac\beta2\log T\right)=+\infty .
  \tag{13}
@@ -137,7 +137,7 @@ In particular a lower bound on $C$ suffices.
 
 ## 3. Energy and coordinate bounds
 
-Write $\mathcal D=-E'$ and $e=E(+\infty)$. We use CP Lemmas 2 to 4. Their proofs use the spherical lift, compactness for fixed data and independent reflections, all valid in any fixed finite number of coordinates. In particular with $\Delta=\nu-\sum_i\pi_i$,
+Write $\mathcal D=-E'$ and $e=E(+\infty)$. We use the proofs of CP Lemmas 2 to 4 in any fixed finite number of new coordinates. For CP Lemma 2 the two extra axes in CP (11) and the tensor expansion in CP (12) and (13) work unchanged. The compactness argument of CP Lemma 3 is unchanged, and CW Lemma 6 gives stationarity and survival directly. For CP Lemma 4 the sign average in $\partial_i Q/x_i$ leaves only nonnegative even monomials, including the pure terms $\int v_i^2U(x_iv_i)d\nu$, in every such dimension. The scalar inequalities in CP (17) are independent of dimension. In particular with $\Delta=\nu-\sum_i\pi_i$,
 $$
 \begin{aligned}
  2E&=c^2+\beta\sum_l\delta_l^2+
@@ -173,13 +173,13 @@ $$
  \sum_i D_i=Nc+2e,\qquad c\le\beta^2/2 .
  \tag{17}
 $$
-Indeed $Rc=\int f\,d\nu\le\beta\sum_i B_i-\tfrac12\sum_i B_i^2\le n\beta^2/2$ by the quadratic term of $Q$, and $R\ge n$ if $c\ge0$. Define
+Indeed $Rc=\int f\,d\nu\le\beta\sum_i B_i-\tfrac12\sum_i B_i^2\le n\beta^2/2$ by the quadratic term of $Q$, and $R\ge n$ if $c\ge0$. For $a>0$ define
 $$
  G_i(t)=\int_0^t(D_i-c),\qquad r_i(t)=\max_{0\le v\le t}G_i(v),\qquad
- M_t=\max_i r_i(t),\qquad b_{ij}(t)=\max_{0\le v\le t}(r_j(v)-r_i(v)).
+ M_t=\max_i r_i(t),\qquad b_{ij}^{a}(t)=\max_{0\le v\le t}(r_j(v)-a r_i(v)).
  \tag{18}
 $$
-Here and below integrals of time dependent quantities without a differential use time as variable. By (17) and continuity, $\sum_i(D_i-c)-bc\to2e$, so for fixed data
+The leads $b_{ij}^{a}$ are nonnegative by the value at zero and nonincreasing in $a$ since $r_i\ge0$. Here and below integrals of time dependent quantities without a differential use time as variable. By (17) and continuity, $\sum_i(D_i-c)-bc\to2e$, so for fixed data
 $$
  \sum_iG_i(t)=2et+bC(t)+o(t).
  \tag{19}
@@ -313,35 +313,57 @@ The integral of $A_i'-K_1\mathcal D$ over any interval is bounded below by a con
 
 ## 6. Running maxima on initial intervals
 
-**Lemma 7.** Let $r_i$ be at most five continuous nondecreasing functions on $[0,T]$ starting at zero, with $M_t,b_{ij}(t)$ as in (18). If for a common $B\ge0$
+**Lemma 7.** Put $a=157/100$ and $\xi=57/25$, so $1<a<\alpha$ and $\xi<4\beta$ by $\pi>157/50$. Let $r_i$ be at most six continuous nondecreasing functions on $[0,T]$ starting at zero, with $M_t,b_{ij}^a(t)$ as in (18). If for a common $B\ge0$
 $$
- 4\beta r_i(t)\le\sum_{j\ne i} b_{ij}(t)+B
+ \xi r_i(t)\le\sum_{j\ne i} b_{ij}^a(t)+B
  \qquad(0\le t\le T,\ \text{all }i),
  \tag{35}
 $$
 then $M_T\le K_3 B$ for an absolute constant $K_3$.
 
-**Proof.** Add zero functions to make five. They preserve (35). At every $t$,
+**Proof.** Add zero functions to make six. Their rows are automatic and the extra leads in the other rows vanish. At any $t\le T$ order the values $x_i=r_i(t)$ so that $M=x_1\ge\cdots\ge x_6=h$, permuting the whole histories. Put $A_k=\sum_{i\le k}x_i$. Bounds on ordered values proved for arbitrary $t$ apply at each earlier time with the order taken there. All constants in $O(B)$ below are absolute, since we use only a fixed finite number of steps.
+
+For the first $m$ indices put $E_0=A_6-A_m$. Suppose that for all distinct $i,j\le m$ and $0\le v\le t$,
 $$
- b_{ij}(t)+b_{ji}(t)\le\max(r_i(t),r_j(t)).
+ r_j(v)-a r_i(v)\le q r_j(v)+u E_0+O(B),
+ \qquad 0<q\le1,\quad u\ge0 .
  \tag{36}
 $$
-Indeed if the maxima occur at $v,w$ respectively with $v\le w$, the sum is $r_i(w)-r_i(v)-[r_j(w)-r_j(v)]\le r_i(t)$. The other order gives $r_j(t)$.
+We can always take $q=1,u=0$. For $i<j\le m$ we claim
+$$
+ b_{ij}^a(t)+b_{ji}^a(t)\le c_q x_i+2u E_0+O(B),
+ \qquad c_q=q+(1-q)q/a .
+ \tag{37}
+$$
+Call the earlier maximum $P$ and the later $Q$, breaking ties arbitrarily. If $y$ is the value of the leading coordinate at the earlier maximum, then $P\le qy+u E_0+O(B)$. This coordinate is subtracted with factor $a$ at the later maximum and has value at least $y$ there. Either coordinate ends at most at $x_i$, so $Q\le x_i-a y$ and by (36) also $Q\le q x_i+u E_0+O(B)$. Thus $P+Q\le(q/a)x_i+(1-q/a)Q+u E_0+O(B)$. Since $0\le1-q/a\le1$, substitution gives (37) in either order.
 
-Suppose that $\min_i r_i(t)\ge p M_t-K_pB$ throughout the interval, initially with $p=K_p=0$. Evaluating at the maximizing time of each difference gives $b_{ij}(t)\le(1-p)r_j(t)+K_pB$. For a fixed $t$ relabel the histories so that the terminal values there are $M=a_1\ge a_2\ge a_3\ge a_4\ge a_5=h$. Put $\xi=57/25<4\beta$ using $\pi>157/50$. Apply (35) first to index one and then sum it over the first four, using (36) on their six internal pairs. For $p<1$ this gives
+Sum (35) over the first $k\le m$ rows. The internal pairs in (37) use $\sum_{i<j\le k}x_i=\sum_{l<k} A_l$ and cost $k(k-1)u E_0$ besides this term and the error. The next $m-k$ indices contribute at most $kq(A_m-A_k)+k(m-k)u E_0+O(B)$ by (36) and monotonicity, and the rest at most $k E_0$. Hence
 $$
 \begin{aligned}
- a_2+a_3+a_4&\ge \xi M/(1-p)-h-O_p(B),\\
- \xi(M+a_2+a_3+a_4)&\le3M+2a_2+a_3+4(1-p)h+O_p(B).
-\end{aligned}\tag{37}
+ (\xi+kq) A_k&\le c_q\sum_{l<k}A_l+kZ+O(B),
+ &Z&=q A_m+[1+(m-1)u]E_0,\\
+ d_k&=\frac{k+c_q\sum_{l<k}d_l}{\xi+kq},
+ &P_k&=(1-qd_k)(\xi+q).
+\end{aligned}\tag{38}
 $$
-The constants here may depend on $K_p$. Since $2a_2+a_3\le M+a_2+a_3+a_4$, elimination gives
-$$
- [\xi-4+(\xi-1)\xi/(1-p)]M
- \le[4(1-p)+\xi-1]h+O_p(B).
- \tag{38}
-$$
-For $p=0$ the ratio of the two coefficients is $749/3300>11/50$. For $p=11/50$ it is $657/1430>9/20$. Each improvement holds at every $t$, so we may now use $p=9/20$ at each maximizing time. The first row of (35) yields $\xi M\le4(1-9/20)M+O(B)$. Since $\xi>11/5$ this proves the lemma. $\square$
+Induction gives $A_k\le d_k Z+O(B)$ and the first row gives $Z\ge(\xi+q)M-O(B)$. Whenever $P_k>0$ we therefore have
+$q(A_m-A_k)+[1+(m-1)u]E_0=Z-q A_k\ge P_k M-O(B)$.
+
+Here are rational bounds for (38). Decimals denote rationals. The entries $U_j$ bound $10^5 d_j$ from above and the last column bounds $P_k/D$ strictly from below, with $k$ the last index filled.
+
+| $q$ | $U_1$ | $U_2$ | $U_3$ | $U_4$ | $U_5$ | $D$ | $P_k/D>$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| $1$ | 30488 | 53853 | 72792 | 88716 | | $1$ | 0.37 |
+| $1-0.37a$ | 37050 | 70962 | 102343 | 131630 | 159150 | $1+4a$ | 0.12 |
+| $1-0.12a$ | 32346 | 58773 | 81197 | 100723 | 118049 | $q$ | 0.15 |
+| $1-0.15a$ | 32847 | 60089 | 83461 | 103988 | 122329 | $q$ | 0.25 |
+| $1-0.25a$ | 34633 | 64750 | 91522 | 115705 | 137816 | $q$ | 0.50 |
+
+Indeed in each row $(\xi+jq)U_j\ge10^5 j+c_q\sum_{l<j}U_l$ and $(10^5-qU_k)(\xi+q)>10^5 D$ times the last entry. In particular every $P_k$ used is positive.
+
+Take $m=6,q=1,u=0,k=4$. The first bound gives $x_5+x_6\ge0.37M-O(B)$. Thus at every $v\le t$ the sum of any two records is at least $0.37 M_v-O(B)$. Now take $m=5$ and pair each $i\le5$ with the index sixth at $t$. Since $r_6(v)\le h$, we have $r_i(v)\ge0.37 r_j(v)-h-O(B)$ for every $j\le5$. This proves (36) with $q=1-0.37a,u=a,E_0=h$. Taking $k=5$ gives $(1+4a)h\ge P_5 M-O(B)$, hence $h\ge0.12M-O(B)$.
+
+Whenever $h\ge pM-O(B)$ holds on all initial intervals, $r_i(v)\ge p M_v-O(B)$ for every $i,v$. Thus (36) holds with $m=6,q=1-ap,u=0$ when $q>0$. Taking $k=5$ gives $qh\ge P_5 M-O(B)$. The last three rows successively give $p=0.15,0.25,0.50$ on all initial intervals. Finally apply (36) with $p=1/2$ at the maximizing times in the first row of (35). This gives $\xi M\le5(1-a/2)M+O(B)$. Since $5(1-a/2)=43/40<\xi$, the assertion follows at $t=T$. $\square$
 
 ## 7. Rows near a pole on a prescribed interval
 
@@ -351,7 +373,9 @@ $$
  \qquad W(p)-\log p\to0\quad(p\downarrow0).
  \tag{39}
 $$
-This exists since $U(z)-1=O(p^2)$ at zero. The derivative lies in $[1/\alpha,1]$, so $W\le\log p$ and $W$ increases to infinity. For $p_i>0$ put $q=|p_{-i}|/\sqrt{1+p_i^2}$, where $p_{-i}$ omits coordinate $i$. Deleting the other components before normalizing $(p,1)$ changes the unit vector by at most $2q$. On the axis (16) gives the rate $U(z)\varphi_i(z)$ by differentiating $f$, with $z=p_i/\sqrt{1+p_i^2}$. The Lipschitz bound after (16) therefore gives
+This exists since $U(z)-1=O(p^2)$ at zero. The derivative lies in $[1/\alpha,1]$, so $W\le\log p$ and $W$ increases to infinity. For $p\ge1$ we have $\log p=\alpha W(p)+O(1)$. Indeed $\arcsin z=\arctan p$ gives $U(z)=\alpha+O(1/p)$, so $1-\alpha/U(z)$ is integrable against $dp/p$ there.
+
+For $p_i>0$ put $q=|p_{-i}|/\sqrt{1+p_i^2}$, where $p_{-i}$ omits coordinate $i$. Deleting the other components before normalizing $(p,1)$ changes the unit vector by at most $2q$. On the positive $i$-axis put $z=p_i/\sqrt{1+p_i^2}$. Differentiating (8) gives $\partial_i f(ze_i)/z=U(z)-\int v_i^2 U(zv_i)d\nu=U(z)\varphi_i(z)$ by (30), which is the rate in (16). The Lipschitz bound after (16) therefore gives
 $$
  (W(p_i))'=\varphi_i(z)+O(q).
  \tag{40}
@@ -364,48 +388,52 @@ $$
  L_i\ge\max_{u_i\le v\le T}[-(C(v)-C(u_i))/\beta].
  \tag{41}
 $$
-There are constants $K_4,K_5$ independent of $T,\epsilon$ such that the following holds for every $u_i\le t\le T$. Consider any measurable subset of the common full-probability set in (9) and (10) whose labels have $p_i(u_i)>0$ and satisfy
+There are positive constants $K_4,K_5,K_6$ independent of $T,\epsilon,u_i,L_i$ and the endpoint $t$, uniform in the large-$d$ regime and allowed to depend on the solution for fixed data, such that for every sufficiently large $T$ (depending on $\epsilon$) the following holds for every $u_i\le t\le T$. Consider any measurable subset of the common full-probability set in (9) and (10) whose labels have $p_i(u_i)>0$ and satisfy
 $$
  W(p_i(u_i))\ge W_0+K_4+L_i,\qquad
  |p_j(u_i)|\le\Delta_j(t):=T^{-4}
-       \exp\{-b_{ij}(t)/\beta-K_5(1+u_i)\}\quad(j\ne i).
+       \exp\{-b_{ij}^{\alpha}(t)/\beta-K_5(1+u_i)\}\quad(j\ne i).
  \tag{42}
 $$
-Throughout $[u_i,t]$ these labels have $W(p_i)\ge W_0$ and $q\le T^{-2}$. If their weighted mass at $u_i$ is at least $\exp(-\sum_{j\ne i}b_{ij}(t)/\beta-B_0)$ with $B_0\ge0$, then
+Throughout $[u_i,t]$ these labels have $W(p_i)\ge W_0$ and $q\le T^{-2}$. If their weighted mass at $u_i$ is at least $\exp(-\sum_{j\ne i}b_{ij}^{\alpha}(t)/\beta-B_0)$ with $B_0\ge0$, then
 $$
- 4\beta r_i(t)\le\sum_{j\ne i}b_{ij}(t)
- +\beta\left(B_0+4\epsilon T+\log^+\sup_{[0,T]}R\right)+K_6(1+u_i).
+ 4\beta r_i(t)\le\sum_{j\ne i}b_{ij}^{\alpha}(t)
+ +\beta\left(B_0+4\epsilon t+\log^+\sup_{[0,T]}R\right)+K_6(1+u_i).
  \tag{43}
 $$
 Here $\log^+v=\max(0,\log v)$. The same inequality holds for $0\le t<u_i$ without a mass assumption.
 
-**Proof.** Fix the field and the endpoint $t$. Work on the common set of labels in (10). Until first contact with either boundary, $\int_{u_i}^v q\le1/T$ for $v\le t$. By (40) and the integrated second bound in (31),
+**Proof.** Fix the field and the endpoint $t$. Work on the common set of labels in (10). Since $L_i\ge0$ and all leads are nonnegative, the two bounds start strict for $K_4,K_5>0$ and $T$ sufficiently large. Up to and including first contact with either boundary, $\int_{u_i}^v q\le1/T$ for $v\le t$. By (40) and the integrated second bound in (31),
 $$
  W(p_i(v))\ge W(p_i(u_i))+(C(v)-C(u_i))/\beta-O(1).
  \tag{44}
 $$
-Choose $K_4$ larger than this loss by one. Then (41) keeps the first bound strict. For each $v$ choose $w$ maximizing $G_i$ on $[u_i,v]$. Integrate the first bound of (31) to $w$ and the second from $w$ to $v$ along the same path. This gives
+Choose $K_4$ larger than this loss by one. Then (41) keeps $W(p_i(v))>W_0>0$, so $p_i(v)>1$.
+
+For each such $v$ choose $w$ maximizing $G_i$ on $[u_i,v]$. Integrate the first bound of (31) to $w$ and the second from $w$ to $v$ along the same path. Since $G_i(w)\ge G_i(u_i)$ and the records before $u_i$ cost $O(u_i)$ by (15), $G_i(w)-G_i(u_i)\ge r_i(v)-O(u_i)$. Thus
 $$
 \begin{aligned}
- \log p_i(v)\ge W(p_i(v))
- &\ge W(p_i(u_i))+
- [C(v)-C(u_i)+G_i(w)-G_i(u_i)]/\beta-O(1)\\
- &\ge [C(v)+r_i(v)]/\beta-K_7(1+u_i).
+ W(p_i(v))&\ge W(p_i(u_i))+
+ [C(v)-C(u_i)+G_i(w)-G_i(u_i)]/\beta-O(1),\\
+ \log p_i(v)&\ge \alpha L_i+
+ \alpha[C(v)-C(u_i)+r_i(v)]/\beta-K_7(1+u_i).
 \end{aligned}\tag{45}
 $$
-Indeed $G_i(w)\ge G_i(u_i)$ and a maximum before $u_i$ exceeds this by at most $O(u_i)$ by (15). For $j\ne i$, use $|x_j|\le q$ and (15), (16) to get
+The second line uses (42) and the estimate after (39) only where $p_i(v)>1$. For $j\ne i$, use $|x_j|\le q$ and (15), (16) to get
 $$
  \log\frac{|p_j(v)|}{|p_j(u_i)|}
- \le [G_j(v)+C(v)]/\beta+K_7(1+u_i)+\beta T^{-3}
+ \le [G_j(v)+C(v)-C(u_i)]/\beta+K_7(1+u_i)+\beta T^{-3}
  \tag{46}
 $$
-when nonzero. A zero stays zero. Subtract (45) and use (42). The log of $|p_j(v)|/\sqrt{1+p_i(v)^2}$ is at most
+when nonzero, absorbing $-G_j(u_i)/\beta$ in the error. A zero stays zero. Subtract the second line of (45) and use (42). The log of $|p_j(v)|/\sqrt{1+p_i(v)^2}$ is at most
 $$
- -4\log T-(K_5-2K_7)(1+u_i)+\beta T^{-3}
- +[G_j(v)-r_i(v)-b_{ij}(t)]/\beta .
- \tag{47}
+\begin{aligned}
+ &-4\log T-(K_5-2K_7)(1+u_i)+\beta T^{-3}\\
+ &\quad+[G_j(v)-\alpha r_i(v)-b_{ij}^{\alpha}(t)]/\beta
+ -(\alpha-1)[C(v)-C(u_i)]/\beta-\alpha L_i .
+\end{aligned}\tag{47}
 $$
-The bracket is nonpositive by (18). Taking $K_5>2K_7$ and then $T$ large makes $q<T^{-2}$ even after taking the Euclidean norm. Both bounds start strict and by continuity neither boundary is reached.
+The first bracket in the second line is nonpositive since $G_j(v)\le r_j(v)$ and $v\le t$. The remaining two terms sum to at most $-L_i$ by (41). Taking $K_5>2K_7$ and then $T$ large gives $q<T^{-2}$ even after taking the Euclidean norm. By continuity neither boundary is reached.
 
 For this same set with initial weighted mass $m_Q$ at $u_i$, (9) gives
 $$
@@ -413,9 +441,9 @@ $$
  \qquad(u_i\le v\le t).
  \tag{48}
 $$
-Take logarithms, use the mass lower bound and maximize over $v$. The initial value $G_i(u_i)$ and every record before $u_i$ cost $O(u_i)$ by (15). This proves (43), including the early endpoints on enlarging $K_6$. $\square$
+Take logarithms, use the mass lower bound and maximize over $u_i\le v\le t$, using $v-u_i\le t$. The initial value $G_i(u_i)$ and every record before $u_i$ cost $O(u_i)$ by (15). This proves (43), including the early endpoints on enlarging $K_6$. $\square$
 
-In (42) the factor $T^{-4}$ is common to all endpoints. The differences $b_{ij}(t)$ use only the interval ending at $t$. We may choose a new set of labels for each such interval since the field always uses the entire law.
+In (42) the factor $T^{-4}$ is common to all endpoints. The leads $b_{ij}^{\alpha}(t)$ use only the interval ending at $t$. We may choose a new set of labels for each such interval since the field always uses the entire law.
 
 ## 8. Gaussian labels and the cumulative excess
 
@@ -465,7 +493,7 @@ $$
 $$
 As $R\ge0$ and $t-u\le d$, this proves the asserted lower bound on every subinterval. Variation of constants in $R'+4cR=4\int f\,d\nu$ now uses multipliers at most $e^{4K_9}$. The bound on $\int|f|d\nu$ and (50) give the last assertion of (51), enlarging $K_9$. Independently (7), (15) give $R\le N+K_0(1+\sqrt d)$ at all times.
 
-For $0\le t\le u_i$, (53), (50) and the bounded log weight rate give $w(t,g)\le K_0(2+|g|)^{K_0} e^{K_0t}$. Outside $|g|\le K_{11}\sqrt{1+t}$ take $K_{11}$ large enough that $e^{K_0t}\le e^{|g|^2/4}$. The integral of $|g|^2w$ there against $\mathbb P$ is bounded uniformly. Inside it is at most $K_{11}^2(1+t)R(t)$. By (49), (51),
+For $0\le t\le u_i$, (53), (50) and the bounded log weight rate give $w(t,g)\le K_0(2+|g|)^{K_0} e^{K_0t}$. Outside $|g|\le K_{11}\sqrt{1+t}$ take $K_{11}$ large enough that $e^{K_0t}\le e^{|g|^2/4}$. The integral of $|g|^2w$ there against $\mathbb P$ is bounded uniformly. Inside it is at most $K_{11}^2(1+t)R(t)$. For the bounded values of $d$ outside (51), the estimate $R\le N+K_0(1+\sqrt d)$ above also gives $R(t)\le K_0(1+t)$ after increasing $K_0$. Thus by (49) and the mass bound in either case,
 $$
  B_i(t)\le K_0(1+t)^2e^{2(t-\tau_i)} .
  \tag{56}
@@ -490,7 +518,7 @@ $$
  g_i\in[Z,Z+1],\qquad |g_j|\le e^{-u_i}\Delta_j(t)/4\quad(j\ne i).
  \tag{59}
 $$
-For $v\le u_i$, (49) gives $|p_j(v)|\le\Delta_j(t)e^{v-u_i}/2$, so the transverse bound in (42) holds and $\int_{-\infty}^{u_i}q=O(1)$. Integrate (40) using $\varphi_i\ge1-B_i$ and $W(p_i(v))-v\to\log(\lambda_i g_i)$ as $v\to-\infty$. This gives
+Since $b_{ij}^{\alpha}(t)\ge0$, each $\Delta_j(t)\le T^{-4}\exp\{-K_5(1+u_i)\}$. For $v\le u_i$, (49) gives $|p_j(v)|\le\Delta_j(t)e^{v-u_i}/2$, so the transverse bound in (42) holds and $\int_{-\infty}^{u_i}q=O(1)$. Integrate (40) using $\varphi_i\ge1-B_i$ and $W(p_i(v))-v\to\log(\lambda_i g_i)$ as $v\to-\infty$. This gives
 $$
  W(p_i(u_i))\ge\log g_i-\tau_i+u_i-K_{12}.
  \tag{60}
@@ -509,11 +537,11 @@ $$
        +(n-1)[4\log T+K_5(1+u_i)+u_i].
  \tag{62}
 $$
-The factor $\exp(-\sum_{j\ne i} b_{ij}(t)/\beta)$ has been taken out exactly. In (43) the supremum of $R$ is bounded for fixed data and is $O(1+\sqrt d)$ in the second case. Substitution of (61), (62), using $u_i\le s$ in the second case, gives (57), (58). For $t<u_i$ the last assertion of Lemma 8 suffices. Thus the same error works on all initial intervals, including those too short to use their length in place of $T$ in (42). $\square$
+The factor $\exp(-\sum_{j\ne i} b_{ij}^{\alpha}(t)/\beta)$ has been taken out exactly. In (43) the supremum of $R$ is bounded for fixed data and is $O(1+\sqrt d)$ in the second case. Substitution of (61), (62), using $u_i\le s$ in the second case, gives (35) with (57), (58), since $b_{ij}^{\alpha}(t)\le b_{ij}^a(t)$ for $a=157/100$, $\xi<4\beta$ and $t\le T$. For $t<u_i$ the last assertion of Lemma 8 suffices. Thus the same error works on all initial intervals, including those too short to use their length in place of $T$ in (42). $\square$
 
 ## 9. Convergence of the blocks
 
-**Proof of Theorem 2.** Suppose there are unsuccessful blocks with $d/(1+s)^2\to\infty$ and $b\le b_{\max}$. Then $s\le d$ eventually. CW Proposition 8 gives $E(t)\ge e\ge\varepsilon_{\rm gap}(n)>0$ for every such block. We need an estimate uniform at time $d$. By (14),
+**Proof of Theorem 2.** Suppose there are unsuccessful blocks with $d/(1+s)^2\to\infty$ and $b\le b_{\max}$. Then $s\le d$ eventually. CW Proposition 8 applies to any number $n\ge1$ of new lines in CW Definition 4. In our units it gives $E(t)\ge e\ge\varepsilon_{\rm gap}(n)>0$ for every such block. We need an estimate uniform at time $d$. By (14),
 $$
  \sum_iG_i(d)=2\int_0^d E+bC(d)
  -\int_0^d\left(\int h\,d\nu+\sum_l\delta_l h_l^{\rm o}\right)dt .
@@ -545,14 +573,14 @@ $$
 $$
 The bounds on $a$ apply also when $o=0$. Order the offsets $u_i^{\rm date}$ increasingly, starting at zero. For a piece $J$ write $\Delta_J$ for its last offset minus its first.
 
-**Lemma 11.** Choose $\rho$ by CW Lemma 13, assertion 1, for blocks in (66) with $k'=2k$. There is $G>\rho$ such that a block in (66) with $k'=k$ is successful if its ordered offsets admit a partition with intervening gaps at least $G$ as follows. Each piece has at most two members, has spread at most $\rho$, or has $n\in\{3,4,5\}$ members and an integer $0\le h\le k$ satisfying
+**Lemma 11.** Choose $\rho$ by CW Lemma 13, assertion 1, for blocks in (66) with $k'=2k$. There is $G>\rho$ such that a block in (66) with $k'=k$ is successful if its ordered offsets admit a partition into consecutive nonempty pieces with intervening gaps at least $G$ as follows. Each piece has at most two members, has spread at most $\rho$, or has $n\in\{3,4,5,6\}$ members and an integer $0\le h\le k$ satisfying
 $$
  b/a+l\le h,\qquad o+p\ge K(n,h)(1+a\Delta_J)^2 ,
  \tag{67}
 $$
 where $p,l$ count the new lines before and after that piece.
 
-**Proof.** Otherwise take unsuccessful blocks with intervening gaps tending to infinity. Pass to fixed counts, partition, types and integers $h$, converging weights and reserve in a fixed reserve regime, and extended limits of all offset differences. By CW Lemma 12 at least one class of finite limiting differences must be unsuccessful with the induced data. Each such class lies in one piece. A pair may split, but both singletons and pairs succeed by CP Theorem 1. A piece of spread at most $\rho$ stays together and succeeds by the choice of $\rho$. Indeed the induced old and new counts total at most $2k$, the old weights are at least the new weight and the induced reserve is zero or in $[1/\kappa,2k\kappa]$.
+**Proof.** Otherwise take unsuccessful blocks with intervening gaps tending to infinity. Pass to fixed counts, partition, types and integers $h$, converging weights and reserve in a fixed reserve regime, and extended limits of all offset differences. By CW Lemma 12 at least one class of finite limiting differences must be unsuccessful with the induced data. Each such class lies in one piece. A pair may split, but both singletons and pairs succeed by CP Theorem 1. A piece of spread at most $\rho$ stays together and succeeds by the choice of $\rho$. Indeed the induced old and new counts total at most $o+m'\le2k$ and the old weights are at least the new weight. The induced reserve adds at most $k$ weights in $[1/\kappa,\kappa]$ to the limiting reserve, so is zero or in $[1/\kappa,2k\kappa]$.
 
 A piece using (67) stays together since $o+p\le2k$, $K\ge1$ and $a\ge1/\kappa$ bound its spread. By CW Lemma 12 its induced old count is $o+p$. After normalization its reserve is $\lim(b/a)+l\le h$. Its factors use offsets relative to the first in this piece, so $s=\lim a\Delta_J$. Both weak inequalities in (67) pass to the limit. The old weights after normalization are at least one. Theorem 2 gives success also for this class. This contradicts CW Lemma 12. $\square$
 
@@ -574,6 +602,6 @@ Thus (67) holds, including equality. Lemma 11 gives success of the whole class. 
 
 CW Proposition 14 is stated for the cut in CW Theorem 1. We now repeat the remainder of its proof using the class success just established for the present partition. A cut with the indicated diverging delays cannot split a class. Between classes CW Proposition 9 gives (6), using $\mathcal L=\ell^2\mu^2 E$ for the continuum by CW Lemma 3. After the last class compare energy at any diverging delay with its value at a fixed positive shift from the first date of that class. By monotonicity and Proposition 9, letting the fixed shift tend to infinity gives zero limiting energy. The single time projection in CW Lemma 3 then gives the final projected law by the second and fourth moments. In particular $t_i\le(\kappa/2)\log D$ gives vanishing continuum loss at $t_0$.
 
-For the lower bound on first attainment use the proof of CW Proposition 9. Through the end of the earlier waiting intervals use (47) there. On the last waiting interval integrate the squared coordinate bound in CW (45) against the weighted label law using its Gaussian tail in CW (44). The integral of the squared norm of the waiting labels is bounded on the retained set by integration of that tail, and the omitted mass is $o(1)$. Thus from time one up to a sufficiently large fixed time before the class centre the cap mass is at most $q^{-1}\int u_i^2dM<\theta a_i$. Through time one the ratios on the retained labels tend uniformly to zero and the omitted mass tends to zero. Conversely, if attainment were missing or delayed by a diverging amount, take a smaller diverging delay from the class centre, at most half the gap to the next centre if present. By (6) the masses then exceed the required levels simultaneously, since the cap boundaries have zero limiting mass. This also applies to an exact tie. Weak continuity makes the mass of each closed cap upper semicontinuous in time, so first attainment exists. Offsets within the class are bounded on this subsequence. Any failure of uniformity would give a sequence preserving the violation on every subsequence, taking unbounded offsets for the time bounds. The extraction rules this out.
+For the lower bound on first attainment use the proof of CW Proposition 9. Through the end of the earlier waiting intervals use CW (47). Throughout this argument use the product set $\mathcal T$ of CW (43) alone, without the extra cuts of CW (48). The estimate following CW (43) gives omitted mass $o(1)$ uniformly through the class centre. On the last waiting interval integrate CW (45) over $\mathcal T$ using CW (44), which bounds the weighted second moment of the waiting labels by integration of its tail. Thus from time one up to a sufficiently large fixed time before the class centre the cap mass is at most $q^{-1}\int u_i^2dM<\theta a_i$. Through time one the ratio bound in CW (45) tends uniformly to zero on $\mathcal T$, since the waiting label norm is $O_k(\log D)$ there and $e^{-a(t_*-t)}=O_\kappa(D^{-1/2})$ for the current maximum waiting weight $a$. Conversely, if attainment were missing or delayed by a diverging amount, take a smaller diverging delay from the class centre, at most half the gap to the next centre if present. By (6) the masses then exceed the required levels simultaneously, since the cap boundaries have zero limiting mass. This also applies to an exact tie. Weak continuity makes the mass of each closed cap upper semicontinuous in time, so first attainment exists. Offsets within the class are bounded on this subsequence. Any failure of uniformity would give a sequence preserving the violation on every subsequence, taking unbounded offsets for the time bounds. The extraction rules this out.
 
 Finally CW Lemma 15 uses only the basic bounds (4) for the comparison at $t_0$. In CW Propositions 16 and 17 the date condition enters through the continuum loss at that time, now proved to be $o(1)$. In Proposition 16 the comparison puts finite population flow in the fixed small loss sublevel with probability tending to one. The gradient bound there gives finite remaining length and decay to zero, and the decay estimate passes to the continuum at fixed sufficiently large $D$ by taking the width to infinity. In Proposition 17 the same comparison puts the perturbed flows used for empirical training and descent in this sublevel. Its bounds on the perturbations, simultaneous sampling event, existence for the two inclusions and descent estimates are unchanged. Thus the powers $P,T,C_{\rm s}$ of those results give exactly assertions 1 and 2, completing the proof. $\square$
