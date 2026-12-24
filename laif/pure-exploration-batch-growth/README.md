@@ -27,4 +27,4 @@ See [proof.md](proof.md). The three points that differ from the doubling case ar
 
 ## Status and checks
 
-Claim: written proof of the batch and sample bounds for the algorithm above. No part is formalized in Lean. The exact threshold β(t, δ) of [644] is used through its properties (monotone in t, the bound of Lemma B.6 of [644]); the proof does not recompute it.
+Proof.paper: complete written proof of the batch and sample bounds for the algorithm above (proof.md). No part is formalized in Lean. The exact threshold β(t, δ) of [644] is used through its properties (monotone in t, the bound of Lemma B.6 of [644]); the proof does not recompute it.
