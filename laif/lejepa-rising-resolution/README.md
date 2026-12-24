@@ -1,6 +1,6 @@
-# LeJEPA at half and at rising image resolution on CIFAR-10
+# LeJEPA at half and at rising image resolution on CIFAR-10 and STL-10
 
-2026-12-23
+2026-12-24
 
 Training first on small images and then on larger ones is a known way to save time. It is used in supervised training [2] and, for several self-supervised methods, with a joint schedule of learning rate and resolution [3]. For contrastive learning and BYOL, a small fixed resolution before fine-tuning was reported to be faster and often more accurate, and a rising schedule in stages to beat full resolution in less time [4], and for DINOv2 a curriculum with low frequencies first shortens the training [5]. This page measures the idea for LeJEPA [1], which has no teacher and no stop-gradient, against the plain recipe at equal training time, and gives for linear encoders the exact condition under which small images lose nothing: the regularizer acts on the embedding only, so the image size enters through the invariance costs of the features and not through the weight.
 
@@ -24,6 +24,20 @@ Linear probe on frozen features at 32 px, test accuracy in %, seeds 0, 1, 2, and
 **Observation 3 (16 px throughout).** Training at 16 px only is better than the rising schedule by 1.49 points on average, in every seed (0.90, 2.01, 1.57; one-sided Welch test p = 0.014), and better than 12 epochs at 32 px by 4.16 points (every run at least 3.99 points above every run with 12 epochs, p < 0.001), again in slightly less time. So the last epochs at 32 px do not help in this set-up. Against 20 epochs at 32 px the mean is 1.01 points higher (1.47, 1.14, 0.41), in about 60 % of the time; this comparison was not planned, and its 95 % Welch interval, −0.20 to +2.21, contains 0.
 
 **Observation 4 (the resolution at which features are read).** The same networks trained at 16 px reach only 73.73, 73.77 and 73.43 when the probe is trained and tested on 16 px images, 7.3 points less than at 32 px. A gain from testing at a higher resolution than in training is known for supervised classifiers [6]: random resized crops enlarge the objects in training.
+
+## Half resolution on STL-10, at three weights
+
+STL-10 reduced to 64 px: 25000 unlabelled images for training, a linear probe on 5000 labelled images and a test on 8000. ResNet-18 with a 3 × 3 first convolution and max-pooling, otherwise the recipe above. 28 epochs at 32 px and 12 epochs at 64 px were planned to take the same time; in the runs they took 21.5 and 24.6 minutes. Both are read at 64 px. The untrained network reaches 42.1 (one seed). The weights, the epochs and the comparison at the weight 0.02 were fixed before the runs. Linear probe, test accuracy in %, seeds 0, 1, 2 and mean, and mean kNN:
+
+| Weight of SIGReg | 28 epochs at 32 px | Mean | kNN | 12 epochs at 64 px | Mean | kNN |
+|---|---|---|---|---|---|---|
+| 0.005 | 66.30, 67.62, 67.55 | 67.16 | 57.17 | 63.15, 63.84, 64.34 | 63.77 | 53.48 |
+| 0.02 | 70.10, 69.39, 69.05 | 69.51 | 62.43 | 64.54, 66.35, 65.31 | 65.40 | 58.35 |
+| 0.08 | 65.65, 65.89, 64.88 | 65.47 | 58.32 | 61.79, 60.95, 58.95 | 60.56 | 53.75 |
+
+**Observation 6 (half resolution on STL-10).** At the weight 0.02 of the recipe, half resolution is better by 4.11 points on average, in every seed (5.56, 3.04, 3.74; one-sided Welch test p = 0.003; 95 % interval 2.25 to 5.97), in 13 % less time. At the other two weights the difference has the same sign: 3.38 points at 0.005 and 4.91 at 0.08, and at each weight every run at half resolution is above every run at full resolution. As on CIFAR-10, the features have to be read at the higher resolution: at 32 px the same networks reach 64.1 at the weight 0.02.
+
+**Observation 7 (one weight for both sizes).** Of the three weights, 0.02 is the best at both resolutions, and the weight matters at both: between the best and the worst mean lie 4.0 points at 32 px and 4.8 at 64 px. So in this set-up the weight need not be tuned again for the smaller images. The grid is coarse (factor 4), so the best weights can still differ by less than that.
 
 ## When small images lose nothing: linear encoders
 
@@ -58,8 +72,9 @@ So the image size matters at the optimum only through the costs of the r feature
 | Theorem 1 | Proof.Lean.main |
 | Observations 1 to 4 | Empirical.simulated (this set-up only) |
 | Observation 5 | Empirical.simulated |
+| Observations 6 and 7 | Empirical.simulated (this set-up only) |
 
-**Scope.** The theorem is about minimizers of the population loss for linear encoders and normal views, not about the speed of training. Experiments: one data set, one network, short training and three seeds. The variants with 16 px epochs see more data in the same time (28 and 20 epochs against 12), so the gain can come from the larger number of cheap steps; at an equal number of epochs only Observation 2 applies. For longer training the order may change. The resolution schedules of [2] to [5] were not compared.
+**Scope.** The theorem is about minimizers of the population loss for linear encoders and normal views, not about the speed of training. Experiments: two data sets with small images, ResNet-18, short training and three seeds. The variants with epochs at half resolution see more data in the same time (28 and 20 epochs against 12), so the gain can come from the larger number of cheap steps; at an equal number of epochs only Observation 2 applies. For longer training the order may change. The resolution schedules of [2] to [5] were not compared.
 
 ## Lean
 
@@ -75,7 +90,7 @@ So the image size matters at the optimum only through the costs of the r feature
 
 ## Files
 
-`sim/costs.py` and `sim/costs_sizes.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the table, the untrained network and the two short runs).
+`sim/costs.py` and `sim/costs_sizes.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the first table, the untrained network and the two short runs). For STL-10: `sim/stl10_64.py` (data), `sim/res_stl.py` and `sim/runs_stl.jsonl` (the 18 runs).
 
 ## References
 
