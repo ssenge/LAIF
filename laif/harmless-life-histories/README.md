@@ -81,6 +81,7 @@ In `sim/`, seconds each:
 - `mortality_*.py`, for [class-mortality.md](class-mortality.md): the linear criterion against random timings (`local`), the doubled system (`doubled`), Example 5 (`bistable`), one species with Beverton-Holt contest (`scalar`), the Lyapunov functional (`passive`), food from killed prey (`tied`), and the formulas and the culling example (`corollaries`). Up to half a minute each.
 - `persistence_sim.py`, `persistence_check.py`, `persistence_culling.py`, for [coexistence.md](coexistence.md): averages and persistence of chains, pairs and three competitors, the example with a lost year class, and the presence of a top predator at 15 fixed levels of extra mortality.
 - `culling_check.py`, `culling_pairs.py`, for [culling.md](culling.md): the upper bound and the converse on random webs of one to three species, and two pairs in which time-varying culls win.
+- `two_year_pulses.py`, `two_year_examples.py`, for [two-year-pulses.md](two-year-pulses.md): the best two-year pulses against births of period up to 6 with free lags in random pairs and of period 4 in random rings, the thresholds of the example, and a check that the model with the shares of a best pulse returns this pulse.
 - `three_species_check.py`, for [three-species.md](three-species.md): the threshold example, averages of predator-prey pairs over random life histories, and the invasion conditions at equilibria for random webs with two mutually excluding species (none passes them all).
 
 ## Persistence without stability
@@ -116,6 +117,14 @@ The page [culling.md](culling.md) asks whether a cull that varies in time (pulse
 | Weak growth | For $r=\varepsilon\rho$ with small $\varepsilon$, one breeding age per species, an interior optimum and a positive definite symmetric part of $\mathrm{diag}(p)(\mathrm{diag}(q)-C)$, with $C$ the net effects (gains minus burdens): constant culling is optimal for every timing if the symmetric part of $\mathrm{diag}(p)H$ is positive definite, and not if it has a negative eigenvalue | Proof.paper |
 
 Prices matter: a harmless web can yield more under a time-varying cull. In one harmless pair, removing every second year class once and then culling at constant shares yields 13 % more than the best constant cull at its equilibrium, for one timing of the interactions.
+
+**Two years suffice.** The page [two-year-pulses.md](two-year-pulses.md) treats webs in which each species breeds at one age, is culled only just before breeding, and is acted on by at most one species, possibly by its own cohorts. In loops that consist of gains only, the product of the gains is assumed to be below the product of the self-limitations.
+
+| Result | Statement | Status |
+|---|---|---|
+| Two-year test | No cull yields more on average, for any timing, than the best value $V$ of an explicit function of births in two alternating years. So constant culling is optimal for every timing if $V$ is the yield of the best constant cull. The converse holds, and $V$ is the exact supremum, if some best pulse needs no more parents than were born; this is always so if no species gains from another one or from its own cohorts | Proof.paper |
+| Competitors | For two species that burden each other, without effects between cohorts of the same species, the best constant cull is optimal for every timing | Proof.paper |
+| Predator and prey | The test is an inequality in two real numbers, exact under the condition of the first row. In an example constant culling is optimal for every timing up to a burden of 1.894; beyond it a cull that keeps predators only in every second year class yields more for some timing | Proof.paper; numbers of the example: Empirical.computed |
 
 ## Relation to known results
 
@@ -155,3 +164,6 @@ For persistence, average Lyapunov functions [18], invasion rates of structured p
 28. O. Tahvonen. Economics of harvesting age-structured fish populations. J. Environmental Economics and Management (2009). doi:10.1016/j.jeem.2009.02.001
 29. D. Ruelle. Characteristic exponents and invariant manifolds in Hilbert space. Ann. of Math. 115 (1982), 243-290. doi:10.2307/1971392
 30. J. Hofbauer, R. Kon, Y. Saito. Qualitative permanence of Lotka-Volterra equations. J. Math. Biol. 57 (2008), 863-881. doi:10.1007/s00285-008-0192-0
+31. J. Benhabib, K. Nishimura. Competitive equilibrium cycles. J. Economic Theory 35 (1985), 284-306.
+32. A.-A. Yakubu, M. J. Fogarty. Periodic versus constant harvesting of discretely reproducing fish populations. J. Biological Dynamics (2009). doi:10.1080/17513750802454961
+33. A. K. Supriatna, H. P. Possingham. Optimal harvesting for a predator-prey metapopulation. Bull. Math. Biol. (1998). doi:10.1006/bulm.1997.0005
