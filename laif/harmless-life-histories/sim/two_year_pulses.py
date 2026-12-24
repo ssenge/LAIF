@@ -30,7 +30,7 @@ if __name__=="__main__":
     ex=dict(P=.33,M=1.94,p=(2.55,2.61),q=(1.4,1.6),r=(4.66,5.67))
     V,z,Y,c,_=solve(**ex); S=shares(ex["P"],ex["M"],ex["q"],ex["r"],z)
     print("culling.md pair: V",V,"pulse",z,"shares",S,"Y*",Y,"at",c,"D,N,E",N(**ex,c=c)); assert abs(Y-5.437)<2e-3 and V>=5.520
-    # adversary: free b (period 2..6) and free spread kernels, unconstrained shares, must not exceed V
+    # comparison: free b (period 2..6) and free spread kernels, unconstrained shares, must not exceed V
     rng=np.random.default_rng(0); worst=9
     for t in range(24):
         w=dict(P=rng.uniform(.1,1.5),M=rng.uniform(.1,2.5),p=tuple(rng.uniform(.3,4,2)),q=tuple(rng.uniform(.6,1.8,2)),r=tuple(rng.uniform(-.5,5,2))) if t else ex
