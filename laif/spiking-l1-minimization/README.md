@@ -14,7 +14,7 @@ A vector x is ε-approximate if ‖Ax − b‖₂ ≤ ε‖b‖₂ and ‖x‖�
 | ‖x(t)‖₁ for a small fixed spike strength | O(1/√t) distance to OPT, under the conditions of the first row and a spike strength that depends on A (implied by [1]) | O(1/t) distance to OPT for every A of full row rank, for a spike strength below a limit that depends on A, b and η (Theorem 3) |
 | ‖x(t)‖₁ for a spike strength equal to the threshold | sparse solutions seen in simulations [2] | at most 2 OPT for columns of length 1 and spikes one after the other, and in an example with 4 neurons it converges to (56/43) OPT (Theorem 1, Example) |
 
-To our knowledge the bounds on ‖x(t)‖₁ and the time 1/ε are new. The 1/t decay of the error ‖Ax(t) − b‖ is known from [2].
+To our knowledge the bounds on ‖x(t)‖₁ and the time 1/ε are new. The 1/t decay of the error ‖Ax(t) − b‖ is known from [2]. For the related non-negative least squares problem with an ℓ1 term, [3] derives an equation for the firing rates in the long run, under the conditions that the rates have a limit and that the potentials of active neurons stay bounded, and observes an error of about 1/t in simulations.
 
 ## Model
 
@@ -119,6 +119,8 @@ So α = 0.5 is too large for several of these problems.
 [1] C.-N. Chou, K.-M. Chung, C.-J. Lu. On the algorithmic power of spiking neural networks. ITCS 2019. arXiv:1803.10375
 
 [2] T. Hu, A. Genkin, D. B. Chklovskii. A network of spiking neurons for computing sparse representations in an energy-efficient way. Neural Computation 24(11), 2012. arXiv:1210.1530
+
+[3] R. Moreno-Bote, J. Drugowitsch. Causal inference and explaining away in a spiking network. Scientific Reports 5, 17531, 2015. doi:10.1038/srep17531
 
 ## Use of AI
 
