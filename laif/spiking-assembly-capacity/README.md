@@ -64,13 +64,13 @@ For constant T these are of the order (n/k)² assemblies, far more than the n/k 
 
 Since β is of order √(ln(n/k)/(pk)), 1/(βT) is of order √(pk/ln(n/k))/T. So for constant T the bound is larger than the one of Theorem 4 by a factor of order min{√(pk/ln n), n/(k ln n)}, which goes to infinity as a power of n if pk ≥ n^c.
 
-For other models of associative memory it is known that sparse patterns allow a large number of memories. For an additive learning rule, a capacity of order n²/(k ln(n/k)) for patterns with k ≪ n active neurons follows from the methods of statistical physics in [6], and for k of order ln n several models reach the order n²/(ln n)² [7]. In these models the patterns are given. Here the plasticity is multiplicative and weights only grow, and the sets are formed by the network itself.
+For other models of associative memory it is known that sparse patterns allow a large number of memories. For an additive learning rule, a capacity of order n²/(k ln(n/k)) for patterns with k ≪ n active neurons follows from the methods of statistical physics in [6], and for k of order ln n several models reach the order n²/(ln n)² [7]. For large k the first of these orders is larger than the bound in Theorem 5. In these models the patterns are given. Here the plasticity is multiplicative and weights only grow, and the sets are formed by the network itself.
 
 Theorem 4 is not contained in Theorem 5: it has an explicit constant and covers all T up to ln n.
 
 **Theorem 6.** *Let c_0, B_0 and B be as in Theorem 5. There is a constant C, which depends on c_0 and B, such that the following holds. Let k ≤ n^{1−c_0}, 0 < p ≤ 1/2, pk ≥ (ln n)^5, B_0β\* ≤ β ≤ Bβ\*, 2 ≤ T ≤ √(ln n), and let m ≥ C(n/k)²/(βT) stimuli be shown one after the other, each for T steps, without any normalization. Then whp there is a stimulus for which not the same set fires in all of its T steps.*
 
-So if n/(kT² ln n) ≥ 1/(βT), the bound for m in Theorem 5 is the largest one, up to a constant factor, for which every stimulus has one set that fires in all of its steps. For constant p and T this is the range of k up to order n^{2/3}(ln n)^{−1/3}. Theorem 6 is not an upper bound for the number of assemblies: beyond it a set may change after its first step and still be stored.
+So if n/(kT² ln n) ≥ 1/(βT), the bound for m in Theorem 5 is the largest one, up to a constant factor, for which every stimulus has one set that fires in all of its steps. For constant p and T this is the range of k up to order n^{2/3}(ln n)^{−1/3}. Theorem 6 is not an upper bound for the number of assemblies: it does not exclude that a set changes after its first step and is still stored.
 
 Status: Proof.paper, with simulations. Not formalized in Lean.
 
@@ -311,7 +311,7 @@ since λ/L → ∞. Choose C with e^{C/5} > 3D, where b ≤ (√2 − 1)B bounds
 
 ## Scope
 
-- In Theorem 4 the plasticity β is at least B_0β\*, with a constant B_0 that is not optimized. The proof gives a large value, and the theorem is asymptotic: for n up to 8000 and k = 60 the sets often still change and the completion from half is often poor at m = n²/(64Tk²). Then the first set that fires for a stimulus is already its assembly. The constant 1/64 is not optimized either, and the constants in Theorem 5 are not explicit. Theorem 6 bounds the number of stimuli whose sets stay the same from the first step on. No upper bound for the number of assemblies is proved. In both theorems the half H_a must not be chosen with knowledge of the edges in the area.
+- In Theorem 4 the plasticity β is at least B_0β\*, with a constant B_0 that is not optimized. The proof gives a large value, and the theorem is asymptotic: for n up to 8000 and k = 60 the sets often still change and the completion from half is often poor at m = n²/(64Tk²). In the theorem the first set that fires for a stimulus is already its assembly. The constant 1/64 is not optimized either, and the constants in Theorem 5 are not explicit. Theorem 6 bounds the number of stimuli that can be shown such that every one of them keeps one set from the first step on. No upper bound for the number of assemblies is proved. In Theorems 4 and 5 the half H_a must not be chosen with knowledge of the edges in the area.
 - T has to be at least a constant times (ln n)/β, which is of order √(k ln n). This is about Theorems 1 to 3. Theorem 4 is about T ≤ ln n and Theorem 5 about T ≤ √(ln n). The range between is not covered.
 - The weights can grow without a bound. The proof of Theorem 1 uses weights of more than 2k, and in Theorem 3 the strong weights are of order n/k. If the weights are capped at a constant, Theorems 1 and 3 do not apply. In the proof of Theorem 5 the weights in the area are at most 2.
 - The stimuli have no neurons in common. The constants c_0, δ and B are fixed while n grows, and in Theorems 1 to 3 also p.
