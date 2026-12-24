@@ -142,5 +142,5 @@ For persistence, average Lyapunov functions [18], invasion rates of structured p
 24. S. Liu, L. Chen, R. P. Agarwal. Harmless and profitless delays in discrete competitive Lotka-Volterra systems. Applicable Analysis (2004). doi:10.1080/00036810310001643202
 25. R. Kon. Age-structured Lotka-Volterra equations for multiple semelparous populations. SIAM J. Appl. Math. (2011). doi:10.1137/100794262
 26. R. Kon. Permanence induced by life-cycle resonances: the periodical cicada problem. J. Biol. Dynamics (2011). doi:10.1080/17513758.2011.594098
-27. A. Hening. Coexistence, extinction, and optimal harvesting in discrete-time stochastic population models. J. Nonlinear Science (2020). doi:10.1007/s00332-020-09667-0
+27. W. J. Reed. Optimal escapement levels in stochastic and deterministic harvesting models. J. Environmental Economics and Management 6 (1979), 350-363. doi:10.1016/0095-0696(79)90014-7
 28. O. Tahvonen. Economics of harvesting age-structured fish populations. J. Environmental Economics and Management (2009). doi:10.1016/j.jeem.2009.02.001

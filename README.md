@@ -1090,7 +1090,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 634. J. Hofbauer, S. J. Schreiber. Robust permanence for interacting structured populations. J. Differential Equations (2010). doi:10.1016/j.jde.2009.11.010
 635. J. Hofbauer, V. Hutson, W. Jansen. Coexistence for systems governed by difference equations of Lotka-Volterra type. J. Math. Biol. 25 (1987), 553-570. doi:10.1007/BF00276199
 636. Y. Saito, W. Ma, T. Hara. A necessary and sufficient condition for permanence of a Lotka-Volterra discrete system with delays. J. Math. Anal. Appl. 256 (2001), 162-174. doi:10.1006/jmaa.2000.7303
-637. A. Hening. Coexistence, extinction, and optimal harvesting in discrete-time stochastic population models. J. Nonlinear Science (2020). doi:10.1007/s00332-020-09667-0
+637. W. J. Reed. Optimal escapement levels in stochastic and deterministic harvesting models. J. Environmental Economics and Management 6 (1979), 350-363. doi:10.1016/0095-0696(79)90014-7
 638. O. Tahvonen. Economics of harvesting age-structured fish populations. J. Environmental Economics and Management (2009). doi:10.1016/j.jeem.2009.02.001
 
 ## Copyright
