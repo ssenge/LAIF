@@ -26,3 +26,9 @@ import LVUnique.Support
 #print axioms LVUnique.support_prob
 #print axioms LVUnique.bad_prob
 #print axioms LVUnique.support_nonvacuous
+#print axioms LVUnique.det_sq_integrable
+#print axioms LVUnique.det_sq_integral
+#print axioms LVUnique.det_sq_bound
+#print axioms LVUnique.det_sq_integrable_nonvacuous
+#print axioms LVUnique.det_sq_integral_nonvacuous
+#print axioms LVUnique.det_sq_bound_nonvacuous
