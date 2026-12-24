@@ -22,7 +22,7 @@ P,M,p,q,r=.33,1.94,(2.55,2.61),(1.4,1.6),(4.66,5.67)
 V,z,Y,c,_=solve(P,M,p,q,r); S=shares(P,M,q,r,z); b=[[z[0],z[2]],[z[1],z[3]]]; tot=0
 W=lambda B,q: lambertw(q*B).real/q   # x e^{qx} = B
 sh=np.array([[S[0],S[2]],[S[1],S[3]]])
-for t in range(2,42):               # births are recomputed for one cycle at a time (the pulse may be unstable: prescribe shares by feedback)
+for t in range(2,42):               # births are recomputed for one cycle at a time (stability is not tested here)
     B1=sh[t%2,0]*b[t-2][0]*np.exp(r[0]+P*b[t-2][1]); B2=sh[t%2,1]*b[t-2][1]*np.exp(r[1]-M*b[t-1][0])
     new=[W(B1,q[0]),W(B2,q[1])]; assert np.allclose(new,b[t%2],atol=1e-7),(new,b[t%2]); b.append(b[t%2])
     tot+=p[0]*b[t%2][0]*(1-sh[t%2,0])+p[1]*b[t%2][1]*(1-sh[t%2,1])

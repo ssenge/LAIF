@@ -40,7 +40,7 @@ These results assume that the gains are not too strong: diag(q) minus the matrix
 - Two species, each with q above the total effect on its own other cohorts, persist together for every such life history if each can invade the other at equilibrium.
 - For three species, persistence for every such life history is decided, up to equality, by conditions on single species, pairs and one cycle, if no species affects its own other cohorts and each effect has one sign. The conditions are explicit except for strongly coupled predator-prey pairs (burden times gain at least the product of the two values of q), where they involve the averages that the pair can reach.
 
-**Culling** ([culling.md](culling.md), [two-year-pulses.md](two-year-pulses.md), [all-webs.md](all-webs.md), [food-species.md](food-species.md), [several-ages.md](several-ages.md), [holding-the-cull.md](holding-the-cull.md))
+**Culling** ([culling.md](culling.md), [two-year-pulses.md](two-year-pulses.md), [all-webs.md](all-webs.md), [food-species.md](food-species.md), [several-ages.md](several-ages.md), [holding-the-cull.md](holding-the-cull.md), [best-culls-attract.md](best-culls-attract.md))
 
 The question is whether a cull that varies in time can yield more than the best constant cull, for some timing.
 
@@ -50,6 +50,7 @@ The question is whether a cull that varies in time can yield more than the best 
 - The two-year bound extends to species that breed at several ages, with the same limit on the gains. Constant culling can then be best from every start although q is below the gross effect. This is proved, under two explicit inequalities, for one species that burdens its own cohorts, first breeds at age 1, loses no value at this breeding and is best culled just after it.
 - A stable community can still yield more under a cull that varies. In one example the gain is 13 %.
 - For species that breed at one age, in yearly time and with gains that are not too strong, a simple rule steers the births to those of a best cull from every start in which the year classes used by that cull are present: leave the parents needed for the target births, and cull none if there are too few. For a best constant cull, or a best pulse that attains the two-year bound, leaving its shares unchanged already gives at least its yield on average, but numbers can fall very low on the way.
+- In the same setting, repeating the shares of a best two-year pulse, if none of them exceeds one, brings the births back to it from every such start, if breeding ages and the lags of gains are even and the lags of burdens odd. The exception is a pulse inside a segment of equally good ones; then the births approach equally good pulses with the same shares, possibly different ones for groups of year classes that do not interact. A constant cull that is best for every timing, compared with all values of the two-year function, is not unstable for any timing. A stable one need not be best.
 
 ## Status
 

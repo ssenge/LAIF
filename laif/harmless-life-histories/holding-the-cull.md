@@ -10,7 +10,7 @@ The pages [two-year-pulses.md](two-year-pulses.md) and [all-webs.md](all-webs.md
 - **Errors do not accumulate (Theorems 1 and 2).** If every share is below one by a fixed factor, then under small errors in applying the rule and small random changes of the births, the births come within a distance of the target proportional to the errors after finitely many years, and stay there. If the target satisfies the first-order conditions, the average loss from errors in applying the rule is of second order.
 - **Fixed shares (Theorem 3).** Suppose that the target is a best pulse of [all-webs.md](all-webs.md) with shares of at most one, for the timing given there, or a best constant cull, for any timing. Then repeating its shares, with no reaction to the state, and culling completely the year classes it does not use, already gives at least its average yield in the long run, from every start in which the year classes used are present, whether or not the target is stable. For the best pulse, with the timing for which it is exact, the average is exactly the largest possible one.
 
-Theorem 3 is about averages only. The births need not approach the target, and they can fall to levels at which a real population would be lost. It assumes exact shares and no random changes. The rule needs the parameters, the recent births and the effects on this year's births.
+Theorem 3 is about averages only. The births need not approach the target (when they do is treated in [best-culls-attract.md](best-culls-attract.md)), and they can fall to levels at which a real population would be lost. It assumes exact shares and no random changes. The rule needs the parameters, the recent births and the effects on this year's births.
 
 Status: Proof.paper; the numbers of the examples: Empirical.computed. Script: `sim/holding.py`.
 
@@ -136,7 +136,7 @@ Here the average yield of b is the lower limit of the averages. So without noise
   liminf (1/N) Σ\_{t<N} yield(b) ≥ average yield of y,
 
 with total shortfall bounded by a constant of the start for all N. This holds whether or not y is stable. Hence:
-(i) If y is a maximizer of Φ with E ≤ 1 (timing of [all-webs.md](all-webs.md) (c)), the average yield exists and equals V from every start in which the classes used are present. If a best pulse is unstable, nothing is lost on average.
+(i) If y is a maximizer of Φ with E ≤ 1 (timing of [all-webs.md](all-webs.md) (c)), the average yield exists and equals V from every start in which the classes used are present. For which timings the births themselves converge is treated in [best-culls-attract.md](best-culls-attract.md).
 (ii) For every timing, a best constant cull (E_i ≤ 1 where x_i > 0, species with x_i = 0 culled completely) yields on average at least Y\* from every positive start, also if its equilibrium is unstable; exactly Y\* if constant culling is optimal for that timing.
 *Proof.* Bounded: let β_i be the maximum of b_i on [-A,N]. If it is not attained in the history, take the first t ≥ 0 that attains it; then b_i(t) ≥ b_i(t-T_i), and (1) with s_i ≤ b_i(t-T_i) gives q_iβ_i ≤ r_i⁺ + Σ_jP_ijβ_j. So Qβ ≤ C' + Pβ with C' independent of N, and β ≤ (Q-P)⁻¹C'.
 Identity: s_i(t) = E_i(t)b_i(t-T_i) and ŝ_i(t) = E_i(t)y_i(t-T_i), so σ_i(t) = ν_i(t-T_i). As Π divides T_i, S_i(t) = S_i(t-T_i), and (7) with ξ = 0 telescopes:
@@ -146,7 +146,7 @@ In (ii) some E_i may be 1. On the support of x, x maximizes Y under the linear c
 If b also stays bounded away from 0 in the classes used, the average is exactly that of y. More precisely, if the average up to year N exceeds that of y by a fixed amount for infinitely many N, then for all large N of this kind some class in use has births below e^{-cN} in one of the last T_i years before N, with a fixed c > 0. This does not show that the class dies out: returns after longer and longer absences are not excluded.
 
 ## 3. What the rule adds to fixed shares
-At a best pulse, fixed shares already give the average V. The rule adds: exact target after an explicit number of years and an explicit total loss; targets that are not stationary or not periodic; T_i not a multiple of the period; and control of errors (Theorem 1 with ε > 0, Theorem 2).
+At a best pulse, fixed shares already give the average V. The rule adds: exact target after an explicit number of years and an explicit total loss; targets that are not stationary or not periodic; T_i not a multiple of the period; and control of errors in every year after a finite time (Theorem 1 with ε > 0) and of the loss they cause (Theorem 2).
 
 **Example (one species, burden 4 between cohorts at lag 1, breeding age 2, q = 1, r = 4, price 1).** Let z = 2.69344 solve (1+z)e^{z-4} = 1. The best constant has births z/5 = 0.53869, share left E = 1/(1+z) = 0.27075, Y\* = z(1-E)/5 = 0.392838.
 Under this constant share it is unstable: a perturbation of log b multiplies by m per year with (1+x)m² + 4xm - 1 = 0, x = z/5, so m = -1.7680 (3.126 over two years). From 1.001 x the births run into the pulse (z,0), average 0.982096 = (5/2)Y\*, as Theorem 3 allows.
@@ -157,5 +157,5 @@ Slack (1.3096, 1.0734), G = (1.4, 2.514), so errors ε ≤ 0.305 are allowed. Co
 
 ## 4. Not covered
 
-Whether the births approach a best pulse under its fixed shares; continuous time with lags down to 0; which average is best from a start that lacks a class used by every maximizer; census errors in b_i(t-T_i) itself so large that the count left exceeds the animals present; targets with E_i > 1 (V then not known to be attained);
-fixed shares with errors; the loss from a target computed with wrong parameters.
+Whether the births approach a best pulse under its fixed shares, outside the cases of [best-culls-attract.md](best-culls-attract.md); continuous time with lags down to 0; which average is best from a start that lacks a class used by every maximizer; census errors in b_i(t-T_i) itself so large that the count left exceeds the animals present; targets with E_i > 1 (V then not known to be attained);
+fixed shares with errors, apart from the bound on the average distance in Theorem 4 of [best-culls-attract.md](best-culls-attract.md); the loss from a target computed with wrong parameters.
