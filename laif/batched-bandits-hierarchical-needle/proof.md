@@ -65,17 +65,33 @@ Step j−1 → j (j ≥ 3). An arm of level l ≥ j − 2 (or a pair arm) in B_j
 
  ρ_j ≤ ρ_{j−1} + 2ρ' + 16Λ/ln m + 2ρ_{j−1} = 3ρ_{j−1} + 2ρ' + 16Λ/ln m.
 
-Choose ρ' = 3^(−L−2)/(100 L) (so Λ is a constant depending on L) and m_0 large; then ρ_j ≤ 1/(100 L) for all j ≤ L + 1.
+Choose ρ' = 3^(−L−2)/(100 L) (so Λ is a constant depending on L; Section 9 makes this dependence explicit) and m_0 large; then ρ_j ≤ 1/(100 L) for all j ≤ L + 1.
 
 ## 8. Pulls on the pair and the final step
 
 Pulls on the pair. Let 2 ≤ j ≤ L+1, J = j − 2. By (S) with A = pair: P(i ∈ pair, i good_j, X_j ≥ n_J/4, h) ≤ (8Λ/n_J) P(h) for each arm i, so E[(q_U^(j) + q_V^(j)) 1{U, V good_j, X_j ≥ n_J/4}] ≤ 8Λ b_j/n_J. With C_j this gives, for M ≥ 1,
- P(q_U^(j) + q_V^(j) > M b_j/n_{j−2}) ≤ 8Λ/M + 3ρ_j. Let T be the number of pulls on {U, V} in batches 2..L+1 and T_0 = M Σ_j b_j/n_{j−2} ≤ 2M m^(2qσ) (the terms grow by a factor at least m^(q/2)). Fix M = 200 Λ L. Then P(T > T_0) ≤ L(8Λ/M + 3ρ_j) + 8x ≤ 0.04 + 0.03 + 8x ≤ 0.1 for large m (here the pulls of batch 1 are counted by the event that the pair is touched, of probability at most 8x).
+ P(q_U^(j) + q_V^(j) > M b_j/n_{j−2}) ≤ 8Λ/M + 3ρ_j. Let T be the number of pulls on {U, V} in batches 2..L+1 and T_0 = M Σ_j b_j/n_{j−2} ≤ 2M m^(2qσ) (the terms grow by a factor at least m^(q/2)). Fix M = 200 Λ L. Then P(T > T_0) ≤ L(8Λ/M + 3ρ_j) + 8x ≤ 0.04 + 0.03 + 8x ≤ 0.1 for large m (the pulls of batch 1 on the pair occur only if the pair is touched, an event of probability at most 8x; in the Kullback-Leibler bound below they add at most 9δ² P_0, which is negligible, so T_0 is increased by P_0 there).
 
 Final batch. Let c = (32 M)^(−1/2) (so that 32 c² M = 1) and δ = c m^(−qσ). Let Z be the history stopped before the first batch whose allocation would push the cumulative number of pulls on the pair above T_0 (a stopping time once the chain and (U, V) are fixed), and B = {no stop through batch L + 1} = {T ≤ T_0}. Fix the chain and (U, V), and let P^± be the laws of Z given S = ±. The chain rule gives KL(P^+ ‖ P^−) ≤ T_0 · 2δ ln((1+2δ)/(1−2δ)) ≤ 9δ² T_0 ≤ 18 M c² ≤ 1.
-Test: φ = + iff the allocation c^(L+2) of the last batch satisfies c_u ≥ c_v (a function of h_{L+1}, hence of Z on B); put φ̃ = φ on B and φ̃ = + off B. By the Bretagnolle–Huber inequality, P^+(φ̃ = −) + P^−(φ̃ = +) ≥ (1/2) e^(−KL) ≥ (1/2e), so P^+(B, φ = −) + P^−(B, φ = +) ≥ 1/(2e) − P^−(B^c). The law of the instance conditional on S = + and on S = − gives the same probability to B^c (relabelling (u, v) ↔ (v, u)), so averaging over the chain and the pair, P(φ wrong, B) ≥ 1/(4e) − P(B^c)/2 ≥ 0.04.
+Test: φ = + iff the allocation c^(L+2) of the last batch satisfies c_u ≥ c_v (a function of h_{L+1}, hence of Z on B); put φ̃ = φ on B and φ̃ = + off B. By the Bretagnolle-Huber inequality, P^+(φ̃ = −) + P^−(φ̃ = +) ≥ (1/2) e^(−KL) ≥ (1/2e), so P^+(B, φ = −) + P^−(B, φ = +) ≥ 1/(2e) − P^−(B^c). The law of the instance conditional on S = + and on S = − gives the same probability to B^c (relabelling (u, v) ↔ (v, u)), so averaging over the chain and the pair, P(φ wrong, B) ≥ 1/(4e) − P(B^c)/2 ≥ 0.04.
 If φ is wrong, the best arm receives at most half of the last batch (S = −, φ = +: c_v ≤ c_u and c_u + c_v ≤ b_{L+2}), and every other arm has gap at least 2δ (the other pair arm 2δ, level arms κ_l + δ ≥ 2δ, level 0 arms 1/2); so the regret of the last batch is at least (b_{L+2}/2)(2δ) = δ b_{L+2}. Since the regret of the earlier batches is non-negative,
 
  E[Regret] ≥ 0.04 δ b_{L+2} = 0.04 c m^(q(L+1−θ)). ∎
 
 *Constants.* m_0 depends on L, θ (through ρ', Λ and the conditions n_{l+1} ≤ n_l/4, κ_{L−1} ≥ δ, x small); c_* = 0.04 c; C_0 = 2 + (L − 1)/ε + 1/(2c).
+
+## 9. L growing with α
+
+Take θ = 1/2, so that δ_l = l − 3/2 + (3/2)·2^(−l), σ = L − 3/2 + (3/2)·2^(−L), β_1 = L − 2 + (3/2)·2^(−L), k = L − 2, and q = 2^(L+1) (then qδ_l, qν_l, qβ_1 and qθ = 2^L are integers). Take ε = L^(−1/2) in the definition of κ_l and keep all other definitions. No other change is made to the proof; the dependence on L is as follows.
+
+1. Λ₀ in Section 6 (i) is C(2ε² + ε √(ln(2/ρ′)/2)), where C is the absolute constant of the Taylor expansion at p ∈ [1/4, 3/4]. Since ln(2/ρ′) = (L+2) ln 3 + ln(200L) ≤ 7L, we get Λ₀ ≤ C(2/L + √(7/2)), so Λ = e^(2Λ₀) is bounded by an absolute constant. Hoeffding's maximal inequality in (ii) holds for every ε and involves no union over arms or levels, so L enters only through ρ′.
+2. Section 7: iterating ρ_j ≤ 3ρ_{j−1} + 2ρ′ + 16Λ/ln m from ρ₂ = 8x, x = m^(−qθ) = m^(−2^L), gives for j ≤ L + 1
+ ρ_j ≤ 3^(L−1) (8x + ρ′ + 8Λ/ln m).
+ With ρ′ = 3^(−L−2)/(100 L) the middle term is 1/(2700 L); the last is at most 1/(300 L) as soon as ln m ≥ 800 Λ L 3^L; the first is below 1/(300 L) since x ≤ m^(−2^L). The sum is at most 19/(2700 L) < 1/(100 L), as required in Section 7. Put C₁ = 800 Λ.
+3. Section 8: M = 200 Λ L and c = (32 M)^(−1/2) = Θ(L^(−1/2)); the arithmetic there (P(T > T₀) ≤ 0.1, KL ≤ 1, 1/(4e) − 0.05 > 0.04) does not depend on L otherwise. The regret bound is 0.04 c m^(q(L + 1 − θ)) = 0.04 c m^(q(L + 1/2)).
+4. Section 2: Σ ≤ C₀ m^(qσ) √(ln m) with C₀ = 2 + (L − 1)/ε + 1/(2c) = O(L^(3/2)). The batch lengths give N = m^(qσ) ≤ α^L and T = Θ(m^(q(2L − 1 + (3/2)2^(−L)))) ≤ 2α^(2L), so ln(NT) ≤ 3L ln α + 1.
+5. The conditions "m large" used in Sections 2, 4, 7 and 8 (n_{l+1} ≤ n_l/4, κ_{L−1} ≥ δ, 8x ≤ 0.03, δ ≤ 0.1, n_{L−1} ≥ 8, m^q ≥ 3) all follow from ln m ≥ C₁ L 3^L, since each has the form m^(q/4) ≥ poly(L, ln m) with q ≥ 2^(L+1) and the exponent gaps of Section 2.
+
+**Theorem 2.** There are absolute constants C₁, c₁, C₂ > 0 such that for every integer L ≥ 2 and every integer m with ln m ≥ C₁ L 3^L, with q = 2^(L+1) and α = m^q: the batch structure has hardness exactly α, N ≤ α^L, T ≤ 2α^(2L); the random instance is supported on instances with Σ ≤ C₂ L^(3/2) m^(qσ) √(ln m); and every randomized algorithm has expected regret at least c₁ L^(−1/2) m^(q(L+1/2)) on it. Hence some instance has regret at least c₁′ L^(−2) α^(2 − (3/2)2^(−L)) Σ / √(ln α).
+
+**Corollary 2.** Let α be large and let L be the largest integer with 2^(L+2) C₁ L 3^L ≤ ln α. Put q = 2^(L+1) and m = ⌊α^(1/q)⌋, so ln m ≥ C₁ L 3^L and α′ = m^q ∈ [α/2, α]. Then L ≤ log₆ ln α and 2^(−L) < (24 C₁ (L+1)/ln α)^(log₆ 2), with log₆ 2 = 0.3869… (maximality of L: 2^(L+3) C₁ (L+1) 3^(L+1) = 24·6^L C₁ (L+1) > ln α). Since L + 1 ≤ log₆ ln α + 1 and 0.3869 > 1/3, we get (3/2)·2^(−L) ≤ (ln α)^(−1/3) for α ≥ α₀. Moreover α′ = m^q ≥ α/2: with x = α^(1/q) ≥ e^(2 C₁ L 3^L) ≫ q we have (⌊x⌋/x)^q ≥ (1 − 1/x)^q ≥ 1 − q/x ≥ 1/2. Applying Theorem 2 at α′ and using α′^e ≥ α^e/4, the structure has hardness at most α and every randomized algorithm has, on some instance of the family, regret at least c α^(2 − (ln α)^(−1/3)) Σ / (L² √(ln α)); moreover N ≤ α^L and T ≤ 2α^(2L), so N, T ≤ α^(O(log log α)).
