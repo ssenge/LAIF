@@ -8,31 +8,35 @@ Let L ≥ 2 be an integer and θ ∈ (0, 1/2] rational. For l = 0, …, L put
 
   δ_l = l − 1 + 2^(−l) − θ (1 − 2^(−l)),  σ = δ_L,  ν_l = σ − δ_l  (so ν_L = 0),  β_1 = σ − θ,  β_j = β_1 + j − 1.
 
-Let q be a positive integer with qδ_l, qν_l, qβ_1, qθ ∈ ℤ (q = 2^L times the denominator of θ works). For an integer m put α = m^q.
+Let q be a positive integer with qδ_l, qν_l, qβ_1, qθ ∈ ℤ (q = 2^L times the denominator of θ works). For an integer m put α = m^q. Let Γ ≥ 1 be a real *threshold constant* (it does not depend on m); it is fixed in Section 7 (Γ = 4000 Λ L², with Λ from Section 6).
 
 *Batches.* k = ⌊β_1⌋ prelude batches c_i = m^(q i) (i = 1..k), then b_j = m^(q β_j) (j = 1..L+2).
 
-*Arms.* N = n_0 = m^(qν_0), n_l = m^(qν_l) (1 ≤ l ≤ L−1), n_L = 2. A uniformly random chain [N] = K_0 ⊃ K_1 ⊃ … ⊃ K_L with |K_l| = n_l, a uniformly random ordered pair (u, v) of K_L, a sign S ∈ {±1} uniform and independent. Level l = K_l ∖ K_{l+1} (0 ≤ l ≤ L−1). Rewards: level 0 arms are 0; level l arms (1 ≤ l ≤ L−1) are Bernoulli(1/2 − κ_l) with κ_l = ε m^(−q δ_l)/√(ln m), ε = 1/4; u is Bernoulli(1/2 + Sδ) and v is Bernoulli(1/2 − Sδ), δ = c m^(−qσ), c > 0 a constant fixed in Section 8.
+*Arms.* N = n_0 = m^(qν_0), n_l = m^(qν_l) (1 ≤ l ≤ L−1), n_L = 2. A uniformly random chain [N] = K_0 ⊃ K_1 ⊃ … ⊃ K_L with |K_l| = n_l, a uniformly random ordered pair (u, v) of K_L, a sign S ∈ {±1} uniform and independent. Level l = K_l ∖ K_{l+1} (0 ≤ l ≤ L−1). Rewards: level 0 arms are 0; level l arms (1 ≤ l ≤ L−1) are Bernoulli(1/2 − κ_l) with κ_l = ε m^(−q δ_l)/√Γ, ε = 1/4; u is Bernoulli(1/2 + Sδ) and v is Bernoulli(1/2 − Sδ), δ = c m^(−qσ), c > 0 a constant fixed in Section 8.
 
-**Theorem.** There are m_0, c_*, C_0 > 0, depending on L and θ only, such that for every integer m ≥ m_0:
+**Theorem 1.** There are m_0, c_*, C_0 > 0, depending on L and θ only, such that for every integer m ≥ m_0:
 (a) the hardness of the batch structure is exactly α = m^q;
-(b) Σ(ν) ≤ C_0 m^(qσ) √(ln m) for every instance of the family;
+(b) Σ(ν) ≤ C_0 m^(qσ) for every instance of the family;
 (c) every randomized algorithm has expected regret at least c_* m^(q (L + 1 − θ)) on the random instance.
-Hence some instance of the family has regret at least c_** α^(e) Σ/√(ln α) with e = 2 − 2^(−L)(1 + θ).
+Hence some instance of the family has regret at least c_** α^(e) Σ with e = 2 − 2^(−L)(1 + θ) (no logarithmic factor).
 
-*Remarks.* For L = 2, θ = 1/16: e = 111/64 (q = 64, α = m^64; batches c_1 = m^64, b_1 = m^73, b_2 = m^137, b_3 = m^201, b_4 = m^265; n_0 = m^77, n_1 = m^47). For any η > 0, choosing L with 2^(−L)(1 + θ) ≤ η gives, for all large α of the form m^q, regret ≥ c α^(2−η) Σ/√(ln α), against the upper bound O(α² log(NT) Σ) of [645].
+*Remarks.* For L = 2, θ = 1/16: e = 111/64 (q = 64, α = m^64; batches c_1 = m^64, b_1 = m^73, b_2 = m^137, b_3 = m^201, b_4 = m^265; n_0 = m^77, n_1 = m^47).
+
+**Corollary 1.** For every η > 0 take an integer L ≥ 2 with (3/2)·2^(−L) ≤ η and θ = 1/2. With q, m_0, c_*, C_0 from Theorem 1, for every integer m ≥ m_0 and α = m^q, every randomized algorithm has regret at least (c_*/C_0) α^(2−η) Σ on some instance of the family. *Proof.* Theorem 1 gives e = 2 − (3/2)2^(−L) ≥ 2 − η and α ≥ 1. ∎ The upper bound O(α² log(NT) Σ) of [645] has exponent 2.
+
+*Size.* N = α^σ ≤ α^L and the horizon is at most T ≤ 2α^(2L) (the batch lengths grow by the factor m^q ≥ 3 and the largest is α^(σ−θ+L+1) with σ − θ + L + 1 < 2L).
 
 ## 2. Numbers (parts (a) and (b))
 
 (C2) For 2 ≤ j ≤ L+1: b_j / n_{j−2} = m^(2qδ_{j−1}). Indeed β_j − ν_{j−2} = j − 1 − θ + δ_{j−2} = 2δ_{j−1} by the definition of δ.
 δ_l is increasing, δ_{l+1} − δ_l = 1 − (1 + θ)2^(−l−1) ≥ 1/4 for l ≥ 0 (θ ≤ 1/2), hence ν_l − ν_{l+1} ≥ 1/4 and n_{l+1} ≤ n_l / 4 for large m; δ_1 = 1/2 − θ/2 > 0; κ_{L−1} ≥ δ for large m since δ_{L−1} < δ_L.
 Hardness. k = ⌊β_1⌋ ≤ β_1. c_1/t_0 = m^q; c_{i+1}/(c_1 + … + c_i) ≤ m^q; b_1/(c_1 + … + c_k) ≤ m^(q(β_1−k)) ≤ m^q (or, if k = 0, b_1/t_0 = m^(qβ_1) ≤ m^q); b_{j+1}/t_j < b_{j+1}/b_j = m^q. If k = 0 then t_1 = b_1 and b_2/t_1 = m^q. So the hardness is exactly α = m^q in all cases.
-Σ. Level 0 arms have gap 1/2 + δ: total ≤ 2 n_0 = 2 m^(qσ). A level l arm (1 ≤ l ≤ L−1) has gap κ_l + δ ≥ κ_l: total n_l/κ_l ≤ m^(q(ν_l+δ_l)) √(ln m)/ε = m^(qσ) √(ln m)/ε. The other arm of the pair has gap 2δ: 1/(2δ) = m^(qσ)/(2c). So Σ ≤ C_0 m^(qσ) √(ln m).
+Σ. Level 0 arms have gap 1/2 + δ: total ≤ 2 n_0 = 2 m^(qσ). A level l arm (1 ≤ l ≤ L−1) has gap κ_l + δ ≥ κ_l: total n_l/κ_l ≤ m^(q(ν_l+δ_l)) √Γ/ε = m^(qσ) √Γ/ε. The other arm of the pair has gap 2δ: 1/(2δ) = m^(qσ)/(2c). So Σ ≤ C_0 m^(qσ) with C_0 = 2 + (L − 1)√Γ/ε + 1/(2c).
 Regret scale. δ b_{L+2} = c m^(q(β_1 + L + 1 − σ)) = c m^(q(L+1−θ)); e = (L + 1 − θ) − σ = 2 − 2^(−L)(1 + θ). The total number of pulls before the first level batch is P_0 = c_1 + … + c_k + b_1 ≤ 3 b_1 = 3 m^(q(ν_0 − θ)) = 3 N m^(−qθ).
 
 ## 3. Reduction and likelihoods
 
-By Yao's principle it suffices to treat deterministic algorithms (the randomness of the draws inside a batch is part of w). Let h_r denote the feedback of the first r batches, where batch 1 means "prelude and seed together" (allocation adaptive within; we only use that it has at most P_0 pulls). The allocation q^(j) of batch j is a function of h_{j−1}.
+By Yao's principle it suffices to treat deterministic algorithms (the randomness of the draws inside a batch is part of w). Let h_r denote the feedback of the first r batches, where batch 1 means "prelude and seed together" (allocation adaptive within; we only use that it has at most P_0 pulls and that its choices depend only on its own earlier feedback, see Section 4). The allocation q^(j) of batch j is a function of h_{j−1}.
 For an instance I = (chain, (u, v), S) the probability of a history h is P_I(h) = ∏_{arms a} ℓ_a(h; role_I(a)), where ℓ_a(h; role) = p^k (1−p)^(s−k) with s the number of pulls of a, k the number of ones, and p the mean of the role (the allocations cancel in ratios, since they are functions of h). The prior is invariant under every permutation of the arm names.
 Write P(·, h) for the joint probability of an event and the history h.
 
@@ -53,7 +57,7 @@ only two factors. If both i and w are good and the log-likelihood ratios of good
 
 ## 6. Good arms and the likelihood ratio bound
 
-For 3 ≤ j ≤ L+1 let J = j − 2 and S_j = (ln m) m^(2qδ_J) (= (ln m) b_{j−1}/n_{j−3} by (C2)). An arm is *good_j* if its number of pulls s before batch j satisfies s ≤ S_j and its number of ones k satisfies |k − s/2| ≤ Y_j := S_j κ_J + √(S_j ln(2/ρ')/2), where ρ' ∈ (0, 1) is a constant fixed in Section 7. Good_2 means untouched.
+For 3 ≤ j ≤ L+1 let J = j − 2 and S_j = Γ m^(2qδ_J) (= Γ b_{j−1}/n_{j−3} by (C2)). An arm is *good_j* if its number of pulls s before batch j satisfies s ≤ S_j and its number of ones k satisfies |k − s/2| ≤ Y_j := S_j κ_J + √(S_j ln(2/ρ')/2), where ρ' ∈ (0, 1) is a constant fixed in Section 7. Good_2 means untouched.
 (i) Let a good_j arm and two roles of the set {pair, level l ≥ J} have means 1/2 − a and 1/2 − b with |a|, |b| ≤ κ_J ≤ 1/4 (level means 1/2 − κ_l with κ_l ≤ κ_J; pair means 1/2 ± δ with δ ≤ κ_J). Write the number of ones as k = s/2 + y. Then ln(ℓ(p_1)/ℓ(p_2)) = (s/2) ln[(1/4 − a²)/(1/4 − b²)] + y [ln((1/2 − a)/(1/2 − b)) − ln((1/2 + a)/(1/2 + b))]. The first term is at most (s/2)(16/3)κ_J² = (8/3) s κ_J² in absolute value, since 1/4 − a² ≥ 3/16; each logarithm in the second is at most 4|a − b| ≤ 8κ_J, so the second term is at most 16 κ_J |y|. With s ≤ S_j, |y| ≤ Y_j, S_j κ_J² = ε² and κ_J √S_j = ε, the absolute value of the log-likelihood ratio is at most Λ_0 := (8/3)ε² + 16(ε² + ε√(ln(2/ρ')/2)). Put Λ = e^(2Λ_0). At stage 2 the ratio is exactly 1 (untouched arms carry no data).
 (ii) An arm of level ≥ J (or of the pair) is irregular (it fails the condition on k although s ≤ S_j) with probability at most ρ': by Hoeffding's maximal inequality applied to its own i.i.d. reward sequence (revealed in order, whatever the allocation), the probability that max_{s ≤ S_j}|k_s − E k_s| exceeds √(S_j ln(2/ρ')/2) is at most ρ', and |E k_s − s/2| ≤ S_j κ_J.
 
@@ -63,15 +67,15 @@ For 3 ≤ j ≤ L+1 let J = j − 2 and S_j = (ln m) m^(2qδ_J) (= (ln m) b_{j�
 Stage notation. For 2 ≤ r ≤ L+1 let X_r = X_r(I, h_{r−1}) be the number of good_r arms of level r − 2 (a function of the instance and of h_{r−1}); level r − 2 has at least n_{r−2} − n_{r−1} ≥ 3n_{r−2}/4 arms. Let D_j = ∩_{2 ≤ r < j} {X_r ≥ n_{r−2}/4} (D_2 is the whole space). Let x = m^(−qθ) and ρ' = 1/(500 L²). For 3 ≤ i ≤ L+1 call an arm *heavy_i* if its number of pulls before batch i exceeds S_i, and *irregular_i* if it fails the condition on k although s ≤ S_i. Let bad_r be the set of arms that are not good_r.
 
 **Lemma H (heavy arms).** For 3 ≤ i ≤ L+1 and every level l ≥ i − 2,
- E[ #{a ∈ level l: a heavy_i and good_{i−1}} ; X_{i−1} ≥ n_{i−3}/4 ] ≤ 8Λ n_l/ln m,
-and for the pair E[ #{a ∈ {U, V}: a heavy_i and good_{i−1}} ; X_{i−1} ≥ n_{i−3}/4 ] ≤ 16Λ/ln m.
-*Proof.* The indicator F_a = 1{a heavy_i} is a function of h_{i−2} (the pulls before batch i − 1 and the allocation of batch i − 1), and Σ_a F_a ≤ t_{i−1}/S_i ≤ 2b_{i−1}/S_i = 2n_{i−3}/ln m by (C2); here t_{i−1} = P_0 + b_2 + … + b_{i−1} counts the pulls up to batch i − 1 in the merged indexing of Section 3, and t_{i−1} ≤ 2b_{i−1} because P_0 ≤ 3b_1 ≤ b_2 (as b_2/b_1 = m^q ≥ 3) and the later batches grow by the factor m^q ≥ 3. Apply (S) at stage i − 1 (J = i − 3, A = level l or the pair, h = h_{i−2}, good = good_{i−1}, Λ from Section 6 (i); the roles involved lie in {level ≥ i − 3, pair}): for each arm a and each h, P(a ∈ A, a good, X_{i−1} ≥ n_J/4, h) ≤ (4Λ|A|/n_J) P(a ∈ level J, h) ≤ (4Λ|A|/n_J) P(h). Multiply by F_a(h) and sum over a and h: the sum is at most (4Λ|A|/n_J)(2n_J/ln m) = 8Λ|A|/ln m. For i = 3 (stage 2) good_2 means untouched and the likelihood ratio is exactly 1. ∎
+ E[ #{a ∈ level l: a heavy_i and good_{i−1}} ; X_{i−1} ≥ n_{i−3}/4 ] ≤ 8Λ n_l/Γ,
+and for the pair E[ #{a ∈ {U, V}: a heavy_i and good_{i−1}} ; X_{i−1} ≥ n_{i−3}/4 ] ≤ 16Λ/Γ.
+*Proof.* The indicator F_a = 1{a heavy_i} is a function of h_{i−2} (the pulls before batch i − 1 and the allocation of batch i − 1), and Σ_a F_a ≤ t_{i−1}/S_i ≤ 2b_{i−1}/S_i = 2n_{i−3}/Γ by (C2); here t_{i−1} = P_0 + b_2 + … + b_{i−1} counts the pulls up to batch i − 1 in the merged indexing of Section 3, and t_{i−1} ≤ 2b_{i−1} because P_0 ≤ 3b_1 ≤ b_2 (as b_2/b_1 = m^q ≥ 3) and the later batches grow by the factor m^q ≥ 3. Apply (S) at stage i − 1 (J = i − 3, A = level l or the pair, h = h_{i−2}, good = good_{i−1}, Λ from Section 6 (i); the roles involved lie in {level ≥ i − 3, pair}): for each arm a and each h, P(a ∈ A, a good, X_{i−1} ≥ n_J/4, h) ≤ (4Λ|A|/n_J) P(a ∈ level J, h) ≤ (4Λ|A|/n_J) P(h). Multiply by F_a(h) and sum over a and h: the sum is at most (4Λ|A|/n_J)(2n_J/Γ) = 8Λ|A|/Γ. For i = 3 (stage 2) good_2 means untouched and the likelihood ratio is exactly 1. ∎
 
 **Lemma I (irregular arms).** Let a be an arm of level ≥ i − 2 or of the pair. If a is irregular_i (that is, s ≤ S_i and |k − s/2| > Y_i) then a lies in the event that max_{s ≤ S_i}|k_s − E k_s| > √(S_i ln(2/ρ')/2) for its own reward sequence (because |E k_s − s/2| ≤ S_i κ_{i−2} for these roles), which has probability at most ρ' by Hoeffding's maximal inequality (Section 6 (ii)). So E[#irregular_i in level l] ≤ ρ' n_l and P(U or V irregular_i) ≤ 2ρ'.
 
 **Lemma B (bad arms).** An arm that is good_i is not heavy_i and not irregular_i, so an arm that is bad_i is either bad_{i−1}, or good_{i−1} and (heavy_i or irregular_i): bad_i ⊂ bad_{i−1} ∪ irregular_i ∪ (heavy_i ∩ good_{i−1}). Hence, by induction from bad_2 = touched,
  bad_r ⊂ touched ∪ ∪_{i=3}^{r} (irregular_i ∪ (heavy_i ∩ good_{i−1})).
-Put ε_r = 8x + 2(r − 2)(ρ' + 8Λ/ln m). Then for every level l ≥ r − 2, E[#(bad_r ∩ level l) ; D_r] ≤ ε_r n_l, and P(U or V ∈ bad_r ; D_r) ≤ ε_r.
+Put ε_r = 8x + 2(r − 2)(ρ' + 8Λ/Γ). Then for every level l ≥ r − 2, E[#(bad_r ∩ level l) ; D_r] ≤ ε_r n_l, and P(U or V ∈ bad_r ; D_r) ≤ ε_r.
 *Proof.* Touched arms: Section 4 (at most 4x n_l, and 8x for the pair). Irregular: Lemma I for r − 2 stages. Heavy: Lemma H for i = 3, …, r; the event {X_{i−1} ≥ n_{i−3}/4} contains D_r because 2 ≤ i − 1 ≤ r − 1, and enlarging the event only enlarges the expectation of a nonnegative variable. No information on earlier bad sets enters. ∎
 
 **Lemma F (first hit).** For 2 ≤ r ≤ L+1, P(D_r ∩ {X_r < n_{r−2}/4}) ≤ 2ε_r. Hence P(D_{L+2}^c) ≤ π := 2 Σ_{r=2}^{L+1} ε_r ≤ 2L ε_{L+1}.
@@ -79,12 +83,12 @@ Put ε_r = 8x + 2(r − 2)(ρ' + 8Λ/ln m). Then for every level l ≥ r − 2, 
 
 Since bad_j ⊂ bad_{L+1}-type unions for every j ≤ L + 1, Lemma B also gives: P(U or V ∈ bad_j for some 2 ≤ j ≤ L+1 ; D_{L+2}) ≤ ε_{L+1}.
 
-*Conditions on m.* x ≤ 1/(4800 L) and ln m ≥ 4000 Λ L²; besides these, as in Section 2: n_{l+1} ≤ n_l/4 for l ≤ L − 2, n_{L−1} ≥ 8 (n_L = 2), κ_{L−1} ≥ δ, δ ≤ 1/4, m^q ≥ 3, ln m ≥ 1. Then (2L+1)ε_{L+1} ≤ 3L(8x + 2L(ρ' + 8Λ/ln m)) = 24Lx + 6L²ρ' + 48L²Λ/ln m ≤ 0.005 + 0.012 + 0.012 ≤ 0.03.
+*Conditions on m.* x ≤ 1/(4800 L) and Γ ≥ 4000 Λ L² (this fixes Γ; it does not involve m); besides these, as in Section 2: n_{l+1} ≤ n_l/4 for l ≤ L − 2, n_{L−1} ≥ 8 (n_L = 2), κ_{L−1} ≥ δ, δ ≤ 1/4, m^q ≥ 3. Then (2L+1)ε_{L+1} ≤ 3L(8x + 2L(ρ' + 8Λ/Γ)) = 24Lx + 6L²ρ' + 48L²Λ/Γ ≤ 0.005 + 0.012 + 0.012 ≤ 0.03.
 
 ## 8. Pulls on the pair and the final step
 
 Pulls on the pair. Let 2 ≤ j ≤ L+1, J = j − 2. By (S) with A = pair: P(i ∈ pair, i good_j, X_j ≥ n_J/4, h) ≤ (8Λ/n_J) P(h) for each arm i, so E[(q_U^(j) + q_V^(j)) 1{U, V good_j, X_j ≥ n_J/4}] ≤ 8Λ b_j/n_J, and for M ≥ 1, P(q_U^(j) + q_V^(j) > M b_j/n_J, U and V good_j, X_j ≥ n_J/4) ≤ 8Λ/M. Let T be the number of pulls on {U, V} in batches 1..L+1 (batch 1 is the prelude together with the first batch; its pair pulls are at most P_0) and T_0 = M Σ_j b_j/n_{j−2} ≤ 2M m^(2qσ) (the terms grow by a factor at least m^(q/2)). Fix M = 200 Λ L. On D_{L+2} ∩ {U, V good_j for all 2 ≤ j ≤ L+1} (in particular the pair is untouched, so batch 1 contains no pull of the pair) with q_U^(j) + q_V^(j) ≤ M b_j/n_{j−2} for all j we have T ≤ T_0. Hence, by Lemma F, the last statement of Section 7 and the display above,
- P(T > T_0) ≤ π + ε_{L+1} + L · 8Λ/M ≤ (2L+1)ε_{L+1} + 0.04 ≤ 0.07 ≤ 0.1.
+ P(T > T_0) ≤ π + ε_{L+1} + L · 8Λ/M ≤ (2L+1)ε_{L+1} + 0.04 ≤ 0.07.
 
 Final batch. Let c = (32 M)^(−1/2) (so that 32 c² M = 1) and δ = c m^(−qσ). Let Z be the history stopped before the first batch whose allocation would push the cumulative number of pulls on the pair above T_0' := T_0 + P_0 (a stopping time once the chain and (U, V) are fixed, since the allocation of a batch is a function of the history before it; batch 1 has at most P_0 pulls of the pair, so it never triggers a stop, and the later batches add at most T_0 on B), and B = {no stop through batch L + 1} = {T ≤ T_0'} ⊃ {T ≤ T_0}. Fix the chain and (U, V), and let P^± be the laws of Z given S = ±. The chain rule gives KL(P^+ ‖ P^−) ≤ T_0' · 2δ ln((1+2δ)/(1−2δ)) ≤ 9δ² (T_0 + P_0) ≤ 18 M c² + 27 δ² b_1 ≤ 1 (δ² b_1 = c² m^(−2qσ + q(σ−θ)) is negligible).
 Test: φ = + iff the allocation c^(L+2) of the last batch satisfies c_u ≥ c_v (a function of h_{L+1}, hence of Z on B); put φ̃ = φ on B and φ̃ = + off B. By the Bretagnolle-Huber inequality, P^+(φ̃ = −) + P^−(φ̃ = +) ≥ (1/2) e^(−KL) ≥ (1/2e), so P^+(B, φ = −) + P^−(B, φ = +) ≥ 1/(2e) − P^−(B^c). The instances (chain, (u, v), +) and (chain, (v, u), −) coincide, so the law of the instance conditional on S = + and on S = − gives the same probability to B^c (relabelling (u, v) ↔ (v, u)), so averaging over the chain and the pair, P(φ wrong, B) ≥ 1/(4e) − P(B^c)/2 ≥ 0.04.
@@ -92,19 +96,19 @@ If φ is wrong, the best arm receives at most half of the last batch (S = −, �
 
  E[Regret] ≥ 0.04 δ b_{L+2} = 0.04 c m^(q(L+1−θ)). ∎
 
-*Constants.* m_0 depends on L, θ (through ρ', Λ and the conditions n_{l+1} ≤ n_l/4, κ_{L−1} ≥ δ, x small); c_* = 0.04 c; C_0 = 2 + (L − 1)/ε + 1/(2c).
+*Constants.* m_0 depends on L, θ (through Γ, ρ', Λ and the conditions n_{l+1} ≤ n_l/4, κ_{L−1} ≥ δ, x small); c_* = 0.04 c; C_0 = 2 + (L − 1)√Γ/ε + 1/(2c) (Γ = 4000ΛL² is a constant for fixed L, θ).
 
 ## 9. L growing with α
 
 Take θ = 1/2, so that δ_l = l − 3/2 + (3/2)·2^(−l), σ = L − 3/2 + (3/2)·2^(−L), β_1 = L − 2 + (3/2)·2^(−L), k = L − 2, and q = 2^(L+1) (then qδ_l, qν_l, qβ_1 and qθ = 2^L are integers). Take ε = L^(−1/2) in the definition of κ_l and ρ' = 1/(500 L²); keep all other definitions. The dependence on L is as follows.
 
 1. Put Λ := e^66 (any upper bound on e^(2Λ₀) may be used for Λ, since Λ occurs only in upper bounds). Λ₀ = (8/3)ε² + 16(ε² + ε√(ln(1000 L²)/2)) ≤ 33 for every L ≥ 2 (the square root term is at most √(ln 4000 / 4) at L = 2 and decreases), so e^(2Λ₀) ≤ e^66 = Λ is an absolute constant.
-2. Section 7 needs x = m^(−2^L) ≤ 1/(4800 L) and ln m ≥ 4000 Λ L². Put C₁ = 4000 Λ.
-3. With M = 200 Λ L and c = (32M)^(−1/2) = Θ(L^(−1/2)) the arithmetic of Section 8 does not depend on L otherwise. Σ ≤ C₀ m^(qσ) √(ln m) with C₀ = 2 + (L − 1)/ε + 1/(2c) = O(L^(3/2)); N = m^(qσ) ≤ α^L; T ≤ 2α^(2L) (T is about α^(2L − 1 + (3/2)2^(−L))), so ln(NT) ≤ 3L ln α + 1.
-4. The other conditions on m (n_{l+1} ≤ n_l/4, κ_{L−1} ≥ δ, δ ≤ 0.1, n_{L−1} ≥ 8, m^q ≥ 3, ln m ≥ 1) follow from ln m ≥ C₁ L².
+2. Put Γ := C₁ L² with C₁ := 4000 Λ. Section 7 needs x = m^(−2^L) ≤ 1/(4800 L) and Γ ≥ 4000 Λ L². The first holds for L ≥ 4 and m ≥ 3, since 3^(2^L) ≥ 4800 L for L ≥ 4. Nothing else requires m to be large in terms of L; in particular m is not tied to A.
+3. With M = 200 Λ L and c = (32M)^(−1/2) = Θ(L^(−1/2)) the arithmetic of Section 8 does not depend on L otherwise. Σ ≤ C₀ m^(qσ) with C₀ = 2 + (L − 1)√Γ/ε + 1/(2c) = O(L^(5/2)) (√Γ = √C₁ L, 1/ε = L^(1/2), 1/(2c) = O(L^(1/2))); N = m^(qσ) ≤ α^L; T ≤ 2α^(2L) (T is about α^(2L − 1 + (3/2)2^(−L))), so ln(NT) ≤ 3L ln α + 1.
+4. The other conditions on m (n_{l+1} ≤ n_l/4, n_{L−1} ≥ 8, κ_{L−1} ≥ δ, δ ≤ 1/4, κ_1 ≤ 1/4, m^q ≥ 3) hold for L ≥ 4 and m ≥ 3: ν_l − ν_{l+1} = δ_{l+1} − δ_l ≥ 1/4 and ν_{L−1} = δ_L − δ_{L−1} ≥ 0.9 (L ≥ 4), so n_{l+1}/n_l ≤ m^(−q/4) ≤ 3^(−2^(L−1)) ≤ 1/4 and n_{L−1} ≥ 3^(0.9·2^(L+1)) ≥ 8; κ_{L−1}/δ = (ε/(c√Γ)) m^(q(δ_L − δ_{L−1})) ≥ (1/(2L)) 3^(0.9 · 2^(L+1)) ≥ 1 because ε/(c√Γ) = L^(−1/2)·√(32M)/(√C₁ L) = (80√(ΛL)/√(4000Λ))·L^(−3/2) ≥ 1/(2L); δ ≤ c ≤ 1/4; κ_l ≤ ε/√Γ ≤ 1/4; m^q ≥ 3.
 
-**Theorem 2.** There are absolute constants C₁, c₁, C₂ > 0 such that for every integer L ≥ 2 and every integer m with ln m ≥ C₁ L², with q = 2^(L+1) and α = m^q: the batch structure has hardness exactly α, N ≤ α^L and T ≤ 2α^(2L); the random instance is supported on instances with Σ ≤ C₂ L^(3/2) m^(qσ) √(ln m); and every randomized algorithm has expected regret at least c₁ L^(−1/2) m^(q(L+1/2)) on it. Hence some instance has regret at least c₁′ L^(−2) α^(2 − (3/2)2^(−L)) Σ / √(ln m), where √(ln m) ≤ √(ln α).
+**Theorem 2.** There are absolute constants C₁, c₁, C₂ > 0 such that for every integer L ≥ 4 and every integer m ≥ 3, with q = 2^(L+1), α = m^q and Γ = C₁L²: the batch structure has hardness exactly α, N ≤ α^L and T ≤ 2α^(2L); the random instance is supported on instances with Σ ≤ C₂ L^(5/2) m^(qσ); and every randomized algorithm has expected regret at least c₁ L^(−1/2) m^(q(L+1/2)) on it. Hence some instance has regret at least c₁′ L^(−3) α^(2 − (3/2)2^(−L)) Σ.
 
-**Corollary 2.** Let α be large and let L be the largest integer with 2^(L+2) C₁ L² ≤ ln α. Put q = 2^(L+1) and m = ⌊α^(1/q)⌋, so that ln m ≥ C₁ L² and α′ = m^q ∈ [α/2, α] (with x = α^(1/q), ln x = ln α/q ≥ 2C₁L², so x ≫ q and m ≥ x/2, and (⌊x⌋/x)^q ≥ 1 − q/x ≥ 1/2). By maximality of L, ln m ≤ ln α/q < 4C₁(L+1)², and L ≤ log₂ ln α. Since α′^((3/2)2^(−L)) = m³, Theorem 2 gives, for every randomized algorithm and some instance of the family,
- regret ≥ c₁′ L^(−2) α′² Σ m^(−3)/√(ln m) ≥ c α² Σ exp(−12 C₁ (L+1)²) / (L² (L+1)) ≥ α² Σ exp(−C (log ln α)²)
-for α ≥ α₀, with an absolute constant C; the structure has hardness at most α, N ≤ α^L and T ≤ 2α^(2L), and the upper bound of [645] on it is O(α² log(NT) Σ) with log(NT) ≤ 3L ln α + 1 = O(log α log log α). So on the family the worst-case regret is α² Σ up to a factor exp(O((log ln α)²)) = (ln α)^(O(log ln α)).
+**Corollary 2.** There is an absolute α₀ such that for every α ≥ α₀ there are L ≤ log₂ ln α and a batch structure of hardness at most α with N ≤ α^L and T ≤ 2α^(2L), such that every randomized algorithm has regret at least α² Σ (ln α)^(−12) on some instance of the family. *Proof.* Let α be so large that the L below is at least 4, and let L be the largest integer with 2^(L+1)(L+2) ≤ ln α. Put q = 2^(L+1), x = α^(1/q) and m = ⌊x⌋. Then ln x = ln α/q ≥ L + 2, so x ≥ e^(L+2) ≥ 2^(L+2) = 2q, m ≥ x/2 ≥ 3 and (m/x)^q ≥ (1 − 1/x)^q ≥ 1 − q/x ≥ 1/2; so α′ = m^q ∈ [α/2, α]. Maximality of L gives 2^(L+2)(L+3) > ln α, hence ln x < 2(L+3) and m³ < e^(6(L+3)); also 2^(L+1) ≤ ln α, so e^L = (2^L)^(1/ln 2) ≤ (ln α)^(1.45) and L ≤ log₂ ln α. Since α′^((3/2)2^(−L)) = m³, Theorem 2 gives, for every randomized algorithm and some instance of the family,
+ regret ≥ c₁′ L^(−3) α′² Σ m^(−3) ≥ (c₁′/4) L^(−3) e^(−18) e^(−6L) α² Σ ≥ α² Σ (ln α)^(−12)
+for α ≥ α₀ (e^(−6L) ≥ (ln α)^(−8.7), L^(−3) ≥ (ln α)^(−3)). The structure has hardness at most α, N ≤ α^L and T ≤ 2α^(2L), and the upper bound of [645] on it is O(α² log(NT) Σ) with log(NT) ≤ 3L ln α + 1 ≤ 3 ln α log₂ ln α + 1. So on the family the worst-case regret is α² Σ up to a factor (ln α)^(O(1)), a power of log α.
