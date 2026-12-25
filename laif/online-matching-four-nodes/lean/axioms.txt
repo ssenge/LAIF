@@ -1,0 +1,7 @@
+'OnlineMatching.covering_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineMatching.n4_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineMatching.allSeqs4_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineMatching.cap_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineMatching.capAlg_competitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineMatching.c4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineMatching.c4_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
