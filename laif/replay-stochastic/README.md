@@ -10,7 +10,7 @@ Here d ≥ 1 is the VC dimension, T the number of rounds (T ≥ d in Theorems 1 
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem 1 (upper bound) | For every intersection-closed class, the closure algorithm makes at most min{ThD(H), e²√(dT) + 1} mistakes in expectation, even if nature sees all points in advance | Proof.paper |
+| Theorem 1 (upper bound) | For every intersection-closed class, the closure algorithm makes at most min{ThD(H), e²√(dT) + 1} mistakes in expectation, even if nature sees all points in advance | The bound e²√(dT) + 1: proved in Lean. The bound ThD(H): Proof.paper |
 | Theorem 2 (lower bound) | For every d there is an intersection-closed class of VC dimension d on which every learner, proper or not, randomized or not, makes Ω(√(dT)) mistakes in expectation | Proof.paper |
 | Theorem 3 (lower bound for each class) | For every class H with ThD(H) ≥ 1, every learner makes Ω(min{ThD(H), √T}) mistakes in expectation, for some distribution and some target in H | Proof.paper |
 
@@ -85,6 +85,15 @@ Together, the expected number of mistakes in the chain is at least (1/2)(1/2)(1/
 
 **Theorem 3.** By the definition of ThD(H), there are ThD(H) points on which H contains all thresholds. Let n = min{ThD(H), ⌊√T⌋}. If n ≥ 4, use the chain game with d = 1. If n < 4, take one point on which H has both labels, a random target, and the true label in round 1, which gives 1/2 mistake. ∎
 
+## Lean
+
+`lean/` proves the bound e²√(dT) + 1 of Theorem 1 (Lean `v4.36.0-rc1`, Mathlib at revision `d875a8de5222f62cf1c2fafc7984588adadc990a`). There is no unproved premise, and `lean/axioms.txt` shows only `propext`, `Classical.choice` and `Quot.sound`.
+
+- `Counting.lean`: steps 1 and 2. `card_free_orders_le`: at most d^k orders of k points of one member of the class are free.
+- `Learner.lean`: the model and the closure algorithm. `mistakes_le_freeLen`: for all legal labels, the number of mistakes is at most a quantity that depends only on the points.
+- `Numerics.lean`: the sum in step 3.
+- `Main.lean`: `expected_mistakes_le`, the bound for independent points with a common law. The target and the labels may depend on all points. The measurability assumption is a hypothesis, and `measurableSet_freeSet` proves it for countable domains. Two examples show that the hypotheses hold together for the initial segments of the natural numbers with every law, and that a legal game with a mistake exists.
+
 ## Checks by computation
 
 - `sim/chain_lemma.py`: the bound of step 2 on p(S), exactly, over all orders, for all sets in random intersection-closed families on six points. Equality occurs also for k > d.
@@ -95,7 +104,7 @@ Together, the expected number of mistakes in the chain is at least (1/2)(1/2)(1/
 
 - The rate √(dT) is the worst case over intersection-closed classes of VC dimension d. For a single class the bounds are min{ThD(H), e²√(dT) + 1} and Ω(min{ThD(H), √T}), which can differ by a factor √d.
 - For classes that are not intersection-closed, only Theorem 3 applies, and there the lower bound of [1] in terms of ExThD(H) can be larger when T is large.
-- Not formalized: all three theorems.
+- Not formalized: the bound ThD(H) in Theorem 1, Theorems 2 and 3, and the two variants with the bound d(1 + ln(T/d)).
 
 ## References
 

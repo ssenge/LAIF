@@ -1,0 +1,5 @@
+'ReplayStochastic.card_free_orders_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayStochastic.mistakes_le_freeLen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayStochastic.expected_mistakes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReplayStochastic.lowerSets_interClosed' does not depend on any axioms
+'ReplayStochastic.lowerSets_vc' depends on axioms: [propext, Classical.choice, Quot.sound]

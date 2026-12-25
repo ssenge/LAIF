@@ -1,0 +1,10 @@
+name = "RSI"
+defaultTargets = ["ReplayStochastic"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "ReplayStochastic"
