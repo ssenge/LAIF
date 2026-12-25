@@ -76,7 +76,7 @@ Theorems 4 and 7 use a variant of the perceptron cycling theorem [3], see also [
 
 **Lemma.** *Let V be a finite set of vectors and K ≥ 0. There is a number M such that every finite or infinite sequence w_{t+1} = w_t + v_t with v_t in V and v_tᵀw_t ≤ K satisfies ‖w_t‖ ≤ ‖w₀‖ + M for all t. The same holds, with another M, for steps λ_t v_t with 0 ≤ λ_t ≤ 1.*
 
-Status: Proof.paper, with simulations. Not formalized in Lean.
+Status: Proof.paper, with simulations. The lemma, for full and for partial steps, is proved in Lean 4 with Mathlib (`exists_bound` and `exists_bound_partial` in `lean/BoundedWalk/Main.lean`), with only the standard axioms (`lean/axioms.txt`) and no assumed results. Two further statements there show that walks of every length exist and that the condition on the inner products is needed. The theorems themselves are not formalized.
 
 ## Proofs
 

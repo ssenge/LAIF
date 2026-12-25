@@ -1,0 +1,4 @@
+'BoundedWalk.exists_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedWalk.exists_bound_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedWalk.unbounded_without_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundedWalk.exists_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
