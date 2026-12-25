@@ -13,7 +13,7 @@
 
 <!-- stats:start -->
 
-**415 results** · **average score 2.44 / 10** · median 2.5 · highest 4.5 · [what the score means](#score)
+**416 results** · **average score 2.44 / 10** · median 2.5 · highest 4.5 · [what the score means](#score)
 
 <!-- stats:end -->
 
@@ -448,6 +448,7 @@ All results below can be searched, filtered and sorted in the [results explorer]
 | Online algorithms | List update when every swap of neighbouring items costs 1: competitive ratio of deterministic algorithms, any list length | 3.3904 [646]; lower bound 3 [647] | 3.2297, by a rule with two remembered places and one bit per item; 2 + 2cos(2π/7) < 3.24698 by a simpler rule with one remembered place and a one-page proof; no additive constant. The gap to 3 stays open. To our knowledge new | Proof.Lean.full | 4 | 2026-12-24 20:00:57 CET | [list-update-uniform-swaps](laif/list-update-uniform-swaps/) |
 | Online algorithms | Smoothness of Maximal Robust Commitment (MRC_R) of [648] for non-clairvoyant scheduling with a predicted order, total completion time, R > 2: the smallest multiple K, independent of n, in cost ≤ c(R)·OPT + K·η, with η the sum of (p_i − p_k) over the pairs predicted in the wrong order [649] | Whether MRC_R is smooth is stated as open in [648]; consistency c(R) = R(1 − (1 − (R+2)/R²)^{R/(R+2)}) [648] | K ≥ (R − c(R))/(R − 2) is necessary, by an exact family (one long job first, then n − 1 unit jobs): for every ε > 0 an instance with cost > c(R)·OPT + (K* − ε)·η, K* = (R − c(R))/(R − 2); K* = 1.844 for R = 3, 3.81 for R = 2.2, 1.12 for R = 10. On this family the bound with K* holds exactly. Conversely a multiple K = 2K* suffices: cost ≤ c(R)·OPT + 2K*·η for every instance and every R > 2 (so MRC_R is smooth, as asked in [648]), and cost ≤ c(R)·OPT + (2K* − 1)·η whenever η ≤ (R − 2)·OPT/2 (for R = 3: 3.69); the smallest multiple lies in [K*, 2K*] | Proof.paper; the algebra of the family (identity, exact ratio, violation of every K < K*) is also machine-checked in Lean; the cost on the family has a closed form, checked against exact rational simulation of the algorithm, which also agrees with the upper bound on random and structured instances | 3 | 2026-12-25 12:15:45 CET | [nonclairvoyant-smoothness](laif/nonclairvoyant-smoothness/) |
 | Online algorithms | Fractional online matching with edge arrivals on four nodes: the best competitive ratio of an algorithm that assigns each arriving edge a value it can never change, with every node load at most 1 | – | The value is exactly 2/3: no algorithm is better than 2/3 (two edge sequences suffice), and the rule that gives an arriving edge uv the value min(1 − load(u), 1 − load(v), 2/3) attains 2/3 on all 1957 sequences of distinct edges of the complete graph on four nodes. A small case: nothing is claimed for more nodes | Proof.Lean.full (model definitions are the only premises; the finite check is a kernel evaluation) | 1 | 2026-12-25 20:59:38 CET | [online-matching-four-nodes](laif/online-matching-four-nodes/) |
+| Online learning | Learning from labels that may be replays of the learner's own earlier hypotheses, with i.i.d. points (replay setting of [652]): expected number of mistakes on intersection-closed classes of VC dimension d, T ≥ d rounds, when nature picks the label after seeing the point | O(min{ThD, d log T}), analysed for true labels, and Ω(min{ExThD, log T}) for deterministic learners [652] | Θ(√(dT)) in the worst case over these classes: the closure algorithm makes at most min{ThD, e²√(dT) + 1} mistakes, and for every d some class forces Ω(√(dT)) on every learner, also randomized and improper ones. For every single class Ω(min{ThD, √T}). The bound d(1 + ln(T/d)) holds if the source of the label is chosen before the point. A factor √d stays open for single classes | Proof.paper; the counting lemma checked exactly on small classes, both rates by simulation | 3 | 2026-12-25 21:25:29 CET | [replay-stochastic](laif/replay-stochastic/) |
 
 ## Score
 
@@ -1121,6 +1122,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 649. A. Lindermayr, N. Megow. Permutation predictions for non-clairvoyant scheduling. SPAA 2022. arXiv:2202.10199.
 650. R. Paes Leme, V. Syrgkanis, É. Tardos. The curse of simultaneity. Innovations in Theoretical Computer Science (ITCS) 2012, 60–67.
 651. V. Bilò, M. Flammini, G. Monaco, L. Moscardelli. Some anomalies of farsighted strategic behavior. Theory of Computing Systems (2013), doi:10.1007/s00224-013-9529-1.
+652. D. Dmitriev, H. Eskelund Franck, C. Heinzler, A. Sanyal. Learning in an echo chamber: online learning with replay adversary. SODA 2026. arXiv:2509.25135 (2025).
 
 ## Copyright
 
