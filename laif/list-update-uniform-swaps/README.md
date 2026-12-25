@@ -1,6 +1,6 @@
 # List update with uniform swap cost: deterministic algorithms with ratios 3.24698 and 3.2297
 
-*24 December 2026*
+*24 December 2026, Lean proofs 25 December 2026*
 
 **Model.** All results on this page are for the uniform cost model of [1]: every swap of two neighbouring items costs 1, also for the requested item, the set of items is fixed (no insertions or deletions), and the algorithm is deterministic. They say nothing about the standard model, in which the requested item moves forward for free.
 
@@ -12,7 +12,7 @@ R = 2 + 2cos(2π/7) < 3.24698.
 
 **Theorem 2.** A rule with two markers and one bit per item has cost at most 3.2297 times the optimum, for every list length and every request sequence.
 
-Neither bound has an additive constant. The optimum starts from the same list as the algorithm. Both bounds also hold if a request at position l costs l: with T requests both costs grow by T, and cost + T ≤ R·(OPT + T). The proof of Theorem 1 fits on a page. Theorem 2 rests on 98 inequalities between fractions, which a script checks exactly.
+Neither bound has an additive constant. The optimum starts from the same list as the algorithm. Both bounds also hold if a request at position l costs l: with T requests both costs grow by T, and cost + T ≤ R·(OPT + T). The proof of Theorem 1 fits on a page. Theorem 2 rests on 98 inequalities between whole numbers. Both theorems are proved in Lean.
 
 | | ratio |
 |---|---|
@@ -120,7 +120,7 @@ Every item z has two markers m1(z), m2(z), at the start directly in front of z, 
 | 1 | to 1 | old m1 | 0 | 0.7753 |
 | 1 | to 2 | front | 0 | 0.1468 |
 
-The file `sim/two_markers.json` gives a potential Φ(s) ≥ 0 for each of 49 pair states s. The rule takes the action with the least number of swaps plus sum of the new potentials over all pairs. The weights are used only in the proof.
+The file `sim/two_markers.json` gives a potential Φ(s) ≥ 0, a multiple of 1/10000, for each of 49 pair states s. The rule takes the action with the least number of swaps plus sum of the new potentials over all pairs. The weights are used only in the proof.
 
 **Proof of Theorem 2.** The state of a pair consists of the order of the six objects of its two items, without the order among neighbouring objects of the same item, the preference of the pair and both bits. The item of the first object is called 0, the other 1.
 
@@ -137,16 +137,18 @@ The file `sim/two_markers.json` gives a potential Φ(s) ≥ 0 for each of 49 pai
 
 ## Lean
 
-The folder `lean/` proves Theorem 1 in Lean 4 with Mathlib, for every finite set of items, every starting list and every request sequence. No result is assumed, and the proofs use only the standard axioms (`axioms.txt`).
+The folder `lean/` proves Theorems 1 and 2 in Lean 4 with Mathlib, for every finite set of items, every starting list and every request sequence. No result is assumed, and the proofs use only the standard axioms (`axioms.txt`).
 
 - `ListUpdate/Model.lean`: lists as orders of the items, the cost of an online algorithm, which sees only the requests made so far, and the cost of an offline plan, which may use any lists.
-- `ListUpdate/Pair.lean`: the states of a pair of items, their potential, and the inequalities for the two actions "stay" and "move".
+- `ListUpdate/Pair.lean`: the preference of a pair, the bound of the pair optima by the cost of any offline plan (`lag_move`, `lag_serve`), and for the marker rule the states of a pair, their potential and the inequalities for the two actions "stay" and "move".
 - `ListUpdate/Main.lean`: the marker rule and the sum over all pairs. `listUpdate_main` is Theorem 1, `listUpdate_full` is the version in which a request at position l costs l, and `ratio_lt` is the bound 2 + 2cos(2π/7) < 3.24698.
-- `ListUpdate/Fidelity.lean`: two checks that the model has content. `swaps_isLeast` shows that the swap cost between two lists is the least number of swaps of neighbouring items that lead from one to the other. `two_le_ratio` shows that on any list with at least two items no online algorithm has a ratio below 2, so the bound is not met for trivial reasons.
+- `ListUpdate/TwoPair.lean`: the pair states of the rule with two markers as a table of 98 rows (49 states, each in both orders of the items) with their potentials. `next_ok` shows that a request never leaves the table, and `ineq_ok` is the list of the 98 inequalities, evaluated by the kernel of Lean.
+- `ListUpdate/TwoMain.lean`: the rule with two markers, `rule2`, and the sum over all pairs. `listUpdate_two` is Theorem 2, and `listUpdate_two_full` is the version in which a request at position l costs l.
+- `ListUpdate/Fidelity.lean`: two checks that the model has content. `swaps_isLeast` shows that the swap cost between two lists is the least number of swaps of neighbouring items that lead from one to the other. `two_le_ratio` shows that on any list with at least two items no online algorithm has a ratio below 2, so the bounds are not met for trivial reasons.
 
 ## Scope
 
-Theorem 1 is proved above. Theorem 2 is proved above together with the exact computation in `sim/two_markers.py`. Theorem 1 is formalized in Lean, Theorem 2 is not. The gap between 3 and 3.2297 is open.
+Theorems 1 and 2 are proved above and in Lean. The lower bound 3 is cited from [2] and is not part of the Lean files. The gap between 3 and 3.2297 is open.
 
 ## References
 
