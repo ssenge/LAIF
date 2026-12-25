@@ -1,0 +1,164 @@
+{
+ "strategy_counts": [
+  2,
+  3,
+  3,
+  5
+ ],
+ "resources": [
+  {
+   "strategy_masks": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "cost": "21012007/172300000"
+  },
+  {
+   "strategy_masks": [
+    0,
+    0,
+    0,
+    9
+   ],
+   "cost": "13093407/86150000"
+  },
+  {
+   "strategy_masks": [
+    0,
+    0,
+    0,
+    17
+   ],
+   "cost": "105481/172300000"
+  },
+  {
+   "strategy_masks": [
+    0,
+    0,
+    2,
+    4
+   ],
+   "cost": "9123311/21537500"
+  },
+  {
+   "strategy_masks": [
+    0,
+    0,
+    2,
+    5
+   ],
+   "cost": "23853/10768750"
+  },
+  {
+   "strategy_masks": [
+    0,
+    0,
+    6,
+    12
+   ],
+   "cost": "1390667/8615000"
+  },
+  {
+   "strategy_masks": [
+    0,
+    2,
+    4,
+    8
+   ],
+   "cost": "131689827/172300000"
+  },
+  {
+   "strategy_masks": [
+    0,
+    4,
+    0,
+    20
+   ],
+   "cost": "173863/43075000"
+  },
+  {
+   "strategy_masks": [
+    1,
+    0,
+    0,
+    16
+   ],
+   "cost": "14578269/86150000"
+  },
+  {
+   "strategy_masks": [
+    1,
+    0,
+    0,
+    17
+   ],
+   "cost": "10758183/86150000"
+  },
+  {
+   "strategy_masks": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "cost": "13079149/8615000"
+  },
+  {
+   "strategy_masks": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "cost": "1344921/86150000"
+  },
+  {
+   "strategy_masks": [
+    2,
+    4,
+    1,
+    3
+   ],
+   "cost": "25723/215375"
+  },
+  {
+   "strategy_masks": [
+    2,
+    4,
+    1,
+    6
+   ],
+   "cost": "45983/86150000"
+  },
+  {
+   "strategy_masks": [
+    2,
+    4,
+    1,
+    18
+   ],
+   "cost": "45304743/86150000"
+  },
+  {
+   "strategy_masks": [
+    2,
+    4,
+    3,
+    5
+   ],
+   "cost": "905229/43075000"
+  },
+  {
+   "strategy_masks": [
+    2,
+    4,
+    3,
+    6
+   ],
+   "cost": "2835189/8615000"
+  }
+ ],
+ "note": "resource r is contained in strategy j of player p iff bit j of strategy_masks[p] is set; cost is exact (a fraction)"
+}

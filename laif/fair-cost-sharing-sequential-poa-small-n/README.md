@@ -8,6 +8,7 @@ Posted 2026-12-25.
 |---|---|---|---|
 | Sequential price of anarchy of fair cost sharing games with n = 2 players, arbitrary strategy sets (model below) | [2] states n + 1 − H_n ≤ SPoA ≤ n for fair cost sharing games, which reads 3/2 ≤ SPoA ≤ 2 at n = 2; the relation of the game model there to the model below is not claimed | Exactly 3/2: a two-player game with ratio 3/2 and an upper bound of 3/2 for all strategy sets | Proof.paper |
 | Sequential price of anarchy of fair cost sharing games with n = 3 players, arbitrary strategy sets | [2] states n + 1 − H_n ≤ SPoA ≤ n, which reads 13/6 ≤ SPoA ≤ 3 at n = 3 (same remark) | At least 9/4: a three-player game with 6 resources and ratio 9/4; a tie-free variant has ratio 897/400 = 2.2425 | Empirical.exhaustive |
+| Sequential price of anarchy of fair cost sharing games with n = 4 players, arbitrary strategy sets | [2] states n + 1 − H_n ≤ SPoA ≤ n, which reads 35/12 ≈ 2.917 to 4 at n = 4 (same remark) | At least 546334159/172300000 ≈ 3.1708: a four-player game with 17 resource types and a unique subgame perfect equilibrium | Empirical.exhaustive |
 
 ## Model
 
@@ -45,13 +46,17 @@ OPT = 1, attained by P1 = {r5}, P2 = {r3, r5}, P3 = {r3, r5} (cost 3/4 + 1/4). T
 
 The ratio is also approached without ties: a variant of the game with 9 resources and margins of size 1/1000 (given in `sim/games.py`) has a unique subgame perfect equilibrium and ratio 897/400 = 2.2425 with OPT = 1.
 
+## Result 3: a four-player game with ratio above 3.17
+
+Order 1, 2, 3, 4, with 2, 3, 3 and 5 strategies. The game has 17 resource types and every comparison of the players is strict, so the subgame perfect equilibrium is unique and no tie rule enters. The data is in `sim/n4_game.json`: resource r belongs to strategy j of player p exactly when bit j of `strategy_masks[p]` is set, and `cost` is exact. Backward induction ends in the profile (0, 0, 2, 0) of cost 546334159/172300000 ≈ 3.1708, and OPT = 1. For comparison, n + 1 − H_n of [2] is 35/12 ≈ 2.917 at n = 4 (relation to the model here not claimed).
+
 ## Checks
 
-`sim/games.py` (Python 3, standard library only, exact rational arithmetic) builds the games above, enumerates all subgame perfect equilibria of the sequential game with all tie-breaks (`sim/brute_game.py`), and asserts the ratios 3/2, 3/2 − 1/1000, 9/4 (with OPT = 1 and 8 equilibrium outcomes) and 897/400 (with a unique equilibrium outcome).
+`sim/games.py` (Python 3, standard library only, exact rational arithmetic) builds the games above, enumerates all subgame perfect equilibria of the sequential game with all tie-breaks (`sim/brute_game.py`), and asserts the ratios 3/2, 3/2 − 1/1000, 9/4 (with OPT = 1 and 8 equilibrium outcomes) and 897/400 (with a unique equilibrium outcome). `sim/n4_game.py` runs plain backward induction on the four-player game and asserts that every choice is strict, that OPT = 1 and that the ratio is 546334159/172300000.
 
 ## Not formalized
 
-The statements above are not yet in Lean. The value for three players is not determined: only the lower bound 9/4 is shown, and the best upper bound we have for n = 3 is the trivial 3 from [2].
+The statements above are not yet in Lean. The values for three and four players are not determined: only the lower bounds 9/4 and 546334159/172300000 are shown, and the best upper bounds we have are the ones stated in [2] (3 and 4).
 
 ## References
 
