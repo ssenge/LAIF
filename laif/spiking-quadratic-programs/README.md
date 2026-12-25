@@ -2,17 +2,17 @@
 
 24 December 2026
 
-A network of leaky integrate-and-fire neurons can follow the gradient of a quadratic function, while each neuron guards one linear constraint: it spikes when the constraint is reached, and the spike pushes the state back. In [1] this network is derived for the objective (λ/2)‖y‖² + bᵀy with general linear constraints, and it is stated that its output approximates the solution up to an error that depends on the size of the spikes. For the same dynamics with projection steps of a fixed size, the documentation of a solver package states an error of the order of the step size as an informal theorem with a proof sketch [3]. We give a full proof with an explicit form of the bound. The output approaches the solution exponentially fast, up to an error of at most a constant times the spike size. The constant depends only on the constraint vectors. It is the same for all inputs, all offsets of the constraints and all leaks. Neurons may excite each other. For inputs that change with time, the network stays as close to its limit without spikes, a continuous flow inside the moving constraints. If the solution moves with bounded speed, the network follows it with a lag (Theorem 2).
+A network of leaky integrate-and-fire neurons can follow the gradient of a quadratic function, while each neuron guards one linear constraint: it spikes when the constraint is reached, and the spike pushes the state back. In [1] this network is derived for the objective (λ/2)‖y‖² + bᵀy with general linear constraints, and it is stated that its output approximates the solution up to an error that depends on the size of the spikes. For the same dynamics with projection steps of a fixed size, the documentation of a solver package states an error of the order of the step size as an informal theorem with a proof sketch [3]. We give a full proof with an explicit form of the bound. The output approaches the solution exponentially fast, up to an error of at most a constant times the spike size. The constant depends only on the constraint vectors. It is the same for all inputs, all offsets of the constraints and all leaks. Neurons may excite each other. For inputs that change with time, the network stays as close to its limit without spikes, a continuous flow inside the moving constraints. If the solution moves with bounded speed, the network follows it with a lag (Theorem 2). A bound of the same form, a term of the order of one spike plus a lag, is proved in [5] for leaky networks in discrete time that follow the output of a rate network. It needs weights that are a contraction, and at most one spike per neuron and time step. Theorem 2 is for the network of [1] in continuous time and has no condition on the size of the weights.
 
 The results need strictly feasible points and spikes that are small enough. Spikes act without delay, and the constant is not explicit.
 
 | | Previous best bound | Here |
 |---|---|---|
 | Distance of the output y(t) to the solution y*, spike size α | an error that depends on the spike size, not quantified [1]; order α stated as an informal theorem with a proof sketch, for steps of a fixed size [3] | at most e^(−λt)‖y(0) − y*‖ + 4Mα, where M depends only on the vectors G_i (Theorem 1) |
-| Distance of the output y(t) to the limit without spikes, inputs that change with time | none known to us | the same bound with the same M (Theorem 2) |
+| Distance of the output y(t) to the limit without spikes, inputs that change with time | none known to us for this network; for contractive weights in discrete time, the order of one spike plus a lag [5] | the same bound with the same M (Theorem 2) |
 | Weights between neurons | no excitation, as a sufficient condition for a spike to lead back to the feasible set, and assumed for the approximation of the solution [1] | any sign |
 
-To our knowledge the full proof is new, and so are the fact that one constant M serves all inputs, offsets and leaks, and the bound for inputs that change with time.
+To our knowledge the full proof is new, and so are the fact that one constant M serves all inputs, offsets and leaks, and the bound for this network with inputs that change with time.
 
 ## Problem and network
 
@@ -123,6 +123,8 @@ since G_iᵀd ≤ 0 if r_i > 0, and G_iᵀd ≥ 0 if r\*_i > 0. With d(0) = 0 th
 [3] snn_opt, a spiking neural network solver for constrained convex optimization. Documentation, docs/theory.md, Sections 2.3 to 2.5. https://github.com/ahkhan03/SNN_opt
 
 [4] J. J. Moreau. Evolution problem associated with a moving convex set in a Hilbert space. Journal of Differential Equations 26, 1977
+
+[5] H. Oh, Y. Lee. Spiking neural networks incrementally track firing-rate networks. arXiv:2611.27322, 2026, Theorem 2.2 and Corollary 2.4
 
 Related: the firing rates of such networks are predicted with quadratic programs in D. G. T. Barrett, S. Denève, C. K. Machens. Firing rate predictions in optimal balanced networks. NeurIPS 2013. For a network that computes with populations of neurons, a bound in the number of neurons is given in arXiv:2612.06517. Gradient flow with projection spikes is used for portfolio problems in A. H. Khan, M. A. Mirza, S. Li. Portfolio optimization: a neurodynamic approach based on spiking neural networks. Biomimetics 10(12), 808, 2025.
 
