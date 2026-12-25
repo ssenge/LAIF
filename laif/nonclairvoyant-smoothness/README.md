@@ -157,8 +157,9 @@ this is not shown here.
 - `sim/lower_bound_family.py`: values of (cost − c·OPT)/η from the closed form for n up to 10⁶ approach K* from below.
 - `sim/family_identity_check.py`: the identity above on random (R, n, L).
 - `sim/upper_bound_check.py`: exact costs on random and structured instances (R = 2.2, 3, 6) satisfy cost ≤ c(R)·OPT + 2K*·η; the largest observed (cost − c(R)·OPT)/η is below K*.
+- `lean/`: Lean 4 and Mathlib (pinned in `lean/lakefile.toml`), with `lean/axioms.txt` from a clean build. It checks the algebra of the family of Theorem 1: the identity, the exact ratio at L₀, the violation of every multiple K < K* for some n, and that the bound with K* holds on the family for L ≥ L₀. See `lean/README.md`.
 
-Not formalized in Lean. The consistency constant c(R) and the statements quoted from [1] in Theorem 2 are used as stated there.
+Not formalized in Lean: the closed form of the run of Algorithm 1 on the family (stated as the model of the Lean file and checked by exact simulation), the consistency constant c(R) and the statements quoted from [1], and Theorem 2 (the upper bound), which is proved on paper only.
 
 ## References
 

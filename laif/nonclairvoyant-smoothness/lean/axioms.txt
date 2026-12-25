@@ -1,0 +1,6 @@
+'MrcSmoothness.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MrcSmoothness.ratio_at_L0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MrcSmoothness.exists_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MrcSmoothness.exists_violation_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MrcSmoothness.holds_at_Kstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MrcSmoothness.family_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
