@@ -1,0 +1,5 @@
+'ListUpdate.listUpdate_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListUpdate.listUpdate_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListUpdate.ratio_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListUpdate.swaps_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListUpdate.two_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

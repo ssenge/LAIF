@@ -135,9 +135,18 @@ The file `sim/two_markers.json` gives a potential Φ(s) ≥ 0 for each of 49 pai
 - `sim/marker_rule.py` builds the pair table of Theorem 1 from the moves, checks every inequality in exact arithmetic in the field of u, and plays the rule on lists of up to 20 items.
 - `sim/two_markers.py` finds the 49 pair states of Theorem 2, checks the 98 inequalities with exact fractions, and plays the rule on lists of up to 12 items. `sim/two_markers.json` holds the potential.
 
+## Lean
+
+The folder `lean/` proves Theorem 1 in Lean 4 with Mathlib, for every finite set of items, every starting list and every request sequence. No result is assumed, and the proofs use only the standard axioms (`axioms.txt`).
+
+- `ListUpdate/Model.lean`: lists as orders of the items, the cost of an online algorithm, which sees only the requests made so far, and the cost of an offline plan, which may use any lists.
+- `ListUpdate/Pair.lean`: the states of a pair of items, their potential, and the inequalities for the two actions "stay" and "move".
+- `ListUpdate/Main.lean`: the marker rule and the sum over all pairs. `listUpdate_main` is Theorem 1, `listUpdate_full` is the version in which a request at position l costs l, and `ratio_lt` is the bound 2 + 2cos(2π/7) < 3.24698.
+- `ListUpdate/Fidelity.lean`: two checks that the model has content. `swaps_isLeast` shows that the swap cost between two lists is the least number of swaps of neighbouring items that lead from one to the other. `two_le_ratio` shows that on any list with at least two items no online algorithm has a ratio below 2, so the bound is not met for trivial reasons.
+
 ## Scope
 
-Theorem 1 is proved above. Theorem 2 is proved above together with the exact computation in `sim/two_markers.py`. Neither is formalized in Lean. The gap between 3 and 3.2297 is open.
+Theorem 1 is proved above. Theorem 2 is proved above together with the exact computation in `sim/two_markers.py`. Theorem 1 is formalized in Lean, Theorem 2 is not. The gap between 3 and 3.2297 is open.
 
 ## References
 
