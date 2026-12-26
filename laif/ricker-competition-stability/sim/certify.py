@@ -1,4 +1,4 @@
-# Hypothesis of Theorem 3 checked by cellwise monotone bounds (no sampling of suprema). Every bound is loosened by S=1e-9,
+# Hypothesis of Theorem 5 checked by cellwise monotone bounds (no sampling of suprema). Every bound is loosened by S=1e-9,
 # far above double rounding here (|terms|<~1e4); this is float with slack, not a formal interval library.
 import numpy as np, time
 from criterion import thesis

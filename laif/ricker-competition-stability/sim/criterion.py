@@ -1,4 +1,4 @@
-# Theorem 3: iterate a priori bounds x<=M, y>=m on the interior attractor, then test S in D. Grid evaluation (not interval arithmetic).
+# Theorem 5: iterate a priori bounds x<=M, y>=m on the interior attractor, then test S in D. Grid evaluation (not interval arithmetic).
 import numpy as np, sys, time
 def crit(r,s,a,b,itmax=60,full=False):
     c=a*b; p=(r-a*s)/(1-c); q=(s-b*r)/(1-c); Y=np.exp(s-1) if s>1 else s
