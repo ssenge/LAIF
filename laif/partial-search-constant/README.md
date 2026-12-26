@@ -141,6 +141,8 @@ Every main theorem has a non-vacuity lemma in its module; for Theorem 5, an exac
 - `sim/psym.py`, `sim/scan.py`: the symmetry-reduced semidefinite program of exact partial search and its savings constant.
 - `sim/multitarget.py selftest`: for Corollary 6, the exact agreement of every word of up to 7 global and local steps with the one-target instance, the replication map, and the optimal success of the unreduced semidefinite program against the one-target problem on small instances.
 
+Related work: [6] determines the zero-error constant V_K for every fixed K ≥ 2 and treats further cost measures.
+
 ## References
 
 1. L. K. Grover, J. Radhakrishnan. Is partial quantum search of a database any easier? arXiv:quant-ph/0407122 (2004).
@@ -148,6 +150,7 @@ Every main theorem has a non-vacuity lemma in its module; for Theorem 5, an exac
 3. K. Zhang, K.-Y. Chen, X.-H. Wang, V. Korepin. Asymptotic optimality of Grover-Radhakrishnan-Korepin algorithm. arXiv:2604.15886 (2026).
 4. B.-S. Choi, V. Korepin. Quantum partial search of a database with several target items. arXiv:quant-ph/0608106 (2006).
 5. K. Zhang, V. Korepin. Quantum partial search for uneven distribution of multiple target items. arXiv:1709.08230 (2017).
+6. M. Moenius, Optimal query complexity of partial search with a fixed number of blocks, Zenodo, doi:10.5281/zenodo.25436454 (2026).
 
 ## Use of AI
 

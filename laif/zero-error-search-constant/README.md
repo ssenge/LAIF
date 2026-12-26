@@ -157,11 +157,15 @@ For tuples drawn uniformly, f = 1 with probability p = (1 − (1 − 2k/N)^m)/2,
 - `lean/`: the Lean library `ZeroErrorSearch` (`Basic.lean`: the scalar inequalities, the halting condition and Lemma 3; `Potential.lean`: the potential, Lemma 4 and the telescoping bound), `Axioms.lean` and its output `axioms.txt`.
 - `sim/check_lb.py`: asserts for Lemma 3 (random families of vectors and the one-round program), for the halting condition of Lemma 4 (N from 2 to 10⁶), for Theorem 1 against the optimum, and for the potential along the optimal trajectories.
 
+Related work: the constant π/8 + 1/4 for zero-error Find-Any also appears in [4] (a model with classical control) and [5] (parallel Find-Any).
+
 ## References
 
 1. S. Shirobokov et al., Discovering formally verified quantum programs with AI, arXiv:2611.09822 (2026).
 2. W. Fang, C. Heunen, Weakly measured loops for quantum amplitude amplification: oracle savings and adaptive search with unknown target probability, arXiv:2609.39621 (2026).
 3. C. Zalka, Grover's quantum searching algorithm is optimal, Phys. Rev. A 60, 2746 (1999), arXiv:quant-ph/9711070.
+4. M. Moenius, The expected number of oracle calls for zero-error quantum search with classical control, Zenodo, doi:10.5281/zenodo.24730752 (2026).
+5. R. Kadlec, Formally verified asymptotic optimality of parallel Find-Any search and machine-checked quantum algorithm benchmarks, Zenodo, doi:10.5281/zenodo.24545552 (2026).
 
 ## Use of AI
 

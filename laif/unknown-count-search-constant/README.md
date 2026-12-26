@@ -128,10 +128,14 @@ Taken as standard: correct rounding of the IEEE 754 operations, together with ou
 
 Requirements: Python 3 with numpy, cvxpy (Clarabel and SCS) and mpmath.
 
+Related work: [3] treats zero-error amplitude amplification with unknown success probability when the state preparation is a black box, and [4] symmetric promise problems including zero-error promise counting.
+
 ## References
 
 1. W. Fang, C. Heunen, Weakly measured loops for quantum amplitude amplification: oracle savings and adaptive search with unknown target probability, arXiv:2609.39621 (2026).
 2. M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight bounds on quantum searching, Fortschritte der Physik 46, 493 (1998), arXiv:quant-ph/9605034.
+3. M. Moenius, Zero-error amplitude amplification with a black-box state preparation: leading constants in calls to A and A†, Zenodo, doi:10.5281/zenodo.25445452 (2026).
+4. M. Moenius, Symmetric promise problems in parallel quantum query complexity: an exact finite program, scaling limits, and zero-error promise counting, Zenodo, doi:10.5281/zenodo.25436460 (2026).
 
 ## Use of AI
 
