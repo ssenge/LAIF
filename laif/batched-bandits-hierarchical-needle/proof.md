@@ -114,3 +114,40 @@ Take θ = 1/2, so that δ_l = l − 3/2 + (3/2)·2^(−l), σ = L − 3/2 + (3/2
 **Corollary 2.** There is an absolute constant α₀ such that for every real α ≥ α₀ there are L ≤ log₂ ln α and a batch structure of hardness in [α/2, α] with N ≤ α^L and T ≤ 2α^(2L), such that every randomized algorithm has regret at least c α² Σ L^(−3) ≥ c α² Σ (log₂ ln α)^(−3) on some instance of the family (c > 0 absolute). *Proof.* Let L ≥ 4 be maximal with 3^(2^(L+1)) (1 + 2η_L) ≤ α, put q = 2^(L+1) and m = (α/(1 + 2η_L))^(1/q) ≥ 3. By maximality, α < 9^q (1 + 2η_(L+1)) ≤ 9^q (1 + 2η_L), so m < 9 and m^(−3) > 1/729. The hardness h satisfies h ≤ m^q (1 + 2η_L) = α and h ≥ m^q − 1 ≥ α/2. Since q(L + 1/2) − qσ = 2q − 3, Theorem 2 for the real base m gives, for every randomized algorithm and some instance of the family,
  regret ≥ c₁′ L^(−3) (m^q)² m^(−3) Σ ≥ c α² Σ L^(−3),
 and ln α ≥ q ln 3 gives L ≤ log₂ ln α. The structure has N ≤ α^L, T ≤ 2α^(2L), and the upper bound of [645] on it is O(α² log(NT) Σ) with log(NT) ≤ 3L ln α + 1. So on the family the worst-case regret is α² Σ up to a factor of order (ln α)(log₂ ln α)^(O(1)). In particular no upper bound of the form α^(2−c) Σ · polylog(N, T) with c > 0 can hold for every batch structure. As before this is a statement about the family and not about the minimax regret over all instances; the constant α₀ is very large.
+
+## 10. A bottom level of M near-tied arms: a factor √(ln M)
+
+Setting of Section 9 (θ = 1/2, q = 2^(L+1), α = m^q, σ = L − 3/2 + (3/2)2^(−L), D := m^(−qσ)) with the following changes. Put ε = (ln(1000 L²))^(−1/2), so that Λ₀ = (8/3)ε² + 16(ε² + ε√(ln(1000 L²)/2)) ≤ 13.3 and Λ := e^27 ≥ e^(2Λ₀) is an absolute constant; put Γ = 4000 Λ L², ρ′ = 1/(500 L²), G = 800 Λ and c = 0.08/√G. Let M ≥ 10⁴ be an integer.
+
+*Batches and arms.* n_l = M m^(qν_l) (0 ≤ l ≤ L − 1), and the last set K_L has n_L = M arms (instead of two); batch lengths b_j = M m^(qβ_j) (1 ≤ j ≤ L + 2); prelude c_i = α^i for every i ≥ 1 with α^i ≤ b_1. A uniformly random arm u of K_L has mean 1/2 + δ′, the other M − 1 arms of K_L have mean 1/2, where δ′ = c √(ln M) D. Levels 1 ≤ l ≤ L − 1 and κ_l = ε m^(−qδ_l)/√Γ are as before. Assume δ′ ≤ κ_(L−1), that is
+
+ ln M ≤ c′ α² m^(−6) / (L² ln L), c′ = 31.25 ln L/ln(1000 L²) ≥ 4.4,
+
+(note κ_(L−1)/D = (ε/√Γ) α m^(−3) because δ_L − δ_(L−1) = 1 − (3/2)2^(−L)). Then every κ_l ≤ 1/8.
+
+**Theorem 3.** There are absolute constants c₃, c′ > 0 such that for every integer L ≥ 4, every integer m ≥ 3, α = m^(2^(L+1)) and every integer M ≥ 10⁴ with ln M ≤ c′ α² m^(−6)/(L² ln L) there is a batch structure of hardness exactly α, with N ≤ M α^L arms and T ≤ 2 M α^(2L), such that every randomized algorithm has, on some instance of the family,
+
+ expected regret ≥ c₃ m^(−3) L^(−2) (ln L)^(−1/2) α² √(ln M) Σ.
+
+For every real α ≥ α₀ the same holds with hardness in [⌊α⌋, α], a real m ∈ [3, 9) and L ≤ log₂ ln α (batch lengths and arm counts rounded down as in Section 9, and the prelude c_i = ⌊α⌋^i).
+
+*Proof.*
+
+*Numbers.* The ratios b_j/n_(j−2) = m^(2qδ_(j−1)) do not depend on M, so Γ, S_j and the identities S_j κ_J² = ε² are unchanged. The ratios of consecutive batches are α, c₁/t₀ = α, b₁/c_k < α, so the hardness is exactly α; P₀ ≤ 3b₁ and b₁/N = m^(−q/2) = x as before. Σ ≤ 2n₀ + Σ_l n_l/κ_l + M/δ′ ≤ C₀ M D^(−1) with C₀ = 2 + (L − 1)√Γ/ε + 1/(c√(ln M)) = O(L² √(ln L)); and δ′ b_(L+2) = c √(ln M) M m^(q(L+1/2)), whose ratio to M D^(−1) is c √(ln M) α² m^(−3). (The factor M of Σ and of the last batch cancel; what remains is the gain √(ln M) in the gap.)
+
+*Ladder lemmas.* Sections 4 to 7 use the last set only through (i) |mean − 1/2| ≤ κ_J, true because δ′ ≤ κ_(L−1), and (ii) its size |A| in the swap bound (S). Apply them to the two role sets A = {u} and A = K_L ∖ {u}. The result: P(some D_r fails) ≤ π, and on D := D_(L+2) the probability that u is bad at some stage is at most ε_(L+1), and E[number of bad arms in K_L ∖ {u}] ≤ ε_(L+1)(M − 1), with (2L + 1)ε_(L+1) ≤ 0.03. Level L − 1 keeps at least 3/4 of its arms since n_(L−1) ≥ 8M.
+
+*Few pulls per final arm.* By (S) with A = {u}, E[pulls of u in batch j; u good_j, X_j ≥ n_(j−2)/4] ≤ 4Λ b_j/n_(j−2); summed over 2 ≤ j ≤ L + 1 this is at most 8Λ D^(−2); likewise at most 8Λ(M − 1)D^(−2) in total for K_L ∖ {u}. Put T₀ = G D^(−2). By Markov's inequality u (while good) receives more than T₀ pulls with probability at most 0.01, and in expectation at most 0.01(M − 1) good arms of K_L ∖ {u} do.
+
+*Fine arms.* For an arm with s pulls and k successes before the last batch let λ = k ln(1 + 2δ′) + (s − k) ln(1 − 2δ′) (the log-likelihood ratio of "best" against "other"). Call the arm fine if s ≤ T₀ and |λ| ≤ (1/4) ln M; this depends on the history only. With g = c√G = 0.08 we have δ′² T₀ = g² ln M, and by Hoeffding's maximal inequality, with probability at least 0.99, for either role and all s ≤ T₀, |k − s/2| ≤ sδ′ + √(T₀ ln 200 / 2), so |λ| ≤ 6.4 g² ln M + 6.9 g √(ln M) ≤ (1/4) ln M for M ≥ 10⁴ (δ′ ≤ 1/8). Let Y be the number of fine arms of K_L ∖ {u}. Then P(u not fine, D) ≤ ε_(L+1) + 0.02, E[number of arms of K_L ∖ {u} that are not fine; D] ≤ (ε_(L+1) + 0.02)(M − 1), and P(Y < M/4, D) ≤ 2.1(ε_(L+1) + 0.02).
+
+*Swap inside K_L.* Fix a history h and an arm i. For an instance I with u(I) = i fine and a fine arm w of K_L ∖ {i}, let I′ exchange the roles of i and w. The prior is the same, I is determined by (I′, i) since w = u(I′), and P_I(h)/P_(I′)(h) = e^(λ_i − λ_w) ≤ M^(1/2). Summing over the at least M/4 choices of w,
+
+ (M/4) P(u = i, i fine, Y ≥ M/4, h) ≤ M^(1/2) P(h), so P(u = i, i fine, Y ≥ M/4 | h) ≤ 4 M^(−1/2) ≤ 0.04
+
+for every history h.
+
+*End.* Given the history h and the internal randomness, at most one arm i*(h) receives more than half of the last batch, and P(u = i*) ≤ 0.04 + π + (ε_(L+1) + 0.02) + 2.1(ε_(L+1) + 0.02) ≤ 0.16. Otherwise at least b_(L+2)/2 pulls go to arms with gap at least δ′, so E[regret] ≥ 0.4 δ′ b_(L+2). Dividing by Σ ≤ C₀ M D^(−1) gives the claim for integer m; some instance of the support has regret at least this multiple of its own Σ. For real α one replaces the prelude by ⌊α⌋^i and the other batch lengths and arm counts by their integer parts, which changes the ratios b_j/n_(j−2) by factors 1 + O(10⁻¹⁰). ∎
+
+**Corollary 3.** Take ln M = c′ α² m^(−6)/(L² ln L) (an integer M ≥ 10⁴). Then log(NT) = O(α²) and every randomized algorithm has regret at least c α³ Σ/(L³ ln L) on some instance, for L ≥ 4, α = m^(2^(L+1)); in particular no bound of the form O(α² Σ + Σ log(NT)) holds uniformly over N, T and batch structures. More generally, for L ln α ≤ ln M ≤ c′ α² m^(−6)/(L² ln L) one has ln M = Θ(log(NT)) on the structure of Theorem 3, so the regret is at least α² √(log(NT)) Σ divided by a power of log log α, against the upper bound O(α² log(NT) Σ) of [645]. The statement concerns structures with N ≥ M α^(L−3/2) arms; it says nothing for a fixed number of arms.
+
