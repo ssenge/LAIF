@@ -1120,6 +1120,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 660. C. Hutton, A. Melrod, H. Shao. PAC learning with query feedback. arXiv:2610.24332, 2026.
 661. M. Qiao, G. Valiant. Exponential weights algorithms for selective learning. COLT 2021. arXiv:2106.15662.
 662. N. Brukhim, N. Cesa-Bianchi, C. Ciliberto. Lookahead identification in adversarial bandits: accuracy and memory bounds. arXiv:2603.00803, 2026.
+663. F. Mansouri, S. Zilles, S. Ben-David. Active learning from positive and unlabeled examples. arXiv:2602.02081, 2026.
 
 ## Copyright
 
