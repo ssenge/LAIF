@@ -50,4 +50,26 @@ and also E[R_A] ≥ λC p. The larger of the two lower bounds is smallest for p 
 
 (b) The bound has the factor K that Theorem 2 of [653] (order min{1/Δ², K^(1/3) T^(2/3)}) does not have, and it holds for every player; it is larger than the bound of [653] when K exceeds about (log₂ T)³. For Δ below about (λK/T)^(1/3) the minimum is εT, and the version of [653] for players with a worst-case guarantee remains the relevant one.
 
-(c) The bound is for a family of sequences with equal gaps; unequal gaps are not treated here.
+(c) Section 6 treats one family of unequal gaps (one near-optimal arm).
+
+## 6. One near-optimal arm and K − 2 arms with a larger gap
+
+**Theorem 2.** Let K ≥ 4, T ≥ max{K, 6}, L = log₂ T, 0 < a ≤ b ≤ 1/6, λ ≥ 0 and C := ⌊(K − 1)/(2916 b² L³)⌋ ≥ 1. For every randomized player there is a deterministic loss sequence with a unique best arm, one suboptimal arm with gap a and K − 2 suboptimal arms with gap b in every round, on which
+
+ E[loss regret + λ · (number of switches)] ≥ (1/4) min{aT, λC} − (2λ + b).
+
+*Proof.* Use the walk W of Section 2 with the unclipped losses L′_t(x) = 1/2 + W_t + d_x, where d_K = a, and for the hidden best arm χ uniform on [K − 1]: d_χ = 0 and d_j = b for j ∈ [K − 1] ∖ {χ}. Q_0 is the law of the observations when d_j = b for all j < K (arm K has d_K = a), and Q_i = P(· | χ = i); then Q_i is Q_0 with arm i shifted by −b. Let A be a deterministic player acting on the clipped losses, and A′ the player acting on the unclipped losses that applies A to their clipped values; a switch count M′ counts the first pull. Let B be the event of (F5); on B clipping does nothing, the gaps are exactly (a, b^(K−2)), and the cost of A is the cost of A′.
+
+(i) The known offsets d_x are removed by a bijection of the observations given the actions (Y_t ↦ Y_t − d_(X_t)), so A′ is equivalent to a deterministic player facing 1/2 + W_t − b 1{X_t = χ}, and (F2) applies with ε = b: d_TV^F(Q_0, Q_i) ≤ (b/(2σ)) √(w E_{Q_0}[M_i]).
+
+(ii) Capping. Let τ be the round in which the switch count M′ of A′ reaches C (if it never does, put Ã = A′). Let Ã play like A′ in the rounds before τ and the arm K in the rounds from τ on. Then M̃′ ≤ C − 1 + 1 = C, Ã is deterministic and its actions are a function of its observations.
+
+(iii) By (F1), Σ_i M_i ≤ 2 M̃′ and concavity, (1/(K−1)) Σ_(i<K) d_TV^F(Q_0, Q_i) ≤ (b/(2σ)) √(4 L C/(K − 1)) = 9 b L^(3/2) √(C/(K − 1)) ≤ 1/6, because C ≤ (K − 1)/(2916 b² L³).
+
+(iv) The loss regret of Ã under Q_i is at least a (T − N_i), where N_i is the number of rounds in which Ã plays arm i (every arm other than i has gap at least a). Under Q_0 the numbers N_i, i < K, sum to at most T, so the average over i of E_{Q_i}[N_i] is at most T/(K − 1) + T/6 ≤ T/2 (K ≥ 4), and the average (over χ) of the expected cost of Ã in the unclipped game is at least aT/2.
+
+(v) Let G = {M′_(A′) ≥ C}, p = P(G), X the expected cost of A′ in the unclipped game. On G^c the two players coincide. On G, the cost of A′ is at least λC plus its loss regret before τ, while the cost of Ã is at most λC plus its loss regret before τ plus aT (from τ on it pays a per round and at most C switches in total); so on G the cost of Ã is at most the cost of A′ plus aT. Hence aT/2 ≤ E[cost of Ã] ≤ X + aT p, that is X ≥ aT/2 − aT p, and X ≥ λC p. The larger of the two bounds is smallest for p = (aT/2)/(aT + λC), where both equal (aT/2) λC/(aT + λC) ≥ (1/4) min{aT, λC}.
+
+(vi) Back to the clipped game. The unclipped regret is at most (b + λ)T always and the two costs agree on B, so E[cost of A on B] ≥ X − (b + λ) P(B^c) T ≥ X − (b + λ) by (F5); conditioning on B (it depends on W only, so χ stays uniform and independent), removing the first pull from the switch count (−λ) and passing to a realization of (W, χ) in B as in Step 5 give the claim. ∎
+
+*Remarks.* (a) For a = b this is the bound of Section 3 with K − 1 in place of K (and the constant 1/4 in place of 1/12). (b) The loss sequence has a safe near-optimal arm K: failing to find the best arm costs only aT, which is why the minimum contains aT and not bT. (c) For comparison with the upper bound of [653] at this profile, the switching term of [653] is of order λ K log T/(a b). A player that is not required to be best-of-both-worlds can keep its pseudo-regret plus switching cost at order log(KT) (1/a + K/b + λ (1/a² + K/b²)) on oblivious stochastically constrained sequences (random-order block elimination; sketch only, not proved here), and Theorem 2 shows that the term λK/b² cannot be removed for any player. The statement for players with the adversarial guarantee of [653] (Open Question 1 there) is not decided here.
