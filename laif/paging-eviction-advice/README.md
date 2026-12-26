@@ -1,4 +1,4 @@
-# Paging with eviction advice, two slots: strict consistency forces robustness 2
+# Paging with eviction advice: strict consistency forces robustness 2
 
 Posted 2026-12-26.
 
@@ -7,9 +7,10 @@ Posted 2026-12-26.
 | Question | Value | Status |
 |---|---|---|
 | Robustness of a randomized paging algorithm with one eviction-advice bit per request (cache size 2, three pages) that is strictly consistent: its expected cost is at most OPT on every sequence whose advice is correct | at least 2, for every sequence length T ≥ 2 | Proof.paper; the LP below gives exactly 2 for T = 2, ..., 6 |
-| The same with additive consistency slack β: expected cost at most OPT + β on every sequence with correct advice | exact LP values below, lower bounds on the robustness for the stated length T | Empirical.computed |
+| The same for every cache size k ≥ 2 (k + 1 pages) | at least 2, for every sequence length T ≥ k | Proof.paper |
+| The same with additive consistency slack β, cache size 2: expected cost at most OPT + β on every sequence with correct advice | exact LP values below, lower bounds on the robustness for the stated length T | Empirical.computed |
 
-Small case: cache size 2 and three pages. Nothing is claimed for larger caches.
+The table of exact values is for cache size 2 and three pages; the bound 2 is proved for every cache size.
 
 ## Model
 
@@ -32,6 +33,23 @@ Let the first request be page 2 with advice 0. Both pages 0 and 1 may be request
 - Sequence (2, then 0), with the same first request and advice. Here the advice 0 is wrong. OPT = 1: evict 1 at
   time 1, then page 0 is a hit. The algorithm evicted 0 with probability 1 at time 1 (it cannot tell the two
   sequences apart yet), so it faults again at time 2: cost 2 against OPT = 1.
+
+Hence the robustness is at least 2. ∎
+
+## Theorem for every cache size k ≥ 2
+
+The model is the same with k + 1 pages 0, ..., k, a cache of k pages starting as {0, ..., k − 1}, and the advice a_t one of the
+k pages different from q_t (the page predicted to be requested last; the same ties rule). A strictly consistent algorithm
+has robustness at least 2 on sequences of length k.
+
+Let the first request be page k with advice a, where a is a page of {0, ..., k − 1}, and let b_1, ..., b_{k−1} be the other
+pages of {0, ..., k − 1}.
+
+- Sequence (k, b_1, ..., b_{k−1}), advice a at time 1 and a correct advice at every later time. The advice a is correct
+  (a is never requested again). OPT = 1: evict a at time 1, and all later requests are hits. Strict consistency bounds the
+  expected cost by 1. If the algorithm evicts a page b_j at time 1, it faults at time j + 1, so the expected cost is
+  1 + Pr[evicts a page other than a] and the algorithm evicts a at time 1 with probability 1. At time 1 it has seen only (k, advice a).
+- Sequence (k, a). OPT = 1 (evict any other page). The algorithm has evicted a, so it faults at time 2: cost 2.
 
 Hence the robustness is at least 2. ∎
 
