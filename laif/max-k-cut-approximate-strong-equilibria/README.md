@@ -7,9 +7,9 @@ Posted 2026-12-26.
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
 | Upper bound on the threshold ε*(k) for ε-approximate strong equilibria in weighted Max-k-Cut games (every instance has an ε-approximate strong equilibrium for ε = ε*(k)) | ε*(k) ≤ 1/(k − 1), which reads 1/2 for k = 3 (a result of [1] as stated in [2]); as of v1 of [2] this is the best known upper bound and whether it can be improved is left open | Every maximum cut is a 1/(2k)-approximate strong equilibrium, for every k ≥ 2. Hence ε*(k) ≤ 1/(2k) and ε*(3) ≤ 1/6. The constant 1/6 is attained by a maximum cut of a 9-vertex instance | Proof.paper |
-| Lower bound on ε*(3) | ε*(3) ≥ 1511/21770 ≈ 0.0694, from a 6-vertex instance in v1 of [2] | ε*(3) ≥ 10676343/143770468 ≈ 0.07426, from a 7-vertex instance; exact check of all colourings and deviations | Empirical.exhaustive |
+| Lower bound on ε*(3) | ε*(3) ≥ 1511/21770 ≈ 0.0694, from a 6-vertex instance in v1 of [2] | ε*(3) ≥ 31943/428795 ≈ 0.07449, from an 8-vertex instance; exact check of all colourings and deviations | Empirical.exhaustive |
 
-The exact value of ε*(3) lies in [0.07426, 1/6]; it is not determined here.
+The exact value of ε*(3) lies in [0.07449, 1/6]; it is not determined here.
 
 ## Model
 
@@ -85,23 +85,24 @@ Since a maximum cut exists in every game, ε*(k) ≤ 1/(2k) for all k ≥ 2, whi
 
 **Sharpness for maximum cuts at k = 3.** The 9-vertex instance `sim/tight_maxcut9.json` has one vertex for each type ij in {0,1,2}^2. Over all 3^9 colourings the maximum cut weight is 30. The colouring s (first index of the type) has cut weight 30, and when the six vertices with i ≠ j switch to their second index, each of them raises its payoff from 6 to 7. So this maximum cut is not an ε-approximate strong equilibrium for any ε < 1/6, and the constant 1/(2k) cannot be improved for arbitrary maximum cuts at k = 3. Other colourings of this graph may still be stable, so this says nothing about ε*(3) itself.
 
-## Result 2: a 7-vertex instance with no ε-approximate strong equilibrium for ε < 0.07426
+## Result 2: an 8-vertex instance with no ε-approximate strong equilibrium for ε < 0.07449
 
 For an instance, let g be the minimum over colourings s of the maximum over colourings s' (not a renaming of s) of min over movers v of u_v(s')/u_v(s). If g > 1, every colouring has a deviation in which every mover gains the factor g, so there is no ε-approximate strong equilibrium for ε < g − 1, and ε*(3) ≥ g − 1.
 
-The Max-3-Cut game on the weighted graph with vertices 0, ..., 6 and weight matrix
+The Max-3-Cut game on the weighted graph with vertices 0, ..., 7 and weight matrix
 
 ```
-0          644590126  1000000000 110155796  567073047  672796963  90420057
-644590126  0          778816567  0          457077574  446686851  259174300
-1000000000 778816567  0          154446811  567073047  672796963  457077574
-110155796  0          154446811  0          0          133094125  44291015
-567073047  457077574  567073047  0          0          0          457077574
-672796963  446686851  672796963  133094125  0          0          0
-90420057   259174300  457077574  44291015   457077574  0          0
+0       646002  1000000 110406  514760  7422    91402   672939
+646002  0       781118  0       414635  46103   260866  446129
+1000000 781118  0       154989  514760  53525   460738  672939
+110406  0       154989  0       0       0       44584   133498
+514760  414635  514760  0       0       0       414635  0
+7422    46103   53525   0       0       0       46103   0
+91402   260866  460738  44584   414635  46103   0       0
+672939  446129  672939  133498  0       0       0       0
 ```
 
-has g − 1 = 10676343/143770468 ≈ 0.0742596. A coarser integer instance with largest weight 90 (`sim/inst7_D90.json`) gives g − 1 = 1/14 ≈ 0.0714. Both values come from exact integer arithmetic over all 365 colourings up to renaming and all 3^7 deviations of each.
+(`sim/inst8_best.json`) has g − 1 = 31943/428795 ≈ 0.0744948, computed in exact integer arithmetic over all 1094 colourings up to renaming and all 3^8 deviations of each. The 7-vertex instance `sim/inst7_best.json` gives g − 1 = 10676343/143770468 ≈ 0.0742596, and a coarser integer instance with largest weight 90 (`sim/inst7_D90.json`) gives g − 1 = 1/14 ≈ 0.0714.
 
 ## Checks
 
