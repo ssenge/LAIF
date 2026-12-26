@@ -1,6 +1,6 @@
 # Connected dominating sets of planar networks in a constant number of rounds
 
-Posted 11 Dec 2026. Status: Theorems 1 and 2 and Corollaries 3 and 4 in Lean, with the number of rounds as r₀ + 3L + 2 for the r₀ rounds of the algorithm of [1] used, assuming Euler's edge bound for planar graphs and the dominating set algorithms of [1]. Theorem 5 in Lean, with the number of rounds as r₀ + r₂ + 9Ld(3L + 2) for the r₀ and r₂ rounds of the algorithms of [1] and [2] used, assuming in addition the order of [2]. See [lean](lean/); the proofs are below, with numerical checks of the connection step in [sim](sim/).
+Posted 11 Dec 2026. Status: Theorems 1 and 2 and Corollaries 3 and 4 in Lean, with the number of rounds as r₀ + 3L + 2 for the r₀ rounds of the algorithm of [1] used, assuming Euler's edge bound for planar graphs and the dominating set algorithms of [1]. Theorem 5: Proof.paper, with its algorithm, ratios and message sizes in Lean and the number of rounds there as r₀ + r₂ + 9Ld(3L + 2) for the r₀ and r₂ rounds of the algorithms of [1] and [2] used, assuming in addition the order of [2]; the splitting of the messages of [2] is proved in the text. See [lean](lean/); the proofs are below, with numerical checks of the connection step in [sim](sim/).
 
 ## Result
 
