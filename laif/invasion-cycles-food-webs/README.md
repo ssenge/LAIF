@@ -253,7 +253,7 @@ Let P_a, P_c be the total abundance of the predator leaves of a and of c. Up to 
 
 **Lemma 8.** On every edge of WG that is not exceptional, Φ does not fall, and it rises if Δu < 0 or Δv < 0. Every cycle of WG contains an exceptional edge. So on a cycle z varies.
 
-*Proof.* Type Z is Lemma 6(c) (the exceptional edges there are among those here, by its proof). By Lemma 5, ΔP_a ≥ 0 if Δu ≥ 0, and ΔP_a > Δf_a if Δu < 0; the same for c.
+*Proof.* Type Z follows from the proof of Lemma 6(c): there the claim is obtained in all cases except when Δu, Δv < 0 and z enters. By Lemma 5, ΔP_a ≥ 0 if Δu ≥ 0, and ΔP_a > Δf_a if Δu < 0; the same for c.
 
 Type D, f_a = f_c = w.
 Δu, Δv < 0: θ - u - v rises, so z does not leave and Δw ≥ 0. ΔΦ > 2Δw - Δw ≥ 0.
