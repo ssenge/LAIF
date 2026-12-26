@@ -2,7 +2,7 @@
 
 *26 December 2026*
 
-**Question.** Species arrive one after another, and each arrival may push others out. Does this replacement of communities always come to an end? The invasion graph records which community can turn into which other one, and the process can go round in a circle exactly when this graph has a cycle. Which food-web topologies ensure an acyclic invasion graph is stated as an important open problem in [2], quoted in [1]. The results below answer it for Lotka-Volterra food webs with self-limitation in terms of the graph of who eats whom, except for one family of trees.
+**Question.** Species arrive one after another, and each arrival may push others out. Does this replacement of communities always come to an end? The invasion graph records which community can turn into which other one, and the process can go round in a circle exactly when this graph has a cycle. Which food-web topologies ensure an acyclic invasion graph is stated as an important open problem in [2], quoted in [1]. The results below answer it for Lotka-Volterra food webs with self-limitation in terms of the graph of who eats whom, except for one family of trees with at least 6 species.
 
 **Model.** x_i' = x_i (b_i + (Ax)_i), i = 1..N, x ≥ 0, a_ii < 0. For each edge ij of a graph G one of the two species eats the other: a_ij a_ji < 0, and "i eats j" means a_ij > 0 > a_ji. Species without an edge do not interact. As in [1], A is *Volterra-Lyapunov (VL) stable* if HA + A^T H is negative definite for some positive diagonal matrix H. Then each set of species has at most one equilibrium with exactly these species, and the whole system has one globally attracting equilibrium for each choice of species present [1]. So the cycles below are cycles of community replacement; they are not lasting oscillations of a system in which all species are present.
 
@@ -22,21 +22,25 @@ G *admits a cycle* if some VL stable predator-prey system on G has a cycle in IG
 
 **Theorem 3 (graphs that force acyclicity).** If every component of G is a star (a single species and a single pair included) or a subdivided star, then WG is acyclic for every choice of who eats whom, all strengths, all self-limitations and all b.
 
-**Theorem 4 (some double brooms).** Let G be a double broom a - z - c. WG is acyclic in each of these cases:
-(a) z eats a and c, and one of a, c is eaten by none of its leaves;
-(b) a eats z, z eats c, and c is eaten by none of its leaves;
-(c) G is the path on 5 species and z eats a and c.
+**Theorem 4 (double brooms).** Let G be a double broom a - z - c. Call a centre a or c *mixed* if, among its leaves, it both eats some and is eaten by some. WG is acyclic, for all strengths, self-limitations and b, in each of these cases:
+(a) some centre that eats z eats none of its leaves;
+(b) some centre that is eaten by z is eaten by none of its leaves;
+(c) no centre is mixed.
+
+**Corollary.** On the path on 5 species WG is always acyclic, for all 10 choices of who eats whom, since each centre has only one leaf.
 
 | Graph of who eats whom | Invasion cycles |
 |---|---|
 | contains a loop | possible |
 | tree, both colour classes with at least 3 species | possible |
 | all components are stars or subdivided stars, in particular every forest with at most 4 species | impossible |
-| forest of stars, subdivided stars and at least one double broom | impossible in the cases of Theorem 4 for a single double broom; open otherwise |
+| path on 5 species, and double brooms in which no centre is mixed | impossible |
+| double brooms with a mixed centre | impossible in cases (a) and (b) of Theorem 4; open otherwise |
+| forest whose components are of the kinds above | impossible if it is impossible for each component |
 
-These cases are complete. A tree whose smaller colour class has one vertex is a star. If that class is {a, c}, then a and c have a unique common neighbour z, and all other vertices are leaves at a or c, so the tree is a subdivided star or a double broom. The smallest open graph is the path on 5 species, where Theorem 4 settles 5 of the 10 choices of who eats whom.
+These cases are complete. A tree whose smaller colour class has one vertex is a star. If that class is {a, c}, then a and c have a unique common neighbour z, and all other vertices are leaves at a or c, so the tree is a subdivided star or a double broom. With Lemma 3 (ii) a forest forces acyclicity if each of its components does. So every forest with at most 5 species forces acyclicity, and 6 is the least number of species of a loop-free web with an invasion cycle. The smallest open graph is the path on 5 species with a second leaf at c, where 4 of the 24 choices of who eats whom are open: c is mixed in all of them, and a eats its leaf if a eats z and is eaten by its leaf if z eats a.
 
-The criteria in [1] bound the strength of the interactions or need a symmetric matrix. Theorem 3 allows interactions of any strength.
+The criteria in [1] bound the strength of the interactions or need a symmetric matrix. Theorems 3 and 4 allow interactions of any strength.
 
 ## 2. Proofs of Theorems 1 and 2
 
@@ -138,9 +142,6 @@ If Δu < 0 ≤ Δv, then ΔP_a + Δw > 0 and ΔP_c ≥ 0, so ΔW > 0. The case �
 If Δu, Δv < 0, then ΔP_a > -Δw and ΔP_c > -Δw. If Δw ≤ 0, the sum gives ΔW > -Δw ≥ 0. If Δw > 0, then z must enter, because u + v falls. If moreover ΔP_a ≥ 0 or ΔP_c ≥ 0, then ΔW > 0 by the other inequality. So ΔW ≤ 0 requires ΔP_a < 0 and ΔP_c < 0, hence P_a, P_c > 0 at x, and a, c ∈ supp x because u, v fall.
 So the edge is exceptional. QED
 
-**Proof of Theorem 4.** (a) and (b) are Lemma 6(a), (b).
-(c) Let the path be i - a - z - c - j. If i or j is not a predator of its neighbour, use (a). Let i eat a and j eat c. If a cycle has no exceptional edge, W is constant on it, u and v never fall, so they are constant, contradicting Lemma 4. Otherwise it has an edge x → y with z ∈ supp y and a, c, i, j ∈ supp x. Every species absent at y is then in supp x∖supp y and has rate ≤ 0 at y. By [1, Lemma 4.1], each weak edge from y brings in at least one species with strictly positive rate at y. So y has no outgoing edge, a contradiction. QED
-
 ## 5. Proof of Theorem 3
 
 Suppose a graph as in Theorem 3 has a weak cycle. By Lemma 3 and Proposition 1 we may assume: the graph is a subdivided star a - z - c, a leaf at z, further leaves at c, every vertex occurs, and **a and all leaves of c vary**. (If c has no further leaf, the graph is a star with centre z.) There are four sign types.
@@ -210,13 +211,170 @@ By (D4) and (D5) there is an edge x → y with χ_x ≥ -κ > χ_y. On it a prey
 *Case z ∉ y2.* Go back from y2 to the first community e whose predecessor contains z (z occurs, by (5.1)). z and a are absent from e up to y2. At e, z leaves, so v(e) ≥ θ > 0, c ∈ e and g_e(v(e)) = 0. As v* ≤ θ ≤ v(e), g_e(v*) ≥ 0.
 Let K_t(s) = G(s) + Σ_{prey ℓ ∈ t} (θ_ℓ - s)^+/d_ℓ ≥ g_t(s). Then K_e(v*) ≥ 0. At y2 there are no predators, so K = g, and g(v(y2)) = 0 or g(0) ≤ 0 with v(y2) < v*, 0 < v*, so K_{y2}(v*) < 0. In particular e ≠ y2. So between e and y2 there is an edge x → y with K_x(v*) ≥ 0 > K_y(v*), on which a prey with θ_ℓ > v* leaves. Then v(y) ≥ θ_ℓ > v*, c ∈ y, g_y(v(y)) = 0, so K_y(v*) ≥ g_y(v*) > 0, a contradiction. QED
 
-## 6. Files
+## 6. Proof of Theorem 4
+
+Let the tree be a double broom, with at least one leaf at each of the centres a, c. As before, a leaf of a centre is a *prey* if the centre eats it and a *predator* if it eats the centre. Case (b) is Lemma 6(a), (b). Section 6.3 proves (a) and Section 6.4 proves (c). The labels (D1) to (D5) and (C1) to (C4) below belong to this section.
+
+### 6.1 Set-up
+
+u = x_a, v = x_c, w = x_z, d = d_z. Suppose some system as in Theorem 4 has a weak cycle. Reduce by Lemma 3. The subforest is a star or subdivided star (excluded by Theorem 3) or a double broom with the same z, a, c and fewer leaves, and (a), (b), (c) still hold. So we may assume: **every species occurs and every leaf varies.**
+
+For a leaf ℓ let θ_ℓ = β_ℓ for prey, θ_ℓ = -β_ℓ for predators. When present, a prey has x_ℓ = (θ_ℓ - s)/d_ℓ > 0 and a predator x_ℓ = (s - θ_ℓ)/d_ℓ > 0, with s the abundance of its centre.
+
+(6.1) On x → y: a prey that leaves has θ_ℓ ≤ s(y), one that enters has θ_ℓ ≥ s(x). A predator that leaves has θ_ℓ ≥ s(y), one that enters has θ_ℓ ≤ s(x).
+
+(6.2) θ_ℓ > 0 for prey (they occur), θ_ℓ ≥ 0 for predators (they leave somewhere). A predator is present only if its centre is.
+
+For a centre, a community S and s ≥ 0:
+prey part p_S(s) = Σ_{prey ℓ∈S} (θ_ℓ - s)^+/d_ℓ, predator part n_S(s) = Σ_{pred ℓ∈S} (s - θ_ℓ)^+/d_ℓ,
+G(s) = β - d_centre s, g_S = G + p_S - n_S, K_S = G + p_S, k_S = G - n_S. So k_S ≤ g_S ≤ K_S, all three are strictly decreasing in s, and G does not depend on S. We write g^a, g^c where needed.
+
+(6.3) With f = w if the centre eats z and f = -w if z eats it, the rate of the centre at an equilibrium with support S is g_S(s) + f. So g_S(s) + f = 0 if the centre is present; if it leaves at S, then s = 0 and g_S(0) + f ≤ 0, hence g_S(s') + f ≤ 0 for all s' ≥ 0.
+
+(6.4) By (6.1), on x → y and for a fixed level s: p(s) falls only if s(y) > s; n(s) falls only if s(y) < s, and then the centre is in x. Entering prey can only raise p(s), entering predators can only raise n(s).
+
+(6.5) If the prey with largest θ leaves at y, y has no prey of this centre. If the predator with smallest θ leaves at y, y has no predator of this centre.
+
+**Lemma 7.** Let x → y be an edge with z ∉ y on which a centre leaves. Then the centre eats z and z ∈ x.
+
+*Proof.* Otherwise f(x) ≤ 0 (f(x) = 0 if z ∉ x, f(x) = -w(x) if z eats the centre). At x, g_x(s(x)) = -f(x) ≥ 0 with s(x) > 0, so g_x(0) > 0. At y, s(y) = 0, and no prey leaves by (6.1), (6.2). Predators contribute 0 to g(0), since θ ≥ 0. So g_y(0) ≥ g_x(0) > 0. But f(y) = 0 and the centre leaves, so g_y(0) ≤ 0. QED
+
+### 6.2 A monotone quantity and exceptional edges
+
+Let P_a, P_c be the total abundance of the predator leaves of a and of c. Up to exchange of a and c there are three types.
+
+| type | r_z | Φ | exceptional edge: z enters and |
+|---|---|---|---|
+| D: a, c eat z | θ - u - v - dw | P_a + P_c - w | Δu ≥ 0, Δv ≥ 0 |
+| C: a eats z, z eats c | v - u - θ - dw | P_a + P_c | Δu ≥ 0, Δv < 0 |
+| Z: z eats a, c | u + v - ζ - dw | P_a + P_c + w | Δu < 0, Δv < 0 |
+
+(θ = β_z in type D, θ = -β_z in type C, ζ = -β_z in type Z.)
+
+**Lemma 8.** On every edge of WG that is not exceptional, Φ does not fall, and it rises if Δu < 0 or Δv < 0. Every cycle of WG contains an exceptional edge. So on a cycle z varies.
+
+*Proof.* Type Z is Lemma 6(c) (the exceptional edges there are among those here, by its proof). By Lemma 5, ΔP_a ≥ 0 if Δu ≥ 0, and ΔP_a > Δf_a if Δu < 0; the same for c.
+
+Type D, f_a = f_c = w.
+Δu, Δv < 0: θ - u - v rises, so z does not leave and Δw ≥ 0. ΔΦ > 2Δw - Δw ≥ 0.
+Δu < 0 ≤ Δv: ΔΦ > Δw + 0 - Δw = 0. Symmetric for Δv < 0 ≤ Δu.
+Δu, Δv ≥ 0 and z does not enter: if z is in both, Δw ≤ 0; if z leaves, Δw < 0; else Δw = 0. So ΔΦ ≥ 0.
+
+Type C, f_a = w, f_c = -w.
+Δu, Δv < 0: ΔΦ > Δw - Δw = 0.
+Δu, Δv ≥ 0: ΔΦ ≥ 0.
+Δu < 0 ≤ Δv: v - u rises, z does not leave, Δw ≥ 0, so ΔΦ > Δw ≥ 0.
+Δv < 0 ≤ Δu and z does not enter: v - u falls, so Δw ≤ 0 (both present, or z leaves, or absent in both), and ΔΦ > -Δw ≥ 0.
+
+If a cycle has no exceptional edge, Φ is constant on it, so u and v never fall, so they are constant. This contradicts Lemma 4 with X = {a, c}. QED
+
+An *absent phase* is a maximal stretch e, ..., x of consecutive communities of the cycle without z. Its predecessor e⁻ and its successor contain z. On it w = 0. z leaves on e⁻ → e. By Lemma 7 no centre leaves on an edge inside an absent phase, and an eaten centre does not leave on e⁻ → e.
+
+**Lemma 9.** Let p → q be an edge inside an absent phase.
+(i) If u(q) < u(p), then a ∈ q and a predator of a with θ_ℓ < u(q) enters.
+(ii) If u(q) > u(p) and a has no prey, then a enters.
+
+*Proof.* (i) a ∈ p, and a stays by Lemma 7. g_q(u(q)) = 0 = g_p(u(p)) < g_p(u(q)). So g(u(q)) fell. A leaving prey has θ ≤ u(q) and contributes 0 there. So a predator that contributes there entered.
+(ii) a ∈ q. If a ∈ p, then g_p(u(p)) = 0 = g_q(u(q)) < g_q(u(p)), so g(u(p)) rose. Without prey, a predator with θ_ℓ < u(p) left, but then θ_ℓ ≥ u(q) > u(p) by (6.1). QED
+
+### 6.3 Proof of (a)
+
+Let a eat z. The type is D or C; c is arbitrary. By Lemma 8, z varies. We need a level s ≥ 0, a threshold κ ≥ 0 and a set of *high* communities, at least one, such that at every community of the cycle
+
+(H) w ≤ κ implies u ≤ s; w > κ implies u ≥ s; high implies w > κ and u > s.
+
+**Lemma 10.** (H) can be satisfied if
+(i) β_a + Σ_{all prey ℓ of a} θ_ℓ/d_ℓ ≤ 0, with s = 0, κ the negative of this sum, and high = "a is present"; or
+(ii) a has no prey and β_a > 0, with s = θ_0 the smallest θ among the predators of a, κ = -G^a(θ_0), and high = "u > θ_0".
+If a has no prey, (i) or (ii) applies.
+
+*Proof.* (i) If a ∈ S, then 0 = g_S(u) + w < g_S(0) + w ≤ -κ + w. So a present implies w > κ. The rest is clear, and a occurs.
+(ii) g_S(0) = β_a > 0 for all S, so a never leaves and is always present. It has a leaf, which is a predator. No predator contributes at θ_0, so g_S(θ_0) = G(θ_0) = -κ for all S. As g_S(u) = -w and g_S is strictly decreasing, u > θ_0, u = θ_0, u < θ_0 are equivalent to w > κ, w = κ, w < κ. Where the predator with θ_0 is present, u > θ_0. Where it leaves, u ≤ θ_0, so κ ≥ w ≥ 0. QED
+
+From now on (H) holds. Since κ ≥ 0, z is in every high community. Where z is absent, w = 0 ≤ κ and u ≤ s. g, G, K, k refer to c, and χ_t = g_t(v*).
+
+#### Type D
+
+r_z = θ - u - v - dw and g_t(v) = -w if c ∈ t; g_t(0) ≤ -w if c leaves at t. Put θ' = θ - s, v* = θ' - dκ ≤ θ'.
+
+(D1) *High implies v < v*.* v = θ - u - dw < θ - s - dκ. So v* > 0 and θ' > 0.
+
+(D2) *v(y) ≥ v* implies w ≤ κ and χ_y ≥ -κ.* If w > κ, then z ∈ y, u ≥ s and dw = θ - u - v ≤ θ' - v* = dκ, a contradiction. As v* > 0, c ∈ y, and χ_y ≥ g_y(v) = -w ≥ -κ.
+
+(D3) *z ∈ y and v(y) < v* imply w > κ; if moreover c ∈ y or c leaves at y, then χ_y < -κ.* If w ≤ κ, then u ≤ s and dw = θ - u - v > θ' - v* = dκ, a contradiction. If c ∈ y, χ_y < g_y(v) = -w < -κ. If c leaves, χ_y < g_y(0) ≤ -w < -κ.
+
+(D4) *If z leaves at e, then v(e) ≥ θ' ≥ v*, c ∈ e and g_e(v*) ≥ 0.* θ ≤ u + v at e and u(e) ≤ s. So v(e) ≥ θ' > 0 and g_e(v*) ≥ g_e(v(e)) = 0. In particular χ_e ≥ -κ.
+
+(D5) *χ_t < -κ for some t.* Suppose not. By (D1), (D3) c is absent from high communities. There is one, and c ∈ e, so c leaves on some edge x → y. There v(y) = 0 < v*, so z ∉ y by (D3). By Lemma 7, z ∈ x. So z leaves at y and (D4) gives c ∈ y, a contradiction.
+
+By (D4), (D5) there is an edge x → y with χ_x ≥ -κ > χ_y. By (6.4) a prey with θ_ℓ > v* leaves, so v(y) > v*, against (D2); or a predator with θ_ℓ < v* enters. So c has predators with θ_ℓ < v*. The one with the smallest θ leaves at some y2. Then c is in the community before y2, v(y2) ≤ θ_ℓ < v*, and y2 has no predators of c, so g_{y2} = K_{y2} ≥ G.
+
+*z ∈ y2.* By (D3), G(v*) ≤ χ_{y2} < -κ. As χ_e ≥ -κ, some prey with θ_ℓ > v* occurs. The one with the largest θ leaves at some y1, v(y1) > v*, and y1 has no prey. So χ_{y1} ≤ G(v*) < -κ, against (D2).
+
+*z ∉ y2.* Let e be the first community of the absent phase of y2. By (D4), K_e(v*) ≥ g_e(v*) ≥ 0. At y2, w = 0, so g(v(y2)) = 0 or g(0) ≤ 0, and v(y2) < v*, 0 < v* give K_{y2}(v*) = g_{y2}(v*) < 0. So between e and y2 there is an edge x → y with K_x(v*) ≥ 0 > K_y(v*). There a prey with θ_ℓ > v* leaves, so v(y) > v*, c ∈ y, g_y(v(y)) = 0 and K_y(v*) ≥ g_y(v*) > 0, a contradiction.
+
+#### Type C
+
+r_z = v - u - θ - dw and g_t(v) = w if c ∈ t; g_t(0) ≤ w if c leaves at t. Put θ' = θ + s, v* = θ' + dκ ≥ θ'.
+
+(C1) *If z leaves at e, then 0 ≤ v(e) ≤ θ' and g_e(θ') ≤ 0. So θ' ≥ 0 and v* ≥ 0.* v(e) ≤ θ + u(e) ≤ θ'. If c ∈ e, g_e(v(e)) = 0. If c leaves at e, g_e(0) ≤ 0. Both give the claim. Otherwise c is in neither e⁻ nor e. Then -u(e⁻) - θ = d w(e⁻) > 0 ≥ -u(e) - θ, so u(e⁻) < u(e) and a ∈ e. As w(e) = 0 ≤ κ, this is impossible in case (i) of Lemma 10. In case (ii), a ∈ e⁻, and g^a_{e⁻}(u(e)) < g^a_{e⁻}(u(e⁻)) = -w(e⁻) < 0 = g^a_e(u(e)). As a has no prey, a predator of a with θ_ℓ < u(e) left at e, but then u(e) ≤ θ_ℓ, a contradiction.
+
+(C2) *High implies c present, v > v* and χ > κ.* v = θ + u + dw > θ + s + dκ = v* ≥ 0 and χ > g(v) = w > κ.
+
+(C3) *If v(y) ≤ v*, then w(y) ≤ κ.* If w > κ, then z ∈ y, u ≥ s and v = θ + u + dw > v*. *If moreover c ∈ y or c leaves at y, then χ_y ≤ κ,* since χ_y ≤ g_y(v(y)) ≤ w. In particular χ_y ≤ κ if a predator of c with θ_ℓ < v* leaves at y, since c was present before and v(y) ≤ θ_ℓ.
+
+(C4) *If z ∈ y and v(y) > v*, then w(y) > κ.* Otherwise u ≤ s and v = θ + u + dw ≤ v*.
+
+By (C1), χ_e ≤ g_e(θ') ≤ 0 ≤ κ, and by (C2) χ > κ somewhere. So there is an edge x → y with χ_x ≤ κ < χ_y. By (6.4) a predator with θ_ℓ < v* leaves, which (C3) excludes, or a prey with θ_ℓ > v* enters. So c has such prey. The prey with the largest θ leaves at some y1. Then v(y1) > v* ≥ 0, c ∈ y1, y1 has no prey of c, and G(v(y1)) ≥ g_{y1}(v(y1)) = w(y1).
+
+*z ∈ y1.* By (C4), G(v*) > G(v(y1)) ≥ w(y1) > κ. As χ_e ≤ κ, a predator with θ_ℓ < v* occurs. The one with the smallest θ leaves at some y2 without predators of c, so χ_{y2} ≥ G(v*) > κ, against (C3).
+
+*z ∉ y1.* Let e be the first community of the absent phase of y1. By (C1), k_e(θ') ≤ g_e(θ') ≤ 0. At y1, k = g, g(v(y1)) = 0 and v(y1) > v* ≥ θ', so k_{y1}(θ') > 0. So between e and y1 there is an edge x → y with k_x(θ') ≤ 0 < k_y(θ'). There a predator with θ_ℓ < θ' leaves, so v(y) < θ' and c was present before. As w(y) = 0, g_y(v(y)) = 0 or g_y(0) ≤ 0, so k_y(θ') ≤ g_y(θ') ≤ 0, a contradiction. This proves (a). QED
+
+**Remark.** In case (i) of Lemma 10 the proof uses nothing else about a. So for every double broom, a reduced cycle (Lemma 3) also cannot exist if some centre that eats z satisfies β + Σ_{prey} θ_ℓ/d_ℓ ≤ 0, that is, if it cannot persist without z.
+
+### 6.4 Proof of (c)
+
+No centre is mixed. By (a), (b) we may assume that centres that eat z have only prey leaves and centres eaten by z have only predator leaves. By Lemma 8 there is an exceptional edge x → y. Let e, ..., x be the absent phase that ends at x.
+
+#### Type D (both centres have only prey)
+
+d w(y) = θ - u(y) - v(y) > 0 and Δu, Δv ≥ 0 give u(x) + v(x) < θ. As z leaves at e, u(e) + v(e) ≥ θ. So u or v falls on some edge of the phase. By Lemma 9(i) that centre has a predator, a contradiction.
+
+#### Type C (a has only prey, c only predators)
+
+Write ζ = β_z, so r_z = ζ + v - u - dw. Here g^c_S(0) = β_c and g^c ≤ G^c; g^a ≥ G^a and g^a_S(0) ≥ β_a.
+
+*Step 1. For every exceptional edge x → y with phase e, ..., x: c ∉ e, c enters in the phase, β_c > 0, ζ > 0, a is in every community of the phase, and u(e) ≥ ζ.*
+From Δu ≥ 0 > Δv, ζ + v(x) - u(x) > ζ + v(y) - u(y) = d w(y) > 0, and ζ + v(e) - u(e) ≤ 0. So v rises or u falls in the phase. u cannot fall by Lemma 9(i). So v rises on some edge p → q, and c enters there by Lemma 9(ii). So 0 = g^c_q(v(q)) < g^c_q(0) = β_c. By Lemma 7, c does not leave in the phase or at e, so c ∉ e and c ∉ e⁻. So d w(e⁻) = ζ - u(e⁻) > 0, and u(e) ≥ ζ > u(e⁻) ≥ 0. So ζ > 0 and a ∈ e, and a stays in the phase.
+
+Fix such a phase.
+
+*Step 2. The largest prey threshold Θ of a satisfies Θ > ζ and G^a(Θ) < 0.* We show that e contains a prey of a. Suppose not. If a ∈ e⁻, then g^a_{e⁻}(u(e)) < g^a_{e⁻}(u(e⁻)) = -w(e⁻) < 0 = g^a_e(u(e)). So g^a at u(e) rose, and as a has no predators, a prey entered, which is then in e. If a ∉ e⁻, then a enters at e and β_a = g^a_e(0) > g^a_e(u(e)) = 0. So g^a_S(0) > 0 for all S and a never leaves, against a ∉ e⁻, a ∈ e. So some prey ℓ is in e. Then Θ ≥ θ_ℓ > u(e) ≥ ζ, and G^a(Θ) ≤ g^a_e(Θ) < g^a_e(u(e)) = 0.
+
+*Step 3. 0 < D < β_c for D = -G^a(Θ).* The prey with threshold Θ leaves at some y1; u(y1) ≥ Θ > 0, no prey of a is in y1, so w(y1) = -G^a(u(y1)) ≥ D > 0. So z ∈ y1 and v(y1) = d w(y1) + u(y1) - ζ > 0. So c ∈ y1 and D ≤ w(y1) = g^c(v(y1)) < β_c.
+
+*Step 4.* As c ∉ e and c enters, c leaves on some edge t → y3. There v = 0 and w(y3) ≥ β_c > D > 0. So z ∈ y3 and u(y3) = ζ - d w(y3) < ζ.
+If a ∈ y3, then g^a_{y3}(u(y3)) = -w(y3) < -D = G^a(Θ) ≤ g^a_{y3}(Θ), so u(y3) > Θ > ζ, a contradiction. So a ∉ y3 and d w(y3) = ζ, hence ζ/d ≥ β_c.
+If a ∈ t, a leaves at y3 and β_a + w(y3) ≤ 0. But β_a > β_a - d_a Θ = -D > -w(y3), a contradiction. So a ∉ t, and c ∈ t.
+If z ∈ t, then w(t) = (ζ + v(t))/d > ζ/d ≥ β_c > g^c_t(v(t)) = w(t), a contradiction.
+So z ∉ t, and on t → y3 z enters, Δu = 0 and Δv < 0. This edge is exceptional, so a ∈ t by Step 1, a contradiction.
+
+#### Type Z (both centres have only predators)
+
+g_S(0) = β and g_S ≤ G for both centres. From Δu, Δv < 0 on the exceptional edge, u(x) + v(x) - ζ > d w(y) > 0, and u(e) + v(e) ≤ ζ. So u or v rises in the phase, say v. By Lemma 9(ii) c enters in the phase, so β_c > 0. By Lemma 7, c ∉ e and c ∉ e⁻. So d w(e⁻) = u(e⁻) - ζ > 0 and 0 ≤ u(e) ≤ ζ < u(e⁻). So a ∈ e⁻, a does not leave at e by Lemma 7, and 0 < u(e) ≤ ζ.
+Now g^a_{e⁻}(u(e)) > g^a_{e⁻}(u(e⁻)) = w(e⁻) > 0 = g^a_e(u(e)). So g^a at u(e) fell, and as a has no prey, a predator with θ_ℓ < u(e) entered. Let θ_0 be the smallest threshold of the predators of a; θ_0 < u(e) ≤ ζ.
+The predator with θ_0 leaves at some y2: u(y2) ≤ θ_0, no predator of a is in y2, and so G^a(u(y2)) ≤ w(y2), also if a leaves there. So w(y2) ≥ G^a(θ_0).
+c leaves at some y3: w(y3) ≥ β_c > 0. So z ∈ y3, u(y3) = ζ + d w(y3) > ζ > 0, a ∈ y3 and w(y3) = g^a(u(y3)) ≤ G^a(u(y3)) < G^a(ζ) < G^a(θ_0) ≤ w(y2).
+So w(y2) > β_c > 0. Then z ∈ y2, and c ∉ y2, since c ∈ y2 would give w(y2) = g^c(v(y2)) < β_c. So d w(y2) = u(y2) - ζ ≤ θ_0 - ζ < 0, a contradiction. This proves (c). QED
+
+## 7. Files
 
 - `sim/verify.py` with `sim/exact.py` checks every equilibrium and every inequality of the examples in Section 2 in exact rational arithmetic, and confirms Lemma 2 for all trees with at most 10 vertices.
 
-## 7. Scope
+## 8. Scope
 
-Theorems 1 to 4 are proved above; they are not formalized. They use Theorem 3.2 and Lemma 4.1 of [1] as stated there. All species limit themselves (a_ii < 0), interactions are linear, and every interaction is a predator-prey pair. "Admits a cycle" means that some parameters give a cycle; which orientations of a given graph allow one is not classified. For graphs with a loop the example is a directed food cycle, in which each species eats the next one; Theorem 2 makes no statement on loops with other directions of eating. Open are the double brooms outside Theorem 4.
+Theorems 1 to 4 are proved above; they are not formalized. The statements for the graph CG use Theorem 3.2 of [1]. All species limit themselves (a_ii < 0), interactions are linear, and every interaction is a predator-prey pair. "Admits a cycle" means that some parameters give a cycle; which orientations of a given graph allow one is not classified. For graphs with a loop the example is a directed food cycle, in which each species eats the next one; Theorem 2 makes no statement on loops with other directions of eating. Open are the double brooms with a mixed centre outside cases (a) and (b) of Theorem 4.
 
 ## References
 
