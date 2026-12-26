@@ -1169,6 +1169,10 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 688. D. A. Brewster, J. Svoboda, D. Roscow, K. Chatterjee, J. Tkadlec, M. A. Nowak. Maintaining diversity in structured populations. PNAS Nexus 4(8), pgaf252, 2025. arXiv:2503.09841.
 689. S. J. Schreiber, S. Huang, J. Jiang, H. Wang. Extinction and quasi-stationarity for discrete-time, endemic SIS and SIR models. SIAM Journal on Applied Mathematics 81(5), 2195-2217, 2021. arXiv:2005.08312.
 690. M. T. Meehan, D. G. Cocks, J. Müller, E. S. McBryde. Global stability properties of a class of renewal epidemic models. Journal of Mathematical Biology 78(6), 1713-1725, 2019.
+691. I. D'Ambrosio. Worst-case realizable list replicability is 2^Θ(d) for Littlestone dimension d. Hexagon H:2612.05136, 2026.
+692. G. Zhang. Sharp Logarithmic-Product Bounds for List Replicability of Sign Matrices. arXiv:2611.10408, 2026.
+693. A. Blondal, P. Hatami, C. Lalov, S. Tretiak. Near-optimal list replicability from Littlestone dimension. arXiv:2610.32853, 2026.
+694. Z. Chase, B. Chornomaz, S. Moran, A. Yehudayoff. Local Borsuk-Ulam, stability, and replicability. STOC 2024, arXiv:2311.01599.
 
 ## Copyright
 
