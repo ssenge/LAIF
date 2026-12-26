@@ -1,2 +1,12 @@
 import WeightedEdit.Basic
+import WeightedEdit.PMCost
 import WeightedEdit.EDLemmas
+import WeightedEdit.Exchange
+import WeightedEdit.Pad
+import WeightedEdit.Paths
+import WeightedEdit.Anchors
+import WeightedEdit.Budget
+import WeightedEdit.LZ
+import WeightedEdit.Window
+import WeightedEdit.AnchorWindow
+import WeightedEdit.AnchorConverse

@@ -57,12 +57,19 @@ The folder `lean/` (library `WeightedEdit`, Lean 4 with Mathlib) checks the foll
 - `left_count`, `right_count`, `fixed_end_count`: the counting inequalities of Lemmas 2 and 3, each at most 6k + 1.
 - `power_split` (d₁^p + d₂^p ≤ (d₁ + d₂)^p for p ≥ 1) and `geom_sqrt_le` (the thresholds that double): the arithmetic of the time budget per level.
 - Content: `unit_normalized`, `cap_strict` (capping changes a distance above k).
+- `Exchange`: alignments as lattice paths and the exchange step (`exchange`: two least-cost paths through the same two points can swap their middle parts).
+- `Paths`, `Window`: points on alignment paths, the offset bound `offset_le`, `offset_diff_le` (the offset changes by at most the unweighted cost), splitting at a column or a row, and `restrict_through` (the part of a cheap alignment inside a window is a local alignment).
+- `LZ`: the size of the LZ77 factorization (`lzSize`, `lzGrowth_lzSize`: one more character adds at most one phrase, `lzSize_id`, `lzSize_const_le`).
+- `Anchors`, `AnchorWindow`, `AnchorConverse`: Lemma 2 (weighted anchors) in both directions, `left_common_point`, `right_common_point`, `anchor_forward`, `anchor_converse`, `anchor_exists`. The compression lemma of [1] (Lemma 4.5) is the hypothesis `LZCompressionLemma`; `weighted_anchor_instance` shows that it can hold.
+- `Pad`: Lemma 3 (pad blocks) as `pad_cost_le`, `pad_cost_ge`, `pad_cost_eq`, `pad_cost_ge_len`, with the examples `pad_cost_eq_example`, `pad_cost_excess_example`.
+- `Budget`: the time budget of the recursion, `level_le` (one level costs at most C d^p) and `total_le` (L levels), with the examples `valid_example`, `level_example`.
+- `PMCost`: the query and time bounds of the pattern-matching reduction.
 
 ## Checks
 
 `sim/anchor_check.py` checks Lemmas 2 and 3 by exhaustive dynamic programming on random compressible strings with random integer weights: length 160 with weights in [1, 4], and length 360 with weights in [1, 2] and one random edit, where most windows are proper (i > 0 or j < |X|). One least-weight local alignment is sampled at random among the ties. The first direction of Lemma 2 is checked for the free-end window and for the padded fixed-end instance, and the converse for the padded instance, with the window constant 6 and with the smaller constant 1. The script also checks the metric example above, where a fixed window gives an anchor that lies on no optimal alignment. Run: `python3 sim/anchor_check.py 6 60 pad long`.
 
-Not formalized: Theorem 1, the anchor Lemma 2, the pad-block Lemma 3 and the recursion with its token budget are written proofs (Claim). Lean covers the lemmas listed above.
+Not formalized: the assembly of Theorem 1 (the recursive algorithm, its quantum search steps and the correctness of its base cases) is a written proof (Claim). Lean covers the lemmas listed above, with the assumed statements named in "Assuming".
 
 ## References
 

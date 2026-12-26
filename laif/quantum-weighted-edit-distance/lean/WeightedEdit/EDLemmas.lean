@@ -6,6 +6,9 @@ import WeightedEdit.Basic
 * `ed_unit_ge_sub`, `ed_unit_ge_sub'`: the unweighted distance is at least the difference of the lengths; with
   `ed_mono` this gives `ed_w ≥ ed ≥ |Y| - |X|` for normalized weights (base case of the recursion).
 * `ed_unit_ge_max`: with no common letter the unweighted distance is at least the larger length.
+* `pad_cost_le`, `pad_cost_ge`, `pad_cost_eq`: a pad block `#^p` (a fresh letter of cost `1` against every letter
+  and for deletion) absorbs `t ≤ p` letters at cost exactly `p`, and `t > p` letters at cost at least `t`
+  (Lemma 3, fixed ends).
 * `left_count`, `right_count`, `fixed_end_count`: the counting inequalities of Lemma 2 and Lemma 3 (`≤ 6k + 1`).
 * `power_split`: `d₁^p + d₂^p ≤ (d₁ + d₂)^p` for `p ≥ 1` (time budget per level).
 * `geom_sqrt_le`: `Σ_{i<L} √(2^i) ≤ (1 + √2) · √(2^L)` (thresholds that double).
