@@ -22,7 +22,9 @@ Status: Claim. The time recursion of Theorem 2 and the constants are in Lean, wi
 | same | Max Bisection, Min Bisection, m edges | 2^{(9/50 + o(1)) m} [3, Theorem 3.3], [11]; 2^{(7/48 + o(1)) m} with exponential space, implied by [4], [11]; 2^{m/10} = 1.0718^m quantum, implied by [6], [2], [11] | 1.0644^m | As above | As above |
 | same | Max Bisection, Min Bisection, cubic graphs | 2^{(1/5 + o(1)) n} [3], [11]; 2^{(0.1398 + o(1)) n} with exponential space, implied by [4], [11]; 2^{n/8} = 1.0906^n quantum, implied by [6], [2], [11] | 1.0718^n | As above | As above |
 
-Each base in the last column is the square root of the classical bound of [3], rounded up to the digits shown. These are best known upper bounds, to our knowledge, and not tight ones.
+Each base in the last column is the square root of the classical bound of [3], rounded up to the digits shown.
+
+**Later work.** A later preprint [12] proves a polynomial-overhead quantum square root for static separator trees and, with the classical exponents of [4], obtains 2^{(0.08794 + o(1)) m} = 1.0629^m for Max 2-CSP and 1.0642^n on cubic constraint graphs. These bases are below the bases of the table. The halving form of Theorem 2 above covers recursions whose branching depends on the values fixed so far, with the overhead stated in Section 1. These are best known upper bounds, to our knowledge, and not tight ones.
 
 **Direct applications.** The walk of [6] on the tree of [1], with the components of a split processed one after another in the same tree, gives Max 2-SAT, and mixtures of OR and AND clauses on two variables, in O(2^{0.0791 m}) ⊂ O(1.0564^m) with polynomial space, from the weight w_e = 0.15819 of [1, Table 2]. The same gives the implied quantum bounds in the table. All of these are below the 2^{n/2} of search when m < 6.32 n, respectively m < 5.55 n, since m ≥ 3n/2 after the reductions of vertices of degree at most 2.
 
@@ -113,6 +115,7 @@ Theorem 3 uses the same constants.
 9. M. B. Hastings. A short path quantum algorithm for exact optimization. Quantum 2, 78, 2018. arXiv:1802.10124.
 10. C. Marriott, J. Watrous. Quantum Arthur-Merlin games. Computational Complexity 14, 2005.
 11. A. D. Scott, G. B. Sorkin. Polynomial constraint satisfaction problems, graph bisection, and the Ising partition function. ACM Transactions on Algorithms, 2009. arXiv:cs/0604079.
+12. M. Verclytte, J. Jakubik. Quadratic quantum speedups for static AND/OR search in polynomial space. arXiv:2612.38905, 2026.
 
 ## Use of AI
 
