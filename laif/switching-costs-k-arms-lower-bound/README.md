@@ -1,0 +1,28 @@
+# Bandits with switching costs: the factor K in the stochastically constrained lower bound
+
+_26 December 2026_
+
+Limits: all gaps are equal (Δ); the agreement with the upper bound is up to a factor of order log⁴ T, for λ = 1, and the range of Δ in which it holds is nonempty only for large T (T ≥ 2.2·10⁸ √K (log₂ T)⁶). Unequal gaps are not treated.
+
+In K-armed bandits over T rounds with a switching cost λ per change of arm (λ = 1 below unless stated), [653] gives best-of-both-worlds regret O(min{(λ log T/Δ_min + log T) · Σ_i 1/Δ_i, (λK)^(1/3) T^(2/3)}) in the stochastically constrained adversarial regime (every suboptimal arm i has expected loss exceeding that of the best arm i* by Δ_i in every round; Δ_min = min Δ_i, and the sum runs over the suboptimal arms), and a lower bound of order min{1/Δ², K^(1/3) T^(2/3)} for algorithms with an O(K^(1/3) T^(2/3)) worst-case guarantee, which has no factor K. For equal gaps the upper bound is of order λ K log T/Δ², and [653] asks (Open Question 2 there) whether the term λK log T/Δ² can be improved to o(λK log T/Δ²).
+
+## Result
+
+| Quantity | Value |
+|---|---|
+| Previous best bound | Ω~(min{1/Δ², K^(1/3) T^(2/3)}) [653], for algorithms with an O(K^(1/3) T^(2/3)) worst-case guarantee (the bound here is larger when K exceeds about (log₂ T)³) |
+| This folder | Ω(min{λK/(Δ² log³ T), ΔT}) for every algorithm, on a stochastically constrained sequence with all gaps Δ |
+
+**Theorem.** Let K ≥ 2, T ≥ max{K, 6}, 0 < ε ≤ 1/6, λ ≥ 0 and C = ⌊K/(2916 ε² (log₂ T)³)⌋ ≥ 1. For every randomized player there is a deterministic loss sequence with L_t(i) − L_t(i*) = ε for all t and all suboptimal arms i, on which the expected loss regret plus λ times the number of switches is at least (1/12) min{λC, εT} − (2λ + ε).
+
+Consequence. For λ = 1 and Δ = ε, every algorithm has regret plus switching cost Ω(min{K/(Δ² log³ T), ΔT}) on some such sequence. Against the upper bound O(min{K log T/Δ² + K log T/Δ, K^(1/3) T^(2/3)}) of [653] for equal gaps, the two bounds agree up to a factor of order log⁴ T when (K/T)^(1/3) √(log₂ T) ≤ Δ ≤ √K/(600 (log₂ T)^(3/2)): the factor K in the term λK log T/Δ² is needed, up to logarithmic factors. Only a polylogarithmic saving in that term remains possible; the exact form of Open Question 2 of [653] is not decided.
+
+The loss sequence is the multi-scale random walk of [654] (a common random drift W_t added to all arms) with the best arm hidden by a shift of ε. The proof caps the number of switches of the player at C; a capped player cannot tell which arm is better, by the total variation bound of [654], and the capped and the original player coincide unless the original one pays λC for its switches.
+
+## Proof
+
+See [proof.md](proof.md).
+
+## Status and checks
+
+Proof.paper: complete written proof, resting on Lemmas 2 to 5 and Corollary 1 of [654] (not reproved here). No part is formalized in Lean. The constants are not optimized.
