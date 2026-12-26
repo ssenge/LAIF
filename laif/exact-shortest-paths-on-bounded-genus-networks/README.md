@@ -1,6 +1,6 @@
 # Exact shortest paths on bounded-genus networks
 
-Posted 8 Dec 2026. Status: Claim, with the proof below, the checks in [`sim/`](sim/) and the counting and iteration in [Lean](#lean).
+Posted 8 Dec 2026. Status: Proof.paper, with the proof below, the checks in [`sim/`](sim/) and the counting and iteration in [Lean](#lean).
 
 ## Result
 

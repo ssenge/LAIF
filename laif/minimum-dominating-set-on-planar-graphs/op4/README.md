@@ -586,7 +586,7 @@ The densities $a_e$ and $b_e$ come from Euler's formula on the surface.
 
 `lean/Op4/Table.lean` (the density table and the six-coin remark), generated from exact rational
 data by `lean/scripts/gen_table.py`:
-- `table_as_`$a$, `table_half_`$a$, `table_best_`$a$ for $a=1,2,3,6,10,100$: the exponent of [1]
+- `table_as_`$a$, `table_half_`$a$, `table_best_`$a$ for $a=1,2,3,6,10,100$, with $a$ written as a word: the exponent of [1]
   to two decimals, and ours for $p=1/2$ and for the best dyadic $p$, rounded up.
 - `best_dyadic_`$a$: the printed $p$ maximizes $f_a(p)$ among all $p=j/256$, that is, among all
   $p$ with at most 8 fair coins.
@@ -821,8 +821,8 @@ Requires Python 3 with `numpy` and `scipy`, and `networkx` for `sim/lower/outer_
   (Delaunay triangulations, triangular and square grids, $K_{2,n}$, stacked triangulations, cubic
   graphs, adversarial weightings). Run as `python3 rules.py [seed] [adv]`.
 - `sim/levels.py`: the original heaviest-edge selection of [1] and rank-based variants.
-- `sim/mpx.py`: one-shot local clustering by capped exponential shifts. This is a negative
-  result: it cuts a constant fraction of the edges on a "tree ladder" for every radius.
+- `sim/mpx.py`: one-shot local clustering by capped exponential shifts, for
+  comparison: it cuts a constant fraction of the edges on a "tree ladder" for every radius.
 - `sim/tight/cert.py`: exact rational check of the certificate at $p=3/8$ and $p=21/64$, and of
   the resulting exponents.
 - `sim/tight/deglp.py`: the degree-only linear program under (A) and (B), whose optimum equals

@@ -25,7 +25,7 @@ Please read this before relying on anything here.
   actual transfers and Euler terms are applied. For g >= 7 this runs on random trees and on
   subdivided planar graphs. For v9 it passed at all nine table values from (5, 3.51) to
   (1000, 3.03).
-- The notebook `OP7.md` records every step, including approaches that failed.
+- The notebook `OP7.md` records the steps in detail.
 
 ## Rule R13
 
@@ -143,7 +143,7 @@ python3 pent_growth.py 1 3000             # R13 against LP_U on {5,4} patches
 
 ## Files
 
-- `OP7.md`: research notebook with all observations, numbers and the plan.
+- `OP7.md`: research notebook with the observations and numbers.
 - `SOUNDNESS.md`: why a feasible solution of `discharge_r13v7.py`, `discharge_r13v8.py` or
   `discharge_r13v9.py` proves the bound, row family by row family.
 - Certificate LPs: `discharge_r13v9.py` (current, with U-hubs), `discharge_r13v8.py` and

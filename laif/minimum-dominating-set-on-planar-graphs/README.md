@@ -8,7 +8,7 @@ LOCAL model. In [1], deterministic constant-round algorithms with ratio 7 + ε o
 list of open problems. This repository works on three of them: the round exponent of the
 (7 + ε)-approximation (Open Problem 4), the dependence of the number of rounds on ε (Open Problem
 3), and the best ratio of constant-round algorithms on planar graphs of girth at least g (Open
-Problem 7). Each folder holds one topic with its proofs, Lean files and scripts.
+Problem 7). Each folder holds one topic with its proofs and scripts; `op4/` also holds Lean files.
 
 ## Results
 

@@ -168,9 +168,10 @@ non-negative weights)".
 | Region bags: Property 6 for region graphs, $O(\log^2 n)$ tree components, a deterministic separator | | |
 | Lemmas 14′, 15′, 16′: the repair of [1, Lemmas 14 to 16] | | |
 
-All five theorems are conditional (see [Status](#status)): their correctness on Lemma 14′,
-and their round bounds also on the region bags of `notes/LEMMA15.md` §9. The proofs in Lean of the round bounds of
-Theorems A, B and C need neither of these, only the cited results that they name. What each result gives:
+All five theorems are conditional on cited results (see [Status](#status)). In the written route of
+`notes/LEMMA15.md`, their correctness also uses Lemma 14′ and their round bounds the region bags of §9. The proofs in
+Lean of Theorems A, B and C (in the $\tilde O(D)$ form) and of the value in Theorem D use neither of these, only the
+cited results that they name. What each result gives:
 - **Theorem A** closes the planar exact-SSSP gap up to polylogarithmic factors and answers
   the open question of [9]. [18] (2026) still uses approximate SSSP "for the lack of
   almost-D-rounds exact distributed SSSP". The proof is short, though: the reduction of [3], the labels of
@@ -376,7 +377,8 @@ $D\cdot n^{o(1)}$ rounds, and [18] one in $\tilde O(D)$ rounds for any $s$ and $
 size and terminals $s,t$. A CONGEST algorithm computes the value of a minimum st-cut, which is
 the maximum st-flow value, in $\tilde O(D)$ rounds; every vertex learns its side and its cut
 edges. It is deterministic given the embedding algorithm of [15], as in [18], and
-deterministic face identifiers (G6).
+deterministic face identifiers (G6). In Lean, every vertex learns the value; the sides and the cut
+edges are proved in `notes/RECURSION.md`.
 
 [18] computes a $(1+o(1))$-approximate minimum st-cut with a recursion: $O(\log n)$
 levels of incisions in the dual, each with $O(1)$ rounds of SSSP, one source per annulus. Its correctness argument
@@ -472,7 +474,7 @@ Beyond the results cited in the proofs, these enter as black boxes, except (G8),
   its child bags as we read it off [8], and spanning trees of diameter $O(D\log n)$ per bag.
   [1] states height $O(D)$, which [8] does not give; the difference costs one log factor.
   This is needed only for the induced form of the labels (`notes/LEMMA15.md` §3 to §6). The
-  final theorems use the region decomposition of §9, which is constructed and analysed there;
+  written route of that note uses the region decomposition of §9, which is constructed and analysed there;
   its height bound and bag identifiers are only sketched.
 - **(G3) Realization**, [10, Thm 1], with the size bound of [10, Section 5]. It gives existence
   only, so a bag centre searches exhaustively, which takes exponential local time (CONGEST does
@@ -503,7 +505,7 @@ since (G8) is proved (`cutDuality`).
 Lean 4 (`leanprover/lean4:v4.36.0-rc1`) with Mathlib; the exact Mathlib revision is pinned in
 `lean/lake-manifest.json` and in `lean/lakefile.toml`. All theorems depend only on the
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`.
-`lake env lean SsspFlow/Axioms.lean` prints the axioms of every named theorem; its output is in
+`lake env lean SsspFlow/Axioms.lean` prints the axioms of the main theorems and lemmas; its output is in
 `lean/axioms.txt`. In a fresh clone, run
 `lake exe cache get` before `lake build`, or Lake compiles all of Mathlib from source.
 
@@ -1281,7 +1283,7 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
     graph (`tail_eq_iff`, `toRot_connected`). `triNet_planar` is an instance.
 - `lean/SsspFlow/LabelHypothesis.lean`: statements in this model.
   - `LabelHypothesis`, for one algorithm per $n,e,D$ on all planar networks with these parameters and
-    with arc lengths at most $(n+2)^K$, with the word sizes and the rounds as part of the statement.
+    with arc lengths in $[1, (n+2)^K]$, with the word sizes and the rounds as part of the statement.
     `labelHypothesis_of_boxes` in `lean/SsspFlow/LabelFinal.lean` proves it from the propositions below, and
     `labelHypothesis_of_cited` in `lean/SsspFlow/AggFinal.lean` without `AggBox`.
   - `lemmaV_chain₂` and `LabelWitness.query_bound` prove Lemma V for the values that the labels
@@ -1626,7 +1628,7 @@ standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorr
   triangle with unit lengths, correct labels exist and `girth` lies in $[1, 2]$.
 
 Not formalized: the proofs of the cited propositions other than `AggBox` and `SmoothingBox`, among them `LDDBox`, the minimum cut of
-Theorem C, Theorem C′, the construction of the tiles and the rest of Lemma 14′, and Lemmas R5 and R7. Of Theorem D,
+Theorem C, Theorem C′, the naming of the sides and the cut edges in Theorem D, the construction of the tiles and the rest of Lemma 14′, and Lemmas R5 and R7. Of Theorem D,
 Lemmas S1 and S2 and the facts of Lemma O that the recursion uses are formalized, in a split model of the incisions on
 the cut of a planar map along a shortest path between corners of two different faces: a run of the recursion on the
 cut exists, every length it computes is a length $\lambda_t$, and the least of them is the least $\lambda_t$.

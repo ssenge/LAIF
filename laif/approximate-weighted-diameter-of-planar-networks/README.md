@@ -1,6 +1,6 @@
 # Approximate eccentricities of weighted planar networks
 
-Posted 8 Dec 2026. Status: Claim, with the proof below and the checks in [`sim/`](sim/); the value bounds of Lemmas C and F in Lean, in abstract form, see [Lean](#lean).
+Posted 8 Dec 2026. Status: Proof.paper, with the proof below and the checks in [`sim/`](sim/); the value bounds of Lemmas C and F, the count of Lemma 3, the error budgets of Lemmas E and 5 and the height of the decomposition in Lean, in abstract form, see [Lean](#lean).
 
 ## Result
 
