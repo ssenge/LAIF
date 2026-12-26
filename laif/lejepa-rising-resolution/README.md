@@ -55,6 +55,19 @@ STL-10 reduced to 64 px: 25000 unlabelled images for training, a linear probe on
 
 **Observation 7 (one weight for both sizes).** Of the three weights, 0.02 is the best at both resolutions, and the weight matters at both: between the best and the worst mean lie 4.0 points at 32 px and 4.8 at 64 px. So in this set-up the weight need not be tuned again for the smaller images. The grid is coarse (factor 4), so the best weights can still differ by less than that.
 
+### Half of the time on STL-10
+
+The lengths of Observation 9, 48 epochs at half resolution against 36 at full resolution, were taken over unchanged, and the condition for a success was fixed before the runs: half resolution at least as good on average, no seed more than 1 point worse, at most 55 % of the time. Weight 0.02, seeds 3, 4 and 5, read at 64 px:
+
+| Training | Seed 3 | Seed 4 | Seed 5 | Mean | kNN, mean | Minutes, mean |
+|---|---|---|---|---|---|---|
+| 48 epochs at 32 px | 71.35 | 72.43 | 72.10 | 71.96 | 66.20 | 38.1 |
+| 36 epochs at 64 px | 71.44 | 71.61 | 71.54 | 71.53 | 66.00 | 79.7 |
+
+**Observation 10 (half of the time on STL-10).** Half resolution needs 48 % of the training time and meets the condition: the mean is 0.43 points higher (−0.09, 0.81, 0.56), and with kNN 0.20 points higher. The 95 % interval of the mean difference, paired by seed, is −0.72 to 1.58, so this shows about equal accuracy and not a gain. The features differ in another way: their effective rank (exponential of the entropy of the covariance spectrum) at 64 px is only 2.1 to 2.7 after training at 32 px, against 15.9 to 19.3 after training at 64 px. The linear probe standardizes the features; other uses may react to this.
+
+One run of each kind was paused during training because of other programs on the laptop (13 and 60 minutes, not counted).
+
 ## When small images lose nothing: linear encoders
 
 Setting of [`lejepa-linear-dynamics`](../lejepa-linear-dynamics/): two jointly normal views x, x' ∈ ℝ^d with zero mean, equal covariance Σ ≻ 0 and symmetric cross-covariance, Δ = E(x − x')(x − x')ᵀ, a linear encoder W ∈ ℝ^{K×d}, K ≤ d, and the population loss
@@ -90,6 +103,7 @@ So the image size matters at the optimum only through the costs of the r feature
 | Observation 5 | Empirical.simulated |
 | Observations 6 and 7 | Empirical.simulated (this set-up only) |
 | Observations 8 and 9 | Empirical.simulated (this set-up only, two seeds) |
+| Observation 10 | Empirical.simulated (this set-up only) |
 
 **Scope.** The theorem is about minimizers of the population loss for linear encoders and normal views, not about the speed of training. Experiments: two data sets with small images, ResNet-18, three seeds, and two for the longer training on CIFAR-10 (at most 84 epochs). The variants with epochs at half resolution see more data in the same time (28 and 20 epochs against 12, 84 and 48 against 36), so the gain can come from the larger number of cheap steps; at an equal number of epochs only Observation 2 applies. For still longer training or larger data sets the order may change, as the ImageNet values of [4] suggest. The resolution schedules of [2] to [5] were not compared.
 
@@ -107,7 +121,7 @@ So the image size matters at the optimum only through the costs of the r feature
 
 ## Files
 
-`sim/costs.py` and `sim/costs_sizes.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the first table, the untrained network, the two short runs and the six longer runs). For STL-10: `sim/stl10_64.py` (data), `sim/res_stl.py` and `sim/runs_stl.jsonl` (the 18 runs).
+`sim/costs.py` and `sim/costs_sizes.py` (Observation 5), `sim/res_cifar.py` (the 20-epoch runs used an earlier version without the resolution option, otherwise with the same training and evaluation code) and `sim/runs.jsonl` (the twelve runs of the first table, the untrained network, the two short runs and the six longer runs). For STL-10: `sim/stl10_64.py` (data), `sim/res_stl.py` and `sim/runs_stl.jsonl` (the 18 runs and the six longer ones).
 
 ## References
 
