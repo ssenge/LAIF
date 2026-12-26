@@ -16,6 +16,7 @@ import CdsBcastFull
 import CdsTheorem5
 import CdsPlanar
 import CdsUniform
+import CdsBounded
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -300,3 +301,27 @@ import CdsUniform
 #print axioms CdsUniform.uniform_nonvacuous
 #print axioms CdsUniform.uniform_nonvacuous_random
 #print axioms CdsUniform.out_zero
+#print axioms CdsBounded.net_adj
+#print axioms CdsBounded.net_adj_e
+#print axioms CdsBounded.inpE_e
+#print axioms CdsBounded.inpE_off
+#print axioms CdsBounded.absent_run
+#print axioms CdsBounded.absent_broadcast
+#print axioms CdsBounded.walk_lift
+#print axioms CdsBounded.wreach_card
+#print axioms CdsBounded.crossing_em
+#print axioms CdsBounded.crossing_ex
+#print axioms CdsBounded.cost_em
+#print axioms CdsBounded.key5_em
+#print axioms CdsBounded.cwalk_em
+#print axioms CdsBounded.cwalk_ex
+#print axioms CdsBounded.delC_em
+#print axioms CdsBounded.sC_em
+#print axioms CdsBounded.mem_outB
+#print axioms CdsBounded.fullB_broadcast
+#print axioms CdsBounded.bounded_total
+#print axioms CdsBounded.cds_theorem5_twelve_bounded
+#print axioms CdsBounded.cds_theorem5_two_bounded
+#print axioms CdsBounded.bits_bounded
+#print axioms CdsBounded.outB_allTrueB
+#print axioms CdsBounded.bounded_nonvacuous
