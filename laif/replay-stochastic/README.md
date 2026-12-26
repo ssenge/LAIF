@@ -18,7 +18,7 @@ Theorems 1 and 2 give the worst-case rate Θ(√(dT)) over intersection-closed c
 
 ## Model
 
-This is the replay setting of [1] (Definitions 2 and 3 there). X is a domain, H a class of subsets of X, D a distribution on X. In round t = 1, …, T:
+This is the replay setting of arXiv v1 of [1] (Definitions 2 and 3 there), read so that nature may choose between the true label and a replay after seeing the point. The definitions do not spell out this order; the proof of Lemma 4 there uses it for i.i.d. points. X is a domain, H a class of subsets of X, D a distribution on X. In round t = 1, …, T:
 
 1. the learner outputs a hypothesis h_t ⊆ X,
 2. a point x_t is drawn from D, independently of the past,
@@ -30,7 +30,7 @@ H is intersection-closed if it is closed under arbitrary intersections. For S co
 
 ## Relation to [1]
 
-For intersection-closed classes and i.i.d. points, [1] states the upper bound O(min{ThD(H), d log T}) and, for deterministic learners, a lower bound Ω(min{ExThD(H), log T}), where ExThD(H) is of the order of ThD(H) for these classes, and asks for the gap to be closed. The analysis of the d log T term considers the nature that always shows the true label. In the model as stated above, nature may also replay a label after seeing x_t. It can then hide the large updates and show only the small ones, which gives the larger rate √(dT). This hints at a possible gap between the stated model and the assumption behind the d log T bound. The comparison refers to the arXiv version of [1].
+For intersection-closed classes and i.i.d. points, [1] states the upper bound O(min{ThD(H), d log T}) and, for deterministic learners, a lower bound Ω(min{ExThD(H), log T}), where ExThD(H) is of the order of ThD(H) for these classes, and asks for the gap to be closed. The analysis of the d log T term considers the nature that always shows the true label. In the model as stated above, nature may also replay a label after seeing x_t. It can then hide the large updates and show only the small ones, which gives the larger rate √(dT). This hints at a possible gap between the stated model and the assumption behind the d log T bound. The comparison refers to arXiv v1 of [1] only, under the reading given in the model section.
 
 The d log T bound does hold in two natural variants:
 
