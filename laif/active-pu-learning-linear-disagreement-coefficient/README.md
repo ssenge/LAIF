@@ -2,7 +2,7 @@
 
 _26 December 2026_
 
-Limits: realizable setting, continuous distribution (no atoms), the unlabeled pool is free and set masses under the distribution are treated as known (as in [663]); the learner knows the disagreement coefficient θ; the lower bound is for VC dimension 1 and carries a logarithmic gap (ln θ against 1/ln θ). The agnostic setting and discrete distributions are not treated. For π < ε with unknown coin bias ω the factor ε/π in Theorem 3 is not shown to be necessary.
+Limits: stated as of v1 of [663] (arXiv, 2 February 2026); realizable setting, continuous distribution (no atoms), the unlabeled pool is free and set masses under the distribution are treated as known (as in [663]); the learner knows the disagreement coefficient θ; the lower bound is for VC dimension 1 and carries a logarithmic gap (ln θ against 1/ln θ). The agnostic setting and discrete distributions are not treated. For π < ε with unknown coin bias ω the factor ε/π in Theorem 3 is not shown to be necessary.
 
 In active learning from positive and unlabeled examples [663] the learner has a free pool of unlabeled points and may query a point; a query returns "positive" if the label is 1 and an independent coin of bias ω succeeds, and nothing otherwise. With θ the disagreement coefficient (θ = sup over h in the class H and r > 0 of Pr[DIS(B(h, r))]/r), VC dimension d, and π = Pr[label = 1], [663] gives label complexity O(ln(1/ε) θ² (d ln θ + lnln(1/ε) + ln(1/δ))/ω) when π is known (Theorem 4.3) and an additional term of order θ d ln(θ/π)/(π² ω) when π and ω are unknown (Theorem 5.5); it has no lower bound for active PU learning and asks in Section 6 whether the dependence θ² is fundamental or can be reduced to θ.
 
