@@ -517,6 +517,8 @@ above.
 Lean 4 (`leanprover/lean4:v4.36.0-rc1`) with Mathlib; the exact Mathlib revision is pinned in
 `lean/lake-manifest.json`. Every theorem below depends only on the standard axioms (`propext`,
 `Classical.choice`, `Quot.sound`). There is no `sorry`.
+After `lake build`, `lake env lean Axioms.lean` prints the axioms of every theorem; its output is in
+`lean/axioms.txt`.
 
 The random centre set is modelled exactly: `E p A f` is the expectation of `f D` over a random
 subset `D ⊆ A` that contains each element independently with probability `p`.
