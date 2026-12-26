@@ -109,7 +109,7 @@ The Max-3-Cut game on the weighted graph with vertices 0, ..., 7 and weight matr
 All scripts use Python 3 with the standard library only, from the folder `sim/`.
 
 - `python3 check_table.py` recomputes the coefficient table of Result 1 for k = 3, 4, 5 with exact fractions, by enumerating all injective maps τ, and checks the final inequality 2k·G − U ≤ k·D + k·E for every edge class. It also checks the 9-vertex instance (maximum cut 30 over all 3^9 colourings, six movers going from payoff 6 to 7).
-- `python3 verify.py inst7_best.json` and `python3 verify.py inst7_D90.json` print the exact value g − 1 of Result 2 over all colourings and deviations.
+- `python3 verify.py inst8_best.json`, `inst7_best.json` and `inst7_D90.json` print the exact value g − 1 of Result 2 over all colourings and deviations.
 
 ## Not formalized
 
