@@ -214,7 +214,7 @@ R0 = b m^2 = z/(S* F(z)) > 1. By continuity the same holds with a small probabil
    goes to the 2-cycle (S,X,I) = (0.19, 0, 0.1539), (0.1, 0.171, 0). There bI = 1.539 > 1, so F = 1 at every second step; the cycle attracts nearby
    interior orbits, because the smaller cohort is multiplied by b m^2 * 0.1 = 0.81 every two steps. More generally F = bI has a = 1 > th always, so every endemic point on the linear part is unstable in this SEIR map.
 2. SIR, k = 0, contact reduction when prevalence is high: F = 1 - exp(-z e^{-z}), z = bI, m = 0.9, b = 60, R0 = 54. The endemic equilibrium
-   z* = 3.1711 is unique, a = -2.03 < -0.941, eigenvalue modulus 2.108. The computed orbit is a 3-cycle.
+   z* = 3.1713 is unique, a = -2.03 < -0.941, eigenvalue modulus 2.109. The computed orbit is a 3-cycle.
 3. SIR, k = 0, cooperative infection: eigenvalues have product am, so a > 1/m gives instability. If F = z - cz^2 + ... with c < 0,
    a small z* and m near 1 satisfy this with R0 > 1. F = 1 - exp(-z-2z^2), m = 0.99, b = 3: R0 = 2.97, a = 1.0279, |eigenvalues| = 1.0088.
    In contrast, for the SIR map with any k the endemic equilibrium is locally stable for all 0 <= a <= 1 (Jury test: det = m(1-mk)a + m^2 kE < 1,
