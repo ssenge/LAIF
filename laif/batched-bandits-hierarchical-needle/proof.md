@@ -151,3 +151,26 @@ for every history h.
 
 **Corollary 3.** Take ln M = c′ α² m^(−6)/(L² ln L) (an integer M ≥ 10⁴). Then log(NT) = O(α²) and every randomized algorithm has regret at least c α³ Σ/(L³ ln L) on some instance, for L ≥ 4, α = m^(2^(L+1)); in particular no bound of the form O(α² Σ + Σ log(NT)) holds uniformly over N, T and batch structures. More generally, for L ln α ≤ ln M ≤ c′ α² m^(−6)/(L² ln L) one has ln M = Θ(log(NT)) on the structure of Theorem 3, so the regret is at least α² √(log(NT)) Σ divided by a power of log log α, against the upper bound O(α² log(NT) Σ) of [645]. The statement concerns structures with N ≥ M α^(L−3/2) arms; it says nothing for a fixed number of arms.
 
+## 11. Two arms: regret of order (α + ln T)/Δ
+
+**Theorem 4.** Let N = 2, rewards in [0, 1], T ≥ 2 known, the batches fixed and known, α = max_j b_j/t_(j−1) with t_0 = 1 (so α ≥ b_1), and Δ the gap. There are an algorithm F and an absolute constant C such that for every gap Δ ∈ (0, 1] its expected regret is at most min{Δ T, C (α + ln T)/Δ}. The upper bound of [645] for two arms is of order α ln T/Δ (its Proposition 3 with N = 2); the bound here has the sum α + ln T in place of the product.
+
+*Algorithm F.* Merge consecutive batches until b_1 ≥ 2 and b_j ≥ 2 b_(j−1) for all j ≥ 2 as in [645]; then t_(j−1) ≤ 2 b_(j−1) ≤ b_j for all j except possibly the last, and the hardness of the merged structure is at most 4α + 2. Batch 1: split evenly. Before batch j ≥ 2: let n_j be the smaller of the two pull counts, d_j the difference of the empirical means of the first n_j samples of each arm, x_j = n_j d_j². The leader is the arm with the larger empirical mean on these samples (sign of d_j). With K = 2048 the other arm gets
+
+ min{ b_j/2, max{ ⌈(b_j/2) e^(−x_j/64)⌉, 1[x_j ≥ 1] (K ln T/d_j² − its pull count)⁺ } }
+
+pulls, rounded up, and the leader gets the rest of the batch.
+
+*Proof.* Let arm 1 be the best, t = t_(j−1), z = t Δ². Rewards in [0, 1] give a sub-Gaussian proxy variance of 1/2 for each centred term.
+
+1. *Concentration.* For a dyadic block of values of n, the probability that some n in the block has √n |d(n) − Δ| > √λ is at most 2e^(−λ/4) (maximal inequality; the union over n in the block handles the random n_j, because d(n) is defined on the first n samples of each arm).
+2. *Shortage.* Call batch j *done* if n_j Δ² ≥ (K/4) ln T. Let f_j(r) = P(j not done and n_j < t_(j−1)/(8r)), r ≥ 2. Both arms receive at least b_(j−1)/2 ≥ t_(j−1)/4 pulls from the even part (the leader gets at least b/2 and the quota of the other arm is at least (b/2)e^(−x/64)), hence n_j ≥ t_(j−1) e^(−x_(j−1)/64)/4, and n_j < t_(j−1)/(8r) forces x_(j−1) ≥ 64 ln r. If the deviation of d at n_(j−1) were at most √x_(j−1)/2, the sign of d would be right and d ≤ 2Δ, so the top-up would make j done or give each arm half of the batch, a contradiction. So the deviation exceeds √(16 ln r), which has probability at most 2r^(−4) per dyadic block; the blocks with n_(j−1) ≥ t_(j−2)/(8r²) number at most 2 log₂ r + 4. Hence f_j(r) ≤ (4 log₂ r + 8) r^(−4) + f_(j−1)(r²) with f_2 = 0, which gives f_j(r) ≤ C r^(−3) uniformly in j.
+3. *Batches with z < 1.* The cost is at most Δ b_j ≤ α z/Δ; z at least doubles from batch to batch, so these batches cost O(α/Δ) in total (batch 1 costs at most Δ b_1 ≤ α Δ ≤ α/Δ, since b_1 ≤ α and Δ ≤ 1).
+4. *Batches with z ≥ 1 that are not done.* On the event n_j ≈ t 2^(−i) the leader is wrong or d_j < Δ/2 with probability at most 2e^(−c z/2^i), and the cost is at most α z/Δ; otherwise x_j ≥ n_j Δ²/4 and the exponential quota costs at most (α z/Δ) e^(−c z/2^i). With step 2 the expected cost is at most (C α z/Δ) Σ_i min{2^(−3i), e^(−c z/2^i)} ≤ C α (ln z + 1)³/(z² Δ); since z at least doubles, the total over these batches is O(α/Δ).
+5. *Done batches.* A wrong leader or d_j < Δ/2 has probability at most T^(−2) there (n_j Δ² ≥ 512 ln T), and otherwise x_j ≥ 128 ln T, so the quota e^(−x_j/64) is at most T^(−2): total O(1/Δ).
+6. *Top-ups.* While d_j ≥ Δ/2 the target for the worse arm is at most 4K ln T/Δ² pulls in total (not per batch), so all top-ups together cost at most 4K ln T/Δ. Top-ups under the bad event are inside steps 4 and 5; rounding the quotas up costs at most Δ per merged batch, O(ln T) in total.
+
+Adding the contributions, the regret is O((α + ln T)/Δ), and it is at most Δ T trivially. ∎
+
+*Remark.* The α-part is paid only through b_j ≤ α t_(j−1) times the probability (or the quota) of a pull on the wrong arm, which sums over the doubling grid because the exploration rate decays like e^(−c x) from x = O(1) on; ln T is paid once, by a cap on the total pull count of the worse arm. Plain successive elimination keeps an even split until x ≈ ln T, so its last undecided batch can cost α ln T/Δ.
+
