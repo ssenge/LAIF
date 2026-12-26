@@ -117,6 +117,8 @@ In both circuits each CNOT is followed by the two rotations of its row, as above
 - `sim/hp_cert.py`: the high-precision refinement and the check of Theorem 4 (`python hp_cert.py --check hp_8_2.txt`, needs mpmath), and of Theorem 5 (`python hp_cert.py --check hp_g8_2.txt`). The check, including the interval enclosure, runs from the certificate files alone; the refinement starts from double-precision solutions that are not included. `sim/anneal.py` is the local search over CNOT placements that found the circuits of Theorems 4 and 5 (the grid via `EDGES=0-1,1-2,2-3,4-5,5-6,6-7,0-4,1-5,2-6,3-7`), and `sim/nullgauge.py` and `sim/polish.py` fix its free directions and polish it to double precision before the refinement.
 - `sim/search.py`: numerical search over CNOT placements with real rotations and an exact gradient. It found the circuits of Theorems 1 to 3 (`python search.py 4 2 5 6`; for five and six qubits it samples placements, for example `python search.py 5 2 9 4 4000 6` or `python search.py 6 3 14 3 1500 23`).
 
+Related work: [4] reports circuits with fewer two-qubit gates (CZ, equivalent to CNOT up to single-qubit gates) for D(6, 2), D(6, 3) and D(8, 2), namely 12, 11 and 20, and agrees with the counts above for D(4, 2) and D(5, 2).
+
 ## Use of AI
 
 The circuits, checks and text were produced with Claude Opus 5.5.
@@ -126,3 +128,4 @@ The circuits, checks and text were produced with Claude Opus 5.5.
 1. H. Wang, B. Tan, J. Cong, G. De Micheli. Quantum state preparation using an exact CNOT synthesis formulation. arXiv:2401.01009.
 2. H. Wang, D. B. Tan, J. Cong. Quantum state preparation circuit optimization exploiting don't cares. ICCAD 2024. arXiv:2409.01418.
 3. A. Bärtschi, S. Eidenbenz. Short-depth circuits for Dicke state preparation. IEEE International Conference on Quantum Computing and Engineering (QCE), 2022, pp. 87–96. arXiv:2207.09998.
+4. A. Larionov. An 11-CZ circuit for the Dicke state D(6,3), with a proof that it is exact, and two-qubit gate counts for small Dicke states. Zenodo, doi:10.5281/zenodo.25052953 (2026).
