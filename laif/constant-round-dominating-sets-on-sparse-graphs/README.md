@@ -16,6 +16,10 @@ On classes that exclude a fixed minor this was shown in [6], and for general cov
 
 **Theorem 4.** Let t ≥ 1. On the graphs in C(d, β) without a subgraph K_{2,t}, that is, in which any two vertices have fewer than t common neighbours, Theorems 1, 2 and 3 hold in broadcast CONGEST, where every vertex sends one message of O(log n) bits per round, the same to all neighbours. The number of rounds depends only on d, β, t and ε.
 
+**Corollary 5.** Let d ≥ 3 be an odd integer and ρ ≥ 1 rational. On the graphs with mad(G) ≤ d in which every nonempty minor has at most ρ times as many edges as vertices, a constant-round algorithm in broadcast CONGEST computes a dominating set of size at most (d + 1 − 1/(16d⁵)) γ_f(G). The number of rounds depends only on d and ρ.
+
+Every class that excludes a fixed minor has such a ρ. In [2, Section I, open problem 2] it is asked whether, for integers 2a, an excluded minor and a density of at most a in all subgraphs suffice for the ratio 2a + 1; Corollary 5 with d = 2a shows this for odd 2a. For planar graphs of girth at least 6, where d = 3, the ratio is 4 − 1/3888, compared with 4 in [2, Theorem C].
+
 In [1] the ratio d + 1 + ε was obtained on these classes against γ(G), and five questions were stated, among them the following. Question 5.1 asks for the same ratio against γ_f(G); Theorem 2 gives it. Question 5.3 asks whether for every real d ≥ 2 some such class admits no constant-round algorithm with a ratio below d + 1. For even integers d this holds by the lower bound in [1, Section 3.9]; by Theorem 3 it does not hold for any other d ≥ 2. Question 5.4 asks whether ε can be removed from d + 1 + ε; by Theorem 3 it can for every d ≥ 2 that is not an even integer. For d = 2 it can be removed by [2, Theorem C], and for even d ≥ 4 on classes in which all minors have density at most d/2, again by [2, Theorem C]. Question 5.5 asks for the ratio d + 1 + ε in the CONGEST model; Theorem 4 gives it, against γ_f, for the graphs without a subgraph K_{2,t}.
 
 | Class C(d, β) | Previous best bound | Here |
@@ -127,6 +131,10 @@ The constants ρ, η, Q and the sets U and T are those of Steps 1 to 3 above, wh
 
 Remark. The class contains the graphs obtained from arbitrary graphs by subdividing every edge three times, with d = 3, t = 2 and a common β, so it is not contained in any class with an excluded minor. For even d it contains the powers of paths of the lower bound in [1, Section 3.9], with t = d.
 
+## Proof of Corollary 5
+
+By [2, Theorem 6.13], the solver behind [2, Theorem A], a constant number of broadcast CONGEST rounds gives a fractional dominating set x ≤ 1 of weight at most (1 + δ) γ_f(G) with δ = 1/(16d⁵(d + 1)). The rounding for odd d in the proof of Theorem 3 uses only this and mad(G) ≤ d, and by the last paragraph of the proof of Theorem 4 it runs in broadcast CONGEST in a number of rounds that depends only on d; that paragraph does not use the condition on K_{2,t}. A planar graph of girth at least 6 has fewer than 3/2 times as many edges as vertices, and so has every subgraph. ∎
+
 ## Numerical checks
 
 The scripts in [`sim/`](sim/) test single steps on small graphs and stop with an error if a bound fails. The constants of Theorem 1 are too large to run the whole algorithm.
@@ -140,7 +148,7 @@ The scripts in [`sim/`](sim/) test single steps on small graphs and stop with an
 - The number of rounds depends on d, β and ε and is not optimized. Messages are unbounded except in Theorem 4.
 - The constants c_d are not optimized. For d that is not an integer, the constant given by the proof tends to 0 as d approaches an integer.
 - In general a bound on mad(G) alone is not enough for a constant ratio in a constant number of rounds. As noted in [1], a known lower bound shows this already for graphs of arboricity two.
-- Cited and not proved here: [1, Claims 3.5 to 3.7, Proposition 3.8, Lemmas 3.2, 3.14 and 3.15] with the changes described above, [2, Lemmas 7.1 and E.2], the weak 2-colouring of [4] and the solver of [5].
+- Cited and not proved here: [1, Claims 3.5 to 3.7, Proposition 3.8, Lemmas 3.2, 3.14 and 3.15] with the changes described above, [2, Lemmas 7.1 and E.2 and Theorem 6.13], the weak 2-colouring of [4] and the solver of [5].
 - Not formalized in Lean.
 
 ## References
