@@ -47,8 +47,8 @@ pages of {0, ..., k − 1}.
 
 - Sequence (k, b_1, ..., b_{k−1}), advice a at time 1 and a correct advice at every later time. The advice a is correct
   (a is never requested again). OPT = 1: evict a at time 1, and all later requests are hits. Strict consistency bounds the
-  expected cost by 1. If the algorithm evicts a page b_j at time 1, it faults at time j + 1, so the expected cost is
-  1 + Pr[evicts a page other than a] and the algorithm evicts a at time 1 with probability 1. At time 1 it has seen only (k, advice a).
+  expected cost by 1. If the algorithm evicts a page b_j at time 1, it faults at time j + 1, so the expected cost is at least
+  1 + Pr[evicts a page other than a], and the algorithm must evict a at time 1 with probability 1. At time 1 it has seen only (k, advice a).
 - Sequence (k, a). OPT = 1 (evict any other page). The algorithm has evicted a, so it faults at time 2: cost 2.
 
 Hence the robustness is at least 2. ∎
