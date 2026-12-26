@@ -24,12 +24,12 @@ Condition (a) holds whenever the 2-core of H is 2-connected, for example for a c
 
 | H | Previous lower bound | This folder |
 |---|---|---|
-| four-cycle C4 = K_{2,2} | Ω(N) | Ω(N^{19/18}) |
+| four-cycle C4 = K_{2,2} | Ω(N) | Ω(N^{19/18}) (also shown in [4]) |
 | even cycle C_{2ℓ} | Ω(N) | Ω(N^{1 + 1/(6(2ℓ−1))}) |
 | K_{a,b}, 2 ≤ a ≤ b | N^{β_r − o(1)} for a = b = r ≥ 10 [2] | Ω(N^{1 + 1/(6(a+b−1))}) |
 | triangle | Ω(N^{13/12}) [1] | Ω(N^{13/12}) (the same) |
 
-To our knowledge these are the first superlinear lower bounds for the four-cycle, for even cycles, for K_{a,b} with 2 ≤ a ≤ 9 and b ≥ a. Gilani and Zhou list the four-cycle and K_{r,r} with r < 10 as open [2, Section 1.4]. For larger parts, [2] implies N^{β_r − o(1)} for K_{a,b} whenever ⌈a/d⌉ = ⌈b/d⌉ = r ≥ 10 for some d, by replacing each vertex with d independent twins; for example N^{181/180 − o(1)} for K_{19,20}. For non-bipartite H the bound Ω(N^{13/12}) of [1] is at least as large, so the new cases are the bipartite ones. Counting the extensions of larger patterns gives sharper bounds for dense H, for example Ω(N^{41/38}) for K_{3,3} and Ω(N^{615/542}) for K_{10,10}; see [complete-bipartite-quantum-lower-bounds](../complete-bipartite-quantum-lower-bounds/).
+To our knowledge these are the first superlinear lower bounds for even cycles of length at least 6 and for K_{a,b} with 2 ≤ a ≤ 9, b ≥ a and (a,b) ≠ (2,2). The bound Ω(N^{19/18}) for the four-cycle was shown independently in [4]. Gilani and Zhou list the four-cycle and K_{r,r} with r < 10 as open [2, Section 1.4]. For larger parts, [2] implies N^{β_r − o(1)} for K_{a,b} whenever ⌈a/d⌉ = ⌈b/d⌉ = r ≥ 10 for some d, by replacing each vertex with d independent twins; for example N^{181/180 − o(1)} for K_{19,20}. For non-bipartite H the bound Ω(N^{13/12}) of [1] is at least as large, so the new cases are the bipartite ones. Counting the extensions of larger patterns gives sharper bounds for dense H, for example Ω(N^{41/38}) for K_{3,3} and Ω(N^{615/542}) for K_{10,10}; see [complete-bipartite-quantum-lower-bounds](../complete-bipartite-quantum-lower-bounds/).
 
 ## The argument
 
@@ -111,6 +111,8 @@ Run it with `python3 check.py` (about 3 seconds).
 [2] A. S. Gilani, X. Zhou. Superlinear quantum query lower bounds for subgraph detection. arXiv:2609.40263, 2026.
 
 [3] A. Cornelissen, A. S. Gilani, S. Patro. Quantum algorithms for path and cycle containment problems. APPROX/RANDOM 2026, LIPIcs 392, 72:1-72:23. arXiv:2605.09017.
+
+[4] T. Lee. A superlinear quantum query lower bound for four-cycle detection. arXiv:2612.16258, 2026.
 
 ## Use of AI
 
