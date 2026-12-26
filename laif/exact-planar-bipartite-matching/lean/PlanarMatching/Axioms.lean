@@ -176,3 +176,5 @@ import PlanarMatching
 #print axioms PlanarMatching.Rounds.card_entries_le
 #print axioms PlanarMatching.Rounds.treewidth_depth_cost
 #print axioms PlanarMatching.Rounds.rounds_nonvacuous
+#print axioms PlanarMatching.insertion_instance
+#print axioms PlanarMatching.GeneralSearch.trim

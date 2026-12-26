@@ -174,3 +174,5 @@
 'PlanarMatching.Rounds.card_entries_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarMatching.Rounds.treewidth_depth_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PlanarMatching.Rounds.rounds_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarMatching.insertion_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarMatching.GeneralSearch.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
