@@ -128,4 +128,4 @@ give stronger bounds and are simpler.
   999982/2542897 (L = 80, 2,542,897 distinct edges), 1999909/5232858 (L = 240), 3333248/8809019 = 0.378390 (167 levels up to 1000, 17,098,486 distinct edges). Lowering one price or reusing a vertex within a level is rejected.
 - `sim/lpfixed.py`, `sim/lpgrid.py`, `sim/make_data.py`: the linear programs that give the multiplicity vectors (HiGHS) and the conversion to data files.
 
-Scope. Upper bound for ρ₃ only; whether the order of ρ₃ − 1/3 is determined is not claimed. The value of the limit of the construction is not known to us.
+Scope. As of v1 of the source, with Hexagon listings and the web searched; coverage of other preprint servers is pending. Upper bound for ρ₃ only; whether the order of ρ₃ − 1/3 is determined is not claimed. The value of the limit of the construction is not known to us.
