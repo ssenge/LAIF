@@ -1,0 +1,10 @@
+Anaheim	2	30	notes=34859.324	wait=2142863.648	worse=0.000
+Anaheim	2	31	notes=1466.784	wait=610876.379	worse=0.000
+Anaheim	2	32	notes=238631.111	wait=2145093.128	worse=0.000
+Anaheim	2	33	notes=3387.401	wait=413668.125	worse=0.000
+Anaheim	2	34	notes=2002.958	wait=214762.964	worse=0.000
+Anaheim	2	35	notes=116506.550	wait=1825442.238	worse=0.000
+Anaheim	2	36	notes=486290.007	wait=4030728.811	worse=0.000
+Anaheim	2	37	notes=144773.153	wait=1034291.927	worse=0.000
+Anaheim	2	38	notes=74056.293	wait=769863.795	worse=0.000
+Anaheim	2	39	notes=4078.111	wait=1183160.445	worse=0.000

@@ -22,6 +22,7 @@ Posted 2026-12-23.
 | A narrow place with a queue that one vehicle can pass per slot, each vehicle with another way of its own; no knowledge of vehicles that start later | Factor 2 for waiting plus rejection of jobs of length one on one machine [17]; no constant factor on machines that share jobs [18]; to our knowledge no bound for vehicles that drive to a queue and can turn back | Driving there, waiting for a limited time and turning back costs at most 5 times the best plan, without news between junctions; if vehicles cannot turn back, every rule without such news loses a factor of at least (2/9)√k with k junctions; taking the shortest way of the moment has no constant factor, even with full present news; with three narrow places no rule has one (Theorem 12) | Proof.paper |
 | The same narrow place; a vehicle that has set out must pass, places at the driving time τ tell each other of their vehicles after the time δ | Theorem 12; to our knowledge no bound that depends on the delay | Waiting for the news and then driving in a computed order costs at most 2 + δ/τ times the best plan, for any number of places; every rule costs at least min(T/(4τ), k⌊δ/2⌋/(25T)) times as much with k places and other ways of length T, which is of the same order for k ≥ δ/τ ≥ 2 and the best T (Theorem 13) | Proof.paper |
 | Several roads change at once or shortly after each other; vehicles carry the news of the junctions they have passed and are led on by the best plan for what they know | Data packets that carry the failures they have met, to find a working way [21]; protection routes that are planned in advance for up to F failures [20]; to our knowledge no bound for vehicles that carry news | On some networks the loss is (m − 1)(L − 1) times that of waiting, for any number m of closures and any L; two changes raise the cost by at most the sum of what each does alone plus the overload that the two plans make only together, if no destination is touched by both plans (Theorem 14) | Proof.paper |
+| Closures of one road, and of several roads at once, on the road networks of Sioux Falls and Anaheim; news that travels one road per round, fluid flow without queues | Six fixed areas under the whole network, and one centre, under the same news; to our knowledge no numbers for these rules on road networks | The first informed junction loses 75% (Sioux Falls) and 88% (Anaheim) less than fixed areas for one closure; its form in which vehicles carry news loses 73% and 90% less for two closures at once, and 85% and 88% less than one centre ([Two road networks](#two-road-networks)) | Empirical.simulated |
 
 In words: what a rule loses when capacities change is governed by the age of the news at the junction that has to react. Regions with fast messages keep the news young on long routes. If messages need time for the distance, one centre for a long row of networks loses more than junctions that watch only the roads up to the point where their own alternatives meet again.
 
@@ -529,6 +530,31 @@ For δ ≥ 2τ and with the best T part 2 gives a factor of at least the order m
 
 *Scope.* Part 1 is one network. Part 2 compares costs and not the excess, and it needs destinations that only one plan touches. That the detours have no road in common is not enough: both plans can count the same relief of a road that F overloads. For three and more changes a vehicle that knows two of them plans for a state that is not the true one, and the proof of part 2 does not carry over. With fixed routes for single vehicles in place of shares part 2 can fail.
 
+## Two road networks
+
+*Setting.* The networks of Sioux Falls (24 nodes, 76 roads, largest distance 6 hops) and Anaheim (416 nodes, 914 roads, largest distance 26 hops) with their usual test demand [22], in the flow model of Theorem 3. The demand is scaled such that the best flow without closures just fills the busiest roads, and Λ is twice the mean trip cost. Roads close in one round and open again in one round, long after each other. The loss is the total excess of both changes. The rules start from the best flow for the state before the change.
+
+*Rules.* The *first informed junction* is the rule of Theorem 8 for one closure and the rule of carried news (Theorem 14) for several. *Circles* are those of Theorem 6 for one closure and the merged ones of Theorem 7 for several. *Nested regions* are a tree of halved regions (Theorem 3), *fixed areas* are six areas of equal size under the whole network. *One centre* sits at the node with the smallest mean distance to and from all roads, and vehicles keep the newest plan of the junctions they have met. The sizes of areas and regions were chosen on Sioux Falls, on other random closures, and used on both networks.
+
+Mean loss relative to fixed areas (= 100):
+
+| Rule | Sioux Falls, 1 road | 2 roads | 5 roads | Anaheim, 1 road | 2 roads |
+|---|---|---|---|---|---|
+| First informed junction, carried news | **25** | **27** | **33** | **12** | **10** |
+| Circles | 52 | 106 | 107 | 23 | 69 |
+| One centre | 68 | 179 | 148 | 63 | 83 |
+| Nested regions | 105 | 107 | 107 | 100 | 103 |
+| Fixed areas | 100 | 100 | 100 | 100 | 100 |
+
+One road: each of the 76 roads of Sioux Falls, of which 75 cost anything when closed, and the 60 busiest roads of Anaheim, of which 52 do. Several roads: 10 random sets each.
+
+- *One closure.* The first informed junction loses less than fixed areas on each of these 75 and 52 roads, and less than the centre on 70 and 52 of them. It loses 52% and 49% less than the circles; that it never loses more is Theorem 8.
+- *Two closures at once.* Carried news loses 73% less than fixed areas (t = 3.4 over the 10 sets) and 85% less than the centre (t = 12.4) on Sioux Falls, and 90% (t = 3.3) and 88% (t = 5.1) less on Anaheim, in all 10 sets on each network. In no round does it lose more than waiting until all junctions know.
+- *Five closures at once, Sioux Falls.* 67% less than fixed areas and 78% less than the centre, in all 10 sets; in 2 rounds of all sets it loses more than waiting.
+- *Two closures in different rounds.* 30 pairs of busy roads on each network, the second closure 0 to 6 (Sioux Falls) or 0 to 26 (Anaheim) rounds after the first, and both stay closed. Carried news has 20% and 7% of the loss of ignoring late news, one centre 44% and 50%, shares of 1/2 (Theorem 10) 59% and 54%. It is below the centre in all 30 pairs on each network.
+
+*Scope.* Flow crosses the network within a round and overload costs a price; there are no queues. Every junction knows the map, the demand and the starting flow and solves flow problems for the whole network. Two networks, one level of demand. The loss differs much between the sets: on Anaheim by a factor of more than 300 between the smallest and the largest. Sets of five or more roads are not computed on Anaheim, sets of ten not for carried news, and roads that change again before the news is known everywhere are not covered. By Theorem 14 there are networks on which carried news loses more than waiting by any factor.
+
 ## Files
 
 - `sim/check_any_rule.py`: Theorem 1. Curves passed up and down on random series-parallel networks against a linear program, and the network of part 1 with six hop-by-hop rules.
@@ -545,6 +571,7 @@ For δ ≥ 2τ and with the best T part 2 gives a factor of at least the order m
 - `sim/check_queue.py`: Theorem 12: the rule of part 1 against the exact best plan on 3000 random demands with up to 15 vehicles, and the examples of parts 2 and 3.
 - `sim/check_delay.py`: Theorem 13: waiting for the news against the exact best plan on 3000 random demands, the constants of part 2, and the rule for two narrow places against all plans on 400 random demands.
 - `sim/check_carried_news.py`: Theorem 14: the network of part 1, part 2 on random networks with three destinations, and two networks that show why its conditions are needed.
+- `sim/road_maps/`: the section on two road networks. `maps.py` has the network model and the rules for closures in one round, `carried.py` carried news for the same sets of roads, `two_rounds.py` closures in different rounds, `table.py` prints the numbers of the section from `results/`. The scripts need `SiouxFalls_net.tntp`, `SiouxFalls_trips.tntp`, `Anaheim_net.tntp` and `Anaheim_trips.tntp` from [22], in the folder named by the variable `TNTP`.
 
 ## References
 
@@ -569,3 +596,4 @@ For δ ≥ 2τ and with the best T part 2 gives a factor of at least the order m
 19. O. T. Akgun, R. Righter, R. W. Wolff. Partial flexibility in routeing and scheduling. Advances in Applied Probability, 2013. doi:10.1239/aap/1377868534.
 20. Y. Wang, H. Wang, A. Mahimkar, R. Alimi, Y. Zhang, L. Qiu, Y. R. Yang. R3: resilient routing reconfiguration. ACM SIGCOMM, 2010. doi:10.1145/1851182.1851218.
 21. K. Lakshminarayanan, M. Caesar, M. Rangan, T. Anderson, S. Shenker, I. Stoica. Achieving convergence-free routing using failure-carrying packets. ACM SIGCOMM, 2007. doi:10.1145/1282380.1282408.
+22. Transportation Networks for Research Core Team. Transportation Networks for Research. https://github.com/bstabler/TransportationNetworks.
