@@ -21,7 +21,7 @@ Parameters: d ≥ 2, q prime, k = 2⌈log₈(120 d)⌉ + 2, q ≥ 48 ln(100 d) (
 **(a) Upper bound on D.** Let W be a witness. The coordinate x_0 has singleton lines and contributes 0. If exactly one x_i with i ≥ 1 occurs, then asking N_(j,c) for q − 1 values c finds y_j for each of the 2k coordinates j, which refines every C completely in depth at most 2k(q − 1); so ρ_Q(C) ≤ 2k(q − 1). If two or more such points occur, a line at x_i fixes the label at another x_(i′), i′ ≥ 1, hence fixes β; the line lies in Y_β, and the ⌈k log₂q⌉ queries B_(β,l) refine it completely, so each coordinate contributes at most ⌈k log₂q⌉ and there are at most d of them. Finally log₂K = 2k log₂q ≥ max{2k, ⌈k log₂q⌉}.
 **Lower bound on D.** For W = (Y_β)^d all lines have size q^k and ρ_Q(C) ≥ log₂|C| = k log₂q.
 
-**(b) Non-triviality.** D_Q(H) is a maximum over finitely many W; a maximizer supported on one point x_i extends by x_0 at cost 0 and gives two instances differing at a single point.
+**(b) Non-triviality.** D_Q(H) is a maximum over finitely many W; D_Q(H) is finite, and a maximizer supported on one point x_i extends by x_0 at cost 0, so the maximum is attained by a witness on at least two instances.
 
 **(c) Lower bound on m_Q.** Take D(x_0) = 1 − 8ε and D(x_i) = 8ε/d for i ≥ 1, and m = ⌊dq/(128ε)⌋. Draw β uniformly and, given β, the labels y(x_i) i.i.d. uniform on Y_β. Fix the learner's random seed, so the learner is deterministic and adaptive. Rounds at x_0 carry no information. Let V_i be the number of visits to x_i; E V_i ≤ q/16.
 
