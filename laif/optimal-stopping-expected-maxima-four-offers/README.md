@@ -15,7 +15,7 @@ As of v1 of the source, with Hexagon listings and the web searched; coverage of 
 
 Offers X₁, ..., X₄ are i.i.d. nonnegative from an unknown law F. Write μ_j = E max(X₁, ..., X_j). The gambler observes the offers one at a time and stops at one of them (rules may be randomized and adaptive); the last offer is taken
 if no earlier one was. For a set S of known means, P₄(S) is the largest guarantee, over rules, of the worst ratio E[X_τ]/μ₄ over all laws with the given means; we scale μ₄ = 1.
-For n = 2 the value is (2 + √2)/4 = 0.85355 with both means known [1]; the one-mean value there is at most 332/389 = 0.85347 in [1], and a prior on 11 laws gives 0.85278 (exact rational check in `sim/`).
+For n = 2 the value is (2 + √2)/4 = 0.85355 with both means known [1]; the one-mean value there is at most 332/389 = 0.85347 in [1], and a prior on 11 laws gives 0.85278, so the value in [1] is not tight (not part of the checks below).
 
 ## Upper bound for one mean: 0.80112612
 
