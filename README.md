@@ -1179,6 +1179,12 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 695. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, 2026.
 696. R. I. Oliveira. On the coalescence time of reversible random walks. Transactions of the American Mathematical Society 364(4), 2109-2128, 2012. arXiv:1009.0664.
 697. S. H. Streipert, G. S. K. Wolkowicz, M. Bohner. Derivation and analysis of a discrete predator-prey model. Bulletin of Mathematical Biology 84, 67, 2022. doi:10.1007/s11538-022-01016-4.
+698. A. Cristi, J. Zhang. Sharp sample complexity and polynomial-time learning for the free-order prophet inequality. Hexagon H:2612.03536, 2026.
+699. A. Cristi, J. Zhang. Sharp sample complexity and polynomial-time learning for prophet secretary. Hexagon H:2612.03889, 2026.
+700. J. Correa, A. Cristi, B. Epstein, J. Soto. The two-sided game of Googol. Journal of Machine Learning Research 23(113), 1-37, 2022.
+701. D. Li. The sharp order-selection prophet inequality. arXiv:2612.23684, 2026.
+702. S. Agrawal, J. Sethuraman, X. Zhang. On optimal ordering in the optimal stopping problem. EC 2020, 187-188. doi:10.1145/3391403.3399484, arXiv:1911.05096.
+703. Anonymous. The sharp free-order prophet inequality: allocating arrival times by cumulative price bounds. Zenodo, 2026. https://doi.org/10.5281/zenodo.25213190.
 
 ## Copyright
 
