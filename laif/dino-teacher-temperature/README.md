@@ -17,6 +17,11 @@ encoder, and in [3], from a per-mode linear stability analysis of joint-embeddin
 prototypes in trained DINO-type models (partial prototype collapse) are reported in [4], and centering is derived
 from a constraint on the teacher distribution in [5].
 
+The linear threshold τ_t = ρ₁ τ_s, independent of the teacher rate, is also derived in the public notes [7] (dated
+from 2 December 2026, public since 17 December 2026). They add a stability condition that couples the centre
+momentum m and the teacher momentum β, (1 − m)/(1 − β) > τ_s/τ_t − 1, with training runs on four image data sets;
+that condition is not treated here.
+
 ## Results
 
 - **The boundary is a canonical correlation.** For a linear head on features with second moment Σ and cross-view
@@ -371,3 +376,5 @@ and, for the hysteresis, that a near-uniform start collapses (Lean gives the lin
 5. J. Kittler, S. Atito, M. Awais. Information theoretic underpinning of self-supervised learning by clustering.
    arXiv:2605.11870, 2026.
 6. E. E. Zajac. The Kelvin-Tait-Chetaev theorem and extensions. Journal of the Astronautical Sciences, 1964.
+7. Dutta-06. ijcai-2027: theory notes on centring and sharpening in DINO as a feedback loop.
+   https://github.com/Dutta-06/ijcai-2027, 2026.
