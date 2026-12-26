@@ -6,3 +6,6 @@ import LVUnique.DetLemma
 import LVUnique.DetFull
 import LVUnique.Support
 import LVUnique.DetMoment
+import LVUnique.CondDet
+import LVUnique.Shell
+import LVUnique.Main

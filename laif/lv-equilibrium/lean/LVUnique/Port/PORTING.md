@@ -33,6 +33,16 @@ For Lean 4.36.0-rc1, the ports use ordinary imports of Mathlib and the local dep
 
 The subtype continuity proof uses `continuous_subtype_val`. Monotonicity of the truncation uses `min_le_min le_rfl`.
 
+## CslibFrontier, product densities
+
+Source directory `CslibFrontier/Foundations` of the same library complexitylib.
+
+| Upstream file | Local file | Changes |
+| --- | --- | --- |
+| `MeasureTheory/Integral/Pi.lean` | `Pi.lean` | Statements and proofs unchanged. Ordinary imports, no module visibility annotations, no file overview. |
+| `MeasureTheory/Constructions/PiWithDensity.lean` | `PiWithDensity.lean` | Same. |
+| `Probability/Gaussian/PiDensity.lean` | `PiDensity.lean` | Same. |
+
 ## Apache-2.0
 
 ```text

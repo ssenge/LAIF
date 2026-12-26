@@ -3,6 +3,7 @@ import LVUnique.Homog
 import LVUnique.Count
 import LVUnique.DetFull
 import LVUnique.Support
+import LVUnique.Main
 
 #print axioms LVUnique.count_solutions
 #print axioms LVUnique.existsUnique_solution
@@ -32,3 +33,23 @@ import LVUnique.Support
 #print axioms LVUnique.det_sq_integrable_nonvacuous
 #print axioms LVUnique.det_sq_integral_nonvacuous
 #print axioms LVUnique.det_sq_bound_nonvacuous
+#print axioms LVUnique.split_value
+#print axioms LVUnique.first_moment
+#print axioms LVUnique.first_moment_support
+#print axioms LVUnique.first_moment_nonvacuous
+#print axioms LVUnique.condDet_one
+#print axioms LVUnique.condDet_eq
+#print axioms LVUnique.negDet_le
+#print axioms LVUnique.negDet_small
+#print axioms LVUnique.negDet_small_nonvacuous
+#print axioms LVUnique.shell_tilt
+#print axioms LVUnique.shell_flat
+#print axioms LVUnique.shell_nonempty
+#print axioms LVUnique.psi_le_shell
+#print axioms LVUnique.exponent_gap
+#print axioms LVUnique.choose_exp
+#print axioms LVUnique.support_bound
+#print axioms LVUnique.neg_moment
+#print axioms LVUnique.ae_regular
+#print axioms LVUnique.main
+#print axioms LVUnique.main_nonvacuous
