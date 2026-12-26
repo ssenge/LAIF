@@ -56,8 +56,8 @@ For pairs: |Q| ≤ 5o + 3, |J| ≤ 15·o + 10 ≤ 25·o. ∎
 
 ## Checks
 
-- `sim/simulate_policy.py <seed> <seconds>`: the policy on random instances (333,903 in the reported run), the count bounds hold.
-- `sim/check_lemmas.py <seed> <seconds>`: assertions for steps (2) to (6) at all non-event times (21,959 instances in the reported run).
+- `sim/simulate_policy.py <seed>` (runs 45 seconds): the policy on random instances (333,903 in the reported run), the count bounds hold.
+- `sim/check_lemmas.py <seed>` (runs 45 seconds): assertions for steps (2) to (6) at all non-event times (21,959 instances in the reported run).
 - `sim/stress_policy.c` and `sim/stress_lemmas.c`: an independent stress test with local search, about 4.3 million runs for m = 2 and 3 (bursts, geometric sizes, rounds of the form {95, 235}, {100, 180}, a final stream of unit jobs) and 1.7 million runs with the proof steps asserted at non-event times; no violation of the pointwise bound, the \|Q\| bound,
   the stack invariants or the bound on low jobs. The largest pointwise ratio seen is 6 and the largest flow-time ratio 2.63, so the constant 25 has much slack.
 
