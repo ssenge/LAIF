@@ -17,6 +17,7 @@ import CdsTheorem5
 import CdsPlanar
 import CdsUniform
 import CdsBounded
+import CdsRounds
 
 #print axioms CdsCount.two_mul_card_image_le
 #print axioms CdsCount.components_surj
@@ -325,3 +326,15 @@ import CdsBounded
 #print axioms CdsBounded.bits_bounded
 #print axioms CdsBounded.outB_allTrueB
 #print axioms CdsBounded.bounded_nonvacuous
+#print axioms CdsRounds.lg_pos
+#print axioms CdsRounds.lg_poly
+#print axioms CdsRounds.shorten
+#print axioms CdsRounds.bitsF_gen
+#print axioms CdsRounds.size_rounds
+#print axioms CdsRounds.cds_theorem5_twelve_log
+#print axioms CdsRounds.cds_theorem5_two_log
+#print axioms CdsRounds.univ_totalDom
+#print axioms CdsRounds.one_le_gammaTF
+#print axioms CdsRounds.order_single
+#print axioms CdsRounds.twelve_log_nonvacuous
+#print axioms CdsRounds.two_log_nonvacuous

@@ -1,6 +1,6 @@
 # Connected dominating sets of planar networks in a constant number of rounds
 
-Posted 11 Dec 2026. Status: Theorems 1 and 2 and Corollaries 3 and 4 in Lean, with the number of rounds as r₀ + 3L + 2 for the r₀ rounds of the algorithm of [1] used, assuming Euler's edge bound for planar graphs and the dominating set algorithms of [1]. Theorem 5: Proof.paper, with its algorithm, ratios and message sizes in Lean and the number of rounds there as r₀ + r₂ + 9Ld(3L + 2) for the r₀ and r₂ rounds of the algorithms of [1] and [2] used, assuming in addition the order of [2]; the splitting of the messages of [2] is proved in the text. See [lean](lean/); the proofs are below, with numerical checks of the connection step in [sim](sim/).
+Posted 11 Dec 2026. Status: Proof.Lean.main. Theorems 1 and 2 and Corollaries 3 and 4 in Lean, with the number of rounds as r₀ + 3L + 2 for the r₀ rounds of the algorithm of [1] used, assuming Euler's edge bound for planar graphs and the dominating set algorithms of [1]. Theorem 5 in Lean with messages of ⌊log₂ N⌋ + 1 bits and O(f(ε) log n) rounds, assuming in addition the order of [2], with the rounds and message sizes stated in [1] and [2]. See [lean](lean/); the proofs are below, with numerical checks of the connection step in [sim](sim/).
 
 ## Result
 
@@ -166,13 +166,20 @@ The modules from [`lean/CdsCongest.lean`](lean/CdsCongest.lean) to [`lean/CdsThe
 - `bits_bounded`: if 1 ≤ L ≤ N and R + 1 ≤ N^c, where R bounds the ranks, the messages have at most max(B₀, B₂) + (c + 6)(log₂ N + 1) + 7 bits, with the logarithm rounded down.
 - Non-vacuity. `bounded_nonvacuous` meets the hypotheses on the two given algorithms for N = 2, ε = 1, L = 25 and d = 2, where the single edge is the only network.
 
+[`lean/CdsRounds.lean`](lean/CdsRounds.lean) proves Theorem 5 with its message size and number of rounds, in the model of `CdsBounded.lean`.
+
+- `cds_theorem5_twelve_log` and `cds_theorem5_two_log`: for 0 < ε ≤ 1 and every exponent a there is a constant C such that for every N one deterministic broadcast algorithm with messages of ⌊log₂ N⌋ + 1 bits computes, on every connected planar network with n ≥ 2 vertices, N ≤ n^a and identifiers below N, a connected dominating set with |S| ≤ (12 + ε) γ_{t,f}(G), or with |S| ≤ (2 + ε) γ_t(G), in at most C (⌊log₂ n⌋ + 1) rounds. The constant C does not depend on N or on the network.
+- The hypotheses are `EulerGirth` and the cited results. `TotalDomLog` is the total dominating set algorithm of [1, Theorem F.1] or [1, Theorem D (ii)], with at most c (⌊log₂ N⌋ + 1) rounds and bits per message, which is weaker than the bounds stated there. `OrderLog` is the order of [2, Theorem 3 and Lemma 7]: for every L there are constants d and c such that at most c (⌊log₂ N⌋ + 1) rounds and bits per message give ranks below N^c and weak 3L-reachability sets of at most d vertices. Both are assumed only on networks with N ≤ n^a.
+- `shorten`: an algorithm with messages of at most bM bits and t rounds has the output of an algorithm with messages of b bits and Mt rounds. It is applied to the whole composed algorithm, whose message size `bitsF_gen` bounds for all N and L.
+- The statements hold for any set of bounds N in place of all N. Non-vacuity. `twelve_log_nonvacuous` meets the hypotheses on the cited algorithms for the first theorem at N = 6 and a = 3 and gives a network in which only two of the six identifiers occur; `two_log_nonvacuous` meets those for the second theorem with ε = 1 at N = 2 and a = 1. For a single N the conclusion can also be reached by collecting the whole network, so these examples show that the hypotheses are consistent there, not that they hold for all N.
+
 ## Scope
 
 - The factors 6 and 7 come from [1]. The connection step works on every total dominating set, with |S| < (2 + 4/(L − 1)) |T|, and on every dominating set, with |S| ≤ (3 + 4/(L − 1)) |D|.
-- For Theorems 1 and 2 and Corollaries 3 and 4 the rounds are counted in LOCAL, where the cycles of step 3 are collected with messages of unbounded size. Theorem 5 is stated in broadcast CONGEST with a known bound N as above; its function f comes from the bound d(3L) of [2, Theorem 3], which is not explicit.
+- For Theorems 1 and 2 and Corollaries 3 and 4 the rounds are counted in LOCAL, where the cycles of step 3 are collected with messages of unbounded size. Theorem 5 is stated in broadcast CONGEST with a known bound N as above, in Lean with N ≤ n^a for a fixed a; its function f comes from the bound d(3L) of [2, Theorem 3], which is not explicit.
 - Corollary 4 and the second bound of Theorem 5 assume a common polynomial bound on the identifiers, as [1, Theorem D (ii)].
 - The guarantee of Corollary 3 holds in expectation, as the one of [1, Theorem D (i)].
-- Not formalized: Euler's edge bound for planar graphs of girth g (`EulerGirth`); that r₀ is constant or O(log* n), that r₂ is O(f(ε) log n), that d is bounded by a function of L, that R is polynomial in n and that the given algorithms use messages of O(log n) bits, which come from [1] and [2], so that the total of O(f(ε) log n) rounds follows in the text; the splitting of the longer messages of the order algorithm of [2] into messages of O(log n) bits, which is counted in the text; and the results of [1] and [2]. For Theorem 5 the algorithm in Lean picks the centres by a fixed choice function and not by the smallest identifier.
+- Not formalized: Euler's edge bound for planar graphs of girth g (`EulerGirth`) and the results of [1] and [2], among them that r₀ is constant or O(log* n) in Theorems 1 and 2 and Corollaries 3 and 4 and, for Theorem 5, the bounds on rounds, message sizes, ranks and d in `TotalDomLog` and `OrderLog`. The function f of Theorem 5 is a constant C for each ε in Lean; its form d² L³ is proved in the text. For Theorem 5 the algorithm in Lean picks the centres by a fixed choice function and not by the smallest identifier.
 
 ## References
 
