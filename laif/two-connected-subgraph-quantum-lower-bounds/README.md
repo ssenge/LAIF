@@ -29,7 +29,7 @@ Condition (a) holds whenever the 2-core of H is 2-connected, for example for a c
 | K_{a,b}, 2 ≤ a ≤ b | N^{β_r − o(1)} for a = b = r ≥ 10 [2] | Ω(N^{1 + 1/(6(a+b−1))}) |
 | triangle | Ω(N^{13/12}) [1] | Ω(N^{13/12}) (the same) |
 
-To our knowledge these are the first superlinear lower bounds for the four-cycle, for even cycles, for K_{r,r} with r ≤ 9 and for unbalanced K_{a,b}. Gilani and Zhou list the four-cycle and K_{r,r} with r < 10 as open [2, Section 1.4]. For non-bipartite H the bound Ω(N^{13/12}) of [1] is at least as large, so the new cases are the bipartite ones. Counting the extensions of larger patterns gives sharper bounds for dense H, for example Ω(N^{41/38}) for K_{3,3} and Ω(N^{615/542}) for K_{10,10}; see [complete-bipartite-quantum-lower-bounds](../complete-bipartite-quantum-lower-bounds/).
+To our knowledge these are the first superlinear lower bounds for the four-cycle, for even cycles, for K_{a,b} with 2 ≤ a ≤ 9 and b ≥ a. Gilani and Zhou list the four-cycle and K_{r,r} with r < 10 as open [2, Section 1.4]. For larger parts, [2] implies N^{β_r − o(1)} for K_{a,b} whenever ⌈a/d⌉ = ⌈b/d⌉ = r ≥ 10 for some d, by replacing each vertex with d independent twins; for example N^{181/180 − o(1)} for K_{19,20}. For non-bipartite H the bound Ω(N^{13/12}) of [1] is at least as large, so the new cases are the bipartite ones. Counting the extensions of larger patterns gives sharper bounds for dense H, for example Ω(N^{41/38}) for K_{3,3} and Ω(N^{615/542}) for K_{10,10}; see [complete-bipartite-quantum-lower-bounds](../complete-bipartite-quantum-lower-bounds/).
 
 ## The argument
 

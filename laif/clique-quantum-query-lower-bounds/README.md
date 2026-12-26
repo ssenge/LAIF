@@ -25,7 +25,7 @@ So t = Ω(n^{7/6 − 1/(3(k+1))}). Detection follows by the constant-factor redu
 
 **Corollary 3.** By [2, Theorem 1.3(i)], detecting a fixed connected graph of chromatic number 5 takes Ω(N^{10/9}) quantum queries, and of chromatic number at least 6 takes Ω(N^{47/42}). For chromatic number 4 the bound is Ω(N^{11/10}).
 
-For k ≥ 8 the method below gives only N^{9/8}, below the bounds of [2].
+For k ≥ 8 the method below gives smaller exponents than [2], for example N^{9/8} for K_8 and N^{96/85} for K_9, against 8/7 in [2].
 
 ## The argument
 

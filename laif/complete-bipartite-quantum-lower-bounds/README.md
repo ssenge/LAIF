@@ -22,7 +22,7 @@ For K_{r,r} the exponent is 7/6 − (3r − 4)/(3(3r² − 3r + 1)).
 | K_{18,18} | N^{β_18 − o(1)}, β_18 ≈ 1.1468 [2] | Ω(N^{2111/1838}), 2111/1838 ≈ 1.1485 |
 | K_{a,b}, 3 ≤ a ≤ b | Ω(N^{1 + 1/(6(a+b−1))}) [T] | Ω(N^{7/6 − θ/6}) |
 
-[T] marks the bound of [two-connected-subgraph-quantum-lower-bounds](../two-connected-subgraph-quantum-lower-bounds/) for 2-connected patterns. For K_{10,10}, [T] gives 115/114, above the 181/180 of [2]; for 11 ≤ r ≤ 18 the previous best is from [2]. To our knowledge these are the best lower bounds for K_{a,b} with a < b and for K_{r,r} with 3 ≤ r ≤ 18. For r ≥ 19 the bounds of [2] are larger; they tend to 2, while the exponent here tends to 7/6. For K_{3,b} with b large the exponent tends to 13/12, and for K_{a,b} with a fixed and b large it tends to 7/6 − 1/(6(a − 1)).
+[T] marks the bound of [two-connected-subgraph-quantum-lower-bounds](../two-connected-subgraph-quantum-lower-bounds/) for 2-connected patterns. For K_{10,10}, [T] gives 115/114, above the 181/180 of [2]; for 11 ≤ r ≤ 18 the previous best is from [2]. To our knowledge these are the best lower bounds for K_{a,b} with 3 ≤ a ≤ 9 and a < b, and for K_{r,r} with 3 ≤ r ≤ 18. For larger parts, [2] implies bounds for K_{a,b} with ⌈a/d⌉ = ⌈b/d⌉ = r ≥ 10 by replacing each vertex with d independent twins, for example N^{181/180 − o(1)} for K_{19,20}. For r ≥ 19 the bounds of [2] are larger; they tend to 2, while the exponent here tends to 7/6. For K_{3,b} with b large the exponent tends to 13/12, and for K_{a,b} with a fixed and b large it tends to 7/6 − 1/(6(a − 1)).
 
 The same method applies to every connected H (Theorem 2). For the octahedron K_{2,2,2}, which has chromatic number 3, it gives Ω(N^{11/10}); the best previous bound known to us is Ω(N^{13/12}) [1].
 
