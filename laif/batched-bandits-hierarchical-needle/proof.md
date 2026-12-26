@@ -184,7 +184,7 @@ J = the largest index with b_1, …, b_J ≤ G, and κ̄ = Σ_(2≤j≤J) a_j/a.
 
 **Theorem 5.** There are a batch-aware algorithm with input H and an absolute constant C such that for every instance with a unique best arm and Σ ≤ H the expected regret is at most C [ κ̄ α² √(ζ log(NT)) + α log(NT) ] H (explicitly [3α + 64aΞ + 182a² κ̄ √(ζΞ) + 620] H + 1). If T < N, or in the first block alone, the regret is at most 3αΣ.
 
-*Consequences.* (i) For structures with κ̄ and s bounded (for instance, at most a constant number of batches longer than N and α ≥ log(G/N)), the regret is at most C [α² √(log(NT) log(α log(NT))) + α log(NT)] H; the product α² log(NT) of [645] is replaced by α² √(log(NT) log(α log(NT))), and the second term is absorbed when α ≥ √(log(NT)). (ii) On the structures of Section 10 (with m ∈ [3, 9), α ≥ α₀ and L ln α ≤ ln M ≤ c′ α² m^(−6)/(L² ln L)) the blocks are block 1 (ending with b_2) and the single batches b_3, …, b_(L+2), so κ̄, s ≤ L ≤ log₂ ln α, and every instance has N ≤ Σ ≤ C₀N with C₀ = O(L² √(ln L)); with H = C₀N the regret is at most C α² √(log(NT)) · √(ln α) · (log log α)^(O(1)) N, while Theorem 3 gives the lower bound c α² √(ln M) N/(L² √(ln L)) on the family with ln M = Θ(log(NT)). So on these structures the minimax regret over the instances with Σ ≤ H is α² √(log(NT)) H up to a factor √(ln α) (log log α)^(O(1)). (iii) Min with the bound of [645]: the regret is at most min{ the bound of Theorem 5 (in terms of H), the bound of [645] (in terms of Σ) }.
+*Consequences.* (i) For structures with κ̄ and s bounded (for instance, at most a constant number of batches longer than N and α ≥ log(G/N)), the regret is at most C [α² √(log(NT) log(α log(NT))) + α log(NT)] H; the product α² log(NT) of [645] is replaced by α² √(log(NT) log(α log(NT))), and the second term is absorbed when α ≥ √(log(NT)). (ii) On the structures of Section 10 (with m ∈ [3, 9), α ≥ α₀ and L ln α ≤ ln M ≤ c′ α² m^(−6)/(L² ln L)) the blocks are block 1 (ending with b_2) and the single batches b_3, …, b_(L+2), so κ̄, s ≤ L ≤ log₂ ln α, and every instance has N ≤ Σ ≤ C₀N with C₀ = O(L² √(ln L)); with H = C₀N the regret is at most C α² √(log(NT)) · √(ln α) · (log log α)^(O(1)) N, while Theorem 3 gives the lower bound c α² √(ln M) N/(L² √(ln L)) on the family with ln M = Θ(log(NT)). So on these structures the minimax regret over the instances with Σ ≤ H is α² √(log(NT)) H up to a factor √(ln α) (log log α)^(O(1)). (iii) Minimum with the bound of [645]: the coefficients X = κ̄ α² √(ζ log(NT)) + α log(NT) and α² log(NT) are computed from H, N, T and the batch lengths, so one may choose in advance between the algorithm of Theorem 5 and the algorithm of [645]; the chosen algorithm has regret at most C min{X, α² log(NT)} H.
 
 *Algorithm.* Block 1 is an even split: c_1 = p_1 = ⌊b_1/N⌋, 𝒦_1 = 𝒜_1 = [N], m_1 = N. For j ≥ 2: m_j = min{m_(j−1), ⌈G/b_j⌉}. *Safe set* after block j: 𝒜_(j+1) = { i ∈ 𝒜_j : μ̂_i + √(Ξ/n_i) ≥ max_(k∈𝒜_j) (μ̂_k − √(Ξ/n_k)) }, with all samples so far (μ̂_i the empirical mean, n_i the pull count). *Block j ≥ 2.* (a) Safe pulls: top up every arm of 𝒜_j to c_j samples, c_j = max{ c_(j−1), ⌊min{b_j/(4|𝒜_j|), 4a c_(j−1)}⌋ }. (b) If j ≤ J: main pulls p_j = ⌊b_j/(2|𝒦_j|)⌋ for each arm of 𝒦_j, and the rest of the block goes evenly to 𝒦_j. If j > J: the rest goes to the leader ℓ, the best arm of 𝒦_J in the main samples of block J if ℓ ∈ 𝒜_j, else any arm of 𝒜_j. *Main sets.* x_i = mean of the main samples of block j only (block 1: the first p_1 samples). 𝒦′ = { i ∈ 𝒦_j : x_i ≥ max x − 2√(Ξ/p_j) }; 𝒦_(j+1) = the m_(j+1) arms of 𝒦′ with the largest x_i (all if fewer; one arbitrary arm of 𝒜_(j+1) if 𝒦′ is empty). So |𝒦_j| ≤ m_j and 𝒦_j ⊂ 𝒜_j. The new element against [645] is the fixed size m_j ≈ α² H² ζ/b_j of the candidate set.
 
@@ -202,3 +202,148 @@ J = the largest index with b_1, …, b_J ≤ G, and κ̄ = Σ_(2≤j≤J) a_j/a.
 
 *Why the square root.* Because Σ ≤ H bounds how many arms can be nearly tied with *, constant information ζ per level suffices for the size rule. log(NT) enters once, through the few lucky arms among those kept, which may be √(Ξ/p) worse; in [645] it also enters the set size, since every arm within √(Ξ/p) of the best is kept. *Limits.* The bound scales with the known H and not with the unknown Σ; with many long batches the factor κ̄ makes it no better than [645]; log T still sits under the square root.
 
+## 13. The upper bound below the product without knowledge of Σ
+
+Setting as in Section 12. Claims A, B, C and the numbers (N1) to (N8) below are numbered within this section. Stochastic bandits with N ≥ 2 arms, rewards in [0, 1], means fixed in advance (an oblivious instance), a unique best arm *, gaps Δ_i, Σ = Σ_(i ≠ *) 1/Δ_i. The batch lengths, N and T are known. Inside a batch the allocation depends only on the feedback of earlier batches. The hardness is α = max_j (length of batch j)/t_(j−1) with t_0 = 1, so α ≥ 1. Regret means expected pseudo-regret, that is, the expected sum of the gaps of the pulled arms. [645] is arXiv:2611.17500. Theorem 5 is the bound of Section 12, whose algorithm needs a number H ≥ max{N, Σ} as input.
+
+### 13.1 Statement
+
+*Blocks.* If T ≥ 2N, block 1 consists of the batches up to the first time t ≥ 2N; afterwards a block is closed as soon as it has at least twice the length of the previous block, and the last block may be unfinished. If T < 2N there is one block. Let b_1, …, b_B be the block lengths. Put
+
+ a = 6α, a_j = b_j/b_(j−1), Ξ = 2 ln(NT), q = ⌈4aΞ⌉,
+ s = #{2 ≤ j ≤ B : a_j > √(2a)}, ζ = (s + 2) ln(aΞ).
+
+All these numbers are computed from N, T and the batch lengths. The next two occur in the bound only, not in the algorithm:
+
+ G_Σ = 392 a² Σ² ζ, κ = Σ_(2 ≤ j ≤ B, b_(j−1) ≤ G_Σ) a_j/a.
+
+**Theorem 6.** There is an algorithm with input N, T and the batch lengths only, such that for every N ≥ 2, every T ≥ N, every batch structure and every instance with rewards in [0, 1] and a unique best arm, its regret is at most
+
+ [ 5α + 64aΞ + 317 a² κ √(ζΞ) + 2825 ] Σ + 1 ≤ C [ κ α² √(ζ log(NT)) + α log(NT) ] Σ
+
+with an absolute constant C. If k is the number of batches longer than N, then s ≤ k and κ ≤ k + log₂(G_Σ/N)/(2α).
+
+So the known H of Theorem 5 is replaced by the true Σ of the instance, with the same form of the bound and no extra power of α. The definitions of ζ and κ differ slightly from those of Theorem 5. Here s counts all long jumps between blocks, whereas in Theorem 5 their number is capped at 1 + ln(16ΞH²)/ln(2a); the two agree up to constants when the number of long jumps is below that cap, for example on the structures of Theorem 3, and for a fixed Σ and block ratios of order α with T → ∞ the value of ζ here can be larger by a factor of order ln T/(ln Σ + ln ln T + ln α). Also κ runs one block further and uses the threshold G_Σ = 392 a² Σ² ζ instead of G. A cap with Σ in place of T is not obtained without knowing Σ.
+
+*Choice in advance.* Put κ_all = Σ_(2 ≤ j ≤ B) a_j/a ≥ κ. The numbers X = κ_all α² √(ζ log(NT)) + α log(NT) and α² log(NT) are computed from N, T and the batch lengths, so one may choose in advance between the algorithm above and the algorithm of [645]; the chosen algorithm has regret at most C min{ κ_all α² √(ζ log(NT)) + α log(NT), α² log(NT) } Σ.
+
+**Corollary 4.** On the batch structures of Theorem 3 with m ∈ [3, 9), α ≥ α₀ and L ln α ≤ ln M ≤ c′ α² m^(−6)/(L² ln L), the algorithm of Theorem 6 has regret at most α² √(log(NT)) Σ · √(ln α) (log log α)^(O(1)) on every instance with a unique best arm, whatever its Σ. By Theorem 3 every randomized algorithm, also one that is told an upper bound of order Σ (log log α)^(O(1)) on Σ, has regret at least α² √(log(NT)) Σ (log log α)^(−O(1)) on some instance. Hence on these structures not knowing Σ costs at most a factor √(ln α) (log log α)^(O(1)).
+
+*Proof of Corollary 4 from Theorem 6.* Block 1 ends with b_2, since b_1 < N and b_2 ≥ 2N, and b_3, …, b_(L+2) are single blocks. So κ ≤ L and s ≤ L, with L ≤ log₂ ln α. Since Ξ = O(α²), ln(aΞ) = O(ln α) and αΞ = O(α² √Ξ). The instances of Theorem 3 satisfy N ≤ 2Σ and Σ ≤ C₀N with C₀ = O(L² √(ln L)). ∎
+
+### 13.2 Algorithm
+
+*Block 1.* Even split. Put p_1 = c_1 = ⌊b_1/N⌋, 𝒦_1 = [N], v_i = mean of the first p_1 samples of arm i, 𝒜_1 = [N].
+
+*Safe sets.* After block j, with all samples so far (empirical mean μ̂_i, pull count n_i),
+ 𝒜_(j+1) = { i ∈ 𝒜_j : μ̂_i + √(Ξ/n_i) ≥ max_(k ∈ 𝒜_j) (μ̂_k − √(Ξ/n_k)) }. It is never empty.
+
+*Pruning after block j < B.* Given a set 𝒦_j with values v_i, each the mean of p_j samples, let r = ⌈|𝒦_j|/q⌉ and let y be the r-th largest value v_i in 𝒦_j. Put
+ S_(j+1) = { i ∈ 𝒦_j : v_i ≥ y − 2√(ζ/p_j) } ∩ 𝒜_(j+1) (one arbitrary arm of 𝒜_(j+1) if this is empty).
+If r = 1 put A_(j+1) = ∅. If r ≥ 2 let A_(j+1) = (the r arms of 𝒦_j with the largest v_i, ties broken arbitrarily) ∩ 𝒜_(j+1) and θ_(j+1) = y + 3√(ζ/p_j).
+
+*Block j ≥ 2.* (a) Safe pulls: every arm of 𝒜_j is topped up to c_j samples, c_j = max{ c_(j−1), ⌊min{b_j/(4|𝒜_j|), 4a c_(j−1)}⌋ }. (b) Main pulls: ⌊b_j/(4|S_j|)⌋ for every arm of S_j; let x_i be their mean. (c) Extra pulls, if A_j ≠ ∅: ⌊b_j/(4|A_j|)⌋ further pulls for every arm of A_j; let z_i be their mean. (d) The rest of the block goes evenly to S_j.
+
+*Resolution after block j, 2 ≤ j < B.* If A_j ≠ ∅ and max_(i ∈ A_j) z_i > θ_j, then 𝒦_j = A_j, v = z and p_j = ⌊b_j/(4|A_j|)⌋. Otherwise 𝒦_j = S_j, v = x and p_j = ⌊b_j/(4|S_j|)⌋. Then prune.
+
+*Why two candidate sets.* The r-th largest value y is a reference level that a few unusually lucky arms cannot move. If the best arm lies far above y, then it is among the top r arms, and the crowd near y can be dropped. If it does not, the crowd near y is small, because Σ limits how many arms are nearly tied with the best. The data of one block do not tell these cases apart. The top r arms are so few that one further block estimates them all very precisely, and this decides. The number Σ is never needed.
+
+### 13.3 Numbers
+
+If Σ > T the theorem is trivial, since the regret is at most T. Let Σ ≤ T. Also Σ ≥ N − 1 ≥ N/2.
+
+**(N1)** Ξ ≥ 2 ln 4 > 2.77, aΞ > 16.6, ζ ≥ 2 ln(16.6) > 5.6.
+
+**(N2)** b_1 ≤ 4αN: before its last batch t < 2N, and that batch has length at most α · 2N; so b_1 ≤ 2N + 2αN.
+
+**(N3)** Let j ≥ 2. The lengths of finished blocks at least double, so t_(j−1) ≤ 2b_(j−1) (here t_(j−1) is the time at the end of block j − 1). Before its last batch block j has length below 2b_(j−1), so that batch has length at most 4αb_(j−1). Hence b_j ≤ (2 + 4α)b_(j−1) ≤ a b_(j−1). For j < B we have b_j ≥ 2b_(j−1), so b_j ≥ 2^j N ≥ 4N.
+
+**(N4)** B ≤ 2 + log₂ T ≤ 2Ξ.
+
+**(N5)** For 2 ≤ j < B, p_j ≥ b_j/(8|𝒦_j|), because the argument of the floor is at least 1; and p_1 ≥ b_1/(2N).
+
+**(N6)** Budget: (a) uses at most b_j/4, since c_j > c_(j−1) implies c_j ≤ b_j/(4|𝒜_j|); (b) and (c) use at most b_j/4 each. So (d) is feasible. All pulls of block j go to arms of 𝒜_j, and all pulls other than (a) go to arms of S_j, since A_j ⊂ S_j ⊂ 𝒜_j.
+
+**(N7)** Let r = ⌈|𝒦_j|/q⌉ ≥ 2 and j + 1 < B, and let p′ = ⌊b_(j+1)/(4|A_(j+1)|)⌋. Then |A_(j+1)| ≤ r ≤ 2|𝒦_j|/q, so p′ ≥ b_(j+1) q/(16|𝒦_j|) ≥ b_j q/(8|𝒦_j|) ≥ (q/8) p_j ≥ 3Ξ p_j (as p_j ≤ b_j/|𝒦_j| and q ≥ 4aΞ ≥ 24Ξ). Hence √(Ξ/p′) ≤ √(1/(3p_j)) ≤ √(ζ/p_j).
+
+**(N8)** The bounds on s and κ. A block j ≥ 2 without a batch longer than N has b_j < 2b_(j−1) + N ≤ 3b_(j−1). So a_j ≤ 3 < √(12α) = √(2a), and this block is not counted in s; and a_j/a ≤ 1/(2α). Every other block contributes at most 1 to κ. The indices in κ satisfy 2^(j−1) N ≤ b_(j−1) ≤ G_Σ, so there are at most log₂(G_Σ/N) of them.
+
+### 13.4 Two events
+
+**E1.** For every arm and every window of n ≥ 1 consecutive samples of that arm (among its first T), the window mean is within √(Ξ/n) of the true mean. By Hoeffding's inequality and a union bound over at most NT² windows, P(not E1) ≤ 2NT² e^(−2Ξ) = 2NT² (NT)^(−4) ≤ 1/T. On E1, * ∈ 𝒜_j for all j. If two arms i, * ∈ 𝒜_j have at least n samples each before the test and i passes it, then Δ_i ≤ 4√(Ξ/n).
+
+**E2.** For j = 1 take the pair (𝒦, v) = ([N], v). For 2 ≤ j < B take the pairs (S_j, x) and, if A_j ≠ ∅, (A_j, z), each with its number p of samples per arm. For each pair let U = { i ∈ 𝒦 : |v_i − μ_i| > √(ζ/p) }. E2 is the event that for each of these pairs
+
+ * ∉ U, and |U| < ⌈|𝒦|/q⌉.
+
+Given the past, S_j, A_j and the sample numbers are fixed and the samples are fresh, so each arm is in U with probability at most 2e^(−2ζ). By Markov's inequality one pair fails with probability at most 2e^(−2ζ) + 2e^(−2ζ) q. There are at most 2B ≤ 4Ξ pairs, and 1 + q ≤ 4aΞ + 2 ≤ 4.13 aΞ, so
+
+ P(not E2) ≤ 33.1 aΞ² e^(−2ζ) = 33.1 aΞ² (aΞ)^(−2s−4).
+
+### 13.5 The best arm is kept and the sets have the right size
+
+Let k_j = |𝒦_j|, for 1 ≤ j < B.
+
+**Claim A.** On E1 ∩ E2, * ∈ 𝒦_j for 1 ≤ j < B, and * ∈ S_j for 2 ≤ j ≤ B.
+
+*Proof.* * ∈ 𝒦_1. Let * ∈ 𝒦_j, j < B, and write e = √(ζ/p_j). Since |U| < r, one of the r arms with the largest values, say i, is not in U, so
+ y ≤ v_i ≤ μ_i + e ≤ μ_* + e ≤ v_* + 2e.
+With * ∈ 𝒜_(j+1) this gives * ∈ S_(j+1). Let j + 1 < B. If 𝒦_(j+1) = S_(j+1) we are done. Otherwise some i ∈ A_(j+1) has z_i > y + 3e. By E1 and (N7), μ_i ≥ z_i − e > y + 2e. So μ_* > y + 2e and v_* ≥ μ_* − e > y. Hence * is one of the r arms with the largest values, and * ∈ A_(j+1) = 𝒦_(j+1). ∎
+
+**Claim B.** On E1 ∩ E2, for 1 ≤ j, j + 1 < B: if 𝒦_(j+1) ≠ {*}, then
+
+ k_(j+1) ≤ 2k_j/q + 8Σ√(ζ/p_j).
+
+If 𝒦_j = {*}, then S_(j+1) = {*} and, if j + 1 < B, 𝒦_(j+1) = {*}.
+
+*Proof.* The last sentence is clear from S_(j+1) ⊂ 𝒦_j and Claim A. We use that at most hΣ arms have 0 < Δ_i ≤ h, since each of them contributes at least 1/h to Σ. Let e = √(ζ/p_j).
+
+*r = 1.* Then U is empty and y = max v ≥ v_* ≥ μ_* − e. An arm i ∈ S_(j+1) has μ_i ≥ v_i − e ≥ y − 3e ≥ μ_* − 4e. So k_(j+1) = |S_(j+1)| ≤ 1 + 4Σe. As 𝒦_(j+1) contains an arm i ≠ *, 1/Σ ≤ Δ_i ≤ 4e, so 1 ≤ 4Σe and k_(j+1) ≤ 8Σe.
+
+*r ≥ 2 and 𝒦_(j+1) = A_(j+1).* Then k_(j+1) ≤ r ≤ 2k_j/q.
+
+*r ≥ 2 and 𝒦_(j+1) = S_(j+1).* We show μ_* ≤ y + 4e. If * is one of the r arms with the largest values, then * ∈ A_(j+1), so z_* ≤ θ_(j+1) and μ_* ≤ z_* + e ≤ y + 4e by E1 and (N7). If not, v_* ≤ y and μ_* ≤ y + e. Now an arm i ∈ S_(j+1) outside U has μ_i ≥ v_i − e ≥ y − 3e ≥ μ_* − 7e. So k_(j+1) ≤ |U| + 1 + 7Σe ≤ r + 7Σe ≤ 2k_j/q + 7Σe. ∎
+
+**Claim C.** On E1 ∩ E2, if 𝒦_j ≠ {*} (1 ≤ j < B), then k_j b_j ≤ 784 a² Σ² ζ. In particular b_j ≤ G_Σ.
+
+*Proof.* Put V_j = k_j b_j and X = aΣ√ζ. V_1 = N b_1 ≤ 4αN² ≤ 16αΣ² ≤ X². Let 𝒦_(j+1) ≠ {*}; then 𝒦_j ≠ {*} by Claim B. By (N5), p_j ≥ b_j/(8k_j) = b_j²/(8V_j) (for j = 1 also, since p_1 ≥ b_1/(2N)). With b_(j+1) ≤ a b_j, Claim B gives
+
+ V_(j+1) ≤ (2a/q) V_j + 8√8 · aΣ√(ζV_j) ≤ 0.181 V_j + 22.63 X √V_j,
+
+because 2a/q ≤ 1/(2Ξ) ≤ 0.181. If V_j ≤ 28² X², the right side is at most (141.91 + 633.64) X² ≤ 784 X². Finally 𝒦_j contains * and another arm, so k_j ≥ 2 and b_j ≤ 392X² = G_Σ. ∎
+
+### 13.6 Regret
+
+**Block 1.** Each arm gets at most b_1/N + 1 ≤ 5α pulls, and Δ_i ≤ 1/Δ_i. The cost is at most 5αΣ. If T < 2N this is the whole regret (at most T/N + 1 ≤ 3 pulls per arm).
+
+**On E1 ∩ E2.** *Safe pulls.* An arm i ≠ * in 𝒜_j, j ≥ 2, has Δ_i ≤ 4√(Ξ/c_(j−1)), since every arm of 𝒜_(j−1) had at least c_(j−1) samples. So c_j ≤ 4a c_(j−1) ≤ 64aΞ/Δ_i². The safe pulls of arm i over all blocks number at most its last target, and the total cost is at most 64aΞ Σ.
+
+*Other pulls* of block j + 1 ≤ B go to S_(j+1) ⊂ 𝒦_j ∩ 𝒜_(j+1). If 𝒦_j = {*} they cost nothing. Otherwise every arm of 𝒦_j, including *, has at least p_j samples, so Δ_i ≤ 4√(Ξ/p_j) for i ∈ S_(j+1). By (N5) and Claim C the cost is at most
+
+ b_(j+1) · 4√(8Ξ V_j)/b_j ≤ 4√8 · 28 · a_(j+1) √Ξ · aΣ√ζ ≤ 317 a a_(j+1) √(ζΞ) Σ,
+
+and b_j ≤ G_Σ. The sum over j is at most 317 a² κ √(ζΞ) Σ.
+
+**On E1 without E2.** Block 1 is covered above. Let j ≥ 2. All pulls of block j go to 𝒜_j, so block j costs at most 4b_j√(Ξ/c_(j−1)), and nothing if 𝒜_j = {*}. Put y_j = b_j² Ξ/(Σ² c_j) for j < B; the cost of block j is at most 4a_j Σ√(y_(j−1)). We show, with n_j the number of i ≤ j with a_i > √(2a),
+
+ y_j ≤ (64aΞ)² a^(n_j) as long as 𝒜_j ≠ {*}.
+
+For j = 1, c_1 ≥ b_1/(2N) and y_1 ≤ 2N b_1 Ξ/Σ² ≤ 32αΞ. For the step, 𝒜_j ≠ {*} contains an arm with 1/Σ ≤ Δ_i ≤ 4√(Ξ/c_(j−1)), so |𝒜_j| ≤ 1 + 4Σ√(Ξ/c_(j−1)) ≤ 8Σ√(Ξ/c_(j−1)) = 8Σ² √(y_(j−1))/b_(j−1). For j < B both terms of the minimum in the definition of c_j are at least 1, so c_j is at least half of one of them.
+
+ (i) If c_j ≥ b_j/(8|𝒜_j|) ≥ b_j b_(j−1)/(64Σ² √(y_(j−1))), then y_j ≤ 64Ξ a_j √(y_(j−1)) ≤ 64aΞ √(y_(j−1)), which is at most (64aΞ)² a^(n_(j−1)/2).
+
+ (ii) If c_j ≥ 2a c_(j−1) (that is, the second term of the minimum is the smaller one), then y_j ≤ (a_j²/(2a)) y_(j−1). The factor is at most 1 if a_j ≤ √(2a), and at most a otherwise, in which case n_j = n_(j−1) + 1.
+
+This proves the bound on y_j, with n_j at most the number s of indices with a_i > √(2a). With at most 2Ξ blocks, the cost of the blocks j ≥ 2 is at most
+
+ 2Ξ · 4aΣ · 64aΞ a^(s/2) = 512 a² Ξ² a^(s/2) Σ.
+
+This bound holds pointwise on E1, so the contribution to the regret is at most
+
+ 33.1 aΞ² (aΞ)^(−2s−4) · 512 a² Ξ² a^(s/2) Σ ≤ 16948 a³ Ξ⁴ (aΞ)^(−4) Σ = (16948/a) Σ ≤ 2825 Σ.
+
+**Off E1** the regret is at most T with probability at most 1/T, so this costs at most 1. Adding the contributions proves Theorem 6. ∎
+
+### 13.7 Scope
+
+The bound needs a unique best arm (used in Claims B and C and in step 6 through Δ_i ≥ 1/Σ, and in the count of nearly tied arms). The horizon T and the batch lengths must be known, as in Theorem 5. The value of ζ counts all long jumps (see Section 13.1). With many long batches κ grows with their number, and then the bound can be weaker than that of [645]. The constants are not optimized.
