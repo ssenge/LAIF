@@ -1125,6 +1125,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 664. M. Verclytte, J. Jakubik. Quadratic quantum speedups for static AND/OR search in polynomial space. arXiv:2612.38905, 2026.
 665. S. Ahmadi, S. Bhandari, A. Blum. Replicable online learning. arXiv:2411.13730, 2024 (NeurIPS 2025).
 666. Repository infinityscroll/replicable-online-learning: replicable online learning with experts, regret O(√T log^(7/2) T) for fixed n and ρ. https://github.com/infinityscroll/replicable-online-learning, 2026.
+667. X. Li. Efficient replicable prediction with expert advice. Zenodo, 2026. https://doi.org/10.5281/zenodo.24769537.
 
 ## Copyright
 
