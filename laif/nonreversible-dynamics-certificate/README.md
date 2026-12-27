@@ -29,7 +29,7 @@ This concerns the tests alone. The encoders found here have a small |A_h|, and a
 
 these h are the only optima of whitened prediction with a learned linear predictor over L steps. The condition holds for all large L if and only if the largest |λ_i(A)| squared is below the smallest |λ_i(A)|.
 
-This is the variational principle for Markov operators [3] combined with the spectrum of T. The reversible case with an identity predictor is in [1, Theorem 1].
+This is the variational principle for Markov operators [3] combined with the spectrum of T. The reversible case with an identity predictor is in [1, Theorem 1]. For independent Gaussian modes, which are reversible, the relation between the loss of whitened prediction and this principle is used in [4] to compute what a learner measures through a limited sensor.
 
 **Theorem 6 (a certificate).** Let h be whitened, m ≤ n, L ≥ 1, C = C_L(h) invertible with eigenvalues μ_j, α ≥ ‖A^L‖² and 0 < l ≤ min_i |λ_i(A)|^L. Put H_j = tr C_{jL} − tr Cʲ and let F̄_j be the coefficients of F̄(x) = (1 + x/l)ⁿ Π_{j≤m}(1 + x/|μ_j|). If F̄(α) < 2, then some Q with QQᵀ = I_m has
 
@@ -110,3 +110,4 @@ E⟨h(z_1), h(z_1′)⟩ = ‖Th‖², and D(h) = ‖Th‖² − |A_h|_F² since
 1. M. Marchesi. When does LeJEPA lose fast variables? Temporal alignment in multi-timescale and non-Gaussian worlds. Zenodo, 2026, doi:10.5281/zenodo.25311262.
 2. P. Muratore, M. W. Mathis. Extracting governing equations from latent dynamics via multi-view contrastive learning. arXiv:2606.13260.
 3. H. Wu, F. Noé. Variational approach for learning Markov processes from time series data. Journal of Nonlinear Science 30, 2020. arXiv:1707.04659.
+4. Y. Duan. How they see: what a latent-prediction learner chooses to measure. Zenodo, 2026, doi:10.5281/zenodo.25366239.
