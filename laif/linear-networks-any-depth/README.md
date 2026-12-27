@@ -1,0 +1,60 @@
+# Linear networks of any depth: gradient flow from almost every start never ends at product zero, and width two always reaches a global minimum
+
+Written 27 Dec 2026.
+
+A linear network with N layers of size n × n is trained by gradient flow to reproduce an invertible matrix M in the squared loss. For every width and every depth, the starting weights from which the product of the layers tends to zero form a set of measure zero. The same holds for limits whose rank is one below the full rank. So for width two, almost every start converges to a global minimizer at every depth.
+
+| Squared loss, gradient flow, invertible target, almost every start | Previous best result | Here |
+|---|---|---|
+| Width 2, any depth N ≥ 5 | Convergence to a minimizer among the matrices of some rank k, where k is not identified [1]; global minimizer conjectured [1, 2] | Convergence to a global minimizer |
+| Any width, any depth N ≥ 5 | the same | The limit does not have rank 0 or n − 1 |
+| Three and four layers | Convergence to a global minimizer [3, 4] | second proof for rank 0 |
+
+## Setting
+
+Let N ≥ 3 and n ≥ 1, let W₁, …, W_N and M be real n × n matrices with M invertible, and
+
+L(W) = ½ |W_N ⋯ W₁ − M|²
+
+with the Frobenius norm. The flow is W′ = −∇L(W). A set of starts is null if it has Lebesgue measure zero. The minimum of L is zero.
+
+With three or more layers, L has critical points that are no minimizers although the Hessian has no negative eigenvalue there. The known results on the avoidance of saddle points do not apply to them. For growing depth the number of types of such points grows quickly, and at product zero the whole Hessian vanishes.
+
+## Results
+
+**Theorem 1.** Every solution is bounded, has finite length and converges to a critical point. The following sets of starts are null:
+
+- (a) for n = 1, the starts whose limit is not a global minimizer;
+- (b) the starts whose limiting product has rank n − 1;
+- (c) the starts whose limiting product is zero.
+
+**Corollary 1.** For n = 2 and every N ≥ 3, almost every start converges to a global minimizer.
+
+**Proposition 3.2 of PROOF.md (a volume criterion).** Outside a null set of starts the following holds. If along a solution the Hessian tends to zero and ΔL ≤ C |Hess L|² from some time on, then the integral of ΔL along the solution is finite. The starts for which this integral is finite and the limit is a critical point form a null set.
+
+## Idea of the proof
+
+1. The flow changes volume at the rate −ΔL. If the integral of ΔL along the solutions stays bounded, a set of starts of positive measure keeps a positive volume, and it cannot shrink into the critical set, which has measure zero.
+2. For this loss ΔL is a sum of squares. Near a critical point with product zero and vanishing Hessian it is at most a constant times the square of the norm of the Hessian. So the Hessian there is large compared with its trace, and has a negative eigenvalue of the same order.
+3. Along this negative direction solutions separate. Hence, up to a null set, no solution stays near one place for long, compared with the inverse of the size of the Hessian. Together with the finite length of the solution this bounds the integral of ΔL.
+4. For rank n − 1 an exact change of coordinates turns the loss into a sum of squares and a product of scalars. The limiting directions are excluded by a test for homogeneous leading terms from [4] and by the scaling symmetries of the product.
+
+The complete proofs are in [PROOF.md](PROOF.md). It also contains a second proof of (c) for N ≤ 6 that uses the conserved matrices W_{j+1}ᵀW_{j+1} − W_jW_jᵀ.
+
+## Scope
+
+- The proofs are written proofs. They use classical theorems on analytic gradient flows and two results proved in [3] and [4].
+- For n ≥ 3 and N ≥ 5 the theorem makes no statement about limits of rank 1 to n − 2.
+- All layers are square and M is invertible. The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated, and no rate is stated.
+- `sim/check_deep.py` tests the formulas for the Hessian and its trace, the bound of the trace near points with vanishing Hessian for depths 5 to 8, and runs the flow for n = 2 and N = 3, 5, 7 from 35 starts, part of them near such points.
+
+## Use of AI
+
+The proofs and the script were developed with the help of Claude (Anthropic).
+
+## References
+
+1. B. Bah, H. Rauhut, U. Terstiege, M. Westdickenberg. Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers. Information and Inference 11 (2022). [arXiv:1910.05505](https://arxiv.org/abs/1910.05505) (Conjecture 41(a)).
+2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
+3. [Three-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-three-layers/README.md), 27 Dec 2026.
+4. [Four-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-four-layers/README.md), 27 Dec 2026.
