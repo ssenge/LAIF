@@ -347,3 +347,193 @@ This bound holds pointwise on E1, so the contribution to the regret is at most
 ### 13.7 Scope
 
 The bound needs a unique best arm (used in Claims B and C and in step 6 through Δ_i ≥ 1/Σ, and in the count of nearly tied arms). The horizon T and the batch lengths must be known, as in Theorem 5. The value of ζ counts all long jumps (see Section 13.1). With many long batches κ grows with their number, and then the bound can be weaker than that of [645]. The constants are not optimized.
+
+## 14. A sharper allocation: √(ln N) instead of √(log(NT)) on the needle structures
+
+Setting as in Section 12, with blocks as in Section 13. Claims A, B, C and the numbers (N1) to (N4) below are numbered within this section. Stochastic bandits with N ≥ 2 arms, independent rewards in [0, 1], means fixed in advance (an oblivious instance), a unique best arm *, gaps Δ_k, Σ = Σ_(k ≠ *) 1/Δ_k. The batch lengths, N and T are known. Inside a batch the allocation depends only on the feedback of earlier batches and on internal randomness. The hardness is α = max_j (length of batch j)/t_(j−1) with t_0 = 1, so α ≥ 1. Regret means expected pseudo-regret. As in Theorem 5 the learner knows a number H ≥ max{N, Σ}. The needle structures are the batch structures of Theorem 3. In this section C and c denote absolute positive constants that may change from line to line.
+
+### 14.1 Statements
+
+*Blocks.* If T ≥ 2N, block 1 consists of the batches up to the first time t ≥ 2N; afterwards a block is closed as soon as it has at least twice the length of the previous block, and the last block may be unfinished. If T < 2N there is one block. Let b_1, …, b_B be the block lengths. Put
+
+ a = 6α, a_j = b_j/b_(j−1), Ξ = 2 ln(NT),
+ s = min{ #{2 ≤ j ≤ B : a_j > √(2a)}, 1 + ln(16ΞH²)/ln(2a) }, ζ = (s + 2) ln(aΞ), X = ln N + ζ.
+
+*Scale.* Let J be the first index j with b_j > 448 a² H² (1 + ln j), and J = B if there is none. Put
+
+ ζ₀ = 1 + ln J, V = 448 a² H² ζ₀, κ̄ = Σ_(2 ≤ j ≤ J) a_j/a,
+ d_j = max{0, ⌈log₂(2ζ a_(j+1)²/(a² ζ₀))⌉} (1 ≤ j < J), I = Σ_(1 ≤ j < J) d_j.
+
+So b_j ≤ V for j < J, and b_J > V if J < B. All these numbers are computed in advance from H, N, T and the batch lengths.
+
+**Theorem 7.** Assume 2 · 4^I ζ ≤ a². There is an algorithm with input H, N, T and the batch lengths such that for every instance with N arms, rewards in [0, 1], a unique best arm and Σ ≤ H the regret is at most
+
+ [ 5α + 64aΞ + 159 a² κ̄ (I + 31) √((1 + ln J)(ln N + ζ)) + 62 ] H + 1.
+
+The term of Theorem 5 that corresponds to the third one is of order κ̄ α² √(ζ log(NT)). Here ζ is added to ln N instead of being multiplied by log(NT). Apart from this sum, ζ enters only through I ≤ (J − 1)⌈log₂ 2ζ⌉. For a fixed list of blocks b_1, …, b_J (and fixed N, H and α) the horizon T enters the third term only through ζ, that is, through ln ln(NT) and the number s.
+
+**Corollary 5 (minimax regret on the needle structures).** There are absolute constants α₁, c₁, c″, C > 0 such that the following holds. Let m ∈ {3, …, 8}, L ≥ 5, α = m^(2^(L+1)) ≥ α₁, and let M ≥ 1 be an integer with ln M ≤ c″ α²/(L² ln L). Take the batch structure of Section 10 with the parameters L, m, M and its number of arms N = M α^σ, σ = L − 3/2 + (3/2)2^(−L). Let H = C₀N with C₀ = C L² √(ln L), where C is at least the constant in the bound Σ ≤ C₀N of Section 10 with L − 1 in place of L, and large enough that C₀ ≥ 8. Let R(H) be the minimax regret over the instances with N arms, rewards in [0, 1], a unique best arm and Σ ≤ H. Then
+
+ c₁ (ln ln α)^(−3) α² √(ln N) H ≤ R(H) ≤ C (ln ln α)³ √(ln ln ln α) α² √(ln N) H.
+
+So on these structures the minimax regret is α² √(ln N) H up to powers of log log α. The factor √(ln α) between Theorem 5 and Theorem 3 is removed, and M may be any integer in the stated range, including M = 1. On these structures log(NT) = Θ(ln N).
+
+**Proposition 8 (the dependence on log T).** (a) Let N ≥ 2, Δ ∈ (0, 1/8] and T ≥ (N/Δ²)². For every batch structure with horizon T and every randomized algorithm there is an instance with Bernoulli rewards, a unique best arm and (N − 1)/(2Δ) ≤ Σ ≤ (N − 1)/Δ on which the regret is at least (N − 1) ln T/(44Δ) ≥ Σ ln T/44.
+
+(b) Let m, L, α, C₀ be as in Corollary 5 with M = α, so N = α^(1+σ), and let H = C₀N. Extend the batch structure after its batch L + 2 by any batches whose length is at most α times the time at their start, with total length T satisfying ln ln T ≤ α^(1/(10L)). Then, after a change of the absolute constants α₁, c₁ and C,
+
+ c₁ (ln ln α)^(−3) [ α² √(ln N) + ln T ] H ≤ R(H) ≤ C [ (ln ln α)⁴ α² √(ln N) + α ln T ] H.
+
+By (a) a term of order Σ log T cannot be removed from an upper bound that holds for all instances. By (b), on these structures log T is needed only outside the square root, as an added term with a coefficient between 1 and α (up to powers of log log α).
+
+### 14.2 Algorithm
+
+*Idea.* The set size of Theorem 5 protects * against all deviations of probability above e^(−2ζ), and this costs √ζ in every block. Here the innermost set has the size that suffices for deviations of probability about 1/J. Around it lie sets that are larger by factors 2^i and receive the share 2^(−i)/4 of the block, so the number of pulls of an arm falls like the inverse square of its rank. A large set contains worse arms (gaps larger by a factor of order 2^i) but has the share 2^(−i), so each of the at most I + 1 sets costs the same. A deviation of probability e^(−2ζ) moves * outwards by only about log₂ ζ sets.
+
+*Block 1.* Even split. Put 𝒦^0_1 = 𝒜_1 = [N], p^0_1 = c_1 = ⌊b_1/N⌋, I_1 = 0.
+
+*Safe sets and safe pulls*, as in Theorem 5. After block j, with all samples so far (empirical mean μ̂_k, pull count n_k), 𝒜_(j+1) = { k ∈ 𝒜_j : μ̂_k + √(Ξ/n_k) ≥ max_(k′ ∈ 𝒜_j) (μ̂_(k′) − √(Ξ/n_(k′))) }. In block j ≥ 2 every arm of 𝒜_j is first topped up to c_j = max{ c_(j−1), ⌊min{b_j/(4|𝒜_j|), 4a c_(j−1)}⌋ } samples.
+
+*Main pulls in block j, 2 ≤ j ≤ J.* There are nested sets 𝒦^0_j ⊂ 𝒦^1_j ⊂ … ⊂ 𝒦^(I_j)_j ⊂ 𝒜_j. For a non-empty 𝒦^i_j let p^i_j = ⌊2^(−i) b_j/(4|𝒦^i_j|)⌋. An arm whose smallest set is 𝒦^i_j gets p^i_j main pulls. Since p^i_j is non-increasing in i, every arm of 𝒦^i_j has at least p^i_j main samples in block j. The rest of the block goes evenly to the smallest non-empty 𝒦^i_j (to an arbitrary arm of 𝒜_j if all are empty).
+
+*Update after block j < J.* Let x^i_k be the mean of the first p^i_j main samples of k ∈ 𝒦^i_j in block j (for j = 1 of the first p^0_1 samples).
+
+ (U1) 𝒞 = the set of arms k ∈ 𝒦^(I_j)_j with x^i_k ≥ max_(k′ ∈ 𝒦^i_j) x^i_(k′) − 2√(X/p^i_j) for every i with k ∈ 𝒦^i_j.
+
+ (U2) I_(j+1) = max{ I_j, min( I, min{i ≥ 0 : 2^i V/b_(j+1) ≥ N} ) }.
+
+ (U3) For 0 ≤ i ≤ i′ put R(i, i′) = N if 2^(i′) V/b_(j+1) ≥ N, and R(i, i′) = ⌈2^((i+i′)/2) V/b_(j+1)⌉ otherwise. Let Top^i(R) be the set of the R arms of 𝒦^i_j with the largest x^i (all if there are fewer; ties broken arbitrarily).
+
+ (U4) 𝒦^(i′)_(j+1) = 𝒞 ∩ 𝒜_(j+1) ∩ ∪_(i ≤ min{i′, I_j}) Top^i(R(i, i′)), 0 ≤ i′ ≤ I_(j+1).
+
+These sets are nested because R(i, i′) is non-decreasing in i′.
+
+*Blocks j > J* (if J < B). The leader is the arm of 𝒦^(g)_J, g = I_J, with the largest mean of its first p^g_J main samples in block J (an arbitrary arm if this set is empty). After the safe pulls the rest of the block goes to the leader if it lies in 𝒜_j, and to an arbitrary arm of 𝒜_j otherwise.
+
+### 14.3 Numbers
+
+If T < 2N, an even split costs at most (T/N + 1)H ≤ 3H. Let T ≥ 2N. As a ≥ 6 and Ξ ≥ 2 ln 8 > 4, we have aΞ > 24 and ζ > 6.
+
+**(N1)** b_1 ≤ 4αN (before its last batch t < 2N). For j ≥ 2, before its last batch block j has length below 2b_(j−1), and the time at the end of block j − 1 is at most 2b_(j−1), so b_j ≤ (2 + 4α) b_(j−1) ≤ a b_(j−1). For 2 ≤ j < B, b_j ≥ 2b_(j−1), so b_j ≥ 4N. Also B ≤ 2 + log₂ T ≤ 2Ξ and N b_1 ≤ 4αN² ≤ V; and b_1 ≤ 448 a² H², so J ≥ 2 if J < B.
+
+**(N2)** *Budget.* Safe pulls use at most b_j/4, main pulls at most Σ_i 2^(−i) b_j/4 ≤ b_j/2. All pulls of block j ≥ 2 go to arms of 𝒜_j.
+
+**(N3)** *Sizes.* If b_j ≤ V, then |𝒦^i_j| ≤ min{N, 7 · 2^i V/b_j}. For j = 1 this is N b_1 ≤ V. For j ≥ 2 it is trivial if 2^i V/b_j ≥ N; otherwise |𝒦^i_j| ≤ Σ_(u ≤ i) ⌈2^((u+i)/2) V/b_j⌉ ≤ 2 · 2^i (V/b_j) Σ_(r ≥ 0) 2^(−r/2) ≤ 6.9 · 2^i V/b_j, as each argument of the ceiling is at least 1. If b_j > V, then |𝒦^i_j| ≤ (i + 1) + 3.42 · 2^i ≤ 4.42 · 2^i.
+
+**(N4)** *Samples.* For 2 ≤ j ≤ J, j < B and non-empty 𝒦^i_j we have 2^(−i) b_j/(4|𝒦^i_j|) ≥ 1. For i = 0 use |𝒦^0_j| ≤ N and b_j ≥ 4N. For 1 ≤ i ≤ I_j, the lengths increase up to block B − 1, so I_j is the inner minimum in (U2) and 2^(i−1) V/b_j < N; thus 2^(−i) b_j/(4N) > V/(8N²) ≥ 1. Hence the floor loses at most a factor 2. With (N3), for 1 ≤ j < J,
+
+ p^i_j ≥ 2^(−i) b_j/(8|𝒦^i_j|) ≥ 4^(−i) b_j²/(56V)
+
+(for j = 1, p^0_1 ≥ b_1/(2N) ≥ b_1²/(2V)), and, if J < B, p^i_J ≥ 4^(−i) b_J/35.4 ≥ 4^(−i) · 12.6 a² H² ζ₀.
+
+### 14.4 The displacement of the best arm
+
+**Claim A.** Let 𝒦 ∋ * be a set of arms with p ≥ 1 fresh samples each and sample means x_k, let R ≥ 1 be an integer and y = pR²/(8H²) ≥ 1. The probability that at least R arms k ∈ 𝒦 ∖ {*} have x_k ≥ x_* is at most 2.22 e^(−y).
+
+*Proof.* Put h = R/(2H). At most Hh = R/2 arms have 0 < Δ_k ≤ h, since each adds at least 1/h to Σ ≤ H. So at least R/2 arms with Δ_k > h have x_k ≥ x_*. For one arm, x_k − x_* is a mean of p independent variables in [−1, 1] with mean −Δ_k, so by Hoeffding's inequality this has probability at most e^(−pΔ_k²/2). At most 2^(r+1) hH = 2^r R arms have Δ_k ∈ (2^r h, 2^(r+1) h]. As ph²/2 = y, the expected number of such arms is at most R Σ_(r ≥ 0) 2^r e^(−4^r y) ≤ R e^(−y)(1 + 2e^(−3) + 4e^(−15) + …) ≤ 1.11 R e^(−y). Markov's inequality gives the claim. ∎
+
+The number of arms that beat * is controlled by the number of arms per gap scale and not by |𝒦|, so the ratio |𝒦|/R does not enter.
+
+For j < J, as long as * lies in some 𝒦^i_j, let ℓ_j be the smallest such i (so ℓ_1 = 0), and let w_j be the smallest integer r ≥ 0 such that fewer than ⌈2^(ℓ_j + r/2) V/b_(j+1)⌉ arms of 𝒦^(ℓ_j)_j ∖ {*} have x^(ℓ_j) at least that of *. Put w_j = 0 if * lies in no 𝒦^i_j. Define ℓ_J in the same way.
+
+**Claim B.** Given the past before block j < J, P(w_j > r) ≤ 2.22 exp(−2^r ζ₀ (a/a_(j+1))²) for every integer r ≥ 0. Hence P(w_j > d_j) ≤ 2.22 e^(−2ζ), and E[2^(w_j) | past] ≤ 1 + 4.32 e^(−ζ₀) = 1 + 4.32/(eJ).
+
+*Proof.* Given the past, the sets, the numbers p^i_j and ℓ_j are fixed, and the main samples are fresh. Use Claim A with 𝒦 = 𝒦^(ℓ_j)_j, p = p^(ℓ_j)_j and R = ⌈2^(ℓ_j + r/2) V/b_(j+1)⌉. By (N4),
+
+ y ≥ 4^(−ℓ_j) (b_j²/(56V)) · 4^(ℓ_j) 2^r (V²/b_(j+1)²)/(8H²) = 2^r V/(448 a_(j+1)² H²) = 2^r ζ₀ (a/a_(j+1))² ≥ 1.
+
+For r = d_j the exponent is at least 2ζ. Finally 2^w = 1 + Σ_(0 ≤ r < w) 2^r, so E[2^(w_j) | past] ≤ 1 + 2.22 Σ_(r ≥ 0) 2^r e^(−2^r ζ₀) ≤ 1 + 2.22 e^(−ζ₀)(1 + 2e^(−1) + 4e^(−3) + 8e^(−7) + …) ≤ 1 + 4.32 e^(−ζ₀), using ζ₀ ≥ 1. ∎
+
+**Events.**
+
+*E1:* means of windows of n consecutive samples of any arm are within √(Ξ/n) of the truth; P(not E1) ≤ 2NT² e^(−2Ξ) ≤ 1/T. On E1, * ∈ 𝒜_j for all j, and every k ∈ 𝒜_(j+1) has Δ_k ≤ 4√(Ξ/c_j).
+
+*E2:* w_j ≤ d_j for all j < J, and, if J < B, the leader is * or * ∉ 𝒦^(I_J)_J.
+
+*E3:* |x^i_k − μ_k| ≤ √(X/p^i_j) for all j < J, i ≤ I_j and k ∈ 𝒦^i_j. By Hoeffding's inequality and a union bound, P(not E3) ≤ 2N(I + 1)J e^(−2X) ≤ (I + 1)J e^(−2ζ), since e^(−2X) = N^(−2) e^(−2ζ) and N ≥ 2.
+
+**Claim C.** On 𝒢 = E1 ∩ E2 ∩ E3, for every j ≤ J the arm * lies in some 𝒦^i_j with ℓ_j ≤ D_j := w_1 + … + w_(j−1) ≤ I, and the leader is * if J < B. Moreover P(E1 ∖ 𝒢) ≤ 2aΞ e^(−2ζ).
+
+*Proof.* Induction on j. Let j < J and * ∈ 𝒦^(ℓ_j)_j with ℓ_j ≤ D_j. By E3, x^i_* ≥ μ_* − √(X/p^i_j) ≥ max_(𝒦^i_j) x^i − 2√(X/p^i_j) for every i with * ∈ 𝒦^i_j, so * ∈ 𝒞, and * ∈ 𝒜_(j+1) by E1. Let i′ = ℓ_j + w_j ≤ I. If i′ ≤ I_(j+1), the definition of w_j says that * ∈ Top^(ℓ_j)(R(ℓ_j, i′)), since 2^((ℓ_j + i′)/2) = 2^(ℓ_j + w_j/2). So ℓ_(j+1) ≤ i′. If i′ > I_(j+1), then I_(j+1) < I, so 2^(I_(j+1)) V/b_(j+1) ≥ N by (U2), nothing is cut at the level I_(j+1) ≥ I_j ≥ ℓ_j, and ℓ_(j+1) ≤ I_(j+1) < i′. This gives the first statement.
+
+*Leader.* Let J < B and * ∈ 𝒦^(g)_J, g = I_J ≤ I. All arms of 𝒦^(g)_J have p = p^g_J ≥ 4^(−I) · 12.6 a² H² ζ₀ samples. Claim A with R = 1 has y = p/(8H²) ≥ 1.57 · 4^(−I) a² ζ₀ ≥ 2ζ by the assumption 2 · 4^I ζ ≤ a². So the leader is not * with probability at most 2.22 e^(−2ζ).
+
+*Probability.* P(E1 ∖ 𝒢) ≤ 2.22 J e^(−2ζ) + (I + 1)J e^(−2ζ). By assumption 4^I ≤ a², so I ≤ log₂ a, and 3.22 + log₂ a ≤ a for a ≥ 6. With J ≤ 2Ξ the bound follows. ∎
+
+### 14.5 Regret
+
+**Block 1.** At most b_1/N + 1 ≤ 5α pulls per arm, and Δ_k ≤ 1 ≤ 1/Δ_k: at most 5αH.
+
+**Safe pulls on E1.** An arm k ≠ * in 𝒜_j has c_(j−1) ≤ 16Ξ/Δ_k², so its last target is at most 64aΞ/Δ_k². The total cost is at most 64aΞH.
+
+**Other pulls on 𝒢, blocks j + 1 with 1 ≤ j < J.** *Gap bound.* Let k ∈ 𝒦^(i′)_(j+1). Then k ∈ 𝒦^i_j for some i ≤ min{i′, I_j}. Put g = max{i, ℓ_j} ≤ max{i′, ℓ_j}. Both k and * lie in 𝒦^g_j, and k ∈ 𝒞, so x^g_k ≥ x^g_* − 2√(X/p^g_j). With E3 and (N4),
+
+ Δ_k ≤ 4√(X/p^g_j) ≤ 4 · 2^(max{i′, ℓ_j}) √(56VX)/b_j.
+
+*Main pulls.* The set 𝒦^(i′)_(j+1) receives at most 2^(−i′) b_(j+1)/4 main pulls through its own number p^(i′)_(j+1), so all main pulls cost at most
+
+ a_(j+1) √(56VX) Σ_(i′ ≤ I) 2^(−i′) 2^(max{i′, ℓ_j}) ≤ a_(j+1) √(56VX) (I + 1 + 2 · 2^(ℓ_j)).
+
+*Rest of the block.* By Claim C the smallest non-empty set has index at most ℓ_(j+1), so the rest costs at most 4 a_(j+1) √(56VX) · 2^(max{ℓ_j, ℓ_(j+1)}).
+
+Since ℓ_j, ℓ_(j+1) ≤ D_(j+1) ≤ D_J, the block costs at most a_(j+1) √(56VX) (I + 1 + 6 · 2^(D_J)). By Claim B, taking conditional expectations one block after the other, E 2^(D_J) ≤ (1 + 4.32/(eJ))^(J−1) ≤ e^(1.59) < 4.91. So the expected cost is at most a_(j+1) √(56VX) (I + 31). Here √(56V) = √(56 · 448) aH√ζ₀ ≤ 158.4 aH√ζ₀. Summing over j, the total is at most 159 a² κ̄ (I + 31) √(ζ₀X) H.
+
+**Blocks j > J on 𝒢.** All pulls other than safe pulls go to *.
+
+**On E1 without 𝒢.** All pulls of block j ≥ 2 go to arms of 𝒜_j. The safe pulls are those of Theorem 5, and the pointwise bound on E1 used there depends on them only. With the present blocks it reads as follows. Let y_j = b_j² Ξ/(H² c_j). Block j costs at most 4a_j H √(y_(j−1)), and nothing if 𝒜_j = {*}. y_1 ≤ 2N b_1 Ξ/H² ≤ 8αΞ. If 𝒜_j ≠ {*}, then |𝒜_j| ≤ 8H² √(y_(j−1))/b_(j−1), and for j < B both terms of the minimum in c_j are at least 1 (b_j ≥ 4N), so c_j is at least half of one of them: either y_j ≤ 64aΞ √(y_(j−1)), or c_j ≥ 2a c_(j−1) and y_j ≤ (a_j²/(2a)) y_(j−1). In the second case y grows only if a_j > √(2a), and then by a factor of at most a. The second case happens at most 1 + ln(16ΞH²)/ln(2a) times, because c_(j−1) ≤ 16ΞH² while 𝒜_j ≠ {*}. So growth in the second case happens at most s times, y_j ≤ (64aΞ)² a^s, and with at most 2Ξ blocks the cost is at most 512 a² Ξ² a^(s/2) H. Multiplied by P(E1 ∖ 𝒢) ≤ 2aΞ (aΞ)^(−2s−4) this is at most 1024 H/(aΞ) ≤ 62H.
+
+**Off E1** the regret is at most T with probability at most 1/T, so this costs at most 1. Adding the contributions proves Theorem 7. ∎
+
+### 14.6 Proof of Corollary 5
+
+To keep batches and blocks apart, write b̂_j = M m^(qβ_j) (1 ≤ j ≤ L + 2, q = 2^(L+1), β_j = β_1 + j − 1, β_1 = L − 2 + (3/2)2^(−L)) for the batches of Section 10 after the prelude, and b_j for the blocks. Since ln α ≥ 2^(L+1), L ≤ log₂ ln α.
+
+**Upper bound.** The time after b̂_1 is at most 3b̂_1 = 3N m^(−q/2) < 2N, and b̂_2 = αb̂_1 = N m^(q/2) ≥ 2N. So block 1 ends with b̂_2, and b̂_3, …, b̂_(L+2) are single blocks. Hence B = L + 1, J ≤ L + 1, κ̄ ≤ L and s ≤ L. Since T ≤ 2Mα^(2L) and N = Mα^σ with σ ≥ L − 3/2, one has Ξ ≤ C ln N, and Ξ ≤ Cα² by the range of M. So ζ ≤ C L ln α ≤ C ln N, d_j ≤ ⌈log₂ 2ζ⌉ ≤ C ln ln α, and I ≤ C L ln ln α ≤ C (ln ln α)². So 2 · 4^I ζ = α^(o(1)) ≤ a² for α ≥ α₁, and Theorem 7 applies. Its third term is at most C α² L · (L ln ln α) √(ln(2L)) √(ln N) H, and αΞ ≤ Cα √Ξ √(ln N) ≤ Cα² √(ln N). With L ≤ log₂ ln α this is the upper bound. It holds for every instance with N arms, rewards in [0, 1], a unique best arm and Σ ≤ H, not only for the hard family.
+
+**Lower bound.** Put L′ = L − 1 ≥ 4, m′ = m², q′ = 2^(L′+1) = q/2 and M′ = M m^(q−3). Then m′^(q′) = α. Writing β_j(L) and σ(L) for the exponents with parameter L,
+
+ β_j(L) − β_j(L′) = σ(L) − σ(L′) = 1 − (3/2)2^(−L) = (q − 3)/q.
+
+So M′ α^(β_j(L′)) = M α^(β_j(L)) for 1 ≤ j ≤ L′ + 2, and M′ α^(σ(L′)) = M α^(σ(L)) = N. That is, the structure of Theorem 3 with parameters (L′, m′, M′) is the structure with parameters (L, m, M) without its last batch, with the same number of arms and the same prelude. Theorem 3 applies to (L′, m′, M′): M′ ≥ 3^61 ≥ 10⁴, and ln M′ ≤ ln M + ln α is at most c′ α² m′^(−6)/(L′² ln L′) for a small c″ and α ≥ α₁, as m ≤ 8. Its proof gives, for every randomized algorithm, expected regret at least 0.4 c √(ln M′) α² m′^(−3) N up to the end of batch L′ + 2 = L + 1, on a random instance supported on instances with a unique best arm and Σ ≤ C₀N = H, by the choice of C₀. The last batch adds a non-negative amount. Finally ln M′ ≥ ln M + 0.9 ln α ≥ (ln N)/(2L), since ln N ≤ ln M + L ln α. So some instance with Σ ≤ H has regret at least
+
+ c L^(−1/2) α² √(ln N) N = c L^(−1/2) α² √(ln N) H/C₀, C₀ = O(L² √(ln L)),
+
+and L^(5/2) √(ln L) ≤ C(ln ln α)³. The bound also holds for algorithms that know H and T. ∎
+
+*Remark.* For M ≥ max{α, 10⁴} in the range of Theorem 3 no shift of the parameters is needed for the lower bound, since then ln M ≥ (ln N)/(L + 1). In this form the lower bound also holds for every real α ≥ α₀, through the version of Theorem 3 for real α.
+
+### 14.7 Proof of Proposition 8 (a)
+
+Instance 0: arm 1 has mean 1/2 + Δ, all others 1/2. Instance i (2 ≤ i ≤ N): as instance 0, but arm i has mean 1/2 + 2Δ. Then Σ = (N − 1)/Δ in instance 0 and Σ = 1/Δ + (N − 2)/(2Δ) in instance i. Suppose that the regret in instance 0 is below (N − 1) ln T/(44Δ). Then some arm i ≥ 2 has fewer than ln T/(44Δ²) expected pulls. The divergence of Bernoulli(1/2) from Bernoulli(1/2 + 2Δ) is −(1/2) ln(1 − 16Δ²) ≤ (32/3)Δ², because 16Δ² ≤ 1/4. So the divergence between the laws of the whole history is at most (32/3)/44 · ln T ≤ (ln T)/4; this holds for every algorithm, batched or not. Let n be the number of pulls of arm 1. By the Bretagnolle-Huber inequality, P_0(n ≤ T/2) + P_i(n > T/2) ≥ (1/2) T^(−1/4). In instance 0 the event n ≤ T/2 costs at least ΔT/2, and in instance i the event n > T/2 costs at least ΔT/2. So one of the two regrets is at least ΔT^(3/4)/8. Since ln T ≤ 1.48 T^(1/4), this is at least (N − 1) ln T/(44Δ) as soon as √T ≥ 0.27(N − 1)/Δ², which holds for T ≥ (N/Δ²)². ∎
+
+### 14.8 Proof of Proposition 8 (b)
+
+The notation b̂_j for batches and b_j for blocks is that of Section 14.6. For α ≥ α₁ the value M = α lies in the range of Corollary 5, and the added batches keep the hardness equal to α.
+
+**Lower bound.** The first term is Corollary 5, since further batches add non-negative regret. For the second term take Δ = 1/8 in part (a). Here N = α^(1+σ) with 2(1 + σ) = 2L − 1 + 3 · 2^(−L) ≤ 2L − 1 + 3/32, and T ≥ b̂_(L+2) ≥ α^(2L), so T ≥ (64N)² for α ≥ α₁. The instances have Σ ≤ 8N ≤ H, because C₀ ≥ 8, and regret at least (2/11)(N − 1) ln T ≥ c H ln T/C₀. The maximum of the two terms is at least half of their sum.
+
+**Upper bound.** As in Section 14.6, block 1 ends with b̂_2 and b̂_3, …, b̂_(L+2) are single blocks, so b_(L+1) = b̂_(L+2) = α^(2L + (3/2)2^(−L)).
+
+*The index J.* For L + 1 ≤ j < J we have j < B, so b_j ≥ 2^(j−L−1) b_(L+1) by (N1). For these j also b_j ≤ 448 a² H² (1 + ln j). Since α² N²/b_(L+1) = α^(1 + (3/2)2^(−L)) and C₀ ≤ (ln α)^C, this gives
+
+ 2^(j−L−1) ≤ α^(1 + (3/2)2^(−L)) (ln α)^C (1 + ln j).
+
+Hence J ≤ L + C ln α, then ln J ≤ C ln ln α, and then V ≤ α³ b_(L+1) for α ≥ α₁.
+
+*Long jumps up to J.* For L + 2 ≤ j ≤ J − 1 all ratios a_j are at least 2, and their product is b_(J−1)/b_(L+1) ≤ V/b_(L+1) ≤ α³. So at most 5 of them exceed √a = √(6α). Together with a_(L+1) and a_J (block J may be the unfinished last block) at most 7 of the ratios a_j with L + 1 ≤ j ≤ J exceed √a. Every ratio is at most a, so κ̄ ≤ L + 7 + (C ln α)/√a ≤ L + 10.
+
+*Parameters.* We have s ≤ 1 + ln(16ΞH²)/ln(2a) ≤ C(L + ln Ξ/ln α), so ζ ≤ C(L + ln Ξ/ln α)(ln α + ln Ξ). By ln ln T ≤ α^(1/(10L)), ζ ≤ C α^(1/(5L)) (ln α)². So ζ ≤ a/2 for α ≥ α₁, and d_j > 0 forces a_(j+1) > a√(ζ₀/(2ζ)) ≥ √a. There are at most L + 9 such j, so I ≤ (L + 9)⌈log₂ 2ζ⌉ and
+
+ 2 · 4^I ζ ≤ (4ζ)^(2L+19) ≤ (C (ln α)²)^(2L+19) α^((2L+19)/(5L)) ≤ a² for α ≥ α₁,
+
+since (2L + 19)/(5L) ≤ 29/25 for L ≥ 5 and L ≤ log₂ ln α. Theorem 7 applies.
+
+*Case Ξ ≤ α².* Then ζ ≤ C L ln α ≤ C ln N and I ≤ C(ln ln α)², and the third term of Theorem 7 is at most C α² (ln ln α)^(1+2+1/2) √(ln N) H.
+
+*Case Ξ > α².* Then ln α < ln Ξ and L ≤ log₂ ln α ≤ C ln Ξ, so ln N ≤ 2L ln α ≤ C (ln Ξ)², ζ ≤ C (ln Ξ)², and I, κ̄ and ln J are at most C (ln Ξ)². The third term is at most α² (ln Ξ)^C H ≤ C α Ξ H, since αΞ ≥ α² √Ξ.
+
+In both cases αΞ = 2α ln N + 2α ln T, and α ln N ≤ Cα² √(ln N) because ln N ≤ Cα. Adding up gives the bound. ∎
+
+### 14.9 Scope
+
+The algorithm of Theorem 7 needs a known upper bound H on Σ (with H ≥ N), a unique best arm, the horizon T and the batch lengths in advance, and its bound scales with H. For an unknown Σ the bound of Theorem 6 applies. The assumption 2 · 4^I ζ ≤ a² is an assumption on H, N, T and the batch lengths: few long blocks compared with ln a/ln ζ. In the other cases Theorems 5 and 6 and the bound of [645] apply. The two-sided statements concern the needle structures with α = m^(2^(L+1)), m ∈ {3, …, 8}, and their extensions. There L grows like log₂ ln α, so N ≥ α^(L−3/2) is not polynomial in α with a fixed exponent. In Proposition 8 (b) the coefficients of ln T in the two bounds differ by a factor α, up to powers of log log α; for two arms Theorem 4 gives the sum α + ln T. The constants are not optimized, and α₁ is large.
