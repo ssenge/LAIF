@@ -25,17 +25,17 @@
 
 &emsp;Σ_j (-1)^j ρ^j a_j^(p₊-1) g_(j-s) = 0 for s = 0, ..., d, where g = Π (X+r_i)^(m_i-1).
 
-**Theorem 7.** Every integer q ≥ 4 is an interior point of E: there is δ(q) > 0 such that every real p with |p-q| ≤ δ(q) belongs to E. For these p the zeros of T_p f are distinct, in every degree. The same holds for every real q > p₁ with q-1 in E, where p₁ = 3.8763... is defined by p₁ = π/(π-w), tan(w/2) = w, 0 < w < π.
+**Theorem 7.** Every integer q ≥ 3 is an interior point of E: there is δ(q) > 0 such that every real p with |p-q| ≤ δ(q) belongs to E. For these p the zeros of T_p f are distinct, in every degree. The same holds for every real q ≥ 3 with q-1 in E. So [2,∞) is contained in E if and only if E contains all p with 2 < p < 3-δ(3).
 
-**Theorem 8.** For every real p > p₁ there is a constant V with the following property. Consider the functions Σ b_k X^k = g(X)h(1/X), where g and h have the form e^(αX) Π(1+t_i X) with α ≥ 0, 0 < t_i ≤ 1 and α + Σ t_i ≤ V; they form a compact family. If Σ b_k^p X^k has no multiple zero at X = -1 for any of them, then T_p f has only simple real zeros for every f of every degree, so p belongs to E.
+**Theorem 8.** For every real p > 2 there is a constant V with the following property. Consider the functions Σ b_k X^k = g(X)h(1/X), where g and h have the form e^(αX) Π(1+t_i X) with α ≥ 0, 0 < t_i ≤ 1 and α + Σ t_i ≤ V; they form a compact family. If Σ b_k^p X^k has no multiple zero at X = -1 for any of them, then T_p f has only simple real zeros for every f of every degree, so p belongs to E.
 
 **Which exponents can fail.** In [3, Theorem 1.1] it was shown that for f = (1+X)^n the polynomial T_p f has only real zeros in every degree exactly when p = 1 or p ≥ 2. So no other exponent belongs to E, and together with Theorems 1 and 7
 
-&emsp;{1, 2, 3, ...} ∪ [4-δ(4), 4+δ(4)] ∪ [5-δ(5), 5+δ(5)] ∪ ... ∪ [p0, ∞) ⊂ E ⊂ {1} ∪ [2, ∞).
+&emsp;{1, 2, 3, ...} ∪ [3-δ(3), 3+δ(3)] ∪ [4-δ(4), 4+δ(4)] ∪ ... ∪ [p0, ∞) ⊂ E ⊂ {1} ∪ [2, ∞).
 
 | Exponents that work for all f in all degrees | before | here |
 |---|---|---|
-| known members of E | positive integers (classical) | also every real p ≥ p0, and intervals around the integers q ≥ 4 |
+| known members of E | positive integers (classical) | also every real p ≥ p0, and intervals around the integers q ≥ 3 |
 | bound for large p | depends on the degree [2] | one bound for all degrees |
 | all real p ≥ 2 | f = (1+X)^n [3] | every f of degree at most 8 |
 
@@ -43,11 +43,11 @@
 
 - [`LARGE_EXPONENTS.md`](LARGE_EXPONENTS.md): Theorem 1 and Propositions 2 and 3. T_p f is evaluated at n-1 points where its signs alternate. If the local variance of the normalized coefficients is small compared with p, the largest term dominates. Otherwise the alternating sum is evaluated by a saddle point argument, uniformly in f and n.
 - [`SMALL_DEGREES.md`](SMALL_DEGREES.md): Theorems 5 and 6. For Theorem 5 the normalized values at the test points decrease along the flow f(X+ε), so they are bounded below by their values for (1+X)^n.
-- [`NEAR_INTEGERS.md`](NEAR_INTEGERS.md): Theorems 7 and 8. For p > p₁ the values T_p f(-e^(pλ)) have an explicit asymptotic formula where the local variance is large, uniformly in f and n, so multiple zeros can only occur where it is bounded. After scaling, a compact family of functions remains. For an integer q ≥ 4 no member of this family has a multiple zero, and by compactness this stays true for p near q.
+- [`ABOVE_TWO.md`](ABOVE_TWO.md): Theorems 7 and 8. For p > 2 the values T_p f(-e^(pλ)) have an explicit asymptotic formula where the local variance is large, uniformly in f and n, so multiple zeros can only occur where it is bounded. The formula comes from an analytic interpolation of the squares a_j². After scaling, a compact family of functions remains. For an integer q ≥ 3 no member of this family has a multiple zero, and by compactness this stays true for p near q.
 
 ## Scope
 
-p0 is effective, but the constants in the proof give only a very large number. The numbers δ(q) and V are not computed; δ(q) comes from a compactness argument. Whether [2,3] is contained in E is open. The proof of Theorem 5 uses computer algebra: exact integer polynomials with nonnegative coefficients (`sim/cert.py`) and interval arithmetic for (1+X)^n (`sim/base.py`); both need python-flint. The proofs are not formalized.
+p0 is effective, but the constants in the proof give only a very large number. The numbers δ(q) and V are not computed; δ(q) comes from a compactness argument. The proof gives no V that works for all p > 2 at once. Whether [2,3] is contained in E is open. The proof of Theorem 5 uses computer algebra: exact integer polynomials with nonnegative coefficients (`sim/cert.py`) and interval arithmetic for (1+X)^n (`sim/base.py`); both need python-flint. The proofs are not formalized.
 
 Sharp exponents for degrees 5 and 6 are in [quintic-coefficient-powers](../quintic-coefficient-powers/).
 
