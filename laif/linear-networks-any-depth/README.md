@@ -44,7 +44,7 @@ The complete proofs are in [PROOF.md](PROOF.md). It also contains a second proof
 ## Scope
 
 - The proofs are written proofs. They use classical theorems on analytic gradient flows and two results proved in [3] and [4].
-- For n ≥ 3 and N ≥ 5 the theorem makes no statement about limits of rank 1 to n − 2.
+- For n ≥ 3 and N ≥ 5 the theorem makes no statement about limits of rank 1 to n − 2. For N = 5 and n = 3 see [Five-layer linear networks of width three](../linear-networks-five-layers/README.md).
 - All layers are square and M is invertible. The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated, and no rate is stated.
 - `sim/check_deep.py` tests the formulas for the Hessian and its trace, the bound of the trace near points with vanishing Hessian for depths 5 to 8, and runs the flow for n = 2 and N = 3, 5, 7 from 35 starts, part of them near such points.
 
