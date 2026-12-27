@@ -12,7 +12,7 @@ An f-approximation takes Õ(n^{1/f} + D) rounds for every constant integer f > 2
 
 | Factor, undirected unweighted girth, small D | Previous best lower bound | Here | Algorithm |
 |---|---|---|---|
-| f − ε, integer f ≥ 3, ε < 1/2 | Ω̃(n^{1/(f+1)}) [3, Theorem 2.A] | Ω̃(n^{1/f}) | f in Õ(n^{1/f} + D) [1] |
+| f − ε, integer f ≥ 3, ε < 1/2 | Ω̃(n^{1/(f+1)}) [3, proof of Theorem 2.A] | Ω̃(n^{1/f}) | f in Õ(n^{1/f} + D) [1] |
 
 The construction is adapted from [3], where every factor below f − 1/2 is covered. The change is that it starts from a bipartite graph, whose girth is larger by one, as is also done for weighted graphs in [2]; one further vertex keeps the network connected.
 
@@ -36,7 +36,7 @@ So the girth is at most 2t + 2 if x and y have a common 1, and exactly (2k + 2)t
 
 **Communication.** One player knows x and simulates the vertices u^a, the paths between them, z, its paths and the additional cycle. The other knows y and simulates the rest. Only the N matching edges join the two parts, so R rounds are simulated with O(RN log n) bits. Set disjointness on m bits needs Ω(m) bits with constant error probability. Hence R = Ω(m/(N log n)) = Ω(N^{1/k}/log n), and with n = Θ(N^{1+1/k}) this is Ω(n^{1/(k+1)}/log n) = Ω(n^{1/f}/log n). For values n between two sizes of the construction, further vertices are attached to z. ∎
 
-**Growing girth.** With t as a parameter, n = Θ(N^{1+1/k} t) for constant k, and the proof shows that for every even g = 2t + 2 a factor below (k + 1)(1 − 2/g) needs Ω((n/g)^{1/(k+1)}/log n) rounds on graphs of diameter O(g).
+**Growing girth.** Let t ≥ 1 be a parameter, and attach pendant vertices to z so that n = Θ(N^{1+1/k} t) for constant k. The two cases have girth exactly 2t + 2 and (2k + 2)t. So for every even g = 2t + 2 a factor below (k + 1)(1 − 2/g) needs Ω((n/g)^{1/(k+1)}/log n) rounds on graphs of diameter O(g).
 
 ## Numerical check
 
