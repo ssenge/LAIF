@@ -1,0 +1,63 @@
+# Four-layer linear networks: gradient flow from almost every start reaches a global minimum
+
+Written 27 Dec 2026.
+
+A linear network with four layers, W₄W₃W₂W₁, is trained by gradient flow to reproduce a target matrix M in the squared loss. For every invertible target and all hidden widths, the set of starting weights from which the flow does not converge to a global minimizer has measure zero. The same holds for every other target and all widths outside one explicit range.
+
+| Squared loss, gradient flow, almost every start | Previous best result | Here |
+|---|---|---|
+| Two layers | Convergence to a global minimizer [1, 2] | not treated |
+| Three layers | Convergence to a global minimizer [3] | not treated |
+| Four layers | Convergence to a minimizer among the matrices of some rank k, where k is not identified [1]; global minimizer conjectured [1, 2] | Convergence to a global minimizer, for invertible M with all hidden widths, and for every M outside the range (E) below |
+
+## Setting
+
+Let d₀, …, d₄ ≥ 1 be the widths, Wᵢ a real dᵢ × dᵢ₋₁ matrix, M a real d₄ × d₀ matrix of rank ρ, and
+
+L(W) = ½ |W₄W₃W₂W₁ − M|²
+
+with the Frobenius norm. The flow is W′ = −∇L(W). A global minimizer is a minimizer of L over all weights. If a hidden width is below ρ, this is a best approximation of M among the matrices whose rank the network can reach. A set of starts is null if it has Lebesgue measure zero. For data X, Y with X Xᵀ = I the squared loss of the network has this form with M = Y Xᵀ, up to a constant.
+
+The widths are called exceptional if
+
+(E) ρ ≥ 2, both d₀ and d₄ are at least ρ + 1, and (d₁, d₂, d₃) is componentwise at least (2, 3, 3) or at least (3, 3, 2).
+
+## Results
+
+**Theorem 1.** Every solution converges to a critical point. If the widths are not exceptional, the set of starts whose solution does not converge to a global minimizer is null.
+
+**Corollary.** Almost every start converges to a global minimizer in each of these cases:
+
+- (i) M is invertible, with any hidden widths, also below ρ;
+- (ii) d₀ = ρ or d₄ = ρ, with any hidden widths;
+- (iii) ρ ≤ 1;
+- (iv) neither (3, 2, 3, 3, 3) nor (3, 3, 3, 2, 3) is componentwise at most (d₀, …, d₄).
+
+**Proposition.** For all widths, also the exceptional ones, the following holds for almost every start. If the limit is no global minimizer, then the rank r of its product satisfies 1 ≤ r < ρ, the outer widths are at least ρ + 1, and there are integers β, γ ≥ 0 with β + γ ≥ 1, d₁ ≥ r + β + 1, d₂ ≥ r + β + γ + 1 and d₃ ≥ r + γ + 1.
+
+**Theorem 2.1 of PROOF.md (a test for homogeneous leading terms).** Consider the gradient flow of a smooth function near a manifold of critical points. Suppose that, after the directions of positive curvature are split off, the function starts with a homogeneous polynomial P of degree ℓ ≥ 3 in the directions ξ across the manifold. If the Hessian of P at a direction e has a negative eigenvalue, then the starts that converge to the manifold along directions near e form a null set.
+
+## Idea of the proof
+
+1. Near each critical point that has no negative curvature and is no global minimizer, an exact change of coordinates turns the loss into a sum of squares and a smaller four-layer loss. The critical points there are described by six relations between four matrices that form a cycle: neighbours multiply to zero, and opposite ones are not both non-zero.
+2. The cubic term beyond the squares restricts the direction from which a solution can arrive. If the two outer matrices vanish at the limit, a quartic term is the leading one in many cases, and Theorem 2.1 applies to it.
+3. The remaining directions are excluded by symmetries of the loss. A change of basis between two layers leaves the loss unchanged. Combined with the expansion of the solution at its limit, it gives a bound for the loss that decays faster than every power of the remaining length, which is impossible for an analytic function.
+
+The complete proofs are in [PROOF.md](PROOF.md).
+
+## Scope
+
+- The proofs are written proofs. They use the classical theorems listed in Section 2 of PROOF.md and a criterion proved in [3].
+- For exceptional widths the theorem makes no statement beyond the proposition. The smallest exceptional case has widths (3, 2, 3, 3, 3) or (3, 3, 3, 2, 3) and ρ = 2.
+- The theorem is about gradient flow (continuous time) and the loss ½|F − M|². Gradient descent with a finite step size and data with X Xᵀ ≠ I are not treated, and no rate is stated.
+- The scripts in `sim/` test the exact change of coordinates and the identities of the symmetry argument at random points, and compare the description of the critical points with the eigenvalues of the full Hessian in ten width patterns. They do not integrate the flow.
+
+## Use of AI
+
+The proofs and the scripts were developed with the help of Claude (Anthropic).
+
+## References
+
+1. B. Bah, H. Rauhut, U. Terstiege, M. Westdickenberg. Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers. Information and Inference 11 (2022). [arXiv:1910.05505](https://arxiv.org/abs/1910.05505) (Conjecture 41(a)).
+2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
+3. [Three-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-three-layers/README.md), 27 Dec 2026.
