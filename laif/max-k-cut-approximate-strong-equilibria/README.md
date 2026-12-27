@@ -6,7 +6,7 @@ Posted 2026-12-26.
 
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Upper bound on the threshold ε*(k) for ε-approximate strong equilibria in weighted Max-k-Cut games (every instance has an ε-approximate strong equilibrium for ε = ε*(k)) | ε*(k) ≤ 1/(k − 1), which reads 1/2 for k = 3 (a result of [1] as stated in [2]); as of v1 of [2] this is the best known upper bound and whether it can be improved is left open | Every maximum cut is a 1/(2k)-approximate strong equilibrium, for every k ≥ 2. Hence ε*(k) ≤ 1/(2k) and ε*(3) ≤ 1/6. The constant 1/6 is attained by a maximum cut of a 9-vertex instance | Proof.paper |
+| Upper bound on the threshold ε*(k) for ε-approximate strong equilibria in weighted Max-k-Cut games (every instance has an ε-approximate strong equilibrium for ε = ε*(k)) | ε*(k) ≤ 1/(k − 1), which reads 1/2 for k = 3 (a result of [1] as stated in [2]); as of v1 of [2] this is the best known upper bound and whether it can be improved is left open | Every maximum cut is a 1/(2k)-approximate strong equilibrium, for every k ≥ 2. Hence ε*(k) ≤ 1/(2k) and ε*(3) ≤ 1/6. The constant 1/6 is attained by a maximum cut of a 9-vertex instance, and no rule for choosing among maximum cuts gives a better constant | Proof.paper |
 | Lower bound on ε*(3) | ε*(3) ≥ 1511/21770 ≈ 0.0694, from a 6-vertex instance in v1 of [2] | ε*(3) ≥ 31943/428795 ≈ 0.07449, from an 8-vertex instance; exact check of all colourings and deviations | Empirical.exhaustive |
 
 The exact value of ε*(3) lies in [0.07449, 1/6]; it is not determined here.
@@ -84,6 +84,8 @@ The difference is (k·D + k·E) − (2k·G − U) = (k − 1)·a0 + 2k·b7 ≥ 0
 Since a maximum cut exists in every game, ε*(k) ≤ 1/(2k) for all k ≥ 2, which is smaller than 1/(k − 1) for every k ≥ 3. For k = 2 every maximum cut is even a strong equilibrium (Lemma 2 of [2]).
 
 **Sharpness for maximum cuts at k = 3.** The 9-vertex instance `sim/tight_maxcut9.json` has one vertex for each type ij in {0,1,2}^2. Over all 3^9 colourings the maximum cut weight is 30. The colouring s (first index of the type) has cut weight 30, and when the six vertices with i ≠ j switch to their second index, each of them raises its payoff from 6 to 7. So this maximum cut is not an ε-approximate strong equilibrium for any ε < 1/6, and the constant 1/(2k) cannot be improved for arbitrary maximum cuts at k = 3. Other colourings of this graph may still be stable, so this says nothing about ε*(3) itself.
+
+**No rule for choosing a maximum cut gives a better constant.** Let W be the 9-vertex matrix, s as above, and T the complete tripartite graph with weight 1 between vertices whose s-colours differ (27 edges). For an integer M ≥ 1 take X = M·W + T. For every colouring t, cut_X(t) = M·cut_W(t) + cut_T(t) ≤ 30M + 27, with equality only if cut_W(t) = 30 and all 27 edges of T are cut. The latter means that t is a proper 3-colouring of the complete tripartite graph, so t is a renaming of s. Hence s is the only maximum cut of X up to renaming. Each of the six movers has payoff 6M + 6 under s and, in T, 4 of its 6 edges are cut under s', so its payoff under s' is 7M + 4; the factor is 1 + (M − 2)/(6M + 6). So the unique maximum cut of X is not an ε-approximate strong equilibrium for any ε < (M − 2)/(6M + 6), which tends to 1/6. An exact enumeration for M = 1000 confirms: the maximum cut weight is 30027, attained only by the renamings of s, and the movers go from 6006 to 7004, a factor 1 + 499/3003.
 
 ## Result 2: an 8-vertex instance with no ε-approximate strong equilibrium for ε < 0.07449
 
