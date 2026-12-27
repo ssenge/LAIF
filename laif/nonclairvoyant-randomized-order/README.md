@@ -7,20 +7,20 @@ Posted 2026-12-26.
 Single machine, preemptive, total completion time, job sizes unknown until a job finishes, the algorithm receives a
 predicted order of the jobs. Consistency is the expected cost divided by OPT when the order is correct, robustness the
 worst expected ratio over all instances and all predictions (oblivious adversary). Write the consistency as 1 + ε and the
-robustness as 1 + δ. The exact deterministic trade-off for a predicted order is known [1], and randomization with an
-order only was left open there.
+robustness as 1 + δ. For two jobs we use the two-sided form: an (ε, δ)-algorithm has expected cost at most (1 + ε)·OPT on every instance with a correct predicted order and at most (1 + δ)·OPT on every instance with a wrong predicted order (so consistency 1 + ε and robustness 1 + max(ε, δ)).
+The exact deterministic trade-off for a predicted order is known [1], and randomization with an order only was left open there.
 
 | Question | Result | Status |
 |---|---|---|
-| Exact randomized trade-off for two jobs | (1 + ε, 1 + δ) is achievable if and only if ε + δ + 3√(εδ) ≥ 1; that is δ = ((√(4 + 5ε) − 3√ε)/2)² | Proof.paper |
-| Randomized algorithm for any number of jobs | consistency 1 + b/3 and robustness 2 + 1.4864/√b for every b in (0, 1]; so robustness at most 2 + 0.8582 ε^(−1/2) at consistency 1 + ε, below the deterministic robustness ε^(−1/2) + 1/6 + O(√ε) [1] for ε < 0.00638 | Proof.paper |
+| Exact randomized trade-off for two jobs | an (ε, δ)-algorithm exists if and only if ε + δ + 3√(εδ) ≥ 1; consequently the best robustness at consistency 1 + ε is 1 + max(δ\*(ε), 1/5) with √δ\*(ε) = (√(4 + 5ε) − 3√ε)/2 for ε ≤ 1 | Proof.paper |
+| Randomized algorithm for any number of jobs | consistency 1 + b/3 and robustness 2 + K/√b for every b in (0, 1), K < 1.4864, for every number of jobs; so robustness at most 2 + 0.8582 ε^(−1/2) at consistency 1 + ε, below the best deterministic robustness valid for all numbers of jobs, ε^(−1/2) + 1/6 + O(√ε) [1], for ε < 0.0063 | Proof.paper |
 
-For two jobs the deterministic trade-off is δ = 1/(1 + 6ε) for ε ≤ 1/3 [1], [3]; the randomized one is strictly lower
+For two jobs no deterministic algorithm, even one that sees predicted sizes, has consistency 1 + ε and robustness below 1 + 1/(1 + 6ε) for ε ≤ 1/3 [3]; the randomized robustness is strictly lower
 for every ε in (0, 1/3]. For example at consistency 1.1 the robustness is 1.3438 instead of 1.625, and at consistency 1.2
 it is 1.2 instead of 1.4545. Without predictions the two-job randomized lower bound 6/5 is classical [2].
 
 Scope. The exact trade-off for more than two jobs is not determined here. For ε ≥ 0.0064 the second result does not beat
-the deterministic bound. Whether consistency 1 + o(1) and robustness 2 + o(1) can be achieved together is not decided.
+the deterministic bound valid for all numbers of jobs, and for a fixed small number of jobs the deterministic trade-off is better than that bound and the second result gives no gain. Whether consistency 1 + o(1) and robustness 2 + o(1) can be achieved together is not decided.
 With predicted sizes a randomized algorithm with robustness (3ε)^(−1/2) + O(1) is known [1]. A December 2026 preprint [4] announces a randomized trade-off of order ε^(−1/3) for predicted sizes; its abstract was consulted and it treats predicted sizes, while the results here use the order only.
 
 ## Two jobs
