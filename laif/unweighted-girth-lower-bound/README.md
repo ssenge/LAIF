@@ -1,4 +1,4 @@
-# Approximating the girth of unweighted networks: shorter cycles for even girth, and a matching lower bound
+# Approximating the girth of unweighted networks: a lower bound, and shorter cycles for even girth
 
 Posted 27 Dec 2026. Status: Proof.paper, with the proofs below and numerical checks in [`sim/`](sim/).
 
@@ -8,11 +8,11 @@ The model is randomized CONGEST: an undirected unweighted connected graph on n v
 
 **Theorem 1 (lower bound).** Let f ≥ 2 be an integer and 0 < ε < 1 a constant, and assume the Erdős girth conjecture for exponent 1 + 1/(f − 1). Then every (f − ε)-approximation of the girth needs Ω(n^{1/f}/log n) rounds, also on graphs of diameter O(f²/ε). For f = 2, 3, 4 and 6 no assumption is needed.
 
-An f-approximation takes Õ(n^{1/f} + D) rounds for every constant integer f > 2 [1]. So at every integer factor f the exponent 1/f is reached by the algorithm and cannot be improved for any factor smaller by a constant. This is the relation that is known between upper and lower bound for weighted graphs [2], and it addresses the gap for unweighted graphs stated in [2, Section 9].
+An f-approximation takes Õ(n^{1/f} + D) rounds for every constant integer f > 2 [1]. So the exponent 1/f, with which the algorithm reaches the factor f, is necessary for every factor that is smaller by a constant. This narrows the gap for unweighted graphs stated in [2, Section 9] and does not close it: for a fixed factor α with f ≤ α < f + 1 the exponent lies between 1/(f + 1) and 1/f.
 
 **Theorem 2 (algorithm).** For every constant integer f ≥ 1 there is an algorithm that with high probability computes in Õ(n^{1/f} + D) rounds a number M with g ≤ M, and M ≤ f(g − 2) + 2 if g is even, M ≤ f(g − 1) + 1 if g is odd.
 
-The algorithm of [1] is stated with M ≤ fg, and its proof gives f(g − 1) + 1 for odd girth. For f = 2 the bound is known: 2g − 2 for even and 2g − 1 for odd girth [3, Lemma 15]. Theorem 2 carries the step for even girth in [3] to every level of the algorithm in [1]. For even girth the two theorems meet up to an additive 2: the proof of Theorem 1 shows that for every constant even g ≥ 4 (g ≥ 6 if f = 2) the guarantee M < f(g − 2) on graphs of girth g needs Ω(n^{1/f}/log n) rounds, under the same assumption.
+The algorithm of [1] is stated with M ≤ fg, and its proof gives f(g − 1) + 1 for odd girth. For f = 2 the bound is known: 2g − 2 for even and 2g − 1 for odd girth [3, Lemma 15]. Theorem 2 carries the step for even girth in [3] to every level of the algorithm in [1]. In the other direction, the proof of Theorem 1 shows that for every constant even g ≥ 4 (g ≥ 6 if f = 2) the guarantee M < f(g − 2) on graphs of girth g needs Ω(n^{1/f}/log n) rounds, under the same assumption. So Õ(n^{1/f} + D) rounds suffice for the guarantee f(g − 2) + 2 and are necessary, for small D and up to logarithmic factors, for every guarantee below f(g − 2). Whether fewer rounds suffice for f(g − 2) + 2, or a better guarantee is possible in this time, is not determined.
 
 | Factor, undirected unweighted girth, small D | Previous best lower bound | Here | Algorithm |
 |---|---|---|---|
@@ -72,7 +72,7 @@ Proof. Let d = d(s, u), and let x, x′ be the two neighbours of u* on C. Their 
 
 ## Scope
 
-- For factors in [f, f + 1) that are fixed, the lower bound is Ω̃(n^{1/(f+1)}) and the algorithm of [1] takes Õ(n^{1/f} + D) rounds; the exponent in between is not determined here. The bound does not exclude a faster algorithm with factor exactly f.
+- The lower bound does not exclude a faster algorithm with factor exactly f.
 - For f = 5 and f ≥ 7 the lower bound rests on the girth conjecture.
 - The comparison with [1] and [3] refers to their arXiv versions.
 - Cited and not proved here: source detection and the sampling estimate of [1], the girth conjecture and its known cases, and the communication complexity of set disjointness.
