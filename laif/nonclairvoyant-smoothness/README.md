@@ -1,16 +1,16 @@
 # Smoothness constant of Maximal Robust Commitment (non-clairvoyant scheduling with a predicted order)
 
-Posted 2026-12-24, upper bound added 2026-12-26.
+Posted 2026-12-24, upper bound added 2026-12-26, sharp constant added 2026-12-27 (Theorem 3).
 
 ## Result
 
 | Algorithm | Question stated in [1] | Our bound | Status |
 |---|---|---|---|
 | MRC_R of [1], predicted order, total completion time, R > 2 | Is cost ≤ c(R)·OPT plus a multiple of the inversion error η? ("Whether MRC_R is smooth is open.") | Yes, with a multiple that does not depend on n: cost ≤ c(R)·OPT + 2K*·η for every instance, K* = (R − c(R))/(R − 2); and cost ≤ c(R)·OPT + (2K* − 1)·η whenever η ≤ (R − 2)·OPT/2. For R = 3: K* ≈ 1.844, 2K* ≈ 3.69 | Proof.paper (Theorem 2); exact rational simulation agrees |
+| same | Is the multiple K* itself enough? | Yes: cost ≤ c(R)·OPT + K*·η for every n, all sizes and every predicted order, so the smallest multiple is exactly K* (R = 3: 1.844; R = 2.2: 3.81; R = 10: 1.12), and the bound is attained in the limit by the family of Theorem 1 | Proof.paper (Theorem 3, `PROOF_SHARP.md`); exact rational runs agree on about 18,000 instances |
 | same | Best possible multiple | No multiple K < K* works for all n: for every ε > 0 an instance with cost > c(R)·OPT + (K* − ε)·η | Proof.paper (Theorem 1); the run on the family is also checked by exact rational simulation |
 
-So the best multiple lies in [K*, 2K*]. In exact computations on a range of instances (several values of R, ties,
-several long jobs) the ratio (cost − c(R)·OPT)/η stayed below K*; whether K* itself is the answer is not decided here.
+So the smallest multiple is exactly K*: Theorem 1 shows that no smaller multiple works and Theorem 3 shows that K* works. Theorem 2 (multiple 2K*) is kept for its shorter proof and for the refined form with η ≤ (R − 2)·OPT/2.
 
 ## Setting
 
@@ -157,9 +157,11 @@ this is not shown here.
 - `sim/lower_bound_family.py`: values of (cost − c·OPT)/η from the closed form for n up to 10⁶ approach K* from below.
 - `sim/family_identity_check.py`: the identity above on random (R, n, L).
 - `sim/upper_bound_check.py`: exact costs on random and structured instances (R = 2.2, 3, 6) satisfy cost ≤ c(R)·OPT + 2K*·η; the largest observed (cost − c(R)·OPT)/η is below K*.
+- `PROOF_SHARP.md`: the proof of Theorem 3 (a multiplier on the potential gap, layer by layer).
+- `sim/cert_layers.py`, `sim/layer_sum_check.py`, `sim/mrcf.py`: exact rational checks of the steps of Theorem 3 (see Section 8 of `PROOF_SHARP.md`).
 - `lean/`: Lean 4 and Mathlib (pinned in `lean/lakefile.toml`), with `lean/axioms.txt` from a clean build. It checks the algebra of the family of Theorem 1: the identity, the exact ratio at L₀, the violation of every multiple K < K* for some n, and that the bound with K* holds on the family for L ≥ L₀. See `lean/README.md`.
 
-Not formalized in Lean: the closed form of the run of Algorithm 1 on the family (stated as the model of the Lean file and checked by exact simulation), the consistency constant c(R) and the statements quoted from [1], and Theorem 2 (the upper bound), which is proved on paper only.
+Not formalized in Lean: the closed form of the run of Algorithm 1 on the family (stated as the model of the Lean file and checked by exact simulation), the consistency constant c(R) and the statements quoted from [1], and Theorems 2 and 3 (the upper bounds), which are proved on paper only.
 
 ## References
 
