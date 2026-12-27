@@ -42,7 +42,7 @@ For the squared error with excess ε, D ≤ ε/(2ρ(1 − ρ)).
 
 **Scope.** Population losses, exact Gaussian latents and embeddings (uniform ones in Theorem 6), equal persistences in Theorems 1 to 4. Nothing was trained. Theorem 2 does not say how much can be gained for m = n; in a small numerical search in dimension one the gain was below 0.2 %. Convex losses outside class C, such as the maximum norm for m ≥ 3, are open, and so are the global minimizers in Theorem 5 for r ≠ 2 and m ≥ 2. The results do not say which target is best for latents that are not Gaussian.
 
-The inequalities in Theorems 1, 5(a) and 6 are short consequences of rearrangement inequalities, that of Borell [3] and that of Baernstein and Taylor [4], applied to the level sets of one-dimensional projections. The equality cases of Borell's inequality are known as well [6]. For a single set of fixed measure, [5] bounds the deficit from below by the first power of the centroid defect up to a logarithm, with constants that depend on the measure. The proof of Theorem 4 uses a weaker power with constants that are uniform over all level sets.
+The inequalities in Theorems 1, 5(a) and 6 are short consequences of rearrangement inequalities, that of Borell [3] and that of Baernstein and Taylor [4], applied to the level sets of one-dimensional projections. The equality cases of Borell's inequality are known as well [6]. The same step for the squared error, applied to pairs of upper level sets, is used for another JEPA objective in [7]. For a single set of fixed measure, [5] bounds the deficit from below by the first power of the centroid defect up to a logarithm, with constants that depend on the measure. The proof of Theorem 4 uses a weaker power with constants that are uniform over all level sets.
 
 ## Proofs
 
@@ -139,3 +139,4 @@ One slice alone does not suffice here. On the circle there are nonlinear f with 
 4. A. Baernstein II, B. A. Taylor. Spherical rearrangements, subharmonic functions, and *-functions in n-space. Duke Mathematical Journal 43, 1976.
 5. R. Eldan. A two-sided estimate for the Gaussian noise stability deficit. Inventiones mathematicae 201, 2015. arXiv:1307.2781.
 6. E. Mossel, J. Neeman. Robust optimality of Gaussian noise stability. Journal of the European Mathematical Society 17, 2015. arXiv:1210.4126.
+7. T. Chen. Why JEPA and LeJEPA can fail at every global optimum: a mathematical impossibility result for predictive representation learning. arXiv:2612.26987.
