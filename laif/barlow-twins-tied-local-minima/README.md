@@ -2,10 +2,10 @@
 
 Written 26 Dec 2026.
 
-Barlow Twins [2] trains one encoder on two augmented views of the same data. For a linear encoder, [1] asks whether the trained weights span the directions of largest correlation between the views, a canonical correlation (CCA) subspace. That the best linear weights solve a CCA problem, also with shared weights when the views are related symmetrically, was derived in [3]. The untied and global cases are also discussed in [1], and the case of shared weights and local minima is stated as Conjecture D.11, with a proof that rests on a further matrix statement, Conjecture B.5. This page settles almost all of both.
+Barlow Twins [2] trains one encoder on two augmented views of the same data. For a linear encoder, [1] asks whether the trained weights span the directions of largest correlation between the views, a canonical correlation (CCA) subspace. That the best linear weights solve a CCA problem, also with shared weights when the views are related symmetrically, was derived in [3]. The untied and global cases are also discussed in [1], and the case of shared weights and local minima is stated as Conjecture D.11, with a proof that rests on a further matrix statement, Conjecture B.5. This page settles both, except for one case of D.11 with K ≥ 3 and an unusually large weight β ≥ 1 of the off-diagonal loss.
 
 - Conjecture D.11 is true as soon as the views have at least K + 1 positive canonical correlations, where K is the embedding dimension. This is the usual situation. The only case left out is exactly K positive correlations together with a local minimum of rank K − 1.
-- In that remaining case it can fail. For K = 2 an explicit local minimum of rank 1 is given that is not a CCA subspace, and such examples exist exactly when the weight β of the off-diagonal loss is below 1.
+- In that remaining case it fails for every K ≥ 2 and every β in (0, 1): there are views with a local minimum of rank K − 1 that does not span a CCA subspace. For K = 2 such examples exist only if β < 1.
 - Conjecture B.5 holds after sorting and a rotation inside groups of equal eigenvalues. Without these two changes it can fail.
 
 **Setting.** X⁽¹⁾, X⁽²⁾ are two independent augmentations of one random datum in ℝ^D [1, eq. (27)], Σ = Var X⁽¹⁾ is invertible, and
@@ -34,13 +34,19 @@ If rank M ≥ K, as in Conjecture D.11, then (b) and (c) cover rank M ≥ K + 1 
 
 **Proposition 3 (K = 2, R = 1).** If β ≥ 1 and wᵀMw > 0, every local minimum of rank 1 spans the top eigenvector. For every β in (0, 1) there is an M of rank 2 with a local minimum as in Theorem 2.
 
-**Theorem 4 (raising all eigenvalues at once).** Let M be symmetric with eigenvalues λ*_1 ≥ ... ≥ λ*_D, and let V̄ ∈ ℝ^{D×K} have orthonormal columns with V̄ᵀMV̄ = diag(μ_1 ≥ ... ≥ μ_K). Then there are an orthogonal O that commutes with diag(μ) and an analytic path V(t), 0 ≤ t ≤ 1, of matrices with orthonormal columns, such that V(0) = V̄O, V(t)ᵀMV(t) is diagonal, every entry with μ_k < λ*_k increases strictly, and all other entries stay constant. One can take O = I unless some group of equal μ_k contains both entries with μ_k < λ*_k and entries with μ_k = λ*_k. In particular O = I if the μ_k are distinct.
+**Theorem 4 (every K).** Let K ≥ 2, β in (0, 1) and q = (K − 1)/(β + K − 1). Let the columns of W be the K vertices of a regular simplex, that is, unit vectors with sum 0 in S = ℝ^{K−1} × {0} ⊂ ℝ^K, and let
+
+    M = [ qI  b ; bᵀ  d ],   b ∈ ℝ^{K−1} with bᵀw_k ≠ 0 for all k,   d > |b|²/q.
+
+If b is small enough and d is close enough to |b|²/q, then M has rank K and eigenvalues in (0, 1), W is a local minimum of ℓ, the K − 1 correlations inside S are all equal to q > 0, and S is not a CCA subspace. The minimum is strict up to small rotations of the simplex inside S and the scaling of the columns of B.
+
+**Theorem 5 (raising all eigenvalues at once).** Let M be symmetric with eigenvalues λ*_1 ≥ ... ≥ λ*_D, and let V̄ ∈ ℝ^{D×K} have orthonormal columns with V̄ᵀMV̄ = diag(μ_1 ≥ ... ≥ μ_K). Then there are an orthogonal O that commutes with diag(μ) and an analytic path V(t), 0 ≤ t ≤ 1, of matrices with orthonormal columns, such that V(0) = V̄O, V(t)ᵀMV(t) is diagonal, every entry with μ_k < λ*_k increases strictly, and all other entries stay constant. One can take O = I unless some group of equal μ_k contains both entries with μ_k < λ*_k and entries with μ_k = λ*_k. In particular O = I if the μ_k are distinct.
 
 Conjecture B.5 is this statement without the sorting and with O = I. Both changes are needed in general.
 
-**Example 5.** (i) Let λ*_1 > λ*_2, K = 2 and V̄ = (v_2, v_1), the top two eigenvectors in the wrong order. No path as in Conjecture B.5 exists. (ii) Let M = diag(3, 2, 2, 1), K = 3, u = (e_1 + e_4)/√2 and V̄ = (e_2, e_3, u)(I − (2/3)11ᵀ). Then V̄ᵀMV̄ = 2I is sorted, and no continuous path that starts at V̄ keeps V(t)ᵀMV(t) diagonal and raises its first entry.
+**Example 6.** (i) Let λ*_1 > λ*_2, K = 2 and V̄ = (v_2, v_1), the top two eigenvectors in the wrong order. No path as in Conjecture B.5 exists. (ii) Let M = diag(3, 2, 2, 1), K = 3, u = (e_1 + e_4)/√2 and V̄ = (e_2, e_3, u)(I − (2/3)11ᵀ). Then V̄ᵀMV̄ = 2I is sorted, and no continuous path that starts at V̄ keeps V(t)ᵀMV(t) diagonal and raises its first entry.
 
-**Scope.** Linear encoders, population loss, shared weights. Whether the conjecture can fail for K ≥ 3 in the remaining case rank M = K, R = K − 1 is not settled here.
+**Scope.** Linear encoders, population loss, shared weights. Theorems 2 and 4 concern local minima, not global ones. Whether the conjecture can fail for K ≥ 3 and β ≥ 1 in the remaining case rank M = K, R = K − 1 is not settled here.
 
 ## Proofs
 
@@ -80,7 +86,23 @@ For D = 2 it is diagonal in h_1 + h_2 and h_1 − h_2. The first direction is po
 
 If β > 1, then hᵀMh = 0 and Mh = 0 for all h ⊥ w, so w is an eigenvector, and (a) applies. If β = 1 and hᵀMh > 0 for some h, both are equalities, and equality in Cauchy-Schwarz for every h ⊥ w puts M^{1/2}h in the span of M^{1/2}w. Then M has rank 1, against rank M ≥ K = 2. ∎
 
-### Example 5
+### Theorem 4
+
+*Stationary.* The simplex has w_k·w_l = −1/(K − 1) for k ≠ l and WWᵀ = (K/(K − 1))I on S. So C_kk = q and C_kl = −1/(β + K − 1), hence F = (1 − q)11ᵀ, WF = 0 and L_k = 0, and (S1) holds. This is true for every rotation of W inside S. So these rotations form a manifold 𝓞 of stationary points, and its tangent vectors lie in the kernel of the second-order form.
+
+*The case d = |b|²/q.* Write a tangent vector as h_k = (a_k, t_k) with a_k ⊥ w_k in S. Put ã_k = a_k + t_k b/q ∈ S. Then h_kᵀMw_l = q ã_k·w_l, and the vector h = Σh_k has hᵀMh = q|Σã_k|². Let N be the K×K matrix N_kl = w_k·ã_l. Its columns sum to 0, and |N1|² = (K/(K − 1))|Σã_k|². As (1 − q)/q = β/(K − 1), the form in (S2) equals
+
+    q² [ 4(1 − β) Σ_k N_kk² + β ( |Y|² − (2/K)|N1|² ) ],   Y = N + Nᵀ,
+
+with the Frobenius norm |Y|. Here Y1 = N1 and 1ᵀY1 = 0. In an orthonormal basis that starts with 1/√K, the first row and the first column of the symmetric matrix Y each have squared norm |Y1|²/K, and their common entry is 0. So |Y|² ≥ (2/K)|Y1|², and the form is at least 4(1 − β)q² Σ_k N_kk² ≥ 0.
+
+*Its kernel.* If the form vanishes, then N_kk = 0 for all k and equality holds for Y, so Y = 1gᵀ + g1ᵀ with Σg_k = 0. The diagonal gives 2g_k = 2N_kk = 0, so Y = 0 and N is skew. Also N_kk = t_k bᵀw_k/q, so t = 0. Then WᵀA is skew for A = (a_1, ..., a_K), and multiplying by W from the left and Wᵀ from the right shows that AWᵀ is skew on S, so A = ((K − 1)/K)(AWᵀ)W is a tangent vector of 𝓞. (Here A = AWᵀW(K − 1)/K uses A1 = 0, which holds as N1 = Y1 = 0.)
+
+*The case d > |b|²/q.* The form changes by −2(1 − q)(d − |b|²/q)(Σt_k)². It is positive definite on a complement of the tangent space of 𝓞 for d = |b|²/q, so it still is for d close to |b|²/q, and it still vanishes on the tangent space. The loss is constant on 𝓞, all points of 𝓞 are stationary, and at W the second-order form is positive definite across 𝓞. By the Morse-Bott lemma the loss near W is at least its value at W, with equality only on 𝓞. (For K ≥ 3 this is a statement about W and its small rotations only. A rotation with bᵀw_k = 0 for some k gives a saddle with the same loss.)
+
+*The matrix M.* Its determinant is q^{K−1}(d − |b|²/q) > 0, so rank M = K. For b and d small its eigenvalues are close to q and 0, so they lie in (0, 1). As b ≠ 0, S is not invariant under M, and Theorem 1(a) shows that it is not a CCA subspace. The datum X⁰ ∼ N(0, M) with augmentation x ↦ x + N(0, I − M) has this M and Σ = I. ∎
+
+### Example 6
 
 (i) Entry 1 starts at λ*_2 < λ*_1, so it must increase, and is above λ*_2 for t > 0. By Cauchy interlacing the smaller eigenvalue of V(t)ᵀMV(t) is at most λ*_2, so entry 2 is at most λ*_2 for t > 0. But entry 2 is continuous and starts at λ*_1 > λ*_2.
 
@@ -91,7 +113,7 @@ If β > 1, then hᵀMh = 0 and Mh = 0 for all h ⊥ w, so w is an eigenvector, a
 
 Choose t_n → 0 with the same column j in E. As E is closed, column j of V̄ lies in E. But its u-component is −2/3. ∎
 
-### Theorem 4
+### Theorem 5
 
 Let I = {k : μ_k < λ*_k}. A *block* J is a maximal set of indices with a common value μ, and m = |J|.
 
@@ -120,7 +142,7 @@ So the compression of q to N_J is Y_JᵀT_JY_J, which is the identity at Ω_1.
 
 ## Reproduce
 
-`python sim/exact.py` checks Theorem 2 in exact arithmetic. `python sim/path.py` computes the path of Theorem 4 in four cases. `python sim/minima.py` minimizes the loss from random starts for random M and tests Theorem 1(b). They need one core and about a minute, with numpy, scipy and sympy.
+`python sim/exact.py` checks Theorem 2 in exact arithmetic. `python sim/simplex.py` checks Theorem 4 for K = 2 to 6, also by minimizing from nearby starts. `python sim/path.py` computes the path of Theorem 5 in four cases. `python sim/minima.py` minimizes the loss from random starts for random M and tests Theorem 1(b). They need one core and about a minute, with numpy, scipy and sympy.
 
 ## References
 
