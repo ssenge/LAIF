@@ -1214,6 +1214,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 719. M. Marchesi. When does LeJEPA lose fast variables? Temporal alignment in multi-timescale and non-Gaussian worlds. Zenodo, 2026. doi:10.5281/zenodo.25311262.
 720. C. Wang, X. Gao. Resolving rotational ambiguity in JEPA world models with anisotropic predictors. arXiv:2612.24874, 2026.
 721. V. Conde Mendes et al. A solvable high-dimensional model where nonlinear autoencoders learn structure invisible to PCA while test loss misaligns with generalization. ICML 2026, PMLR 306. arXiv:2602.10680.
+722. G. Zhang, Z. Yang, X. Wang. Bandit multiclass PAC learning: structural baselines and a confidence direct sum. arXiv:2609.29694, 2026.
 
 ## Copyright
 
