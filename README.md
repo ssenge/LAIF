@@ -1238,6 +1238,8 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 736. G. Noarov. Optimal Sequential Calibration. arXiv:2612.31356, 2026.
 737. E. Chen. Narrowing the Sequential Calibration Gap from Both Sides. arXiv:2612.20611, 2026.
 738. Z. Zou. The Exponent of Sequential Calibration Against Adaptive and Oblivious Adversaries. arXiv:2612.26869, 2026.
+739. Y. Feng, Y. Jin, X. Wu, X. Xiang. Mean-only prophet inequalities. arXiv:2610.24711, 2026.
+740. T. P. Hill, R. P. Kertz. Comparisons of stop rule and supremum expectations of i.i.d. random variables. The Annals of Probability 10(2):336-345, 1982.
 
 ## Copyright
 
