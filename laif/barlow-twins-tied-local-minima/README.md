@@ -1,11 +1,11 @@
 # Linear Barlow Twins with shared weights: when do local minima find the most correlated directions?
 
-Written 26 Dec 2026.
+Written 26 Dec 2026, last changed 27 Dec 2026.
 
-Barlow Twins [2] trains one encoder on two augmented views of the same data. For a linear encoder, [1] asks whether the trained weights span the directions of largest correlation between the views, a canonical correlation (CCA) subspace. That the best linear weights solve a CCA problem, also with shared weights when the views are related symmetrically, was derived in [3]. The untied and global cases are also discussed in [1], and the case of shared weights and local minima is stated as Conjecture D.11, with a proof that rests on a further matrix statement, Conjecture B.5. This page settles both, except for one case of D.11 with K ≥ 3 and an unusually large weight β ≥ 1 of the off-diagonal loss.
+Barlow Twins [2] trains one encoder on two augmented views of the same data. For a linear encoder, [1] asks whether the trained weights span the directions of largest correlation between the views, a canonical correlation (CCA) subspace. That the best linear weights solve a CCA problem, also with shared weights when the views are related symmetrically, was derived in [3]. The untied and global cases are also discussed in [1], and the case of shared weights and local minima is stated as Conjecture D.11, with a proof that rests on a further matrix statement, Conjecture B.5. This page settles both.
 
 - Conjecture D.11 is true as soon as the views have at least K + 1 positive canonical correlations, where K is the embedding dimension. This is the usual situation. The only case left out is exactly K positive correlations together with a local minimum of rank K − 1.
-- In that remaining case it fails for every K ≥ 2 and every β in (0, 1): there are views with a local minimum of rank K − 1 that does not span a CCA subspace. For K = 2 such examples exist only if β < 1.
+- In that remaining case it fails for every K ≥ 2 and every β in (0, 1): there are views with a local minimum of rank K − 1 that does not span a CCA subspace. For β ≥ 1 it is true in that case as well.
 - Conjecture B.5 holds after sorting and a rotation inside groups of equal eigenvalues. Without these two changes it can fail.
 
 **Setting.** X⁽¹⁾, X⁽²⁾ are two independent augmentations of one random datum in ℝ^D [1, eq. (27)], Σ = Var X⁽¹⁾ is invertible, and
@@ -40,13 +40,17 @@ If rank M ≥ K, as in Conjecture D.11, then (b) and (c) cover rank M ≥ K + 1 
 
 If b is small enough and d is close enough to |b|²/q, then M has rank K and eigenvalues in (0, 1), W is a local minimum of ℓ, the K − 1 correlations inside S are all equal to q > 0, and S is not a CCA subspace. The minimum is strict up to small rotations of the simplex inside S and the scaling of the columns of B.
 
-**Theorem 5 (raising all eigenvalues at once).** Let M be symmetric with eigenvalues λ*_1 ≥ ... ≥ λ*_D, and let V̄ ∈ ℝ^{D×K} have orthonormal columns with V̄ᵀMV̄ = diag(μ_1 ≥ ... ≥ μ_K). Then there are an orthogonal O that commutes with diag(μ) and an analytic path V(t), 0 ≤ t ≤ 1, of matrices with orthonormal columns, such that V(0) = V̄O, V(t)ᵀMV(t) is diagonal, every entry with μ_k < λ*_k increases strictly, and all other entries stay constant. One can take O = I unless some group of equal μ_k contains both entries with μ_k < λ*_k and entries with μ_k = λ*_k. In particular O = I if the μ_k are distinct.
+**Theorem 5 (weights β ≥ 1).** Let β ≥ 1, K ≥ 2 and rank M = K, and let W be a local minimum of ℓ with R = K − 1 and positive correlations inside S. Then S is a top-(K − 1) subspace.
+
+Together with Theorem 1, this gives the full answer to Conjecture D.11. It holds for every β ≥ 1, and for β in (0, 1) it holds except when rank M = K and R = K − 1, where Theorem 4 gives counterexamples for every K.
+
+**Theorem 6 (raising all eigenvalues at once).** Let M be symmetric with eigenvalues λ*_1 ≥ ... ≥ λ*_D, and let V̄ ∈ ℝ^{D×K} have orthonormal columns with V̄ᵀMV̄ = diag(μ_1 ≥ ... ≥ μ_K). Then there are an orthogonal O that commutes with diag(μ) and an analytic path V(t), 0 ≤ t ≤ 1, of matrices with orthonormal columns, such that V(0) = V̄O, V(t)ᵀMV(t) is diagonal, every entry with μ_k < λ*_k increases strictly, and all other entries stay constant. One can take O = I unless some group of equal μ_k contains both entries with μ_k < λ*_k and entries with μ_k = λ*_k. In particular O = I if the μ_k are distinct.
 
 Conjecture B.5 is this statement without the sorting and with O = I. Both changes are needed in general.
 
-**Example 6.** (i) Let λ*_1 > λ*_2, K = 2 and V̄ = (v_2, v_1), the top two eigenvectors in the wrong order. No path as in Conjecture B.5 exists. (ii) Let M = diag(3, 2, 2, 1), K = 3, u = (e_1 + e_4)/√2 and V̄ = (e_2, e_3, u)(I − (2/3)11ᵀ). Then V̄ᵀMV̄ = 2I is sorted, and no continuous path that starts at V̄ keeps V(t)ᵀMV(t) diagonal and raises its first entry.
+**Example 7.** (i) Let λ*_1 > λ*_2, K = 2 and V̄ = (v_2, v_1), the top two eigenvectors in the wrong order. No path as in Conjecture B.5 exists. (ii) Let M = diag(3, 2, 2, 1), K = 3, u = (e_1 + e_4)/√2 and V̄ = (e_2, e_3, u)(I − (2/3)11ᵀ). Then V̄ᵀMV̄ = 2I is sorted, and no continuous path that starts at V̄ keeps V(t)ᵀMV(t) diagonal and raises its first entry.
 
-**Scope.** Linear encoders, population loss, shared weights. Theorems 2 and 4 concern local minima, not global ones. Whether the conjecture can fail for K ≥ 3 and β ≥ 1 in the remaining case rank M = K, R = K − 1 is not settled here.
+**Scope.** Linear encoders, population loss, shared weights. Theorems 2 and 4 concern local minima, not global ones.
 
 ## Proofs
 
@@ -102,7 +106,88 @@ with the Frobenius norm |Y|. Here Y1 = N1 and 1ᵀY1 = 0. In an orthonormal basi
 
 *The matrix M.* Its determinant is q^{K−1}(d − |b|²/q) > 0, so rank M = K. For b and d small its eigenvalues are close to q and 0, so they lie in (0, 1). As b ≠ 0, S is not invariant under M, and Theorem 1(a) shows that it is not a CCA subspace. The datum X⁰ ∼ N(0, M) with augmentation x ↦ x + N(0, I − M) has this M and Σ = I. ∎
 
-### Example 6
+### Theorem 5
+
+Let δ = β − 1 and suppose that S is not invariant under M. Theorem 1(a) then reduces the claim to a contradiction with (S2).
+
+*Step 1 (reduction to D = K).*
+Write M = [A B; Bᵀ D′] on S + S^⊥. A > 0 since rank C = K−1. The Schur complement D′ − BᵀA⁻¹B is positive semidefinite of rank 1, and B ≠ 0. A generic unit v in S^⊥ has Bv ≠ 0 and positive Schur value. Compress M to S + span(v): W is still a local minimum, the eigenvalues stay in [0,1], the rank is K. So let D = K, M = [A b; bᵀ d], b ≠ 0, d > d₀ := bᵀA⁻¹b, 0 < A ≤ 1. Put u₀ = A⁻¹b and x₀ = Wᵀb ≠ 0 (W has full rank on S). Let G = WᵀW, ker W = ker C = span(n).
+
+(S1) splits into **AWF = WL** and **Fx₀ = 0**, L = diag(L_k). Also CF = GL.
+
+*Step 2 (structure).*
+*L ≥ 0 on columns orthogonal to u₀.* If w_k·u₀ = 0, H = (v − u₀)e_kᵀ is tangent with Δ = 0, and (S2) gives L_k|v − u₀|² ≥ (1−C_kk)(d − d₀) ≥ 0, strictly if C_kk < 1.
+
+*x₀ is supported on Z.* 0 = CFx₀ = GLx₀, so L_k (x₀)_k = c₀ n_k. Let Z = {k : L_k = 0, C_kk < 1}, Y the rest. Z is nonempty by the Fact. For k in Z, WFe_k = 0, so Fe_k is a multiple of n, nonzero as F_kk > 0; so n_k ≠ 0, hence c₀ = 0. Thus (x₀)_k = 0 where L_k ≠ 0. If C_kk = 1, Mw_k = w_k and (x₀)_k = b·w_k = 0. So supp x₀ is in Z. As x₀ is orthogonal to n (x₀ in range Wᵀ) and n_k ≠ 0 on Z, z := |Z| ≥ 2.
+
+*C and F.* By symmetry of F, F_lk = βγn_l n_k for k in Z and all l, with one γ > 0. So C_lk = −γn_l n_k (l ≠ k), and Cn = 0 gives, with N = |n|² and ρ = γN,
+
+    C e_k = γ(N e_k − n_k n),  k in Z.
+
+For β ≠ 1, comparing the two values of C_kk gives n_k² equal on Z; normalize n_k = 1 on Z (flip signs of columns). Then N = z + y, y = Σ_Y y_k, y_k = n_k², and **1/γ = N + δ**, ρ = N/(N+δ).
+
+*Y.* C x₀ = ρx₀ (x₀ on Z, orthogonal to n), so u₀ = W x₀/ρ, d₀ = |x₀|²/ρ. Let k in Y.
+- If C_kk = 1, then w_k is an eigenvector of A with eigenvalue 1, b·w_k = 0, so u₀·w_k = 0, L_k ≥ 0. But L_k = −β Σ_{l ≠ k} C_kl², so L_k = 0, C_kl = 0 for l ≠ k, and n_k = 0.
+- If L_k ≠ 0: row k of CF = GL (transposed: LG = FC) at l in Z is
+  L_k G_kl = γn_k n_l (βρ − 1 − δ C_kk). So G_kl = g_k n_l, and u₀·w_k = (Gx₀)_k/ρ = g_k n·x₀/ρ = 0. So L_k > 0.
+
+In both cases G_kl = g_k n_l on Z (g_k = 0 in the first). Gn = 0 then gives G_ZZ n_Z = s₀ n_Z with s₀ = −Σ_Y g_k n_k.
+
+*y = 0 or β = 1.* For β = 1, βρ − 1 = γN − 1 = 0 (from Ce_k and F_kk = βγn_k²), so g_k = 0 for all k, W n_Z = 0, n_Z is a multiple of n, and n = 0 on Y. So in both cases n = n_Z. Take H = v nᵀ, tangent. Δ = n x₀ᵀ + x₀ nᵀ, L n = 0, nᵀFn = βγN², and (S2) is
+
+    2βN|x₀|² − 4δ Σ n_k² (x₀)_k² − 2d βγN² < 2βN|x₀|² − 2βN|x₀|² = 0,
+
+as d > |x₀|²/(γN). Contradiction. **From now on β > 1 and y > 0.**
+
+*Step 3 (three consequences of A ≤ 1).*
+WLWᵀ = A·WFWᵀ is symmetric, so A commutes with WFWᵀ and with WLWᵀ, and L ≥ 0. So WFWᵀ − WLWᵀ = A⁻¹(1 − A)WLWᵀ ≥ 0, that is, cᵀFc ≥ cᵀ L c for all c orthogonal to n. For r in ℝ^Y take c = (−(n_Y·r)/z n_Z, r):
+
+    (1)  rᵀ F_YY r − βγ(n_Y·r)² ≥ Σ L_k r_k².
+
+Put e_k = C_kk/γ − (N−1), E = Σ_Y y_k e_k.
+- r = e_k: 1 − C_kk ≥ βγy_k, so e_k ≤ β(1 − y_k) and E < βy.
+- r = n_Y: n_Yᵀ F_YY n_Y = y − βγz y + δγ Σ y_k C_kk/γ = βγy² + δγE (use 1 − βρ = −δγ(N−1)). So with Λ = Σ_Y L_k y_k:  **0 ≤ Λ ≤ γδE.**
+- C ≤ G (as A ≤ 1). On n_Y: γz y = n_YᵀC n_Y ≤ |W n_Y|² = |W n_Z|² = z s₀, so **s₀ ≥ γy**. On vectors on Z orthogonal to n_Z: **G_ZZ ≥ ρ**.
+
+*Step 4 (test directions).*
+Let U = span{w_k : k in Y}. It is A-invariant (range of WLWᵀ plus eigenvectors), of dimension K − z since only multiples of n are in ker W. T = U^⊥ in S is A-invariant of dimension z−1. For k in Z let w̄ = mean of w_l over Z and P_k = w_k − w̄. From Step 2, w_k = P_k + w̄ with w̄ = −W_Y n_Y/z in U, and P_k is in T: indeed P_kᵀAw_l = 0 for l in Y, and AU = U. Moreover P_kᵀAP_l = −ρ/z for k ≠ l and P_kᵀAP_k = ρ(1 − 1/z).
+
+Take x in ℝ^Z, Σ x_k = 0, |x| = 1, u = Σ_Z x_l w_l/ρ in T. Then WᵀAu = x (extended by 0), u·w_k = 0 for k in Y, uᵀAu = 1/ρ, |u|² = θ/ρ² with θ = xᵀGx. For real κ let
+
+    h_k = κ(1 + δ/z) u + (δκ/ρ) x_k P_k  (k in Z),    h_k = n_k u  (k in Y).
+
+**Tangency.** Columns in Y are fine. For k in Z the condition may fail. Two changes repair it without increasing (S2):
+
+(i) Add c_k(v − u₀) to h_k. M(v − u₀) = (d − d₀)v, so Δ is unchanged, L_k = 0, and (S2) changes by −2βγ(d − d₀)(Σ c_k)² ≤ 0. This repairs every k with u₀·w_k ≠ 0. Call the others bad; not all of Z is bad, since u₀ ≠ 0 is in T, which the P_k span.
+
+(ii) Replace h_k by h_k + A^{−1/2} Ω A^{1/2} P_k, Ω skew on T. This adds a skew matrix to (w_kᵀAh_l) on Z, does not change Δ, and does not change Σ_Z h_k, which is all that enters tr(F HᵀMH) since F_kl = βγn_k n_l if k or l is in Z. So (S2) is unchanged. By linear algebra Ω can repair all bad k unless some μ supported on bad indices has Σ μ_k p_k p_kᵀ (p_k = A^{1/2} P_k) commuting with A on T and Σ μ_k w_k·h_k ≠ 0. Let 𝓜 be the space of the μ with the commuting property, and J the union of their supports (the support of a generic μ in 𝓜). Under the isometry e → Σ e_k p_k/√ρ from 𝟏^⊥ in ℝ^Z to T, Σ μ_k p_k p_kᵀ is ρ Π D_μ Π and A⁻¹ is G_ZZ/ρ (Π the projection to 𝟏^⊥). So G_ZZ commutes with Π D_μ Π, and preserves its kernel {x : D_μ x constant} = E₀ := {x in 𝟏^⊥ : x = 0 on J} (J ≠ Z). For x in E₀ and μ′ in 𝓜, w_k·h_k is a combination of (Gx)_k, x_k (P_k·P_k = 1 − s₀/z is the same for all k), both 0 on J. **So for every x in E₀ the repair works.** E₀ is not 0: Gx₀ vanishes on the bad set, so Gx₀ is in E₀. Hence z′ := z − |J| ≥ 2, dim E₀ = z′ − 1.
+
+**Choice of x.** Choose x in E₀ with θ at most the average of G over E₀. With 𝟏′ the indicator of Z minus J, 𝟏′ᵀG 𝟏′ ≥ z′² s₀/z + ρz′(z − z′)/z by Step 3, so
+
+    θ ≤ (z′ − 𝟏′ᵀG 𝟏′/z′)/(z′ − 1) ≤ (z′ − z′ s₀/z − ρ(z − z′)/z)/(z′ − 1),
+
+and with s₀/ρ ≥ y/N, 1/ρ = 1 + δ/N, z = N − y:
+
+    (2)  θ/ρ − 1 ≤ (z′/(z′ − 1)) β/N ≤ 2β/N.
+
+*Step 5 (the value of the form).*
+On Z, Δ has diagonal 2βκx_k and entries κ(x_k+x_l); Δ_kl = n_k x_l for k in Y, l in Z; 0 on Y × Y. With c = κ(z+2δ):
+- Z × Z part of the Δ terms: 2βc²/(z+2δ) (as Σ_{k≠l}(x_k+x_l)² = 2(z−2));  Z × Y part: 2βy.
+- Σ_Z Ah_k pairs to c x on Z, so |A^{1/2} Σ_Z h_k|² = c²/ρ and uᵀAΣ_Z h_k = c/ρ.
+- −2tr(F HᵀMH) = −2βc²/N − 4βy c/N − (2/ρ)(βγy² + δγE).
+- L term: 2Λ θ/ρ².
+
+The sum is Φ = 2β [ c² (y−2δ)/(N(z+2δ)) − 2yc/N + yz/N ] + 2E′,  E′ = Λ θ/ρ² − δE/N.
+
+*If y ≤ 2δ,* let c → infinity: Φ < 0, a contradiction.
+
+*If y > 2δ,* take c = y(z+2δ)/(y−2δ), i.e. κ = y/(y−2δ). Then
+
+    (3)  Φ = −4δβy/(y−2δ) + 2E′.
+
+By Λ ≤ γδE, E ≥ 0 and (2), E′ ≤ (δE/N)(θ/ρ − 1) ≤ 2δβE/N² < 2δβ² y/N². So Φ < 0 as soon as β(y−2δ) ≤ N². Now (1+δ)(y−2δ) is at most y if y ≤ 2, and at most (y+2)²/8 if y > 2; both are below (z+y)² = N² as z ≥ 2. So Φ < 0, a contradiction to (S2). ∎
+
+### Example 7
 
 (i) Entry 1 starts at λ*_2 < λ*_1, so it must increase, and is above λ*_2 for t > 0. By Cauchy interlacing the smaller eigenvalue of V(t)ᵀMV(t) is at most λ*_2, so entry 2 is at most λ*_2 for t > 0. But entry 2 is continuous and starts at λ*_1 > λ*_2.
 
@@ -113,7 +198,7 @@ with the Frobenius norm |Y|. Here Y1 = N1 and 1ᵀY1 = 0. In an orthonormal basi
 
 Choose t_n → 0 with the same column j in E. As E is closed, column j of V̄ lies in E. But its u-component is −2/3. ∎
 
-### Theorem 5
+### Theorem 6
 
 Let I = {k : μ_k < λ*_k}. A *block* J is a maximal set of indices with a common value μ, and m = |J|.
 
@@ -142,7 +227,7 @@ So the compression of q to N_J is Y_JᵀT_JY_J, which is the identity at Ω_1.
 
 ## Reproduce
 
-`python sim/exact.py` checks Theorem 2 in exact arithmetic. `python sim/simplex.py` checks Theorem 4 for K = 2 to 6, also by minimizing from nearby starts. `python sim/path.py` computes the path of Theorem 5 in four cases. `python sim/minima.py` minimizes the loss from random starts for random M and tests Theorem 1(b). They need one core and about a minute, with numpy, scipy and sympy.
+`python sim/exact.py` checks Theorem 2 in exact arithmetic. `python sim/simplex.py` checks Theorem 4 for K = 2 to 6, also by minimizing from nearby starts. `python sim/large_weight.py` minimizes the loss for β between 1 and 5 with rank M = K and checks that every local minimum of rank K − 1 with positive correlations is a top-(K − 1) subspace. `python sim/path.py` computes the path of Theorem 6 in four cases. `python sim/minima.py` minimizes the loss from random starts for random M and tests Theorem 1(b). They need one core and about a minute, with numpy, scipy and sympy.
 
 ## References
 

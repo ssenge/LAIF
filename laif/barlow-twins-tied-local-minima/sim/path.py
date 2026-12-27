@@ -1,4 +1,4 @@
-# numerical check of Theorem 5: build the ansatz, solve C(Om)=Lam+t^2 I by Gauss-Newton, report the distance to the start
+# numerical check of Theorem 6: build the ansatz, solve C(Om)=Lam+t^2 I by Gauss-Newton, report the distance to the start
 import numpy as np
 from scipy.linalg import expm
 rng=np.random.default_rng(0)
