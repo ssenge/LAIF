@@ -28,8 +28,8 @@ The events G_k are disjoint. The total is at least Σ_(k=3)^(κ−3) (2^(−k)/7
 
 ## 4. Corollary 2
 
-By Theorem 1 of [661] the non-adaptive upper bound is O((loglog|L| + loglog n)/log n), and by Theorem 2 case (1) of [661] every non-adaptive learner has excess risk Ω(min{loglog|L|/log n, 1}). Theorem 1 adds Ω(loglog n/log n) for every |L| ≥ 2 (models that never beat the two are added). The maximum of the two lower bounds is of the same order as the sum in the upper bound. ∎
+By Theorem 1 of [661] the non-adaptive upper bound is O((loglog|L| + loglog n)/log n), and by Theorem 2 case (1) of [661] every non-adaptive learner has excess risk Ω(min{loglog|L|/log n, 1}). Theorem 1 adds Ω(loglog n/log n) for every |L| ≥ 2 (models that never beat the two are added). The maximum of the two lower bounds is of the same order as the sum in the upper bound. This holds for n ≥ 4 and |L| ≥ 2: Theorem 1 is positive only for n > 2^12, and for 4 ≤ n ≤ 2^12 a constant lower bound follows from a short argument with random signs. ∎
 
 ## 5. Why it does not cover adaptive learners
 
-The rate comes from hidden nodes only. A learner that may choose the window from the data can wait for a node whose state is visible (a left child that is nonzero inside a run, with right sibling 0), and hedging every node by about log M/M would exceed the total budget max|D| ≤ 1 over the M levels of this instance. So for adaptive learners another instance, or an adaptive algorithm with excess risk O(1/log n), is needed; for them only 1/log n ≲ error ≲ loglog n/log n is known.
+The rate comes from hidden nodes only. After a left child of value ±2^i x₀ with i ≥ 1, a learner that knows the block positions has zero excess risk on the right sibling, so a learner that may choose the window from the data can wait for such a node. So for adaptive learners another instance, or an adaptive algorithm with excess risk O(1/log n), is needed; for them only 1/log n ≲ error ≲ loglog n/log n is known.

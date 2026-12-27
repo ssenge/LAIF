@@ -2,7 +2,7 @@
 
 _26 December 2026_
 
-Limits: the lower bound is for learners that fix the window (start and length) independently of the data; adaptive learners are not covered and for them the rate remains between 1/log n and loglog n/log n. The constants are small and the bound is informative for n ≥ 2^13; the instance is a fixed deterministic sequence per (n, learner).
+Limits: the lower bound is for learners that fix the window (start and length) independently of the data; adaptive learners are not covered and for them the rate remains between 1/log n and loglog n/log n. The constants are small and the bound is positive for every n > 2^12 and informative from about n = 2^13; the instance is a fixed deterministic sequence per (n, learner).
 
 In selective learning [661] a learner observes a sequence of n loss vectors for a model class L (full information), chooses a window of length w and a model, and its excess risk is the expected difference between the average loss of the chosen model over the window and the smallest average loss of a model of L over the window. [661] gives a non-adaptive algorithm (the window is decided before seeing the data) with excess risk O((loglog|L| + loglog n)/log n) and, for non-adaptive learners, the lower bound Ω(loglog|L|/log n) (Theorem 2 there), which for |L| = 2 is Ω(1/log n); it states that even for non-adaptive algorithms a factor loglog n remains open between O(loglog n/log n) and Ω(1/log n). The problem arises again in the bandit identification task of [662].
 

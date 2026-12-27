@@ -11,7 +11,7 @@ In active learning from positive and unlabeled examples [663] the learner has a 
 | Quantity | Value |
 |---|---|
 | Previous best bound | O(ln(1/ε) θ² (d ln θ + lnln(1/ε) + ln(1/δ))/ω) [663], plus θ d ln(θ/π)/(π²ω) for unknown π, ω |
-| This folder | O(ln(1/ε) θ (d ln 2θ + lnln(1/ε) + ln(1/δ))/ω); necessary up to ln² θ at d = 1 |
+| This folder | O(ln(1/ε) θ (d ln 2θ + lnln(1/ε) + ln(1/δ))/ω); necessary up to ln² θ at d = 1, apart from the lnln(1/ε) and ln(1/δ) terms |
 
 **Theorem 1 (π unknown, a lower bound w ≤ ω known).** With probability at least 1 − δ the error is at most ε after O(ln(1/ε) · θ · (d ln 2θ + lnln(1/ε) + ln(1/δ))/w) queries. There is no term in π. The same holds with θ replaced by θ_ε = max(1, sup over h in H and r ≥ ε of Pr[DIS(B(h, r))]/r) ≤ θ.
 
