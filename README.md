@@ -1235,6 +1235,9 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 733. L. Nicollier, E. Meinhardt-Llopis, M. Pic, P. Musé, G. Facciolo. Beyond Gaussian worlds: latent geometry matters for JEPAs. arXiv:2609.21656, 2026.
 734. C. Borell. Geometric bounds on the Ornstein-Uhlenbeck velocity process. Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete 70, 1985.
 735. E. Mossel, J. Neeman. Robust optimality of Gaussian noise stability. Journal of the European Mathematical Society 17, 2015. arXiv:1210.4126.
+736. G. Noarov. Optimal Sequential Calibration. arXiv:2612.31356, 2026.
+737. E. Chen. Narrowing the Sequential Calibration Gap from Both Sides. arXiv:2612.20611, 2026.
+738. Z. Zou. The Exponent of Sequential Calibration Against Adaptive and Oblivious Adversaries. arXiv:2612.26869, 2026.
 
 ## Copyright
 
