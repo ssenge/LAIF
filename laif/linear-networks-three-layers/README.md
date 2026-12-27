@@ -1,0 +1,67 @@
+# Three-layer linear networks: gradient flow from almost every start reaches a global minimum
+
+Written 27 Dec 2026.
+
+A linear network with three layers, W₃W₂W₁, is trained on data X, Y with the squared loss by gradient flow. For every data set and all layer widths, the set of starting weights from which the flow does not converge to a global minimizer has measure zero. This proves the three-layer case of two conjectures, stated in [1] and [2].
+
+| Squared loss, gradient flow, almost every start | Previous best result | Here |
+|---|---|---|
+| Two layers | Convergence to a global minimizer [1, 2]; exponential rate from a large set of starts [3] | not treated |
+| Three layers | Convergence to a minimizer among the matrices of some rank k, where k is not identified [1]; global minimizer conjectured [1, 2] | Convergence to a global minimizer, for all data X, Y and all widths |
+| Three layers, one layer of width one, balanced starts (a null set) | Limit identified for distinct singular values [4] | contained in the null set that the theorem leaves open |
+| Rate, three layers, X Xᵀ = I | none known to us | Exponential in the cases of Theorem 2 |
+
+## Setting
+
+Let X ∈ R^(d₀×m), Y ∈ R^(d×m), let h₁, h₂ ≥ 1 be the hidden widths, and
+
+L(W₃, W₂, W₁) = ½ |W₃W₂W₁X − Y|²
+
+with the Frobenius norm. The flow is W′ = −∇L(W). A global minimizer is a minimizer of L over all weights. If a hidden width is small, this is a best approximation among the matrices whose rank the network can reach. A set of starts is null if it has Lebesgue measure zero.
+
+With three or more layers, L has critical points that are no minimizers although the Hessian has no negative eigenvalue there. The known results on the avoidance of saddle points do not apply to them.
+
+## Results
+
+**Theorem 1.** For all X, Y and all widths, the set of starts whose solution does not converge to a global minimizer is null.
+
+**Theorem 2 (rates).** Let X Xᵀ = I, M = Y Xᵀ, ρ = rank M, D₁ = W₂ᵀW₂ − W₁W₁ᵀ and D₂ = W₃ᵀW₃ − W₂W₂ᵀ, which do not change along the flow. A solution that converges to a global minimizer converges exponentially in each of these cases:
+
+- (a) ρ = min(d, d₀);
+- (b) min(h₁, h₂) ≤ ρ;
+- (c) at the start, D₁ and D₂ are both positive definite, or both negative definite, or D₁ is negative definite and D₂ positive definite;
+- (d) M = 0, and a hidden width is one or d = d₀ = 1, for all starts outside an explicit null set.
+
+So in the cases (a) and (b) almost every start converges exponentially to a global minimizer.
+
+**Theorem 3 (a test for degenerate critical points).** Let L be any real analytic function on an open subset of Rⁿ, and S an analytic manifold of critical points of L on which the Hessian is positive semidefinite of constant rank and has a kernel K larger than the tangent space of S. Then for almost every start whose solution converges to a point q of S, the direction v of approach, v = lim (x(t) − q)/|x(t) − q|, lies in K, and the quadratic form a ↦ D³L(q)[v, a, a] is positive semidefinite on K.
+
+The limit direction v exists for every solution by the theorem of [5].
+
+## Idea of the proof
+
+1. Near each critical point that has no negative curvature and is no global minimizer, an exact change of coordinates turns the loss into a sum of squares and a smaller three-layer loss ½|xyz − M′|². In these coordinates the critical set is a union of manifolds, and the leading term beyond the squares is a cubic.
+2. By Theorem 3, almost every solution that ends at such a point comes in along a direction v in which this cubic does not produce negative curvature. This forces the cubic form belonging to v to vanish.
+3. No solution comes in along such a direction. The loss does not change if one layer is scaled up and the next one down, and in the output directions that the target does not use, the gradient has a sign. Together they show that the gradient component along v is not positive up to a small error, while a solution that arrives along v needs a positive one. The comparison uses that the remaining length of a solution divided by its distance to the limit tends to 1 [5].
+
+The complete proofs are in [PROOF.md](PROOF.md).
+
+## Scope
+
+- The proofs are written proofs. They use the classical theorems listed in Section 2 of PROOF.md, among them the theorem of [5] on limit directions and on the remaining length.
+- The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated, nor are four or more layers.
+- "Almost every" cannot be replaced by "every": for example, the start W₁ = W₂ = W₃ = −1 with target 1 in one dimension converges to 0.
+- For X Xᵀ = I, no rate is given when 1 ≤ ρ < min(d, d₀) and both hidden widths exceed ρ, outside case (c). For other data only convergence is stated.
+- `sim/check_three_layers.py` checks the change of coordinates, the scaling identities and the exceptional set of case (d) numerically, and runs the flow from 20 random starts in four small width patterns.
+
+## Use of AI
+
+The proofs and the script were developed with the help of Claude (Anthropic).
+
+## References
+
+1. B. Bah, H. Rauhut, U. Terstiege, M. Westdickenberg. Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers. Information and Inference 11 (2022). [arXiv:1910.05505](https://arxiv.org/abs/1910.05505) (Conjecture 41(a)).
+2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
+3. S. Zhang, G. Peyré. Global exponential convergence of two-layer linear network training. [arXiv:2610.09356](https://arxiv.org/abs/2610.09356).
+4. K. Chen, D. Lin, Z. Zhang. On non-local convergence analysis of deep linear networks. ICML 2022, PMLR 162.
+5. K. Kurdyka, T. Mostowski, A. Parusiński. Proof of the gradient conjecture of R. Thom. Annals of Mathematics 152 (2000). [arXiv:math/9906212](https://arxiv.org/abs/math/9906212).
