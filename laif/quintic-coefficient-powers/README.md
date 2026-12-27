@@ -1,4 +1,4 @@
-# The sharp exponent for coefficientwise powers of real-rooted quintics
+# Sharp exponents for coefficientwise powers of real-rooted polynomials of degree five and six
 
 *27 December 2026*
 
@@ -14,16 +14,19 @@ Let g4(p) = 6^p + 2 - 2·4^p and let p4 = 1.1477203... be its unique zero above 
 
 **Theorem 3 (degrees 2 and 3).** T_p preserves real-rootedness on C_2 and on C_3 if and only if p ≥ 1, with distinct zeros for p > 1.
 
+**Theorem 4 (degree 6).** Let p6 be the zero in (1, 2.42] of the discriminant of -Y^3 + 6^p Y^2 - (15^p-3) Y + 20^p - 2·6^p, 1.2012617 < p6 < 1.2012618. T_p maps every f in C_6 to a real-rooted polynomial if and only if p = 1 or p ≥ p6. For p > p6 the six zeros are distinct; at p = p6 they are distinct except for f = c(1+rX)^6.
+
 | Class | before | here |
 |---|---|---|
 | quintics, sufficient | p ≥ 7/5 [1] | p ≥ p4 = 1.14772... |
 | quintics, necessary | p = 8/7 = 1.142... fails [1] | p = 1 or p ≥ p4 |
+| sextics | all sufficiently large p [5] | p = 1 or p ≥ p6 = 1.20126..., exactly |
 | quartics | sharp exponent p4 stated in [3] | a further proof |
 
-The extremal quintics are (1+X)^4 (1+εX) with ε → 0, so the quintic threshold is the quartic one. One step of the proof of Theorem 1 (Lemma 6) is a computer check with outward-rounded interval arithmetic.
+The extremal quintics are (1+X)^4 (1+εX) with ε → 0, so the quintic threshold is the quartic one. In degree six the extremal polynomial is (1+X)^6. The proofs of Theorems 1 and 4 use computer checks with outward-rounded interval arithmetic (Lemmas 6, 7, 9 and 10).
 
 The proof is self-contained up to: Newton's inequalities, Hurwitz's theorem, the intermediate value theorem,
-and the computer check in Lemma 6 (`sim/boxes.cpp`; constants in `sim/constants.py`).
+and the computer checks in Lemma 6 (`sim/boxes.cpp`; constants in `sim/constants.py`) and in Section 5.
 
 ## 0. Notation and elementary facts
 
@@ -155,14 +158,77 @@ and the same four cases give a contradiction. ∎
 1 < p < p4: T_p(1+X)^4 has a non-real zero (Lemma 1). T_p((1+X)^4(1+eX)) → T_p(1+X)^4 as e → 0+, so by Hurwitz a non-real zero persists for small e.
 0 < p < 1: 4^p < 4, so T_p (1+X)^2 has non-real zeros, and so has T_p of (1+X)^2(1+eX)^{n-2} for small e.
 p = 0: 1+X+...+X^n has a non-real zero for n ≥ 2. p < 0: N_j^p > 1 contradicts Newton's inequality for a real-rooted polynomial.
-This proves the theorems. ∎
+This proves Theorems 1 to 3. ∎
 
-## 5. Files and scope
+## 5. Degree six
+
+Let H_p(Y) = -Y^3 + 6^p Y^2 - (15^p-3) Y + 20^p - 2·6^p, so that T_p (1+X)^6 = X^3 H_p(Y) with Y = -(X+1/X), and let D(p) be the discriminant of H_p.
+
+**Lemma 7 (the binomial; computer-assisted).** D has exactly one zero p6 in (1, 2.42], and 1.2012617 < p6 < 1.2012618. For 1 < p < p6 the polynomial T_p (1+X)^6 has a non-real zero. For p6 < p ≤ 2.42 it has six distinct real zeros. At p = p6 it has two double and two simple zeros, all real.
+
+Proof. H_1(Y) = -(Y-2)^3, so D(1) = D'(1) = 0. Ball arithmetic (`sim/binomial6.py`) gives D'' < 0 on [1, 1+1/128], D < 0 on [1+1/128, 1.2005], D' > 0 on [1.2005, 1.202], D > 0 on [1.202, 2.42], D(1.2012617) < 0 < D(1.2012618), and H_p(2) > 0 on [1.2, 2.42]. If D(p) < 0, then H_p has a non-real zero, hence so has T_p (1+X)^6. On (p6, 2.42] the cubic has three distinct real zeros, which depend continuously on p and never equal 2. At p = 1.202 all three are greater than 2, by the signs of H_p at 2, 2.09, 3 and 6. So they stay greater than 2, and each gives two distinct negative zeros X, 1/X. At p6 the zeros of H_p are real and greater than 2 by continuity and H_p(2) > 0. There is no triple zero, since the gradient of the discriminant vanishes at a triple zero but D'(p6) > 0. ∎
+
+**Lemma 8 (large p).** Every f in C_6 is good at every p ≥ 2.41.
+
+Proof. Newton gives N_j ≤ 9/16 for n = 6, and (9/16)^2.41 < 1/4. The rest of the proof of Lemma 2 does not use the degree. ∎
+
+**Proposition C.** Every f in C_6 is good at every p > p6. At p = p6 the zeros of T_p f are real, and they are distinct unless f = c(1+rX)^6.
+
+Proof. Suppose the first statement fails, and let P be the supremum of the exponents at which it fails, so p6 < P ≤ 2.41. As in Proposition A, sequences with unbounded zero ratios are excluded by Lemma 3, because the classes C_1, ..., C_5 are good at P (P > p6 > p4). So there is f in C_6 to which Lemma 4 applies at P, with q = P-1 in (0.2012, 1.42). Let k be the number of distinct zeros of f.
+
+- k = 6, 5: impossible by Lemma 5(i).
+- k = 4: N_1, N_5 ≤ 5/12 and (5/12)^0.2012 < 24/25, against Lemma 5(ii).
+- k = 3 and k = 2: excluded by Lemmas 9 and 10.
+- k = 1: good by Lemma 7.
+
+At p = p6 real-rootedness follows by taking limits. If T_p f has a multiple zero, Lemma 4 applies with q = p6-1 > 0.2012, and the same cases leave only k = 1. ∎
+
+**The equations.** Write f = Π (1+r_l X)^(m_l) and W = Π (1+r_l X)^(m_l-1) = Σ w_j X^j. In the proof of Lemma 4 it is shown that L(W X^i) = 0 for i = 0, ..., k, that is
+
+&emsp;Σ_j (-1)^j w_j b_{i+j} = 0,  i = 0, ..., k,  with b_j = a_j^q s^j > 0.   (E)
+
+Put R_j = N_j^q < 1 and ρ_j = b_j/b_{j-1}, so ρ_{j+1} = R_j ρ_j. For fixed i the sequence c_j = w_j b_{i+j} is strictly log-concave. If c_0 ≥ c_1, the alternating sum is positive, and it is nonzero as well if the last term is at least the one before it. So in every equation c_1 > c_0, and the last term is smaller than the one before it.   (O)
+
+*Case k = 3.* Then deg W = 3. Let λ = w_0w_2/w_1^2 and μ = w_1w_3/w_2^2 (both ≤ 1/3) and v = (w_2/w_1) ρ_3. Dividing by positive monomials turns (E) into
+
+&emsp;E0: λ R_1 R_2^2/v - R_2 + v (1 - μ v) = 0
+
+&emsp;E1: λ R_2/v - 1 + v (1 - μ R_3 v) = 0
+
+&emsp;E2: λ/v - 1 + R_3 v (1 - μ R_4 R_3 v) = 0
+
+&emsp;E3: λ/v - R_3 + R_4 R_3^2 v (1 - μ R_5 R_4 R_3 v) = 0
+
+By (O) for i = 3 and i = 0 we have U := 1/(w_1 ρ_2) < R_2 R_3 and V := (w_3/w_2) ρ_4 < R_3, and E1 reads v(1-V) = 1-U. So 1 - R_2R_3 < v < 1/(1-R_3), and for q ≥ 0.2012 this lies in (0.2, 9.2).
+
+*Case k = 2.* Then deg W = 4. Let λ = w_0w_2/w_1^2, μ = w_1w_3/w_2^2, ν = w_2w_4/w_3^2, e = w_1/(w_2 ρ_3) and g = (w_3/w_2) ρ_4. Then e g = μ R_3, and (E) becomes
+
+&emsp;E0: 1 - R_2 e (1 - λ R_1 R_2 e) - (g/R_3)(1 - ν g) = 0
+
+&emsp;E1: 1 - e (1 - λ R_2 e) - g (1 - ν R_4 g) = 0
+
+&emsp;E2: 1 - (e/R_3)(1 - λ e) - R_4 g (1 - ν R_5 R_4 g) = 0
+
+By E1, e + g > 1, so max(e, g) ≥ 1/2. By (O), λ R_2 e < R_2 and ν R_4 g < R_4, so e < 1/(1-R_2) and g < 1/(1-R_4), both below 8.5. In chart e we take e in [0.5, 8.5], g = μR_3/e, g/R_3 = μ/e, and multiply E2 by R_3. In chart g we take g in [0.5, 8.5], e = μR_3/g, e/R_3 = μ/g, and multiply E0 by R_3.
+
+After scaling, f = (1+X)^(m_1) (1+tX)^(m_2) (1+tuX)^(m_3) with t, u in (0,1), and for k = 2 without the last factor and with m_1 ≥ m_2 by reversal. Below, N_j denotes the continuous extension to t, u in [0,1] (common powers of t and u cancelled), and R_j = N_j^q with 0^q = 0.
+
+**Lemma 9 (computer-assisted).** For each of the ten compositions (m_1, m_2, m_3) of 6 the functions E0, ..., E3 have no common zero with t, u in [0,1], q in [0.2012, 1.42] and v in [0.2, 9.2].
+
+**Lemma 10 (computer-assisted).** For (5,1), (4,2) and (3,3) and in both charts, the three functions have no common zero with t in [0,1], q in [0.2012, 1.42] and e, respectively g, in [0.5, 8.5].
+
+Proof. The program `sim/boxes6.cpp` bisects the region. A box is discarded if the interval value of some E_i, or of its mean value form, or of the mean value form of a real linear combination of the E_i, excludes 0. The 16 runs of `sim/run6.sh` exclude 6.7 million boxes. A second program, `sim/check6.cpp`, generates the equations (E) directly from the exponents of the monomials in t, u, q and s and excludes common zeros on a larger region, with q in [0.2, 1.45]. ∎
+
+**Proof of Theorem 4.** Proposition C gives the sufficiency and the statement on the zeros. For 1 < p < p6 Lemma 7 gives a non-real zero of T_p (1+X)^6. Exponents p < 1 fail by Section 4. ∎
+
+## 6. Files and scope
 
 - `sim/boxes.cpp`: the bisection of Lemma 6. Every floating-point operation is widened outward by one unit in the last place, and logarithm and exponential are series with explicit tail bounds. The four runs `boxes A z`, `boxes A w`, `boxes B z`, `boxes B w` exclude 3,141,193, 1, 2,406,769 and 12,079 boxes.
-- `sim/constants.py`: interval arithmetic for every constant used above.
+- `sim/constants.py`: interval arithmetic for every constant used in Sections 0 to 3.
+- `sim/binomial6.py`: ball arithmetic for Lemma 7 and the constants of Section 5 (needs python-flint).
+- `sim/boxes6.cpp`, `sim/run6.sh`: the bisections of Lemmas 9 and 10. `sim/check6.cpp`: the second program.
 
-The computer check assumes IEEE double arithmetic with rounding to nearest. The proofs are not formalized. Degrees 6 and higher are not covered.
+The computer checks assume IEEE double arithmetic with rounding to nearest. The proofs are not formalized. Degrees 7 and higher are not covered.
 
 ## References
 
