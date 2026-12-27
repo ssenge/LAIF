@@ -1,4 +1,4 @@
-# All zeros within a factor 2, and two clusters of zeros
+# All zeros within a factor 3, and two clusters of zeros
 
 T_p f = sum a_j^p X^j for f = sum a_j X^j. Property S: all zeros real and simple. "The Claim holds for f" means: T_p f has only real zeros for every real p ≥ 2. Throughout n ≥ 1, N = n+1, R = N/2, t_j = j/(N-j) (1 ≤ j ≤ n), so binom(n,j-1)/binom(n,j) = t_j.
 
@@ -9,7 +9,7 @@ T_p f = sum a_j^p X^j for f = sum a_j X^j. Property S: all zeros real and simple
 | Theorem 1 | sum binom(n,j)/prod Phi(t_i) X^j has S, Phi = w^{1+th}F^th, F positive real |
 | Theorem 2 | criterion: the ratios of q_j = a_j/binom(n,j) are interpolated by a positive real F |
 | Corollaries 2.1, 2.2 | polynomial form and finite matrix form of the criterion |
-| **Theorem 3** | **the Claim holds for all f whose zeros -r_i satisfy max r_i ≤ 2 min r_i** |
+| **Theorem 3** | **the Claim holds for all f whose zeros -r_i satisfy max r_i ≤ 3 min r_i** |
 | Theorem 4 | the Claim holds for (X+1)^m(X+c)^k, 0 < c ≤ 1, c(m+1) ≥ k |
 | Theorem 5 | the Claim holds for (X+1)^m prod_{l≤k}(X+c_l), c_l in [c0,1], m+1 ≥ 18.6 k/c0 |
 
@@ -75,22 +75,52 @@ Proof. z = Nw/(1+w) maps {Re w ≥ 0} u {oo} onto Dc and t_j to j. F(w) = q(z-1)
 Proof. For small e > 0 it stays positive definite with the nodes s_j = (t_j+e)/(1+e t_j) in place of t_j. By Nevanlinna-Pick there is F0 analytic on Re w > 0, Re F0 > 0 (F0 is not an imaginary constant), F0(s_j) = tau_j; replace F0(w) by the mean of F0(w) and conj F0(conj w) to make it real.
 F(w) = F0((w+e)/(1+ew)) is positive real, since w -> (w+e)/(1+ew) maps {Re w ≥ 0} u {oo} into a compact subset of the open half-plane. ∎
 
-## 4. All zeros within a factor 2
+## 4. All zeros within a factor 3
 
-**Theorem 3.** Let f = C prod_{i=1}^n(X+r_i), r_i > 0, max r_i ≤ 2 min r_i. Then T_p f has n simple negative zeros for every real p ≥ 2.
+**Theorem 3.** Let f = C0 prod_{i=1}^n (X+r_i), C0, r_i > 0, max r_i ≤ 3 min r_i. Then T_p f has n simple negative zeros for every real p ≥ 2.
 
-Proof. n = 1 is trivial. Let n ≥ 2, N ≥ 3. Scaling X, let r_i in [1-eta,1+eta], eta = 1/3. For complex c_1..c_n let q(z;c_1..c_n) be the polynomial in z of degree ≤ n with value e_{n-j}(c)/binom(n,j) at z = j, 0 ≤ j ≤ n. It is symmetric and affine in each c_i. We check Cor. 2.1 for q(z;r).
-Fix z in Dc and w0 with Re w0 ≥ 0. Both q(z;c) and Psi(c) = q(z-1;c)+w0q(z;c) are symmetric and multiaffine. By GWS, if one of them vanishes at some point with all c_i in the disc |c-1| ≤ eta, it vanishes at a point c_1 = ... = c_n = c = 1+e of this disc.
-So it suffices to show for |e| ≤ eta: q(z), q(z-1) != 0 and Re q(z-1)/q(z) > 0, where q(z) = q(z;c,..,c). (Then also q(z-1;r) != 0: take w0 = 0.)
-For equal c the values are c^{n-j}, so q(z) = sum_{i=0}^n binom(n-z,i)e^i (Newton). Let x = n-z or x = n-z+1. As |z-N/2| ≤ N/2: |x| ≤ N; |x-n/2| ≤ (N+1)/2; |x-i| ≤ i+1 for i ≥ N.  
-&emsp;- sum_{l=0}^n|x-l|^2 = N|x-n/2|^2+N(N^2-1)/12, so by the AM-GM inequality |binom(x,N)| ≤ bt_N := [(N+1)^2/4+(N^2-1)/12]^{N/2}/N! = [(N+1)(2N+1)/6]^{N/2}/N!.  
-&emsp;- For i ≥ N, |binom(x,i+1)| ≤ |binom(x,i)|. So sum_{i≥N}|binom(x,i)||e|^i ≤ bt_N eta^N/(1-eta).  
-&emsp;- |(1+e)^x| ≥ exp(-|x||log(1+e)|) ≥ (1-eta)^N, as |log(1+e)| ≤ -log(1-|e|).  
-Hence q(z) = (1+e)^{n-z}(1-e1), q(z-1) = (1+e)^{n-z+1}(1-e2), |e1|,|e2| ≤ Th_N = bt_N (eta/(1-eta))^N/(1-eta) = 1.5 bt_N 2^{-N}.
-bt_{N+1}/bt_N = [(N+2)(2N+3)/(6(N+1)^2)]^{1/2} · [(1+1/(N+1))(1+2/(2N+1))]^{N/2} ≤ (28/54)^{1/2} e < 1.96 for N ≥ 2 (the first factor decreases in N, with value (28/54)^{1/2} at N = 2; the second is ≤ exp(N/(2N+2)+N/(2N+1)) < e). So Th_N ≤ Th_2 = 1.5 · 1.25/4 < 0.469.
-Then q(z), q(z-1) != 0 and |arg q(z-1)/q(z)| ≤ arcsin(1/3)+2 arcsin(0.469) < 0.340+0.977 < pi/2. ∎
+In particular the Claim holds for (X+1)^m(X+c)^k with all m, k ≥ 0 and 1/3 ≤ c ≤ 3, and for all f with zeros in [-3,-1], in every degree.
 
-In particular the Claim holds for (X+1)^m(X+c)^k with all m, k ≥ 0 and 1/2 ≤ c ≤ 2, and for all f with zeros in [-2,-1], in every degree. The constant 2 is not optimized.
+Notation. B = closed disc with centre 2/sqrt3 - i/10 whose boundary contains 1/sqrt3 and sqrt3; it contains [1/sqrt3, sqrt3] and lies in Re c > 0 (Re c ≥ 2/sqrt3 - sqrt(1/3+1/100) > 0.56).
+This circle passes through sqrt3 and 1/sqrt3 and is mapped to itself by c -> 1/conj(c) (sqrt3 · (1/sqrt3) = 1, so it is orthogonal to the unit circle; 0 is outside), hence **B is invariant under c -> 1/conj(c)**.
+mu = max_B abs(c-1)/abs(c) = max_B abs(c-1) (by this invariance), m0 = min_B abs(c). For 0 ≤ be ≤ pi/2: C = cos be, S = sin be, y = C e^{i be}; these y form the upper half of the circle abs(y-1/2) = 1/2, and abs(1-y) = S.
+For c in B let E(x,c) = 1 - c^{-x} sum_{i=0}^{N-1} binom(x,i)(c-1)^i (principal power).
+
+**Lemma 4.** abs(binom(Ny,N)) = P_N(be) := prod_{l=1}^N (C^2+S^2(N/l-1)^2)^{1/2} ≤ exp(N h0(be)), h0 = C^2 log C + S^2 log S + (pi/2) S C.
+
+Proof. abs(Ny-l)^2 = C^2(N-l)^2 + S^2 l^2 (as N^2C^2-2NlC^2+l^2). The product over l = 0..N-1, divided by N!^2, with l -> N-l, is P_N^2. Let psi(t) = (1/2)log(C^2+S^2(1/t-1)^2); it is nonincreasing on (0,1],
+so log P_N = sum_l psi(l/N) ≤ N int_0^1 psi. And int_0^1 psi = 1 + int_0^1 log abs(y-s) ds = Re[y log y - (y-1)log(y-1)] with y-1 = S e^{i(be+pi/2)}, which is
+C^2 log C - SC be + S^2 log S + SC(be+pi/2) = h0. ∎
+
+**Lemma 5.** For N ≥ 1, x = Ny, c in B: abs(E(x,c)) ≤ D · P_N(be) · exp(N K(be,c)), where K = log abs(c-1) - C^2 log abs(c) + S C arg c and D = min{ 1/(1-mu S), 1/(m0(1-mu C)) }.
+
+Proof. abs((c-1)^N c^{-x}) = e^{NK}. Taylor's formula with integral remainder and the substitution v = (c-1-u)/(1+u) give  
+&emsp;E(x,c) = N binom(x,N) int_0^{c-1} v^{N-1}(1+v)^{-x-1} dv, and with w = v/(1+v): E(x,c) = N binom(x,N) int_0^{(c-1)/c} w^{N-1}(1-w)^{x-N} dw.  
+&emsp;The paths may be any paths on which 1+v = 1/(1-w) stays in Re > 0.  
+&emsp;(a) v = t(c-1), 0 < t ≤ 1: c_t = 1+v is in B (1 is in B, B convex). Let k(t) = log abs(v^N(1+v)^{-x}). Then t k'(t) = N Re(1 - y v/(1+v)) ≥ N(1-C mu) > 0, abs(dv/v) = dt/t and abs(1/(1+v)) ≤ 1/m0. So  
+&emsp;N int abs(v^{N-1}(1+v)^{-x-1})abs(dv) ≤ (m0(1-mu C))^{-1} int e^{k}k'dt ≤ e^{NK}/(m0(1-mu C)).  
+&emsp;(b) w = t(c-1)/c: 1/c_t = 1-w is on the segment from 1 to 1/c, inside 1/B = conj(B), so c_t is in B. With k(t) = log abs(w^N(1-w)^{x-N}), x-N = -N(1-y): t k'(t) = N Re(1+(1-y)w/(1-w)), w/(1-w) = c_t-1, so t k' ≥ N(1-S mu) > 0,  
+&emsp;and at t = 1 the modulus is again e^{NK}. ∎  
+
+**Lemma 6 (certified constants).** max_B abs(arg c) < 0.6184, and abs(E(Ny,c)) < 0.3865 for all c in B, be in [0,pi/2], N ≥ 4.
+
+Proof. E(Ny,.) is analytic on B, so c on the boundary suffices. The script [`sim/certificate.py`](sim/certificate.py) (ball arithmetic with outward rounding; 900 arcs covering the boundary of B, 450 intervals covering [0,pi/2]) gives mu < 0.7725, m0 > 0.5727, max abs(arg c) < 0.61834, D < 2.934;
+for N = 4,...,60 the bound of Lemma 5 is at most 0.38639 (largest at N = 4); and h0(be)+K(be,c) ≤ -0.03658 for all be, c. For N ≥ 61 Lemmas 4 and 5 give abs(E) ≤ D e^{-0.03658 N} < 0.3151. ∎
+
+**Lemma 7.** N ≥ 4, z on the circle abs(z-N/2) = N/2, Im z ≤ 0, c in B, q(z) = sum_{i=0}^n binom(n-z,i)(c-1)^i. Then q(z) != 0 and Re q(z-1)/q(z) > 0.
+
+Proof. z = N(1-y) with y as above. n-z+1 = Ny, so q(z-1) = c^{Ny}(1-E(Ny,c)) and q(z) = c^{Ny-1}(1-E(Ny-1,c)).
+Both z -> c^{-n}q(z) and z -> sum_{i=0}^n binom(z,i)(1/c-1)^i have degree ≤ n and the values c^{-j} at j = 0..n, so they are equal. Hence E(Ny-1,c) = E(n-z,c) = E(z,1/c) = conj E(conj z, 1/conj c).
+Here conj z = N conj(1-y) = N S e^{i(pi/2-be)} is of the form Ny' (be' = pi/2-be), and 1/conj c is in B. So Lemma 6 applies to both terms, and
+abs(arg q(z-1)/q(z)) ≤ 0.6184 + 2 arcsin(0.3865) < 0.6184+0.7938 < pi/2. ∎
+
+Proof of Theorem 3. n = 1 is trivial. n = 2: a_1^2 ≥ 4a_0a_2 gives a_1^{2p} ≥ 4^p (a_0a_2)^p > 4(a_0a_2)^p. Let n ≥ 3, N ≥ 4. Scaling X, let all r_i be in I = [1/sqrt3, sqrt3].
+Let q(z;c_1..c_n) be the polynomial in z of degree ≤ n with value e_{n-j}(c)/binom(n,j) at z = j; it is symmetric and affine in each c_i, and q(z;c,..,c) is the q of Lemma 7.
+
+*On the circle.* Fix z on abs(z-N/2) = N/2, Im z ≤ 0, and Re w0 ≥ 0. By Lemma 7 neither q(z;c,..,c) nor q(z-1;c,..,c)+w0 q(z;c,..,c) vanishes for c in B. By Grace-Walsh-Szego (B a closed disc) q(z;r) and q(z-1;r)+w0 q(z;r) do not vanish for r in I^n.
+So q(z;r) != 0 and Re q(z-1;r)/q(z;r) > 0. For Im z ≥ 0 use conjugation (r is real).
+*Inside.* Move r in I^n to (1,..,1), where q = 1. No zero of q(.;r) crosses the circle, so q(.;r) has no zero in the closed disc Dc. Then q(z-1;r)/q(z;r) is analytic on Dc with positive real part on the boundary, hence on Dc; in particular q(z-1;r) != 0 there.
+Cor. 2.1 applies. ∎
 
 ## 5. Two distinct zeros of unequal multiplicity
 

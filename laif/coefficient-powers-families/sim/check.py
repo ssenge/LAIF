@@ -1,4 +1,4 @@
-"""Random tests of Theorems B to E and Corollary G (PROOFS.md) and Theorems 3 to 5 (FACTOR_TWO.md), python-flint. Zeros are isolated with certified balls:
+"""Random tests of Theorems B to E and Corollary G (PROOFS.md) and Theorems 3 to 5 (FACTOR_THREE.md), python-flint. Zeros are isolated with certified balls:
 a ball that meets the real axis and is disjoint from the others holds a real zero, as the coefficients are real."""
 import random
 from flint import arb, acb, acb_poly, ctx
@@ -40,7 +40,7 @@ def one(n): return product([arb(1)]*(n-1)+[arb(10)**random.uniform(-4, 4)])
 def two(n):
     b = (2*n+1)/3; c = arb(b)**random.uniform(-1, 1)
     return product([arb(1)]*(n-2)+[c, c])
-def factor2(n): return product([arb(2)**random.choice([0, 1, random.random()]) for _ in range(n)])
+def factor3(n): return product([arb(3)**random.choice([0, 1, random.random()]) for _ in range(n)])
 def cluster2(n):
     k = random.randint(1, n-1); m = n-k; lo = min(1, k/(m+1))
     return product([arb(1)]*m+[arb(random.uniform(lo, 1))]*k)
@@ -59,7 +59,7 @@ def gamma_seq(n):                     # Theorem B, partial sums in [1,2]
     return out
 
 N = 30
-for name, fam, powered in (("C Jacobi", jacobi, 1), ("C Laguerre", laguerre, 1), ("D", linear, 1), ("E", one, 1), ("G", two, 1), ("3", factor2, 1), ("4", cluster2, 1), ("5", dominant, 1), ("B", gamma_seq, 0)):
+for name, fam, powered in (("C Jacobi", jacobi, 1), ("C Laguerre", laguerre, 1), ("D", linear, 1), ("E", one, 1), ("G", two, 1), ("3", factor3, 1), ("4", cluster2, 1), ("5", dominant, 1), ("B", gamma_seq, 0)):
     for _ in range(N):
         n = random.randint(3, 24); p = random.choice([2.001, random.uniform(2, 3), random.uniform(2, 6)])
         a = fam(n)
