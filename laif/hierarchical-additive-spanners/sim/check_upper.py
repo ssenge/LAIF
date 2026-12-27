@@ -1,4 +1,4 @@
-# Section 5: clustering, cross edges, Lemma 2, hitting sets, preserver; small artificial Delta and X_i. Argument: seed
+# Section 5: clustering, cross edges, Lemma 3, hitting sets, preserver; small artificial Delta and X_i. Argument: seed
 import random, sys
 from collections import deque, Counter
 seed=int(sys.argv[1]) if len(sys.argv)>1 else 1; random.seed(seed); INF=10**9
