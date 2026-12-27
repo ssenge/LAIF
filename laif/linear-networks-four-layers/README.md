@@ -9,6 +9,7 @@ A linear network with four layers, W₄W₃W₂W₁, is trained by gradient flow
 | Two layers | Convergence to a global minimizer [1, 2] | not treated |
 | Three layers | Convergence to a global minimizer [3] | not treated |
 | Four layers | Convergence to a minimizer among the matrices of some rank k, where k is not identified [1]; global minimizer conjectured [1, 2] | Convergence to a global minimizer, for invertible M with all hidden widths, and for every M outside the range (E) below |
+| Four square layers with a balancing term added to the loss, small random starts, M with identical singular values, gradient descent | Loss below any given bound after an explicit polynomial time, with probability close to 1/2 for real and close to 1 for complex weights [4] | not treated: the loss here has no added term, and no time bound is given |
 
 ## Setting
 
@@ -50,6 +51,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 - The proofs are written proofs. They use the classical theorems listed in Section 2 of PROOF.md and a criterion proved in [3].
 - For exceptional widths the theorem makes no statement beyond the proposition. The smallest exceptional case has widths (3, 2, 3, 3, 3) or (3, 3, 3, 2, 3) and ρ = 2.
 - The theorem is about gradient flow (continuous time) and the loss ½|F − M|². Gradient descent with a finite step size and data with X Xᵀ ≠ I are not treated, and no rate is stated.
+- In [4] it is shown that, for real weights that are balanced at the start, the flow stays away from the global minimizers with probability at least 1/2. This agrees with Theorem 1, since the balanced starts form a null set.
 - The scripts in `sim/` test the exact change of coordinates and the identities of the symmetry argument at random points, and compare the description of the critical points with the eigenvalues of the full Hessian in ten width patterns. They do not integrate the flow.
 
 ## Use of AI
@@ -61,3 +63,4 @@ The proofs and the scripts were developed with the help of Claude (Anthropic).
 1. B. Bah, H. Rauhut, U. Terstiege, M. Westdickenberg. Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers. Information and Inference 11 (2022). [arXiv:1910.05505](https://arxiv.org/abs/1910.05505) (Conjecture 41(a)).
 2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
 3. [Three-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-three-layers/README.md), 27 Dec 2026.
+4. M. Luo, W. Xu, X. Gao, M. Fazel, S. S. Du. Global convergence of four-layer matrix factorization under random initialization. [arXiv:2511.09925](https://arxiv.org/abs/2511.09925).
