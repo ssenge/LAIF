@@ -6,3 +6,6 @@ import TeacherForced
 #print axioms TeacherForced.success_randomized_le
 #print axioms TeacherForced.not_solves_both
 #print axioms TeacherForced.uniform_law
+#print axioms TeacherForced.orderLaw_spec
+#print axioms TeacherForced.success_random_order_le
+#print axioms TeacherForced.success_random_order_all_le

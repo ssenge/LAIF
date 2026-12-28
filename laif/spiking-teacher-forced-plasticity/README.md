@@ -65,12 +65,13 @@ Proofs: [`proofs/PROOFS.md`](proofs/PROOFS.md).
 - `card_good_mul_choose_le`: for any 2K real numbers, at most a share 1/C(2K, K) of the permutations puts larger numbers on all places of type a than on all places of type b.
 - `success_le`: for a training sequence of fixed length T whose law does not change when the positive and the negative examples are reordered, and a uniform assignment of the inputs that is independent of it, every rule solves the task with probability at most 1/C(2K, K).
 - `success_randomized_le`: the same for rules and thresholds with a random seed that is independent of the sequence and the assignment.
+- `success_random_order_le`, `success_random_order_all_le`: the bound for a fixed schedule whose examples are permuted uniformly at random, within the two classes or all together. The presentations can be split into blocks with independent permutations, so this covers one pass, many passes in the same random order and many passes that are reshuffled each time.
 - `not_solves_both`: if all synapses follow one deterministic rule, training fails on one of two orders (result 1 for K = 1).
 - `uniform_law`: independent uniform examples meet the hypotheses of `success_le`.
 
 `lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
 
-Not formalized: that one pass or many passes in fixed or reshuffled random order meet the hypotheses of `success_le`, that the bound is attained, the bound on the share of errors, a random training length, different rules per synapse in result 1, and results 3 to 6.
+Not formalized: that the bound is attained, the bound on the share of errors, a random training length, different rules per synapse in result 1, and results 3 to 6.
 
 ## Checks
 

@@ -17,6 +17,7 @@ history of its own input and the labels. The threshold is arbitrary and may depe
 * `success_le`: for an exchangeable law of the training sequence and a uniform assignment of the inputs to the synapses,
   training solves the task with probability at most `1 / C(2K, K)`.
 * `success_randomized_le`: the same for rules with a random seed that is independent of the training sequence.
+* `success_random_order_le`, `success_random_order_all_le`: the bound for one or many passes in random order.
 * `not_solves_both`: if all synapses follow one deterministic rule, training fails on one of two orders.
 -/
 
@@ -345,5 +346,84 @@ theorem uniform_law {K : ℕ} (hK : 0 < K) (T : ℕ) :
   refine ⟨fun _ => 1 / Fintype.card (Fin T → Example K), fun _ => by positivity, ?_, fun _ _ => rfl⟩
   rw [Finset.sum_const, card_univ, nsmul_eq_mul, mul_one_div_cancel]
   exact Nat.cast_ne_zero.2 Fintype.card_ne_zero
+
+open Classical in
+/-- The law of a training sequence in random order. The presentations are split into blocks by `c`, and `s` is any fixed
+schedule. In block `b` the names of the examples are permuted by `σ b`, where the `σ b` are independent and uniform in a
+group `G` of permutations of the examples. One block gives one pass, or many passes in the same random order; one block
+per pass gives fresh random orders. -/
+def orderLaw {K T : ℕ} {B : Type*} [Fintype B] (G : Subgroup (Perm (Example K))) (c : Fin T → B)
+    (s : Fin T → Example K) (e : Fin T → Example K) : ℝ :=
+  (∑ σ : B → G, if (fun t => (σ (c t) : Perm (Example K)) (s t)) = e then (1 : ℝ) else 0) / Fintype.card (B → G)
+
+/-- Random orders meet the hypotheses of `success_le`, if `G` contains all `reorder ρ`. This holds for the group of all
+permutations of the examples and for the group of those that preserve the labels. -/
+theorem orderLaw_spec {K T : ℕ} {B : Type*} [Fintype B] (G : Subgroup (Perm (Example K)))
+    (hG : ∀ ρ, reorder ρ ∈ G) (c : Fin T → B) (s : Fin T → Example K) :
+    (∀ e, 0 ≤ orderLaw G c s e) ∧ ∑ e, orderLaw G c s e = 1 ∧
+      ∀ (ρ : Perm (J K)) (e : Fin T → Example K),
+        orderLaw G c s (fun t => reorder ρ (e t)) = orderLaw G c s e := by
+  classical
+  refine ⟨fun e => ?_, ?_, fun ρ e => ?_⟩
+  · unfold orderLaw
+    refine div_nonneg (Finset.sum_nonneg fun σ _ => ?_) (Nat.cast_nonneg _)
+    split_ifs <;> norm_num
+  · unfold orderLaw
+    rw [← Finset.sum_div, Finset.sum_comm]
+    have h : ∀ σ : B → G, ∑ e : Fin T → Example K,
+        (if (fun t => (σ (c t) : Perm (Example K)) (s t)) = e then (1 : ℝ) else 0) = 1 := by
+      intro σ
+      rw [Finset.sum_ite_eq]
+      simp
+    rw [Finset.sum_congr rfl fun σ _ => h σ, Finset.sum_const, card_univ, nsmul_eq_mul, mul_one]
+    exact div_self (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
+  · unfold orderLaw
+    congr 1
+    let r : B → G := fun _ => ⟨reorder ρ, hG ρ⟩
+    rw [← Equiv.sum_comp (Equiv.mulLeft r)]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    have h : (fun t => ((Equiv.mulLeft r σ) (c t) : Perm (Example K)) (s t)) =
+        fun t => reorder ρ ((σ (c t) : Perm (Example K)) (s t)) := rfl
+    have h' : ((fun t => reorder ρ ((σ (c t) : Perm (Example K)) (s t))) = fun t => reorder ρ (e t)) ↔
+        (fun t => (σ (c t) : Perm (Example K)) (s t)) = e := by
+      constructor
+      · intro h1
+        funext t
+        exact (reorder ρ).injective (congrFun h1 t)
+      · intro h1
+        funext t
+        rw [← h1]
+    rw [h]
+    simp only [h']
+
+/-- The permutations of the examples that preserve the labels. -/
+def labelPreserving (K : ℕ) : Subgroup (Perm (Example K)) where
+  carrier := {σ | ∀ e, (σ e).1 = e.1}
+  one_mem' := fun _ => rfl
+  mul_mem' := fun {a b} ha hb e => by
+    rw [Perm.mul_apply, ha, hb]
+  inv_mem' := fun {a} ha e => by
+    have h := ha (a⁻¹ e)
+    have h' : a (a⁻¹ e) = e := Equiv.apply_symm_apply a e
+    rw [h'] at h
+    exact h.symm
+
+theorem reorder_mem_labelPreserving {K : ℕ} (ρ : Perm (J K)) : reorder ρ ∈ labelPreserving K :=
+  fun _ => rfl
+
+/-- **The bound for random orders.** In every block of presentations the positive examples and the negative examples of a
+fixed schedule are permuted uniformly at random. -/
+theorem success_random_order_le {K T : ℕ} {B : Type*} [Fintype B] (c : Fin T → B) (s : Fin T → Example K)
+    (g : Input K → (Fin T → Obs) → ℝ) (H : (Fin T → Example K) → Perm (Input K) → ℝ) :
+    success (orderLaw (labelPreserving K) c s) g H ≤ 1 / ((2 * K).choose K : ℝ) :=
+  have h := orderLaw_spec (labelPreserving K) reorder_mem_labelPreserving c s
+  success_le _ h.1 h.2.1 h.2.2 g H
+
+/-- The same if all examples of the schedule are permuted uniformly at random, regardless of their labels. -/
+theorem success_random_order_all_le {K T : ℕ} {B : Type*} [Fintype B] (c : Fin T → B) (s : Fin T → Example K)
+    (g : Input K → (Fin T → Obs) → ℝ) (H : (Fin T → Example K) → Perm (Input K) → ℝ) :
+    success (orderLaw ⊤ c s) g H ≤ 1 / ((2 * K).choose K : ℝ) :=
+  have h := orderLaw_spec (⊤ : Subgroup (Perm (Example K))) (fun _ => Subgroup.mem_top _) c s
+  success_le _ h.1 h.2.1 h.2.2 g H
 
 end TeacherForced
