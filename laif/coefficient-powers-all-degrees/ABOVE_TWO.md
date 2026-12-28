@@ -35,7 +35,7 @@ Take half of it (moduli instead of squares) and sum over the zeros. ∎
 
 **(1.2)** Let b < pi/2. There are V, C (depending on b) such that for |Im s| ≤ b and v(Re s) ≥ V: F(s) = e^{2K(s)}(4 pi K''(s))^{-1/2}(1+r(s)), |r(s)| ≤ C/v(Re s).
 
-Proof. W(al) = K(s+i al)+K(s-i al)-2K(s) is even, analytic for |al| ≤ al0 := (pi-b)/2, W = -K''(s)al^2+O(v al^4), and Re W ≤ -c v al^2 for |al| ≤ pi by (1.1) (K is analytic near these points, and e^{W} is the quotient in (1.1)). The part |al| ≥ al0 is O(e^{-cv}).
+Proof. W(al) = K(s+i al)+K(s-i al)-2K(s) is even, analytic for |al| ≤ al0 := (pi-b)/2, W = -K''(s)al^2+O(v al^4), and the quotient in (1.1), which equals e^{W} for |al| ≤ al0, has modulus at most e^{-c v al^2} for real |al| ≤ pi. The part |al| ≥ al0 is O(e^{-cv}).
 Laplace's method on |al| ≤ al0 ((L1) of Section 2) gives (1/2pi)(pi/K'')^{1/2}(1+O(1/v)). ∎
 
 ## 2. Interpolation of a_k^2
@@ -141,12 +141,13 @@ Real-rootedness in degrees ≤ N without a margin delta does not give this: the 
 Proof. By scaling X (which stays in the closure class with another V) let -1 be a zero of multiplicity ≥ 2 of A = sum b_k^qX^k. Let c_k = b_k^{q-1}, and B_j = sum_k (-1)^k c_k b_{k-j}, so B_0 = A(-1) = 0. Phi is a locally uniform limit of const X^{-m}f_l, f_l polynomials with positive coefficients and real zeros,
 and c_k is the limit of the coefficients of const X^{-m}T_{q-1}f_l, which is real-rooted as q-1 is in E.
 
-*Fact (Szego, Malo-Schur).* If g has nonnegative coefficients and only zeros ≤ 0, and all zeros of the polynomial u lie in a closed half-plane K with 0 on its boundary, then so do those of the Hadamard product of u and g.  
+*Fact (Szego, Malo-Schur).* If g has nonnegative coefficients and only zeros ≤ 0, and all zeros of the polynomial u lie in a closed half-plane K with 0 on its boundary, then the Hadamard product of u and g is identically 0 or has all its zeros in K.  
 &emsp;(Let N = deg u; replacing g by g(1+eps X)^N, eps -> 0, we may take deg g ≥ N. G = sum_{k≤N} binom(N,k)g_kX^k has degree N and only zeros ≤ 0 by Malo-Schur, and by Szego's composition theorem the zeros of the product have the form -kappa beta, kappa in K, beta a zero of G.) K = both half-planes gives the version for real zeros.  
 
 (i) B_1 = B_{-1} = 0. For real eps of either sign (1+eps X)f_l is real-rooted, so A+eps A_1, A_1 = sum c_kb_{k-1}X^k, has only real zeros. If B_1 = A_1(-1) != 0, then near -1 the equation A = -eps A_1 has nonreal solutions for one sign of eps (multiplicity ≥ 2). Same with 1+eps/X.
 
-(ii) For integers m, M ≥ 0 the polynomial R(z) = sum_{j=0}^m binom(m,j)B_{j-M}z^j is 0 or real-rooted: for Im z > 0 the zeros of (1+zX)^m f_l lie in the closed upper half-plane, so its Hadamard product with X^M T_{q-1}f_l does not vanish for Im X < 0.  
+(ii) For integers m, M ≥ 0 the polynomial R(z) = sum_{j=0}^m binom(m,j)B_{j-M}z^j is 0 or real-rooted: for Im z > 0 the zeros of u = (1+zX)^m f_l lie in the closed upper half-plane. Let n_l = deg f_l ≥ 1. If M > m+n_l, the Hadamard product of u and X^M T_{q-1}f_l is 0 for every z, and there is nothing to show for this l. If M ≤ m+n_l, it is not identically 0 in X for any z with Im z > 0, so it does not vanish for Im X < 0.  
+&emsp;Proof of the last claim: for M = 0 use u_0 > 0, and for M ≥ m the top coefficient of u. For 1 ≤ M < m the product could only vanish if u_M = ... = u_{M+n_l} = 0. Then there is k with 1 ≤ k ≤ M, u_{k-1} != 0 and u_k = u_{k+1} = 0. By the Gauss-Lucas theorem the zeros x_i of the nonconstant derivative u^{(k-1)} lie in the closed upper half-plane. So the numbers s_i = 1/x_i satisfy Im s_i ≤ 0, sum s_i = 0 and sum s_i^2 = 0. Hence all s_i are real and then 0, which is impossible.  
 &emsp;Let X -> -1 from there: by Hurwitz in z, the value at X = -1 is identically 0 or without zeros in Im z > 0; pass to the limit in l (Hurwitz again); R has real coefficients.  
 
 (iii) A real-rooted polynomial has no two consecutive zero coefficients between nonzero ones. By (i), and (ii) with m, M large: B_j = 0 for all j ≥ -1, or B_j = 0 for all j ≤ 1.
