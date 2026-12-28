@@ -78,7 +78,7 @@ By (i) and (ii), I_k ≤ ln M/(k + 1). Next, a_k = Cov(s_k, w(Z)) = E[ w(Z) (E[s
 
 Let K be a Poisson variable with mean t. Then S(t) = E a_K ≤ (2 ln M)^{1/2} E (K + 1)^{-1/2} ≤ (2 ln M)^{1/2} (E 1/(K + 1))^{1/2} by Jensen's inequality, and E 1/(K + 1) = (1 - e^{-t})/t. ∎
 
-**Corollary 8 (envelope and lifetime).** (a) The bound of Theorem 7 is below (M - 1)/(et) for every t < (M - 1)²/(2e² ln M). For M ≥ 62 this range contains times t ≥ M - 1, and there S(t) is at most e(2t ln M)^{1/2}/(M - 1) times the envelope of [1]. So for large M the envelope is not tight up to a constant factor at times t = o(M²/ln M). (b) If SNR(t) ≥ 1, then rt ≤ 2 N ln M.
+**Corollary 8 (envelope and lifetime).** (a) The bound of Theorem 7 is below (M - 1)/(et) for every t < (M - 1)²/(2e² ln M). For M ≥ 62 this range contains times t ≥ M - 1, and there S(t) is at most e(2t ln M)^{1/2}/(M - 1) times the envelope of [1]. So for large M the envelope is not tight up to a constant factor at times M - 1 ≤ t = o(M²/ln M). (b) If SNR(t) ≥ 1, then rt ≤ 2 N ln M.
 
 *Proof.* (a) (2 ln M/t)^{1/2} < (M - 1)/(et) is equivalent to t < (M - 1)²/(2e² ln M), and (M - 1)²/(2e² ln M) > M - 1 is equivalent to M - 1 > 2e² ln M, which holds from M = 62 on. The factor is the quotient of the two bounds. (b) 1 ≤ √N (2 ln M/t)^{1/2}. ∎
 

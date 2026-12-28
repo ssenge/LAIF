@@ -1,6 +1,6 @@
 # The memory envelope of complex synapses
 
-**28 December 2026.** Status: written proofs ([proofs/PROOFS.md](proofs/PROOFS.md)) and numerical checks (`sim/check.py`). The bounds of results 1 and 2 at early times and the two examples are also proved in Lean, see below.
+**28 December 2026.** Status: written proofs ([proofs/PROOFS.md](proofs/PROOFS.md)) and numerical checks (`sim/check.py`). The bounds of results 1 and 2 at early times, the two examples, the bound for M states (result 5) and the bound on the lifetime (result 7) are also proved in Lean, see below.
 
 ## Question
 
@@ -16,7 +16,7 @@ The model and the formula for SNR(t) are those of [1]: SNR(t) = √N · 2pq π(P
 2. **Any balance.** The maximum over all synapses and all potentiation probabilities is √N e^{-t} for every t ≤ ln(27/16) = 0.523. For every t > 11/16 a synapse with three states and potentiation probability 2/3 exceeds this value.
 3. **The further constraint.** For every number of states and all t, SNR(t) ≤ √N E|Σ_k c_k (s_k - E s_k)|, where s_k = ±1 are the signs of the past events and c_k = e^{-t} t^k/k!. Here E is the expectation, s_0 is the newest event, and the potentiation probability is fixed. The right side is the supremum over all finite synapses.
 4. **All times.** SNR(t) ≤ √N (e^{-2t} I_0(2t))^{1/2}, with I_0 the modified Bessel function, which behaves as √N (4πt)^{-1/4} for large t, whatever the number of states. For M ≥ 6 this is strictly below the envelope of [1] for all 0 < t ≤ M - 1.
-5. **M states.** SNR(t) ≤ √N (2 ln M/t)^{1/2} for all t > 0. For large M this is below the envelope of [1] from t = M - 1 up to a time of order M²/ln M; result 4 covers the earlier times. So for large M the envelope of [1] is not tight up to a constant factor for t = o(M²/ln M). In [1] the envelope is described as tight at late times, longer than O(M/r), where models come close to it; by the bound here, for large M this can start only at times of order M²/ln M. Together with [1], the minimum of all these bounds is an envelope for all t.
+5. **M states.** SNR(t) ≤ √N (2 ln M/t)^{1/2} for all t > 0. For large M this is below the envelope of [1] from t = M - 1 up to a time of order M²/ln M; result 4 covers the earlier times. So for large M the envelope of [1] is not tight up to a constant factor at times t that grow with M and are o(M²/ln M). In [1] the envelope is described as tight at late times, longer than O(M/r), where models come close to it; by the bound here, for large M this can start only at times of order M²/ln M. Together with [1], the minimum of all these bounds is an envelope for all t.
 6. **The order of the maximum.** For t ≥ 49 and M ≥ 16t⁴ the maximum of SNR(t)/√N over all synapses with M states is min((ln M/t)^{1/2}, t^{-1/4}) up to constant factors. For M between 2⌈(32t)^{1/2}⌉ and 16t⁴ it lies between constant multiples of t^{-1/2} and (ln M/t)^{1/2}.
 7. **Lifetime.** If the lifetime is the last time with SNR(t) ≥ 1, it is at most 2N ln M in units of 1/r. The bound of [1] is √N (M - 1)/e, so the linear growth in M there can continue only up to M of order √N ln N.
 
@@ -45,9 +45,19 @@ For M states, the information that the state holds about an event cannot grow wh
 - `snr_two`: the synapse with two states has `snr t` = e^{-t} for all t.
 - `snr_three`, `exp_lt_snr_three`: the synapse with three states has `snr t` = (16/27)(1 + t)e^{-t}, which exceeds e^{-t} for t > 11/16.
 
-The Lean proof compares the newest event with one older event at a time. `lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
+The proof of `snr_le` in Lean compares the newest event with one older event at a time.
 
-Not formalized: that for balanced events every t > ln 2 has a synapse above √N e^{-t} (second part of result 1), the synapses with exactly M > 2 states that reach the bound, results 3 to 7, and the comparison with the envelope of [1].
+`lean/SynapseEnvelope/States.lean` treats a given number M of states.
+
+- `sq_cov_le_log`: a_k² ≤ 2 ln M/(k + 1).
+- `snr_le_states`: `snr t` ≤ (2 ln M (1 - e^{-t})/t)^{1/2} for all t > 0.
+- `lifetime_le`: if √N · `snr t` ≥ 1, then t ≤ 2N ln M.
+
+This proof uses an exponential moment bound for the signs in place of mutual information: for a state z with π(z) > 0, the sum over any finite number of events of (E[s_k | z] - E s_k)² is at most 2 ln(1/π(z)).
+
+`lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: the reading of a_k and of E[s_k | z] as expectations over random events (Lean defines them by matrix formulas), that for balanced events every t > ln 2 has a synapse above √N e^{-t} (second part of result 1), the synapses with exactly M > 2 states that reach the bound, results 3 and 4, the comparison with the envelope of [1], the lower bounds in result 6, and the remark on the growth in M in result 7.
 
 ## References
 
