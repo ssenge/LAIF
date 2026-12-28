@@ -75,7 +75,7 @@ The reason: the two derivatives are 0 or 1, so their product has a positive mean
 
 **Proposition 7 (adding orthogonality does not always help).** [1, Appendix B] asks which latents are recovered by the contrast of independent mechanism analysis [3], c(U) = E[½ Σ_i log (U'MU)_ii − ½ log det M] with M = D'D, and by a term that penalizes both non-orthogonal columns and shared support. We take the sum with ℓ1 as such a term. Take s variables |z₁| + |z₂| and variables βz₁, γz₂ as in Theorem 1 with |β|, |γ| ≤ 1. If s > B/√2, then for every λ ≥ 0 the criterion ℓ1 + λc is smaller at 45 degrees than at the truth, while the root mean square alone is correct.
 
-If the columns of D(z) are orthogonal and nonzero for almost every z, the contrast alone is correct unless two columns have equal length almost everywhere. This is the classical uniqueness condition of joint diagonalization, given in [1] for that method.
+If the columns of D(z) are orthogonal and nonzero for almost every z, the contrast alone is correct if and only if no two columns have equal length almost everywhere. This is the classical uniqueness condition of joint diagonalization, given in [1] for that method.
 
 ## Proofs
 
@@ -111,19 +111,54 @@ To see this let τ = |U_li|, l ≠ k(i), and let r separate l and k(i). If l ∈
 
 **Proposition 6.** D_ri = φ_ri'(z_i) are independent over i, so the covariance matrix of row r is diagonal with the entries Var φ_ri'(z_i). The criterion is F with the covariance matrices in place of G_r, and Theorem 2 applies. ∎
 
-**Proposition 7.** Let b₁ and b₂ be the sums of the squares of the β and of the γ. M has the diagonal s + b₁, s + b₂ and the off-diagonal entries ±s. At the truth the product of the diagonal entries is (s + b₁)(s + b₂), at 45 degrees it is (s + (b₁ + b₂)/2)² − s² for either sign, and the second minus the first is ((b₁ − b₂)/2)² − s². As the strengths are at most 1, |b₁ − b₂| < B < √2 s, so c is smaller at 45 degrees. By the proof of Theorem 1 so is ℓ1. The root mean square is correct by Theorem 1. For orthogonal columns c ≥ 0 by Hadamard's inequality, with equality if and only if U'MU is diagonal almost everywhere. Then M is constant on the support of every column of U. ∎
+**Proposition 7.** Let b₁ and b₂ be the sums of the squares of the β and of the γ. M has the diagonal s + b₁, s + b₂ and the off-diagonal entries ±s. At the truth the product of the diagonal entries is (s + b₁)(s + b₂), at 45 degrees it is (s + (b₁ + b₂)/2)² − s² for either sign, and the second minus the first is ((b₁ − b₂)/2)² − s². As the strengths are at most 1, |b₁ − b₂| < B < √2 s, so c is smaller at 45 degrees. By the proof of Theorem 1 so is ℓ1. The root mean square is correct by Theorem 1. For orthogonal columns c ≥ 0 by Hadamard's inequality, with equality if and only if U'MU is diagonal almost everywhere. Then the columns of D in the support of a column of U have equal length almost everywhere. Conversely, if two columns of D have equal length almost everywhere, rotating them by 45 degrees leaves c = 0. ∎
 
 ## Scope
 
-All statements concern global minimizers over rotations and assume h = Qz exactly. How well an optimizer finds them, and how well h = Qz holds for a trained encoder, is not treated. Nothing here was run on trained encoders or on the benchmarks of [1]. The test of Proposition 3 relies on A1 and A2. Without them matrices H_r that do not commute still rule out diagonal G_r, but commuting ones do not confirm them: if z is standard normal, a rotated world gives the same x and h, and its G_r are in general not diagonal. To evaluate ε/σ from estimated Jacobians at the rotation found, first set the small columns of each row to zero and count them in η_r, since otherwise every latent is active everywhere and σ = 0. A small value then shows that all optima lie near this rotation, within the bound of Theorem 4, not that it is the true one.
+All statements assume h = Qz exactly, and those on correctness concern global minimizers over rotations. How well an optimizer finds them, and how well h = Qz holds for a trained encoder, is not treated. Nothing here was run on trained encoders or on the benchmarks of [1]. The test of Proposition 3 relies on A1 and A2. Without them matrices H_r that do not commute still rule out diagonal G_r, but commuting ones do not confirm them: if z is standard normal, a rotated world gives the same x and h, and its G_r are in general not diagonal. To evaluate ε/σ from estimated Jacobians at the rotation found, first set the small columns of each row to zero and count them in η_r, since otherwise every latent is active everywhere and σ = 0. A small value then shows that all optima lie near this rotation, within the bound of Theorem 4, not that it is the true one.
 
 **Earlier work.** The support criterion, its guarantee under A1 and A2, its version for noisy Jacobians, and the observation that ℓ1 can return a mixed rotation are from [1]. The matrices G_r, their positivity under A2, and the use of row-wise Gram matrices of the estimated Jacobians as a diagnostic that does not depend on the rotation are also in [1], there to detect cancellations. [1] further proposes, as an untested baseline, joint diagonalization of the matrices J_a'J_a over the anchors. The matrices H_r here are formed per observed variable instead. The root mean square criterion is, up to a constant factor, a group lasso norm, with one group per observed variable and column that runs over the anchors. [5, Theorems 3.1 and B.5] show, for the weight matrices of infinitely many prediction tasks in place of Jacobians, that the number of nonzero groups identifies the latents among all invertible linear maps, under conditions related to A1 and A2. The group lasso is used there as a tractable substitute for this number, without a guarantee of its own. For rotations, Theorems 2 and 4 give conditions under which the substitute is correct.
 
 Sparsity of the Jacobian, measured by its support, has been used before to make nonlinear independent component analysis identifiable [4, Theorem 1] and to remove a rotation of Gaussianized sources [4, Theorem 3]. Orthogonality of its columns is used in [3], and [6, Proposition 1] shows that it identifies independent latents, at most one of them Gaussian, under a regularity condition and a further condition on how the column directions of any two models in the class vary relative to each other. Orthogonality is a different condition from the one in Theorem 2: orthogonal columns mean that the products of derivatives sum to zero over the observed variables at every z, while in Theorem 2 they average to zero over z for every single observed variable. [7, Theorem 3.2] needs neither sparsity nor orthogonality: it maximizes the volume of the Jacobian under an ℓ1 bound on its rows, for observed variables that are influenced in sufficiently different ways. For weights that change along a tree of environments, [8, Proposition 3.7] shows that counting the nonzero entries of these changes removes every invertible linear map except permutations and scalings, if each change affects at most one latent and every latent changes at least once.
 
+## Lean
+
+Theorems 1, 2 and 4 and Propositions 3, 5, 6 and 7 are proved in Lean 4 with Mathlib (folder `lean/`). The simulation and its table, the remarks and the advice under "How to use it" are not in Lean.
+
+| Statement | Lean |
+|---|---|
+| Setting, A2 as positive definiteness | `A2_iff` |
+| Theorem 1, x determines z, A1, A2 | `abs_assumptions` |
+| Theorem 1, ℓ1 correct | `l1_correct` |
+| Theorem 1, ℓ1 fails, angle arctan ρ | `l1_fails` |
+| Theorem 1, condition for ρ = 1 | `condition_one` |
+| Theorem 1, root mean square | `abs_rms_correct` |
+| Theorem 2, minimizers, correctness, groups | `rms_minimizer_iff`, `rms_correct_iff`, `rms_groups` |
+| Proposition 3, test and bound | `diagonal_iff_commute`, `offdiag_le` |
+| Theorem 4 (a) | `rms_robust` |
+| Theorem 4 (b) | `rms_noisy` |
+| Proposition 5, value of c | `relu_world`, `reluConst_bounds` |
+| Proposition 6, last sentence | `sd_correct_iff`, `sd_affine` |
+| All signed permutations give the same value | `l1_signed`, `sd_signed`, `contrast_signed` |
+| Proposition 7, ℓ1 plus contrast | `contrast_harms` |
+| Proposition 7, contrast alone, orthogonal columns | `contrast_correct_iff`, `contrast_minimizer_iff` |
+
+How the Lean statements read:
+- z has any probability law, and means over m anchors are the uniform law on m points (`integral_anchors`). In Theorems 2 and 4 and Proposition 3 the Jacobian is any square integrable matrix function, and in the second paragraph of Proposition 7 any measurable one. Elsewhere it is the derivative of x where that exists, which is almost everywhere. The Jacobian with respect to h = Qz is D(z)Q' (`jac_rotated`).
+- A rotation is an orthogonal matrix, with determinant 1 or −1, as under "Setting".
+- The angle in Theorem 1 is the largest angle between matching columns, minimized over all signed permutations. The theorem also says that a minimizer exists.
+- The norms in Proposition 3 and in the definition of κ_r are operator norms.
+- The contrast in Proposition 7 is an expectation with values in [0, ∞], with −log 0 = ∞ where det M = 0. Its integrand is at least 0 for every rotation (`contrastAt_nonneg`).
+- For d = 1 there are no pairs of latents, σ is 0 in Lean, and Theorem 4 says nothing.
+- In Theorem 4 (b) the signs of the large entries of U agree with those of the signed permutation as well.
+
+`lean/LatentRotation/Instances.lean` has worlds that satisfy the assumptions of each result (`instance_*`), with standard normal latents, or fixed Jacobians for Theorem 4. For Theorem 1 with ρ = 3/4 these are one world in which ℓ1 is correct and one in which it fails, for Proposition 5 with B = 2 they are the case s = 18, in which only ℓ1 is correct, and s = 17, in which both criteria are. `lean/axioms.txt` lists the axioms of the named theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Reproduce
 
 `python sim/check.py` checks the thresholds and angles of Theorem 1 and Proposition 5, tests Theorem 2 on random tables, and prints the table above. It needs numpy and takes about half a minute on one core.
+
+`cd lean && lake exe cache get && lake build` checks the Lean files.
 
 ## References
 
