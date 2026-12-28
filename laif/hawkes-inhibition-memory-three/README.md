@@ -58,7 +58,7 @@ Proofs: [`proofs/PROOFS.md`](proofs/PROOFS.md).
 ## Scope
 
 - Memory three, Poisson counts, λ > 0 inside the positive part. Only result 4 covers other memories.
-- For c < 0 the surface "b ≤ 1 and largest real root of P equal to 1" is not covered. For c > 0 part of the parameter space with a and b of opposite sign is not covered, and neither are some boundary cases for the other signs. Section 6 of the proofs lists them.
+- For c < 0 the surface "b ≤ 1 and largest real root of P equal to 1" is not covered. For c > 0 part of the parameter space with a and b of opposite sign is not covered, and neither are some boundary cases for the other signs. Section 6 of the proofs lists them. The case c > 0 is continued on the page [hawkes-memory-three-classification](../hawkes-memory-three-classification/), which decides it outside a set of volume zero.
 - Statements about [1] refer to version 1 of the arXiv paper; other versions of [1] are not covered.
 - The proofs are written proofs, not machine-checked. The classical theorems they use are listed in Section 7 of the proofs.
 
