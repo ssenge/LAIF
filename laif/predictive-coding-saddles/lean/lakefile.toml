@@ -1,0 +1,13 @@
+name = "spiking"
+defaultTargets = ["PredictiveCoding"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "PredictiveCoding"
+
+[[lean_lib]]
+name = "PredictiveCodingAxioms"

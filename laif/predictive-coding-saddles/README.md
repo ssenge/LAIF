@@ -43,9 +43,26 @@ If there are more samples than input dimensions, then for almost all data every 
 | data without this property | none known to us | non-strict saddles and local minima that are not global |
 | infimum of F | none known to us | ½ Σ_{i>k} σ_i² for all inputs |
 
-- To our knowledge results 1 to 5 are new, except for the special cases in the table. The identities R Zᵀ = 0 and W_Lᵀ R = 0 at critical points were shown in [2] for the case treated there. The proofs are written proofs, not formalized in Lean.
+- To our knowledge results 1 to 5 are new, except for the special cases in the table. The identities R Zᵀ = 0 and W_Lᵀ R = 0 at critical points were shown in [2] for the case treated there. The description of the critical points in result 1, the case rank Z < k of result 5, and the cases m = 1 and m > 1 of the smallest example are also proved in Lean, see below. The other proofs are written proofs.
 - The special data sets have measure zero, so for almost all data there is no trap. Result 4 shows that a condition on the data is needed.
 - The results are about critical points of F for linear networks. They say nothing about the time to escape a saddle, about nonlinear networks, or about training with activities that have not reached equilibrium.
+
+## Lean
+
+`lean/PredictiveCoding/Main.lean` works with the energy as a function of weights and activities, for any depth and any widths. `Critical` says that its derivative vanishes in every direction of the hidden activities and of the weights, with inputs and targets fixed. Since the energy is strictly convex in the hidden activities, these are the critical points of F.
+
+- `hidden_err_eq_zero`: all hidden errors vanish at a critical point.
+- `critical_iff`: the description in result 1 of all critical points by feedforward hidden activities, R Zᵀ = 0 and W_Lᵀ R = 0.
+- `strict_of_left_kernel`: if R ≠ 0 and Z does not have full row rank, the energy falls at least like t²/2 along a line. The equilibrated energy is at most this energy, with equality at the critical point, so the point is a strict saddle of F.
+- `strict_of_card`: this holds at every critical point with R ≠ 0 if the last hidden layer has as many units as there are samples. The inputs, the targets, the depth and the other widths are arbitrary.
+- `critical_zero`: critical points with R = Y exist for all data.
+- `energy_eq_energy₁`, `equilibrated_eq`: for the first example, the formula for F as the minimum over the hidden activities.
+- `nonstrict_saddle`: at W_1 = 1, W_2 = 0 the first and second derivatives of F along all lines are 0, and the point is not a local minimum.
+- `local_min_not_global`: the points W_1 = m > 1, W_2 = 0 are local minima that are not global.
+
+`lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: the step from the energy to F in general (unique minimizer, smoothness, equal critical points, and the negative Hessian eigenvalue from the t²/2 bound), F(W) = ½|R|² and the last two sentences of result 1, inf F = 0 and the strict saddles m < 1 in the first example, the infimum (result 2), the theorem for almost all data and for Y = CX (result 3), the exact condition (result 4), the sign criterion for Z of rank k (result 5), and the other examples.
 
 ## Checks
 
