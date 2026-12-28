@@ -20,6 +20,8 @@ half the mean commute time of two independent uniform states. Since R(x,x) = 0, 
 
 4. *Near the complete graph.* For every n ≥ 5 there is ε_n > 0 such that EC < K for all rates q = 1 + εA, where 0 < |ε| < ε_n and A is symmetric with zero diagonal, zero row sums and Σ_(x,y) A_xy² = 1. These networks need not be vertex-transitive.
 
+For any number of blocks of any equal size, EC ≤ K is proved in [`BLOCKS.md`](BLOCKS.md) if 0 ≤ α ≤ β and β > 0. This contains all complete multipartite graphs with equal parts.
+
 In all four parts EC ≤ ½(1 - 1/n)·T follows. Parts 1 to 3 rest on polynomial positivity checked in exact arithmetic (`sim/transitive/`), and part 4 on exact fractions for n ≤ 120.
 
 **Theorem W.** In a vertex-transitive network the coalescence time of walks started from any k ≤ 4 different states has mean at most ½(1 - 1/k)·T, for every n.
@@ -250,7 +252,7 @@ Let Λ → ∞. The largest commute time tends to that of the given chain. Two w
 - `sim/transitive/small.py`: Section 4 (sympy).
 - `sim/transitive/near_complete.py`: the inequality for α_n with 5 ≤ n ≤ 120 (exact fractions).
 
-The proofs are not formalized. Parts 1 to 4 of Theorem V rest on these three programs, as stated. The inequality EC ≤ K is open for general vertex-transitive networks with n ≥ 8 states, and in particular for b ≥ 3 blocks of m ≥ 3 states.
+The proofs are not formalized. Parts 1 to 4 of Theorem V rest on these three programs, as stated. The inequality EC ≤ K is open for general vertex-transitive networks with n ≥ 8 states, and in particular for b ≥ 3 blocks of m ≥ 3 states with α > β.
 
 ## References
 

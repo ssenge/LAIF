@@ -43,7 +43,7 @@ Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 give
 
 Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
-**Theorem V (vertex-transitive networks).** Let the stationary law be uniform, and let K_0 be half the mean commute time of two independent uniform states, so K_0 ≤ ½(1 - 1/n)·t_com. A network is vertex-transitive if every state can be mapped to every other one by a permutation that preserves all rates. Then EC ≤ K_0 for all vertex-transitive networks with at most 7 states. It also holds for two blocks of any equal size, and for any number of blocks of two states, if there is one rate inside all blocks and one rate between them. For every n ≥ 5, EC < K_0 for all networks with uniform stationary law and equal total jump rates that are close to the complete graph with equal conductances but different from it. The proofs, an exact formula for K_0 - EC (written K - EC there) and further results are in [`TRANSITIVE.md`](TRANSITIVE.md).
+**Theorem V (vertex-transitive networks).** Let the stationary law be uniform, and let K_0 be half the mean commute time of two independent uniform states, so K_0 ≤ ½(1 - 1/n)·t_com. A network is vertex-transitive if every state can be mapped to every other one by a permutation that preserves all rates. Then EC ≤ K_0 for all vertex-transitive networks with at most 7 states. It also holds for any number of blocks of any equal size with one rate α ≥ 0 inside all blocks and one rate β ≥ α, β > 0, between them, for example for all complete multipartite graphs with equal parts. For two blocks, and for blocks of two states, β > 0 can also be smaller than α. For every n ≥ 5, EC < K_0 for all networks with uniform stationary law and equal total jump rates that are close to the complete graph with equal conductances but different from it. The proofs, an exact formula for K_0 - EC (written K - EC there) and further results are in [`TRANSITIVE.md`](TRANSITIVE.md) and [`BLOCKS.md`](BLOCKS.md).
 
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
 
@@ -165,6 +165,7 @@ positive for small (a,b) != 0. QED
 - `ROOTED.md`: the proof of the bound by the commute times to a central state.
 - `HALF.md`: the proofs of the constant ½ for four states and further classes.
 - `TRANSITIVE.md`: the inequality EC ≤ K for classes of vertex-transitive networks; its programs are in `sim/transitive/`.
+- `BLOCKS.md`: the inequality EC ≤ K for equal blocks with the smaller rate inside.
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/sharper/` holds the programs for Theorem 9.
 - `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
