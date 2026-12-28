@@ -4,4 +4,10 @@ import SigregWeight.Finite
 import SigregWeight.Transport
 import SigregWeight.Atomless
 import SigregWeight.Main
+import SigregWeight.FiniteLoss
+import SigregWeight.Finite4
+import SigregWeight.Radial
+import SigregWeight.Sharp
+import SigregWeight.Numbers
+import SigregWeight.Instances
 import SigregWeight.Axioms

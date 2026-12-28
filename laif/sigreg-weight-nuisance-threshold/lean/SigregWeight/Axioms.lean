@@ -1,4 +1,7 @@
-import SigregWeight.Main
+import SigregWeight.FiniteLoss
+import SigregWeight.Finite4
+import SigregWeight.Numbers
+import SigregWeight.Instances
 #print axioms SigregWeight.one_test_per_view
 #print axioms SigregWeight.one_test_per_view_sigreg
 #print axioms SigregWeight.one_test_all_views
@@ -17,3 +20,31 @@ import SigregWeight.Main
 #print axioms SigregWeight.one_test_all_views_half_atomless
 #print axioms SigregWeight.one_test_all_views_global_atomless
 #print axioms SigregWeight.instance_all_views_atomless
+#print axioms SigregWeight.noisy_beats_invariant_sphere
+#print axioms SigregWeight.instance_finite_data
+#print axioms SigregWeight.Jd_tendsto
+#print axioms SigregWeight.sharpness
+#print axioms SigregWeight.sharpness_code
+#print axioms SigregWeight.instance_sharpness
+#print axioms SigregWeight.code_curv_value
+#print axioms SigregWeight.code_numbers
+#print axioms SigregWeight.integrable_loss_iff
+#print axioms SigregWeight.integrable_test
+#print axioms SigregWeight.exists_shift
+#print axioms SigregWeight.one_test_per_view_finite_loss
+#print axioms SigregWeight.one_test_per_view_sigreg_finite_loss
+#print axioms SigregWeight.one_test_all_views_finite_loss
+#print axioms SigregWeight.one_test_all_views_half_finite_loss
+#print axioms SigregWeight.one_test_all_views_global_finite_loss
+#print axioms SigregWeight.admissible_of_integrable_inv
+#print axioms SigregWeight.one_test_per_view_finite_data_finite_loss
+#print axioms SigregWeight.one_test_all_views_finite_data_finite_loss
+#print axioms SigregWeight.heavyEnc_not_integrable
+#print axioms SigregWeight.instance_per_view_finite_loss
+#print axioms SigregWeight.instance_all_views_finite_loss
+#print axioms SigregWeight.instance_global_finite_loss
+#print axioms SigregWeight.first_lt_second_iff
+#print axioms SigregWeight.instance_per_view_finite_data_finite_loss
+#print axioms SigregWeight.instance_all_views_finite_data_finite_loss
+#print axioms SigregWeight.instance_global_sphere
+#print axioms SigregWeight.instance_code_numbers

@@ -25,7 +25,7 @@ It matters which embeddings enter one normality test.
 
 The default weight 0.02 of the package is safe in all these cases. With 2 + 6 views, 0.05 is safe as well and 0.1 is not: for 256 images per batch and 29,000 images, and if the nuisance is rich enough to generate a normal vector, an encoder that keeps nuisance has a lower expected loss than every encoder that ignores it, in every dimension (Theorem 4).
 
-**Setting.** A scene S and nuisances U_1, ..., U_V, independent of each other and of S and identically distributed, redrawn for each view and each batch. View v shows (S, U_v) and its type, global for v ≤ G and local for the other L = V − G views, G ≥ 1, V ≥ 2. The scene can be read off from every view. The encoder is any measurable map to ℝᵈ, h_v is the embedding of view v. A batch has N scenes with V views each. It is drawn either without repetition from n equally likely scenes, as in one shuffled epoch, or independently from a law of S without atoms. The loss is the expectation of
+**Setting.** A scene S and nuisances U_1, ..., U_V, independent of each other and of S and identically distributed, redrawn for each view and each batch, with values in standard Borel spaces such as ℝᵏ. View v shows (S, U_v) and its type, global for v ≤ G and local for the other L = V − G views, G ≥ 1, V ≥ 2. The scene can be read off from every view. The encoder is any measurable map to ℝᵈ, h_v is the embedding of view v. A batch has N scenes with V views each. It is drawn either without repetition from n equally likely scenes, as in one shuffled epoch, or independently from a law of S without atoms. The loss is the expectation of
 
     inv + λ·R,   inv = mean over scenes, views and coordinates of (h_v − c)²,   c = mean of the global views of the scene.
 
@@ -106,21 +106,30 @@ The statements concern expected losses and optimal encoders over all measurable 
 
 ## Lean
 
-The folder `lean/` (Lean 4, Mathlib) contains Theorems 1 and 2. Theorems 3 and 4, the value C = 2.4318 and the table are proved or computed on this page only.
+Theorems 1 to 4 are proved in Lean 4 with Mathlib (folder `lean/`), with the value of C and the numbers in Theorem 4. The remarks, the smaller weights for repeated scenes under "Scope", the table and the simulation are not in Lean; the table and the simulation come from the script.
 
-| Statement | Finite data (`Finite.lean`, `Main.lean`) | Law of S without atoms (`Atomless.lean`) |
+| Statement | Finite data | Law of S without atoms |
 |---|---|---|
-| Theorem 1, any function of the N embeddings of one view | `one_test_per_view` | `one_test_per_view_atomless` |
-| Theorem 1, normality test | `one_test_per_view_sigreg` | `one_test_per_view_sigreg_atomless` |
-| Theorem 2, general condition | `one_test_all_views_sphere` | `one_test_all_views_atomless` |
-| Theorem 2, V ≥ 2G | `one_test_all_views_half_sphere` | `one_test_all_views_half_atomless` |
-| Theorem 2, L = 0 | `one_test_all_views_global_sphere` | `one_test_all_views_global_atomless` |
+| Theorem 1, any function of the N embeddings of one view | `one_test_per_view_finite_data_finite_loss` | `one_test_per_view_finite_loss` |
+| Theorem 1, normality test | `one_test_per_view_sigreg` | `one_test_per_view_sigreg_finite_loss` |
+| Theorem 2, general condition | `one_test_all_views_finite_data_finite_loss` | `one_test_all_views_finite_loss` |
+| Theorem 2, V ≥ 2G | `one_test_all_views_half_sphere` | `one_test_all_views_half_finite_loss` |
+| Theorem 2, L = 0 | `one_test_all_views_global_sphere` | `one_test_all_views_global_finite_loss` |
+| Theorem 2, which term is the smaller one | `first_lt_second_iff` | `first_lt_second_iff` |
+| Theorem 3, nodes of the code | | `sharpness_code` |
+| Theorem 3, general nodes | | `sharpness` |
+| Theorem 4 | `noisy_beats_invariant_sphere` | |
+| Theorem 4, the three numerical cases | `code_numbers` | |
+| C = 2.4318, error below 0.00005 | `code_curv_value` | |
 
-Each theorem gives, for an encoder that is not invariant, an invariant encoder with a strictly smaller expected loss. The nodes are any finite list, with weights w_j ≥ 0 in Theorem 2.
+How the Lean statements read:
+- A finite loss is stated as integrability of the invariance term; the normality test is bounded. The finite-data theorems without `finite_loss` in the name assume finite second moments, which is the same for the maps that occur in the loss (`admissible_of_integrable_inv`).
+- The encoder is one map per view type, and a scene without atoms takes values in a standard Borel space, in Theorem 3 the nuisance as well.
+- Theorems 1, 2 and 4 hold for any finite list of nodes, Theorems 2 and 4 with weights w_j ≥ 0. Theorem 3 for general nodes needs w_j ≥ 0, 2 Σ_j w_j t_j² g_j < C and two nodes of positive weight with different t_j² > 0. The nodes of the code satisfy this.
+- Theorem 3 gives one encoder and a δ > 0 such that its loss plus δ is at most the loss of every invariant encoder. The Lean proof replaces the compactness argument above by a direct estimate and rotates in a fixed plane.
+- In Theorem 4 the maximum over a is written as "for some a in [0, 1]", and "rich enough" means that some measurable function maps the nuisance to a standard normal vector. The invariant encoders compared there have finite second moments. This excludes none of them up to null sets: with a local view, an invariant encoder is almost surely constant for each scene.
 
-Lean assumes finite second moments of the embeddings in place of a finite loss. For finitely many scenes this is the same condition. For a law of S without atoms it is stronger: the part of an embedding that depends on the scene alone can have heavy tails while the loss is finite, and this case is covered by the proof above only. There S also takes values in a standard Borel space.
-
-`Main.lean` applies the theorems to an encoder that keeps a fair coin, with 2 + 6 views: `instance_per_view` at λ = 100, `instance_all_views` and `instance_all_views_atomless` at λC = 1/7, the largest value that Theorem 2 allows. For the case L = 0 and for Theorem 1 without atoms no instance is given. `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+For every theorem in the table with assumptions there is an example that satisfies them, given directly or through a special case. For Theorems 1 and 2 without atoms (`instance_per_view_finite_loss`, `instance_all_views_finite_loss`, `instance_global_finite_loss`) the encoder has a finite loss but no first moment. `instance_sharpness` uses the nodes of the code with 256 images per batch, 2 + 6 views, d = 2 and λ = 0.1, `instance_code_numbers` the first numerical case of Theorem 4 at λ = 0.081. The other examples (`instance_*`) use a single node. `lean/axioms.txt` lists the axioms of the named theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Reproduce
 

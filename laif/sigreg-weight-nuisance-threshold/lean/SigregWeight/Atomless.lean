@@ -45,10 +45,10 @@ noncomputable def Sm (ρ : Measure 𝓢) (ν : Measure 𝓤) {d : ℕ} (h : Bool
 variable {ρ : Measure 𝓢} {ν : Measure 𝓤} [IsProbabilityMeasure ρ] [IsProbabilityMeasure ν] {G V N d : ℕ}
   {h : Bool → 𝓢 × 𝓤 → E d}
 
-theorem Sm_meas (hm : AdmissibleC ρ ν h) (b b' : Bool) :
+theorem Sm_meas (hm : ∀ b, Measurable (h b)) (b b' : Bool) :
     Measurable fun q : 𝓢 × 𝓤 × 𝓤 => h b (q.1, q.2.1) - h b' (q.1, q.2.2) :=
-  ((hm.meas b).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).sub
-    ((hm.meas b').comp (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
+  ((hm b).comp (measurable_fst.prodMk (measurable_fst.comp measurable_snd))).sub
+    ((hm b').comp (measurable_fst.prodMk (measurable_snd.comp measurable_snd)))
 
 theorem Sm_sq_int (hm : AdmissibleC ρ ν h) (b b' : Bool) :
     Integrable (fun q : 𝓢 × 𝓤 × 𝓤 => ‖h b (q.1, q.2.1) - h b' (q.1, q.2.2)‖ ^ 2) (ρ.prod (ν.prod ν)) := by
@@ -111,9 +111,9 @@ theorem mp_same (ρ : Measure 𝓢) (ν : Measure 𝓤) [IsProbabilityMeasure ρ
       ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) (ρ.prod (ν.prod ν)) :=
   (measurePreserving_eval (fun _ : Fin N => ρ) k).prod (mp_pair ν hab)
 
-theorem viewsC_meas (hm : AdmissibleC ρ ν h) (m : Fin N × Fin V) :
+theorem viewsC_meas (hm : ∀ b, Measurable (h b)) (m : Fin N × Fin V) :
     Measurable fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => viewsC G h p.1 p.2 m :=
-  (hm.meas _).comp (((measurable_pi_apply m.1).comp measurable_fst).prodMk
+  (hm _).comp (((measurable_pi_apply m.1).comp measurable_fst).prodMk
     ((measurable_pi_apply m).comp measurable_snd))
 
 theorem distC_int (hm : AdmissibleC ρ ν h) (k : Fin N) (v v' : Fin V) :
@@ -221,6 +221,41 @@ theorem IC_pos (hm : AdmissibleC ρ ν h) (hG0 : 0 < G) (hG : G ≤ V) (hV : 2 �
   rw [IC, Ival]
   exact hc
 
+/-! ## Subtracting a function of the scene
+
+Differences of two views of a scene, and with them the invariance term, do not change. -/
+
+/-- The encoder minus a function of the scene. -/
+def shift (a : 𝓢 → E d) (h : Bool → 𝓢 × 𝓤 → E d) : Bool → 𝓢 × 𝓤 → E d := fun b p => h b p - a p.1
+
+theorem shift_zero : shift 0 h = h := funext fun _ => funext fun _ => sub_zero _
+
+omit [IsProbabilityMeasure ρ] [IsProbabilityMeasure ν] in
+theorem Sm_shift (a : 𝓢 → E d) (K : E d → ℝ) (b b' : Bool) : Sm ρ ν (shift a h) K b b' = Sm ρ ν h K b b' := by
+  unfold Sm shift
+  simp only [sub_sub_sub_cancel_right]
+
+omit [IsProbabilityMeasure ρ] [IsProbabilityMeasure ν] in
+theorem invariantC_shift (a : 𝓢 → E d) : InvariantC ρ ν G V (shift a h) ↔ InvariantC ρ ν G V h := by
+  unfold InvariantC shift
+  simp only [sub_left_inj]
+
+theorem inv_shift (hG0 : 0 < G) (hG : G ≤ V) (a : 𝓢 → E d) (s : Fin N → 𝓢) (u : Fin N × Fin V → 𝓤) :
+    inv G (viewsC G (shift a h) s u) = inv G (viewsC G h s u) := by
+  have hG' : (G : ℝ) ≠ 0 := by positivity
+  have hc : ∀ k : Fin N, center G (fun v : Fin V => viewsC G (shift a h) s u (k, v))
+      = center G (fun v : Fin V => viewsC G h s u (k, v)) - a (s k) := fun k => by
+    have e : (∑ v : Fin V with v.val < G, a (s k)) = (G : ℝ) • a (s k) := by
+      rw [sum_const, ← Nat.cast_smul_eq_nsmul ℝ, card_glob hG]
+    change (G : ℝ)⁻¹ • (∑ v : Fin V with v.val < G, (viewsC G h s u (k, v) - a (s k)))
+      = (G : ℝ)⁻¹ • (∑ v : Fin V with v.val < G, viewsC G h s u (k, v)) - a (s k)
+    rw [sum_sub_distrib, e, smul_sub, smul_smul, inv_mul_cancel₀ hG', one_smul]
+  have hz : ∀ m : Fin N × Fin V, viewsC G (shift a h) s u m = viewsC G h s u m - a (s m.1) := fun _ => rfl
+  unfold inv
+  congr 1
+  refine sum_congr rfl fun m _ => ?_
+  rw [hc, hz, sub_sub_sub_cancel_right]
+
 /-! ## Encoders that are functions of the scene -/
 
 theorem fun_admissible {φ : 𝓢 → E d} (hφ : Measurable φ) (hφ2 : MemLp φ 2 ρ) :
@@ -231,23 +266,34 @@ omit [IsProbabilityMeasure ρ] [IsProbabilityMeasure ν] in
 theorem fun_invariant (φ : 𝓢 → E d) : InvariantC ρ ν G V fun _ p => φ p.1 :=
   ae_of_all _ fun _ _ _ => rfl
 
-theorem lossC_fun (hG0 : 0 < G) (hG : G ≤ V) (lam : ℝ) {pen : (Fin N × Fin V → E d) → ℝ} {φ : 𝓢 → E d}
-    (hpen : AEStronglyMeasurable (fun s : Fin N → 𝓢 => pen fun m => φ (s m.1)) (Measure.pi fun _ => ρ)) :
-    lossC ρ ν G lam pen (fun _ p => φ p.1) = lam * ∫ s : Fin N → 𝓢, pen (fun m => φ (s m.1)) ∂(Measure.pi fun _ => ρ) := by
+/-- The integrand of the loss for a function of the scene. -/
+theorem integrand_fun (hG0 : 0 < G) (hG : G ≤ V) (lam : ℝ) (pen : (Fin N × Fin V → E d) → ℝ) (φ : 𝓢 → E d)
+    (p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤)) :
+    inv G (viewsC G (fun _ p => φ p.1) p.1 p.2) + lam * pen (viewsC G (fun _ p => φ p.1) p.1 p.2)
+      = lam * pen fun m => φ (p.1 m.1) := by
   have hG' : (G : ℝ) ≠ 0 := by positivity
   have hc : ∀ y : E d, center G (fun _ : Fin V => y) = y := fun y => by
     unfold center
     rw [sum_const, ← Nat.cast_smul_eq_nsmul ℝ, card_glob hG, smul_smul, inv_mul_cancel₀ hG', one_smul]
-  have hi : ∀ s : Fin N → 𝓢, inv G (V := V) (fun m : Fin N × Fin V => φ (s m.1)) = 0 := fun s => by
+  have hi : inv G (V := V) (fun m : Fin N × Fin V => φ (p.1 m.1)) = 0 := by
     unfold inv
     simp [hc]
-  have he : ∀ p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤), inv G (viewsC G (fun _ p => φ p.1) p.1 p.2)
-      + lam * pen (viewsC G (fun _ p => φ p.1) p.1 p.2) = lam * pen fun m => φ (p.1 m.1) := fun p => by
-    change inv G (V := V) (fun m : Fin N × Fin V => φ (p.1 m.1)) + _ = _
-    rw [hi, zero_add]
-    rfl
+  change inv G (V := V) (fun m : Fin N × Fin V => φ (p.1 m.1)) + _ = _
+  rw [hi, zero_add]
+  rfl
+
+theorem integrable_fun (hG0 : 0 < G) (hG : G ≤ V) (lam : ℝ) {pen : (Fin N × Fin V → E d) → ℝ} {φ : 𝓢 → E d}
+    (hpen : Integrable (fun s : Fin N → 𝓢 => pen fun m => φ (s m.1)) (Measure.pi fun _ => ρ)) :
+    Integrable (fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => inv G (viewsC G (fun _ p => φ p.1) p.1 p.2)
+      + lam * pen (viewsC G (fun _ p => φ p.1) p.1 p.2)) ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) := by
+  simp_rw [integrand_fun hG0 hG]
+  exact (measurePreserving_fst.integrable_comp_of_integrable hpen).const_mul lam
+
+theorem lossC_fun (hG0 : 0 < G) (hG : G ≤ V) (lam : ℝ) {pen : (Fin N × Fin V → E d) → ℝ} {φ : 𝓢 → E d}
+    (hpen : AEStronglyMeasurable (fun s : Fin N → 𝓢 => pen fun m => φ (s m.1)) (Measure.pi fun _ => ρ)) :
+    lossC ρ ν G lam pen (fun _ p => φ p.1) = lam * ∫ s : Fin N → 𝓢, pen (fun m => φ (s m.1)) ∂(Measure.pi fun _ => ρ) := by
   unfold lossC
-  simp_rw [he]
+  simp_rw [integrand_fun hG0 hG]
   rw [integral_const_mul]
   congr 1
   exact mp_int measurePreserving_fst hpen
@@ -260,15 +306,17 @@ theorem memLp_of_map {A B : Type*} [MeasurableSpace A] [MeasurableSpace B] {μ :
   rw [← he] at h1
   exact (memLp_map_measure_iff aestronglyMeasurable_id hφ.aemeasurable).1 h1
 
-/-- **Theorem 1, law of the scene without atoms, general penalty.** `F` is one function of the `N` embeddings of a
-view, integrable for the law of the embeddings of each view. -/
-theorem one_test_per_view_atomless [StandardBorelSpace 𝓢] [NullSingletonClass ρ] (hN0 : 0 < N) (hG0 : 0 < G)
-    (hG : G ≤ V) (hV : 2 ≤ V) (hd : 0 < d) {lam : ℝ} (hlam : 0 < lam) (F : (Fin N → E d) → ℝ)
-    (hm : AdmissibleC ρ ν h)
+/-- Theorem 1 for an encoder that has second moments after a function of the scene is subtracted. -/
+theorem one_test_per_view_atomless_aux [StandardBorelSpace 𝓢] [NullSingletonClass ρ] (hG0 : 0 < G)
+    (hG : G ≤ V) (hV : 2 ≤ V) (hN0 : 0 < N) (hd : 0 < d) {lam : ℝ} (hlam : 0 < lam) (F : (Fin N → E d) → ℝ)
+    (hm : ∀ b, Measurable (h b)) {a : 𝓢 → E d} (hg : AdmissibleC ρ ν (shift a h))
     (hF : ∀ v : Fin V, Integrable F (Measure.pi fun _ : Fin N => (ρ.prod ν).map (h (ty G v))))
     (hni : ¬ InvariantC ρ ν G V h) :
-    ∃ h' : Bool → 𝓢 × 𝓤 → E d, AdmissibleC ρ ν h' ∧ InvariantC ρ ν G V h' ∧
-      lossC ρ ν G lam (perView (V := V) F) h' < lossC ρ ν G lam (perView (V := V) F) h := by
+    ∃ φ : 𝓢 → E d, Measurable φ ∧ (AdmissibleC ρ ν h → MemLp φ 2 ρ) ∧
+      Integrable (fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => inv G (viewsC G (fun _ p => φ p.1) p.1 p.2)
+        + lam * perView (V := V) F (viewsC G (fun _ p => φ p.1) p.1 p.2))
+        ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) ∧
+      lossC ρ ν G lam (perView (V := V) F) (fun _ p => φ p.1) < lossC ρ ν G lam (perView (V := V) F) h := by
   have hV0 : (0 : ℝ) < V := by exact_mod_cast (by omega : 0 < V)
   have hNe : Nonempty (Fin V) := ⟨⟨0, by omega⟩⟩
   have hpr : ∀ v : Fin V, IsProbabilityMeasure ((ρ.prod ν).map (h (ty G v))) := fun v =>
@@ -281,7 +329,7 @@ theorem one_test_per_view_atomless [StandardBorelSpace 𝓢] [NullSingletonClass
       ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν))
       (Measure.pi fun _ : Fin N => (ρ.prod ν).map (h (ty G v))) := fun v =>
     (measurePreserving_pi (fun _ : Fin N => ρ.prod ν) (fun _ => (ρ.prod ν).map (h (ty G v)))
-      (f := fun _ => h (ty G v)) fun _ => ⟨hm.meas _, rfl⟩).comp (mp_row ρ ν fun _ => v)
+      (f := fun _ => h (ty G v)) fun _ => ⟨hm _, rfl⟩).comp (mp_row ρ ν fun _ => v)
   have p1 : ∀ v, Integrable (fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => F fun k => viewsC G h p.1 p.2 (k, v))
       ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) := fun v => (mv v).integrable_comp_of_integrable (hF v)
   have p2 : ∀ v, ∫ p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤), F (fun k => viewsC G h p.1 p.2 (k, v))
@@ -307,20 +355,43 @@ theorem one_test_per_view_atomless [StandardBorelSpace 𝓢] [NullSingletonClass
   have d1 : ∫ s : Fin N → 𝓢, perView F (fun m : Fin N × Fin V => φ (s m.1)) ∂(Measure.pi fun _ => ρ) = R w := by
     rw [ce]
     exact mp_int mφ (hF w).aestronglyMeasurable
-  refine ⟨fun _ p => φ p.1, fun_admissible hφ (memLp_of_map hφ (hm.meas _) hφe (hm.sq _)), fun_invariant φ, ?_⟩
-  rw [lossC_fun hG0 hG lam (by rw [ce]; exact (mφ.integrable_comp_of_integrable (hF w)).aestronglyMeasurable), d1]
+  have i0 : Integrable (fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => inv G (viewsC G h p.1 p.2))
+      ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) ∧
+      ∫ p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤), inv G (viewsC G h p.1 p.2)
+        ∂((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) = (N * IC ρ ν G V (shift a h)) / (N * V * d) := by
+    have := int_invC (N := N) hg hG0 hG
+    simp only [inv_shift hG0 hG] at this
+    exact this
+  have d0 : Integrable (fun s : Fin N → 𝓢 => perView F fun m : Fin N × Fin V => φ (s m.1)) (Measure.pi fun _ => ρ) := by
+    rw [ce]
+    exact mφ.integrable_comp_of_integrable (hF w)
+  refine ⟨φ, hφ, fun h2 => memLp_of_map hφ (hm _) hφe (h2.sq _), integrable_fun hG0 hG lam d0, ?_⟩
+  rw [lossC_fun hG0 hG lam d0.aestronglyMeasurable, d1]
   unfold lossC
-  rw [integral_add (int_invC hm hG0 hG).1 (q1.const_mul lam), (int_invC hm hG0 hG).2, integral_const_mul, q2]
+  rw [integral_add i0.1 (q1.const_mul lam), i0.2, integral_const_mul, q2]
   have m1 : R w ≤ (∑ v, R v) / V := by
     rw [le_div_iff₀ hV0]
     calc R w * V = ∑ _v : Fin V, R w := by simp [mul_comm]
       _ ≤ _ := sum_le_sum fun v _ => hw v (mem_univ v)
-  obtain ⟨v, v', hv, hp⟩ := existsC_of_not_invariant hm hni
-  have m2 : 0 < (N * IC ρ ν G V h) / (N * V * d) := by
-    have := IC_pos hm hG0 hG hV (SC_pos hv hp)
+  obtain ⟨v, v', hv, hp⟩ := existsC_of_not_invariant hg (mt (invariantC_shift a).1 hni)
+  have m2 : 0 < (N * IC ρ ν G V (shift a h)) / (N * V * d) := by
+    have := IC_pos hg hG0 hG hV (SC_pos hv hp)
     positivity
   have := mul_le_mul_of_nonneg_left m1 hlam.le
   linarith
+
+/-- **Theorem 1, law of the scene without atoms, general penalty.** `F` is one function of the `N` embeddings of a
+view, integrable for the law of the embeddings of each view. -/
+theorem one_test_per_view_atomless [StandardBorelSpace 𝓢] [NullSingletonClass ρ] (hN0 : 0 < N) (hG0 : 0 < G)
+    (hG : G ≤ V) (hV : 2 ≤ V) (hd : 0 < d) {lam : ℝ} (hlam : 0 < lam) (F : (Fin N → E d) → ℝ)
+    (hm : AdmissibleC ρ ν h)
+    (hF : ∀ v : Fin V, Integrable F (Measure.pi fun _ : Fin N => (ρ.prod ν).map (h (ty G v))))
+    (hni : ¬ InvariantC ρ ν G V h) :
+    ∃ h' : Bool → 𝓢 × 𝓤 → E d, AdmissibleC ρ ν h' ∧ InvariantC ρ ν G V h' ∧
+      lossC ρ ν G lam (perView (V := V) F) h' < lossC ρ ν G lam (perView (V := V) F) h := by
+  obtain ⟨φ, hφ, h2, -, hl⟩ := one_test_per_view_atomless_aux (a := 0) hG0 hG hV hN0 hd hlam F hm.meas
+    (by rw [shift_zero]; exact hm) hF hni
+  exact ⟨fun _ p => φ p.1, fun_admissible hφ (h2 hm), fun_invariant φ, hl⟩
 
 /-- **Theorem 1, law of the scene without atoms**, one normality test per view, every `lam > 0`. -/
 theorem one_test_per_view_sigreg_atomless [StandardBorelSpace 𝓢] [NullSingletonClass ρ] {ι : Type*} [Fintype ι]
@@ -344,18 +415,18 @@ theorem one_test_per_view_sigreg_atomless [StandardBorelSpace 𝓢] [NullSinglet
 /-- A view of uniform type and its input. -/
 def mixEnc (G V : ℕ) (h : Bool → 𝓢 × 𝓤 → E d) (p : Fin V × 𝓢 × 𝓤) : E d := h (ty G p.1) p.2
 
-theorem mixEnc_meas (hm : AdmissibleC ρ ν h) : Measurable (mixEnc G V h) :=
-  measurable_from_prod_countable_right fun a => hm.meas (ty G a)
+theorem mixEnc_meas (hm : ∀ b, Measurable (h b)) : Measurable (mixEnc G V h) :=
+  measurable_from_prod_countable_right fun a => hm (ty G a)
 
 theorem mixEnc_sq (hm : AdmissibleC ρ ν h) (hV : 0 < V) : MemLp (mixEnc G V h) 2 (mix V (ρ.prod ν)) := by
   have := mix_prob (ν := ρ.prod ν) hV
-  rw [memLp_two_iff_integrable_sq_norm (mixEnc_meas hm).aestronglyMeasurable]
+  rw [memLp_two_iff_integrable_sq_norm (mixEnc_meas hm.meas).aestronglyMeasurable]
   unfold mix
-  rw [integrable_prod_iff ((mixEnc_meas hm).norm.pow_const 2).aestronglyMeasurable]
+  rw [integrable_prod_iff ((mixEnc_meas hm.meas).norm.pow_const 2).aestronglyMeasurable]
   exact ⟨ae_of_all _ fun a => (memLp_two_iff_integrable_sq_norm (hm.sq (ty G a)).aestronglyMeasurable).1 (hm.sq (ty G a)), .of_finite⟩
 
 /-- The mean penalty of a function `φ` of the scene with the law of the embedding of a uniform view. -/
-theorem frozen_quadC (hV : 0 < V) (hm : AdmissibleC ρ ν h) {φ : 𝓢 → E d} (hφ : Measurable φ)
+theorem frozen_quadC (hV : 0 < V) (hm : ∀ b, Measurable (h b)) {φ : 𝓢 → E d} (hφ : Measurable φ)
     (hφe : ρ.map φ = (mix V (ρ.prod ν)).map (mixEnc G V h)) {K ℓ : E d → ℝ} (hK : Continuous K) (hℓ : Continuous ℓ)
     {B B' : ℝ} (hB : ∀ y, |K y| ≤ B) (hB' : ∀ y, |ℓ y| ≤ B') (m c : ℝ) :
     ∫ s : Fin N → 𝓢, quad K ℓ m c (fun a : Fin N × Fin V => φ (s a.1)) ∂(Measure.pi fun _ => ρ)
@@ -377,7 +448,7 @@ theorem frozen_quadC (hV : 0 < V) (hm : AdmissibleC ρ ν h) {φ : 𝓢 → E d}
       (((mix V (ρ.prod ν)).map (mixEnc G V h)).prod ((mix V (ρ.prod ν)).map (mixEnc G V h))) :=
     (hK.comp (continuous_fst.sub continuous_snd)).aestronglyMeasurable
   have hpsi : Psi ρ K φ φ = (∑ v : Fin V, (∑ v' : Fin V, Psi (ρ.prod ν) K (h (ty G v)) (h (ty G v'))) / V) / V := by
-    rw [← mix_pair hV hK hB (fun v => hm.meas (ty G v)) fun v => hm.meas (ty G v)]
+    rw [← mix_pair hV hK hB (fun v => hm (ty G v)) fun v => hm (ty G v)]
     exact (mp_int (pφ.prod pφ) hKs).trans (mp_int (pF.prod pF) hKs).symm
   let P : Fin V → Fin N → Fin V → Fin N → ℝ := fun v k v' k' =>
     if k = k' then Sm ρ ν h K (ty G v) (ty G v') else Psi (ρ.prod ν) K (h (ty G v)) (h (ty G v'))
@@ -408,8 +479,8 @@ theorem frozen_quadC (hV : 0 < V) (hm : AdmissibleC ρ ν h) {φ : 𝓢 → E d}
       · simp only [P, if_neg hk]
         have hs := mp_int ((mp_pair (ρ.prod ν) hk).comp (mp_row ρ ν fun k => if k = a.1 then a.2 else b.2))
           (φ := fun q : (𝓢 × 𝓤) × (𝓢 × 𝓤) => K (h (ty G a.2) q.1 - h (ty G b.2) q.2))
-          (hK.measurable.comp (((hm.meas _).comp measurable_fst).sub
-            ((hm.meas _).comp measurable_snd))).aestronglyMeasurable
+          (hK.measurable.comp (((hm _).comp measurable_fst).sub
+            ((hm _).comp measurable_snd))).aestronglyMeasurable
         refine Eq.trans ?_ hs
         refine integral_congr_ae (ae_of_all _ fun p => ?_)
         have hk' : ¬ b.1 = a.1 := fun e => hk e.symm
@@ -424,7 +495,7 @@ theorem frozen_quadC (hV : 0 < V) (hm : AdmissibleC ρ ν h) {φ : 𝓢 → E d}
       ∂((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) = ∫ q, ℓ (h (ty G a.2) q) ∂(ρ.prod ν) := fun a =>
     mp_int ((measurePreserving_eval (fun _ : Fin N => ρ) a.1).prod
       (measurePreserving_eval (fun _ : Fin N × Fin V => ν) a)) (φ := fun q : 𝓢 × 𝓤 => ℓ (h (ty G a.2) q))
-      (hℓ.measurable.comp (hm.meas _)).aestronglyMeasurable
+      (hℓ.measurable.comp (hm _)).aestronglyMeasurable
   have l3 : ∑ _a : Fin N × Fin V, (∑ v : Fin V, ∫ q, ℓ (h (ty G v) q) ∂(ρ.prod ν)) / V
       = ∑ a : Fin N × Fin V, ∫ q, ℓ (h (ty G a.2) q) ∂(ρ.prod ν) := by
     rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
@@ -440,14 +511,17 @@ theorem frozen_quadC (hV : 0 < V) (hm : AdmissibleC ρ ν h) {φ : 𝓢 → E d}
   rw [g, g3, add_div]
   ring
 
-/-- **Theorem 2, law of the scene without atoms, both conditions separately.** -/
-theorem one_test_all_views_atomless_aux [StandardBorelSpace 𝓢] [NullSingletonClass ρ] {ι : Type*} [Fintype ι]
+/-- Theorem 2 for an encoder that has second moments after a function of the scene is subtracted. -/
+theorem one_test_all_views_atomless_shift [StandardBorelSpace 𝓢] [NullSingletonClass ρ] {ι : Type*} [Fintype ι]
     (hN0 : 0 < N) (hG0 : 0 < G) (hG : G ≤ V) (hV : 2 ≤ V) (hd : 0 < d) {ϑ : Measure (E d)} (hϑ : IsDirectionLaw ϑ)
     (t : ι → ℝ) {w : ι → ℝ} (hw : ∀ j, 0 ≤ w j) {lam : ℝ} (hlam : 0 ≤ lam)
     (h1 : lam * curv t w * (G * (V - 1)) ≤ G - 2 + V / G) (h2 : G = V ∨ lam * curv t w * (V - 1) ≤ 1)
-    (hm : AdmissibleC ρ ν h) (hni : ¬ InvariantC ρ ν G V h) :
-    ∃ h' : Bool → 𝓢 × 𝓤 → E d, AdmissibleC ρ ν h' ∧ InvariantC ρ ν G V h' ∧
-      lossC ρ ν G lam (test (M := Fin N × Fin V) ϑ t w) h'
+    (hm : ∀ b, Measurable (h b)) {a : 𝓢 → E d} (hg : AdmissibleC ρ ν (shift a h)) (hni : ¬ InvariantC ρ ν G V h) :
+    ∃ φ : 𝓢 → E d, Measurable φ ∧ (AdmissibleC ρ ν h → MemLp φ 2 ρ) ∧
+      Integrable (fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => inv G (viewsC G (fun _ p => φ p.1) p.1 p.2)
+        + lam * test (M := Fin N × Fin V) ϑ t w (viewsC G (fun _ p => φ p.1) p.1 p.2))
+        ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) ∧
+      lossC ρ ν G lam (test (M := Fin N × Fin V) ϑ t w) (fun _ p => φ p.1)
         < lossC ρ ν G lam (test (M := Fin N × Fin V) ϑ t w) h := by
   have := hϑ.prob
   have hVp : 0 < V := by omega
@@ -466,34 +540,35 @@ theorem one_test_all_views_atomless_aux [StandardBorelSpace 𝓢] [NullSingleton
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN0
   have hV' : (0 : ℝ) < V := by exact_mod_cast hVp
   have hd' : (0 : ℝ) < d := by exact_mod_cast hd
-  obtain ⟨v, v', hv, hp⟩ := existsC_of_not_invariant hm hni
+  obtain ⟨v, v', hv, hp⟩ := existsC_of_not_invariant hg (mt (invariantC_shift a).1 hni)
   have hS := SC_pos hv hp
   let J : ℝ := ∑ v : Fin V, ∑ v' : Fin V,
     if v = v' then 0 else kc ϑ t w 0 - Sm ρ ν h (kc ϑ t w) (ty G v) (ty G v')
-  have hle : ∀ a a' : Fin V, (if a = a' then 0 else kc ϑ t w 0 - Sm ρ ν h (kc ϑ t w) (ty G a) (ty G a'))
-      ≤ curv t w / (2 * d) * if a = a' then 0 else Sm ρ ν h (fun y => ‖y‖ ^ 2) (ty G a) (ty G a') := fun a a' => by
+  have hle : ∀ x x' : Fin V, (if x = x' then 0 else kc ϑ t w 0 - Sm ρ ν h (kc ϑ t w) (ty G x) (ty G x'))
+      ≤ curv t w / (2 * d) * if x = x' then 0 else Sm ρ ν (shift a h) (fun y => ‖y‖ ^ 2) (ty G x) (ty G x') := fun x x' => by
     split_ifs
     · simp
-    · exact gap_le_gen hKc hKb (kc_le hϑ hd t hw) (Sm_meas hm _ _) (Sm_sq_int hm _ _)
-  have hJ : J ≤ curv t w / (2 * d) * SC ρ ν G V h := by
+    · rw [← Sm_shift (h := h) a (kc ϑ t w)]
+      exact gap_le_gen hKc hKb (kc_le hϑ hd t hw) (Sm_meas hg.meas _ _) (Sm_sq_int hg _ _)
+  have hJ : J ≤ curv t w / (2 * d) * SC ρ ν G V (shift a h) := by
     simp only [J, SC, mul_sum]
-    exact sum_le_sum fun a _ => sum_le_sum fun a' _ => hle a a'
-  have hJ' : 0 < curv t w → J < curv t w / (2 * d) * SC ρ ν G V h := fun hCp => by
+    exact sum_le_sum fun x _ => sum_le_sum fun x' _ => hle x x'
+  have hJ' : 0 < curv t w → J < curv t w / (2 * d) * SC ρ ν G V (shift a h) := fun hCp => by
     simp only [J, SC, mul_sum]
-    refine sum_lt_sum (fun a _ => sum_le_sum fun a' _ => hle a a') ⟨v, mem_univ _, ?_⟩
+    refine sum_lt_sum (fun x _ => sum_le_sum fun x' _ => hle x x') ⟨v, mem_univ _, ?_⟩
     refine sum_lt_sum (fun a' _ => hle v a') ⟨v', mem_univ _, ?_⟩
-    rw [if_neg hv, if_neg hv]
-    exact gap_lt_gen hKc hKb (kc_le hϑ hd t hw) (kc_lt hϑ hd hw hCp) (Sm_meas hm _ _) (Sm_sq_int hm _ _) hp
+    rw [if_neg hv, if_neg hv, ← Sm_shift (h := h) a (kc ϑ t w)]
+    exact gap_lt_gen hKc hKb (kc_le hϑ hd t hw) (kc_lt hϑ hd hw hCp) (Sm_meas hg.meas _ _) (Sm_sq_int hg _ _) hp
   have hx : 0 ≤ lam * curv t w := mul_nonneg hlam hC
-  have hI := IC_ge hm hG0 hG hx h1 h2
+  have hI := IC_ge hg hG0 hG hx h1 h2
   have key : ∀ S : ℝ, lam * (curv t w / (2 * d) * S) = lam * curv t w / 2 * S / d := fun S => by
     field_simp <;> ring
-  have q1 : lam * J < IC ρ ν G V h / d := by
+  have q1 : lam * J < IC ρ ν G V (shift a h) / d := by
     rcases hx.eq_or_lt with h0 | h0
     · refine (mul_le_mul_of_nonneg_left hJ hlam).trans_lt ?_
       rw [key, ← h0]
       simp only [zero_div, zero_mul]
-      exact div_pos (IC_pos hm hG0 hG hV hS) hd'
+      exact div_pos (IC_pos hg hG0 hG hV hS) hd'
     · have hl : 0 < lam := hlam.lt_of_ne fun e => by simp [← e] at h0
       have hCp : 0 < curv t w := hC.lt_of_ne fun e => by simp [← e] at h0
       refine (mul_lt_mul_of_pos_left (hJ' hCp) hl).trans_le ?_
@@ -506,18 +581,39 @@ theorem one_test_all_views_atomless_aux [StandardBorelSpace 𝓢] [NullSingleton
     fun a => hφ.comp (measurable_pi_apply a.1)).1
   have i2 := (int_quad (P := (Measure.pi fun _ : Fin N => ρ).prod (Measure.pi fun _ : Fin N × Fin V => ν)) hKc hLc hKb
     hLb (N * V) (N * V * ∑ j, w j * gauss (t j) ^ 2) (z := fun p => viewsC G h p.1 p.2) fun a => viewsC_meas hm a).1
-  refine ⟨fun _ p => φ p.1, fun_admissible hφ (memLp_of_map hφ mF hφe (mixEnc_sq hm hVp)), fun_invariant φ, ?_⟩
-  rw [te, lossC_fun hG0 hG lam i1.aestronglyMeasurable, frozen_quadC hVp hm hφ hφe hKc hLc hKb hLb]
+  have i0 : Integrable (fun p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤) => inv G (viewsC G h p.1 p.2))
+      ((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) ∧
+      ∫ p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤), inv G (viewsC G h p.1 p.2)
+        ∂((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν)) = (N * IC ρ ν G V (shift a h)) / (N * V * d) := by
+    have := int_invC (N := N) hg hG0 hG
+    simp only [inv_shift hG0 hG] at this
+    exact this
+  rw [te]
+  refine ⟨φ, hφ, fun h2 => memLp_of_map hφ mF hφe (mixEnc_sq h2 hVp), integrable_fun hG0 hG lam i1, ?_⟩
+  rw [lossC_fun hG0 hG lam i1.aestronglyMeasurable, frozen_quadC hVp hm hφ hφe hKc hLc hKb hLb]
   unfold lossC
-  rw [integral_add (int_invC hm hG0 hG).1 (i2.const_mul lam), (int_invC hm hG0 hG).2, integral_const_mul]
+  rw [integral_add i0.1 (i2.const_mul lam), i0.2, integral_const_mul]
   have alg : ∀ A Q Jt : ℝ, N * A / (N * V * d) + lam * Q - lam * (Q + N * Jt / (N * V)) = (A / d - lam * Jt) / V := by
     intro A Q Jt
     field_simp <;> ring
-  have pos : 0 < (IC ρ ν G V h / d - lam * J) / V := div_pos (sub_pos.2 q1) hV'
+  have pos : 0 < (IC ρ ν G V (shift a h) / d - lam * J) / V := div_pos (sub_pos.2 q1) hV'
   rw [← alg _ (∫ p : (Fin N → 𝓢) × (Fin N × Fin V → 𝓤), quad (kc ϑ t w) (kc ϑ t fun j => w j * gauss (t j))
       (N * V) (N * V * ∑ j, w j * gauss (t j) ^ 2) (viewsC G h p.1 p.2)
         ∂((Measure.pi fun _ => ρ).prod (Measure.pi fun _ => ν))) J] at pos
   exact sub_pos.1 pos
+
+/-- **Theorem 2, law of the scene without atoms, both conditions separately.** -/
+theorem one_test_all_views_atomless_aux [StandardBorelSpace 𝓢] [NullSingletonClass ρ] {ι : Type*} [Fintype ι]
+    (hN0 : 0 < N) (hG0 : 0 < G) (hG : G ≤ V) (hV : 2 ≤ V) (hd : 0 < d) {ϑ : Measure (E d)} (hϑ : IsDirectionLaw ϑ)
+    (t : ι → ℝ) {w : ι → ℝ} (hw : ∀ j, 0 ≤ w j) {lam : ℝ} (hlam : 0 ≤ lam)
+    (h1 : lam * curv t w * (G * (V - 1)) ≤ G - 2 + V / G) (h2 : G = V ∨ lam * curv t w * (V - 1) ≤ 1)
+    (hm : AdmissibleC ρ ν h) (hni : ¬ InvariantC ρ ν G V h) :
+    ∃ h' : Bool → 𝓢 × 𝓤 → E d, AdmissibleC ρ ν h' ∧ InvariantC ρ ν G V h' ∧
+      lossC ρ ν G lam (test (M := Fin N × Fin V) ϑ t w) h'
+        < lossC ρ ν G lam (test (M := Fin N × Fin V) ϑ t w) h := by
+  obtain ⟨φ, hφ, hs, -, hl⟩ := one_test_all_views_atomless_shift (a := 0) hN0 hG0 hG hV hd hϑ t hw hlam h1 h2 hm.meas
+    (by rw [shift_zero]; exact hm) hni
+  exact ⟨fun _ p => φ p.1, fun_admissible hφ (hs hm), fun_invariant φ, hl⟩
 
 /-- **Theorem 2, law of the scene without atoms**, uniform directions, general condition. -/
 theorem one_test_all_views_atomless [StandardBorelSpace 𝓢] [NullSingletonClass ρ] {ι : Type*} [Fintype ι]
