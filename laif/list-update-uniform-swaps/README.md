@@ -14,6 +14,8 @@ R = 2 + 2cos(2π/7) < 3.24698.
 
 Neither bound has an additive constant. The optimum starts from the same list as the algorithm. Both bounds also hold if a request at position l costs l: with T requests both costs grow by T, and cost + T ≤ R·(OPT + T). The proof of Theorem 1 fits on a page. Theorem 2 rests on 98 inequalities between whole numbers. Both theorems are proved in Lean.
 
+**Theorem 3 (limit of the method).** Consider rules in which a requested item stays, goes to the front, or goes forward to a place that was the front at one of its own earlier requests. Both rules on this page are of this kind. If such a rule has a proof with weights that depend only on the earlier actions of the requested item and with a potential that is a sum over pairs, the ratio obtained is at least 3 + 1/91. The exact hypotheses and the proof are in [`LIMITS.md`](LIMITS.md).
+
 | | ratio |
 |---|---|
 | Previous best bound [1] | 3.3904 |
@@ -148,7 +150,7 @@ The folder `lean/` proves Theorems 1 and 2 in Lean 4 with Mathlib, for every fin
 
 ## Scope
 
-Theorems 1 and 2 are proved above and in Lean. The lower bound 3 is cited from [2] and is not part of the Lean files. The gap between 3 and 3.2297 is open.
+Theorems 1 and 2 are proved above and in Lean. Theorem 3 has a written proof in `LIMITS.md`, which is not formalized; it limits the method and not the best possible ratio. The lower bound 3 is cited from [2] and is not part of the Lean files. The gap between 3 and 3.2297 is open.
 
 ## References
 
