@@ -27,7 +27,7 @@ Then EC ≤ T/2 for every stationary law.
 
 **Corollary A.2.** If all conductances between different states are positive and max c/min c ≤ 1 + 2/(n(n-1)), then EC ≤ T/2 for every stationary law.
 
-**Theorem B.** Let the states be 0, 1, ..., N with N ≥ 2, c(0,i) = ζ > 0 and c(i,j) = η for different i, j ≥ 1, where 0 ≤ η ≤ ζ. Then EC ≤ T/2 for every stationary law. The case η = 0 is the star with equal legs, the case η = ζ the complete graph, for which the stronger bound ½(1 - Σ π_x²)·T is proved in [1].
+**Theorem B.** Let the states be 0, 1, ..., N with N ≥ 2, c(0,i) = ζ > 0 and c(i,j) = η for different i, j ≥ 1, where 0 ≤ η ≤ ζ. Then EC ≤ T/2 for every stationary law. The case η = 0 is the star with equal legs, the case η = ζ the complete graph, for which the stronger bound ½(1 - Σ π_x²)·T is proved in [1]. (Theorem G in [`TREES.md`](TREES.md) gives the bound T/2 for all ζ > 0 and η ≥ 0, by a different method.)
 
 **Theorem C.** Let n = 4 and suppose that some state u satisfies Σ_x c(u,x)R(u,x) ≥ 2. Then EC ≤ T/2 for every stationary law.
 
@@ -38,7 +38,7 @@ Theorem C is the first part of the proof of Theorem E. The networks in it includ
 - (a) Γ ≤ 2/(N-1), and
 - (b) 1/r_z ≤ 1/r_i + 1/r_j for all distinct leaves i, j, z with r_i + r_j < T.
 
-Then EC ≤ T/2 for every stationary law. For N ≥ 5 condition (b) follows from (a). Stars with 3 leaves have 4 states and are covered by Theorem E.
+Then EC ≤ T/2 for every stationary law. (Theorem G in [`TREES.md`](TREES.md) gives this for all stars, without (a) and (b), by a different method.) For N ≥ 5 condition (b) follows from (a). Stars with 3 leaves have 4 states and are covered by Theorem E.
 
 The class of Corollary A.2 contains the complete graphs of all sizes with uniform stationary law, for which EC = ½(1 - 1/n)·T. So the constant ½ cannot be lowered in this class.
 
