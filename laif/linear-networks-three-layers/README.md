@@ -46,6 +46,10 @@ For every nonconstant solution that converges to a point q of the domain, the li
 
 The complete proofs are in [PROOF.md](PROOF.md).
 
+## Related results
+
+Critical points without a negative Hessian eigenvalue are also studied in [6], for general functions and by a blow-up of the loss at the point. The starts attracted to such points are shown there to form a null set, if the leading homogeneous term satisfies a condition on the unit sphere. Part of this condition is verified there for linear networks, at saddles where the order of the loss equals the number of zero layers.
+
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use the classical theorems listed in Section 2 of PROOF.md, among them the theorem of [5] on limit directions and on the remaining length.
@@ -65,3 +69,4 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 3. S. Zhang, G. Peyré. Global exponential convergence of two-layer linear network training. [arXiv:2610.09356](https://arxiv.org/abs/2610.09356).
 4. K. Chen, D. Lin, Z. Zhang. On non-local convergence analysis of deep linear networks. ICML 2022, PMLR 162.
 5. K. Kurdyka, T. Mostowski, A. Parusiński. Proof of the gradient conjecture of R. Thom. Annals of Mathematics 152 (2000). [arXiv:math/9906212](https://arxiv.org/abs/math/9906212).
+6. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).

@@ -50,6 +50,8 @@ Near zero weights the loss is, up to a constant and higher terms, the homogeneou
 
 Theorem 1 concerns the squared loss itself and starting weights of any size.
 
+Critical points without a negative Hessian eigenvalue are also studied in [7], for general functions and by a blow-up of the loss at the point. The starts attracted to such points are shown there to form a null set, if the leading homogeneous term satisfies a condition on the unit sphere. Part of this condition is verified there for linear networks, at saddles where the order of the loss equals the number of zero layers.
+
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use classical theorems on analytic gradient flows and two results proved in [3] and [4].
@@ -69,3 +71,4 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 4. [Four-layer linear networks: gradient flow from almost every start reaches a global minimum, outside one range of widths](../linear-networks-four-layers/README.md), 27 Dec 2026.
 5. Y. Shmalo. Avoiding degenerate saddles of the homogeneous cost of deep linear networks (2026). [doi:10.5281/zenodo.24272919](https://doi.org/10.5281/zenodo.24272919).
 6. S. Agrawal. Saddle-to-saddle training of deep linear networks can stop twice at the same rank (2026). [doi:10.5281/zenodo.25602336](https://doi.org/10.5281/zenodo.25602336).
+7. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).

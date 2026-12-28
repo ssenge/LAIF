@@ -36,6 +36,10 @@ With three or more layers, L has critical points that are no minimizers although
 
 The complete proof is in [PROOF.md](PROOF.md).
 
+## Related results
+
+Critical points without a negative Hessian eigenvalue are also studied in [7], for general functions and by a blow-up of the loss at the point. The starts attracted to such points are shown there to form a null set, if the leading homogeneous term satisfies a condition on the unit sphere. Part of this condition is verified there for linear networks, at saddles where the order of the loss equals the number of zero layers.
+
 ## Scope
 
 - The proof is a written proof, without a Lean formalization. It uses classical theorems on analytic gradient flows and results proved in [3], [4] and [6].
@@ -55,3 +59,4 @@ The proof and the script were developed with the help of Claude (Anthropic).
 4. [Four-layer linear networks](../linear-networks-four-layers/README.md), 27 Dec 2026.
 5. K. Kurdyka, T. Mostowski, A. Parusiński. Proof of the gradient conjecture of R. Thom. Annals of Mathematics 152 (2000), 763–792. [arXiv:math/9906212](https://arxiv.org/abs/math/9906212).
 6. [Three-layer linear networks](../linear-networks-three-layers/README.md), 27 Dec 2026.
+7. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).

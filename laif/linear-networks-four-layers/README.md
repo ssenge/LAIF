@@ -46,6 +46,10 @@ The widths are called exceptional if
 
 The complete proofs are in [PROOF.md](PROOF.md).
 
+## Related results
+
+Critical points without a negative Hessian eigenvalue are also studied in [5], for general functions and by a blow-up of the loss at the point. The starts attracted to such points are shown there to form a null set, if the leading homogeneous term satisfies a condition on the unit sphere. Part of this condition is verified there for linear networks, at saddles where the order of the loss equals the number of zero layers.
+
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use the classical theorems listed in Section 2 of PROOF.md and a criterion proved in [3].
@@ -64,3 +68,4 @@ The proofs and the scripts were developed with the help of Claude (Anthropic).
 2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
 3. [Three-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-three-layers/README.md), 27 Dec 2026.
 4. M. Luo, W. Xu, X. Gao, M. Fazel, S. S. Du. Global convergence of four-layer matrix factorization under random initialization. [arXiv:2511.09925](https://arxiv.org/abs/2511.09925).
+5. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).

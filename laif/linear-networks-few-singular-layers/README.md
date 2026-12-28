@@ -47,6 +47,10 @@ If the r-th singular value of M is strictly larger than the next one, the starts
 
 The complete proofs are in [PROOF.md](PROOF.md).
 
+## Related results
+
+Critical points without a negative Hessian eigenvalue are also studied in [8], for general functions and by a blow-up of the loss at the point. The starts attracted to such points are shown there to form a null set, if the leading homogeneous term satisfies a condition on the unit sphere. Part of this condition is verified there for linear networks, at saddles where the order of the loss equals the number of zero layers.
+
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use classical theorems on analytic gradient flows and results proved in [3], [6] and [7].
@@ -67,3 +71,4 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 5. K. Kurdyka, T. Mostowski, A. Parusiński. Proof of the gradient conjecture of R. Thom. Annals of Mathematics 152 (2000), 763–792. [arXiv:math/9906212](https://arxiv.org/abs/math/9906212).
 6. [Four-layer linear networks](../linear-networks-four-layers/README.md), 27 Dec 2026.
 7. [Three-layer linear networks](../linear-networks-three-layers/README.md), 27 Dec 2026.
+8. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).
