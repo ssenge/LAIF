@@ -28,11 +28,11 @@ With three or more layers, L has critical points that are no minimizers although
 
 ## Idea of the proof
 
-1. An exact change of coordinates turns the loss near such a point into a sum of squares minus the trace of a cyclic product of five 2 × 2 matrices.
-2. The direction from which a solution approaches its limit is restricted by the cubic term and by the symmetries of the cyclic product. Two patterns remain: at the limit only the second and fourth of the five matrices are nonzero, or the second, third and fourth.
-3. The flow changes volume at the rate −ΔL. Near the limit the Hessian has a negative eigenvalue comparable to its size, so solutions separate and cannot stay near one place for long. Together with the finite length of the path on the sphere of directions [5] this bounds the integral of the trace of the slowly varying part of the Hessian by a multiple of log t.
-4. For the first pattern this contradicts the rate at which the loss decreases.
-5. For the second pattern volume shrinks at most by the factor t^(−3/4), while the solutions enter a set of volume of order t^(−2). So the starts have measure zero.
+1. Near such a limit q, an exact change of coordinates writes L − L(q) as a sum of squares minus the trace of a cyclic product of five 2 × 2 matrices.
+2. The direction from which a solution approaches its limit is restricted by the cubic term and by the symmetries of the cyclic product. Outside a null set of starts, two patterns remain: at the limit only the second and fourth of the five matrices are nonzero, or the second, third and fourth.
+3. Full volume has logarithmic rate −ΔL. Along each remaining tail, the Hessian K on the 40 slow spectral directions has least eigenvalue at most −c‖K‖ < 0. Growth in a cone bounds how long both the weights and K can stay within the bounds of Lemma 6.1, outside a null set of starts. With the tail estimates and finite length on the sphere of directions [5], Lemma 6.2 gives ∫₀ᵀ max(tr K, 0) dt = O(log T) and a second integral bound used below. Time starts on the tail.
+4. For the first pattern the two integral bounds imply that the integral of the excess loss divided by squared distance to the limit is o(log T). The rate estimates give a lower bound of c log T.
+5. For the second pattern, shift time to a suitable tail and group solutions with common bounds. Fix the five fast coordinates there and project onto the fixed 40-dimensional slow space at the chart centre. At large integer times T the projected Jacobian is at least cT^(−3/4), while the projected image has volume at most CT^(−2). Thus each slice is null, and so is the set of starts.
 
 The complete proof is in [PROOF.md](PROOF.md).
 

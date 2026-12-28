@@ -777,6 +777,6 @@ In particular, at depth five with a strict cutoff gap and $r_1=r_5=r$, any remai
 
 [1] *Gradient flow of a three-layer linear network: almost every start converges to a global minimizer.* [PROOF.md](../linear-networks-three-layers/PROOF.md), 27 Dec 2026.
 
-[2] *Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer.* [PROOF.md](../linear-networks-four-layers/PROOF.md), 27 Dec 2026.
+[2] *Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer outside the regime (E).* [PROOF.md](../linear-networks-four-layers/PROOF.md), 27 Dec 2026.
 
 [3] *Gradient flow of square linear networks.* [PROOF.md](../linear-networks-any-depth/PROOF.md), 27 Dec 2026.

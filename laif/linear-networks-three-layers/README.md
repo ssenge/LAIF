@@ -17,9 +17,9 @@ Let X ∈ R^(d₀×m), Y ∈ R^(d×m), let h₁, h₂ ≥ 1 be the hidden widths
 
 L(W₃, W₂, W₁) = ½ |W₃W₂W₁X − Y|²
 
-with the Frobenius norm. The flow is W′ = −∇L(W). A global minimizer is a minimizer of L over all weights. If a hidden width is small, this is a best approximation among the matrices whose rank the network can reach. A set of starts is null if it has Lebesgue measure zero.
+with the Frobenius norm. The flow is W′ = −∇L(W). A global minimizer is a minimizer of L over all weights. The products W₃W₂W₁X that attain it are the best approximations of Y among the matrices of rank at most min(h₁, h₂) whose rows lie in the row space of X. A set of starts is null if it has Lebesgue measure zero.
 
-With three or more layers, L has critical points that are no minimizers although the Hessian has no negative eigenvalue there. The known results on the avoidance of saddle points do not apply to them.
+With at least three layers, a critical point can have a positive semidefinite Hessian without minimizing the loss. For scalar input and target 1, the all-zero weights have zero Hessian and positive loss. The strict-saddle theorem does not cover them.
 
 ## Results
 
@@ -36,11 +36,11 @@ So in the cases (a) and (b) almost every start converges exponentially to a glob
 
 **Theorem 3 (a test for degenerate critical points).** Let L be any real analytic function on an open subset of Rⁿ, and S an analytic manifold of critical points of L on which the Hessian is positive semidefinite of constant rank and has a kernel K larger than the tangent space of S. Then for almost every start whose solution converges to a point q of S, the direction v of approach, v = lim (x(t) − q)/|x(t) − q|, lies in K, and the quadratic form a ↦ D³L(q)[v, a, a] is positive semidefinite on K.
 
-The limit direction v exists for every solution by the theorem of [5].
+For every nonconstant solution that converges to a point q of the domain, the limit direction v exists by the theorem of [5]. The constant solutions in S start from a null set.
 
 ## Idea of the proof
 
-1. Near each critical point that has no negative curvature and is no global minimizer, an exact change of coordinates turns the loss into a sum of squares and a smaller three-layer loss ½|xyz − M′|². In these coordinates the critical set is a union of manifolds, and the leading term beyond the squares is a cubic.
+1. First reduce the input width to rank X, leaving unused coordinates free. Near each nonminimal critical point with positive semidefinite Hessian, the loss up to a constant is ½|u|² + ½|xyz + w(u) − M′|², with w(u) = O(|u|²). Subtract the fitted rank r from each effective width to get the widths of xyz. For r = 0, u and w are absent. These critical points form a union of manifolds. The cubic on the Hessian kernel can vanish.
 2. By Theorem 3, almost every solution that ends at such a point comes in along a direction v in which this cubic does not produce negative curvature. This forces the cubic form belonging to v to vanish.
 3. No solution comes in along such a direction. The loss does not change if one layer is scaled up and the next one down, and in the output directions that the target does not use, the gradient has a sign. Together they show that the gradient component along v is not positive up to a small error, while a solution that arrives along v needs a positive one. The comparison uses that the remaining length of a solution divided by its distance to the limit tends to 1 [5].
 

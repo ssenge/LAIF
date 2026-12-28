@@ -1,4 +1,4 @@
-# Linear networks of any depth: gradient flow from almost every start never ends at product zero, and width two always reaches a global minimum
+# Linear networks of any depth: gradient flow from almost every start does not end at product zero, and at width two it reaches a global minimum
 
 Written 27 Dec 2026.
 
@@ -18,7 +18,7 @@ L(W) = ½ |W_N ⋯ W₁ − M|²
 
 with the Frobenius norm. The flow is W′ = −∇L(W). A set of starts is null if it has Lebesgue measure zero. The minimum of L is zero.
 
-With three or more layers, L has critical points that are no minimizers although the Hessian has no negative eigenvalue there. The known results on the avoidance of saddle points do not apply to them. For growing depth the number of types of such points grows quickly, and at product zero the whole Hessian vanishes.
+With at least three layers, the all-zero weights are a critical point with zero Hessian and positive loss. The strict-saddle theorem requires a negative Hessian eigenvalue. At any critical point with zero product and positive semidefinite Hessian, the whole Hessian vanishes.
 
 ## Results
 
@@ -35,9 +35,9 @@ With three or more layers, L has critical points that are no minimizers although
 ## Idea of the proof
 
 1. The flow changes volume at the rate −ΔL. If the integral of ΔL along the solutions stays bounded, a set of starts of positive measure keeps a positive volume, and it cannot shrink into the critical set, which has measure zero.
-2. For this loss ΔL is a sum of squares. Near a critical point with product zero and vanishing Hessian it is at most a constant times the square of the norm of the Hessian. So the Hessian there is large compared with its trace, and has a negative eigenvalue of the same order.
-3. Along this negative direction solutions separate. Hence, up to a null set, no solution stays near one place for long, compared with the inverse of the size of the Hessian. Together with the finite length of the solution this bounds the integral of ΔL.
-4. For rank n − 1 an exact change of coordinates turns the loss into a sum of squares and a product of scalars. The limiting directions are excluded by a test for homogeneous leading terms from [4] and by the scaling symmetries of the product.
+2. For this loss ΔL is a sum of squares. Near a critical point with product zero and vanishing Hessian it is at most a constant times the square of the norm of the Hessian. So wherever the Hessian is not zero there, it is large compared with its trace and has a negative eigenvalue of the same order.
+3. Fix a bounded ball and α > 0. At large integer times m in the ball, suppose the Hessian norm h lies in [1/m, 1] and the least eigenvalue is at most −αh. Growth of a projection in a cone limits a stay within ηh of W(m) to C(1 + log m + J(m))/h outside a null set, where J integrates ΔL from time zero. A separate estimate for h < 1/m and finite length with logarithmic weight bound J when h → 0 and ΔL ≤ Ch² eventually.
+4. Width one follows from the conserved quantities. For n > 1 and rank n − 1, discard strict saddles first. On setting the positive-curvature coordinates to zero and subtracting the limiting loss, the leading term is a multiple of a product of scalars. A test from [4] and scaling symmetries exclude the remaining directions up to a null set of starts.
 
 The complete proofs are in [PROOF.md](PROOF.md). It also contains a second proof of (c) for N ≤ 6 that uses the conserved matrices W_{j+1}ᵀW_{j+1} − W_jW_jᵀ.
 
@@ -66,6 +66,6 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 1. B. Bah, H. Rauhut, U. Terstiege, M. Westdickenberg. Learning deep linear neural networks: Riemannian gradient flows and convergence to global minimizers. Information and Inference 11 (2022). [arXiv:1910.05505](https://arxiv.org/abs/1910.05505) (Conjecture 41(a)).
 2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
 3. [Three-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-three-layers/README.md), 27 Dec 2026.
-4. [Four-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-four-layers/README.md), 27 Dec 2026.
+4. [Four-layer linear networks: gradient flow from almost every start reaches a global minimum, outside one range of widths](../linear-networks-four-layers/README.md), 27 Dec 2026.
 5. Y. Shmalo. Avoiding degenerate saddles of the homogeneous cost of deep linear networks (2026). [doi:10.5281/zenodo.24272919](https://doi.org/10.5281/zenodo.24272919).
 6. S. Agrawal. Saddle-to-saddle training of deep linear networks can stop twice at the same rank (2026). [doi:10.5281/zenodo.25602336](https://doi.org/10.5281/zenodo.25602336).

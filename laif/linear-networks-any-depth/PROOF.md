@@ -309,7 +309,7 @@ These formulas give the analytic inverse. The definition of S_F proves (6.1) and
 
 ### 6.3 Tied singular values
 
-**Proposition 6.2.** Suppose 0 < r < n. If some t_k > s_i then W* is a strict saddle. There is an analytic chart (u,z,X) at W*, in which u lies in a linear subspace U_0 of the space of u in (6.1) with its induced Euclidean norm, z contains one rotation angle for each tied pair t_k = s_i, and the X_i are m x m, such that L = |u|^2/2 + |Psi + w(u) - T|^2/2 with Psi and w as in (6.1). Here U_0 is the common zero set of the functions u -> ((u_21)_{ki} + (u_12)_{ik})/2 over the tied pairs. Without ties U_0 is the whole space and no angles occur. The product F is that of the representative obtained by undoing the rotation, an orthogonal change of the outer bases preserving M. The layer ranks and product rank are unchanged. All nearby critical points are given by u = 0, arbitrary z and critical X for |Psi - T|^2/2. At these points Psi = 0 and the product rank is r. If t_k <= s_i for all i,k the Hessian in u is positive definite near the centre.
+**Proposition 6.2.** Suppose 0 < r < n. If some t_k > s_i then W* is a strict saddle. There is an analytic chart (u,z,X) at W*, in which u lies in a linear subspace U_0 of the space of u in (6.1) with its induced Euclidean norm, z contains one rotation angle for each tied pair t_k = s_i, and the X_i are m x m, such that L = |u|^2/2 + |Psi + w(u) - T|^2/2 with Psi and w as in (6.1). Here U_0 is the common zero set of the functions u -> ((u_21)_{ki} + (u_12)_{ik})/2 over the tied pairs. Without ties U_0 is the whole space and no angles occur. The blocks in (6.1) describe the representative W~ obtained by undoing the outer rotation O. In the fixed input and output bases F(W) = O F(W~) O^T. Since O M O^T = M, the loss has the same value at W and W~. The layer ranks and product rank are unchanged. All nearby critical points are given by u = 0, arbitrary z and critical X for |Psi - T|^2/2. At these points Psi = 0 and the product rank is r. If t_k <= s_i for all i,k the Hessian in u is positive definite near the centre.
 
 *Proof.* In (6.1) the partial gradient in u vanishes at u = 0 for every z,X since Dw(0) = 0. There are no mixed Hessian terms with u there. At Psi = 0 the Hessian in u on b equals
 
@@ -470,6 +470,6 @@ Finally D_1 has coefficients b_2,b_1 and its two invariants vary independently w
 
 [1] Gradient flow of a three-layer linear network: almost every start converges to a global minimizer.
 
-[2] Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer.
+[2] Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer outside the regime (E).
 
 [3] Y. Shmalo. Avoiding degenerate saddles of the homogeneous cost of deep linear networks (2026). doi:10.5281/zenodo.24272919.

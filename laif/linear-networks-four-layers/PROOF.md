@@ -1,4 +1,4 @@
-# Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer
+# Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer outside the regime (E)
 
 ## 1. Introduction
 
