@@ -1,4 +1,4 @@
-# sharpened quadratic majorant K_tau (PROOF.md, "sharpened majorant"); works for floats and arb
+# sharpened quadratic majorant K_tau (PROOF.md, Section 2); works for floats and arb
 import math,functools
 from flint import arb
 SHARP=lambda m,n: n==m and m>=8          # where tau>0 is used

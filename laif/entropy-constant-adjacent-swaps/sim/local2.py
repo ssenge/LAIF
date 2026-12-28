@@ -1,5 +1,5 @@
 # rigorous small-y lemma, y in [0,ymax], V in [1,V1], scaled variables D^2=y d, S=y S^.   usage: local2.py m n ymax V1 sec
-# derivation: PROOF.md, "small y".  floats only propose parameters; every inequality is checked in arb.
+# derivation: PROOF.md, Section 6.  floats only propose parameters; every inequality is checked in arb.
 import sys,math,json,time,os,numpy as np
 sys.path.insert(0,sys.path[0]); import fc,verify as ve; from flint import arb
 from scipy.optimize import linprog,minimize

@@ -1,4 +1,4 @@
-# float search for certificates of (Q).  Certificate: A, eta, g, P=(p0,p2,p11,p4,p31,p22) with, for all |a|,|b|<=amax, D=a-b, S=a^2+b^2, x=ab,
+# float search for certificates of (4.1) in PROOF.md.  Certificate: A, eta, g, P=(p0,p2,p11,p4,p31,p22) with, for all |a|,|b|<=amax, D=a-b, S=a^2+b^2, x=ab,
 #   min_{0<=H,H'<=hcap} A(H^s+H'^s)/2 - k w^2 - t v^2 + ca (v-D)^2 + (eta+g S)(w-1) >= p0+p2 S+p11 x+p4(S^2-2x^2)+p31 S x+p22 x^2
 import math, numpy as np, sys, json
 from scipy.optimize import linprog, minimize, brentq

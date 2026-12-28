@@ -76,8 +76,8 @@ def check(r,c,ct,Va,Vb,y1,y2,em):
     from mucert import cellmin
     m=r.m; h,wcap,am=r.caps(c,Vb); am=min(am,math.sqrt((m-1)*y2)*(1+1e-9)); L=.02*c.t; idx=np.array(ct['idx']); assert idx[0]==0 and (np.diff(idx)>0).all() and idx[-1]/HN>=wcap and len(idx)==len(ct['F'])
     K=r.al*r.cs; K1=K*(1-arb(ct['rho'])); hq=arb(ct['g2'])**2/(4*arb(ct['rho'])*K); g2=arb(ct['g2'])
-    # row problem in integers: F_=floor(2^50 F)
-    top=math.ceil((m-1)*r.rc*HN*(1+1e-9))+1; p1=arb(ct['p1']); F_=[]          # F on all multiples of 1/HN, rounded down to multiples of 2^-50
+    # row problem in integers: F_=floor(2^44 F)
+    top=math.ceil((m-1)*r.rc*HN*(1+1e-9))+1; p1=arb(ct['p1']); F_=[]          # F on all multiples of 1/HN, rounded down to multiples of 2^-44
     for q in range(len(idx)-1):
         d_=int(idx[q+1]-idx[q])
         for j in range(d_+(q==len(idx)-2)): F_.append(math.floor(ve.lo((arb(ct['F'][q])*(d_-j)+arb(ct['F'][q+1])*j)/d_)*2**44))

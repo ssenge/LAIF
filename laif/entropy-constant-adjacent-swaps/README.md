@@ -36,25 +36,25 @@ The norms are taken with respect to uniform probability measures.
 
 The proof is computer-assisted and uses ball arithmetic. It is in [`PROOF.md`](PROOF.md).
 
-1. After a change of variables the inequality bounds the mean of a power mean of four entries. A family of quadratic forms K_τ bounds it from above. The case τ = 0 is the bound of [1]; τ > 0 is used for m = n = 8, 9, 10.
+1. After a change of variables the inequality bounds the mean of the square of a power mean of four entries. A family of quadratic forms K_τ bounds it from above. The case τ = 0 is the bound of [1]; τ > 0 is used for m = n = 8, 9, 10.
 2. An exact identity splits the remaining deficit into a part for pairs of opposite entries (i,j), (j,i) and a part for row and column means.
 3. The arrays are sorted by two numbers, the mean V of a power of the entries and a measure y of the asymmetry of rows and columns. The (V,y) domain is covered by 63 to 205 cells for each pair (m,n), 1660 in total. On each cell a certificate reduces the claim to inequalities in a few real variables.
 4. These inequalities are checked with the arbitrary-precision ball arithmetic library Arb, through python-flint (0.9.0, FLINT 3.6.0), at 80 bits. A check passes only if it holds for the whole ball. Near constant arrays, where the inequality is an equality, all terms are first divided by y².
 
 ## Files
 
-- [`sim/recheck.py`](sim/recheck.py) checks all certificates of one pair: `python recheck.py m n seconds`. It can be stopped and started again.
+- [`sim/recheck.py`](sim/recheck.py) checks all certificates of one pair: `python recheck.py m n seconds` works for about the given time and continues at the next call. It is complete when it prints `ok N of N`, with N from the table in `PROOF.md`, and `bad []`.
 - [`sim/tile.py`](sim/tile.py) checks that the cells cover the whole domain: `python tile.py m n`.
 - `sim/verify.py`, `mucert.py`, `rowcert.py`, `local2.py`, `maj.py` hold the checks for the different kinds of certificates. `ver_*`, `mu_*`, `mus_*`, `loc2_*` (`.json`) are the certificates.
 - `sim/fc.py`, `cp.py`, `cover.py` propose certificates in floating point. The proof does not depend on how they were found.
-- `sim/selfcheck.py` compares the majorant, the identity and the certificates with random arrays in floating point.
-- `sim/crosscheck/` holds a second program with a different subdivision, written from the text of the proof. `ind.py m n seconds` and `indloc.py m n seconds` accept the same 1660 cells, after a finer split of two cells of (7,7) in `sevens.py`, and `cover_ind.py` tests the covering again. It uses double precision with an error margin when it splits boxes, so it is a numerical cross-check and not part of the proof.
+- `sim/selfcheck.py` compares the majorant, the identity and the certificates with random arrays in floating point: `python selfcheck.py m n`.
+- `sim/crosscheck/` holds a second program with a different subdivision, written from the text of the proof. `ind.py m n seconds` and `indloc.py m n seconds` accept the same 1660 cells, after a finer split of two cells of (7,7) in `sevens.py`, and `cover_ind.py` tests the covering again. Run `ind.py` and `indloc.py` for every pair first, then `sevens.py`, then `cover_ind.py`, all inside `sim/crosscheck/`. It uses double precision with an error margin when it splits boxes, so it is a numerical cross-check and not part of the proof.
 
 The programs need Python with python-flint, numpy and scipy.
 
 ## Scope
 
-The lengths between 11 and the N of [1] are not covered. The proof is not formalized. To our knowledge the result is new.
+The lengths 11 ≤ n < N, with the N of [1], are not covered. The proof is not formalized. To our knowledge the result is new.
 
 ## References
 

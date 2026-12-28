@@ -21,7 +21,7 @@ def params(m,n,tau,c1):
     return r
 def emin(m):
     if m%2==0: return arb(1)
-    return arb(m*m+3)/(m*m-1)         # proved minimum for odd m, compared with a full critical point scan in lemmas.py
+    return arb(m*m+3)/(m*m-1)         # minimum for odd m, same closed form as verify.emin
 def caps(m,s,Vb):
     N=m*(m-1); 
     def inv(F,top):       # smallest h in [1,top] with F(h)>Vb+margin
@@ -178,7 +178,7 @@ def KIND(m,n,c1,cell,x,which,tl):
     ct=x['cert']; k=ct.get('kind','mu')
     return kind1(r,cell,ct['par'],ct['P'],tl) if k=='theta' else kind3(r,cell,ct,tl) if k=='row' else kind2(r,cell,ct,tl)
 def C1(m,n):
-    """own certificate for c1 (Lemma 2): 1-(1-2t)U-M(U)>=4c1U^2, U in [0,1]; value .999*limit is tried downwards; checked in lemmas.py"""
+    """c1 of Lemma 2: 1-(1-2t)U-M(U)>=4c1U^2, U in [0,1]; the values are in c1.json and are at most maj.c1 up to rounding"""
     if not(n==m and m>=8): return 0.
     return json.load(open(HERE+'/c1.json'))[f'{m}']
 def load(m,n):
