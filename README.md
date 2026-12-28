@@ -13,7 +13,7 @@
 
 <!-- stats:start -->
 
-**458 results** · **average score 2.49 / 10** · median 2.5 · highest 4.5 · [what the score means](#score)
+**459 results** · **average score 2.49 / 10** · median 2.5 · highest 4.5 · [what the score means](#score)
 
 <!-- stats:end -->
 
@@ -491,6 +491,7 @@ All results below can be searched, filtered and sorted in the [results explorer]
 | Approximation algorithms, local | Max-Cut on the cycle (the ring of disagrees): every vertex applies one common rule to private random labels within distance p, expected cut fraction | Depth-p QAOA (2p + 1)/(2p + 2) [681]; best rules of [680] reach 0.846181 at p = 2; one-bit rules known for p = 2, 3 [680]; no rule exceeds (2p + 2)/(2p + 3) [680] | A rule with 8 labels at p = 2 cuts 13901/16384 = 0.848450; one fair bit per vertex beats QAOA for every p from 2 to 8, with exact values 113/128, 465/512, 945/1024, 1911/2048, 30777/32768, 124017/131072 for p = 3, …, 8; the one-bit optimum is exact at p = 2, 4, 5, and at p = 5 the value 945/1024 is above the best rule of [{a}] | Proof.paper; exact-fraction counts of every rule table, checked by a script; optimality only among one-bit rules at p = 2, 4, 5; as of v1 of [680] | 2 | 2026-12-26 18:58:20 CET | [ring-local-rule-bits](laif/ring-local-rule-bits/) |
 | Quantum query complexity | Exact minimum cut and edge connectivity of simple graphs with minimum degree δ and connectivity λ ≤ Λ, adjacency array, n vertices | Ω(n) [177]; Ω(δ√Λ) by padding the dense bound of [10]; Ω(n√Λ) only for δ ≥ n/5 − 1 and Ω(n^{3/2}) for dense graphs [10], [173] | Ω(√(nδΛ)) queries for λ, λ_st or deciding λ < Λ, for every even δ with 4 ≤ δ ≤ n/5 − 1 and even Λ with 2 ≤ Λ ≤ δ/2 (n a multiple of 5); larger than Ω(n) and Ω(δ√Λ) when Λ = o(δ) and δΛ = ω(n), for example n^{9/8} against n at δ = n^{3/4}, Λ = n^{1/2}, with the upper bound Õ(n√(λ+1)) at n^{5/4}; hidden Hamming weight p − 1 against p + 1 in a five-class circulant construction, adversary theorem [228]; neighbour lists in the stated order, sorted lists not covered | Proof.paper, assuming the adversary theorem [228]; checked by script | 2 | 2026-12-27 14:44:41 CET | [min-cut-lower-bound-degree-connectivity](laif/min-cut-lower-bound-degree-connectivity/) |
 | Quantum circuits, unitary synthesis | The W state on n qubits: exact preparation from \|0…0⟩ with single-qubit gates and all-to-all CNOT gates, no ancillas, counting CNOT gates | Lower bound ⌈(15n − 3)/14⌉ [731] and Ω(n) for Dicke states [732]; 2n − 3 CNOT gates [728], with 2n − 3 conjectured to be optimal from numerical synthesis for n = 4, 6, 8 [727], and 3, 5, 9, 12 CNOT gates for n = 3, …, 6 in [729] | The W state needs exactly 2n − 3 CNOT gates for every n ≥ 2, also on a line and for every controlled-unitary gate in place of CNOT: lower bound 2n − 3 by the cycle rank of the tensor network of the circuit (3, 5, 7, 9 for n = 3, …, 6) | Proof.paper; circuit checked exactly for n = 3, …, 7; every reduction step and every circuit skeleton with 2n − 4 CNOT gates for n = 3, 4, 5 (first gate on qubits 0, 1) checked by script; no ancillas or measurements | 3 | 2026-12-27 15:31:29 CET | [w-state-cnot-count](laif/w-state-cnot-count/) |
+| Discrepancy theory | Prefix Beck-Fiala problem with sparsity two, restricted to two coordinates: the smallest D such that for every finite sequence of vectors in R² with ℓ1 norm at most 1 there are signs for which every prefix sum has ℓ∞ norm at most D | D ≤ 2, implied by the planar sign-sequence bound of [763]; the general question for sparsity two is open [761], with lower bounds of 2 for many coordinates [762] | Exactly D = 3/2: every finite sequence admits signs with all prefix sums of ℓ∞ norm at most 3/2, and for every c < 3/2 there is a sequence for which every choice of signs has a prefix sum of ℓ∞ norm above c; to our knowledge new. No claim for three or more coordinates | Proof.paper | 1 | 2026-12-28 04:59:59 CET | [prefix-beck-fiala-two-coordinates](laif/prefix-beck-fiala-two-coordinates/) |
 
 ## Score
 
@@ -1273,6 +1274,9 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 758. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. arXiv:1811.03568.
 759. K. Chen, D. Lin, Z. Zhang. On non-local convergence analysis of deep linear networks. ICML 2022, PMLR 162. arXiv:2201.02761.
 760. R. K. Çelik, C. Göloğlu. Beyond full rank: Jacobian volume inversion in Gaussianized JEPAs. arXiv:2612.41268, 2026.
+761. N. Bansal, L. Rohwedder, O. Svensson. Flow time scheduling and prefix Beck-Fiala. STOC 2022, arXiv:2202.02217; SIAM Journal on Computing, 2024.
+762. B. Cookson, N. Shah. The ℓ1 prefix Beck-Fiala conjecture is false. arXiv:2612.08645.
+763. B. Lund, A. Magazinov. The sign-sequence constant of the plane. Acta Mathematica Hungarica 151, 2017, arXiv:1510.04536.
 
 ## Copyright
 
