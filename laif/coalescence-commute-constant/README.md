@@ -1,4 +1,4 @@
-# Coalescing random walks: the mean coalescence time is less than 0.6160 times the maximal commute time
+# Coalescing random walks: the mean coalescence time is less than 0.5858 times the maximal commute time
 
 *26 December 2026, updated 28 December 2026*
 
@@ -12,16 +12,20 @@ EC ≤ t_com/ρ₁ < 0.6160·t_com, where ρ₁ = ∫₀^∞ e^(-s f(s)) (1 + 2f
 
 Here 1.6235181 < ρ₁ < 1.6235182, so 1/ρ₁ < 0.6159465. The same bound holds for the mean consensus time of the voter model from arbitrary initial opinions.
 
+**Theorem 9 (computer-assisted).** For every finite irreducible reversible chain EC < 0.5858·t_com. More precisely EC ≤ 0.5857481·t_com, and the same bound holds for the voter model from arbitrary initial opinions.
+
+Theorem 1 is proved in Section 3. Theorem 9 uses the same method with a polynomial in place of f; the proof, with inequalities verified in interval arithmetic or exact fractions, is in [`SHARPER_CONSTANT.md`](SHARPER_CONSTANT.md).
+
 | Best constant K in EC ≤ K·t_com for all reversible chains | previous best bound [1] | here |
 |---|---|---|
-| upper bound | 1 | 0.6160 |
+| upper bound | 1 | 0.5858 (Theorem 9); 0.6160 (Theorem 1) |
 | lower bound | ½ | |
 
-The bound of [1] with the sum Σ π_x³ is the smaller one when this sum exceeds 0.5761, which requires one state with more than three quarters of the stationary mass.
+The bound of [1] with the sum Σ π_x³ is smaller than that of Theorem 9 when this sum exceeds 0.6214, which requires one state with more than three quarters of the stationary mass.
 
-Since t_com is at most twice the largest mean hitting time t_hit, this gives EC < 1.2319·t_hit. That EC is at most a universal constant times t_hit was proved in [2]; the constant 2 is from [1].
+Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 gives EC < 1.1715·t_hit. That EC is at most a universal constant times t_hit was proved in [2]; the constant 2 is from [1].
 
-**Voter models on graphs.** The upper bounds of [1] for all connected simple graphs follow from EC < t_com, so they improve by the factor 1/ρ₁. For connected simple graphs with N vertices and all types different at the start, the mean number of steps to consensus is at most (0.09126 + o(1))·N⁴ under death-birth updating (before: 4/27 + o(1)) and at most (0.15399 + o(1))·N⁴ under birth-death updating (before: 1/4 + o(1)). These are the bounds t_com ≤ (4/27 + o(1))·N³ and t_com ≤ (1/4 + o(1))·N³ of [1], multiplied by N/ρ₁.
+**Voter models on graphs.** The upper bounds of [1] for all connected simple graphs follow from EC < t_com, so by Theorem 9 they improve by the factor 0.5858. For connected simple graphs with N vertices and all types different at the start, the mean number of steps to consensus is at most (0.08678 + o(1))·N⁴ under death-birth updating (before: 4/27 + o(1)) and at most (0.14644 + o(1))·N⁴ under birth-death updating (before: 1/4 + o(1)). These are the bounds t_com ≤ (4/27 + o(1))·N³ and t_com ≤ (1/4 + o(1))·N³ of [1], multiplied by 0.5857481·N.
 
 **Theorem 2.** For each n ≥ 3 the conjectured sharp inequality EC ≤ ½(1 - 1/n)·t_com holds for all chains close to the complete graph with uniform stationary law, with equality only there.
 
@@ -31,11 +35,11 @@ Since t_com is at most twice the largest mean hitting time t_hit, this gives EC 
 
 **Theorem 7.** If the stationary law is uniform and the conductances are products, c(x,y) = λ a_x a_y for x ≠ y with λ > 0 and any a_x > 0, then EC ≤ ½(1 - 1/n)·t_com, for n ≥ 3 with equality only if all a_x are equal. The same bound holds for star graphs with any conductances and uniform stationary law.
 
-Theorems 3, 4 and 7 and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
+Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
 
-**The idea.** Place the states in a Euclidean space so that the squared distance of two states is their commute time, and take the smallest ball around them. The scalar products from its centre, suitably shifted, give a kernel k(x,y) between 0 and 1. As in [1], the proof follows the set of states that hold one opinion in the voter model with a potential. Here the potential is an integral over s of exponentials of the stationary mass outside this set, weighted by a function of the kernel. It depends on more than the mean position of that mass. The function f is the solution of f'' = 2f' - 1/3 with f(0) = 1 and f'(0) = 1/2; this equation makes the potential concave in the mass of each single state.
+**The idea of the proof of Theorem 1.** Place the states in a Euclidean space so that the squared distance of two states is their commute time, and take the smallest ball around them. The scalar products from its centre, suitably shifted, give a kernel k(x,y) between 0 and 1. As in [1], the proof follows the set of states that hold one opinion in the voter model with a potential. Here the potential is an integral over s of exponentials of the stationary mass outside this set, weighted by a function of the kernel. It depends on more than the mean position of that mass. The function f is the solution of f'' = 2f' - 1/3 with f(0) = 1 and f'(0) = 1/2; this equation makes the potential concave in the mass of each single state.
 
 ## 2. Setting
 
@@ -150,12 +154,13 @@ positive for small (a,b) != 0. QED
 ## 5. Files
 
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
+- `sim/sharper/` holds the programs for Theorem 9.
 - `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
 - `sim/check_potential.py` tests Lemma 2 and the drift bound of Lemmas 3 and 4 on random chains with 2 to 5 states, for all sets A other than ∅ and V.
 - `sim/check_n3.py` computes the example with EC > r in exact fractions.
 - `sim/check_special.py` compares Theorems 3, 4 and 7 and the bound for the first phase with exact values for chains with up to 5 states.
 
-The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`. The other scripts support the proofs; no proof depends on them.
+The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, and Theorem 9 rests on the programs in `sim/sharper/`. The other scripts support the proofs; no proof depends on them.
 
 ## 6. Scope
 
