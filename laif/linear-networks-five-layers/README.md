@@ -38,7 +38,7 @@ The complete proof is in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- The proof is a written proof. It uses classical theorems on analytic gradient flows and results proved in [3], [4] and [6].
+- The proof is a written proof, without a Lean formalization. It uses classical theorems on analytic gradient flows and results proved in [3], [4] and [6].
 - Targets with σ₁ = σ₂ are not covered. The case σ₂ = σ₃ < σ₁ is covered.
 - The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated.
 - `sim/check_five.py` tests the change of coordinates, the formulas for the Hessian and its trace, the list of patterns, the constants for the second pattern and the change of volume on a short time interval, and runs the flow from three random starts and from two starts near critical points of the two patterns. All five runs reach the global minimum. One of them stays near loss 0.28 beyond time 10⁴ before it does.

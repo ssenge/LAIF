@@ -48,7 +48,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- The proofs are written proofs. They use the classical theorems listed in Section 2 of PROOF.md, among them the theorem of [5] on limit directions and on the remaining length.
+- The proofs are written proofs, without a Lean formalization. They use the classical theorems listed in Section 2 of PROOF.md, among them the theorem of [5] on limit directions and on the remaining length.
 - The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated, nor are four or more layers.
 - "Almost every" cannot be replaced by "every": for example, the start W₁ = W₂ = W₃ = −1 with target 1 in one dimension converges to 0.
 - For X Xᵀ = I, no rate is given when 1 ≤ ρ < min(d, d₀) and both hidden widths exceed ρ, outside case (c). For other data only convergence is stated.

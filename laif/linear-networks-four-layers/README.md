@@ -48,7 +48,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- The proofs are written proofs. They use the classical theorems listed in Section 2 of PROOF.md and a criterion proved in [3].
+- The proofs are written proofs, without a Lean formalization. They use the classical theorems listed in Section 2 of PROOF.md and a criterion proved in [3].
 - For exceptional widths every solution still converges to a critical point, and the proposition restricts the limits. For these widths it is not shown that almost every start converges to a global minimizer. The smallest exceptional case has widths (3, 2, 3, 3, 3) or (3, 3, 3, 2, 3) and ρ = 2.
 - The theorem is about gradient flow (continuous time) and the loss ½|F − M|². Gradient descent with a finite step size and data with X Xᵀ ≠ I are not treated, and no rate is stated.
 - In [4] it is shown that, for real weights that are balanced at the start, the flow stays away from the global minimizers with probability at least 1/2. This agrees with Theorem 1, since the balanced starts form a null set.

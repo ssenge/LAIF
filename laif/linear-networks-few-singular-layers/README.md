@@ -49,7 +49,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- The proofs are written proofs. They use classical theorems on analytic gradient flows and results proved in [3], [6] and [7].
+- The proofs are written proofs, without a Lean formalization. They use classical theorems on analytic gradient flows and results proved in [3], [6] and [7].
 - For five or more singular layers and width n ≥ 3 the results exclude the listed cases only. They do not show convergence to a global minimizer for almost every start.
 - All layers are square and M is invertible. The results are about gradient flow (continuous time). Gradient descent with a finite step size is not treated.
 - `sim/check_few.py` tests the coordinates and the loss identity, the entries of the Hessian, the algebraic step behind Theorem C on 12 examples, and the two-cut condition on 674 patterns of diagonal matrices for cycles of length 3 to 6. It does not simulate the flow.
