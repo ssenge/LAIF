@@ -75,7 +75,7 @@ exchangeable law of the training sequence,
 No bound on the weights or the margin is assumed. So with n = 2K+2 inputs and 2n-4 examples the failure probability is at least
 1 - 1/C(n-2, (n-2)/2): 1/2 for n = 4, 5/6 for n = 6, and 1 - O(√n 2^{-n}) in general.
 The bound is attained: for a single pass in uniformly random order with a fixed label sequence there is one deterministic g, with
-constant threshold 5/2, that succeeds with probability exactly 1/C(2K, K).
+constant threshold 5/2, that succeeds with probability exactly 1/C(2K, K). A rule that ignores all later passes attains it for many passes.
 
 *Proof.* Fix T and ω. For ρ in Sym(J) take τ_ρ from Lemma 1 and replace (e_t, π) by (τ_ρ(e_t), ρ^{-1}π). The law is unchanged, and labels are
 unchanged. For j in J the new weight is

@@ -27,7 +27,7 @@ The weights 1, 1, 2, 1 with θ = 5/2 solve the task, and every solution has w_a 
 
 1 / C(2K, K),
 
-for a random order of the examples and a random assignment of the inputs. This is 1/2 for four inputs, 1/6 for six inputs, and it decreases exponentially. It holds for one pass, for many passes in fixed or reshuffled order, and for independent samples. For one pass in random order the bound is attained. The expected share of misclassified examples is at least 1/8 for K = 1, and the bound tends to 1/4 for large K.
+for a random order of the examples and a random assignment of the inputs. This is 1/2 for four inputs, 1/6 for six inputs, and it decreases exponentially. It holds for one pass, for many passes in fixed or reshuffled order, and for independent samples. For one or more passes in random order the bound is attained. The expected share of misclassified examples is at least 1/8 for K = 1, and the bound tends to 1/4 for large K.
 
 **3. What such rules can learn (Theorem 4).** Call two inputs similar if they are active in equally many positive and in equally many negative examples. Let every example be shown equally often. For a given task, a teacher-forced local rule that succeeds for all orders and all assignments exists if and only if the task has a solution in which similar inputs have equal weights. There is also a version for one rule that has to serve many tasks. Two tasks can be learnable one by one and not by the same rule.
 
@@ -53,9 +53,24 @@ Proofs: [`proofs/PROOFS.md`](proofs/PROOFS.md).
 - One output neuron, no hidden layer, and only signals listed in the setting. A signal that depends on all inputs, such as the number of active inputs or the potential, is not covered.
 - The bounds are for a random or a worst order of the examples and assignment of the inputs. A rule that knows which example is shown at each time can store a solution.
 - Result 2 is about solving the whole task. The bound on the share of errors is at most 1/4.
-- The bound of result 2 is attained for one pass. Whether it is attained for many passes or for independent samples is not settled.
+- The bound of result 2 is attained for one pass, and for many passes by a rule that uses only the first pass. Whether it is attained for independent samples is not settled.
 - In result 5 all synapses have the same nonnegative response kernel, and success means a spike in every positive trial and silence in every negative one.
-- To our knowledge results 1 to 5 are new. The proofs are written proofs. The case of three inputs in result 4 with weights ≥ 0 uses an exhaustive computation in exact arithmetic. None of the statements is formalized in Lean.
+- To our knowledge results 1 to 5 are new. The proofs are written proofs. The case of three inputs in result 4 with weights ≥ 0 uses an exhaustive computation in exact arithmetic. The bound of result 2 and the two orders of result 1 are also proved in Lean, see below.
+
+## Lean
+
+`lean/TeacherForced/Main.lean` proves the bound of result 2 in Lean 4 with Mathlib. The inputs are α, β and the pairs a_k, b_k, and `Solves` says that weights and a threshold classify all 4K examples correctly. A rule is a family of arbitrary functions, one for each synapse, of the history of its own input and the labels. The threshold is an arbitrary function of the training sequence and the assignment.
+
+- `solves_example`: the task has a solution with positive weights.
+- `card_good_mul_choose_le`: for any 2K real numbers, at most a share 1/C(2K, K) of the permutations puts larger numbers on all places of type a than on all places of type b.
+- `success_le`: for a training sequence of fixed length T whose law does not change when the positive and the negative examples are reordered, and a uniform assignment of the inputs that is independent of it, every rule solves the task with probability at most 1/C(2K, K).
+- `success_randomized_le`: the same for rules and thresholds with a random seed that is independent of the sequence and the assignment.
+- `not_solves_both`: if all synapses follow one deterministic rule, training fails on one of two orders (result 1 for K = 1).
+- `uniform_law`: independent uniform examples meet the hypotheses of `success_le`.
+
+`lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: that one pass or many passes in fixed or reshuffled random order meet the hypotheses of `success_le`, that the bound is attained, the bound on the share of errors, a random training length, different rules per synapse in result 1, and results 3 to 6.
 
 ## Checks
 

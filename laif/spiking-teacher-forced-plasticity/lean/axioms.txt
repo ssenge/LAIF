@@ -1,0 +1,6 @@
+'TeacherForced.card_good_mul_choose_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeacherForced.not_solves_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeacherForced.solves_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeacherForced.success_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeacherForced.success_randomized_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TeacherForced.uniform_law' depends on axioms: [propext, Classical.choice, Quot.sound]
