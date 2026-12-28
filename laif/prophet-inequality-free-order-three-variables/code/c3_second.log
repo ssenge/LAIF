@@ -1,0 +1,4 @@
+chart B tail 1 part 0/1: VERIFIED M<=-1e-6 boxes 1379 undecided 0 minwidth 0.00260417 time 0.0
+chart B tail 0 part 0/1: VERIFIED M<=-1e-6 boxes 8466 undecided 0 minwidth 0.000488282 time 0.0
+chart A tail 1 part 0/1: VERIFIED M<=-1e-6 boxes 24072 undecided 0 minwidth 0.00390625 time 0.0
+chart A tail 0 part 0/1: VERIFIED M<=-1e-6 boxes 7694890 undecided 0 minwidth 0.000488282 time 8.4

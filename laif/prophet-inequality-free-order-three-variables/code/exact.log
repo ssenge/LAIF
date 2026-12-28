@@ -1,0 +1,10 @@
+cert3_k1.json VERIFIED: k = 1 N = 3 ratio >= 92/125 = 0.736 rows 2520 blocks 34 smallest slack 0.00011240740740740741
+upper3_k1.json k = 1 instances 7 every order-only rule has ratio <= 0.7392202841443122
+VERIFIED <= 7393/10000 = 0.7393
+cert3_k2.json VERIFIED: k = 2 N = 3 ratio >= 387/500 = 0.774 rows 2520 blocks 34 smallest slack 2.8533333333333333e-05
+upper3_k2.json k = 2 instances 44 every order-only rule has ratio <= 0.7938313882741164
+VERIFIED <= 7939/10000 = 0.7939
+upper3_k1.json bound 0.7392202841443122 claim 7393/10000 OK
+upper3_k2.json bound 0.7938313882741164 claim 7939/10000 OK
+cert3_k1.json rho 92/125 rows 2520 min slack 0.00011240740740740741 OK
+cert3_k2.json rho 387/500 rows 2520 min slack 2.8533333333333333e-05 OK

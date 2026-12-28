@@ -1282,6 +1282,8 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 764. T. Do, A. Jentzen, B. Kuckuck. Non-oscillation of gradient trajectories for definable potentials. arXiv:2612.33902, 2026.
 765. G. M. Nguegnang, H. Rauhut, U. Terstiege. Convergence of gradient descent for learning linear neural networks. Advances in Continuous and Discrete Models, 2024. arXiv:2108.02040.
 766. G. M. Nguegnang. Convergence analysis of training deep linear neural networks. Doctoral thesis, LMU Munich, 2026. doi:10.5282/edoc.37407.
+767. B. Peng, Z. G. Tang. Order-selection prophet inequality goes i.i.d. arXiv:2610.34892, 2026.
+768. H. Beyhaghi, N. Golrezaei, R. Paes Leme, M. Pal, B. Sivan. Improved revenue bounds for posted-price and second-price mechanisms. Operations Research 69(6), 2021, arXiv:1807.03435.
 
 ## Copyright
 
