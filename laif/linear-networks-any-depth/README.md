@@ -41,6 +41,15 @@ With three or more layers, L has critical points that are no minimizers although
 
 The complete proofs are in [PROOF.md](PROOF.md). It also contains a second proof of (c) for N ≤ 6 that uses the conserved matrices W_{j+1}ᵀW_{j+1} − W_jW_jᵀ.
 
+## Related results
+
+Near zero weights the loss is, up to a constant and higher terms, the homogeneous cost ⟨G, W_N ⋯ W₁⟩ with G = −M. Two works study its flow.
+
+- In [5] the conserved matrices W_{j+1}ᵀW_{j+1} − W_jW_jᵀ are used to show that almost every solution for this cost is unbounded if N = 4, the hidden widths are equal and G has full rank. For larger N and square layers the possible limits are reduced to points with at most one vanishing layer. The second proof of (c) in Section 5 of PROOF.md uses the same matrices for the squared loss.
+- In [6] the change of volume is used on the sphere of directions. For every depth, and G with a simple largest singular value, almost every direction tends to a best direction of rank one. For width two and an open set of quadratic costs in which the matrix entries are coupled, [6] also shows convergence to the global minimum as the size of the starting weights tends to zero. The cost ½ |X − M|² is not in this set.
+
+Theorem 1 concerns the squared loss itself and starting weights of any size.
+
 ## Scope
 
 - The proofs are written proofs. They use classical theorems on analytic gradient flows and two results proved in [3] and [4].
@@ -58,3 +67,5 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 2. Y. Chitour, Z. Liao, R. Couillet. A geometric approach of gradient descent algorithms in linear neural networks. [arXiv:1811.03568](https://arxiv.org/abs/1811.03568) (overfitting conjecture).
 3. [Three-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-three-layers/README.md), 27 Dec 2026.
 4. [Four-layer linear networks: gradient flow from almost every start reaches a global minimum](../linear-networks-four-layers/README.md), 27 Dec 2026.
+5. Y. Shmalo. Avoiding degenerate saddles of the homogeneous cost of deep linear networks (2026). [doi:10.5281/zenodo.24272919](https://doi.org/10.5281/zenodo.24272919).
+6. S. Agrawal. Saddle-to-saddle training of deep linear networks can stop twice at the same rank (2026). [doi:10.5281/zenodo.25602336](https://doi.org/10.5281/zenodo.25602336).

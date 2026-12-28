@@ -190,6 +190,8 @@ Consequently ||A_i|| ||B_i|| <= 2||W_1|| h/c for i > 1. For i = 1 use the estima
 
 ## 5. A second proof for N <= 6
 
+The same conserved matrices are used in [3] for the homogeneous cost <G, W_N ... W_1>, to exclude limits with two vanishing layers and, for square layers, limits with two vanishing products of neighbouring layers, up to one exceptional pattern.
+
 ### 5.1 Exceptional values of the conserved matrices
 
 Write Sym for the Euclidean space of symmetric n x n matrices, with Lebesgue measure in the independent entries. Put D = (D_1,...,D_{N-1}).
@@ -469,3 +471,5 @@ Finally D_1 has coefficients b_2,b_1 and its two invariants vary independently w
 [1] Gradient flow of a three-layer linear network: almost every start converges to a global minimizer.
 
 [2] Gradient flow of a four-layer linear network with arbitrary widths: almost every start converges to a global minimizer.
+
+[3] Y. Shmalo. Avoiding degenerate saddles of the homogeneous cost of deep linear networks (2026). doi:10.5281/zenodo.24272919.
