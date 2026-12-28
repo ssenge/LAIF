@@ -29,7 +29,7 @@ The exact limit is not determined for any fixed γ. For γ < γ_c it is not J. T
 
 ## 2. Heuristics and the variational problem
 
-*Why J can be beaten.* The strategy behind J keeps S marginally decreasing, so that a neuron is inactive after its first ring. Let S instead increase marginally for a time T. Then all neurons stay active, and all neurons that ring in this time have levels in a window of width o(N). Afterwards S decreases marginally. This switches off all of them at once at cost o(N), and only the neurons without a ring in [0,T] still have to ring. The price is that neurons which have already rung must also be held in balance. At the price s_0 of S this contributes Λ(s_0) per neuron and unit of time to the cost. If Λ(s_0) < 0 the recently reset active neurons are a help, not a burden: at a high price the inhibitory ones push S down more than their share. The condition Λ(s_0) < 0 is γ < γ_c, and it decides whether a small T > 0 pays.
+*Why J can be beaten.* The strategy behind J keeps S marginally decreasing, so that a neuron is inactive after its first ring. Let S instead increase marginally for a time T. Then all neurons stay active, and all neurons that ring in this time have levels in a window of width o(N). Afterwards S decreases marginally. This switches off all of them at once at cost o(N), and only the neurons without a ring in [0,T] still have to ring. The drawback is that neurons which have already rung must also be held in balance. With s_0 as the multiplier (price) of S this contributes Λ(s_0) per neuron and unit of time to the cost. If Λ(s_0) < 0 the recently reset active neurons are a help, not a burden: at a high price the tilted spikes of the inhibitory ones outweigh those of the excitatory ones, so together they push S down. The condition Λ(s_0) < 0 is γ < γ_c, and it decides whether a small T > 0 pays.
 
 *Frame.* For a given path σ of S/N the neurons are independent, driven by σ. Formally the exponent is
 
@@ -194,12 +194,12 @@ With n = exp(rI_0N[1 - Cδ log(1/δ)] - √N) this tends to 0, so V_- ≥ rI_0[1
 | | | 0.7 | 0.2669 | 0.2662 | 0.2647 | 0.26 | 0.1176 | 0.0187 |
 | | | 1.3 | 0.1504 | 0.1504 | 0.1504 | 0 | 0.0870 | 0.0132 |
 | | | 3 | 0.0664 | 0.0664 | 0.0664 | 0 | 0.0500 | 0.0072 |
-| 0.8, 1, 2 | 1.3489 | 0.1 | 0.4617 | 0.2317 | 0.1532 | 1.95 | 0.0432 | 0.0039 |
+| 0.8, 1, 2 | 1.3489 | 0.1 | 0.4617 | 0.2317 | 0.1532 | 1.94 | 0.0432 | 0.0039 |
 | 0.6, 2, 1 | 0.5870 | 0.1 | 0.6257 | 0.5469 | 0.4524 | 1.81 | 0.1224 | 0.0196 |
 
-r I_0 is a proved lower bound only asymptotically (Theorem D). The constants C and γ_0 in Theorem D are not computed; the theorem is an asymptotic statement and gives no bound at the values of γ in this table. For the three parameter sets of the table the computed minimizer is T = 0 at all tested γ > γ_c. This is not general, see Section 1.
+r I_0 is only the leading term of the lower bound in Theorem D as γ → ∞; it is not proved to be a lower bound at any fixed γ. The constants C and γ_0 in Theorem D are not computed; the theorem is an asymptotic statement and gives no bound at the values of γ in this table. For the three parameter sets of the table the computed minimizer is T = 0 at all tested γ > γ_c. This is not general, see Section 1.
 
-Importance sampling of the exact model (`rate_is.py`, p = 0.8, a = b = 1, all neurons active at the start). Shown is the mean of -(1/N) log(dP/dQ) over runs that die, best of a small grid of offsets:
+Importance sampling of the exact model (`rate_is.py`, p = 0.8, a = b = 1, all neurons active at the start). Shown is the mean of -(1/N) log(dP/dQ) over runs that die. The J tilt uses one fixed offset; the J_2 tilt uses the best of a small grid of offsets for N ≤ 10^5, and at N = 10^6 the best offsets from N = 10^5. J and J_2 are rounded to nearest in this table:
 
 | γ | J | J_2 | tilt | N = 10^3 | 10^4 | 10^5 | 10^6 |
 |---|---|---|---|---|---|---|---|

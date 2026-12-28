@@ -49,12 +49,12 @@ Proofs: [`proofs/PROOFS.md`](proofs/PROOFS.md) for results 1 to 3, [`proofs/RATE
 - Memoryless law, 20% inhibitory, a = b = 1, γ = 2: the largest distance between the distribution of τ/E τ and the exponential law falls from 0.219 at N = 10 to 0.030 at N = 50.
 - Early silence from u = 1, a = b = 1, γ = 0.5, N = 400: the simulated probability of silence before time 20 is 0.240 for p = 0.8 (ρ = 0.250), 0.651 for p = 0.6 (ρ = 0.667), and 1 for p = 0.5 and p = 0.4.
 - Growth rate, p = 0.7, γ = 2, J = 0.0416: for N ≤ 140 the simulated slopes of log E τ lie between 0.041 and 0.058, so mostly above J. The bound concerns N → ∞. For the probability P of falling silent in one excursion from a typical state, importance sampling gives the estimated upper bounds 0.0638, 0.0571, 0.0491, 0.0450 for −(1/N) log P at N = 10³, 10⁴, 10⁵, 10⁶, which decrease towards J.
-- Two-phase bound: `python sim/rate_bounds.py` computes J, J₂, L and γ_c, and `python sim/rate_check.py` tests the identities behind them. For the probability P of falling silent within time 60 from a state with all neurons active (p = 0.8, a = b = 1), importance sampling with `python sim/rate_is.py 0.8 γ` gives estimated upper bounds for −(1/N) log P. With the two-phase strategy they are below J for γ = 0.3 (0.503 at N = 10⁵, 0.483 at N = 10⁶, J ≈ 0.529) and for γ = 0.2 (0.596 at N = 10⁶, J ≈ 0.696). These are single runs, at N = 10⁵ the best over a small grid of tilts. For γ = 0.1 the estimates stay above J up to N = 10⁵.
+- Two-phase bound: `python sim/rate_bounds.py` computes J, J₂, L and γ_c, and `python sim/rate_check.py` tests the identities behind them. For the probability P of falling silent within time 60 from a state with all neurons active (p = 0.8, a = b = 1), importance sampling with `python sim/rate_is.py 0.8 γ` gives estimated upper bounds for −(1/N) log P. With the two-phase strategy they are below J for γ = 0.3 (0.503 at N = 10⁵, 0.483 at N = 10⁶, J ≈ 0.529) and for γ = 0.2 (0.596 at N = 10⁶, J ≈ 0.695). These are single runs, at N = 10⁵ the best over a small grid of tilts. For γ = 0.1 the estimates stay above J up to N = 10⁵.
 
 ## Scope
 
 - Complete graph, threshold activation, weights that depend only on the type of the sending neuron. Potentials may become negative; a variant in which inhibition cannot push a potential below 0 is not covered.
-- The results are limits for N → ∞, with p, a, b, γ fixed; limits in γ or ap − bq are taken after N → ∞. The exact growth rate is not determined for any fixed γ; in all computed cases L is well below J₂.
+- The results are limits for N → ∞, with p, a, b, γ fixed; limits in γ or ap − bq are taken after N → ∞. With inhibition, the exact growth rate is not determined for any fixed γ; in all computed cases L is well below J₂.
 - For ap ≤ bq fast extinction is proved for starts with equal fixed potentials.
 - The proofs are written proofs, not machine-checked.
 
