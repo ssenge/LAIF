@@ -1,0 +1,179 @@
+# The leaf-move chain on cladograms: full spectrum, exact gap, and the effect of the labels
+
+Status marks: [proved] complete proof below; [computed] exact or numerical computation, program named; [open] question without a proof. References are listed at the end.
+
+## Overview: what is claimed, and what was available before
+- **Main result: Theorem 2**, the full spectrum of the labelled chain with multiplicities.
+- **Then: Theorem 3**, the exact spectral gap for every n >= 4, and **Corollary 3.1**, the exact label gap min{4n-4, 2n+15}/(n(2n-5)).
+- Theorem 1: a bound for the extra distance caused by the labels.
+- Available before: the relaxation time and the mixing time are of order n^2 [1, 2, 3]. The spectrum of the shape chain (Lemma 1) is an instance of the general theory of down-up chains
+  ([4, Theorem 4.1]; [5, Theorem 1.1 with Proposition 5.8], which verifies the relation for the unlabelled chain). It contains the eigenvalue 1 - 42/(n(2n-5)) for n >= 6, so the lower bound "relaxation time >= n(2n-5)/42" was available from there. See Remark 2 for what Theorem 3 adds.
+
+## 0. Model and notation
+A cladogram on a finite label set A, |A| >= 2, is an unrooted binary tree (inner nodes of degree 3) whose leaves are labelled bijectively by A, up to isomorphism.
+C_A is the set of all of them, C_n = C_[n]. For n = |A|: 2n-3 edges, |C_n| = (2n-5)!! =: N_n for n >= 3.
+**Chain.** n >= 4. From x in C_n: choose a leaf uniformly (n choices), delete it and smooth its neighbour, reinsert it at a uniform edge of the remaining tree (2n-5 choices).
+P is the transition matrix: P(x,y) = (number of pairs (leaf, edge) that lead from x to y)/(n(2n-5)). It is symmetric, so the uniform law pi_n is stationary. d_lab(T) = max_x dTV(P^T(x,.), pi_n), T a nonnegative integer.
+(The number of pairs matters. Formula (2) in [2] gives 1/(n(2n-5)) for every neighbour y of x and 1/(2n-5) for y = x. Read literally this is not a transition matrix, because different leaves can lead to the same y:
+for n = 4 each of the two other trees is reached by all 4 leaves, and the row sum would be 1/2. We use the definition in words, which is the same there and in [1].)
+**Continuous time.** If every pair (leaf i, edge e of x) rings at rate 1 and then i is moved to e, the generator is n(2n-5)(P - I): the edge of i and its two neighbour edges change nothing, and the other 2n-6 edges correspond to the edges of x - i
+that change the tree. (As far as we know this is the convention of [6] for the diffusion limit; not checked in the source.) So the spectral gap of that chain is n(2n-5) times the one in Theorem 3, exactly min{4n-4, 2n+15, 42}.
+**Shape chain.** S_n acts on C_n by relabelling, P(gx, gy) = P(x, y). Sh_n = C_n / S_n is the set of shapes, t_n = |Sh_n| (t_3.. = 1,1,1,2,2,4,6,11,18). The image of the chain in Sh_n is a
+Markov chain with stationary law the image of pi_n, again written pi_n; its distance is d_sh(T).
+Obviously d_sh(T) <= d_lab(T).
+
+For x in C_A, e an edge, a not in A: x +_e a is x with leaf a attached at e. For b in A: x - b is x with b deleted. V_A = C[C_A], V_n = V_[n], and
+ins_a x = sum over edges e of x of x +_e a, rem_b x = x - b, both extended linearly.
+g_k := k(2k-5).
+Notation: Sh_n is a set of shapes, T and t are times; h_n is the complete homogeneous symmetric function.
+
+## 1. Labels mix in O(n log n) steps, uniformly over starting trees  [proved]
+
+**Theorem 1.** For all n >= 4, all T >= 0 and every start x in C_n with shape s,
+  dTV(P^T(x,.), pi_n) <= dTV(P_sh^T(s,.), pi_n) + eps_n(T),
+  eps_n(T) = (1/2) ( sum_{la |- n, la != (n)} f_la^2 (1 - p(1-r_la)/2)^T )^(1/2),   p = (n-1)/(2n-5),
+where f_la is the dimension of the irreducible representation la of S_n and r_la its normalised character at a transposition. Moreover
+  eps_n(T) <= (1/2) ( exp(n^2 e^{-T/(4n)}) - 1 )^(1/2),
+so eps_n(T) <= e^{-u/2} for all T >= 8 n log n + 4 n u, u >= 0 (eps_n(T) makes sense for real T and is nonincreasing, since the factors lie in [0,1]). Hence d_sh(T) <= d_lab(T) <= d_sh(T) + eps_n(T).
+
+*Proof.*
+Step 1 (cherry steps are iid uniform transpositions). Consider one step from any z in C_n: leaf i is removed, then attached at an edge of z - i. The tree z - i has n-1 >= 3 leaves, so its
+n-1 leaf edges are distinct. If i is attached at the edge of leaf j, put c = (i j), otherwise c = id. Each ordered pair (i,j), i != j, has probability 1/(n(2n-5)), whatever z is. So c is, with
+probability p = n(n-1)/(n(2n-5)), a uniform transposition, and otherwise id; this law does not depend on z. Hence along the chain (Z_t) from Z_0 = x the variables c_1, c_2, ... are iid with this law.
+If c_t = (i j), then i and j have a common neighbour in Z_t, so c_t Z_t = Z_t. For c_t = id this is trivial.
+
+Step 2 (hidden symmetrisation). Let xi_1, xi_2, ... be iid fair bits independent of the chain (Z_t) and of its moves. Put g_0 = id, g_t = g_{t-1} c_t^{xi_t}, Y_t = g_t Z_t.
+Then Y_t = g_{t-1} c_t^{xi_t} Z_t = g_{t-1} Z_t. Let H_{t-1} be generated by the moves and bits up to time t-1. Given H_{t-1}, Z_t has law P(Z_{t-1},.), so by equivariance Y_t has law
+P(g_{t-1} Z_{t-1}, .) = P(Y_{t-1}, .). So (Y_t) is a copy of the chain from x, and Y_T has law P^T(x,.).
+Given the moves of Z up to T, Y_T = g_T Z_T, where g_T has law mu = mu_1 * ... * mu_T, mu_t = (delta_id + delta_{c_t})/2.
+
+Step 3 (comparison with a uniform relabelling). Let U be uniform on S_n, independent of Z. The law of U Z_T gives, conditionally on the shape, a uniform element of the S_n-orbit, as pi_n does.
+So dTV(U Z_T, pi_n) = dTV(shape(Z_T), pi_n) = dTV(P_sh^T(s,.), pi_n). Conditioning on the moves, dTV(Y_T, U Z_T) <= E dTV(mu, unif(S_n)).
+
+Step 4 (quenched random transpositions). By Cauchy-Schwarz and Plancherel on S_n,
+  4 dTV(mu, unif)^2 <= n! sum_g (mu(g) - 1/n!)^2 = sum_{la != (n)} f_la || A_1 ... A_T ||_HS^2,   A_t = rho_la(mu_t) = (1 + rho_la(c_t))/2, with rho_la unitary.
+Each A_t is an orthogonal projection (rho(c_t) is a self-adjoint involution, or 1). The law of c_t is invariant under conjugation, so by Schur E A_t is a scalar, and its trace gives
+E A_t = (1-p) + p(1+r_la)/2 = 1 - p(1-r_la)/2 =: k_la. As A_T A_T^* = A_T and c_T is independent of c_1..c_{T-1},
+E tr(A_1...A_T A_T^*...A_1^*) = k_la E tr(A_1...A_{T-1} A_{T-1}^*...A_1^*) = ... = f_la k_la^T. With Jensen, E dTV(mu, unif) <= eps_n(T). This proves the first bound.
+
+Step 5 (explicit bound). p >= 1/2, so k_la <= 1 - (1-r_la)/4 <= exp(-(1-r_la)/4); k_la >= 0 as E of projections. Let la_1 = n-j, j >= 1. By the formula of Frobenius
+r_la = 2 diag(la)/(n(n-1)), diag(la) = sum over boxes of (column - row) <= sum_i la_i(la_i - 1)/2 <= n(la_1 - 1)/2, so 1 - r_la >= 1 - (la_1-1)/(n-1) = j/(n-1) >= j/n.
+The sum of f_la^2 over la with la_1 = n-j is at most binom(n,j)^2 j! <= n^(2j)/j!  (choose the entries of the first row of a standard tableau; the rest is a standard tableau of size j).
+So the sum in eps_n is at most sum_{j>=1} (n^2 e^{-T/(4n)})^j / j! = exp(n^2 e^{-T/(4n)}) - 1. For T = 8 n log n + 4 n u this is exp(e^{-u}) - 1 <= 2 e^{-u}, and (1/2)(2 e^{-u})^(1/2) <= e^{-u/2}. QED
+
+**Proposition 1' (the order n log n is right).** Let n >= 4 and let x have m = floor(n/2) cherries (such x exist). Let P^T_avg(x,.) be the law of U X_T, U uniform on S_n. With
+M = m ((1-2/n)(1-2/(2n-5)))^T one has dTV(P^T(x,.), P^T_avg(x,.)) >= 1 - 6/M. So this distance tends to 1 at T = (1/3 - eps) n log n for each eps > 0, while it is at most eps_n(T) by Steps 2-4.
+*Proof.* Existence: replace each leaf of a cladogram with m leaves by a cherry (m >= 2; for m = 2 this gives the 4-leaf tree) and, for n odd, attach one more leaf at the edge above a cherry.
+Call a cherry {i,j} of x intact at T if in steps 1..T neither i nor j is removed and nothing is attached to the two leaf edges of i and j. In one step this has probability (n-2)/n * (2n-7)/(2n-5) for one cherry,
+and (n-4)/n * (2n-9)/(2n-5) for two cherries together, for every current tree. The second number is at most the square of the first (1-2a <= (1-a)^2). So the number I of intact cherries has E I = M and Var I <= M.
+Let N(y) be the number of cherries of x that are cherries of y. Then N(X_T) >= I, so P(N(X_T) < M/2) <= 4/M. For U X_T each of the m <= n/2 pairs is a cherry with probability
+E[number of cherries of X_T]/binom(n,2) <= (n/2)/binom(n,2) = 1/(n-1), so E N(U X_T) <= n/(2(n-1)) <= 1 and P(N(U X_T) >= M/2) <= 2/M. Subtract. QED
+
+**Remark 1 (general principle).** Steps 1-4 use only two properties. First, the chain is S_n-equivariant. Second, there are p in (0,1] and in each step t a permutation c_t, a function of the move, such that c_t Z_t = Z_t and such that, given the past, c_t is
+a uniform transposition with probability p and the identity otherwise. It is essential that this law does not depend on the current tree; a lower bound for the probability of such a step is not enough. Then the labelled distance exceeds the distance of
+the quotient chain by at most eps_n(T) with this p. Step 5 used p >= 1/2; for general p the same computation gives (1/2)(exp(n^2 e^{-pT/(2n)}) - 1)^(1/2).
+Example: choose one of the 2n-3 edges and one of its two sides uniformly, cut off this side, smooth, and reattach it at a uniform edge of the remaining tree (if no edge remains, do nothing). A given leaf i is cut off alone with probability 1/(2(2n-3)), and is then put on the
+edge of leaf j with probability 1/(2n-5), for every tree. So the property holds with p = n(n-1)/(2(2n-3)(2n-5)), which tends to 1/8.
+
+## 2. Full spectrum of the labelled chain  [proved]
+For a partition la of n let diag(la) = sum over its boxes of (column - row), S^la the irreducible S_n-module, f_la its dimension.
+For m >= 4 let K_m = { v in V_m : rem_b v = 0 for all b in [m] }, an S_m-module, and k_nu the multiplicity of S^nu in K_m (nu |- m).
+la/nu is a horizontal strip if la contains nu and no column has two boxes of la/nu.
+
+**Theorem 2.** Let n >= 4. As an S_n-module V_n is the direct sum of the constants and of k_nu copies of S^la for each m in {4..n}, nu |- m, and la |- n with la/nu a horizontal strip, and
+n(2n-5) P acts on these copies (which exist only for k_nu > 0) as the scalar
+  e(la, nu) = n(n-4) - m(m-4) + 2(diag(la) - diag(nu)).
+So the eigenvalues of P are 1 (once) and e(la,nu)/(n(2n-5)) with multiplicity sum k_nu f_la. For the pairs with k_nu > 0 the numbers e(la,nu) are integers >= 0, and e = 0 exactly for m = n (the copies in K_n).
+(The condition is needed: for nu = (2,1,1), la = (2,1,1,1) the formula gives -1, but k_nu = 0.)
+The k_nu follow from ch V_n = h_n + sum_{m=4}^n ch(K_m) h_{n-m} (Frobenius characteristic; ch V_n is the cycle index of S_n on C_n).
+
+**Lemma 2.1 (relation).** Let n = |A| >= 3, x in C_A, b in A, a not in A. Then rem_a ins_a x = (2n-3) x and rem_b ins_a x = ins_a rem_b x + 2 x[b->a], where x[b->a] is x with label b renamed a.
+Also ins_a ins_b = ins_b ins_a and rem_a rem_b = rem_b rem_a.
+*Proof.* First claim: x has 2n-3 edges. Second: let u be the neighbour of b (degree 3, as n >= 3), f1, f2 its other edges, e_b the edge bu, and f the edge of x - b that arises from f1, f2.
+For e not in {f1, f2, e_b}: (x +_e a) - b = (x-b) +_e a. For e in {f1, f2}: (x +_e a) - b = (x-b) +_f a. For e = e_b: deleting b leaves a hanging at u, again (x-b) +_f a. And (x-b) +_f a = x[b->a].
+The edges of x - b are f and the edges of x other than f1, f2, e_b, so the sum is ins_a rem_b x + 2 x[b->a]. Third: inserting a and b in either order gives each tree with a, b at two different edges of x once,
+and for each edge of x three trees (order a,b; order b,a; the pair hanging as a cherry) once. Deletions commute. QED
+
+**Lemma 2.2.** B_n := sum_b ins_b rem_b (rem_b : V_n -> V_{[n]-b}, ins_b back) equals n(2n-5) P. It is symmetric, positive semidefinite, commutes with S_n, its kernel is K_n (n >= 4), and K_n is the orthogonal
+complement of sum_b ins_b V_{[n]-b}.
+*Proof.* The first claim is the definition of the chain. In the bases of trees, the matrix of ins_b is the transpose of that of rem_b (y - b = x iff y occurs in ins_b x, then once). So <v, B_n v> = sum_b |rem_b v|^2. QED
+
+**Coloured trees.** Let W = C^d with basis w_1..w_d. Let F_n be the space with basis the isomorphism classes of cladogram shapes with n leaves in which each leaf has a colour in [d]. Then F_n = (V_n (x) W^(x)n)_{S_n}
+(coinvariants), the image of x (x) w_{j_1}...w_{j_n} being x with label b replaced by colour j_b. The functor Phi_n(V) = (V (x) W^(x)n)_{S_n} is exact, sends S^la to the irreducible gl_d-module S_la(W), and to 0 iff la has
+more than d rows (Schur-Weyl). Define for y in F_n:
+  a*_i y = sum over edges: attach a new leaf of colour i;  a_i y = sum over leaves of colour i: delete it;  E_{ji} y = sum over leaves of colour i: recolour it to j   (i, j in [d]).
+E_{ji} is the action of gl_d (matrix units w_i -> w_j). Lemma 2.1 gives for y in F_n, n >= 3:
+  a_i a*_j y = a*_j a_i y + delta_ij (2n-3) y + 2 E_{ji} y.                                                             (1)
+Let psi: F_n -> C[w_1..w_d] send a coloured tree to the product of its colours, and F'_n = ker psi. As psi(a*_i y) = (2n-3) w_i psi(y), psi(a_i y) = d/dw_i psi(y), psi(E_{ji} y) = w_j d/dw_i psi(y),
+the spaces F'_n are stable under a*_i, a_i, E_{ji}. F'_n = Phi_n(V'_n), V'_n = {v in V_n : coefficient sum 0}; V_n = C u_n + V'_n with u_n the sum of all trees. F'_3 = 0, because there is one tree with 3 leaves.
+Put F' = sum over n >= 4 of F'_n.
+
+**Lemma 2.3 (hidden gl_{d+1}).** On F' the operators E_{ji} (i,j in [d]), E_{j0} := a*_j, E_{0i} := -(1/2) a_i, E_{00} := 3/2 - n on F'_n satisfy the relations of gl_{d+1},
+[E_{pq}, E_{rs}] = delta_qr E_{ps} - delta_sp E_{rq}, p,q,r,s in {0..d}.
+*Proof.* F' is stable (a_i F'_4 lies in F'_3 = 0), and (1) holds on all F'_n, n >= 4. [E_{0i}, E_{j0}] = -(1/2)[a_i, a*_j] = -delta_ij (n - 3/2) - E_{ji} = delta_ij E_{00} - E_{ji}. The a*_j commute, the a_i commute (Lemma 2.1).
+[E_{ji}, a*_k] = delta_ik a*_j (only the new leaf contributes to the difference). [a_i, E_{kl}] = delta_ik a_l: removing after recolouring l->k additionally removes the recoloured leaf when k = i.
+[E_{00}, E_{j0}] = (3/2-(n+1)) E_{j0} - (3/2-n) E_{j0} = -E_{j0} and [E_{00}, E_{0i}] = E_{0i}; E_{00} commutes with E_{ji}. These are all relations. QED
+
+**Lemma 2.4 (irreducibility; here the half-integer matters).** Let R = S_nu(W), nu |- m, m >= 4 with at most d rows, and let N(nu) = U(gl_{d+1}) (x)_{U(p)} R, where p is spanned by gl_d, E_{00}, E_{0i};
+E_{00} acts on R as 3/2 - m and the E_{0i} act as 0. Then N(nu) is irreducible, and as a gl_d-module its part of E_{00}-eigenvalue 3/2 - n is Sym^{n-m}(W) (x) S_nu(W) = sum of S_la(W) over the la |- n with la/nu a horizontal strip.
+*Proof.* The second claim is Poincare-Birkhoff-Witt (the E_{j0} commute and span a copy of W) and Pieri's rule. Let Q be a nonzero proper submodule. It is graded by E_{00}. Let n be its lowest degree (E_{00} = 3/2-n).
+n > m, because R is irreducible and generates N(nu). E_{0i} maps Q_n into Q_{n-1} = 0. Let q in Q_n be a highest weight vector for gl_d, of weight la. Then q is killed by E_{0i} (i >= 1) and E_{ij} (1 <= i < j), so it is a highest
+weight vector for gl_{d+1} with index order 0,1,...,d and weight (3/2-n, la_1, ..., la_d). The highest weight vector of R has weight (3/2-m, nu_1, ..., nu_d) and generates N(nu), so the centre of U(gl_{d+1}) acts on N(nu) by one character.
+By Harish-Chandra the sequences (3/2-n, la_1-1, ..., la_d-d) and (3/2-m, nu_1-1, ..., nu_d-d) are permutations of each other. Each has exactly one entry outside Z, the first. So n = m, a contradiction. QED
+
+*Proof of Theorem 2.* Fix n0 >= 4 and d >= n0.
+(i) For v in K_m, a_i (v (x) w_{j_1}..w_{j_m}) = sum_{b: j_b = i} (rem_b v) (x) ... = 0. So Phi(K_m) in F'_m is killed by all E_{0i} (K_m lies in V'_m: rem_b keeps the coefficient sum). Phi(K_m) is a direct sum of k_nu copies of S_nu(W).
+Each copy R generates a nonzero quotient of N(nu), hence by Lemma 2.4 a copy N_R of N(nu).
+(ii) These modules span F'. Indeed V_n = K_n + sum_b ins_b V_{[n]-b} (Lemma 2.2), V_{[n]-b} = C u + V', ins_b u = u_n, and ins_b V' lies in V'_n. So V'_n = K_n + sum_b ins_b V'_{[n]-b} and F'_n = Phi(K_n) + sum_j a*_j F'_{n-1}; induct from F'_3 = 0.
+(iii) The sum is direct. F' is a sum of irreducible modules N_R, so F' = direct sum over a subfamily J. In N(nu) the vectors killed by all E_{0i} are exactly R: such a vector may be taken homogeneous of degree n, and if n > m it would generate a
+proper submodule (its degrees are >= n). So the vectors of F'_m killed by all E_{0i} form the direct sum of the R in J of degree m. They contain Phi(K_m), which is the direct sum of all R of degree m. So J is the whole family.
+(iv) So F'_n is the direct sum of k_nu copies of S_la(W), over m, nu, la as in the theorem. For n <= n0 <= d, Phi_n is faithful on multiplicities, which gives the decomposition of V'_n.
+(v) Eigenvalue. B_n corresponds to B := sum_i a*_i a_i = -2 sum_i E_{i0} E_{0i}. The Casimir element Om = sum_{p,q} E_{pq} E_{qp} is central, so constant on N(nu). On degree n, with sum_i E_{ii} = n and E_{0i}E_{i0} = E_{i0}E_{0i} + E_{00} - E_{ii},
+  Om = E_{00}^2 + 2 sum_i E_{i0}E_{0i} + d E_{00} - n + sum_{i,j in [d]} E_{ij}E_{ji}.
+The last sum acts on S_la(W) as sum_i la_i (la_i + d + 1 - 2i) = 2 diag(la) + dn. So B = (3/2-n)^2 + d(3/2-n) - n + 2 diag(la) + dn - Om = n(n-4) + 2 diag(la) + const, and B = 0 for n = m, la = nu. This gives e(la,nu).
+(vi) For k_nu > 0, e >= 0 by Lemma 2.2. For m < n the copy of S^la lies in sum_b ins_b V, the orthogonal complement of ker B_n, so e > 0. The generating identity restates the decomposition. QED
+
+**Check.** [computed] sim/full_spectrum.py: for n = 4,5,6,7 (3, 15, 105, 945 trees) the whole spectrum of n(2n-5)P with multiplicities equals the prediction. K_4 = (2,2); K_5 = (4,1); K_6 = (6)+2(4,2)+(3,2,1)+(3,1,1,1)+(2,2,2).
+Separate programs, written from the definition of the chain, agree: complete spectrum for n = 8 and 9 (10395 and 135135 trees; sim/labelled.py, modulo two primes), and most representation types with at most 3 boxes below row 1 for n = 9 to 12 (sim/compare.py, floating point).
+
+**Lemma 1 (shape chain; known in substance, general theory of down-up chains).** The spectrum of the shape chain is 1 and 1 - g_m/g_n with multiplicity t_m - t_{m-1}, 4 <= m <= n.
+*Proof.* Functions on Sh_n are the S_n-invariants in V_n: la = (n), so nu = (m), and e = n(n-4) + n(n-1) - m(m-4) - m(m-1) = g_n - g_m. The multiplicity of S^(n) in V_n is t_n, so t_n = 1 + sum_{m=4}^n k_(m) and k_(m) = t_m - t_{m-1}. QED
+
+## 3. The exact spectral gap  [proved]
+**Theorem 3.** For every n >= 4 the spectral gap of the leaf-move chain on C_n is
+  min{ 4n-4, 2n+15, 42 } / (n(2n-5)).
+So the relaxation time is n(2n-5)/(4n-4) for 4 <= n <= 9, n(2n-5)/(2n+15) for 10 <= n <= 13, and exactly n(2n-5)/42 for n >= 14 (about n^2/21). All eigenvalues are >= 0, so the absolute gap is the same.
+
+**Corollary 3.1 (label gap).** For every n >= 4 the largest eigenvalue of P on the functions orthogonal to all shape functions is 1 - min{4n-4, 2n+15}/(n(2n-5)). So the labels relax in time of order n, against order n^2 for the shape.
+
+*Proof.* Let nu |- m, r = m - nu_1. Boxes of la/nu in row 1 have contents nu_1, nu_1+1, ...; a box in row i >= 2 has content at most nu_{i-1} - i < nu_1. So for given nu the largest e is reached when all n-m boxes are in row 1, and then
+  g_n - e = n(2n-5) - n(n-4) + m(m-4) - 2(n-m)(m-r) - (n-m)(n-m-1) = m(2m-5) + 2r(n-m).
+r = 0: nu = (m), k_(m) = t_m - t_{m-1} is 0 for m = 4, 5 and 1 for m = 6, so the smallest value is g_6 = 42, for n >= 6.
+r = 1: nu = (m-1,1). K_4 = V'_4 (as V'_3 = 0) = S^(2,2) (S_4 acts on the 3 trees through S_3), so m >= 5. The value 2m^2 - 7m + 2n increases in m >= 2; at m = 5 it is 2n+15.
+r >= 2: m >= 4, and the value is at least m(2m-5) + 4(n-m) = 2m^2 - 9m + 4n, increasing for m >= 3, so at least 4n-4, with equality for nu = (2,2).
+Attained: k_(2,2) = 1. V_5 has dimension 15 = 1 + 5 + 5 + dim K_5 by Theorem 2 (la = (3,2), (2,2,1) from nu = (2,2)), so dim K_5 = 4. The multiplicity of S^(4,1) in V_5 is the number of S_4-orbits minus the number of S_5-orbits on C_5, 2 - 1 = 1, and it
+does not come from the constants or from (2,2); so K_5 = S^(4,1). For n = 4, 5 the value 42 is absent (it needs m = 6), and for n = 4 also 2n+15 is absent (nu = (4,1) needs m = 5); but there 4n-4 = 12, 16 is smaller than both, so the formula with all three terms is right for every n >= 4. This proves Theorem 3.
+For Corollary 3.1, orthogonal to the shape functions means la != (n), i.e. either r >= 1, or nu = (m) with la != (n); in the second case at least one box is in row 2,
+its content is at most -1 + (number of row-2 boxes - 1), and e is largest with exactly one box in row 2 (moving a box from row 2 to row 1 raises the content sum); then e drops from g_n - g_m by 2((n-1) - (-1)) = 2n,
+so g_n - e = g_m + 2n >= 2n + 42 > 2n+15. QED
+
+**Check.** [computed] sim/gap_check.py, n = 6 to 14, functions that depend only on the tree with two marked leaves (types (n), (n-1,1), (n-2,2), (n-2,1,1)): the values 42, 2n+15, 4n-4 occur and are the smallest ones there. This does not exclude other types;
+that is done by the proof, and for n <= 7 by sim/full_spectrum.py.
+
+**Remark 2 (what is new in Theorem 3).** For large n the value 42/(n(2n-5)) needs only two easier facts, not Theorem 2.
+Lower bound for the relaxation time: 1 - 42/(n(2n-5)) is an eigenvalue of the shape chain for n >= 6 (Lemma 1, known in substance). Upper bound: Steps 2-4 of Theorem 1. Let f be an eigenfunction of P with eigenvalue b, orthogonal to the shape functions, i.e. with sum 0 on every S_n-orbit. Then
+E f(U Z_T) = 0, so |b|^T |f(x)| = |E_x f(X_T)| <= 2 max|f| eps_n(T) for all T. Among la != (n) the content sum is largest for (n-1,1), where 1 - r_la = 2/(n-1), so eps_n(T) <= C_n (1 - 1/(2n-5))^{T/2} and |b| <= (1 - 1/(2n-5))^{1/2} < 1 - 1/(2(2n-5)).
+This is at most 1 - 42/(n(2n-5)) as soon as n >= 84. So the gap for n >= 84 follows in this way. (With the simplified factor of Step 5 one gets n >= 171.)
+What needs Theorem 2: the gap for n <= 83, including the two changes of regime at n = 10 and n = 14, and the exact label gap for every n; the argument above gives for the label gap only the lower bound 1/(2(2n-5)), against the true value of about 1/n.
+
+## 4. What is open  [open]
+1. The best constant in Theorem 1 (we have n log n between (1/3) and 8), and whether the labels have a cutoff given the shape.
+2. The modules K_m (kernel representations): a direct combinatorial description of k_nu.
+
+## References
+[1] The Aldous chain on cladograms mixes in order n^2 steps. arXiv 2609.16955v2, 2026.
+[2] An O(n^2) bound for the relaxation time of a Markov chain on cladograms. Random Structures and Algorithms 20 (2002) 59-70. doi 10.1002/rsa.1029.
+[3] Mixing time for a Markov chain on cladograms. Combinatorics, Probability and Computing 9 (2000) 191-204. doi 10.1017/S096354830000417X. Cited after [1] and [2]; not read in the original.
+[4] Commutation relations and Markov chains. Probability Theory and Related Fields 144 (2009) 99-136. arXiv 0712.1375.
+[5] Up-down chains and scaling limits: application to permuton- and graphon-valued diffusions. arXiv 2512.20338.
+[6] arXiv 1805.12057 (diffusion limit of the chain; Annals of Probability 48, 2020). Only the abstract was read.
