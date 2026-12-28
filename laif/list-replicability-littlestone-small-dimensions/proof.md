@@ -29,7 +29,7 @@ The sequence e_j is nondecreasing.
 
 In particular V(1) = 2, V(2) = 4, 8 <= V(3) <= 10, 16 <= V(4) <= 58 and 32 <= V(5) <= 2962. The upper bound holds for LR_eps(H) for every eps in (0,1) and every H with Ldim(H) = d. It is attained by a deterministic learner with sample size C_d eps^(-1) log(2/delta), where C_d depends only on d, and with a list that does not depend on delta. For fixed H and eps, one learner serves every delta.
 
-Section 5 proves in addition that a class with m members, 2 <= m < infinity, has LR(H) <= 1 + floor(m/2) (Proposition 4 of the README).
+Section 5 gives a self-contained proof of the bound LR(H) <= 1 + floor(m/2) for a class with m members, 2 <= m < infinity (Proposition 4 of the README, due to [694]).
 
 **Comparison.** Theorem 1.2 of [691] gives 2^(d-1) <= V(d) <= 8d 2^(36d) for d >= 1, and [693] gives V(d) <= (d+2)^d. For finite classes, Theorem 25.7 and Section 25.3 of [692] give the upper bound a_(d-1) + 1 with a_0 = 1 and a_(j+1) = a_j (2 a_j + 1), that is 2, 4, 22, 904 for d = 1, ..., 4; the values 2 and 4 are exact there. For all countable domains, iterating the recursion of [693] gives the sum of (r+1)^r over 0 <= r <= d, that is 3, 12, 76, 701, 8477 for d = 1, ..., 5, as stated in [692]. The bound U(d) = 2, 4, 10, 58, 2962 for d = 1, ..., 5 holds for all countable domains. From d = 6 on the earlier sum is smaller (126126 against U(6) = 10545934). The lower bound 2^d is known in substance; see the remark at the end of Section 2.
 
@@ -186,7 +186,7 @@ Sections 2 to 4 prove the theorem. For d = 2 both bounds are 4.
 
 ## 5. Classes with few members
 
-**Proposition.** Let H be a class with m members, 2 <= m < infinity, on a nonempty countable set X. Then LR(H) <= 1 + floor(m/2).
+**Proposition (Theorem E of [694]).** Let H be a class with m members, 2 <= m < infinity, on a nonempty countable set X. Then LR(H) <= 1 + floor(m/2).
 
 *Proof.* Let D = floor(m/2) >= 1. For a subclass A define phi, G and F as follows.
 
