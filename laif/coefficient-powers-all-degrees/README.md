@@ -33,6 +33,10 @@
 
 **Theorem 10.** Let p > 2 belong to E, and let Φ = Σ b_k X^k be a function as in Theorem 8 for which Σ b_k^p X^k has a multiple zero at X = -1. Then Φ has only finitely many distinct zeros. For p ≥ 2+ε and a given V their number is at most a constant D(ε,V). So to prove [2,∞) ⊂ E it is enough to exclude multiple zeros for functions e^(αX+β/X) Π (1+t_i X)^(m_i) with at most D(ε) different t_i, for all ε > 0 and all exponents between 2+ε and 3-δ(3).
 
+**Theorem 11.** If f has at most two distinct zeros and degree n ≤ 14, then T_p f has n distinct real zeros for every real p ≥ 2.
+
+**Theorem 12.** The polynomial f in Theorem 6 has a zero of multiplicity at least 3, or all its zeros are double except one simple zero (n odd) or two simple zeros (n even).
+
 **Which exponents can fail.** In [3, Theorem 1.1] it was shown that for f = (1+X)^n the polynomial T_p f has only real zeros in every degree exactly when p = 1 or p ≥ 2. So no other exponent belongs to E, and together with Theorems 1, 7 and 9
 
 &emsp;{1} ∪ [2, 2+δ(2)] ∪ [3-δ(3), 3+δ(3)] ∪ [4-δ(4), 4+δ(4)] ∪ ... ∪ [p0, ∞) ⊂ E ⊂ {1} ∪ [2, ∞).
@@ -50,10 +54,11 @@
 - [`EXTREMAL.md`](EXTREMAL.md): the bound on d in Theorem 6, and Theorem 10. If a multiple zero occurs, moving the zeros of f one by one gives one linear equation for each of them. These equations say that an entire function vanishes at all t_i, and it is not identically zero. In a fixed degree the second-order terms form an alternating quadratic form, whose signature bounds the number of distinct zeros.
 - [`ABOVE_TWO.md`](ABOVE_TWO.md): Theorems 7 and 8. For p > 2 the values T_p f(-e^(pλ)) have an explicit asymptotic formula where the local variance is large, uniformly in f and n, so multiple zeros can only occur where it is bounded. The formula comes from an analytic interpolation of the squares a_j². After scaling, a compact family of functions remains. For an integer q ≥ 3 no member of this family has a multiple zero, and by compactness this stays true for p near q.
 - [`NEAR_TWO_1.md`](NEAR_TWO_1.md), [`NEAR_TWO_2.md`](NEAR_TWO_2.md), [`NEAR_TWO_3.md`](NEAR_TWO_3.md): Theorem 9. The formula of `ABOVE_TWO.md` is not uniform as p tends to 2. The value Δ of the second logarithmic derivative of f at the point i times the radius decides what happens. If Δ stays bounded, the scaled sums tend to transforms of increasing weights, which have only simple real zeros. If Δ is unbounded, the asymptotic formula is recovered: by comparing a_j^(p-2) with one entire function, or, if the zeros of f lie mostly on one side of the radius, by an interpolation of the a_j whose zeros are excluded by an induction on the number of factors.
+- [`FEW_ZEROS.md`](FEW_ZEROS.md): Theorems 11 and 12. Theorem 11 is a proof with ball arithmetic: the parameters are the ratio of the two zeros and p, and explicit test points give the signs on each box. For Theorem 12 a sign rule for the equations at a double zero is compared with Newton's inequalities.
 
 ## Scope
 
-p0 is effective, but the constants in the proof give only a very large number. The numbers δ(q) and V are not computed; δ(q) comes from a compactness argument, also for q = 2. The proof gives no V that works for all p > 2 at once. Whether E contains the exponents between 2+δ(2) and 3-δ(3) is open. The proof of Theorem 5 uses computer algebra: exact integer polynomials with nonnegative coefficients (`sim/cert.py`) and interval arithmetic for (1+X)^n (`sim/base.py`); both need python-flint. The proofs are not formalized.
+p0 is effective, but the constants in the proof give only a very large number. The numbers δ(q) and V are not computed; δ(q) comes from a compactness argument, also for q = 2. The proof gives no V that works for all p > 2 at once. Whether E contains the exponents between 2+δ(2) and 3-δ(3) is open. The proof of Theorem 5 uses computer algebra: exact integer polynomials with nonnegative coefficients (`sim/cert.py`) and interval arithmetic for (1+X)^n (`sim/base.py`); both need python-flint. The proof of Theorem 11 uses ball arithmetic (`sim/two_zeros.py`). The proofs are not formalized.
 
 Sharp exponents for degrees 5 and 6 are in [quintic-coefficient-powers](../quintic-coefficient-powers/).
 
