@@ -167,5 +167,5 @@ Only textbook facts: Doob's maximal inequality for (super)martingales; Chernoff 
 - Potentials may be negative without a floor. The variant with U_i replaced by max(U_i, 0) after inhibition does not satisfy (0.1) and is not covered.
 - Not covered: the saturated linear φ with exponential leak and mean-field weights (2004.13353 with inhibition), lattices, sparse graphs, weights that depend on the receiver.
 - For ap ≤ bq, fast extinction is proved for starts with equal fixed potentials, not for every initial state.
-- The exact exponent is not determined: the lower bound c is not explicit, and J is an upper bound only.
+- The exact exponent is not determined: the lower bound c is not explicit, and J is an upper bound only. Better bounds are in `RATE.md`.
 - Initial states outside D: the law of τ/T_N is a mixture of an atom at 0 and Exp(1), with weight the probability of reaching D.
