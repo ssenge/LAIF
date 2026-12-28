@@ -2,6 +2,8 @@
 
 22 December 2026
 
+Paper: [hexagon:2612.05972](https://hexagonmath.org/2612.05972)
+
 A spiking network can be run on synapses with different delays if extra neurons keep it in step. How many
 neurons are needed when the longest delay is L? In [1] a construction with O(n + L log L) neurons was given for a
 network of n neurons, together with a lower bound of Ω(log L), and closing this gap was stated as an open problem.
