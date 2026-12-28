@@ -12,7 +12,7 @@ Three independent nonnegative random variables X_1, X_2, X_3 satisfy 0 < E max(X
 
 **Theorem 2.** 92/125 ≤ R_3(1) ≤ 0.7393 and 387/500 ≤ R_3(2) ≤ 0.7939.
 
-Section 7 treats more than three variables: an exact finite reduction for C_n (Theorem 3), a merging inequality (Theorem 4) and the bounds C_5 < 0.79068 and C_6 < 0.78341 (Theorem 5).
+Section 7 treats more than three variables: an exact finite reduction for C_n (Theorem 3) and a merging inequality (Theorem 4).
 
 The proof of the lower bound in Theorem 1 is by hand (Sections 3 to 5), except for one inequality in at most seven real parameters, Lemma 4, which is verified by a computer in exact rational arithmetic. The finite parts of Theorem 2 are exact rational computations (Section 6).
 
@@ -225,6 +225,8 @@ Propositions 5 and 6 prove Theorem 2. ∎
 
 This section treats n ≥ 2 variables with known laws. As before, V(A) is the best value over all orders of the variables in A, with V(∅) = 0, and a set function v on the subsets of [n] = {1,…,n} is *monotone* if v(A) ≤ v(B) for A ⊆ B.
 
+**Related work.** The rare huge value used below, called a premium, and a compactness argument for the constant appear in [773] (Lemma 3 and Proposition 6). Finite reductions indexed by subsets, for neighbouring quantities, are in [703] (Section 10.6), and a recursion over subsets for the optimal value is in [701] (Proposition 1.1). The formula for E(v) in Theorem 3 is not stated in the references read.
+
 ### 7.1 An exact finite reduction
 
 Let v be a monotone set function with v(∅) = 0 and v([n]) = 1. For each i let T_i be the largest convex function on [0,1] with slopes in [0,1] and
@@ -295,24 +297,11 @@ There is no jump above 1, as F_i = 1 on [1,∞). For fixed u the inner set is em
 1. Let i be the first variable and j the second. Then F_i is constant on [0,1), so dF_i on (0,1] is concentrated at 1, and e_j(1) = r_j = 0. So B_ij = 0 and E_4 ≤ 1/C_3 = 5/4.
 2. For n = 3 this is Theorem 1. Let n ≥ 4 and let i and j be two of the n − 2 variables. As before B_ij = 0, so E_n ≤ E_merged. The merged variable is of the same type: r_Y = 0, and its distribution function F_i(T_j(x))F_j(x) is constant on [0,1). Indeed F_j is a constant p there. If p = 0 the product is 0. If p > 0 then T_j(x) = 1 − p + px lies in [0,1), where F_i is constant. So the merged family has n − 1 variables, of which n − 3 are of this type, and its order values are at most 1. Repeat until three variables are left. Then E_n ≤ E_3 ≤ 1/C_3 = 5/4. ∎
 
-### 7.3 Upper bounds for five and six variables
+### 7.3 Four and more variables
 
-**Theorem 5.** C_5 < 0.79068 and C_6 < 0.78341.
+Whether C_4 = 4/5 is open. By Theorem 3 it is equivalent to E(v) ≤ 5/4 for all monotone v on the subsets of [4] with v(∅) = 0 and v([4]) = 1. The value 4/5 is approached with four variables that all matter: let X_1, X_2, X_3 be 1 with probabilities p_1, p_2, p_3 > 0 and 0 otherwise, with (1−p_1)(1−p_2)(1−p_3) = 1/2, and let X_4 be 1/(2δ) with probability δ and 1/2 otherwise. As δ → 0 all 24 orders have value tending to 1, because the variables after X_4 have value at most 1/2, and E max → 1/2 + 1/2 + (1/2)(1/2) = 5/4.
 
-*Proof.* The files `code/further/inst_C5.json` and `code/further/inst_C6.json` contain monotone set functions v with rational values, for n = 5 and n = 6. By Theorem 3, C_n ≤ 1/E(v). Finite laws are obtained as in the proof of Theorem 3 with d = 10^(−7): X_i is 1 + r_i/d with probability d, and otherwise it has distribution function T_i' on [0,1). The program `code/further/evaluate.py` computes, in rational arithmetic, E(v) and the exact ratio of the finite laws, with the best value taken over all 120 or 720 orders.
-
-| n | 1/E(v) | ratio of the finite laws, d = 10^(−7) | bound |
-|---|---|---|---|
-| 5 | 0.7906750926… | 0.7906751822… | 0.79068 |
-| 6 | 0.7834048992… | 0.7834050009… | 0.78341 |
-
-∎
-
-The two instances come from a short numerical optimization and are not claimed to be optimal. Since C_n does not increase with n, C_n < 0.78341 for all n ≥ 6.
-
-### 7.4 Four variables
-
-Whether C_4 = 4/5 is open. By Theorem 3 it is equivalent to E(v) ≤ 5/4 for all monotone v on the subsets of [4] with v(∅) = 0 and v([4]) = 1. The value 4/5 is approached with four variables that all matter: let X_1, X_2, X_3 be 1 with probabilities p_1, p_2, p_3 > 0 and 0 otherwise, with (1−p_1)(1−p_2)(1−p_3) = 1/2, and let X_4 be 1/(2δ) with probability δ and 1/2 otherwise. As δ → 0 all 24 orders have value tending to 1, because the variables after X_4 have value at most 1/2, and E max → 1/2 + 1/2 + (1/2)(1/2) = 5/4. For n ≥ 5 the exact values of C_n are open as well.
+Identical laws are a special case, so C_n is at most the best ratio for n identical laws. These i.i.d. constants follow from a recursion given in [773]: about 0.8012125 for n = 4, 0.7905410 for n = 5 and 0.7833350 for n = 6. So it is known that C_n < 4/5 from n = 5 on. The explicit i.i.d. example of [703] for n = 6 has ratio 0.790589; it is not the worst case. The exact values of C_n for n ≥ 5 are open here.
 
 ## 8. Files
 
@@ -360,11 +349,4 @@ python verify_second.py upper3_k1.json upper3_k2.json cert3_k1.json cert3_k2.jso
 
 The last program is a second, separately written check of the same four files. The outputs are in `exact.log`.
 
-Theorem 5, inside `code/further/` (about a second each):
-
-```
-python evaluate.py inst_C5.json 79068/100000
-python evaluate.py inst_C6.json 78341/100000
-```
-
-The file `setfn.py` computes T_i, r_i and E(v) from a set function. Each JSON file lists v(A) for A = 0, …, 2^n − 1, where bit i of A stands for one variable.
+Theorem 3: the file `code/further/setfn.py` contains functions that compute T_i, r_i and E(v) from a set function v, given as the list of the values v(A) for A = 0, …, 2^n − 1, where bit i of A stands for one variable. No proof depends on it.
