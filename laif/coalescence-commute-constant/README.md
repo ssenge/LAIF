@@ -29,7 +29,7 @@ Since t_com is at most twice the largest mean hitting time t_hit, this gives EC 
 
 **Theorem 4.** If every walk jumps at the same rate to a state chosen with a fixed law, independently of its present state, then EC ≤ ½(1 - 1/n)·t_com. The bound holds phase by phase: the mean time with exactly k walks is at most t_com/(2k(k-1)).
 
-**Theorem 7.** If the stationary law is uniform and the conductances are products, c(x,y) = λ a_x a_y for x ≠ y with λ > 0 and any a_x > 0, then EC ≤ ½(1 - 1/n)·t_com, for n ≥ 3 with equality only if all a_x are equal. The same bound holds for star graphs with any conductances and equal masses at all vertices.
+**Theorem 7.** If the stationary law is uniform and the conductances are products, c(x,y) = λ a_x a_y for x ≠ y with λ > 0 and any a_x > 0, then EC ≤ ½(1 - 1/n)·t_com, for n ≥ 3 with equality only if all a_x are equal. The same bound holds for star graphs with any conductances and uniform stationary law.
 
 Theorems 3, 4 and 7 and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
@@ -160,7 +160,7 @@ The scripts support the proofs; no proof depends on them.
 
 ## 6. Scope
 
-The proofs are not formalized. For general reversible chains the inequality EC ≤ ½·t_com and the sharp form for n ≥ 4 are open; the sharp form for n ≤ 3 is in [1].
+The proofs are not formalized. For general reversible chains the inequality EC ≤ ½·t_com and the sharp form for n ≥ 4 are open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
 
 ## References
 
