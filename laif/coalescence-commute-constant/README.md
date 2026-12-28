@@ -35,6 +35,8 @@ Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 give
 
 **Theorem 7.** If the stationary law is uniform and the conductances are products, c(x,y) = λ a_x a_y for x ≠ y with λ > 0 and any a_x > 0, then EC ≤ ½(1 - 1/n)·t_com, for n ≥ 3 with equality only if all a_x are equal. The same bound holds for star graphs with any conductances and uniform stationary law.
 
+**Constant ½ for four states.** Every reversible chain with 4 states satisfies EC ≤ ½·t_com, whatever its stationary law. The same bound holds, for every stationary law, for networks of any size whose conductances are all positive with ratio max c/min c ≤ 1 + 2/(n(n-1)), for the star with equal conductances, for the complete graph with equal conductances and one further state that is attached to all others with one common conductance, at least as large as that between the others, and for stars whose conductances satisfy an explicit condition. The proofs are in [`HALF.md`](HALF.md).
+
 Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
@@ -153,6 +155,7 @@ positive for small (a,b) != 0. QED
 
 ## 5. Files
 
+- `HALF.md`: the proofs for the constant ½ (four states and further classes).
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/sharper/` holds the programs for Theorem 9.
 - `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
@@ -164,7 +167,7 @@ The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, and Theorem 9 rests
 
 ## 6. Scope
 
-The proofs are not formalized. For general reversible chains the inequality EC ≤ ½·t_com and the sharp form for n ≥ 4 are open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
+The proofs are not formalized. The inequality EC ≤ ½·t_com is proved for n ≤ 4 (see [`HALF.md`](HALF.md), and [1] for n ≤ 3) and open for general reversible chains with n ≥ 5. The sharp form for general chains with n ≥ 4 is open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
 
 ## References
 
