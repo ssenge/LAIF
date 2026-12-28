@@ -1,20 +1,19 @@
-# Linear networks of all widths: from almost every start, gradient flow converges to a global minimizer for almost every target, and for every target with three to five layers
+# Deep linear networks: assuming a non-oscillation theorem, gradient flow converges to a global minimizer from almost every start, for every depth, all widths and all data
 
 Written 28 Dec 2026.
 
 Status: Proof.paper; assuming [6, Theorem 1.1] for Theorems 2 and 3 and the corollary.
 
-A linear network with N ≥ 3 layers of any widths is trained by gradient flow on the squared loss with inputs X and targets Y. If Y Xᵀ has the largest rank that X and the output width allow, almost every start converges to a global minimizer, for every depth and all widths. For each X this covers almost every Y. For three, four and five layers the conclusion holds for all widths and all data.
+A linear network of any depth and any widths is trained by gradient flow on the squared loss with inputs X and targets Y. Assuming the non-oscillation theorem [6, Theorem 1.1], for all X and Y almost every start converges to a global minimizer. The proof uses a theorem about polynomial gradient flows, which also assumes [6, Theorem 1.1]. The starts of bounded solutions along which the largest eigenvalue of the Jacobian of the field, the largest expansion rate, tends to zero and is at least c/t for some c > 0 and all sufficiently large t form a null set.
 
 | Squared loss, almost every start | Earlier results | Here, using [6, Theorem 1.1] |
 |---|---|---|
-| N ≥ 3 layers, X of full row rank, all widths | The limiting product minimizes the loss among matrices of its own rank [1, Theorem 39(a)]. Convergence to a global minimizer was conjectured in [1, Conjecture 41(a)]. | Convergence to a global minimizer for almost every Y, and for every Y if N ≤ 5 |
+| N ≥ 3 layers, X of full row rank, all widths | The limiting product minimizes the loss among matrices of its own rank [1, Theorem 39(a)]. Convergence to a global minimizer was conjectured in [1, Conjecture 41(a)]. | Convergence to a global minimizer for every N, all widths and every Y. The rank of X can be arbitrary. |
 | Assumptions 1 to 3 of [2], with the flow in the transformed weights used there | Conjecture 1 of [2], proved there for one hidden layer under an additional assumption | Convergence to a global minimizer for every number of hidden layers |
-| Four layers, squared distance to a matrix M | Convergence to a global minimizer outside regime (E) of [4] | Convergence to a global minimizer for all widths and every M, and for arbitrary data |
 
 ## Setting
 
-Let N ≥ 3, let d₀, …, d_N be positive integers, and let W_i be a real d_i × d_{i−1} matrix. For X with d₀ rows and Y with d_N rows, and equally many columns, let
+Let N ≥ 1, let d₀, …, d_N be positive integers, and let W_i be a real d_i × d_{i−1} matrix. For X with d₀ rows and Y with d_N rows, and equally many columns, let
 
 L(W) = ½ |W_N ⋯ W₁X − Y|²
 
@@ -24,34 +23,34 @@ with the Frobenius norm. The flow is W′ = −∇L(W). A set of starts is null 
 
 **Theorem 1.** For arbitrary X and Y every solution exists for all t ≥ 0, is bounded, has finite length and converges to a critical point.
 
-**Theorem 2.** If rank(Y Xᵀ) = min(rank X, d_N), almost every start converges to a global minimizer, for every N ≥ 3 and all widths. For each X this holds for almost every Y.
+Theorems 2 and 3 and the corollary assume the non-oscillation theorem [6, Theorem 1.1]. Theorem 1 does not.
 
-**Theorem 3.** For N = 3, 4, 5, all widths and arbitrary X and Y, almost every start converges to a global minimizer.
+**Theorem 2.** Let V be the gradient of a real polynomial on ℝⁿ and let λ(x) be the largest eigenvalue of DV(x). The starts of bounded solutions of x′ = V(x) with λ(x(t)) → 0 and lim inf t λ(x(t)) > 0 form a null set.
 
-**Corollary.** Conjecture 1 of [2] holds under its Assumptions 1 to 3 for every number of hidden layers. It concerns the flow in transformed weights. For two or more hidden layers this is the flow above for whitened data. One hidden layer means N = 2 and is treated by a direct argument in Section 5 of PROOF.md. For the flow in the original weights with X Xᵀ invertible, the conclusion of Conjecture 41(a) of [1] holds for N = 3, 4, 5 and every Y, and for every N ≥ 3 if Y Xᵀ is zero or has rank min(d₀, d_N).
+**Theorem 3.** For every N ≥ 1, all widths and arbitrary X and Y, almost every start converges to a global minimizer of L.
 
-Theorem 1, the case Y Xᵀ = 0 and the case of one hidden layer do not use [6]. Without [6], the conclusion of Theorem 3 is proved for three layers and arbitrary data in [3], and for four layers and a matrix target outside (E) in [4].
+**Corollary.** Conjecture 41(a) of [1] holds: if X Xᵀ is invertible, almost every start converges to a global minimizer, for every N ≥ 3, all widths and every Y. Conjecture 1 of [2] holds under its Assumptions 1 to 3 for every number of hidden layers. It concerns the flow in transformed weights, which is the flow above with identity input.
+
+For N ≥ 3, square layers, X = I and invertible Y, [5, Corollary 2] gives the same conclusion assuming [6, Theorem 1.1]. Without [6], [3, Corollary 1] proves the conclusion for three layers and arbitrary data. For four layers with X = I, [4, Theorem 1(c)] proves it without [6] outside the regime (E) defined there in terms of the widths and the rank of Y.
 
 ## Idea of the proof
 
-1. After a change of variables the loss is a constant plus half the squared distance from the product to an effective target M, whose rank is that of Y Xᵀ. Near a bad limit with positive semidefinite Hessian, block elimination leaves a residual network whose product is zero at the limit. Its target contains the positive singular values of M that the limit misses. Any remaining directions of positive curvature are eliminated by solving the corresponding gradient equations.
-2. By [6] every semialgebraic condition on the weights eventually holds or eventually fails along a solution. An extension of the comparison argument of [5] then shows that, outside a null set of starts, the Hessian of the reduced loss divided by its norm h tends to a positive semidefinite matrix of norm one.
-3. If M has full row or column rank, the mixed second derivatives with the first and the last residual layer bound every first derivative of the residual product by a multiple of h. All diagonal entries of the Hessian are then O(h²), so the limit in step 2 would have trace zero, which is impossible. This proves Theorem 2.
-4. In general let s be the distance to the limit and K the product of the middle residual layers. The gradient equations give |K| ≥ c s^(N−2). Step 2 and the kernel of the Hessian at the limit give h = O(s²). The negative curvature of the residual loss is o(h) and bounds |K| up to a constant, so |K| = o(s²). This excludes bad limits for N = 3 and N = 4.
-5. For five layers a second null set is removed. It consists of the starts whose solution has a largest expansion rate that tends to zero but is eventually at least t^(−1+ε) for some ε > 0. Solutions with the same rounded Taylor coefficients on short time intervals form groups, and within each fibre the groups are few compared with the contraction backwards in time. If the fourth residual layer has a nonzero limit, estimates along the singular directions of the second exclude the remaining solutions. A nonzero limit of the second layer is treated in the same way after transposition. If both limits vanish, the normalized Hessian again has limiting trace zero.
+1. For N = 1 the flow is solved explicitly, and for N = 2 every bad critical point, meaning a critical point that is not a global minimizer, is a strict saddle. Let N ≥ 3 from here on. After a change of variables the loss is a constant plus half the squared distance from the product to a matrix M. Strict saddles attract only a null set of starts. Near a bad limit q with positive semidefinite Hessian, block elimination leaves a residual network whose product is zero at q. Its target T contains the positive singular values of M that the limit misses. Let K be the product of its middle layers.
+2. For Theorem 2, compare positions and finitely many time derivatives. The first scale h₀ is the largest expansion rate λ. Further scales represent successively larger orders of magnitude of contracting eigenvalues of DV. Divide the kth derivative by the product of the first k scales. Non-oscillation [6] and the bounds on the scales give a finite limit for t h′/h for each scale h. Differentiate the tuple of position and scaled derivatives with respect to position, holding the scales fixed. Along each trajectory the image of this differential converges to a fixed plane. At a late time T, fix all local coordinates except those in the most expanding subspace. This defines a fibre. Within each of countably many classes, matching labels and sufficiently close scales keep the scaled differences near a common model plane. For distinct points of one fibre these differences start inside a cone where their projection onto the most expanding directions grows. They stay inside while the scales remain close. At times T exp(kA), record rounded values of log h after subtracting a common linear trend in log time for each scale. Matching records keep the scales close between samples. For large A, the growth in the number of records is outweighed by the decrease in the volumes of the balls covering their sets of free coordinates at T. Each fibre is therefore null. Fubini's theorem and the time maps give nullity of the starts.
+3. For X ≠ 0, exclude stationary starts, starts converging to strict saddles and the exceptional sets of Lemma 2 in PROOF.md, over the countable cover of its Section 5. Consider a remaining trajectory with a nonminimizing limit q. Its largest expansion rate λ tends to zero. To apply Theorem 2, suppose for a contradiction that lim inf tλ ≤ 0. Along a sequence tending to infinity, max(0, λ) = o(1/t). Let s be the distance to q and e = L(W(t)) − L(q). Evaluate K and the residual loss Hessian at the nearby point obtained by setting the fast coordinates to zero while keeping the corrected slow coordinates fixed. Let ν be the magnitude of the negative part of the least eigenvalue of this Hessian. Along the sequence, ν = o(e/s²), ν² = o(e) and |K| = O(ν). If dK(q) were nonzero, the endpoint estimates would make the term pairing the residual product with its target o(e), although its contribution to the loss is asymptotic to e. Thus dK(q) = 0.
+4. In this case the first middle layers have product zero at q, and so do the last ones, with no layer in common. Each of the two groups has a variation of size O(s) that reproduces K to first order, and together they reproduce K to second order. The mixed second derivative of the residual loss in these two variations is asymptotic to e. Each individual layer component of either variation changes K to first order by O(|K|). Since the product is affine in that layer, the residual Hessian plus ν times the identity has quadratic value O(|K|² + νs²) = o(e) on each component. Cauchy-Schwarz and summation give o(e) for the mixed value of the residual Hessian plus ν times the identity. The two variations have disjoint supports, so the identity term does not contribute, and the mixed second derivative of the residual loss is o(e). This contradiction proves lim inf tλ > 0. Theorem 2 now gives nullity of the remaining starts with bad limits.
 
 The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- Theorems 2 and 3 use [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. The results here are written proofs, without a Lean formalization. They use classical results quoted in [3] and adapt the block coordinates of [4] and [7] and the comparison argument of [5].
-- For six or more layers, convergence to a global minimizer is covered when M is zero or has full row or column rank. The null set of starts may depend on the data.
-- The theorems are about gradient flow (continuous time). Gradient descent with a finite step size is not treated, and no rate of convergence to the global minimizers is stated.
-- `sim/check_general_widths.py` tests the reduction of the data, the loss formula in block coordinates without the treatment of tied singular values, and the product identity behind the lower bound in step 4. On constructed four-layer examples of bad points it tests criticality, positive semidefiniteness and the Hessian formula. For five layers it samples the constants in two of the estimates at three scales. It does not test the comparison argument or the statements about null sets.
+- Theorems 2 and 3 and the corollary use [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. The results here are written proofs, without a Lean formalization.
+- The null set of starts may depend on the data. The theorems are about gradient flow (continuous time). Gradient descent with a finite step size is not treated. The theorems give no general rate of convergence to a global minimizer.
+- `sim/check_general_widths.py` tests the reduction of the data, the loss formula in block coordinates without the treatment of tied singular values, and the Hessian formula at constructed examples of bad points. It samples the constants in two of the estimates for five layers. `sim/check_middle_product.py` tests the two variations of step 4 on random products of two to six middle layers. Along one numerical solution in four variables, `sim/check_limit_plane.py` checks that the gap between the image of the scaled differential and the plane constructed from the current spectral data decreases at six sample times. The scripts do not test the comparison of solutions or the statements about null sets.
 
 ## Use of AI
 
-The proofs and the script were developed with the help of Claude (Anthropic).
+The proofs and the scripts were developed with the help of Claude (Anthropic).
 
 ## References
 
@@ -66,5 +65,3 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 [5] [Square linear networks of every depth and width](../linear-networks-every-depth/README.md).
 
 [6] T. Do, A. Jentzen, B. Kuckuck. *Non-oscillation of gradient trajectories for definable potentials.* arXiv:2612.33902, 2026.
-
-[7] [Square linear networks of any depth](../linear-networks-any-depth/README.md).
