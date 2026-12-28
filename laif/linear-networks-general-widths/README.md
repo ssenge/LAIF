@@ -1,4 +1,4 @@
-# Linear networks of all widths: gradient flow reaches a global minimum for almost every target, and for every target up to five layers
+# Linear networks of all widths: from almost every start, gradient flow converges to a global minimizer for almost every target, and for every target with three to five layers
 
 Written 28 Dec 2026.
 
@@ -28,7 +28,7 @@ with the Frobenius norm. The flow is W′ = −∇L(W). A set of starts is null 
 
 **Theorem 3.** For N = 3, 4, 5, all widths and arbitrary X and Y, almost every start converges to a global minimizer.
 
-**Corollary.** Conjecture 1 of [2] holds under its Assumptions 1 to 3 for every number of hidden layers. It concerns the flow in transformed weights, which is the flow above for whitened data. For the flow in the original weights with X Xᵀ invertible, the conclusion of Conjecture 41(a) of [1] holds for N = 3, 4, 5 and every Y, and for every N ≥ 3 if Y Xᵀ is zero or has rank min(d₀, d_N).
+**Corollary.** Conjecture 1 of [2] holds under its Assumptions 1 to 3 for every number of hidden layers. It concerns the flow in transformed weights. For two or more hidden layers this is the flow above for whitened data. One hidden layer means N = 2 and is treated by a direct argument in Section 5 of PROOF.md. For the flow in the original weights with X Xᵀ invertible, the conclusion of Conjecture 41(a) of [1] holds for N = 3, 4, 5 and every Y, and for every N ≥ 3 if Y Xᵀ is zero or has rank min(d₀, d_N).
 
 Theorem 1, the case Y Xᵀ = 0 and the case of one hidden layer do not use [6]. Without [6], the conclusion of Theorem 3 is proved for three layers and arbitrary data in [3], and for four layers and a matrix target outside (E) in [4].
 
@@ -44,7 +44,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- Theorems 2 and 3 use [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. The results here are written proofs, without a Lean formalization. They use classical results quoted in [3] and adapt the block coordinates of [4] and the comparison argument of [5].
+- Theorems 2 and 3 use [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. The results here are written proofs, without a Lean formalization. They use classical results quoted in [3] and adapt the block coordinates of [4] and [7] and the comparison argument of [5].
 - For six or more layers, convergence to a global minimizer is covered when M is zero or has full row or column rank. The null set of starts may depend on the data.
 - The theorems are about gradient flow (continuous time). Gradient descent with a finite step size is not treated, and no rate of convergence to the global minimizers is stated.
 - `sim/check_general_widths.py` tests the reduction of the data, the loss formula in block coordinates without the treatment of tied singular values, and the product identity behind the lower bound in step 4. On constructed four-layer examples of bad points it tests criticality, positive semidefiniteness and the Hessian formula. For five layers it samples the constants in two of the estimates at three scales. It does not test the comparison argument or the statements about null sets.
@@ -66,3 +66,5 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 [5] [Square linear networks of every depth and width](../linear-networks-every-depth/README.md).
 
 [6] T. Do, A. Jentzen, B. Kuckuck. *Non-oscillation of gradient trajectories for definable potentials.* arXiv:2612.33902, 2026.
+
+[7] [Square linear networks of any depth](../linear-networks-any-depth/README.md).

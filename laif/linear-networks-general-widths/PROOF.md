@@ -733,7 +733,7 @@ Each endpoint pure value is $O(|K|^2)=o(h)$ as well. The normalized Hessian ther
 
 [2] [Four-layer linear networks](../linear-networks-four-layers/PROOF.md).
 
-[3] [Linear networks of any depth](../linear-networks-any-depth/PROOF.md).
+[3] [Square linear networks of any depth](../linear-networks-any-depth/PROOF.md).
 
 [4] [Square linear networks of every depth and width](../linear-networks-every-depth/PROOF.md).
 
