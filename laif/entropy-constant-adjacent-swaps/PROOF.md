@@ -16,7 +16,7 @@ All norms are for uniform probability measures. Put x = pi/(2n) and
  p_{m,n} = sin((m-1)x)/(sin((m-1)x) - sin((m-3)x)).  
 
 **Proposition ([1], Section 2).** Let n >= 4. If, for every m in {n, n-2, n-4, ...} with m >= 4,  
- ||Th||_{2p-1} <= ||h||_p for all h >= 0, with p = p_{m,n},   (1.1)  
+ ||Th||\_{2p-1} <= ||h||\_p for all h >= 0, with p = p_{m,n},   (1.1)  
 then kappa_perm(n) = 1 - cos(pi/n).  
 
 This is what the proof of Theorem 1 in [1] shows. There the two outermost labels are revealed step by step, with m labels left at each step. The last two or three sites are handled by an exact argument for every n, and kappa_perm(n) <= 1 - cos(pi/n) holds for every n. In [1] large n is used only to obtain (1.1).  
@@ -36,7 +36,7 @@ So Theorem 1 follows from (1.1) for these 16 pairs (m,n):
 **Theorem 2.** (1.1) holds for these 16 pairs.  
 
 Put t = 1/(2p-1), s = 1+t, q = 2p-1, H = h^{q/2}, normalized to EH = 1. For all 16 pairs 0 < t < 1/2. E is the uniform mean over ordered pairs i != j, or over i.  
-Let M_r be the power mean of order r. For the four entries z = (a,b,c,d) = (H_ij, H_il, H_kj, H_kl) of a rectangle, E(Th)^q = E M_{2t}(z)^2 and (E h^p)^{q/p} = ||H||_s^2. So (1.1) is the inequality E M_{2t}(z)^2 <= ||H||_s^2.  
+Let M_r be the power mean of order r. For the four entries z = (a,b,c,d) = (H_ij, H_il, H_kj, H_kl) of a rectangle, E(Th)^q = E M_{2t}(z)^2 and (E h^p)^{q/p} = ||H||\_s^2. So (1.1) is the inequality E M_{2t}(z)^2 <= ||H||\_s^2.  
 
 ## 2. A family of quadratic majorants
 
@@ -55,12 +55,12 @@ For tau = 0 only c1 = 0 is needed, which is (6.3) of [1]. Where tau > 0 is used,
 Averaging: E M_{2t}(z)^2 <= <H, K_tau H>, K_tau = 4 beta^2 I + 4 beta gamma (Q_1+Q_2) + 4 gamma^2 Q. Here Q_1, Q_2 and Q average over all ways to replace the first, the second, or both labels by unused ones.  
 Write q0 = 4 beta^2, b0 = 8 beta gamma, o0 = 4 gamma^2. Eigenvalues: constants s0 = 4(beta+gamma)^2; symmetric additive lam = q0 + b0(1/2 - 1/(m-2)) - 2 o0/(m-2); antisymmetric additive lm = q0 + b0/2;  
 symmetric with zero row sums k = q0 - b0/(m-2) + 2 o0/((m-2)(m-3)); antisymmetric with zero row sums ka = q0 - b0/(m-2).  
-It suffices that Phi := ||H||_s^2 - <H,K_tau H> >= 0 for some tau (tau may depend on H).  
+It suffices that Phi := ||H||\_s^2 - <H,K_tau H> >= 0 for some tau (tau may depend on H).  
 
 ## 3. An exact identity
 
 w = (H+H^T)/2, v = (H-H^T)/2; R_i, C_i row and column means; W_i = (R_i+C_i)/2 - 1, phi_i = (m-1)(R_i-C_i)/(2m); alpha = (m-1)/(m-2); c_s = k - lam, c_a = lm - ka; y = mean phi_i^2, e = mean phi_i^4. Then  
- Phi = ||H||_s^2 - s0 + k - k E w^2 - lm E v^2 + c_s E[(alpha(W_i+W_j))^2] + c_a E(v_ij - (phi_i - phi_j))^2.   (3.1)  
+ Phi = ||H||\_s^2 - s0 + k - k E w^2 - lm E v^2 + c_s E[(alpha(W_i+W_j))^2] + c_a E(v_ij - (phi_i - phi_j))^2.   (3.1)  
 Proof: alpha(W_i+W_j) and phi_i - phi_j are the additive parts of w-1 and v, on which K_tau has eigenvalues lam and lm instead of k and ka. QED  
 Moments used, for D = phi_i - phi_j, S = phi_i^2 + phi_j^2, x = phi_i phi_j: E S = 2y, E x = -y/(m-1), E(phi_i^4+phi_j^4) = 2e, E(S x) = -2e/(m-1), E x^2 = (m y^2 - e)/(m-1).  
 Range: y^2 emin(m) <= e <= y^2 (m^2-3m+3)/(m-1), emin = 1 (m even), exact minimum over critical points (m odd, verify.emin). S <= m y, |phi_i| <= sqrt((m-1)y).  

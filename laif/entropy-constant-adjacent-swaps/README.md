@@ -26,7 +26,7 @@ So for these n the relative entropy of the whole permutation shrinks at least by
 
 By [1, Section 2], κ_perm(n) = 1 - cos(π/n) follows if for every m = n, n-2, n-4, ... with m ≥ 4
 
-&emsp;‖Th‖_{2p-1} ≤ ‖h‖_p for all h ≥ 0, with p = sin((m-1)x) / (sin((m-1)x) - sin((m-3)x)) and x = π/(2n).
+&emsp;‖Th‖\_{2p-1} ≤ ‖h‖\_p for all h ≥ 0, with p = sin((m-1)x) / (sin((m-1)x) - sin((m-3)x)) and x = π/(2n).
 
 The norms are taken with respect to uniform probability measures.
 
