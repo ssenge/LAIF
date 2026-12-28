@@ -12,9 +12,9 @@ In [1] it is conjectured that computing the minimum degree of a simple graph req
 | 4 | Ω(√n) for a promise decision problem on degrees mod M, with weights in Z_M and the oracle returning the cut mod M, M = 2^k ≥ 4 | proved in Section 6 |
 | 5 | n/7 − 2 classical randomized cut queries on the same kind of family, so a Θ(√n) against Θ(n) separation | lower bounds proved in Section 10, O(√n) upper bound cited |
 | 6 | Ω(n/log n) classical randomized cut queries on simple graphs, by a reduction from set disjointness | proved in Section 10 |
-| 7 | Θ(√n) quantum queries on simple graphs when each query returns the cut mod 4, with no restriction on the query sets | lower bound proved in Section 11, upper bound on paper there |
+| 7 | Θ(√n) quantum queries on simple graphs when each query returns the cut mod 4, with no restriction on the query sets | lower bound proved in Section 11; upper bound in Lean, assuming the guarantee of quantum minimum finding (Section 9) |
 | 8 | Ω(min{n^{1/4}/(K√log K), √n/(K² log K log n)}) quantum queries on simple graphs when each query returns the cut mod K, K ≥ 3 | on paper, Section 12 |
-| 9 | Ω(√n/B) on simple graphs with integer answers, for algorithms whose queries all have weight at most B on the hidden degree bits | on paper, Section 12 |
+| 9 | Ω(√n/B) on simple graphs with integer answers, for algorithms whose queries all have weight at most B on the hidden degree bits | proved in Section 12, in Lean |
 
 All lower bounds and lemmas below, except those of Section 12, are machine-checked in Lean, assuming two classical theorems as explicit hypotheses: the approximate degree of AND_n and the randomized communication complexity of disjointness. The O(√n) upper bound from quantum minimum finding is cited and not machine-checked, and the words "tight" and "separation" rest on it. The same holds for Proposition 9, which also uses minimum finding. Section 9 gives the theorem names and the scope. The scripts in `sim/` test the identities on small instances, and their limits are listed in their docstrings. All sums in the proofs are finite.
 
@@ -171,6 +171,7 @@ The results are machine-checked end to end in `lean/`, with Lean 4.36.0-rc1 and 
 **Two classical theorems are hypotheses.** They are stated in `lean/CutQuery/Model.lean` and appear as explicit assumptions of the theorems that use them:
 
 - `AndApproxDegree`: a real polynomial that approximates AND_k within 1/3 on the cube has degree at least c√k [2].
+- `FindSpec`: quantum minimum finding over the n degrees returns a vertex of minimum degree with probability at least 1/2, using at most `mfCalls n` = ⌈22.5√n + 1.4 log₂² n⌉ evaluations of a degree oracle (the guarantee of quantum minimum finding used in [1]). `EvalSpec`: the answer law of an evaluation of the degree of u is the output law of the explicit four-query circuit `degAlg u`, which Lean proves computes deg u exactly. In the proof of `mod4_upper_bound` each evaluation is paid as 4 cut queries (`dqCost`).
 - `DisjLowerBound`: a distribution over deterministic protocols that decides disjointness of k-bit strings with error at most 1/3 on every input communicates at least ck bits [5, 6].
 
 | Result | Lean theorem | Hypothesis |
@@ -181,6 +182,11 @@ The results are machine-checked end to end in `lean/`, with Lean 4.36.0-rc1 and 
 | Global minimum cut, on 2n vertices | `quantum_mincut_bound`, `isMinCut_liftW` | `AndApproxDegree` |
 | Modular model | `modular_bound` | `AndApproxDegree` |
 | Theorem 8, simple graphs with answers mod 4 | `mod4_simple_bound`, `isSimple_tri`, `card_diag_le` | `AndApproxDegree` |
+| Theorem 12, restricted labels: `√n ≤ 20π T B` (the constant is 10π in `√L ≤ 10π T B`) | `restricted_bound`, `restricted_bound_n`, hybrid inequality `QAlg.state_diff_le` | none |
+| Theorem 12, query sets of at most s₀ vertices (or complements), phases within ε of an integer | `restricted_small_sets` (`√n ≤ 10π T √s₀`), `restricted_small_phase` (`1 ≤ 10π T ε`) | none |
+| Proposition 9, the four-query circuit computes deg u exactly on simple graphs | `degAlg_errAt`, `degAlg_acc`, `degAlg_state0` to `degAlg_state4` | none |
+| Proposition 9, mod 4 with O(√n) queries: every run at most 568√n + 16 cut queries, failure probability at most 1/4 | `mod4_upper_bound` | `FindSpec`, `EvalSpec` |
+| Item 7, Θ(√n) with answers mod 4 | `mod4_theta` | `AndApproxDegree`, `FindSpec`, `EvalSpec` |
 | Lemma 2 | `sparsity_cut` | none |
 | Lemmas 3 and 5 | `exists_small_gamma` | none |
 | Lemma 4 | `visible_card` | none |
@@ -191,7 +197,7 @@ The results are machine-checked end to end in `lean/`, with Lean 4.36.0-rc1 and 
 | n singleton queries compute the minimum degree | `singleton_upper_bound` | none |
 | n phase queries compute the minimum degree with error 0, so the premise of Theorem 1 can be met for every n and C | `readAll_errAt`, `quantum_premise_holds` | none |
 
-**Not machine-checked:** the O(√n) upper bound from quantum minimum finding. It is cited, and it is what makes the quantum bound tight and gives the Θ(√n) side of every separation claim. The Lean files prove only that n phase queries suffice. Proposition 9 is proved on paper and uses minimum finding, so it is not machine-checked either.
+**Not machine-checked:** the O(√n) upper bound for integer answers from quantum minimum finding. It is cited, and it is what makes the quantum bound tight and gives the Θ(√n) side of the separation claims for integer weights; the Lean files prove only that n phase queries suffice there. For answers mod 4, Proposition 9 is checked in Lean with the minimum-finding guarantee `FindSpec` as hypothesis. Theorem 10 and Proposition 11 (answers mod K) are not machine-checked.
 
 **What the check does not cover.** Lean checks the proofs against the definitions in `Model.lean`, so the theorems mean what those definitions say. Their modelling choices are these. A classical algorithm is a distribution with finite support over deterministic adaptive algorithms making exactly T queries, and a shorter algorithm can pad its queries. A quantum algorithm acts on a finite basis, alternates unitaries with diagonal queries, and measures in the basis at the end. A graph is a function from pairs u < v to the integers. The Model section's simulation of other answer registers is checked in the direction a lower bound needs, from an answer-register algorithm to phase queries (`GenAlg.sim`). The converse is not formalized. Apart from the theorems that name C, the constants are existential.
 
@@ -286,7 +292,7 @@ The exact zeros come from evenness: ⟨G(ℓ, m), δ_x⟩ is always even, so at 
 
 ## 12. Simple graphs: answers mod K, and restricted query sets
 
-The two results here use the family of Section 11 and are proved on paper only. For both, `e(t)` means exp(2πit) and `θ = 2z/N`, where N = K in the mod K model. By the identity of Section 11, the part of a query's phase that depends on U is e(θ Yᵀ U Q).
+The two results here use the family of Section 11. Theorem 12 and its corollaries are machine-checked (Section 9); Theorem 10 and Proposition 11 are proved on paper only. For both, `e(t)` means exp(2πit) and `θ = 2z/N`, where N = K in the mod K model. By the identity of Section 11, the part of a query's phase that depends on U is e(θ Yᵀ U Q).
 
 **Answers mod K.** A query is |x, z⟩ → e(z cut_A(x)/K) |x, z⟩ with z ∈ Z_K. For K ≤ 2 we have θ ∈ Z, so on this family the answers do not depend on U, and no algorithm exists.
 
@@ -320,9 +326,9 @@ So a gap of about n^{1/4} remains at small K, other than K = 4.
 
 **Theorem 12.** Suppose that an algorithm computes the minimum degree with error at most 1/3 on the graphs A(U) with zero bits above the diagonal, and that on these inputs every label (x, z) in its query register has B(x, z) ≤ B. Then its number of queries T satisfies T B = Ω(√n).
 
-*Proof.* Let ψ be the final state on h = 1^L and ψ_j the one on h = 1^L − e_j. The algorithm separates them, so ‖ψ − ψ_j‖ ≥ 1/3 for every j. On a label, the two oracles differ by the factor e(w_j), with w_j = θ Y_j Q_j. So with ψ_t the state before query t on h = 1^L, the hybrid argument gives
+*Proof.* Let ψ be the final state on h = 1^L and ψ_j the one on h = 1^L − e_j. The algorithm separates them: the acceptance probabilities are at least 2/3 and at most 1/3, so the norms of the accepting parts are at least 4/5 and at most 3/5, and ‖ψ − ψ_j‖ ≥ 1/5 for every j. On a label, the two oracles differ by the factor e(w_j), with w_j = θ Y_j Q_j. So with ψ_t the state before query t on h = 1^L, the hybrid argument gives
 
-    L/3 ≤ Σ_j ‖ψ − ψ_j‖ ≤ Σ_t Σ_j ‖(1 − e(w_j)) ψ_t‖ ≤ Σ_t √L (Σ_j ‖(1 − e(w_j)) ψ_t‖²)^{1/2} ≤ T √L · 2πB,
+    L/5 ≤ Σ_j ‖ψ − ψ_j‖ ≤ Σ_t Σ_j ‖(1 − e(w_j)) ψ_t‖ ≤ Σ_t √L (Σ_j ‖(1 − e(w_j)) ψ_t‖²)^{1/2} ≤ T √L · 2πB,
 
 by Cauchy-Schwarz over j, |1 − e(w)| ≤ 2π‖w‖, and Σ_j ‖w_j‖² = ‖θ‖² s(x) ≤ B² on each label. ∎
 
