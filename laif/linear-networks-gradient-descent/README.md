@@ -58,6 +58,8 @@ The last condition holds for steps η_k = c/√k and fails for constant steps. [
 
 For fixed X ≠ 0 the rank condition on M holds for almost every Y. The exceptional set of Y does not depend on the hidden widths, the depth, B or the steps. Constant steps within the step bounds are included. The proof is in [PROOF_ZERO_PRODUCT.md](PROOF_ZERO_PRODUCT.md).
 
+For gradient flow of a smooth function on a Riemannian manifold, Theorem 1.3 of [8] shows that the initial points whose flow converges to a tamed weakly strict saddle form a null set. Tamed is a condition on the lowest-order nonzero Taylor term at the saddle, and the class includes saddles with a degenerate Hessian. This is a result for gradient flow and is not used here.
+
 ## Idea of the proof
 
 1. By [1] every start in B converges to a critical point. Only a null set of starts converges to critical points with a negative Hessian eigenvalue. For three layers there can be further critical points q that are not global minimizers and have a positive semidefinite Hessian. The remaining task is to show that they attract only a null set.
@@ -97,3 +99,5 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 [6] P. Bégout, J. Bolte, T. Mariotti, F. J. Silva Álvarez. *Gradient extremals, talwegs, valleys, and directional alignment for generic gradient descent.* arXiv:2604.11213, 2026.
 
 [7] G. M. Nguegnang. *Convergence analysis of training deep linear neural networks.* Doctoral thesis, LMU Munich, 2026. doi:10.5282/edoc.37407. Theorem 4.3.6.
+
+[8] E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. *Avoidance of non-strict saddle points by blow-up.* arXiv:2511.23268, 2025.
