@@ -30,7 +30,7 @@ Proofs: [`proofs/PROOFS.md`](proofs/PROOFS.md).
 
 ## Checks
 
-`python sim/check.py` (NumPy, SciPy, one core, a few seconds) tests the combinatorial lemmas on small graphs and solves for the extinction time exactly. For γ = 0.1 the ratio E τ²/(2(E τ)²), which is 1 for an exponential law, is 0.9994 on a path of 10 neurons, 0.9999 on a cycle of 10 and 1.0000 on a 3 × 3 grid.
+`python sim/check.py` (NumPy, SciPy, NetworkX, one core, a few seconds) tests the combinatorial lemmas on small graphs and solves for the extinction time exactly. For γ = 0.1 the ratio E τ²/(2(E τ)²), which is 1 for an exponential law, is 0.9994 on a path of 10 neurons, 0.9999 on a cycle of 10 and 1.0000 on a 3 × 3 grid.
 
 ## Scope
 
