@@ -53,7 +53,7 @@ Critical points without a negative Hessian eigenvalue are also studied in [6], f
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use the classical theorems listed in Section 2 of PROOF.md, among them the theorem of [5] on limit directions and on the remaining length.
-- The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated, nor are four or more layers.
+- The theorem is about gradient flow (continuous time). Gradient descent with a finite step size and four or more layers are not treated here. Gradient descent on three layers under a small-step condition is covered in [linear-networks-gradient-descent](../linear-networks-gradient-descent/README.md).
 - "Almost every" cannot be replaced by "every": for example, the start W₁ = W₂ = W₃ = −1 with target 1 in one dimension converges to 0.
 - For X Xᵀ = I, no rate is given when 1 ≤ ρ < min(d, d₀) and both hidden widths exceed ρ, outside case (c). For other data only convergence is stated.
 - `sim/check_three_layers.py` checks the change of coordinates, the scaling identities and the exceptional set of case (d) numerically, and runs the flow from 20 random starts in four small width patterns.

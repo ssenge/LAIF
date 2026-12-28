@@ -50,7 +50,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 ## Scope
 
 - Corollary 2 uses [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. Theorems 1 and 2 are written proofs, without a Lean formalization. They use classical theorems and results proved in [3], [4] and [5].
-- All layers are square and M is invertible. The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated. No rate of convergence to the global minimizers is stated.
+- All layers are square and M is invertible. The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated here; for three layers with steps under a small-step condition see [linear-networks-gradient-descent](../linear-networks-gradient-descent/README.md). No rate of convergence to the global minimizers is stated here. An exponential rate from almost every start is shown in [linear-networks-exponential-rate](../linear-networks-exponential-rate/README.md), assuming the non-oscillation theorem cited there for three or more layers.
 - `sim/check_every_depth.py` tests the gradient formula, the cyclic trace inequality and the sharpness example. On three small networks it tests non-negativity of the trace, prints tr H / |H|² and tests the decrease of |g| / |H|. It estimates both decay rates on one balanced solution with n = 1 and N = 3.
 
 ## Use of AI
