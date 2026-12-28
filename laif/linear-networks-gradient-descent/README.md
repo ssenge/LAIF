@@ -1,16 +1,17 @@
-# Gradient descent on three-layer linear networks converges to a global minimizer from almost every start
+# Gradient descent on linear networks with three layers, and with four layers for almost every target, converges to a global minimizer from almost every start
 
 Written 28 Dec 2026.
 
 Status: Proof.paper.
 
-A linear network is trained by gradient descent on the squared loss with inputs X and targets Y. For two layers it is known that almost every start leads to a global minimizer [1, 7]. The same was conjectured for three or more layers in [1, 7]. Here it is proved for three layers, for all widths, under the step size condition of [1], for constant steps and for steps that tend to zero not faster than C/k. The proof also covers some deeper networks. For gradient flow, the limit of small steps, the same question was raised in [2]. It is answered for every depth in [4], assuming a non-oscillation theorem for gradient flows. No such assumption is used here.
+A linear network is trained by gradient descent on the squared loss with inputs X and targets Y. For two layers it is known that almost every start leads to a global minimizer [1, 7]. The same was conjectured for three or more layers in [1, 7]. Here it is proved for three layers, for all widths, under the step size condition of [1], for constant steps and for steps that tend to zero not faster than C/k. For four layers it is proved for all widths, fixed X and almost every target Y. For more layers some cases are covered. For gradient flow, the limit of small steps, the same question was raised in [2]. It is answered for every depth in [4], assuming a non-oscillation theorem for gradient flows. No such assumption is used here.
 
 | Squared loss, gradient descent, X of full row rank, almost every start in a bounded set | Earlier results [1, 7] | Here |
 |---|---|---|
 | Two layers | Convergence to a global minimizer | Also covered by the proof |
 | Three layers | The limiting product minimizes the loss among matrices of its own rank k [1, 7]. Convergence to a global minimizer was conjectured [1, 7]. | Convergence to a global minimizer, for all widths and every Y, under the same step size condition |
-| Four or more layers | As for three layers | Convergence to a global minimizer in the cases of Theorem 3 |
+| Four layers | As for three layers | Convergence to a global minimizer, for all widths, fixed X and almost every Y, under the same step size condition |
+| Five or more layers | As for three layers | Convergence to a global minimizer in the cases of Theorems 3 and 5 |
 
 ## Setting
 
@@ -18,7 +19,7 @@ Let W_i be a real d_i × d_{i−1} matrix for i = 1, …, N. For X with d₀ row
 
 L(W) = ½ |W_N ⋯ W₁X − Y|², W(k+1) = W(k) − η_k ∇L(W(k)).
 
-The norm | · | is the Frobenius norm and ‖ · ‖ is the spectral norm. The steps η_k > 0 are fixed in advance. Almost every start means all starts outside a set of Lebesgue measure zero, which may depend on the data and the steps.
+The norm | · | is the Frobenius norm and ‖ · ‖ is the spectral norm. The steps η_k > 0, k = 1, 2, …, are fixed in advance. Almost every start means all starts outside a set of Lebesgue measure zero, which may depend on the data and the steps.
 
 The step size condition of [1] reads as follows. Let X have full row rank and let B be a bounded set of starts. Put L_B = sup_B L and M_B = (√(2L_B) + ‖Y‖)/σ_min(X), where σ_min(X) > 0 is the smallest of the d₀ singular values of X. Suppose that ‖W_{j+1}ᵀW_{j+1} − W_jW_jᵀ‖ ≤ αδ on B for all j < N, with δ > 0 and 0 ≤ α < 1. Put K = M_B^(2/N) + (N+1)²δ and B_δ = 2eN K^(N−1) ‖X‖² + √e N K^(N/2−1) ‖XYᵀ‖. Then the condition is
 
@@ -38,25 +39,38 @@ and the steps are either constant, or satisfy η_k ≥ C/k for some C > 0 and η
 - N = 4, and M has full row rank or full column rank, or the middle hidden width d₂ is one,
 - any N, and Y Xᵀ = 0 or all hidden widths are one.
 
-**Theorem 4 (limiting direction).** Let L be a real polynomial on ℝⁿ, let the steps be bounded by η̄ with Σ η_k = ∞, and let x(k+1) = x(k) − η_k∇L(x(k)) converge to q without reaching a critical point. Suppose that η̄ ‖D²L(q)‖ < 2 and |∇L(x(k))| = o(|x(k) − q|). Then the direction (x(k) − q)/|x(k) − q| converges, and the sum of its changes is finite. There are a rational p > 2 and l > 0 with L(x(k)) − L(q) ~ l |x(k) − q|^p, and |x(k) − q|^(2−p) is comparable to η_0 + … + η_{k−1}.
+**Corollary (four layers, almost every target).** Let N = 4 and fix X ≠ 0. For almost every Y the matrix M has full rank, so Theorem 3 applies for all widths. If X has full row rank, this is the case N = 4 of the conjecture for almost every Y. The exceptional set of Y does not depend on B or the steps.
+
+**Theorem 4 (limiting direction).** Let L be a real polynomial on ℝⁿ, let the steps be bounded by η̄ with Σ η_k = ∞, and let x(k+1) = x(k) − η_k∇L(x(k)) converge to q without reaching a critical point. Suppose that η̄ ‖D²L(q)‖ < 2 and |∇L(x(k))| = o(|x(k) − q|). Then the direction (x(k) − q)/|x(k) − q| converges, and the sum of its changes is finite. There are a rational p > 2 and l > 0 with L(x(k)) − L(q) ~ l |x(k) − q|^p, and, as k → ∞, |x(k) − q|^(2−p) is comparable to η₁ + … + η_{k−1}.
 
 For gradient flows, the convergence of the direction is a classical conjecture of Thom that has been proved [3]. For gradient descent, limiting directions were studied in [5] at strongly convex minima and in [6] for generic functions. Theorem 4 treats the case of slow convergence, where the limiting direction lies in the kernel of the Hessian at q.
+
+**Theorem 5 (further widths).** Let N ≥ 4. Almost every start in B converges to a global minimizer, under the conditions of Theorem 1 with N in place of 3 and also under the conditions of Theorem 2, in these cases:
+
+- every pair of consecutive hidden widths contains a one, for every X and Y allowed by these conditions,
+- N ≤ 6 and d₁ = d_{N−1} = 1, for every X and Y allowed by these conditions,
+- N = 5 and two hidden widths are one, for fixed X ≠ 0 and almost every Y,
+- d₁ = d_{N−1} = 1, or rank X = d_N = 1, for every N and all other widths, if in addition Σ η_k² (1 + t_k)^(−2/(N−2)) < ∞ with t_k = η₁ + … + η_{k−1}.
+
+The last condition holds for steps η_k = c/√k and fails for constant steps. [PROOF_DEEPER.md](PROOF_DEEPER.md) gives more general conditions on the positions of the widths equal to one, among them the rank of M.
 
 ## Idea of the proof
 
 1. By [1] every start in B converges to a critical point. Only a null set of starts converges to critical points with a negative Hessian eigenvalue. For three layers there can be further critical points q that are not global minimizers and have a positive semidefinite Hessian. The remaining task is to show that they attract only a null set.
-2. Near such a point the loss is described by a residual network with three factors X₃, X₂, X₁ and a target D of omitted singular values. At q the factor X₂ and the blocks of X₁ and X₃ that act on D vanish. Eliminate the directions in which the Hessian is positive. Iterates that never come close to the resulting surface, compared with the size of the gradient there, converge at a geometric rate, and their starts form a null set. The others follow the surface slowly, so Theorem 4 gives a limiting direction.
+2. Near such a point the loss is described by a residual network with three factors X₃, X₂, X₁ and a target D of omitted singular values. At q the factor X₂ and the blocks of X₁ and X₃ that act on D vanish. Eliminate the directions in which the Hessian is positive. Iterates that never come close to the resulting surface, compared with the size of the gradient there, converge exponentially fast in the elapsed time η₁ + … + η_{k−1}, and their starts form a null set. The others follow the surface slowly, so Theorem 4 gives a limiting direction.
 3. The loss is a quadratic polynomial in the middle factor X₂. Scaling X₂ by a factor λ changes the loss, to first order at λ = 1, at a rate at least equal to the excess loss. Combined with Theorem 4 this shows that X₂ is not negligible: its component of the limiting direction is not zero.
 4. The first nonconstant Taylor term of the loss on the surface is then a cubic. It contains the trace of the product of D, these two outer blocks and X₂. Changing the two outer blocks together gives this cubic a negative second derivative at the limiting direction.
 5. Compare two iterations with nearby limiting points and directions. In the negative direction their difference grows by factors whose product is infinite, so it cannot stay bounded unless the two agree in a suitable projection. The starts converging to such points therefore lie, up to countably many pieces, on graphs of lower dimension, which are null sets.
 
-The complete proofs are in [PROOF.md](PROOF.md). They use static facts about the loss from [4] and, under condition (L), the boundedness and convergence results of [1].
+For Theorem 5, widths equal to one cut the product into scalar chains with separate variables. Steps 4 and 5 are applied to the leading term of the product of these chains: the negative direction comes from a mixed second derivative of two factors, or from a single short chain. If the endpoint term vanishes in the limiting direction, the expansion in step 5 is taken in the joint positive spectral space of the endpoint form and the middle Hessian. The two cases with the series condition on the steps use in addition an estimate for the volume of a set of starts along the iteration.
+
+The complete proofs are in [PROOF.md](PROOF.md), and in [PROOF_DEEPER.md](PROOF_DEEPER.md) for the corollary and Theorem 5. They use static facts about the loss from [4] and, under condition (L), the boundedness and convergence results of [1].
 
 ## Scope
 
-- The case N ≥ 4 of the conjecture is covered only in the situations of Theorem 3.
-- The results are written proofs, without a Lean formalization. Theorems 1 to 3 give no rate of convergence. The condition (L) of [1] allows only small steps, and the theorems say nothing about larger ones.
-- `sim/check_descent.py` checks the descent inequality under (L) on random starts with X = I and widths 2 and 3, follows starts near four critical points that are not global minimizers until the loss is below 0.001, and compares Theorem 4 with two polynomials in the plane. It does not test the statements about null sets.
+- For four layers, targets with rank-deficient M outside the cases above are not covered here. For five or more layers, cases outside Theorems 3 and 5 and the conditions of [PROOF_DEEPER.md](PROOF_DEEPER.md) are not covered.
+- The results are written proofs, without a Lean formalization. Theorems 1 to 3 and 5 give no rate of convergence. The condition (L) of [1] allows only small steps, and the theorems say nothing about larger ones.
+- `sim/check_descent.py` concerns three layers. It checks the descent inequality under (L) on random starts with X = I and widths 2 and 3, follows starts near four critical points that are not global minimizers until the loss is below 0.001, and compares Theorem 4 with two polynomials in the plane. It does not test the statements about null sets.
 
 ## Use of AI
 
