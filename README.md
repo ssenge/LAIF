@@ -1291,6 +1291,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 770. S. Lachapelle, T. Deleu, D. Mahajan, I. Mitliagkas, Y. Bengio, S. Lacoste-Julien, Q. Bertrand. Synergies between disentanglement and sparsity: generalization and identifiability in multi-task learning. arXiv:2211.14666, 2022.
 771. S. Zhang, G. Peyré. Global exponential convergence of two-layer linear network training. arXiv:2610.09356, 2026.
 772. C. Josz, W. Ouyang. Computing Kurdyka-Łojasiewicz exponents via composition and symmetry. arXiv:2602.22553, 2026.
+773. Y. García-Argüelles. Eventual equality of order-selection and I.I.D. prophet inequalities. Zenodo, 2026. https://doi.org/10.5281/zenodo.25507492.
 
 ## Copyright
 
