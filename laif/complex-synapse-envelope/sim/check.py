@@ -76,20 +76,30 @@ def walk(m):
 for t in (1, 5, 20, 100):
     m = 2 * math.ceil(math.sqrt(32 * t)); assert S(*walk(m), .5, t) >= 1 / (2 * m) >= 1 / (4 * math.sqrt(32 * t) + 4)
 
-# Theorem 10: shift register, coefficients a_k against the formula
-def register(L, b):
-    st = [(f, c) + q for f in range(L) for c in range(f + 1) for q in itertools.product((0, 1), repeat=b)]
-    ix = {x: i for i, x in enumerate(st)}; A = np.zeros((2, len(st), len(st)))
-    for x in st:
-        for e in (0, 1):
-            f, c, q = x[0], x[1] + e, x[2:]
-            A[e][ix[x], ix[(f + 1, c) + q if f + 1 < L else (0, 0, int(2 * c > L)) + q[:-1]]] = 1
-    return A[1], A[0], np.array([2. * x[-1] - 1 for x in st])
-for L, b in ((3, 1), (3, 3), (5, 2)):
-    P, D, w = register(L, b); assert len(w) == L * (L + 1) // 2 * 2**b
-    T = (P + D) / 2; pi = np.ones(len(w)) / len(w)
-    for _ in range(4000): pi = (pi + pi @ T) / 2
-    g = math.comb(L - 1, (L - 1) // 2) / 2**(L - 1); assert g >= 1 / math.sqrt(2 * L); v = w
-    for k in range(2 * b * L):
-        assert abs(.5 * pi @ (P - D) @ v - g * max(0, L - abs(k - (b * L - 1))) / L) < 1e-9; v = T @ v
+# Theorem 10: walk with delay line, full chain against S(t) = E A_(K - tau) and against the lower bound
+from scipy.stats import nbinom, poisson
+def delay_line(t, b):
+    L = t / (b + 1); R = 4 * b; h = R / L; m = 2 * math.ceil(4 * math.sqrt(3 * L + 1)); n = m * R * 2**b
+    ix = lambda x, f, q: (x * R + f) * 2**b + q      # bits of q: beta_1 is the lowest
+    P = [np.zeros((n, n)), np.zeros((n, n))]
+    for x in range(m):
+        for f in range(R):
+            for q in range(2**b):
+                for e in (0, 1):
+                    y = min(m - 1, max(0, x + 2 * e - 1)); g = (f + 1) % R
+                    P[e][ix(x, f, q), ix(y, f, q)] += 1 - h
+                    P[e][ix(x, f, q), ix(y, g, (2 * q + (y >= m // 2)) % 2**b if g == 0 else q)] += h
+    return P[1], P[0], np.array([2. * (i >> (b - 1) & 1) - 1 for i in range(n)]), m, R, h
+for t, b in ((16, 1), (36, 1), (36, 2)):
+    P, D, w, m, R, h = delay_line(t, b); n = len(w); T = (P + D) / 2; pi = np.ones(n) / n
+    for _ in range(3000): pi = pi @ T
+    a, v = [], w
+    for k in range(4 * t + 40): a.append(.5 * pi @ (P - D) @ v); v = T @ v
+    full = poisson.pmf(np.arange(len(a)), t) @ np.array(a)
+    Pw, Dw, vw = walk(m); A, v = [], vw
+    for k in range(len(a)): A.append(.5 * np.ones(m) / m @ (Pw - Dw) @ v); v = (Pw + Dw) / 2 @ v
+    tau = sum(nbinom.pmf(np.arange(len(a)) + 1 - J, J, h) for J in range((b - 1) * R + 1, b * R + 1)) / R
+    exact = sum(poisson.pmf(k, t) * np.dot(tau[:k + 1], A[k::-1]) for k in range(len(a)))
+    assert abs(full - exact) < 1e-6 and full >= 1 / (2 * m) >= math.sqrt((b + 1) / t) / 30
+    assert n <= 60 * math.sqrt(t) * 2**(1.5 * b)
 print("all checks passed")
