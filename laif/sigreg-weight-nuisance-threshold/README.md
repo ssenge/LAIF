@@ -106,7 +106,7 @@ The statements concern expected losses and optimal encoders over all measurable 
 
 ## Lean
 
-Theorems 1 to 4 are proved in Lean 4 with Mathlib (folder `lean/`), with the value of C and the numbers in Theorem 4. The remarks, the smaller weights for repeated scenes under "Scope", the table and the simulation are not in Lean; the table and the simulation come from the script.
+Theorems 1 to 4 are proved in Lean 4 with Mathlib (folder `lean/`), with the value of C and the numbers in Theorem 4. The evaluation of the bound at the weights 0.02 and 0.05, the remarks, the smaller weights for repeated scenes under "Scope", the table and the simulation are not in Lean; the table and the simulation come from the script.
 
 | Statement | Finite data | Law of S without atoms |
 |---|---|---|
@@ -129,7 +129,7 @@ How the Lean statements read:
 - Theorem 3 gives one encoder and a δ > 0 such that its loss plus δ is at most the loss of every invariant encoder. The Lean proof replaces the compactness argument above by a direct estimate and rotates in a fixed plane.
 - In Theorem 4 the maximum over a is written as "for some a in [0, 1]", and "rich enough" means that some measurable function maps the nuisance to a standard normal vector. The invariant encoders compared there have finite second moments. This excludes none of them up to null sets: with a local view, an invariant encoder is almost surely constant for each scene.
 
-For every theorem in the table with assumptions there is an example that satisfies them, given directly or through a special case. For Theorems 1 and 2 without atoms (`instance_per_view_finite_loss`, `instance_all_views_finite_loss`, `instance_global_finite_loss`) the encoder has a finite loss but no first moment. `instance_sharpness` uses the nodes of the code with 256 images per batch, 2 + 6 views, d = 2 and λ = 0.1, `instance_code_numbers` the first numerical case of Theorem 4 at λ = 0.081. The other examples (`instance_*`) use a single node. `lean/axioms.txt` lists the axioms of the named theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+For every theorem in the table with assumptions (except `first_lt_second_iff`, which only needs G ≥ 1 and V ≥ 2) there is an example that satisfies them, given directly or through a special case. For Theorems 1 and 2 without atoms (`instance_per_view_finite_loss`, `instance_all_views_finite_loss`, `instance_global_finite_loss`) the encoder has a finite loss but no first moment. `instance_sharpness` uses the nodes of the code with 256 images per batch, 2 + 6 views, d = 2 and λ = 0.1, `instance_code_numbers` the first numerical case of Theorem 4 at λ = 0.081. The other examples (`instance_*`) use a single node. `lean/axioms.txt` lists the axioms of the named theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Reproduce
 
