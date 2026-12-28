@@ -2,7 +2,7 @@
 
 *26 December 2026, updated 28 December 2026*
 
-**Question.** Start a walk from every state of a finite irreducible reversible continuous-time Markov chain with n ≥ 2 states. The walks move independently, and walks that meet move together from then on. Let C be the time until one walk is left. It has the law of the consensus time of the voter model started with all opinions different. Let t_com be the largest commute time, that is, the maximum over x, y of the mean time from x to y plus the mean time from y to x. In [1] it was proved that EC ≤ (1 - (2/3) Σ π_x³)·t_com < t_com, where π is the stationary law, and it was asked whether EC ≤ ½(1 - 1/n)·t_com always holds, or at least EC ≤ ½·t_com. The complete graph shows that no constant below ½ is possible.
+**Question.** Start a walk from every state of a finite irreducible reversible continuous-time Markov chain with n ≥ 2 states. The walks move independently, and walks that meet move together from then on. Let C be the time until one walk is left. It has the law of the consensus time of the voter model started with all opinions different. Let t_com be the largest commute time, that is, the maximum over x, y of the mean time from x to y plus the mean time from y to x. In [1] it was proved that EC ≤ (1 - (2/3) Σ π_x³)·t_com < t_com, where π is the stationary law, and it was asked whether EC ≤ ½(1 - 1/n)·t_com always holds, or at least EC ≤ ½·t_com. As noted there, the complete graph shows that no constant below ½ is possible.
 
 ## 1. Results
 
@@ -21,13 +21,13 @@ Theorem 1 is proved in Section 3. Theorem 9 uses the same method with a polynomi
 | upper bound | 1 | 0.5858 (Theorem 9); 0.6160 (Theorem 1) |
 | lower bound | ½ | |
 
-The bound of [1] with the sum Σ π_x³ is smaller than that of Theorem 9 when this sum exceeds 0.6214, which requires one state with more than three quarters of the stationary mass.
+The bound of [1] with the sum Σ π_x³ is smaller than that of Theorem 9 when this sum exceeds 0.6214, which requires one state with more than three quarters of the stationary mass. In [1, Theorem 1.3] it was also proved that EC ≤ 50K_0 with K_0 = ½Σπ_xπ_yR(x,y), where R(x,y) is the commute time (K_0 is Kemeny's constant). This is smaller than the bound of Theorem 9 when K_0 < 0.0117·t_com.
 
 Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 gives EC < 1.1715·t_hit. That EC is at most a universal constant times t_hit was proved in [2]; the constant 2 is from [1].
 
 **Voter models on graphs.** The upper bounds of [1] for all connected simple graphs follow from EC < t_com, so by Theorem 9 they improve by the factor 0.5858. For connected simple graphs with N vertices and all types different at the start, the mean number of steps to consensus is at most (0.08678 + o(1))·N⁴ under death-birth updating (before: 4/27 + o(1)) and at most (0.14644 + o(1))·N⁴ under birth-death updating (before: 1/4 + o(1)). These are the bounds t_com ≤ (4/27 + o(1))·N³ and t_com ≤ (1/4 + o(1))·N³ of [1], multiplied by 0.5857481·N.
 
-**Theorem 2.** For each n ≥ 3 the conjectured sharp inequality EC ≤ ½(1 - 1/n)·t_com holds for all chains close to the complete graph with uniform stationary law, with equality only there.
+**Theorem 2.** For each n ≥ 3 the sharp inequality EC ≤ ½(1 - 1/n)·t_com asked for in [1] holds for all chains close to the complete graph with uniform stationary law, with equality only there.
 
 **Theorem 3.** For birth-death chains with states 1, ..., n and any rates, EC ≤ E₁H_n·E_nH₁/t_com ≤ ¼·t_com.
 
@@ -45,7 +45,9 @@ Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are 
 
 **Theorem V (vertex-transitive networks).** Let the stationary law be uniform, and let K_0 be half the mean commute time of two independent uniform states, so K_0 ≤ ½(1 - 1/n)·t_com. A network is vertex-transitive if every state can be mapped to every other one by a permutation that preserves all rates. Then EC ≤ K_0 for all vertex-transitive networks with at most 7 states. It also holds for any number of blocks of any equal size with one rate α ≥ 0 inside all blocks and one rate β ≥ α, β > 0, between them, for example for all complete multipartite graphs with equal parts. For two blocks, and for blocks of two states, β > 0 can also be smaller than α. For every n ≥ 5, EC < K_0 for all networks with uniform stationary law and equal total jump rates that are close to the complete graph with equal conductances but different from it. The proofs, an exact formula for K_0 - EC (written K - EC there) and further results are in [`TRANSITIVE.md`](TRANSITIVE.md) and [`BLOCKS.md`](BLOCKS.md). For these networks [`CLUSTER.md`](CLUSTER.md) expresses K_0 - EC through a single cluster of the voter model and proves EC < K_0 for blocks inside blocks with n ≥ 5 states, if the rates grow fast enough towards the inner levels. In [`ISLANDS.md`](ISLANDS.md) EC < K_0 is proved for sufficiently many weakly joined copies of any vertex-transitive network with at least one positive rate.
 
-**A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
+**Theorem N (nearly equal commute times).** Let κ = 1 - 2K_0/t_com, with K_0 as above (written K on the page with the proof). Then EC ≤ (½ + 4κ^(1/3))·t_com for every chain. So the constant ½ holds in the limit for all sequences of networks in which the mean commute time of two independent stationary states, divided by the largest one, tends to 1. The bound is smaller than that of Theorem 9 only if κ < 10⁻⁵, which needs more than 100000 states. The proof is in [`NEARLY_EQUAL.md`](NEARLY_EQUAL.md).
+
+**A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation). Two other strengthenings fail by examples in [1]: EC ≤ K_0 for a chain with 3 states, and EC ≤ ½(1-Σπ_x²)·t_com for a chain with 40 states [1, Proposition 7.4].
 
 **The idea of the proof of Theorem 1.** Place the states in a Euclidean space so that the squared distance of two states is their commute time, and take the smallest ball around them. The scalar products from its centre, suitably shifted, give a kernel k(x,y) between 0 and 1. As in [1], the proof follows the set of states that hold one opinion in the voter model with a potential. Here the potential is an integral over s of exponentials of the stationary mass outside this set, weighted by a function of the kernel. It depends on more than the mean position of that mass. The function f is the solution of f'' = 2f' - 1/3 with f(0) = 1 and f'(0) = 1/2; this equation makes the potential concave in the mass of each single state.
 
@@ -166,16 +168,18 @@ positive for small (a,b) != 0. QED
 - `HALF.md`: the proofs of the constant ½ for four states and further classes.
 - `TRANSITIVE.md`: the inequality EC ≤ K for classes of vertex-transitive networks; its programs are in `sim/transitive/`.
 - `BLOCKS.md`: the inequality EC ≤ K for equal blocks with the smaller rate inside.
-- `CLUSTER.md`: for vertex-transitive networks, K - EC in terms of one cluster of the voter model, and EC < K for networks with fast blocks, such as blocks inside blocks.
-- `ISLANDS.md`: EC < K for many weakly joined copies of a vertex-transitive network.
+- `CLUSTER.md`: for vertex-transitive networks, K_0 - EC in terms of one cluster of the voter model, and EC < K_0 for networks with fast blocks, such as blocks inside blocks.
+- `ISLANDS.md`: EC < K_0 for many weakly joined copies of a vertex-transitive network.
+- `NEARLY_EQUAL.md`: EC ≤ (½ + o(1))·t_com for networks with nearly equal commute times, and mean hitting times of random targets.
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/sharper/` holds the programs for Theorem 9.
 - `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
 - `sim/check_potential.py` tests Lemma 2 and the drift bound of Lemmas 3 and 4 on random chains with 2 to 5 states, for all sets A other than ∅ and V.
+- `sim/stationary.py` computes the lower sums for Theorem N and tests the bound for random targets on small networks.
 - `sim/check_n3.py` computes the example with EC > r in exact fractions.
 - `sim/check_special.py` compares Theorems 3, 4 and 7 and the bound for the first phase with exact values for chains with up to 5 states.
 
-The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, Theorem 9 rests on the programs in `sim/sharper/`, and Theorem V on `blocks.py`, `small.py`, `near_complete.py` and `block_ratio.py` in `sim/transitive/`. The statements on cycles in `CLUSTER.md` rest on `cycle_constant.py` in the same folder. The other scripts support the proofs; no proof depends on them.
+The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, Theorem 9 rests on the programs in `sim/sharper/`, and Theorem V on `blocks.py`, `small.py`, `near_complete.py` and `block_ratio.py` in `sim/transitive/`. The statements on cycles in `CLUSTER.md` rest on `cycle_constant.py` in the same folder. Theorem N uses two lower sums from `sim/stationary.py`. The other scripts support the proofs; no proof depends on them.
 
 ## 6. Scope
 
@@ -183,5 +187,5 @@ The proofs are not formalized. The inequality EC ≤ ½·t_com is proved for n �
 
 ## References
 
-1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, 2026.
+1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, version 2, 2026.
 2. R. I. Oliveira. On the coalescence time of reversible random walks. Transactions of the American Mathematical Society 364(4), 2109-2128, 2012. arXiv:1009.0664.

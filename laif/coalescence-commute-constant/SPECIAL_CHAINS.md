@@ -59,6 +59,8 @@ In a set S with k elements two walks merge at rate Σ_(x∈S) (π(S) - π_x) = (
 
 Proof. The first jump is the first merger. So 1/τ_n is the sum of all jump rates, the trace of -Q, which is the sum of its n-1 nonzero eigenvalues l_i. And Σ 1/l_i = ½ Σ_(x,y) π_xπ_yR(x,y) ≤ (T/2)(1 - Σπ_x²) ≤ (T/2)(1 - 1/n). By the Cauchy-Schwarz inequality Σ l_i ≥ (n-1)²/Σ(1/l_i) ≥ 2n(n-1)/T. ∎
 
+Propositions 6 and 8 follow from a known martingale argument, see Section 4 of reference [1] of the [main page](README.md) and the monograph cited there. We include the short proofs.
+
 **Proposition 6.** For vertex-transitive chains τ_2 ≤ T/4.
 
 Proof. Here π is uniform and E_xH_y = E_yH_x = R(x,y)/2. So R/4 is 0 on the diagonal and satisfies the equation of the mean meeting time of two walks elsewhere. The mean meeting time from any x and y is therefore R(x,y)/4 ≤ T/4, and τ_2 is its mean over the pair that is left when the time with two walks begins. ∎

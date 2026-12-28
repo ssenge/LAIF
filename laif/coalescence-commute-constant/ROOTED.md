@@ -268,5 +268,5 @@ Networks with a tree resistance metric have EC ≤ T/2 by Theorem G in [`TREES.m
 
 ## References
 
-1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, 2026.
+1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, version 2, 2026.
 2. A. D. Scott, A. D. Sokal. The repulsive lattice gas, the independent-set polynomial, and the Lovász local lemma. Journal of Statistical Physics, 2005. doi:10.1007/s10955-004-2055-4.

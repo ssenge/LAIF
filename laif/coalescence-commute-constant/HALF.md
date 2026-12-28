@@ -40,7 +40,7 @@ Theorem C is the first part of the proof of Theorem E. The networks in it includ
 
 Then EC ≤ T/2 for every stationary law. (Theorem G in [`TREES.md`](TREES.md) gives this for all stars, without (a) and (b), by a different method.) For N ≥ 5 condition (b) follows from (a). Stars with 3 leaves have 4 states and are covered by Theorem E.
 
-The class of Corollary A.2 contains the complete graphs of all sizes with uniform stationary law, for which EC = ½(1 - 1/n)·T. So the constant ½ cannot be lowered in this class.
+The class of Corollary A.2 contains the complete graphs of all sizes with uniform stationary law, for which EC = ½(1 - 1/n)·T, as noted in [1]. So the constant ½ cannot be lowered in this class.
 
 ## 2. Reduction to a random partition
 
@@ -422,8 +422,8 @@ Each pair without v is counted for N-3 leaves k, so the first part is at most 2(
 
 ## 10. Scope
 
-The bound EC ≤ T/2 is proved here for all reversible chains with at most 4 states (for 2 states EC = π_1π_2T ≤ T/4) and for the classes of Theorems A, B and D and Corollary A.2. For general reversible chains the best constant on these pages is that of Theorem 9 in the [README](README.md). Theorem E does not say that ½ is the best constant for 4 states; the complete graph with 4 states and uniform stationary law has EC = 3T/8. Birth-death chains satisfy the stronger bound EC ≤ T/4 by Theorem 3 in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
+The bound EC ≤ T/2 is proved here for all reversible chains with at most 4 states (for 2 states EC = π_1π_2T ≤ T/4, see also [1]) and for the classes of Theorems A, B and D and Corollary A.2. For general reversible chains the best constant on these pages is that of Theorem 9 in the [README](README.md). Theorem E does not say that ½ is the best constant for 4 states; the complete graph with 4 states and uniform stationary law has EC = 3T/8. Birth-death chains satisfy the stronger bound EC ≤ T/4 by Theorem 3 in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
 ## References
 
-1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, 2026.
+1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, version 2, 2026.

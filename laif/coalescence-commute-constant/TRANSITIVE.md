@@ -28,9 +28,9 @@ In all four parts EC ≤ ½(1 - 1/n)·T follows. Parts 1 to 3 rest on polynomial
 
 **Proposition U.** If EC ≤ T/2 holds for all networks with uniform stationary law, of all sizes, then it holds for every finite irreducible reversible chain.
 
-Without symmetry EC ≤ K can fail for the uniform law: for the states 0, 1, 2, 3 with q(0,1) = 200, q(0,2) = q(1,3) = 1, q(2,3) = 3 and all other rates 0, EC/K = 2020770733392/2016100652377 = 1.0023 (exact rational computation).
+The inequality EC ≤ K was considered in [1], where K is written τ_0, with an example with 3 states and a non-uniform law for which it fails. Without symmetry it can also fail for the uniform law: for the states 0, 1, 2, 3 with q(0,1) = 200, q(0,2) = q(1,3) = 1, q(2,3) = 3 and all other rates 0, EC/K = 2020770733392/2016100652377 = 1.0023 (exact rational computation).
 
-To our knowledge the order of EC on vertex-transitive graphs was known, that is EC, the largest mean meeting time and the largest mean hitting time agree up to constant factors [2], as well as limit theorems for large networks on which a walk mixes fast compared with the meeting time [3].
+For every reversible chain EC ≤ 50K was proved in [1, Theorem 1.3]. To our knowledge the order of EC on vertex-transitive graphs was known, that is EC, the largest mean meeting time and the largest mean hitting time agree up to constant factors [2], as well as limit theorems for large networks on which a walk mixes fast compared with the meeting time [3].
 
 ## 2. An exact formula for K - EC
 
@@ -256,6 +256,6 @@ The proofs are not formalized. Parts 1 to 4 of Theorem V rest on these three pro
 
 ## References
 
-1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, 2026.
+1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, version 2, 2026.
 2. V. Kanade, F. Mallmann-Trenn, T. Sauerwald. On coalescence time in graphs: When is coalescing as fast as meeting? arXiv:1611.02460.
 3. R. I. Oliveira. Mean field conditions for coalescing random walks. The Annals of Probability 41(5), 3420-3461, 2013. arXiv:1109.5684.

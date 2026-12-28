@@ -20,7 +20,7 @@ By the four-point criterion R is a tree metric if and only if, for all x, y, z, 
 
 **Sharpness.** The constant ½ cannot be lowered, neither in Corollary G.2 nor for trees.
 
-- For the complete graph with n states, all conductances 1 and uniform π, k walks lose one walk at the rate k(k-1)n. So EC = Σ_(k=2..n) 1/(k(k-1)n) = (1 - 1/n)/n. As R = 2/n for all pairs, EC = ½(1 - 1/n)·T.
+- For the complete graph with n states, all conductances 1 and uniform π, k walks lose one walk at the rate k(k-1)n. So EC = Σ_(k=2..n) 1/(k(k-1)n) = (1 - 1/n)/n. As R = 2/n for all pairs, EC = ½(1 - 1/n)·T, as noted in [1].
 - For the star with N ≥ 2 leaves, all conductances 1, π = ε at the centre and (1-ε)/N at each leaf, T = 2 and EC → ½(1 - 1/N)·T as ε → 0. This is shown at the end of Section 4.
 
 ## 2. A lemma on polynomials
@@ -166,5 +166,5 @@ Stronger bounds are known for parts of the class: EC ≤ ½(1 - Σ π_x²)·T fo
 
 ## References
 
-1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, 2026.
+1. Z. Loevseth. The mean coalescence time of reversible random walks is less than the maximal commute time. Hexagon preprint 2612.06349, version 2, 2026.
 2. A. D. Scott, A. D. Sokal. The repulsive lattice gas, the independent-set polynomial, and the Lovász local lemma. Journal of Statistical Physics, 2005. doi:10.1007/s10955-004-2055-4.
