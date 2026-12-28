@@ -104,9 +104,29 @@ The statements concern expected losses and optimal encoders over all measurable 
 
 **Earlier work.** Replacing the nuisance by one independent draw per scene and averaging is used in [5, Lemma 2] for a finite model with one test per view, and [5, Proposition 1] shows for scenes that can carry every law that no penalty on the law of a single view rewards nuisance. Theorem 1 extends this to finite data without repetition. Theorems 2 to 4, for several views in one test, are new to our knowledge. Under exact whitening, [4, Proposition 3] shows that encoders trained on two views of related scenes ignore the nuisance if there is a spectral gap.
 
+## Lean
+
+The folder `lean/` (Lean 4, Mathlib) contains Theorems 1 and 2. Theorems 3 and 4, the value C = 2.4318 and the table are proved or computed on this page only.
+
+| Statement | Finite data (`Finite.lean`, `Main.lean`) | Law of S without atoms (`Atomless.lean`) |
+|---|---|---|
+| Theorem 1, any function of the N embeddings of one view | `one_test_per_view` | `one_test_per_view_atomless` |
+| Theorem 1, normality test | `one_test_per_view_sigreg` | `one_test_per_view_sigreg_atomless` |
+| Theorem 2, general condition | `one_test_all_views_sphere` | `one_test_all_views_atomless` |
+| Theorem 2, V ≥ 2G | `one_test_all_views_half_sphere` | `one_test_all_views_half_atomless` |
+| Theorem 2, L = 0 | `one_test_all_views_global_sphere` | `one_test_all_views_global_atomless` |
+
+Each theorem gives, for an encoder that is not invariant, an invariant encoder with a strictly smaller expected loss. The nodes are any finite list, with weights w_j ≥ 0 in Theorem 2.
+
+Lean assumes finite second moments of the embeddings in place of a finite loss. For finitely many scenes this is the same condition. For a law of S without atoms it is stronger: the part of an embedding that depends on the scene alone can have heavy tails while the loss is finite, and this case is covered by the proof above only. There S also takes values in a standard Borel space.
+
+`Main.lean` applies the theorems to an encoder that keeps a fair coin, with 2 + 6 views: `instance_per_view` at λ = 100, `instance_all_views` and `instance_all_views_atomless` at λC = 1/7, the largest value that Theorem 2 allows. For the case L = 0 and for Theorem 1 without atoms no instance is given. `lean/axioms.txt` lists the axioms of every named theorem: only `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Reproduce
 
 `python sim/check.py` computes C and the table, evaluates the condition of Theorem 4, checks the frozen-draw comparison of Theorem 2 by exact enumeration on random small encoders with two types of views, finds the first weight at which the noisy encoder of Theorem 4 gains, and compares the expected loss with a simulation of the loss as in the code. It needs numpy and takes a few seconds.
+
+`cd lean && lake exe cache get && lake build` checks the Lean files.
 
 ## References
 

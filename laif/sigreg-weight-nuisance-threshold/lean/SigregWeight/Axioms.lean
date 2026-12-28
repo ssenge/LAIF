@@ -1,0 +1,19 @@
+import SigregWeight.Main
+#print axioms SigregWeight.one_test_per_view
+#print axioms SigregWeight.one_test_per_view_sigreg
+#print axioms SigregWeight.one_test_all_views
+#print axioms SigregWeight.one_test_all_views_half
+#print axioms SigregWeight.one_test_all_views_global
+#print axioms SigregWeight.sphereLaw_isDirectionLaw
+#print axioms SigregWeight.one_test_all_views_sphere
+#print axioms SigregWeight.one_test_all_views_half_sphere
+#print axioms SigregWeight.one_test_all_views_global_sphere
+#print axioms SigregWeight.instance_all_views
+#print axioms SigregWeight.instance_per_view
+#print axioms SigregWeight.exists_map_eq
+#print axioms SigregWeight.one_test_per_view_atomless
+#print axioms SigregWeight.one_test_per_view_sigreg_atomless
+#print axioms SigregWeight.one_test_all_views_atomless
+#print axioms SigregWeight.one_test_all_views_half_atomless
+#print axioms SigregWeight.one_test_all_views_global_atomless
+#print axioms SigregWeight.instance_all_views_atomless
