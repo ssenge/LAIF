@@ -139,7 +139,7 @@ Theorems 1, 2 and 4 and Propositions 3, 5, 6 and 7 are proved in Lean 4 with Mat
 | Theorem 4 (b) | `rms_noisy` |
 | Proposition 5, value of c | `relu_world`, `reluConst_bounds` |
 | Proposition 6, last sentence | `sd_correct_iff`, `sd_affine` |
-| All signed permutations give the same value | `l1_signed`, `sd_signed`, `contrast_signed` |
+| All signed permutations give the same value of ℓ1, of the standard deviation and of the contrast | `l1_signed`, `sd_signed`, `contrast_signed` |
 | Proposition 7, ℓ1 plus contrast | `contrast_harms` |
 | Proposition 7, contrast alone, orthogonal columns | `contrast_correct_iff`, `contrast_minimizer_iff` |
 
@@ -152,7 +152,7 @@ How the Lean statements read:
 - For d = 1 there are no pairs of latents, σ is 0 in Lean, and Theorem 4 says nothing.
 - In Theorem 4 (b) the signs of the large entries of U agree with those of the signed permutation as well.
 
-`lean/LatentRotation/Instances.lean` has worlds that satisfy the assumptions of each result (`instance_*`), with standard normal latents, or fixed Jacobians for Theorem 4. For Theorem 1 with ρ = 3/4 these are one world in which ℓ1 is correct and one in which it fails, for Proposition 5 with B = 2 they are the case s = 18, in which only ℓ1 is correct, and s = 17, in which both criteria are. `lean/axioms.txt` lists the axioms of the named theorems: only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/LatentRotation/Instances.lean` has worlds that satisfy the assumptions of each result (`instance_*`), with standard normal latents, or fixed Jacobians for Theorem 4. For Theorem 1 with ρ = 3/4 these are one world in which ℓ1 is correct and one in which it fails, for Proposition 5 with B = 2 they are the case s = 18, in which only ℓ1 is correct, and s = 17, in which the root mean square is correct (and ℓ1 too, by `relu_world`). `lean/axioms.txt` lists the axioms of the named theorems: only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Reproduce
 
