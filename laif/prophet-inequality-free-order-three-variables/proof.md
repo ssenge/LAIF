@@ -12,6 +12,8 @@ Three independent nonnegative random variables X_1, X_2, X_3 satisfy 0 < E max(X
 
 **Theorem 2.** 92/125 ≤ R_3(1) ≤ 0.7393 and 387/500 ≤ R_3(2) ≤ 0.7939.
 
+Section 7 treats more than three variables: an exact finite reduction for C_n (Theorem 3), a merging inequality (Theorem 4) and the bounds C_5 < 0.79068 and C_6 < 0.78341 (Theorem 5).
+
 The proof of the lower bound in Theorem 1 is by hand (Sections 3 to 5), except for one inequality in at most seven real parameters, Lemma 4, which is verified by a computer in exact rational arithmetic. The finite parts of Theorem 2 are exact rational computations (Section 6).
 
 **What is known.** The factor 4/5 for any number of variables with two-point laws, and the example in Section 2, are from [702]. For two variables with arbitrary laws, C_2 = 4/5 is in [701] and [703]. For three variables with arbitrary laws, Theorem 5 of [701] gives a ratio of at least about 0.7458. Over all n the tight constant for the best order is about 0.7454403321, with a computer-assisted proof [767]; C_3 = 4/5 is a value for the fixed horizon n = 3 and lies strictly above it. For three variables in random order, [700] gives an order-only rule with one sample per label and ratio about 0.704, which is optimal in its two-sided model. Choosing a uniformly random order is allowed here, so this is also a lower bound for R_3(1) and R_3(2).
@@ -219,7 +221,100 @@ The program `code/verify_upper_order3.py` computes this sum in rational arithmet
 
 Propositions 5 and 6 prove Theorem 2. ∎
 
-## 7. Files
+## 7. More than three variables
+
+This section treats n ≥ 2 variables with known laws. As before, V(A) is the best value over all orders of the variables in A, with V(∅) = 0, and a set function v on the subsets of [n] = {1,…,n} is *monotone* if v(A) ≤ v(B) for A ⊆ B.
+
+### 7.1 An exact finite reduction
+
+Let v be a monotone set function with v(∅) = 0 and v([n]) = 1. For each i let T_i be the largest convex function on [0,1] with slopes in [0,1] and
+
+T_i(v(A)) ≤ v(A∪{i}) for all A not containing i.   (7)
+
+It exists as a pointwise supremum. Let r_i be the minimum of v(A∪{i}) − v(A) over these A, and put
+
+E(v) = 1 + Σ_i r_i − ∫_0^1 Π_i T_i'(x) dx.
+
+**Theorem 3.** For every n ≥ 2, 1/C_n = sup_v E(v), over all monotone v with v(∅) = 0 and v([n]) = 1. The supremum is attained.
+
+So C_n is given by an optimization problem with 2^n − 2 real parameters: 6 for n = 3 and 14 for n = 4. In particular C_3 = 4/5 says that E(v) ≤ 5/4 for all v on the subsets of [3].
+
+*Proof.* *The value at 1.* T_i(1) = 1 + r_i: slopes at most 1 give T_i(1) ≤ v(A∪{i}) + 1 − v(A) for all A, and x + r_i satisfies (7). So also T_i(x) ≥ x + r_i. For convex functions T_1, …, T_n on [0,1] with slopes in [0,1] put
+
+Φ(T) = 1 + Σ_i (T_i(1) − 1) − ∫_0^1 Π_i T_i'(x) dx, so that E(v) = Φ(T) for the T_i of v.
+
+*Monotonicity.* Φ does not decrease if one T_i is replaced by a larger function of this kind. Indeed P = Π_{j≠i} T_j' is nondecreasing with values in [0,1], and integration by parts gives
+
+T_i(1) − ∫_0^1 T_i'P dx = T_i(1)(1 − P(1−)) + T_i(0)P(0+) + ∫_(0,1) T_i dP,
+
+where all weights are nonnegative.
+
+*Upper bound for E max.* Take laws with V([n]) = 1, which is a scaling, and let v = V. Let F_i be the distribution function of X_i and U_i(x) = E max(X_i,x) for x in [0,1]. This function is convex with slopes F_i, and U_i(V(A)) ≤ V(A∪{i}), since the left side is the value of opening i first and then using the best order of A. So U_i ≤ T_i. As 1 − ΠF_i ≤ Σ(1−F_i) above 1,
+
+E max ≤ 1 − ∫_0^1 ΠF_i + Σ_i E(X_i−1)^+ = Φ(U) ≤ Φ(T) = E(V).
+
+Hence every ratio is at least 1/sup_v E(v).
+
+*Laws for a given v.* Let Z_i in [0,1] have distribution function T_i' (right derivative) on [0,1). For 0 < d < 1 let X_i be 1 + r_i/d with probability d and distributed as Z_i otherwise, independently for all i. For x in [0,1], E max(Z_i,x) = 1 − ∫_x^1 T_i' = T_i(x) − r_i, so E max(X_i,x) → T_i(x) as d → 0, uniformly in x. By (7), monotonicity and induction, T_{i_1}(T_{i_2}(…T_{i_m}(0)…)) ≤ v({i_1,…,i_m}) for distinct i_1,…,i_m. So the best order value has limit at most 1. Two values above 1 occur together with probability O(d²) and contribute O(d) to the mean, so E max → Σr_i + 1 − ∫_0^1 ΠT_i' = E(v). Hence C_n ≤ 1/E(v).
+
+*The supremum is attained.* By duality, T_i(x) = max over s in [0,1] of s x + min_A (v(A∪{i}) − s v(A)). So T_i depends continuously on v. If convex functions converge, their derivatives converge almost everywhere, so E is continuous. The set of all v is compact. ∎
+
+**The worst case.** We call the family of laws in the proof, for d → 0, the *limit law* of v. Among the maximizers of E take one with the smallest sum Σ_A v(A). Then v(A) is the best order value of the variables in A in the limit law, for every A.
+
+*Proof.* Let V'(A) be the limits of these values. Then V' ≤ v, and V' is monotone with V'(∅) = 0. V'([n]) = 1, since otherwise the ratios for d → 0 would tend to V'([n])/E(v) < 1/E(v) = C_n. The functions T_i of v satisfy (7) for V', because T_i(V'(A)) is the value of opening i first and then using the best order of A. So the functions T_i of V' are at least as large, and E(V') ≥ E(v) by the monotonicity of Φ. Hence V' is a maximizer, and V' = v by the choice of v. ∎
+
+The function T_i is piecewise linear with kinks only at the numbers v(A) with i not in A, and it has slope 1 to the right of v(A) if A attains r_i. So in this worst case each X_i takes only the value 0, the best order values V(A) of sets A of other variables, and one rare huge value (not needed if r_i = 0). The worst case is reached in the limit in which the huge value tends to infinity and its probability to 0. The theorem does not give a finite law that attains C_n.
+
+### 7.2 Merging two variables
+
+Consider now a *limit law with order values at most 1*: distribution functions F_1, …, F_n with F_i = 1 on [1,∞), numbers r_i ≥ 0 and T_i(x) = r_i + 1 − ∫_x^1 F_i for x in [0,1], T_i(x) = x + r_i for x ≥ 1, such that T_{i_1}(…T_{i_n}(0)…) ≤ 1 for all orders. As in Section 7.1 it is a limit of laws. Put E_n = 1 + Σr_i − ∫_0^1 ΠF_i and e_j(x) = T_j(x) − x, which is nonincreasing and nonnegative.
+
+For i ≠ j let Y be the variable with T_Y(x) = T_i(T_j(x)). This function is convex with slope F_i(T_j(x))F_j(x), and T_Y(x) = x + r_i + r_j for x ≥ 1. So Y is again of the form above, with r_Y = r_i + r_j. Let E_merged be the number E_{n−1} of the family in which Y replaces the variables i and j.
+
+**Theorem 4.** For n ≥ 3 and all i ≠ j the merged family again has order values at most 1, and
+
+E_n ≤ E_merged + B_ij ≤ 1/C_{n−1} + B_ij,  B_ij = ∫_(0,1] e_j(u) Π_{k≠i,j} F_k(u−) dF_i(u).
+
+*Proof.* An order of the merged family is an order of the n variables in which i comes directly before j. So its values are at most 1, and E_merged ≤ 1/C_{n−1}. Since the numbers r add up in the same way,
+
+E_n − E_merged = ∫_0^1 [F_i(T_j(x)) − F_i(x)] F_j(x) Π_{k≠i,j}F_k(x) dx = ∫_(0,1] dF_i(u) ∫_{x<u≤T_j(x)} F_j(x) Π_{k≠i,j}F_k(x) dx.
+
+There is no jump above 1, as F_i = 1 on [1,∞). For fixed u the inner set is empty or an interval from some x_0 to u with T_j(x_0) ≥ u. So the inner integral is at most
+
+Π_{k≠i,j}F_k(u−)·(T_j(u) − T_j(x_0)) ≤ Π_{k≠i,j}F_k(u−)·(T_j(u) − u) = Π_{k≠i,j}F_k(u−)·e_j(u). ∎
+
+**From general laws to limit laws.** Let laws with best order value 1 be given. Replace F_i by 1 on [1,∞) and put r_i = E(X_i−1)^+. This leaves every E max(X_i,x) with x in [0,1] unchanged. All arguments that occur in an order value are at most 1, so all order values stay the same. By the union bound above 1, E max ≤ E_n. So an upper bound for E_n gives a lower bound for the ratio.
+
+**Corollary 7 (uses C_3 = 4/5, Theorem 1).** Let V be the best order value.
+
+1. Let n = 4. If one variable takes only the value 0 and values at least V, and another variable never exceeds V, then the ratio is at least 4/5.
+2. Let n ≥ 3. If n − 2 of the variables take only the values 0 and V, then the ratio is at least 4/5.
+
+*Proof.* Scale to V = 1 and pass to the limit law.
+
+1. Let i be the first variable and j the second. Then F_i is constant on [0,1), so dF_i on (0,1] is concentrated at 1, and e_j(1) = r_j = 0. So B_ij = 0 and E_4 ≤ 1/C_3 = 5/4.
+2. For n = 3 this is Theorem 1. Let n ≥ 4 and let i and j be two of the n − 2 variables. As before B_ij = 0, so E_n ≤ E_merged. The merged variable is of the same type: r_Y = 0, and its distribution function F_i(T_j(x))F_j(x) is constant on [0,1). Indeed F_j is a constant p there. If p = 0 the product is 0. If p > 0 then T_j(x) = 1 − p + px lies in [0,1), where F_i is constant. So the merged family has n − 1 variables, of which n − 3 are of this type, and its order values are at most 1. Repeat until three variables are left. Then E_n ≤ E_3 ≤ 1/C_3 = 5/4. ∎
+
+### 7.3 Upper bounds for five and six variables
+
+**Theorem 5.** C_5 < 0.79068 and C_6 < 0.78341.
+
+*Proof.* The files `code/further/inst_C5.json` and `code/further/inst_C6.json` contain monotone set functions v with rational values, for n = 5 and n = 6. By Theorem 3, C_n ≤ 1/E(v). Finite laws are obtained as in the proof of Theorem 3 with d = 10^(−7): X_i is 1 + r_i/d with probability d, and otherwise it has distribution function T_i' on [0,1). The program `code/further/evaluate.py` computes, in rational arithmetic, E(v) and the exact ratio of the finite laws, with the best value taken over all 120 or 720 orders.
+
+| n | 1/E(v) | ratio of the finite laws, d = 10^(−7) | bound |
+|---|---|---|---|
+| 5 | 0.7906750926… | 0.7906751822… | 0.79068 |
+| 6 | 0.7834048992… | 0.7834050009… | 0.78341 |
+
+∎
+
+The two instances come from a short numerical optimization and are not claimed to be optimal. Since C_n does not increase with n, C_n < 0.78341 for all n ≥ 6.
+
+### 7.4 Four variables
+
+Whether C_4 = 4/5 is open. By Theorem 3 it is equivalent to E(v) ≤ 5/4 for all monotone v on the subsets of [4] with v(∅) = 0 and v([4]) = 1. The value 4/5 is approached with four variables that all matter: let X_1, X_2, X_3 be 1 with probabilities p_1, p_2, p_3 > 0 and 0 otherwise, with (1−p_1)(1−p_2)(1−p_3) = 1/2, and let X_4 be 1/(2δ) with probability δ and 1/2 otherwise. As δ → 0 all 24 orders have value tending to 1, because the variables after X_4 have value at most 1/2, and E max → 1/2 + 1/2 + (1/2)(1/2) = 5/4. For n ≥ 5 the exact values of C_n are open as well.
+
+## 8. Files
 
 The folder `code/` holds the programs and the data. Run the commands inside `code/`. The Python programs use rational arithmetic and only the standard library.
 
@@ -264,3 +359,12 @@ python verify_second.py upper3_k1.json upper3_k2.json cert3_k1.json cert3_k2.jso
 ```
 
 The last program is a second, separately written check of the same four files. The outputs are in `exact.log`.
+
+Theorem 5, inside `code/further/` (about a second each):
+
+```
+python evaluate.py inst_C5.json 79068/100000
+python evaluate.py inst_C6.json 78341/100000
+```
+
+The file `setfn.py` computes T_i, r_i and E(v) from a set function. Each JSON file lists v(A) for A = 0, …, 2^n − 1, where bit i of A stands for one variable.

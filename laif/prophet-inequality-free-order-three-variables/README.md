@@ -2,7 +2,7 @@
 
 _28 December 2026_
 
-Limits: horizon n = 3 only. One step of the lower bound 4/5, an inequality in at most seven real parameters (Lemma 4 in [proof.md](proof.md)), is verified by a computer in exact rational arithmetic, without floating-point numbers or rounding. Two separately written interval programs with outward rounding confirm it as a cross-check. There is no Lean proof. The bounds for rules with samples hold for order-only rules, which use only labels and the relative order of the values, and they leave a gap for one and for two samples.
+Limits: the main results are for horizon n = 3. For larger n the page gives an exact finite reduction, a merging inequality and upper bounds for n = 5 and n = 6, but no exact constant; C₄ is open. One step of the lower bound 4/5, an inequality in at most seven real parameters (Lemma 4 in [proof.md](proof.md)), is verified by a computer in exact rational arithmetic, without floating-point numbers or rounding. Two separately written interval programs with outward rounding confirm it as a cross-check. There is no Lean proof. The bounds for rules with samples hold for order-only rules, which use only labels and the relative order of the values, and they leave a gap for one and for two samples.
 
 **Model.** Three independent nonnegative random variables X₁, X₂, X₃ satisfy 0 < E max < ∞; atoms are allowed, and nothing else is assumed. A player fixes an order of the three variables before any value is seen, then sees the values one by one in this order, accepts at most one, and decides at once. The ratio is E[accepted value]/E[max].
 
@@ -17,6 +17,12 @@ Limits: horizon n = 3 only. One step of the lower bound 4/5, an inequality in at
 | R₃(1), one sample per variable | at least about 0.704, from a rule for random order [700]; at most 7/9, from the [two-variable page](../prophet-inequality-samples-two-variables/) | 92/125 = 0.736 ≤ R₃(1) ≤ 0.7393 | Proof.paper, exact rational certificates |
 | R₃(2), two samples per variable | at least about 0.704, by ignoring one sample [700]; at most 0.799994, from the [two-variable page](../prophet-inequality-samples-two-variables/) | 387/500 = 0.774 ≤ R₃(2) ≤ 0.7939 | Proof.paper, exact rational certificates |
 
+| Quantity, known laws, n > 3 | Previous best bound | This folder | Status |
+|---|---|---|---|
+| Cₙ as a finite problem | to our knowledge none | 1/Cₙ is the maximum of an explicit function of 2ⁿ − 2 parameters, for every n | Proof.paper |
+| C₅ | at most 4/5 [702, 703] | C₅ < 0.79068 | Proof.paper, exact rational instance |
+| C₆ | at most 0.790589 [703] | C₆ < 0.78341 | Proof.paper, exact rational instance |
+
 **Theorem 1 (known laws).** For all independent nonnegative X₁, X₂, X₃ with known laws and 0 < E max(X₁, X₂, X₃) < ∞, some fixed inspection order, chosen with knowledge of the laws, with optimal stopping along it has expected reward at least (4/5) E max(X₁, X₂, X₃). The constant 4/5 cannot be replaced by a larger one. So C₃ = 4/5, the same value as for two variables [701, 703].
 
 **Theorem 2 (order-only rules with samples).**
@@ -26,7 +32,20 @@ Limits: horizon n = 3 only. One step of the lower bound 4/5, an inequality in at
 
 For two variables the corresponding values are 7/9 for one sample and at least 0.798 for two samples ([prophet-inequality-samples-two-variables](../prophet-inequality-samples-two-variables/)). So the third variable costs nothing when the laws are known, but it strictly lowers the best order-only ratio with one or two samples.
 
-**What is known and what is added.** Known: the factor 4/5 for any number of variables with two-point laws, and the example that shows that 4/5 is optimal, are in [702]. The value 4/5 for two variables with arbitrary laws is in [701, 703]. The bound C₃ ≤ 4/5 follows from the case of two variables, with a third variable equal to zero, and [703] states it for every horizon n ≥ 2. For three variables with arbitrary laws, Theorem 5 of [701] gives a ratio of at least about 0.7458. An order-only rule with one sample per variable has ratio about 0.704 for three variables in random order; this is optimal in the two-sided game of [700], where the pairs of numbers are arbitrary. Over all n, the tight constant for known laws and the best order is about 0.7454403321, with a computer-assisted proof [767]; C₃ = 4/5 is a value for the fixed horizon n = 3 and lies strictly above it. A uniformly random order is allowed in free order, so R₃(1) and R₃(2) are at least about 0.704. A third variable equal to zero gives R₃(1) ≤ 7/9 and R₃(2) ≤ 0.799994 from the case of two variables. For small n, posted-price mechanisms give factors 0.7586 for n = 2 and 0.7168 for n = 3 against the optimal revenue [768], a different benchmark from the expected maximum; they are lower bounds and are not claimed to be tight. Older work on the choice of the inspection order (Hill 1983, Hill and Hordijk 1985, Gilat 1987) is known to us from its abstracts only. New to our knowledge: the extension of 4/5 from two-point laws to arbitrary laws for n = 3, and the bounds for order-only rules with one and two samples for n = 3.
+### More than three variables
+
+Let Cₙ be the infimum over all laws of n independent nonnegative variables of the best ratio for known laws.
+
+**Theorem 3 (exact finite reduction).** For every n ≥ 2, 1/Cₙ is the maximum of an explicit function E(v) over all monotone set functions v on the subsets of {1, …, n} with v(∅) = 0 and v({1, …, n}) = 1. These are 2ⁿ − 2 real parameters, 6 for n = 3 and 14 for n = 4. In a worst case each variable takes only the value 0, the best order values of sets of other variables, and one rare huge value. This worst case is a limit of finite laws, in which the huge value tends to infinity.
+
+**Theorem 4 (merging).** Replacing two variables i and j by one variable that stands for "i, then j" gives no order value above the best one and, in the normalized form of [proof.md](proof.md), lowers E max by at most an explicit term Bᵢⱼ. With C₃ = 4/5 (Theorem 1) as a premise this gives, with V the best order value:
+
+1. For n = 4 the ratio is at least 4/5 if one variable takes only the value 0 and values at least V and another variable never exceeds V.
+2. For every n ≥ 3 the ratio is at least 4/5 if n − 2 of the variables take only the values 0 and V.
+
+**Theorem 5 (upper bounds).** C₅ < 0.79068 and C₆ < 0.78341. Explicit finite laws, built from a rational set function with a rare value of probability 10⁻⁷ for each variable, have exact ratios 0.7906751822… and 0.7834050009…. The instances come from a short numerical optimization and are not claimed to be optimal.
+
+**What is known and what is added.** Known: the factor 4/5 for any number of variables with two-point laws, and the example that shows that 4/5 is optimal, are in [702]. The value 4/5 for two variables with arbitrary laws is in [701, 703]. The bound C₃ ≤ 4/5 follows from the case of two variables, with a third variable equal to zero, and [703] states it for every horizon n ≥ 2. For three variables with arbitrary laws, Theorem 5 of [701] gives a ratio of at least about 0.7458. An order-only rule with one sample per variable has ratio about 0.704 for three variables in random order; this is optimal in the two-sided game of [700], where the pairs of numbers are arbitrary. Over all n, the tight constant for known laws and the best order is about 0.7454403321, with a computer-assisted proof [767]; C₃ = 4/5 is a value for the fixed horizon n = 3 and lies strictly above it. A uniformly random order is allowed in free order, so R₃(1) and R₃(2) are at least about 0.704. A third variable equal to zero gives R₃(1) ≤ 7/9 and R₃(2) ≤ 0.799994 from the case of two variables. For small n, posted-price mechanisms give factors 0.7586 for n = 2 and 0.7168 for n = 3 against the optimal revenue [768], a different benchmark from the expected maximum; they are lower bounds and are not claimed to be tight. Older work from the 1980s on which inspection order is best for given laws is known to us from its abstracts only. New to our knowledge: the extension of 4/5 from two-point laws to arbitrary laws for n = 3, and the bounds for order-only rules with one and two samples for n = 3. Also new to our knowledge: the exact finite reduction for every n (Theorem 3), the merging inequality with its two consequences (Theorem 4), and the bounds C₅ < 0.79068 and C₆ < 0.78341 (Theorem 5). An i.i.d. example with ratio 0.790589 for n = 6 is known from [703].
 
 **Idea.** Scale the variables so that the best of the six orders has value 1; the claim is then E max ≤ 5/4. The six order values and E max depend only on three monotone functions, the distribution functions read downwards from 1. The part of the laws above 1 can be replaced by one number for each variable. Chebyshev's inequality for monotone functions then bounds the integral of the product of the three functions from below by a formula in seven parameters. What remains is one explicit inequality on a bounded domain. It is strict with a margin, so a subdivision of the domain into boxes proves it. For the rules with samples, the ratio follows from Pr(reward > t) ≥ ρ Pr(max > t) for all t. This is a statement about the relative order of a few independent draws, and it is proved by writing the difference as squares plus nonnegative terms.
 
@@ -36,15 +55,17 @@ See [proof.md](proof.md).
 
 ## Scope and open questions
 
-- Older work on the choice of the inspection order [Hill, Hill-Hordijk, Gilat] is known to us from its abstracts only.
+- Older work from the 1980s on which inspection order is best for given laws is known to us from its abstracts only.
 - For known laws, choosing the next variable after seeing earlier values gives nothing more than a fixed order, so Theorem 1 also holds for adaptive orders.
-- For n ≥ 4 the exact constant is open here. It never increases with n and it is below 4/5 for n ≥ 6, since [703] gives an i.i.d. example with ratio 0.790589 for n = 6.
+- For n ≥ 4 the exact constant is open here. It never increases with n. It is below 4/5 from n = 5 on, since C₅ < 0.79068, and below 0.78341 from n = 6 on (Theorem 5). For n = 6, [703] gives an i.i.d. example with ratio 0.790589.
+- Whether C₄ = 4/5 is open. The value 4/5 is approached by a family in which all four variables are active, and C₄ = 4/5 is equivalent to one inequality in 14 parameters (Theorem 3).
+- The two consequences of Theorem 4 cover special classes of laws only and do not determine C₄.
 - Open here: whether three samples per variable, or any finite number, reach 4/5 for n = 3, as three samples do for n = 2.
 - Open here: the best ratio for n = 3 with samples when the rule may use the magnitudes of the values.
 
 ## Status and checks
 
-Theorem 1: Proof.paper, computer-assisted proof with exact rational certificates. The reductions and Lemmas 2 and 3 are written proofs. Lemma 4 is verified in exact rational arithmetic: 4352 cells cover the parameter domain and are divided into 328,646 boxes, on each of which the inequality is proved or no admissible point exists. Two floating-point interval programs remain as a cross-check. Theorem 2: Proof.paper, complete written proof, with exact rational certificates for its finite parts. No part is formalized in Lean.
+Theorem 1: Proof.paper, computer-assisted proof with exact rational certificates. The reductions and Lemmas 2 and 3 are written proofs. Lemma 4 is verified in exact rational arithmetic: 4352 cells cover the parameter domain and are divided into 328,646 boxes, on each of which the inequality is proved or no admissible point exists. Two floating-point interval programs remain as a cross-check. Theorem 2: Proof.paper, complete written proof, with exact rational certificates for its finite parts. Theorems 3 and 4: Proof.paper, complete written proofs; the consequences of Theorem 4 use C₃ = 4/5. Theorem 5: Proof.paper, with two rational instances evaluated exactly. No part is formalized in Lean.
 
 The folder [code](code/) contains the programs and data. The Python programs use the standard library and rational arithmetic only.
 
@@ -54,3 +75,4 @@ The folder [code](code/) contains the programs and data. The Python programs use
 - `verify_upper_order3.py` with `upper3_k1.json` (7 instances) and `upper3_k2.json` (44 instances). It computes the exact maximum, over all order-only rules, of a weighted mean of normalized tail inequalities: less than 0.7393 and less than 0.7939.
 - `verify_second.py`: a second, separately written exact check of all four certificate files.
 - `exact.log`: output of the exact checks.
+- `further/`: the instances of Theorem 5 as set functions (`inst_C5.json`, `inst_C6.json`), `setfn.py`, which computes E(v), and `evaluate.py`, which builds the finite laws and computes their exact ratio over all orders.
