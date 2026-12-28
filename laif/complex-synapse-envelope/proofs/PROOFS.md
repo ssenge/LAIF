@@ -32,7 +32,7 @@ because |w| ≤ 1. Let n → ∞. ∎
 
 **Theorem 3 (balanced events).** Let p = 1/2. For 0 ≤ t ≤ ln 2, S(t) ≤ e^{-t} for every synapse, with equality for the synapse with two states in which each event sets the weight to its sign. For every t > ln 2 there is a synapse with finitely many states and S(t) > e^{-t}.
 
-*Proof.* Here c_0 = e^{-t} and Σ_{k≥1} c_k = 1 - e^{-t}. Let R = Σ_{k≥1} c_k s_k, so |R| ≤ 1 - c_0. If c_0 ≥ 1/2, then |R| ≤ c_0, so s_0 (c_0 s_0 + R) ≥ 0 and |c_0 s_0 + R| = c_0 + s_0 R. The expectation is c_0, since s_0 and R are independent and E R = 0. So B(t, 1/2) = e^{-t}, and Theorem 1 gives the bound. For the synapse with two states, a_0 = Var(s_0) = 1 and a_k = 0 for k ≥ 1, so S(t) = e^{-t}.
+*Proof.* Here c_0 = e^{-t} and Σ_{k≥1} c_k = 1 - e^{-t}. Let R = Σ_{k≥1} c_k s_k, so |R| ≤ 1 - c_0. If c_0 ≥ 1/2, then |R| ≤ c_0, so s_0 (c_0 s_0 + R) ≥ 0 and |c_0 s_0 + R| = c_0 + s_0 R. The expectation is c_0, since s_0 and R are independent and E R = 0. So B(t, 1/2) = e^{-t}, and Theorem 1 gives the bound. For the synapse with two states, a_0 = Var(s_0) = 1 and a_k = 0 for k ≥ 1, so S(t) = e^{-t}. For M > 2 states, let every potentiation lead to state 2 and every depression to state 1, with weights -1 in state 1 and 1 in state 2. The other states have stationary probability 0, so S(t) = e^{-t} again.
 
 If c_0 < 1/2, then |c_0 s_0 + R| ≥ c_0 + s_0 R always, and the inequality is strict with positive probability: if s_0 = 1 and s_k = -1 for 1 ≤ k ≤ K with K large, then c_0 + R < 0. So B(t, 1/2) > e^{-t}, and Lemma 2 gives the synapse. ∎
 

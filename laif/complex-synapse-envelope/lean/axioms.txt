@@ -1,0 +1,7 @@
+'SynapseEnvelope.Synapse.hasSum_snr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynapseEnvelope.Synapse.snr_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynapseEnvelope.Synapse.snr_le_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynapseEnvelope.Synapse.snr_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynapseEnvelope.exp_lt_snr_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynapseEnvelope.snr_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SynapseEnvelope.snr_two' depends on axioms: [propext, Classical.choice, Quot.sound]

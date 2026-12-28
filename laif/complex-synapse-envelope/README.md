@@ -1,6 +1,6 @@
 # The memory envelope of complex synapses at early times
 
-**28 December 2026.** Status: written proofs ([proofs/PROOFS.md](proofs/PROOFS.md)) and numerical checks (`sim/check.py`).
+**28 December 2026.** Status: written proofs ([proofs/PROOFS.md](proofs/PROOFS.md)) and numerical checks (`sim/check.py`). The bounds of results 1 and 2 at early times and the two examples are also proved in Lean, see below.
 
 ## Question
 
@@ -28,7 +28,21 @@ The weight of a synapse is a (random) function of the signs of the past events, 
 - As in [1], the noise term is √N, without the correction for unbalanced events. For balanced events or weights that are on average 0 there is no correction.
 - The maximum for a given M ≥ 3 is open for t > ln 2 with balanced events. The exact switching time over all balances is open and lies between 0.523 and 0.6875.
 - The comparison is with the envelope of [1]. Memory lifetimes of particular models of complex synapses are studied in [2] and [3], and the recall of memories from such synapses in [4].
-- Not formalized in Lean.
+
+## Lean
+
+`lean/SynapseEnvelope/Main.lean` works with a synapse with any finite set of states, weights in [-1, 1] and any stationary distribution. `snr t` is SNR(t)/√N, defined with the matrix exponential as in [1, equation (3)], for r = 1.
+
+- `hasSum_snr`: the memory curve is the sum over k of the probability of k events times the coefficient a_k of the proofs.
+- `snr_le`: for potentiation probability p, `snr t` ≤ e^{-t} whenever e^{-t} is at least 1/2, 4p²(1-p) and 4p(1-p)².
+- `snr_le_of_balanced`: for p = 1/2 this gives the bound for 0 ≤ t ≤ ln 2.
+- `snr_le_of_le`: for every p it gives the bound for 0 ≤ t ≤ ln(27/16).
+- `snr_two`: the synapse with two states has `snr t` = e^{-t} for all t.
+- `snr_three`, `exp_lt_snr_three`: the synapse with three states has `snr t` = (16/27)(1 + t)e^{-t}, which exceeds e^{-t} for t > 11/16.
+
+The Lean proof compares the newest event with one older event at a time. `lean/axioms.txt` lists the axioms: `propext`, `Classical.choice` and `Quot.sound`.
+
+Not formalized: that for balanced events every t > ln 2 has a synapse above √N e^{-t} (second part of result 1), the synapses with exactly M > 2 states that reach the bound, results 3 and 4, and the comparison with the envelope of [1].
 
 ## References
 
