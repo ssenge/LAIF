@@ -43,6 +43,8 @@ Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 give
 
 Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
+**Theorem V (vertex-transitive networks).** Let the stationary law be uniform, and let K_0 be half the mean commute time of two independent uniform states, so K_0 ≤ ½(1 - 1/n)·t_com. A network is vertex-transitive if every state can be mapped to every other one by a permutation that preserves all rates. Then EC ≤ K_0 for all vertex-transitive networks with at most 7 states. It also holds for two blocks of any equal size, and for any number of blocks of two states, if there is one rate inside all blocks and one rate between them. For every n ≥ 5, EC < K_0 for all networks with uniform stationary law and equal total jump rates that are close to the complete graph with equal conductances but different from it. The proofs, an exact formula for K_0 - EC (written K - EC there) and further results are in [`TRANSITIVE.md`](TRANSITIVE.md).
+
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
 
 **The idea of the proof of Theorem 1.** Place the states in a Euclidean space so that the squared distance of two states is their commute time, and take the smallest ball around them. The scalar products from its centre, suitably shifted, give a kernel k(x,y) between 0 and 1. As in [1], the proof follows the set of states that hold one opinion in the voter model with a potential. Here the potential is an integral over s of exponentials of the stationary mass outside this set, weighted by a function of the kernel. It depends on more than the mean position of that mass. The function f is the solution of f'' = 2f' - 1/3 with f(0) = 1 and f'(0) = 1/2; this equation makes the potential concave in the mass of each single state.
@@ -162,6 +164,7 @@ positive for small (a,b) != 0. QED
 - `TREES.md`: the proof of the constant ½ for trees and tree metrics.
 - `ROOTED.md`: the proof of the bound by the commute times to a central state.
 - `HALF.md`: the proofs of the constant ½ for four states and further classes.
+- `TRANSITIVE.md`: the inequality EC ≤ K for classes of vertex-transitive networks; its programs are in `sim/transitive/`.
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/sharper/` holds the programs for Theorem 9.
 - `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
@@ -169,11 +172,11 @@ positive for small (a,b) != 0. QED
 - `sim/check_n3.py` computes the example with EC > r in exact fractions.
 - `sim/check_special.py` compares Theorems 3, 4 and 7 and the bound for the first phase with exact values for chains with up to 5 states.
 
-The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, and Theorem 9 rests on the programs in `sim/sharper/`. The other scripts support the proofs; no proof depends on them.
+The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, Theorem 9 rests on the programs in `sim/sharper/`, and Theorem V on those in `sim/transitive/`. The other scripts support the proofs; no proof depends on them.
 
 ## 6. Scope
 
-The proofs are not formalized. The inequality EC ≤ ½·t_com is proved for n ≤ 4 (see [`HALF.md`](HALF.md), and [1] for n ≤ 3), for all chains on trees (see [`TREES.md`](TREES.md)), and for the further classes with this bound in Theorems 3, 4, 7, E, G and R. It is open for general reversible chains with n ≥ 5. The sharp form for general chains with n ≥ 4 is open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
+The proofs are not formalized. The inequality EC ≤ ½·t_com is proved for n ≤ 4 (see [`HALF.md`](HALF.md), and [1] for n ≤ 3), for all chains on trees (see [`TREES.md`](TREES.md)), and for the further classes with this bound in Theorems 3, 4, 7, E, G, R and V. It is open for general reversible chains with n ≥ 5. The sharp form for general chains with n ≥ 4 is open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
 
 ## References
 
