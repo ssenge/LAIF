@@ -7,7 +7,7 @@ A list of n items, fixed. Serving a request to z costs the position of z (full c
 (partial cost). After the access the algorithm may exchange adjacent items; every exchange costs the integer d >= 1.
 There are no free exchanges, no insertions, no deletions. Online and offline start with the same list.
 
-Certificate (cert_<d>.json, compressed with gzip for d >= 5): K, a set of M marks, for every mark m a probability row c_m over actions (src, m') with
+Certificate (cert_<d>.json, compressed with gzip): K, a set of M marks, for every mark m a probability row c_m over actions (src, m') with
 src in {-1,..,K}^(K+1), a rational R, and a rational function Phi on pair states. `sim/check_cert.py` verifies exactly that
 each row is a probability distribution and that for every pair state s reachable from s0 by actions of positive
 probability and every request z in {0,1}:
