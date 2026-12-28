@@ -17,16 +17,21 @@ A query tree is shattered by H if every root-to-leaf path is realized by a membe
 
 Let V(d) = sup LR(H) over all nonempty countable X and all H with Ldim(H) = d. Put
 
-    e_0 = 1,  e_j = 2^(2^(j-1) - 1) for j >= 1,  so e_1, e_2, e_3, e_4 = 1, 2, 8, 128 and e_(j+1) = 2 e_j^2,
-    U(d) = e_0 + e_1 + ... + e_d,  so U(0), ..., U(4) = 1, 2, 4, 12, 140.
+    t(k) = k^2 + floor((k+1)^2 / 4),
+    e_0 = e_1 = 1,  e_(j+1) = t(e_j) for j >= 1,  so e_1, ..., e_5 = 1, 2, 6, 48, 2904,
+    U(d) = e_0 + e_1 + ... + e_d,  so U(0), ..., U(5) = 1, 2, 4, 10, 58, 2962.
+
+The sequence e_j is nondecreasing.
 
 **Theorem.** (Theorems 1 and 2 of the README.) For every d >= 0,
 
     2^d <= V(d) <= U(d).
 
-In particular V(1) = 2, V(2) = 4, 8 <= V(3) <= 12 and 16 <= V(4) <= 140. The upper bound holds for LR_eps(H) for every eps in (0,1) and every H with Ldim(H) = d. It is attained by a deterministic learner with sample size C_d eps^(-1) log(2/delta), where C_d depends only on d, and with a list that does not depend on delta.
+In particular V(1) = 2, V(2) = 4, 8 <= V(3) <= 10, 16 <= V(4) <= 58 and 32 <= V(5) <= 2962. The upper bound holds for LR_eps(H) for every eps in (0,1) and every H with Ldim(H) = d. It is attained by a deterministic learner with sample size C_d eps^(-1) log(2/delta), where C_d depends only on d, and with a list that does not depend on delta. For fixed H and eps, one learner serves every delta.
 
-**Comparison.** Theorem 1.2 of [691] gives 2^(d-1) <= V(d) <= 8d 2^(36d) for d >= 1, and [693] gives V(d) <= (d+2)^d. For finite classes, Theorem 25.7 and Section 25.3 of [692] give the upper bound a_(d-1) + 1 with a_0 = 1 and a_(j+1) = a_j (2 a_j + 1), that is 2, 4, 22, 904 for d = 1, ..., 4; the values 2 and 4 are exact there. For all countable domains, iterating the recursion of [693] gives the sum of (r+1)^r over 0 <= r <= d, that is 3, 12, 76, 701, 8477 for d = 1, ..., 5, as stated in [692]. The bound U(d) = 2, 4, 12, 140 for d = 1, ..., 4 holds for all countable domains. From d = 5 on the earlier sum is smaller (8477 against U(5) = 32908). The lower bound 2^d is known in substance; see the remark at the end of Section 2.
+Section 5 proves in addition that a class with m members, 2 <= m < infinity, has LR(H) <= 1 + floor(m/2) (Proposition 4 of the README).
+
+**Comparison.** Theorem 1.2 of [691] gives 2^(d-1) <= V(d) <= 8d 2^(36d) for d >= 1, and [693] gives V(d) <= (d+2)^d. For finite classes, Theorem 25.7 and Section 25.3 of [692] give the upper bound a_(d-1) + 1 with a_0 = 1 and a_(j+1) = a_j (2 a_j + 1), that is 2, 4, 22, 904 for d = 1, ..., 4; the values 2 and 4 are exact there. For all countable domains, iterating the recursion of [693] gives the sum of (r+1)^r over 0 <= r <= d, that is 3, 12, 76, 701, 8477 for d = 1, ..., 5, as stated in [692]. The bound U(d) = 2, 4, 10, 58, 2962 for d = 1, ..., 5 holds for all countable domains. From d = 6 on the earlier sum is smaller (126126 against U(6) = 10545934). The lower bound 2^d is known in substance; see the remark at the end of Section 2.
 
 ## 2. Lower bound: V(d) >= 2^d
 
@@ -74,12 +79,38 @@ Fix H with rk(H) = d >= 1. (For d = 0 the class is a single function and LR = 1.
 
 (e) Let B be a subset of A with rk(A) <= s and p_(s-1)(B) >= 3. Then p_(s-1)(A) >= 3 and c_B = c_A, because rk(B[x,b]) = s implies rk(A[x,b]) = s.
 
+Put p_s(empty) = 0. Then (a) and (b) also hold when some of the classes are empty.
+
+**Lemma A.** Let s >= 1 and k >= 1, and write p = p_(s-1). Let B be a subclass of a subclass A. Let a finite tree partition A into nonempty classes A_1, ..., A_k' with k' <= k, all of rank at most s. Let a finite tree T partition B into at most k nonempty leaf classes, all of rank at most s, and let S be a leaf class of T with the largest value p(S). If p(B) > t(k), then p(S ∩ A_i) >= 3 for some i. For this i, p(S) >= 3, p(A_i) >= 3 and c_S = c_{A_i}.
+
+*Proof.* Suppose first that p(B) is infinite. By (b) for the tree T some leaf class has infinite p, so p(S) is infinite. The tree of A partitions S into the classes S ∩ A_i, so by (b) some p(S ∩ A_i) is infinite.
+
+Now let p(B) be finite, and suppose that p(S ∩ A_i) <= 2 for all i. We show p(B) <= t(k).
+
+*Each A_i has at most one large intersection.* Fix i and run T on D = B ∩ A_i, which has rank at most s. At each node at most one of the two classes into which the current class is split has rank s, since two of them would give rank at least s+1. So at most one leaf class L of T has rk(L ∩ A_i) = s. If it exists, call it the main leaf class of i. For every other leaf class L the rank of L ∩ A_i is at most s-1, so p(L ∩ A_i) <= 1.
+
+*Counting.* Let M be the set of all i whose main leaf class is S, and let mu = |M|. For i in M we have p(S ∩ A_i) <= 2 by assumption, and for all other i we have p(S ∩ A_i) <= 1. As there are at most k indices, (b) gives
+
+    p(S) <= 2 mu + (k - mu) = k + mu.
+
+By the choice of S, every leaf class L has p(L) <= p(S) <= k + mu. If L is the main leaf class of no i, then all p(L ∩ A_i) <= 1, and (b) gives p(L) <= k.
+
+If mu = 0, then every leaf class has p(L) <= p(S) <= k, so p(B) <= k^2 <= t(k) by (b).
+
+Let mu >= 1. Each i has at most one main leaf class, so the leaf classes other than S that are main for some i belong to different indices i outside M. There are at most k - mu of them. Together with S, at most k - mu + 1 leaf classes have p(L) > k, and each of these exceeds k by at most mu. As T has at most k leaf classes, (b) gives
+
+    p(B) <= k^2 + mu (k + 1 - mu) <= k^2 + floor((k+1)^2 / 4) = t(k),
+
+because the integer mu (k + 1 - mu) is at most (k+1)^2 / 4. This contradicts p(B) > t(k).
+
+So p(S ∩ A_i) >= 3 for some i. By (a), p(S) >= 3 and p(A_i) >= 3. By (e), applied to S ∩ A_i in S and to S ∩ A_i in A_i, c_S = c_{S ∩ A_i} = c_{A_i}. ∎
+
 **Phases.** For a subclass A let phi(A) = 0 if rk(A) = d. Otherwise let phi(A) be the largest j in {1, ..., d} with p_(d-j)(A) <= e_j. This exists because rk(A) <= d-1 gives p_(d-1)(A) = 1 = e_1. By (a), if B is a subset of A then phi(B) >= phi(A).
 
 To each subclass A we assign a finite set G(A) of functions and one function F(A) in G(A).
 
 - *phi(A) = 0.* Let g(x) = b if rk(H[x,b]) = d (at most one such b), and g(x) = 0 if there is no such b. Put F(A) = g, G(A) = {g}.
-- *phi(A) = j with 1 <= j < d.* Let s = d-j >= 1. Fix a tree that partitions A into at most e_j classes A_i of rank at most s. Let G(A) be the set of centres c_{A_i} over those i with p_(s-1)(A_i) >= 3. By maximality of j, p_(s-1)(A) > e_(j+1) = 2 e_j^2, so by (b) some A_i has p_(s-1)(A_i) > 2 e_j >= 2. Let F(A) be the centre of the first such A_i.
+- *phi(A) = j with 1 <= j < d.* Let s = d-j >= 1. Fix a tree that partitions A into at most e_j classes A_i of rank at most s. Let G(A) be the set of centres c_{A_i} over those i with p_(s-1)(A_i) >= 3. Let S be the first class with the largest value p_(s-1)(A_i), and let F(A) = c_S. By maximality of j, p_(s-1)(A) > e_(j+1) = t(e_j), so Lemma A with B = A, k = e_j and the fixed tree in both roles gives p_(s-1)(S) >= 3. So F(A) is defined and lies in G(A).
 - *phi(A) = d.* By (c), |A| <= e_d. Let G(A) = A and let F(A) be the lexicographically least member of A for a fixed enumeration of X.
 
 **Lemma 1.** Let A be a subclass with phi(A) = j.
@@ -87,9 +118,11 @@ To each subclass A we assign a finite set G(A) of functions and one function F(A
 2. If all members of A have the same value at x, every f in G(A) has this value at x.
 3. If B is a subclass of A with phi(B) = j, then F(B) is in G(A).
 
-*Proof.* (1) is clear. (2) For j = 0: if A is contained in H[x,b], then rk(H[x,b]) = d, so g(x) = b. For 1 <= j < d use (d) for A_i. For j = d it is clear. (3) For j = 0 it is clear, and for j = d, F(B) is in B, which is contained in A = G(A). Let 1 <= j < d and s = d-j. F(B) = c_{B'} for a class B' in the partition of B with rk(B') <= s and p_(s-1)(B') > 2 e_j. The tree of A partitions B' into the at most e_j nonempty classes among the B' ∩ A_i. By (b) some D = B' ∩ A_i has p_(s-1)(D) > 2, so at least 3. By (e), c_{B'} = c_D = c_{A_i} and p_(s-1)(A_i) >= 3. So F(B) = c_{A_i} is in G(A). ∎
+*Proof.* (1) is clear. (2) For j = 0: if A is contained in H[x,b], then rk(H[x,b]) = d, so g(x) = b. For 1 <= j < d use (d) for A_i. For j = d it is clear. (3) For j = 0 it is clear, and for j = d, F(B) is in B, which is contained in A = G(A). Let 1 <= j < d and s = d-j. As phi(B) = j < d, p_(s-1)(B) > e_(j+1) = t(e_j). F(B) = c_S for a class S with the largest value of p_(s-1) in the fixed partition of B. Lemma A with k = e_j, the fixed tree of A and the fixed tree T of B gives an i with p_(s-1)(A_i) >= 3 and c_S = c_{A_i}. So F(B) = c_{A_i} is in G(A). ∎
 
 **The case d = 2 explicitly.** Phase 0: rank 2, output g. Phase 1: rank 1 and at least three members, output the function that sends x to the one label taken at x by at least two members; it does not change when A shrinks within this phase. Phase 2: one or two members, output one of them. Along a decreasing chain of subclasses this gives at most 1 + 1 + 2 = 4 different functions.
+
+**The case d = 3 explicitly.** Phase 0: rank 3, output g. Phase 1: rank at most 2, and no single query splits A into two classes of rank at most 1; output the centre of A, one function. Phase 2: A has at least 7 members and is of rank at most 1 or is split by one query into two classes of rank at most 1; output the centre of the larger part, so at most 2 functions. Phase 3: at most 6 members, output one of them. This gives at most 1 + 1 + 2 + 6 = 10 different functions.
 
 ## 4. Upper bound: the learner
 
@@ -97,19 +130,21 @@ For a finite sample S let H_S be the set of h in H consistent with S. Write phi(
 
 The set H_S, and hence phi(S), G(S) and F(S), depends only on the set of sample points in S, not on their order or multiplicity. This is used in Steps 2 and 4.
 
-**Constants (depending only on d).** Let E = e_d and gamma = 1/(2(E+1)). Choose an integer N >= 2 with (1-gamma)^(N-1) <= 1/(8E). Let kappa = 1/(120 N E) and K = ceil(d/kappa). Given eps, let n_0 = ceil(ln(2E)/eps) and n_i = N^i n_0 for 0 <= i <= K.
+**What is used.** Apart from this, the argument uses only that phi takes values in {0, ..., d} and does not decrease when the class shrinks, that F(A) is in G(A), Lemma 1, and e_j <= E for all j. Section 5 uses it with other phases.
+
+**Constants (depending only on d).** Let E = e_d, the largest of the numbers e_j, and gamma = 1/(2(E+1)). Choose an integer N >= 2 with (1-gamma)^(N-1) <= 1/(8E). Let kappa = 1/(120 N E) and K = ceil(d/kappa). Given eps, let n_0 = ceil(ln(2E)/eps) and n_i = N^i n_0 for 0 <= i <= K.
 
 Fix a realizable P. Let S_i denote a sample of size n_i, taken as a prefix of S_(i+1). Define, for 0 <= i < K,
 
     r_i = P[phi(S_i) != phi(S_(i+1))],     p_i(f) = P[F(S_(i+1)) = f].
 
-**Learner.** For each i < K draw R independent copies of S_(i+1). Let r'_i be the observed frequency of phi(S_i) != phi(S_(i+1)), and p'_i(f) the observed frequency of F(S_(i+1)) = f. Take the least i with r'_i <= 2 kappa and output a function f that maximizes p'_i(f), with a fixed tie rule. If there is no such i, output 0.
+**Learner.** Given a sample of size n, let R = floor(n / (n_1 + ... + n_K)). If R = 0, output 0. Otherwise use disjoint parts of the sample to form, for each i < K, R independent copies of S_(i+1). Let r'_i be the observed frequency of phi(S_i) != phi(S_(i+1)), and p'_i(f) the observed frequency of F(S_(i+1)) = f. Take the least i with r'_i <= 2 kappa and output a function f that maximizes p'_i(f), with a fixed tie rule. If there is no such i, output 0. This is one deterministic map on samples of all sizes. It depends on H and eps, but not on delta.
 
-The outputs F(S) take countably many values, as there are countably many finite samples. By Hoeffding's inequality and the Dvoretzky-Kiefer-Wolfowitz inequality (applied to an enumeration of these values), with R = O(kappa^(-2) log(2K/delta)) the following event has probability at least 1 - delta:
+The outputs F(S) take countably many values, as there are countably many finite samples. By Hoeffding's inequality and the Dvoretzky-Kiefer-Wolfowitz inequality (applied to an enumeration of these values), there is an absolute constant c such that for R >= c kappa^(-2) log(2K/delta) the following event has probability at least 1 - delta:
 
     (Est)  |r'_i - r_i| <= kappa and |p'_i(f) - p_i(f)| <= kappa for all i < K and all f.
 
-The sample size is R (n_1 + ... + n_K) = C_d eps^(-1) log(2/delta).
+This holds for a sample size n = C_d eps^(-1) log(2/delta) with a suitable C_d, since n_1 + ... + n_K is at most 1/eps times a constant that depends only on d.
 
 Call i *stable* if r_i <= 3 kappa. Let
 
@@ -149,6 +184,21 @@ Since (e_j + 1)(1 - gamma) >= e_j + 1 - 1/2 > e_j, we get |Lambda_j| <= e_j. Eve
 
 Sections 2 to 4 prove the theorem. For d = 2 both bounds are 4.
 
-## 5. Scope
+## 5. Classes with few members
 
-The theorem concerns total binary classes on countable domains and realizable laws. The learner is improper, needs unrestricted computation, and C_d is very large. For d >= 3 the two bounds do not meet. U(d) grows doubly exponentially; from d = 5 on the earlier bound in [692] is smaller, and the exponential order for large d is due to [691].
+**Proposition.** Let H be a class with m members, 2 <= m < infinity, on a nonempty countable set X. Then LR(H) <= 1 + floor(m/2).
+
+*Proof.* Let D = floor(m/2) >= 1. For a subclass A define phi, G and F as follows.
+
+- *|A| > m/2.* Let phi(A) = 0. Let g(x) = 1 if more than m/2 members of H have the value 1 at x, and g(x) = 0 otherwise. Put F(A) = g and G(A) = {g}.
+- *|A| <= m/2.* Let phi(A) = D + 1 - |A|, a number in {1, ..., D}. Let F(A) be the lexicographically least member of A for a fixed enumeration of X, and G(A) = {F(A)}.
+
+If B is a subset of A, then |B| <= |A|, so phi(B) >= phi(A). Lemma 1 holds with e_0 = ... = e_D = 1. (1) is clear. (2) Let all members of A have the value b at x. If |A| > m/2, then more than m/2 members of H have the value b at x, so g(x) = b. If |A| <= m/2, then F(A) is a member of A. (3) Let B be a subclass of A with phi(B) = phi(A). In phase 0, F(B) = g is in G(A). In the other phases |B| = |A|, so B = A.
+
+Section 4 applies with D in place of d and with E = 1. The list has at most e_0 + ... + e_D = 1 + floor(m/2) members, for every eps in (0,1). ∎
+
+**Consequence.** If LR(H) >= 9, then H has at least 16 members. This holds in every Littlestone dimension, in particular at dimension 3. By [694] the bound is attained by m coordinate projections. The 16 coordinate projections have the value 9, and their Littlestone dimension is 4.
+
+## 6. Scope
+
+The theorem concerns total binary classes on countable domains and realizable laws. The learner is improper, needs unrestricted computation, and C_d is very large. For d >= 3 the two bounds do not meet. U(d) grows doubly exponentially; from d = 6 on the earlier bound obtained by iterating the recursion of [693] is smaller, and the exponential order for large d is due to [691].
