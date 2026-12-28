@@ -102,7 +102,14 @@ Only the value of κ is computed: a set of κ vertices that cuts H_k need not cu
 
 The library `SmallCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
 
-**Model** (`Model.lean`). A program queries degrees and list entries at cost 1 and calls a search `find X P ℓ`; the answer carries the number of queries it used, and the program pays them with `charge`. The only assumption on the answers is `Oracle c`: degrees and entries are exact, and the search satisfies `FindSpec c`, a weak form of the search of [7]: at most c⌈√N⌉ℓ queries on every answer (N = |X|), a returned entry is a solution, a solution is missed with probability at most 2^(−ℓ), and with j ≥ 1 solutions the expected number of queries is at most c√(N/j). The graph, the array and the answers do not enter the programs. The searches use ℓ = 4⌈log₂ n⌉ + 8, so the error per search is at most 2^(−ℓ).
+**Model** (`Model.lean`). A program queries degrees and list entries at cost 1 and calls a search `find X P ℓ`; the answer carries the number of queries it used, and the program pays them with `charge`. The only assumption on the answers is `Oracle c`: degrees and entries are exact, and the search satisfies `FindSpec c` for some constant c (the theorems hold for every c for which an oracle exists). `FindSpec c` has four clauses, for a search over a set X with N = |X| and a confidence parameter ℓ. Their source is the search for an unknown number of solutions in Section 4 of [7]. That section gives the algorithm, whose expected number of Grover iterations is O(√(N/t)) for t solutions with 1 ≤ t ≤ 3N/4 (Theorem 3, expected cost, t unknown), notes that t > 3N/4 is handled by classical sampling in constant expected time, and notes that t = 0 is handled by a time-out after O(√N) steps. Each iteration and each check of a candidate costs one query. Clause by clause:
+
+- *Expected cost, with j ≥ 1 solutions at most c√(N/j) queries.* This is Theorem 3 of [7] together with the sampling remark for j > 3N/4, applied to a run that is restarted after a time-out of K = c′⌈√N⌉ queries. If T is the cost of one uncapped run, E[T] = O(√(N/j)); a run is cut off with probability at most E[T]/K ≤ 1/2 once c′ is large enough, and a geometric series gives expected total cost at most 2E[T]. The restart step is a standard consequence of Theorem 3 and is not stated in [7].
+- *Worst case, at most c⌈√N⌉ℓ queries on every answer.* At most ℓ restarts of cost at most K each. The time-out of O(√N) steps is the one described in [7] for t = 0.
+- *Correctness of an answer.* A returned entry is a solution, because every candidate is checked with one query before it is returned (step 5 of the algorithm in [7]).
+- *Error, a solution is missed with probability at most 2^(−ℓ).* Each of the ℓ runs misses an existing solution with probability at most 1/2 (Markov's inequality applied to Theorem 3 as above), and the runs are independent. This is the usual amplification by repetition; [7] states only an arbitrarily small failure probability for the time-out.
+
+So the first clause is a theorem of [7] up to the stated restart argument, and the other three are consequences of it by Markov's inequality and independent repetition. Lean takes all four as the hypothesis, in the combined form. The graph, the array and the answers do not enter the programs. The searches use ℓ = 4⌈log₂ n⌉ + 8, so the error per search is at most 2^(−ℓ).
 
 | Statement | Lean (`Upper.lean`, `Vertex.lean`) | Assumed besides `Oracle` | Success | Queries |
 |---|---|---|---|---|
@@ -119,9 +126,9 @@ The library `SmallCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `le
 
 The theorems bound the cost of a successful run without the program knowing λ, f or κ; the bound on every run comes from a cut-off that depends on n only. The proofs differ from the written ones in two bookkeeping points: the error of each search is 2^(−(4⌈log₂ n⌉+8)) in place of n^(−3), which keeps the bounds for every n ≥ 2, and the cost of Phase 2 is paid by a potential 2 Σ √N_C over the unfinished components, with the same bound.
 
-Content of the statements (`lean/SmallCut/Content.lean`): `oracle_exists` (an oracle exists for every graph and c ≥ 1), `maxFlowMinCut_two` and `ckt_two` (the two assumed theorems hold on two vertices), and the lemmas `theorem1_wrong`, `theorem2_wrong`, `st_wrong`, `theorem4_wrong`, `kconn_wrong`, `lemma5_wrong`, `cor6_decide_wrong`, `cor6_value_wrong`, which show that a wrong output violates the conclusions.
+Content of the statements (`lean/SmallCut/Content.lean`): `oracle_exists` (an oracle exists for every graph and c ≥ 1, so the hypothesis `Oracle c` is satisfiable on every input), `maxFlowMinCut_two` and `ckt_two` (the two assumed theorems hold on two vertices), and the lemmas `theorem1_wrong`, `theorem2_wrong`, `st_wrong`, `theorem4_wrong`, `kconn_wrong`, `lemma5_wrong`, `cor6_decide_wrong`, `cor6_value_wrong`, which show that a wrong output violates the conclusions.
 
-**Assuming:** the search of [7] in the form `FindSpec`, the max-flow min-cut theorem (Theorems 3 and 5), and the certificate theorem of [11] (Corollary 6).
+**Assuming:** the search of [7] in the form `FindSpec` (clauses as above), the max-flow min-cut theorem (Theorems 3 and 5), and the certificate theorem of [11] (Corollary 6).
 
 **Not formalized:** the comparison with earlier bounds and the lower bounds quoted in the introduction, which are results of other papers.
 
