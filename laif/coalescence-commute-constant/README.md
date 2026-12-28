@@ -29,7 +29,9 @@ Since t_com is at most twice the largest mean hitting time t_hit, this gives EC 
 
 **Theorem 4.** If every walk jumps at the same rate to a state chosen with a fixed law, independently of its present state, then EC ≤ ½(1 - 1/n)·t_com. The bound holds phase by phase: the mean time with exactly k walks is at most t_com/(2k(k-1)).
 
-Theorems 3 and 4 and two bounds for single phases are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
+**Theorem 7.** If the stationary law is uniform and the conductances are products, c(x,y) = λ a_x a_y for x ≠ y with λ > 0 and any a_x > 0, then EC ≤ ½(1 - 1/n)·t_com, for n ≥ 3 with equality only if all a_x are equal. The same bound holds for star graphs with any conductances and equal masses at all vertices.
+
+Theorems 3, 4 and 7 and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
 
@@ -152,7 +154,7 @@ positive for small (a,b) != 0. QED
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/check_potential.py` tests every step of the proof of Theorem 1 on random chains with 2 to 6 states, for all sets A.
 - `sim/check_n3.py` computes the example with EC > r in exact fractions.
-- `sim/check_special.py` compares Theorems 3 and 4 and the bound for the first phase with exact values for chains with up to 5 states.
+- `sim/check_special.py` compares Theorems 3, 4 and 7 and the bound for the first phase with exact values for chains with up to 5 states.
 
 The scripts support the proofs; no proof depends on them.
 

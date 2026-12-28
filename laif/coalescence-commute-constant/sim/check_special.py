@@ -1,4 +1,4 @@
-"""Exact values (fractions) of the times tau_k with k walks for small chains, against Theorems 3, 4 and Proposition 5."""
+"""Exact values (fractions) of the times tau_k with k walks for small chains, against Theorems 3, 4, 7 and Proposition 5."""
 import random
 from fractions import Fraction as F
 from itertools import combinations
@@ -53,4 +53,11 @@ for rep in range(60):
         for y in range(x): c[x][y] = c[y][x] = F(rnd.choice([1, 1, 3, 20]), rnd.choice([1, 9]))
     H = [hit(c, pi, z) for z in range(n)]; T = max(H[y][x] + H[x][y] for x in range(n) for y in range(x))
     assert tau(c, pi)[n] <= T / (2 * n * (n - 1))
+    a = [F(rnd.choice([1, 1, 2, 7, 50])) for _ in range(n)]; u = [F(1, n)] * n      # Theorem 7
+    c = [[a[x] * a[y] if x != y else F(0) for y in range(n)] for x in range(n)]; A = sum(a)
+    T = max((1 / a[x] + 1 / a[y]) / A for x in range(n) for y in range(x)); t = tau(c, u); EC = sum(t.values()); B = F(n - 1, 2 * n) * T
+    assert EC <= B and t[2] <= T / 4 and (n == 2 or (EC == B) == (len(set(a)) == 1))
+    c = [[a[x + y] if x * y == 0 and x != y else F(0) for y in range(n)] for x in range(n)]  # star graph with centre 0
+    T = max([1 / a[x] + (1 / a[y] if y else 0) for x in range(1, n) for y in range(x)]); t = tau(c, u)
+    assert sum(t.values()) <= F(n - 1, 2 * n) * T and t[2] <= T / 4
 print("all checks passed")
