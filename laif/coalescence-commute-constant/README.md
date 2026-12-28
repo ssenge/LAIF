@@ -37,6 +37,8 @@ Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 give
 
 **Theorem G (trees).** If the conductances of the chain are positive exactly on the edges of a tree, then EC ≤ ½·t_com, whatever the stationary law. More generally this holds whenever the commute time is a tree metric, that is, the distance between the states in some tree with edges of positive length, for example for product conductances c(x,y) = a_x a_y (x ≠ y, any a_x > 0) with any stationary law. This includes the complete graph with equal conductances and one further state that is attached to all others with one common conductance. The constant ½ cannot be lowered, neither for trees nor for product conductances. The proof is in [`TREES.md`](TREES.md).
 
+**Theorem R (a central state).** Let o be a state such that each connected part that remains when o is removed has at most 3 states, or is a tree together with o. Then EC is at most the largest commute time between o and another state, whatever the stationary law. This is ½·t_com if the largest value is attained in two different parts. The proof is in [`ROOTED.md`](ROOTED.md).
+
 **Theorem E (four states).** Every reversible chain with 4 states satisfies EC ≤ ½·t_com, whatever its stationary law. The same bound holds, for every stationary law, for networks of any size whose conductances are all positive with ratio max c/min c ≤ 1 + 2/(n(n-1)). The proofs are in [`HALF.md`](HALF.md).
 
 Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
@@ -158,6 +160,7 @@ positive for small (a,b) != 0. QED
 ## 5. Files
 
 - `TREES.md`: the proof of the constant ½ for trees and tree metrics.
+- `ROOTED.md`: the proof of the bound by the commute times to a central state.
 - `HALF.md`: the proofs of the constant ½ for four states and further classes.
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/sharper/` holds the programs for Theorem 9.
@@ -170,7 +173,7 @@ The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, and Theorem 9 rests
 
 ## 6. Scope
 
-The proofs are not formalized. The inequality EC ≤ ½·t_com is proved for n ≤ 4 (see [`HALF.md`](HALF.md), and [1] for n ≤ 3) and for all chains on trees (see [`TREES.md`](TREES.md)), and it is open for general reversible chains with n ≥ 5. The sharp form for general chains with n ≥ 4 is open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
+The proofs are not formalized. The inequality EC ≤ ½·t_com is proved for n ≤ 4 (see [`HALF.md`](HALF.md), and [1] for n ≤ 3), for all chains on trees (see [`TREES.md`](TREES.md)), and for the further classes with this bound in Theorems 3, 4, 7, E, G and R. It is open for general reversible chains with n ≥ 5. The sharp form for general chains with n ≥ 4 is open; the sharp form for n ≤ 3, and for equal conductances between all states with any stationary law, is in [1], there even with Σ π_x² in place of 1/n.
 
 ## References
 
