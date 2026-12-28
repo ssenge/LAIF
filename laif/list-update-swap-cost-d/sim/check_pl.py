@@ -1,4 +1,4 @@
-"""check_pl.py pl_N.json [d ...] : exact check (rational arithmetic, standard library + check_cert.py).
+"""check_pl.py pl6_N.json [d ...] : exact check (rational arithmetic, standard library and check_cert.py).
 (1) the continuous inequalities for the piecewise linear potential, and the constants C[inc] of the passage to integer d;
 (2) for each given d, the discrete pair inequality (*) of PAIRS_TO_LISTS.md with ratio R + (C[0]+C[1])/(4d) (R if N divides d),
     built by check_cert.py's own transition and work function code, and its 4-item run of the algorithm."""
@@ -8,10 +8,14 @@ if not __debug__:
     sys.exit("run without -O: the checks are assert statements")
 from check_cert import move, norm, ahead, build, key, check_rule, test_list
 
-# rates[mark] = [(src, new mark, rate)]; src = (place of new token 0, place of new token 1), -1 = front
-RATES = [[((0, -1), 0, F(4, 3)), ((0, 1), 2, F(7, 3))],
-         [((1, -1), 0, F(17, 6))],
-         [((0, -1), 2, F(3, 4)), ((0, 1), 1, F(5, 2))]]
+def set_rates(c):
+    "json: M, rates = [[mark, src, new mark, rate]]; src = (place of new token 0, place of new token 1), -1 = front"
+    RATES[:] = [[] for _ in range(c["M"])]
+    for m, src, m2, l in c["rates"]:
+        assert F(l) > 0 and 0 <= m2 < c["M"]
+        RATES[m].append((tuple(src), m2, F(l)))
+
+RATES = []
 
 def states():
     "all pair states (token order, marks); tr[k][z] = (other item ahead of z, [(next state, swap, rate)])"
@@ -29,7 +33,7 @@ def states():
     return st, tr
 
 def check(path):
-    c = json.load(open(path)); N, R = c["N"], F(c["R"])
+    c = json.load(open(path)); N, R = c["N"], F(c["R"]); set_rates(c)
     st, tr = states()
     P = [[F(v) for v in row] for row in c["phi"]]
     assert len(P) == len(st) and all(len(r) == 2*N+1 for r in P)

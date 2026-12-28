@@ -1,10 +1,10 @@
-"""check_cert.py cert_*.json: exact check of a pair certificate for list update in P^d (standard library only).
+"""check_cert.py cert_*.json*: exact check of a pair certificate for list update in P^d (standard library only).
 
 Model. A list holds, for every item, K+1 tokens: token 0 is the item, tokens 1..K are zero-width markers. Every item has a mark.
 On a request to z, an action (src, mark') replaces each token (z,t) by the tokens (z,i) with src[i]=t; tokens with src[i]=-1
 go to the front; the mark of z becomes mark'. Other tokens stay. Partial cost: 1 if the other item is ahead of z, plus d if
 the two items change their order. e = w(item 1 first) - w(item 0 first) for the offline work function w."""
-import json, sys, random, itertools
+import gzip, json, sys, random, itertools
 from fractions import Fraction as F
 
 if not __debug__:
@@ -59,7 +59,7 @@ def build(rule, d, K):
     return states, rows
 
 def load(path):
-    c = json.load(open(path))
+    c = json.load((gzip.open if path.endswith(".gz") else open)(path))
     rule = [[(tuple(src), m2, F(p)) for src, m2, p in row] for row in c["rule"]]
     return c["d"], c["K"], rule, F(c["R"]), {k: F(v) for k, v in c["phi"].items()}
 

@@ -6,35 +6,41 @@ Setting as in [`PAIRS_TO_LISTS.md`](PAIRS_TO_LISTS.md): a list of n items, no fr
 
 | valid for | rho(d) | rho(d) if N divides d | N, file |
 |---|---|---|---|
-| all d >= 12 | 4.369 + 0.550/d  (<= 4.4114) | 4.369 | 12, sim/pl_12.json |
-| all d >= 24 | 4.286 + 0.862/d | 4.286 | 24, sim/pl_24.json |
-| all d >= 48 | 4.245 + 1.251/d | 4.245 | 48, sim/pl_48.json |
-| all d >= 96 | 4.224 + 1.732/d | 4.224 | 96, sim/pl_96.json |
+| all d >= 12 | 4.193 + 1.708/d | 4.193 | 12, sim/pl6_12.json |
+| all d >= 24 | 4.108 + 2.447/d | 4.108 | 24, sim/pl6_24.json |
+| all d >= 48 | 4.066 + 3.579/d | 4.066 | 48, sim/pl6_48.json |
 
-and B(n,d) <= (4.41 d + 1.34) n(n-1)/2.
+and B(n,d) <= (4.51 d + 2.65) n(n-1)/2. For d >= 13 the best of these bounds is largest at d = 13, where it is
+14054167/3250000 < 4.3244.
 
 The inequalities in Section 1 are finitely many and are checked with exact fractions. Section 2 is a written argument that covers every integer d >= N.
 
 ## The rule
-One marker per item (K = 1), three marks 0,1,2. Every item starts at mark 0 with its marker right behind it (the two are
-adjacent). On a request to z, after the access, z takes at most one of the following actions, with "probability"
+One marker per item (K = 1), six marks 0, ..., 5. Every item starts at mark 0 with its marker right behind it (the two
+are adjacent). On a request to z, after the access, z takes at most one of the following actions, with "probability"
 rate/d read from z's mark (the rest is: do nothing).
 
 | mark | action | src | new mark | rate |
 |---|---|---|---|---|
-| 0 | marker of z to the front | (0,-1) | 0 | 4/3 |
-| 0 | change mark only | (0,1) | 2 | 7/3 |
-| 1 | z moves to its marker, marker to the front | (1,-1) | 0 | 17/6 |
-| 2 | marker of z to the front | (0,-1) | 2 | 3/4 |
-| 2 | change mark only | (0,1) | 1 | 5/2 |
+| 0 | marker of z to the front | (0,-1) | 0 | 6/5 |
+| 0 | change mark only | (0,1) | 1 | 13/3 |
+| 1 | marker of z to the front | (0,-1) | 1 | 6/5 |
+| 1 | change mark only | (0,1) | 2 | 13/3 |
+| 2 | marker of z to the front | (0,-1) | 2 | 11/12 |
+| 2 | change mark only | (0,1) | 3 | 14/3 |
+| 3 | marker of z to the front | (0,-1) | 3 | 1/2 |
+| 3 | change mark only | (0,1) | 4 | 14/3 |
+| 4 | change mark only | (0,1) | 5 | 11/2 |
+| 4 | z moves to its marker, marker to the front | (1,-1) | 0 | 5/6 |
+| 5 | z moves to its marker, marker to the front | (1,-1) | 0 | 11/2 |
 
 src is as in [`PAIRS_TO_LISTS.md`](PAIRS_TO_LISTS.md): (i, j) means that the item goes to its old place number i and the marker to old place number j, where 0 is the place of the item, 1 the place of the marker and -1 the front of the list. The probabilities are only weights in the potential argument: the algorithm is
-deterministic. Total rate per mark is at most 11/3, so they are probabilities for d >= 4.
+deterministic. The total rate per mark is at most 19/3, so they are probabilities for d >= 7.
 
 ## Proof
 
 ### 1. Continuous potential (finite exact check)
-A pair state is (token order of the two items, their marks); 54 are reachable. u = e/d in [-1,1] is the scaled offset.
+A pair state is (token order of the two items, their marks); 216 are reachable. u = e/d in [-1,1] is the scaled offset.
 For requested item z in {0,1} put s = +1 (z = 0) or -1 (z = 1), the direction in which u moves. For a pair state k let
 beh = 1 if the other item is ahead of z, and
 
@@ -48,7 +54,7 @@ sim/check_pl.py verifies in rational arithmetic, for all k, z and every cell I =
 
 where inc_I = 1 if the other item is preferred on I (I left of 0 for z = 0, right of 0 for z = 1) and 0 otherwise.
 Since the left side of (A) is linear on I, (A) holds on all of I. It also computes, for inc = 0 and 1,
-C_inc = max(0, max of s J'_{k,z} over all k, z and cells I with inc_I = inc), and checks (2R-5)^2 < 17.
+C_inc = max(0, max of s J'_{k,z} over all k, z and cells I with inc_I = inc).
 
 ### 2. Passage to integer d >= N
 Put a_i = C_i/(4d) for i = 0, 1, and a_0 = a_1 = 0 if N divides d. Let
@@ -78,4 +84,4 @@ QED
 Sections 0 to 5 of that file use nothing else: the algorithm chooses, among the actions of z's mark (idle included), the
 one minimising the sum over all other items y of cost + Phi_d; all pairs share the row c_m because it depends on z's
 mark only; the weighted average is at least the minimum; the pair optima add up to at most OPT. Its additive constant is
-n(n-1)/2 (Phi_d(s0) - min Phi_d) <= n(n-1)/2 (d max Phi + C_0/4), with min Phi = 0 and max Phi <= 4.41. QED
+n(n-1)/2 (Phi_d(s0) - min Phi_d) <= n(n-1)/2 (d max Phi + C_0/4), with min Phi = 0 and max Phi <= 4.51. QED
