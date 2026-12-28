@@ -6,12 +6,12 @@ Written 21 Nov 2026, Section 5 added 26 Nov 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | k forest certificate, k ≤ n | min{m, Õ(k√(mn))} queries, implied by [1] | O(n k^{3/2} log n) queries | Claim; Lean for the certificate and the arithmetic of the counting lemmas |
-| Thm 4 | k forest certificate, k ≤ n, by a scan | min{m, Õ(k√(mn))} queries, implied by [1] | O(n + √(mnk) + √(mn) log n) queries | Claim; Lean for Lemma 4, the certificate and the count of found entries |
-| Thm 2 | edge connectivity λ and a minimum cut | Õ(√(mn)) queries [2] | O(n (λ+1)^{3/2} log n) queries | Claim; Lean for the certificate |
-| Thm 3 | λ_st, a minimum s-t cut and a maximum s-t flow | λ_st: Õ(n + min{m, n^{3/2}}) [3]; λ_st and flow: min{m, Õ((f+1)√(mn)), Õ(n^{7/6}√m)}, implied by [1] and from [8] | O(n (f+1)^{3/2} log n) queries | Claim; Lean for the certificate |
-| Thm 5 | λ_st, a minimum s-t cut and a maximum s-t flow | as for Theorem 3 | Õ(n + √(mn(f+1))) queries | Claim; Lean for Lemma 4 and the certificate |
-| Cor 6 | vertex connectivity κ | min{m, Õ((κ+1)√(mn))} queries, implied by [1] and [11] | Õ(n + √(mn(κ+1))) queries | Claim |
+| Thm 1 | k forest certificate, k ≤ n | min{m, Õ(k√(mn))} queries, implied by [1] | O(n k^{3/2} log n) queries | Proof.Lean.main, assuming the search of [7], see Lean |
+| Thm 4 | k forest certificate, k ≤ n, by a scan | min{m, Õ(k√(mn))} queries, implied by [1] | O(n + √(mnk) + √(mn) log n) queries | Proof.Lean.main, assuming the search of [7], see Lean |
+| Thm 2 | edge connectivity λ and a minimum cut | Õ(√(mn)) queries [2] | O(n (λ+1)^{3/2} log n) queries | Proof.Lean.main, assuming the search of [7], see Lean |
+| Thm 3 | λ_st, a minimum s-t cut and a maximum s-t flow | λ_st: Õ(n + min{m, n^{3/2}}) [3]; λ_st and flow: min{m, Õ((f+1)√(mn)), Õ(n^{7/6}√m)}, implied by [1] and from [8] | O(n (f+1)^{3/2} log n) queries | Proof.Lean.main, assuming the search of [7], the max-flow min-cut theorem, see Lean |
+| Thm 5 | λ_st, a minimum s-t cut and a maximum s-t flow | as for Theorem 3 | Õ(n + √(mn(f+1))) queries | Proof.Lean.main, assuming the search of [7], the max-flow min-cut theorem, see Lean |
+| Cor 6 | vertex connectivity κ | min{m, Õ((κ+1)√(mn))} queries, implied by [1] and [11] | Õ(n + √(mn(κ+1))) queries | Proof.Lean.main, assuming the search of [7] and the certificate theorem [11], see Lean |
 
 For bounded λ this gives Θ̃(n) queries for edge connectivity, since deciding connectivity already needs Ω(n) queries [1]. For simple graphs Θ̃(n) was suspected in [2] in this model. On dense simple graphs the complexity is Θ̃(n^{3/2}) [3, 6], so the answer depends on λ. Up to logarithmic factors, Theorem 2 uses fewer queries than [2] when λ³ < m/n.
 
@@ -102,19 +102,28 @@ Only the value of κ is computed: a set of κ vertices that cuts H_k need not cu
 
 The library `SmallCut` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`) proves, with only the standard axioms (`lean/axioms.txt`):
 
-- `SmallCut.certificate`: for edge-disjoint subgraphs F 0, F 1, … such that, for i < k, every edge of G outside F 0, …, F (i − 1) joins two vertices connected in F i, the union of F 0, …, F (k − 1) has at least min{k, c} edges across every vertex set S, where c is the number of edges of G across S (Lemma 1);
-- `SmallCut.certificate_eq`: if moreover each F i is a subgraph of G and the union has fewer than k edges across S, then G has the same number (Lemma 1, second part);
-- `SmallCut.cross_of_reachable`: a path from S to its complement has an edge across S;
-- `SmallCut.star_bound_end`, `SmallCut.star_bound_merge`: the arithmetic of the two cases of the Phase 1 degree bound, with the bounds on the stars (s ≤ d + d² and t ≤ b d) as hypotheses;
-- `SmallCut.sum_sqrt_le`: Σ √(a_C² + b_C) ≤ Σ a_C + √(c · Σ b_C);
-- `SmallCut.scan_hmax` (Lemma 4): for an injective scan order `pos` that obeys the rule of Section 4, `hscan`, and for i < k, every edge of G outside forests 0, …, i − 1 of the scan joins two vertices connected in forest i. Forest i of the scan, `scanF`, holds the edges vw with pos v < pos w for which exactly i neighbours of w come before v. This is the forest that the scan with counters gives, since r(w) = min{k, number of earlier neighbours} at every step;
-- `SmallCut.scan_run`: a stretch of the scan with no new run is connected in forest i;
-- `SmallCut.scan_parent_unique`: each vertex has at most one earlier neighbour in forest i (that F_i has no cycle follows from this as in the proof of Lemma 4, and is not stated in Lean);
-- `SmallCut.scan_certificate`: Lemma 1 for the scan;
-- `SmallCut.sum_found_le`: the scan finds at most k·|V| entries in total;
-- `SmallCut.certificate_needs_hmax`, `SmallCut.triangle_scan_rule`, `SmallCut.triangle_forest_one_adj` (content of the statements, in `lean/SmallCut/NonVacuity.lean`): without the hypothesis on the edges outside earlier forests, the bound of `certificate` fails for a single edge and empty forests; the scan rule `hscan` holds on the triangle with k = 2, and forest 1 of that scan has an edge, so `scan_hmax` at i = 1 is about a non-empty forest.
+**Model** (`Model.lean`). A program queries degrees and list entries at cost 1 and calls a search `find X P ℓ`; the answer carries the number of queries it used, and the program pays them with `charge`. The only assumption on the answers is `Oracle c`: degrees and entries are exact, and the search satisfies `FindSpec c`, a weak form of the search of [7]: at most c⌈√N⌉ℓ queries on every answer (N = |X|), a returned entry is a solution, a solution is missed with probability at most 2^(−ℓ), and with j ≥ 1 solutions the expected number of queries is at most c√(N/j). The graph, the array and the answers do not enter the programs. The searches use ℓ = 4⌈log₂ n⌉ + 8, so the error per search is at most 2^(−ℓ).
 
-**Not formalized:** the query algorithms and their costs (Theorems 1, 4 and 5), Lemma 5, the certificate theorem of [11] and Corollary 6, the link between the counters r(w) and `scanF`, the bound a ≥ d + 1 of Phase 1, the charging argument of [1], Grover search, and the max-flow min-cut theorem used for Theorem 3.
+| Statement | Lean (`Upper.lean`, `Vertex.lean`) | Assumed besides `Oracle` | Success | Queries |
+|---|---|---|---|---|
+| Lemma 1 | `SmallCut.certificate`, `Forests.cert` | none | | |
+| Thm 1 | `SmallCut.theorem1` (`n ≥ 2`, `1 ≤ k ≤ n`) | none | ≥ 3/4 | every run ≤ ⌈(120c+4) n k^{3/2} L⌉, L = ⌈log₂ n⌉ |
+| Thm 2 | `SmallCut.theorem2` (`n ≥ 2`) | none | ≥ 3/4 | ≤ (120c+4) n (λ+1)^{3/2} L on success, and every run within the same bound with n for λ+1 |
+| Thm 3 | `SmallCut.theorem3` (`s ≠ t`) | max-flow min-cut | ≥ 3/4 | as Theorem 2 with f = λ_st |
+| k-edge-connectivity | `SmallCut.k_edge_connectivity` | none | ≥ 3/4 | as Theorem 1 |
+| Lemma 4 | `SmallCut.sF_forests` | none | | |
+| Thm 4 | `SmallCut.theorem4` (`n ≥ 2`, any k) | none | ≥ 2/3 | every run ≤ n + 360cL√(mn) + 30c√(mnk) + 1 |
+| Thm 5 | `SmallCut.theorem5` (`s ≠ t`) | max-flow min-cut | ≥ 2/3 | on success the cost of the stages up to f, every run within the cost of the last stage |
+| Lemma 5 | `SmallCut.sF_scanFirst` | none | | |
+| Cor 6 | `SmallCut.corollary6_decide`, `SmallCut.corollary6_value` | the certificate theorem of [11] | ≥ 2/3 | as Theorems 4 and 5 |
+
+The theorems bound the cost of a successful run without the program knowing λ, f or κ; the bound on every run comes from a cut-off that depends on n only. The proofs differ from the written ones in two bookkeeping points: the error of each search is 2^(−(4⌈log₂ n⌉+8)) in place of n^(−3), which keeps the bounds for every n ≥ 2, and the cost of Phase 2 is paid by a potential 2 Σ √N_C over the unfinished components, with the same bound.
+
+Content of the statements (`lean/SmallCut/Content.lean`): `oracle_exists` (an oracle exists for every graph and c ≥ 1), `maxFlowMinCut_two` and `ckt_two` (the two assumed theorems hold on two vertices), and the lemmas `theorem1_wrong`, `theorem2_wrong`, `st_wrong`, `theorem4_wrong`, `kconn_wrong`, `lemma5_wrong`, `cor6_decide_wrong`, `cor6_value_wrong`, which show that a wrong output violates the conclusions.
+
+**Assuming:** the search of [7] in the form `FindSpec`, the max-flow min-cut theorem (Theorems 3 and 5), and the certificate theorem of [11] (Corollary 6).
+
+**Not formalized:** the comparison with earlier bounds and the lower bounds quoted in the introduction, which are results of other papers.
 
 ## Scripts
 

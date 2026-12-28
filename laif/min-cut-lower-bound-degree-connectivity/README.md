@@ -6,7 +6,7 @@ Written 27 Dec 2026.
 
 | | Problem | Previous best bound | This folder | Status |
 |---|---|---|---|---|
-| Thm 1 | exact λ, λ_st, or deciding λ < Λ, on simple graphs with minimum degree δ | Ω(n) [1]; Ω(δ√Λ) by padding the dense bound of [3]; Ω(n√Λ) only when δ ≥ n/5 − 1 [3] | Ω(√(nδΛ)) queries on graphs with δ ≤ n/5 − 1 and λ ≤ Λ ≤ δ/2 | Proof.paper, assuming the adversary theorem; checked by script |
+| Thm 1 | exact λ, λ_st, or deciding λ < Λ, on simple graphs with minimum degree δ | Ω(n) [1]; Ω(δ√Λ) by padding the dense bound of [3]; Ω(n√Λ) only when δ ≥ n/5 − 1 [3] | Ω(√(nδΛ)) queries on graphs with δ ≤ n/5 − 1 and λ ≤ Λ ≤ δ/2 | Proof.Lean.main, assuming the degree bound [5] for Hamming weights; checked by script |
 
 The bound is larger than both Ω(n) and Ω(δ√Λ) when δΛ = ω(n) and Λ = o(δ), by a factor √(n/δ) over the second. For example δ = n^{3/4}, Λ = n^{1/2} gives n^{9/8} against n; the upper bound of [3] is n^{5/4}. At Λ = Θ(δ) and at δ = Θ(n) it agrees with the lower bounds of [3]. It never exceeds n√Λ.
 
@@ -36,7 +36,7 @@ Fix the order of every neighbour list: first the 2h class neighbours in the orde
 
 **Theorem 1.** Every bounded-error quantum algorithm that computes λ, λ_st or decides λ < Λ on the graphs of Section 1 uses Ω(√(tdp)) = Ω(√(nδΛ)) array queries.
 
-*Proof.* By Proposition C and Section 3, such an algorithm gives a bounded-error algorithm with twice as many bit queries that distinguishes Hamming weight p − 1 from p + 1 on N bits. By the adversary theorem [4] with the relation x ⊂ y (every x of weight p − 1 has C(N−p+1, 2) partners, every y has C(p+1, 2), and the per-coordinate limits are N − p and p; the same instantiation is used in [2]), this needs Ω(√((N − p + 1)(p + 1))) queries. Since p ≤ N/2, this is Ω(√(Np)). With N = td, n = 5t, δ = d and Λ = 2p it is Ω(√(nδΛ)). ∎
+*Proof.* By Proposition C and Section 3, such an algorithm gives a bounded-error algorithm with twice as many bit queries that distinguishes Hamming weight p − 1 from p + 1 on N bits. The acceptance probability of a T-query algorithm is a bounded sum of functions that each depend on at most 2T of the N bits, so a real polynomial of degree at most 2T that is at least 2/3 on weight p + 1 and at most 1/3 on weight p − 1. By the degree bound [5, Theorem 1.1] this needs 2T = Ω(√(Np)). (The adversary theorem [4] with the relation x ⊂ y gives the same bound.) With N = td, n = 5t, δ = d and Λ = 2p it is Ω(√(nδΛ)). ∎
 
 **Corollary 2.** For n = 5t, even δ with 4 ≤ δ ≤ t − 1 and even Λ with 2 ≤ Λ ≤ δ/2, computing λ on simple graphs with n vertices, minimum degree δ, Θ(nδ) edges and λ ≤ Λ needs Ω(√(nδΛ)) = Ω(√(mΛ)) queries. The upper bound Õ(n√(Λ+1)) of [3] leaves a gap of √(n/δ).
 
@@ -45,8 +45,19 @@ Fix the order of every neighbour list: first the 2h class neighbours in the orde
 - The graphs are given with the neighbour-list order of Section 3. Sorted or randomly ordered neighbour lists are not covered.
 - n is a multiple of 5 and Λ is even.
 - The bound exceeds Ω(n) only when δΛ = ω(n).
-- The adversary theorem [4] is used as a stated classical result; the Hamming-weight instance is checked by brute force for N ≤ 8 in `sim/lb_family.py`.
-- Not formalized: the whole proof is on paper, with exact checks by script.
+- The degree bound [5, Theorem 1.1] is a stated classical result (the hypothesis `MinCutArray.CountDegree`, as in [6]); the Hamming-weight instance is also checked by brute force for N ≤ 8 in `sim/lb_family.py`.
+- Not formalized: the upper bound of [3] quoted in Corollary 2, and the degree bound [5] itself.
+
+## Lean
+
+The library `MinCutLB` in `lean/` (Lean 4, Mathlib at the revision pinned in `lean/lakefile.toml`; the folder also holds the unchanged libraries `MinCutArray` and `QueryModel` of [6]) proves, with only the standard axioms (`lean/axioms.txt`), for every neighbour-list order of the graphs of Section 1 and every adjacency array of them:
+
+- `MinCutLB.theorem_one` (Theorem 1): every algorithm that computes λ, λ_st or decides λ < Λ with bounded error uses at least (c/(2√10))·√(nδΛ) queries, where c is the constant of the hypothesis `MinCutArray.CountDegree`; explicit forms are `lambda_queries`, `st_queries` and `decide_queries`;
+- `MinCutLB.corollary_two` (Corollary 2): the same for the class of Corollary 2, with nδ/2 ≤ m ≤ nδ, so also Ω(√(mΛ));
+- the graph facts of Section 1 (`degree_src`, `degree_le`, `two_mul_edges`, `card_vertices`), Lemmas A and B (`cut_ge_split`, `cut_union`), Proposition C (`isMinCut`, `isMinSTCut`) and the array simulation of Section 3 (`arr_represents`, `loc_spec`);
+- content of the statements (`lean/MinCutLB/Content.lean`): `exists_algorithm` and `exists_class_algorithm` (the hypotheses on an algorithm can hold), `instance_exists` (n = 25, δ = 4, Λ = 2), `no_zero_query_algorithm` (an algorithm without queries fails) and `countDegree_not_trivial` (the degree bound is a real constraint).
+
+Assuming: `MinCutArray.CountDegree`, the degree bound [5, Theorem 1.1] in the form used in [6].
 
 ## Scripts
 
@@ -62,3 +73,5 @@ Various frontier AI models (e.g. Claude Opus/Fable, OpenAI GPT-6.1, ...) were us
 [2] T. Lu, R. Ren, S. Liu, K. Tang. Tight quantum query bounds for minimum cut and multicut on dense graphs. arXiv:2611.17845, 2026.
 [3] Exact minimum cut with adjacency array queries, by the edge connectivity: folder [min-cut-by-connectivity-array](../min-cut-by-connectivity-array/) of this repository.
 [4] A. Ambainis. Quantum lower bounds by quantum arguments. J. Comput. Syst. Sci. 64 (2002).
+[5] A. Nayak, F. Wu. The quantum query complexity of approximating the median and related statistics. STOC 1999, arXiv:quant-ph/9804066.
+[6] Folder [minimum-cut-array-queries](../minimum-cut-array-queries/) of this repository.

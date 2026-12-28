@@ -1,0 +1,16 @@
+name = "MinCutLB"
+defaultTargets = ["MinCutLB"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "MinCutLB"
+
+[[lean_lib]]
+name = "MinCutArray"
+
+[[lean_lib]]
+name = "QueryModel"

@@ -1,6 +1,7 @@
 import SmallCut.Certificate
 import SmallCut.Scan
 import SmallCut.NonVacuity
+import SmallCut.Content
 
 #print axioms SmallCut.mem_cross
 #print axioms SmallCut.cross_mono
@@ -26,3 +27,41 @@ import SmallCut.NonVacuity
 #print axioms SmallCut.certificate_needs_hmax
 #print axioms SmallCut.triangle_scan_rule
 #print axioms SmallCut.triangle_forest_one_adj
+#print axioms SmallCut.theorem1
+#print axioms SmallCut.theorem2
+#print axioms SmallCut.theorem3
+#print axioms SmallCut.k_edge_connectivity
+#print axioms SmallCut.theorem4
+#print axioms SmallCut.theorem5
+#print axioms SmallCut.sF_forests
+#print axioms SmallCut.sF_scanFirst
+#print axioms SmallCut.kappa_cert
+#print axioms SmallCut.corollary6_decide
+#print axioms SmallCut.corollary6_value
+#print axioms SmallCut.stage_spec
+#print axioms SmallCut.oracle_exists
+#print axioms SmallCut.ideal_oracle
+#print axioms SmallCut.maxFlowMinCut_two
+#print axioms SmallCut.ckt_two
+#print axioms SmallCut.empty_not_forests
+#print axioms SmallCut.theorem1_wrong
+#print axioms SmallCut.theorem2_wrong
+#print axioms SmallCut.st_wrong
+#print axioms SmallCut.theorem4_wrong
+#print axioms SmallCut.lemma5_wrong
+#print axioms SmallCut.cor6_decide_wrong
+#print axioms SmallCut.cor6_value_wrong
+#print axioms SmallCut.kconn_wrong
+#print axioms SmallCut.nbrs_lists
+#print axioms SmallCut.pick_spec
+#print axioms SmallCut.pure_fails
+#print axioms SmallCut.inv_lt_one'
+#print axioms SmallCut.four_lt
+#print axioms SmallCut.three_lt
+#print axioms SmallCut.adj01
+#print axioms SmallCut.cut_pos
+#print axioms SmallCut.lam_edge
+#print axioms SmallCut.lamST_edge
+#print axioms SmallCut.kappa_bot
+#print axioms SmallCut.kappa_edge
+#print axioms SmallCut.graph_two
