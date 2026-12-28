@@ -59,3 +59,45 @@ with the modified Bessel function I_0. The right side is (1 + o(1)) (4πt)^{-1/4
 **Corollary 6 (comparison with the envelope of [1]).** The envelope E_M(t) of [1] is e^{-t/(M-1)} for t ≤ M - 1 and (M - 1)/(et) for t ≥ M - 1. Let β(t) = (e^{-2t} I_0(2t))^{1/2}. Together with the envelope of [1], the minimum of E_M and β is an upper bound on S(t) for M states. For every M ≥ 6, β(t) < E_M(t) for all 0 < t ≤ M - 1. For every ε > 0 and all large M, β(t) < E_M(t) for all 0 < t ≤ (1 - ε) (4π)^{1/3} e^{-4/3} M^{4/3}.
 
 *Proof.* Since I_0(2t) = (1/π) ∫_0^π e^{2t cos θ} dθ, β(t)² is the average of e^{-2t(1 - cos θ)} over θ, so ln β is strictly convex, with ln β(0) = 0, and β is strictly decreasing. A strictly convex function that is 0 at 0 and at most -1 at t = M - 1 lies strictly below the line -t/(M - 1) for 0 < t < M - 1. So for the first statement it suffices that β(M - 1) < e^{-1}. This holds for M = 6, as β(5) = 0.3576 < 0.3678, and for larger M by monotonicity. For t ≥ M - 1 the inequality β(t) < (M - 1)/(et) says t β(t) < (M - 1)/e. By Theorem 5, t β(t) = (1 + o(1)) (4π)^{-1/4} t^{3/4}, uniformly in t ≥ M - 1 as M → ∞, and the second statement follows. ∎
+
+## 4. A given number of states
+
+**Theorem 7 (upper bound with M states).** For every synapse with M ≥ 2 states and every t > 0,
+
+S(t) ≤ ( 2 ln M · (1 - e^{-t})/t )^{1/2} ≤ (2 ln M / t)^{1/2}.
+
+More precisely, |a_k| ≤ (2 ln M/(k + 1))^{1/2} for all k ≥ 0.
+
+*Proof.* Take the stationary chain of the proof of Theorem 1, with last events ..., s_1, s_0 and final state Z. Let I_k = I(s_k; Z) be the mutual information in nats. It depends only on k: it is the information between an event and the state k + 1 events after the state in which it arrives.
+
+(i) I_{k+1} ≤ I_k. Given the state right after the event s_{k+1} and the k events that follow it, one more event moves the state by a step that is independent of s_{k+1}. So s_{k+1} → (state k events later) → (state k + 1 events later) is a Markov chain, and the data processing inequality applies.
+
+(ii) Σ_{j≤k} I_j ≤ ln M. The events s_0, ..., s_k are independent, so Σ_{j≤k} I(s_j; Z) ≤ I(s_0, ..., s_k; Z) ≤ H(Z) ≤ ln M.
+
+By (i) and (ii), I_k ≤ ln M/(k + 1). Next, a_k = Cov(s_k, w(Z)) = E[ w(Z) (E[s_k | Z] - μ) ], so |a_k| ≤ E|E[s_k | Z] - μ|. This is the L¹ distance between the joint law of (s_k, Z) and the product of its marginals, since for each value z both signs contribute |P(s_k = 1 | z) - p|. By Pinsker's inequality it is at most (2 I_k)^{1/2}. This proves the bound on a_k.
+
+Let K be a Poisson variable with mean t. Then S(t) = E a_K ≤ (2 ln M)^{1/2} E (K + 1)^{-1/2} ≤ (2 ln M)^{1/2} (E 1/(K + 1))^{1/2} by Jensen's inequality, and E 1/(K + 1) = (1 - e^{-t})/t. ∎
+
+**Corollary 8 (envelope and lifetime).** (a) The bound of Theorem 7 is below (M - 1)/(et) for every t < (M - 1)²/(2e² ln M). For M ≥ 62 this range contains times t ≥ M - 1, and there S(t) is at most e(2t ln M)^{1/2}/(M - 1) times the envelope of [1]. So for large M the envelope is not tight up to a constant factor at times t = o(M²/ln M). (b) If SNR(t) ≥ 1, then rt ≤ 2 N ln M.
+
+*Proof.* (a) (2 ln M/t)^{1/2} < (M - 1)/(et) is equivalent to t < (M - 1)²/(2e² ln M), and (M - 1)²/(2e² ln M) > M - 1 is equivalent to M - 1 > 2e² ln M, which holds from M = 62 on. The factor is the quotient of the two bounds. (b) 1 ≤ √N (2 ln M/t)^{1/2}. ∎
+
+**Theorem 9 (random walk).** Let p = 1/2 and t ≥ 1. For every M ≥ 2⌈(32t)^{1/2}⌉ there is a synapse with M states and S(t) ≥ 1/(4(32t)^{1/2} + 4).
+
+*Proof.* Let m = 2⌈(32t)^{1/2}⌉, so m² ≥ 128 t. The states are 1, ..., m; a potentiation moves i to min(i + 1, m), a depression to max(i - 1, 1), and the weight is -1 for i ≤ m/2 and 1 for i > m/2. The uniform distribution is stationary. In the vector π(P - D) the entry of state m is 2/m, that of state 1 is -2/m, and all others are 0. So a_k = (1/2)(2/m)(u_k(m) - u_k(1)) with u_k(i) = E[w(X_k) | X_0 = i], and u_k(1) = -u_k(m) by symmetry. So a_k = (2/m) u_k(m), which is nonnegative, since the walks from m and from 1 driven by the same events keep their order. For k ≤ m²/64, a walk from m that is at or below m/2 after k steps has crossed a distance m/2, so the free walk with the same events has a range of at least m/2, and its absolute value has reached m/4. By Kolmogorov's inequality this has probability at most 16k/m² ≤ 1/4. So u_k(m) ≥ 1/2 and a_k ≥ 1/m. For a Poisson variable K with mean t, P(K > m²/64) ≤ 64t/m² ≤ 1/2. So S(t) = E a_K ≥ 1/(2m) ≥ 1/(4((32t)^{1/2} + 1)). More states can be added with stationary probability 0. ∎
+
+**Theorem 10 (many states).** Let p = 1/2, t ≥ 49 and M ≥ 16 t⁴. There is a synapse with M states and
+
+S(t) ≥ (1/8) (b/t)^{1/2},  b = min( ⌊(log_2 M)/2⌋, ⌊t^{1/2}/7⌋ ) ≥ 1.
+
+*Proof.* Let L be odd. The state holds a phase f in {0, ..., L - 1}, the number of potentiations among the last f events, and b bits. Every event advances the phase. When L events are complete, the majority sign of these L events is written into the first bit, the other bits move on by one place, the last one is dropped, and phase and counter are reset. The weight is the sign in the last bit. There are at most L(L + 1)/2 · 2^b ≤ L² 2^b states. In the stationary law the phase is uniform and independent of the signs of the events. Call the newest event the one of age 0. In phase f, the last bit is the majority of the events with ages (b - 1)L + f, ..., bL + f - 1. The covariance of the majority of L signs with one of them is g = 2^{-(L-1)} C(L - 1, (L - 1)/2) ≥ (2L)^{-1/2}. So a_k ≥ 0 for all k, and a_k = g (L - |d|)/L for k = bL - 1 + d with |d| < L. For |d| ≤ L/2 this is at least g/2.
+
+Choose L as an odd integer with |L - (t + 1)/b| ≤ 1. Since b ≤ t^{1/2}/7 and t ≥ 49, L ≥ 7t^{1/2} - 1 ≥ 6t^{1/2}, so L² ≥ 32t and |bL - 1 - t| ≤ b ≤ L/4. By Chebyshev's inequality |K - t| ≤ L/4 has probability at least 1 - 16t/L² ≥ 1/2. So S(t) = E a_K ≥ g/4 ≥ (1/4)(2L)^{-1/2}. Also L ≤ (t + 1)/b + 1 ≤ 2t/b, so S(t) ≥ (1/4)(b/(4t))^{1/2} = (1/8)(b/t)^{1/2}. The number of states is at most L² 2^b ≤ 4t² 2^b ≤ M^{1/2} M^{1/2} = M. More states can be added with stationary probability 0. ∎
+
+**Corollary 11 (order of the maximum).** Let S_M(t) be the supremum of S(t) over all synapses with M states and all p.
+
+- For t ≥ 49 and M ≥ 16t⁴, S_M(t) is min((ln M)^{1/2} t^{-1/2}, t^{-1/4}) up to constant factors.
+- For t ≥ 1 and 2⌈(32t)^{1/2}⌉ ≤ M ≤ 16t⁴, S_M(t) lies between c t^{-1/2} and (2 ln M)^{1/2} t^{-1/2}, with an absolute constant c > 0.
+- For 1 ≤ t < 49 and M > 16t⁴, S_M(t) lies between positive constants if M ≥ 2⌈(32t)^{1/2}⌉.
+
+*Proof.* Upper bounds: Theorems 5 and 7. Lower bounds: Theorems 9 and 10. In Theorem 10, ⌊(log_2 M)/2⌋ ≥ (log_2 M)/4 and ⌊t^{1/2}/7⌋ ≥ t^{1/2}/14. ∎
