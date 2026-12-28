@@ -1,6 +1,6 @@
-# Coalescing random walks: the mean coalescence time is less than 0.7626 times the maximal commute time
+# Coalescing random walks: the mean coalescence time is less than 0.6160 times the maximal commute time
 
-*26 December 2026*
+*26 December 2026, updated 28 December 2026*
 
 **Question.** Start a walk from every state of a finite irreducible reversible continuous-time Markov chain with n ≥ 2 states. The walks move independently, and walks that meet move together from then on. Let C be the time until one walk is left. It has the law of the consensus time of the voter model started with all opinions different. Let t_com be the largest commute time, that is, the maximum over x, y of the mean time from x to y plus the mean time from y to x. In [1] it was proved that EC ≤ (1 - (2/3) Σ π_x³)·t_com < t_com, where π is the stationary law, and it was asked whether EC ≤ ½(1 - 1/n)·t_com always holds, or at least EC ≤ ½·t_com. The complete graph shows that no constant below ½ is possible.
 
@@ -8,20 +8,20 @@
 
 **Theorem 1.** For every finite irreducible reversible chain
 
-EC < c\*·t_com, where 1/c\* = ∫₀^∞ e^(-v/2) (1+v)^(-1/2) dv = √(2πe)·erfc(1/√2), so c\* = 0.762567...
+EC ≤ t_com/ρ₁ < 0.6160·t_com, where ρ₁ = ∫₀^∞ e^(-s f(s)) (1 + 2f'(s)) ds and f(u) = 5/6 + u/6 + e^(2u)/6.
 
-The same bound holds for the mean consensus time of the voter model from arbitrary initial opinions.
+Here 1.6235181 < ρ₁ < 1.6235182, so 1/ρ₁ < 0.6159465. The same bound holds for the mean consensus time of the voter model from arbitrary initial opinions.
 
-| Best constant K in EC ≤ K·t_com for all reversible chains | before [1] | here |
+| Best constant K in EC ≤ K·t_com for all reversible chains | previous best bound [1] | here |
 |---|---|---|
-| upper bound | 1 | 0.7626 |
+| upper bound | 1 | 0.6160 |
 | lower bound | ½ | |
 
-The bound of [1] with the sum Σ π_x³ is the smaller one when this sum exceeds 0.3562, that is, when a few states carry most of the stationary mass.
+The bound of [1] with the sum Σ π_x³ is the smaller one when this sum exceeds 0.5761, which requires one state with more than three quarters of the stationary mass.
 
-Since t_com is at most twice the largest mean hitting time t_hit, this gives EC < 1.5252·t_hit. That EC is at most a universal constant times t_hit was proved in [2]; the constant 2 is from [1].
+Since t_com is at most twice the largest mean hitting time t_hit, this gives EC < 1.2319·t_hit. That EC is at most a universal constant times t_hit was proved in [2]; the constant 2 is from [1].
 
-**Voter models on graphs.** Every bound in [1] that uses t_com improves by the factor c\*. For connected simple graphs with N vertices and all types different at the start, the mean number of steps to consensus is at most (0.11298 + o(1))·N⁴ under death-birth updating (before: 4/27 + o(1)) and at most (0.19065 + o(1))·N⁴ under birth-death updating (before: 1/4 + o(1)). These are the bounds t_com ≤ (4/27 + o(1))·N³ and t_com ≤ (1/4 + o(1))·N³ of [1], multiplied by c\*·N.
+**Voter models on graphs.** The upper bounds of [1] for all connected simple graphs follow from EC < t_com, so they improve by the factor 1/ρ₁. For connected simple graphs with N vertices and all types different at the start, the mean number of steps to consensus is at most (0.09126 + o(1))·N⁴ under death-birth updating (before: 4/27 + o(1)) and at most (0.15399 + o(1))·N⁴ under birth-death updating (before: 1/4 + o(1)). These are the bounds t_com ≤ (4/27 + o(1))·N³ and t_com ≤ (1/4 + o(1))·N³ of [1], multiplied by N/ρ₁.
 
 **Theorem 2.** For each n ≥ 3 the conjectured sharp inequality EC ≤ ½(1 - 1/n)·t_com holds for all chains close to the complete graph with uniform stationary law, with equality only there.
 
@@ -35,28 +35,25 @@ Theorems 3, 4 and 7 and bounds for single phases (Propositions 5, 6 and 8) are p
 
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
 
-**The idea.** Place the states in a Euclidean space so that the squared distance of two states is their commute time. The smallest ball around these points has squared radius at most ½(1 - 1/n)·t_com. The proof in [1] follows the set of states that hold one opinion with a potential made of an electrical energy and an entropy. Here the energy is measured from the centre of the ball and passed through a concave function, which charges for sets whose mean position is far from the centre. The best such function solves a linear differential equation, and c\* comes from its solution.
+**The idea.** Place the states in a Euclidean space so that the squared distance of two states is their commute time, and take the smallest ball around them. The scalar products from its centre, suitably shifted, give a kernel k(x,y) between 0 and 1. As in [1], the proof follows the set of states that hold one opinion in the voter model with a potential. Here the potential is an integral over s of exponentials of the stationary mass outside this set, weighted by a function of the kernel. It depends on more than the mean position of that mass. The function f is the solution of f'' = 2f' - 1/3 with f(0) = 1 and f'(0) = 1/2; this equation makes the potential concave in the mass of each single state.
 
 ## 2. Setting
 
 The chain has generator Q on the set V with |V| = n ≥ 2 and stationary law pi. Conductances are c(x,y) = pi_x Q(x,y) = c(y,x), and
-Lf(x) = Σ_y c(x,y)(f(x) - f(y)). For functions rho, sigma with sum 0 let E(rho, sigma) = Σ rho_x f_x, where Lf = sigma, and E(rho) = E(rho, rho). This is a positive definite bilinear form. By the commute time identity
+Lh(x) = Σ_y c(x,y)(h(x) - h(y)). For functions rho, sigma with sum 0 let E(rho, sigma) = Σ rho_x h_x, where Lh = sigma, and E(rho) = E(rho, rho). This is a positive definite bilinear form. By the commute time identity
 
 R(x,y) = E(delta_x - delta_y) = E_x H_y + E_y H_x, and T = t_com = max R.
 
-```text
-For 0 <= x <= 1 let
-    c* = 1 / int_0^inf e^{-v/2} (1+v)^{-1/2} dv,    h^(x) = c* int_0^inf e^{-v/2} (1+xv)^{-1/2} dv.
-```
+Here E_x H_y is the mean time from x to y; the potential H(beta) of Section 3 and the form E(.,.) are different objects. From Section 3 on, f is the function of Theorem 1.
 
 ## 3. Proof of Theorem 1
 
 **The smallest ball.**
 
 ```text
-For a probability vector mu put V(mu) = (1/2) sum mu_x mu_y R(x,y). Let mu maximize V, r = V(mu), S = supp mu.
+For a probability vector mu put Phi(mu) = (1/2) sum mu_x mu_y R(x,y). Let mu maximize Phi, r = Phi(mu), S = supp mu.
 The first-order conditions are: (R mu)(x) <= 2r for all x, with equality on S.
-Put xi_x = delta_x - mu and <x,y> = E(xi_x, xi_y). Expanding E(rho) = -(1/2) sum rho rho R for sum rho = 0 gives
+Put xi_x = delta_x - mu and <x,y> = E(xi_x, xi_y), |xi_x|^2 = <x,x>. Expanding E(rho) = -(1/2) sum rho rho R for sum rho = 0 gives
 
     |xi_x|^2 = (R mu)(x) - r <= r, equality on S;   <x,y> = (|xi_x|^2 + |xi_y|^2 - R(x,y))/2.
 
@@ -69,71 +66,72 @@ minimizers too. By irreducibility the minimum over V is attained on S. Applying 
 <x,y> over V x V is attained at some z, z' in S. There <z,z'> = r - R(z,z')/2 >= r - T/2. QED
 ```
 
-**The profile.**
+**The kernel and the potential.** For the rest of this section scale time so that T = 1 (all conductances are multiplied by T; pi and mu do not change). Let beta >= 0 be a measure on V with mass q.
 
 ```text
-For 0 <= s <= 1/2 let h(s) = h^(1-2s) and F(y) = -T J((r-y)/T), J(s) = (1/2) int_0^s h. From the integral:
-- h is smooth and h' > 0 on [0,1/2], h(0) = 1, h(1/2) = 2c*. So 1 <= h <= 2c*.
-- (1-s) h - (1/2)(1-2s)^2 h' = c*.  (*)
-  Proof of (*): in x = 1-2s it reads (1+x)h^/2 + x^2 dh^/dx = c*. With z = 1/x + v we have
-  h^ = c* x^{-1/2} e^{1/(2x)} int_{1/x}^inf e^{-z/2} z^{-1/2} dz for x > 0; differentiate. At x = 0, h^ = 2c*.
+k(x,y) = 2( <x,y> + 1/2 - r ).
+(K1) 0 <= k <= 1. The lower bound is Lemma 1. Next k(x,x) <= 1, since |xi_x|^2 <= r, and k is positive semidefinite, since r < 1/2;
+     so k <= 1 by the Cauchy-Schwarz inequality. Also k(x,x) >= 1-2r > 0.
+(K2) L k(.,y) = 2(delta_y - mu).
 
-Lemma 2. For s in [0,1/2] and w <= 1: h(s)(w-s) - (1/2) h'(s)(w-2s)^2 <= c*. For s < 1/2 and w < 1 the inequality is strict.
-Proof. The derivative in w is h - h'(w-2s) >= h - h'(1-2s), and by (*), for s < 1/2, the right side is (2c*-h)/(1-2s) > 0.
-At w = 1 the value is c* by (*). For s = 1/2 the left side is at most 2c*(w-1/2) <= c*. QED
+Let g(x) = sum_y k(x,y) beta_y, so 0 <= g <= q, and for s >= 0
+    I_s(beta) = sum_x beta_x s f(s g(x)),   H(beta) = int_0^inf [ 1 - e^{-I_s(beta)} - s q 1{s<1} ] ds/s^2,   H(0) = 0.
+We have f(0) = 1, f'(0) = 1/2, f'' = 2f' - 1/3, and f is increasing and convex, so f >= 1 and f' >= 1/2.
+Since I_s = sq + O(s^2) for s < 1 and the integrand is at most 1/s^2 for s > 1, H is finite and continuous, also at beta = 0.
+Write d_x for the derivative in beta_x. I_s(l beta) = I_{ls}(beta) gives H(l beta) = l H(beta) - l q ln l, hence
+    sum_x beta_x d_xH(beta) = H(beta) - q.   (E)
+Derivatives under the integral: let beta != 0 and beta_y > 0. As k(y,y) > 0, g(y) > 0 in a neighbourhood of beta, so
+I_s >= s beta_y e^{2s g(y)}/6 there and e^{-I_s} is doubly exponentially small, while d_xI_s grows at most like s^2 e^{2s|beta|}.
+For s < 1, e^{-I_s} d_xI_s - s = O(s^2). So the integral of the derivative converges locally uniformly on beta != 0, also at beta_x = 0.
+
+Lemma 2. H is concave in each coordinate beta_x.
+Proof. Fix x. It suffices that e^{-I_s} is convex in beta_x, that is (d_xI_s)^2 >= d_x^2 I_s. Replacing beta by s beta we may take s = 1.
+Write k_y = k(x,y), g = g(x) = sum_y beta_y k_y, W = sum_y beta_y f'(g(y)) k_y. Then d_xI = f(g) + W and
+    d_x^2 I = 2f'(g) k_x + sum_y beta_y f''(g(y)) k_y^2 <= 2f'(g) + 2W - g/3,
+by k <= 1, k^2 <= k and f'' = 2f' - 1/3 >= 0. As W >= g/2 and f >= 1,
+    (d_xI)^2 - d_x^2 I >= f^2 + 2(f-1)W + W^2 - 2f' + g/3 >= (f+g/2)^2 - 2g/3 - 2f'(g) =: D(g).
+With a = e^{2g} and Y = f+g/2 = 5/6+2g/3+a/6 >= 1+g:  D(0) = 0 and D' = (2/3)Y(2+a) - 2/3 - 4a/3 >= (2/3)[1+2g+(g-1)a] >= 0,
+since (g-1)e^{2g} = -1 - g + sum_{n>=2} 2^{n-1}(n-2) g^n/n!. QED
 ```
 
-**The potential.** Let A_t be the set of states that hold a given opinion at time t in the voter model, where the state x replaces its opinion by that of y at rate Q(x,y). Let G be the generator of A_t.
+**The drift.** In the voter model the state x takes the opinion of y at rate Q(x,y). Let A be the set of holders of one opinion, A != V, and let G be its generator.
 
 ```text
-For A != V let q = 1 - pi(A), let nu be pi conditioned on V \ A, m_A = sum_x nu_x xi_x, f(m) = F(|m|^2), and
+Lemma 3. Let beta = pi restricted to V \ A, q = |beta|, nu = beta/q. Then G H(beta) <= -mu(A) rho(nu), where
+    rho(nu) = int_0^inf e^{-s M f(s g)} (1 + 2 M f'(s g)) ds,
+M is the mean over x with law nu, and g(x) = sum_y k(x,y) nu_y lies in [0,1].
+Proof. If u in A leaves A, H changes by at most pi_u d_uH(beta); if v outside A joins A, by at most -pi_v d_vH(beta) (Lemma 2, and continuity
+at the ends). The rates are sum_{v not in A} c(u,v)/pi_u and sum_{u in A} c(u,v)/pi_v. So
+    G H <= sum_{u in A, v not in A} c(u,v)(d_uH - d_vH) = sum_{u in A} L(d.H)(u).
+Here d_xH = int (e^{-I_s} d_xI_s - s 1{s<1}) ds/s^2 and, with g(x) = sum_y k(x,y) beta_y, d_xI_s = s f(s g(x)) + s^2 sum_y beta_y f'(s g(y)) k(x,y).
+For u in A, (K2) and beta_u = 0 give Lk(.,y)(u) = -2mu_u for y outside A, and Lg(u) = -2 mu_u q. As f is convex and f' >= 1/2,
+L f(s g)(u) <= s f'(s g(u)) Lg(u) <= -s mu_u q. So
+    L(d.I_s)(u) <= -mu_u s^2 [ q + 2 sum_y beta_y f'(s g(y)) ].
+Integrate and substitute s -> s/q. QED
 
-    Psi(A) = q ( f(m_A) - f(m_0) ) - c* T q ln q,    m_0 = sum_x pi_x xi_x,    Psi(V) = 0.
-
-Then Psi(empty) = 0. All means m used below lie in the convex hull of the xi_x, so |m|^2 <= r and
-s(m) := (r-|m|^2)/T lies in [0,1/2).
-
-Lemma 3. For m in this hull and u in V, D^2 f(m)[xi_u - m, xi_u - m] <= c* T.
-Proof. Let w = (2r - 2<m,xi_u>)/T. Lemma 1 averaged over m gives w <= 1. With v = xi_u - m and s = s(m),
-|v|^2 = |xi_u|^2 - 2<m,xi_u> + |m|^2 <= T(w-s) and <m,v> = -T(w-2s)/2. Since F'(|m|^2) = h(s)/2 >= 0 and
-F''(|m|^2) = -h'(s)/(2T),
-D^2 f[v,v] = 2F'|v|^2 + 4F''<m,v>^2 <= T[ h(w-s) - (1/2)h'(w-2s)^2 ] <= c* T. QED
-
-Proposition 4. G Psi(A) <= -mu(A) for every A != V, where G generates the set A_t of holders of one opinion.
-Proof. Trivial for A empty. Otherwise move the mass of one state gradually, as in [1].
-If u in A leaves, put t = q+d, 0 <= d <= pi_u, m_d = (q m_A + d xi_u)/t. Then phi(d) = t(f(m_d) - f(m_0)) - c*T t ln t runs
-from Psi(A) to Psi(A \ u). Since dm_d/dd = (xi_u - m_d)/t, a direct computation gives
-phi'' = (1/t)( D^2 f(m_d)[xi_u - m_d] - c*T ) <= 0 by Lemma 3.
-If v outside A joins, put t = q-d and m_d = (q m_A - d xi_v)/t. This is again a mean of the xi_x under a probability vector on
-V \ A, and the same formula gives phi'' <= 0. If V \ A = {v}, then d < q, m_d = xi_v, and phi -> 0 = Psi(V) as d -> q.
-So both increments are at most mass times slope at d = 0. With h = h(s(m_A)) and grad f(m_A) = h m_A, the slopes are
-h<m_A,xi_u> + k for u leaving and -h<m_A,xi_v> - k for v joining, with the same number k.
-State u leaves at rate sum_{v not in A} c(u,v)/pi_u and v joins at rate sum_{u in A} c(u,v)/pi_v. Hence, with g(x) = <m_A,xi_x>,
-
-    G Psi(A) <= h sum_{u in A, v not in A} c(u,v)(g(u)-g(v)) = h sum_{u in A} Lg(u).
-
-Now g = sum_y nu_y E(xi_y, xi_.), so Lg = nu - mu, and nu(A) = 0. So G Psi(A) <= -h mu(A) <= -mu(A). QED
+Lemma 4. rho(nu) >= rho_1 = int_0^inf e^{-s f(s)} (1 + 2f'(s)) ds.
+Proof. Let B(s) = 4/(1+2z), z = s coth s, B(0) = 4/3. With a = e^{2s}: 2f'(s)-1 = (2/3)(a-1) and f(s)+s f'(s)-1 = (a-1+2s(a+1))/6 >= 0,
+so B(s) is their quotient. z is nondecreasing, so B is nonincreasing. So for 0 <= u <= s: 2f'(u)-1 >= B(s)( f(u)+u f'(u)-1 ), with equality at u = s.
+Put u = s g and take the mean. With J(s) = s M f(s g) and J' = M[f(s g)+s g f'(s g)]:   1 + 2M f'(s g) >= 2 - B + B J'.
+Integration by parts (J(0) = 0, J >= s, B bounded) gives rho(nu) >= B(0) + int e^{-J}(2 - B + B') ds.
+Claim: 2 - B + B' >= 0. This is 4z^2 - 1 - 4z' >= 0. We have z >= max(1,s). With t = 2s, z' = (sinh t - t)/(cosh t - 1) >= 0,
+z' <= 1 since sinh t - t <= cosh t - 1 is e^{-t} >= 1 - t, and z' <= 2s/3 since sinh t - t <= (t/3)(cosh t - 1) coefficient by coefficient.
+If z' <= 3/4 then 4z^2-1 >= 3 >= 4z'. If z' > 3/4 then s > 9/8 and 4z^2-1 > 4 >= 4z'.
+Since g <= 1, J(s) <= s f(s), so rho(nu) >= B(0) + int e^{-s f(s)}(2-B+B') ds = rho_1, by the same integration by parts with equality. QED
 ```
 
 **Summation.**
 
 ```text
-Start with all opinions different; A^x_t holds the opinion of x. Before consensus no block is V and sum_x mu(A^x_t) = 1.
-After consensus every block is empty or V. So 1{t<C} = sum_x mu(A^x_t) 1{A^x_t != V}. By Dynkin's formula (finite chain, absorbed in
-{empty, V}, where Psi = 0), EC <= sum_x Psi({x}).
+By duality C has the law of the consensus time of the voter model started with n different opinions. Let A_i be the set of holders of
+opinion i, beta_i = pi restricted to V \ A_i, and F = sum_i H(beta_i). At time 0, by Lemma 2 and (E),
+    F = sum_x H(pi - pi_x delta_x) <= n H(pi) - sum_x pi_x d_xH(pi) = (n-1)H(pi) + 1.
+After consensus F = (n-1)H(pi) + H(0) = (n-1)H(pi).
+Before consensus no A_i is V, an empty A_i stays empty, contributes drift 0 and has mu(A_i) = 0, and sum_i mu(A_i) = 1. So by Lemmas 3 and 4
+the drift of F is <= -rho_1. The consensus time has finite mean and F is bounded, so Dynkin's formula gives rho_1 EC <= 1, that is EC <= t_com/rho_1 before scaling.
 
-Let phi_x(d) = (1-d)(f(m_d) - f(m_0)), m_d = (m_0 - d xi_x)/(1-d), 0 <= d <= p = pi_x. Then phi_x(0) = 0,
-phi_x'(0) = <grad f(m_0), m_0 - xi_x>, phi_x'' <= c*T/(1-d), and
-
-    phi_x(p) <= p phi_x'(0) + c*T int_0^p (p-d)/(1-d) dd = p phi_x'(0) + c*T( p + (1-p) ln(1-p) ).
-
-So Psi({x}) <= pi_x phi_x'(0) + c* T pi_x. Since sum_x pi_x (m_0 - xi_x) = 0, summing gives EC <= c* T.
-Strictness: for d in [0,p) the point m_d contains xi_x with weight at least (p-d)/(1-d) > 0, and |xi_x|^2 >= 0 > r - T/2, so w < 1 in Lemma 3;
-also s(m_d) < 1/2. By Lemma 2, phi_x'' < c*T/(1-d) there, so the inequality is strict.
-
-Arbitrary opinions with blocks B_1, ..., B_k (k >= 2): the same computation with the segment that removes the mean of xi over B_i from m_0.
-Its second derivative is D^2 f(m_d)[b - m_d]/(1-d) with b a mean of the xi_x, and Lemma 3 holds for b, because |b|^2 <= r and Lemma 1 is
-bilinear. QED
+Arbitrary initial opinions: consensus is not later than from all different ones (merge the names of opinions in the same graphical construction).
+The number rho_1: interval arithmetic gives 1.6235181 < rho_1 < 1.6235182 (sim/rho.py). QED
 ```
 
 ## 4. Proof of Theorem 2
@@ -152,11 +150,12 @@ positive for small (a,b) != 0. QED
 ## 5. Files
 
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
-- `sim/check_potential.py` tests every step of the proof of Theorem 1 on random chains with 2 to 6 states, for all sets A.
+- `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
+- `sim/check_potential.py` tests Lemma 2 and the drift bound of Lemmas 3 and 4 on random chains with 2 to 5 states, for all sets A other than ∅ and V.
 - `sim/check_n3.py` computes the example with EC > r in exact fractions.
 - `sim/check_special.py` compares Theorems 3, 4 and 7 and the bound for the first phase with exact values for chains with up to 5 states.
 
-The scripts support the proofs; no proof depends on them.
+The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`. The other scripts support the proofs; no proof depends on them.
 
 ## 6. Scope
 
