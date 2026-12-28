@@ -21,7 +21,7 @@
 | 10 | p ≥ 2.5076 |
 | 11 | p ≥ 2.7362 |
 
-**Theorem 6.** If some real p ≥ 2 fails in some degree, take the least such degree n. Then the largest failing exponent p₊ is attained by an f with d ≤ n-3 distinct zeros -r_i, with multiplicities m_i, and for some ρ > 0
+**Theorem 6.** Say that p fails in degree n if T_p f does not have n distinct real zeros for some f of degree n as above. If some real p ≥ 2 fails in some degree, take the least such degree n. Then the largest failing exponent p₊ is attained by an f with d ≤ n-3 distinct zeros -r_i, with multiplicities m_i, and for some ρ > 0
 
 &emsp;Σ_j (-1)^j ρ^j a_j^(p₊-1) g_(j-s) = 0 for s = 0, ..., d, where g = Π (X+r_i)^(m_i-1).
 

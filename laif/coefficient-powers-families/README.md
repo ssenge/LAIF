@@ -24,7 +24,7 @@ In all of the following, **p ≥ 2 is any real number and n is any degree**.
 
 This test is Corollary 2.2 in [`FACTOR_THREE.md`](FACTOR_THREE.md). For (X+1)^(n-2)(X+c)² the range 3/(2n+1) ≤ c ≤ (2n+1)/3 also works (Corollary G in [`PROOFS.md`](PROOFS.md)).
 
-Related work: multiplier sequences of the form f(k+c)/k! with Bernstein functions f are treated in [3], also with an energy identity for Laguerre polynomials; powers (k+c)^s/k! in [4]; quotients of two gamma functions in [5].
+Related work: multiplier sequences of the form f(k+c)/k! with Bernstein functions f are treated in [3], also with an energy identity for Laguerre polynomials; powers (k+c)^s/k! in [4]; quotients of two gamma functions in [5]; the functions Σ k^s z^k/(k!)^3 in [6].
 
 ## Proofs
 
@@ -42,3 +42,4 @@ Whether T_p f is real-rooted for every real-rooted f of every degree and every r
 3. S. Schubr. Multiplier sequences from Bernstein functions and Laplace exponents. Preprint, 2026. doi:10.5281/zenodo.25554535.
 4. S. Schubr. Fractional-power multiplier sequences: k^s/k! exactly for s>=1/2, (k+c)^s/k! exactly for s+2c>=1/2, and k^s/Gamma(k+a) for a<=5. Preprint, 2026. doi:10.5281/zenodo.25079507.
 5. S. Schubr. Which gamma ratios are multiplier sequences. Preprint, 2026. doi:10.5281/zenodo.25029119.
+6. S. Schubr. Uniform factorial smoothing for positive real powers: the sharp exponent three. Preprint, 2026. doi:10.5281/zenodo.25030820.
