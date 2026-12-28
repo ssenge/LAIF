@@ -48,7 +48,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Related results
 
-Critical points without a negative Hessian eigenvalue are also studied in [6], for general functions and by a blow-up of the loss at the point. The starts attracted to such points are shown there to form a null set, if the leading homogeneous term satisfies a condition on the unit sphere. Part of this condition is verified there for linear networks, at saddles where the order of the loss equals the number of zero layers.
+Critical points without a negative Hessian eigenvalue are also studied in [6], for general functions and by a blow-up of the loss at the point, with linear networks as one motivation. It is shown there that the starts converging to saddles of finite order form a null set under two conditions. On the unit sphere all critical points of the leading homogeneous term of the loss difference must be isolated. At each such point with non-negative value, the Hessian on the sphere must have a negative direction.
 
 ## Scope
 
