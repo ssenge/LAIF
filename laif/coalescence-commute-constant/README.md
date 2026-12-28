@@ -43,7 +43,7 @@ Since t_com is at most twice the largest mean hitting time t_hit, Theorem 9 give
 
 Theorems 3, 4 and 7, and bounds for single phases (Propositions 5, 6 and 8) are proved in [`SPECIAL_CHAINS.md`](SPECIAL_CHAINS.md).
 
-**Theorem V (vertex-transitive networks).** Let the stationary law be uniform, and let K_0 be half the mean commute time of two independent uniform states, so K_0 ≤ ½(1 - 1/n)·t_com. A network is vertex-transitive if every state can be mapped to every other one by a permutation that preserves all rates. Then EC ≤ K_0 for all vertex-transitive networks with at most 7 states. It also holds for any number of blocks of any equal size with one rate α ≥ 0 inside all blocks and one rate β ≥ α, β > 0, between them, for example for all complete multipartite graphs with equal parts. For two blocks, and for blocks of two states, β > 0 can also be smaller than α. For every n ≥ 5, EC < K_0 for all networks with uniform stationary law and equal total jump rates that are close to the complete graph with equal conductances but different from it. The proofs, an exact formula for K_0 - EC (written K - EC there) and further results are in [`TRANSITIVE.md`](TRANSITIVE.md) and [`BLOCKS.md`](BLOCKS.md).
+**Theorem V (vertex-transitive networks).** Let the stationary law be uniform, and let K_0 be half the mean commute time of two independent uniform states, so K_0 ≤ ½(1 - 1/n)·t_com. A network is vertex-transitive if every state can be mapped to every other one by a permutation that preserves all rates. Then EC ≤ K_0 for all vertex-transitive networks with at most 7 states. It also holds for any number of blocks of any equal size with one rate α ≥ 0 inside all blocks and one rate β ≥ α, β > 0, between them, for example for all complete multipartite graphs with equal parts. For two blocks, and for blocks of two states, β > 0 can also be smaller than α. For every n ≥ 5, EC < K_0 for all networks with uniform stationary law and equal total jump rates that are close to the complete graph with equal conductances but different from it. The proofs, an exact formula for K_0 - EC (written K - EC there) and further results are in [`TRANSITIVE.md`](TRANSITIVE.md) and [`BLOCKS.md`](BLOCKS.md). For these networks [`CLUSTER.md`](CLUSTER.md) expresses K_0 - EC through a single cluster of the voter model and proves EC < K_0 for blocks inside blocks with n ≥ 5 states, if the rates grow fast enough towards the inner levels. In [`ISLANDS.md`](ISLANDS.md) EC < K_0 is proved for sufficiently many weakly joined copies of any vertex-transitive network with at least one positive rate.
 
 **A stronger inequality that fails.** Let r be the largest value of ½ Σ μ_x μ_y R(x,y) over probability vectors μ, with R(x,y) the commute time of x and y. Then r ≤ ½(1 - 1/n)·t_com, so EC ≤ r would imply the sharp inequality. But for the stationary law (0.43, 0.43, 0.14) and conductances c₁₂ = 0.22, c₁₃ = c₂₃ = 1 one has EC/r = 1.0006 (exact rational computation).
 
@@ -166,6 +166,8 @@ positive for small (a,b) != 0. QED
 - `HALF.md`: the proofs of the constant ½ for four states and further classes.
 - `TRANSITIVE.md`: the inequality EC ≤ K for classes of vertex-transitive networks; its programs are in `sim/transitive/`.
 - `BLOCKS.md`: the inequality EC ≤ K for equal blocks with the smaller rate inside.
+- `CLUSTER.md`: for vertex-transitive networks, K - EC in terms of one cluster of the voter model, and EC < K for networks with fast blocks, such as blocks inside blocks.
+- `ISLANDS.md`: EC < K for many weakly joined copies of a vertex-transitive network.
 - `sim/lib.py` computes EC, commute times and the smallest ball by linear algebra.
 - `sim/sharper/` holds the programs for Theorem 9.
 - `sim/rho.py` encloses ρ₁ by interval arithmetic. The constant 0.6160 needs ρ₁ > 1.623377.
@@ -173,7 +175,7 @@ positive for small (a,b) != 0. QED
 - `sim/check_n3.py` computes the example with EC > r in exact fractions.
 - `sim/check_special.py` compares Theorems 3, 4 and 7 and the bound for the first phase with exact values for chains with up to 5 states.
 
-The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, Theorem 9 rests on the programs in `sim/sharper/`, and Theorem V on those in `sim/transitive/`. The other scripts support the proofs; no proof depends on them.
+The value of ρ₁ in Theorem 1 is computed by `sim/rho.py`, Theorem 9 rests on the programs in `sim/sharper/`, and Theorem V on `blocks.py`, `small.py`, `near_complete.py` and `block_ratio.py` in `sim/transitive/`. The statements on cycles in `CLUSTER.md` rest on `cycle_constant.py` in the same folder. The other scripts support the proofs; no proof depends on them.
 
 ## 6. Scope
 
