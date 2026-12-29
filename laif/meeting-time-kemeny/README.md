@@ -32,6 +32,8 @@ So 3/2 is not the best constant. The proof is in [GENERAL.md](GENERAL.md). One s
 
 **Theorem 8 (few states).** For all x and y we have m(x,y) ≤ K for every reversible chain with 4 states, for every reversible chain with 5 states and uniform π, for every reversible chain with 5 states whose jumps form a tree, and for every star with 5 leaves. The proof is in [SMALL.md](SMALL.md). It writes a positive multiple of K - m(x,y) as a sum of squares and terms with positive coefficients, and exact computer algebra checks this.
 
+**Theorem 9 (stars with at most three leaf rates).** If the rates at which the leaves of a star jump to the centre take at most three different values, then m(x,y) ≤ K for all x and y. The number of leaves and all masses may be arbitrary. The proof is in [RATES.md](RATES.md). It reduces the claim to 28 inequalities between polynomials, which a computer program proves in exact integer arithmetic.
+
 | Best constant c in m(x,y) ≤ c·K | previous best bound [1] | here |
 |---|---|---|
 | birth-death chains | 3/2 | 1 (sharp) |
@@ -41,6 +43,7 @@ So 3/2 is not the best constant. The proof is in [GENERAL.md](GENERAL.md). One s
 | stars, third case of Theorem 6 | 3/2 | 1 |
 | 4 states | 3/2 | 1 (sharp) |
 | 5 states with uniform π, trees with 5 states, stars with 5 leaves | 3/2 | 1 (sharp) |
+| stars with at most three different leaf rates | 3/2 | 1 (sharp) |
 | all chains | 3/2 | 3/2 - 1/200 |
 | all chains with σ < (2/3)K, σ as in Theorem 7 | 3/2 | 1/2 + (3/2)·σ/K |
 
@@ -122,7 +125,7 @@ Let n ≥ 4. The first of two walks to choose a new state does so after a mean t
 
 ## 6. Scope
 
-The proofs are not formalized. Three proofs use a computer. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra (`sim/three_states.py`). Theorem 5 uses `sim/certify.py`, which proves Proposition 11 of [GENERAL.md](GENERAL.md) in ball arithmetic with python-flint. Theorem 8 uses `sim/check4.py`, `sim/check5u.py` and `sim/check_trees.py` in exact arithmetic. The other programs are tests in floating point on random chains, and the proofs do not depend on them: `sim/meeting.py` tests Theorems 1 and 4, `sim/general.py` tests Theorem 5 and the lemmas of its proof, `sim/stars.py` tests Theorem 6, and `sim/separation.py` tests Theorem 7. For general chains with 5 or more states the inequality m(x,y) ≤ K is not proved here. For the classes of Theorems 1 and 3 and of the first two cases of Theorem 6 equality holds for the chains with two states and x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. The classes of Theorem 8 are treated in [SMALL.md](SMALL.md). Theorem 3 is not tested separately.
+The proofs are not formalized. Four proofs use a computer. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra (`sim/three_states.py`). Theorem 5 uses `sim/certify.py`, which proves Proposition 11 of [GENERAL.md](GENERAL.md) in ball arithmetic with python-flint. Theorem 8 uses `sim/check4.py`, `sim/check5u.py` and `sim/check_trees.py` in exact arithmetic. Theorem 9 uses `sim/check_rates.py`, which computes 30 polynomials (two of the 28 cases are split into two parts) with python-flint and proves in integers that they are nonnegative. The other programs are tests in floating point on random chains, and the proofs do not depend on them: `sim/meeting.py` tests Theorems 1 and 4, `sim/general.py` tests Theorem 5 and the lemmas of its proof, `sim/stars.py` tests Theorem 6, and `sim/separation.py` tests Theorem 7. For general chains with 5 or more states the inequality m(x,y) ≤ K is not proved here. For the classes of Theorems 1 and 3 and of the first two cases of Theorem 6 equality holds for the chains with two states and x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. The classes of Theorem 8 are treated in [SMALL.md](SMALL.md). In the class of Theorem 9 there is equality for x ≠ y if there is one leaf, and for every larger number of leaves m(0,1)/K can be as close to 1 as we like ([RATES.md](RATES.md), Section 6). Theorem 3 is not tested separately.
 
 ## References
 

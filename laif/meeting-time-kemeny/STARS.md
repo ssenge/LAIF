@@ -106,4 +106,4 @@ Let η > ¾, let k be the leaf with π_k = η, and let e = 1 - η. Let S = Σ_(l
 
 ## Scope
 
-The proofs are not formalized. `sim/stars.py` compares (4) with the linear equations and tests the three cases of Theorem 6 on random stars; the proofs do not depend on it. Stars with at most 5 leaves are treated without any condition in [SMALL.md](SMALL.md). For other stars m(x,y) ≤ K is not proved here.
+The proofs are not formalized. `sim/stars.py` compares (4) with the linear equations and tests the three cases of Theorem 6 on random stars; the proofs do not depend on it. Stars with at most 5 leaves are treated without any condition in [SMALL.md](SMALL.md), and stars whose leaves have at most three different rates in [RATES.md](RATES.md). For other stars m(x,y) ≤ K is not proved here.
