@@ -1,6 +1,6 @@
 # The number of functions of a deep threshold network: when is the capacity formula exact to leading order?
 
-29 December 2026. Status: written proofs, with a numerical check of the construction.
+29 December 2026. Status: written proofs, with a numerical check of the construction. The failure of the formula in result 2 is also proved in Lean for one family of sizes.
 
 ## Question
 
@@ -36,9 +36,21 @@ For c < 1/18 and p = n², all size conditions of the formula in [1] hold for lar
 
 *Result 2.* The second layer takes at most 2^n different states in dimension n_2 = 2^{cn}. On 2^n points in this dimension there are at most about 2^{n_2 (n - log₂ n_2)} threshold functions, which gives the factor 1-c for each output.
 
+## Lean
+
+`lean/ThresholdCapacity` (Lean 4 with Mathlib, only the standard axioms) contains the part of result 2 that shows the failure of the formula, for the sizes n = 40k, n_2 = 2^k, p = n²:
+
+- `capacity_gap`: for every k ≥ 10 these sizes satisfy the size conditions stated there (those of [1] for these layers), and C(n, 2^k, n²) ≤ (1 - 1/60) Φ;
+- `not_tendsto_one`: hence C/Φ does not tend to 1 along this family;
+- `ncard_netFunctions_le`: the bound on the number of network functions for all n, n_2, p, from the VC dimension of half-spaces (`vcDim_traces_le`) and the Sauer-Shelah lemma of Mathlib;
+- `one_lt_ncard_netFunctions`: for p ≥ 1 the class contains more than one function, so the capacity is positive.
+
+Not formalized: result 1, result 3, and in result 2 the lower bound, the exact constant 1-c and general c and p.
+
 ## Files
 
 - [proofs/PROOFS.md](proofs/PROOFS.md): Theorems 1 to 3 with an error bound for Theorem 1
+- `lean/`: the Lean project with `axioms.txt`
 - `sim/check.py`: builds the network of result 1 for a small size with explicit weights and checks the read-out for every free unit
 
 ## Scope
