@@ -26,11 +26,14 @@ with equality if there are only two states and x ≠ y.
 
 The gain in Theorem 5 is tiny; it shows that 3/2 is not the best constant. The proof is in [GENERAL.md](GENERAL.md).
 
+**Theorem 6 (stars).** Let the states be a centre 0 and leaves, with jumps only between the centre and a leaf. Then m(x,y) ≤ K for all x and y if 2π_0 + min π_i ≥ 1, where the minimum is over the leaves, or if all leaves jump to the centre at the same rate. The first case contains the walk with unit jump rates on every star with edge weights. The proof is in [STARS.md](STARS.md).
+
 | Best constant c in m(x,y) ≤ c·K | previous best bound [1] | here |
 |---|---|---|
 | birth-death chains | 3/2 | 1 (sharp) |
 | 3 states | 3/2 | 1 (sharp) |
 | jumps to random states | 3/2 | 1 (sharp) |
+| stars as in Theorem 6 | 3/2 | 1 (sharp) |
 | all chains | 3/2 | 3/2 - 1/180000 |
 
 For vertex-transitive chains, and more generally whenever Σ_x π_xE_xH_y is the same for all y, the bound m(x,y) ≤ K is known: then m(x,y) = ½E_xH_y [3, Proposition 14.5 and its proof], and E_xH_y ≤ 2K [3, Lemma 3.15]. This class contains the case of Theorem 3 with uniform π. For every reversible chain m(x,y) is at most the maximal mean hitting time [3, Proposition 14.5]. That m(x,y) is at most an absolute constant times K was proved in [3, Corollary 14.7], where a small constant was asked for.
@@ -111,7 +114,7 @@ Let n ≥ 4. The first of two walks to choose a new state does so after a mean t
 
 ## 6. Scope
 
-The proofs are not formalized. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra. `sim/meeting.py` tests Theorems 1 and 4 on random chains, and `sim/general.py` tests Theorem 5 and steps of its proof; the proofs do not depend on them. For general chains with 4 or more states the inequality m(x,y) ≤ K is not proved here. For the classes marked as sharp, equality holds for two states, and with 3 states m(0,1)/K tends to 1 as π_2 tends to 0. `sim/meeting.py` and `sim/general.py` do not test Theorem 3 separately.
+The proofs are not formalized. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra. `sim/meeting.py` tests Theorems 1 and 4 on random chains, `sim/general.py` tests Theorem 5 and steps of its proof, and `sim/stars.py` tests Theorem 6; the proofs do not depend on them. For general chains with 4 or more states the inequality m(x,y) ≤ K is not proved here. For the classes marked as sharp, equality holds for two states x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. `sim/meeting.py` and `sim/general.py` do not test Theorem 3 separately.
 
 ## References
 
