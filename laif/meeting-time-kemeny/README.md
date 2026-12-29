@@ -30,12 +30,16 @@ So 3/2 is not the best constant. The proof is in [GENERAL.md](GENERAL.md). One s
 
 **Theorem 7 (fast mixing).** For a state x let s_x = ∫_0^∞(1 - min_z p_t(x,z))dt be its mean time to stationarity in separation, and let σ be the largest s_x. Then for every finite irreducible reversible chain m(x,y) ≤ ½K + (3/2)σ for all x and y. This is better than Theorem 5 if σ ≤ 0.663·K. The proof, and sharper bounds for given x and y, are in [SEPARATION.md](SEPARATION.md).
 
+**Theorem 8 (few states).** For all x and y we have m(x,y) ≤ K for every reversible chain with 4 states, for every reversible chain with 5 states and uniform π, for every reversible chain with 5 states whose jumps form a tree, and for every star with 5 leaves. The proof is in [SMALL.md](SMALL.md). It writes a positive multiple of K - m(x,y) as a sum of squares and terms with positive coefficients, and exact computer algebra checks this.
+
 | Best constant c in m(x,y) ≤ c·K | previous best bound [1] | here |
 |---|---|---|
 | birth-death chains | 3/2 | 1 (sharp) |
 | 3 states | 3/2 | 1 (sharp) |
 | jumps to random states | 3/2 | 1 (sharp) |
 | stars as in Theorem 6 | 3/2 | 1 (sharp) |
+| 4 states | 3/2 | 1 (sharp) |
+| 5 states with uniform π, trees with 5 states, stars with 5 leaves | 3/2 | 1 (sharp) |
 | all chains | 3/2 | 3/2 - 1/200 |
 | all chains with σ < (2/3)K, σ as in Theorem 7 | 3/2 | 1/2 + (3/2)·σ/K |
 
@@ -117,7 +121,7 @@ Let n ≥ 4. The first of two walks to choose a new state does so after a mean t
 
 ## 6. Scope
 
-The proofs are not formalized. Two proofs use a computer. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra (`sim/three_states.py`). Theorem 5 uses `sim/certify.py`, which proves Proposition 11 of [GENERAL.md](GENERAL.md) in ball arithmetic with python-flint. The other programs are tests in floating point on random chains, and the proofs do not depend on them: `sim/meeting.py` tests Theorems 1 and 4, `sim/general.py` tests Theorem 5 and the lemmas of its proof, `sim/stars.py` tests Theorem 6, and `sim/separation.py` tests Theorem 7. For general chains with 4 or more states the inequality m(x,y) ≤ K is not proved here. For the classes marked as sharp, equality holds for two states x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. Theorem 3 is not tested separately.
+The proofs are not formalized. Three proofs use a computer. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra (`sim/three_states.py`). Theorem 5 uses `sim/certify.py`, which proves Proposition 11 of [GENERAL.md](GENERAL.md) in ball arithmetic with python-flint. Theorem 8 uses `sim/check4.py`, `sim/check5u.py` and `sim/check_trees.py` in exact arithmetic. The other programs are tests in floating point on random chains, and the proofs do not depend on them: `sim/meeting.py` tests Theorems 1 and 4, `sim/general.py` tests Theorem 5 and the lemmas of its proof, `sim/stars.py` tests Theorem 6, and `sim/separation.py` tests Theorem 7. For general chains with 5 or more states the inequality m(x,y) ≤ K is not proved here. For the classes of Theorems 1, 3 and 6 equality holds for two states x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. The classes of Theorem 8 are treated in [SMALL.md](SMALL.md). Theorem 3 is not tested separately.
 
 ## References
 
