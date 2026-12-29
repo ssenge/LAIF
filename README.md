@@ -1514,6 +1514,8 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 930. Current fluctuations in the one-dimensional symmetric exclusion process with open boundaries. J. Stat. Phys. 115, 717, 2004.
 931. Exact current statistics of the open symmetric exclusion process at finite size from an inhomogeneous T-Q relation. Preprint, 2026. Zenodo 25262404.
 932. Current fluctuations in nonequilibrium diffusive systems: an additivity principle. Phys. Rev. Lett. 92, 180601, 2004.
+933. D. Li. Sharp 1/n convergence rates in prophet inequalities. arXiv:2612.28096, 2026.
+934. N. Singhal. The sharp free-order prophet inequality. arXiv:2612.26700, 2026.
 
 ## Copyright
 
