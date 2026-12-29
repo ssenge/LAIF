@@ -33,7 +33,7 @@ We have E_xH_y = G(y,y) - G(x,y), because the right side is 0 for x = y and Q_1 
 
 &emsp;D_2(w,w) = ½Σ_z(π_z-ν_z)G(z,z) = ½(1-2M).
 
-The left side is ≥ 0, so M ≤ ½. This is [1, Proposition 4.1]. So s is defined, 0 ≤ s ≤ 1, and D_2(w,w) = s²/2. The Cauchy-Schwarz inequality for D_2 gives
+The left side is ≥ 0, so M ≤ ½. This is [1, Proposition 4.1], and (1), (2) and the value of D_2(w,w) are also in the proofs of Propositions 4.1 and 4.3 there. So s is defined, 0 ≤ s ≤ 1, and D_2(w,w) = s²/2. The Cauchy-Schwarz inequality for D_2 gives
 
 &emsp;|Σ_z(π_z-ν_z)f(z,z)| ≤ (s/√2)·D_2(f,f)^(1/2) for every f. (3)
 
@@ -43,7 +43,7 @@ The left side is ≥ 0, so M ≤ ½. This is [1, Proposition 4.1]. So s is defin
 
 **Lemma 1.** Let A ≥ 0 and g ≥ 0 be functions on V with -QA ≤ g and π(g) ≤ 1. Then π(A) - ν(A) ≤ s√π(A).
 
-*Proof.* Let f(u,v) = min(A(u),A(v)). By symmetry and (4)
+*Proof.* As in the proof of [1, Proposition 4.3], let f(u,v) = min(A(u),A(v)). By symmetry and (4)
 
 &emsp;D_2(f,f) = 2Σ_vπ_vD(A∧A(v),A∧A(v)) ≤ 2Σ_vπ_vD(A,A∧A(v)) ≤ 2Σ_vπ_vπ(g·(A∧A(v))) ≤ 2Σ_vπ_vA(v) = 2π(A).
 
@@ -119,7 +119,7 @@ Let x and y be two states. Denote by μ_k, ρ_k, h_k the objects of Section 2 fo
 
 &emsp;λ_k(a_(k-1,l)-a_(k,l)) + λ_l(a_(k,l-1)-a_(k,l)) = <ρ_k⊗ρ'_l,(Q_1+Q_2)m> = -1 + ν(ρ_kρ'_l) ≥ -1. (7)
 
-Let two independent level processes run down from level n-1 to 0, where level k is left at rate λ_k, to level k-1. Let T_1 and T_2 be the times at which they reach 0, and let R ≥ 1 be the level of the other process at the time T_1∧T_2. Given R, the other process needs a further time of mean t_R. So E|T_1-T_2| = E t_R. As E T_1 = E T_2 = 1, we have E(T_1∧T_2) = 1 - ½E t_R.
+As in the remark after the proof of [1, Proposition 4.4], let two independent level processes run down from level n-1 to 0, where level k is left at rate λ_k, to level k-1. Let T_1 and T_2 be the times at which they reach 0, and let R ≥ 1 be the level of the other process at the time T_1∧T_2. Given R, the other process needs a further time of mean t_R. So E|T_1-T_2| = E t_R. As E T_1 = E T_2 = 1, we have E(T_1∧T_2) = 1 - ½E t_R.
 
 We have R = 1 exactly if both processes are at level 1 at some time. We stop the pair at this time, or at T_1∧T_2 if there is no such time. From (1,1) the time to T_1∧T_2 has the mean θ/2. The value of a at the stopping time is a_(1,1), or one of a_(0,R) = h'_R and a_(R,0) = h_R. By (7) m(x,y) = a_(n-1,n-1) is at most the mean stopping time plus the mean of this value. So
 

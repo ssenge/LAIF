@@ -111,7 +111,7 @@ So (Q_1+Q_2) applied to m(x,y) + Σ_z ν_z∫(p_t(x,z)p_t(y,z)-1)dt is 0. This f
 
 &emsp;m(x,y) = M - Σ_z ν_z∫_0^∞(p_t(x,z)p_t(y,z)-1)dt.
 
-Let e_x(z,t) = p_t(x,z) - 1, a function in the Hilbert space L²(ν×dt), with scalar product <.,.>. Taking the mean over y gives F(x) = M - Σ_z ν_z∫e_x(z,t)dt. Since pq - 1 = (p-1) + (q-1) + (p-1)(q-1),
+Let e_x(z,t) = p_t(x,z) - 1, a function in the Hilbert space L²(ν×dt), with scalar product <.,.>. Taking the mean over y gives F(x) = M - Σ_z ν_z∫e_x(z,t)dt; this formula is also in the proof of [1, Proposition 4.3]. Since pq - 1 = (p-1) + (q-1) + (p-1)(q-1),
 
 &emsp;m(x,y) = F(x) + F(y) - M - <e_x,e_y>.
 
