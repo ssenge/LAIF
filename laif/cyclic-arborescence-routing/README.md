@@ -6,7 +6,7 @@ Posted 2026-12-09.
 
 | Setting | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Circular arborescence routing to a destination d with k ≥ 3 arc-disjoint spanning arborescences rooted at d: number of failed edges tolerated | k − 1 for k ≤ 4 with suitably built arborescences, and for k arborescences from k/2 edge-disjoint Hamiltonian cycles; ⌊k/2⌋ − 1 in general [1] | k − 1 whenever two arborescences that share an edge are cyclically consecutive | Lean |
+| Circular arborescence routing to a destination d with k ≥ 3 arc-disjoint spanning arborescences rooted at d: number of failed edges tolerated | k − 1 for k ≤ 3 with any arborescences, for k = 4 with suitably built ones, and for k arborescences from k/2 edge-disjoint Hamiltonian cycles; ⌊k/2⌋ − 1 in general [1] | k − 1 whenever two arborescences that share an edge are cyclically consecutive | Lean |
 | Static routing functions on k ≥ 4 arc-disjoint arborescences, k − 1 of them cyclically adjacent | k − 1 for k ≤ 5 [1] | k − 1, implied by Theorem 1 and Lemma 5 of [1] | Claim (Theorem 1 in Lean) |
 | Graphs with m ≥ 1 edge-disjoint 2-edge-connected spanning subgraphs, circular arborescence routing | 2m − 1 for m edge-disjoint Hamiltonian cycles [1] | 2m − 1 | Lean, assuming [2, Theorem 1] |
 
@@ -32,6 +32,8 @@ tolerates f failed edges if every packet reaches d whenever at most f edges have
 Then circular arborescence routing delivers every packet to d, from every start vertex and every start arborescence,
 whenever at most k − 1 edges have failed.
 
+For k = 3 every order is cyclically adjacent, and the theorem is Theorem 1 of [1].
+
 **Theorem 2.** Let k ≥ 4 and let T_0, …, T_{k−1} be arc-disjoint arborescences rooted at d such that
 T_0, …, T_{k−2} are cyclically adjacent (with k − 1 in place of k). Route a packet along T_{k−1}; at the first failed
 edge {x, y} hit at x, switch to circular arborescence routing on T_0, …, T_{k−2}, starting with the arborescence that
@@ -46,7 +48,7 @@ Corollary 3 contains the construction from m edge-disjoint Hamiltonian cycles in
 
 ## Proofs
 
-**Theorem 1.** Suppose a packet never reaches d. Each arborescence leads to d, so the packet hits failed edges
+**Theorem 1.** Step (a) is the argument used in [1] for two and three arborescences. Suppose a packet never reaches d. Each arborescence leads to d, so the packet hits failed edges
 infinitely often. Number the hits t = 0, 1, …; hit t happens at a vertex x_t on the arborescence T_{c+t} (indices
 modulo k), on the failed edge e_t = {x_t, p(x_t)}, and between hits t and t + 1 the packet walks along T_{c+t+1}.
 
