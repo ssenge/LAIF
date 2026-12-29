@@ -68,7 +68,7 @@ See [proof.md](proof.md).
 
 - The class is the unit ball of the seminorm ‖f′‖_q on [0,1]. The setting is realizable: all revealed values are exact values of one function in the class. The bounds do not depend on the number of trials, and trial 0 is free.
 - The constants are explicit but not optimized. The sharp constants are open.
-- The case p ≥ 2 is not treated here. For q > 1 and p ≥ 2 + 1/(q−1) the value is exactly 1 [948]. Whether it is exactly 1 in the whole range 2 ≤ p < 2 + 1/(q−1) for q in (1,2) remains open [947].
+- The case p ≥ 2 is not treated here. For q > 1 and p ≥ 2 + 1/(q−1) the value is exactly 1 [948]. In the range 2 ≤ p < 2 + 1/(q−1) with q in (1,2) the exact value is not determined; it is larger than 1 for fixed p when q is close to 1 (for p = 2 it is of order 1/ε), and [947] leaves the range open.
 - Noisy feedback and functions of several variables are not treated here.
 - The preprint [951] treats the analogous classes on the whole real line, with restrictions on far queries. There the quantity is infinite for p < q (Theorem 4.8 of [951]), and finite values are proved only for p ≥ q ≥ 2. Since the quantity on [0,1] is at most the one on the line (its Observation 3.5), these statements give no bound on [0,1] for p and q in (1,2).
 
