@@ -2,113 +2,276 @@
 
 *29 December 2026*
 
-The notation is that of [README.md](README.md); V is the set of states. For every finite irreducible reversible chain and all states x and y it was proved in [1, Proposition 4.4] that m(x,y) ≤ (3/2)·K.
+The notation is that of Theorem 4 in [README.md](README.md); V is the set of states and n their number. For every finite irreducible reversible chain and all states x and y it was proved in [1, Proposition 4.4] that m(x,y) ≤ (3/2)·K.
 
-**Theorem 5.** m(x,y) ≤ (3/2 - 1/180000)·K for every finite irreducible reversible chain and all x and y. More precisely, let s ∈ [0,1] be defined by M = ½(1-s²)K. Then
+**Theorem 5.** We have m(x,y) ≤ (3/2 - 1/200)·K = 1.495·K for every finite irreducible reversible chain and all x and y.
 
-&emsp;m(x,y) ≤ (1 - s² + 4s)·K and m(x,y) ≤ (3/2 - s³/351)·K.
+The proof combines two bounds. The first (Section 3) follows the two walks until their laws are nearly bounded with respect to π. The second (Sections 4 to 6) starts from the level laws of [1]. Both depend only on two numbers, s and θ, which are defined below. That one of the two bounds is good enough for each pair (s,θ) is a finite statement (Section 7), and this step is proved by a computer program in ball arithmetic. All other steps are proved by hand.
 
-The first bound is at most (3/2 - 1/64)K for s ≤ 1/8, and the second is at most (3/2 - 1/179712)K for s ≥ 1/8, which gives the first statement. The number s is defined because M ≤ K/2 [1, Proposition 4.1]. The gain over 3/2 is tiny. It shows that 3/2 is not the best constant.
+For n = 1 there is nothing to prove, and for n = 2 we have m(x,y) = K if x ≠ y. So let n ≥ 3.
 
-## 1. Notation
+## 1. Notation and basic facts
 
-We scale time so that K = 1. Let 0 < λ_1 ≤ ... ≤ λ_(n-1) be the nonzero eigenvalues of -Q and t_k = Σ_(j≤k) 1/λ_j, so t_(n-1) = 1. All quantities below depend continuously on Q, so we may assume that the eigenvalues are different. Let φ be the eigenfunction for λ_1. For a function a on V let π(a) = Σπ_za(z) and ν(a) = Σν_za(z). With the scalar product <.,.> of L²(π×π) let
+Let 0 < λ_1 ≤ ... ≤ λ_(n-1) be the nonzero eigenvalues of -Q, with multiplicity. Then K = Σ_j 1/λ_j. We scale time so that K = 1, and put
 
-&emsp;D(a,b) = -Σ_xπ_xa(x)Qb(x), D_2(f,h) = -<f,(Q_1+Q_2)h>, G(x,y) = ∫_0^∞(p_t(x,y)-1)dt, w(x,y) = m(x,y) + ½G(x,y).
+&emsp;t_k = Σ_(j≤k) 1/λ_j, θ = t_1 = 1/λ_1, so that t_(n-1) = 1 and 0 < θ < 1.
 
-The following facts are in the proof of [1, Proposition 4.3], where M = ½(1-s²) is used in the second one:
+For a function a on V let π(a) = Σ_zπ_za(z), ν(a) = Σ_zν_za(z) and Var(a) = π(a²) - π(a)². For functions f, h on V×V let <f,h> = Σ_(u,v)π_uπ_vf(u,v)h(u,v), and let (a⊗b)(u,v) = a(u)b(v). Let
 
-&emsp;D_2(f,w) = Σ_z(π_z-ν_z)f(z,z) for all f, D_2(w,w) = ½ - M = s²/2. (1)
+- D(a,b) = -Σ_xπ_xa(x)Qb(x) = ½Σ_(x,y)π_xQ(x,y)(a(x)-a(y))(b(x)-b(y)), D_2(f,h) = -<f,(Q_1+Q_2)h>,
+- G(x,y) = ∫_0^∞(p_t(x,y)-1)dt, w = m + ½G, and s ≥ 0 with M = ½(1-s²).
 
-So Σ_z(π_z-ν_z)f(z,z) ≤ (s/√2)·D_2(f,f)^(1/2) for all f. (2)
+The function p_t is symmetric, by reversibility, and (d/dt)p_t(x,.) = Qp_t(x,.). By the definition of ν
 
-Also D(a∧c,a∧c) ≤ D(a,a∧c) for a∧c = min(a,c), and likewise for D_2. (3)
+&emsp;(Q_1+Q_2)m(u,v) = -1 + 1{u=v}ν_u/π_u² ≥ -1. (1)
 
-**Levels.** Let μ_k = μ_k^x be the laws of [1, proof of Proposition 4.4]: μ_(n-1) = δ_x, μ_0 = π and μ_kQ = λ_k(μ_(k-1)-μ_k). Let μ'_k = μ_k^y, h_k = Σ_uμ_k(u)F(u), and h'_k the same for μ'_k. The function γ_k = Σ_uμ_k(u)G(u,.) satisfies h_k = M - ν(γ_k) and γ_k = Σ_(j≤k)(ρ_j-1)/λ_j with ρ_j(z) = μ_j(z)/π_z.
+**The number s.** Since Q_1G(x,y) = Q_2G(x,y) = 1 - 1{x=y}/π_x, (1) gives -(Q_1+Q_2)w(x,y) = 1{x=y}(π_x-ν_x)/π_x². Hence
 
-**Lemma 1.** h_k ≤ M + s√t_k.
+&emsp;D_2(f,w) = Σ_z(π_z-ν_z)f(z,z) for every f. (2)
 
-*Proof.* Let f(u,v) = min(γ_k(u),γ_k(v)). As π(γ_k) = 0, (1) gives h_k - M = D_2(f,w). By [1, (7)] D_2(f,f) ≤ Σπ_uπ_v|γ_k(u)-γ_k(v)|. Since Σπ_uπ_v|ρ_j(u)-ρ_j(v)| ≤ 2, this is at most 2t_k. Now use (2). ∎
+We have E_xH_y = G(y,y) - G(x,y), because the right side is 0 for x = y and Q_1 maps it to -1 for x ≠ y. As Σ_yπ_yG(x,y) = 0, this gives K = Σ_yπ_yG(y,y) = ∫_0^∞Σ_je^(-λ_jt)dt = Σ_j1/λ_j, as said above. Theorem 4 and its proof give 0 = m(x,x) = M - Σ_zν_z∫(p_t(x,z)²-1)dt. We take the mean over x with law π, use Σ_xπ_xp_t(x,z)² = p_(2t)(z,z), and get Σ_zν_zG(z,z) = 2M. Since m(z,z) = 0, (2) now gives
 
-For k = n-1 this is F(x) ≤ M + s. By Theorem 4 m(x,y) ≤ 2F(x) + 2F(y) - 2M ≤ 2M + 4s = 1 - s² + 4s, the first bound of Theorem 5.
+&emsp;D_2(w,w) = ½Σ_z(π_z-ν_z)G(z,z) = ½(1-2M).
 
-## 2. The gain at each level
+The left side is ≥ 0, so M ≤ ½. This is [1, Proposition 4.1]. So s is defined, 0 ≤ s ≤ 1, and D_2(w,w) = s²/2. The Cauchy-Schwarz inequality for D_2 gives
 
-Let a_(k,l) = Σμ_k(u)μ'_l(v)m(u,v). As (Q_1+Q_2)m(u,v) = -1 + 1{u=v}ν_u/π_u²,
+&emsp;|Σ_z(π_z-ν_z)f(z,z)| ≤ (s/√2)·D_2(f,f)^(1/2) for every f. (3)
 
-&emsp;λ_k(a_(k-1,l)-a_(k,l)) + λ_l(a_(k,l-1)-a_(k,l)) = -1 + Σ_zν_zρ_k(z)ρ'_l(z) ≥ -1. (4)
+**Cutting.** For real numbers u, v, c the differences min(u,c)-min(v,c) and u-v do not have opposite signs, and the first is not larger in absolute value. With a∧c = min(a,c) it follows that
 
-Let two independent level processes run down from n-1 to 0, where level k is left at rate λ_k. Let T_1 and T_2 be the times at which they reach 0, and let R ≥ 1 be the level of the other process at the time T_1∧T_2. Given R, the other process needs a further time of mean t_R, so E|T_1-T_2| = E t_R and E(T_1∧T_2) = 1 - ½E t_R. By (4), m(x,y) = a_(n-1,n-1) is at most the mean of T_1∧T_2 plus the mean of the value h_R or h'_R at that time.
+&emsp;D(a∧c,a∧c) ≤ D(a,a∧c), and likewise for D_2. (4)
 
-Moreover R = 1 holds exactly if both processes are at level 1 at some time. There (4) is an equation: with ρ = ρ_1 and ρ' = ρ'_1
+**Lemma 1.** Let A ≥ 0 and g ≥ 0 be functions on V with -QA ≤ g and π(g) ≤ 1. Then π(A) - ν(A) ≤ s√π(A).
 
-&emsp;a_(1,1) = ½t_1 + ½(h_1+h'_1) - ½t_1·ν(ρρ').
+*Proof.* Let f(u,v) = min(A(u),A(v)). By symmetry and (4)
 
-Let gain_R be 1/2 + ½t_R minus the mean of h_R or h'_R given R, so that m(x,y) ≤ 3/2 - E gain_R. By Lemma 1, for every value of R,
+&emsp;D_2(f,f) = 2Σ_vπ_vD(A∧A(v),A∧A(v)) ≤ 2Σ_vπ_vD(A,A∧A(v)) ≤ 2Σ_vπ_vπ(g·(A∧A(v))) ≤ 2Σ_vπ_vA(v) = 2π(A).
 
-&emsp;gain_R ≥ ½ + ½t_R - M - s√t_R = ½(s-√t_R)² ≥ 0, (5)
+Now use (3) with f(z,z) = A(z). ∎
 
-and for R = 1 we may take gain_1 = g_1 := ½(1+t_1) - ½(h_1+h'_1) + ½t_1·ν(ρρ'). Let ζ = s/√t_1, U = 1 - ν(ρ) and U' = 1 - ν(ρ'). Since γ_1 = t_1(ρ-1), we have h_1 = M + t_1U and
+## 2. Level laws
 
-&emsp;g_1 = ½t_1[ζ² + 1 - U - U' + ν(ρρ')].
+For a state x let μ_(n-1) = δ_x and μ_(k-1) = μ_k + μ_kQ/λ_k for k = n-1, ..., 1. So μ_k = δ_xΠ_(j>k)(1+Q/λ_j). The μ_k are probability laws, and μ_0 = π; this is used in [1, proof of Proposition 4.4]. Here the total mass is 1 because the rows of Q have sum 0, and μ_0 = π because the product over all j removes all eigenfunctions except the constants.
 
-**Proposition 2.** Let c be a real number with ρ = 1 + cφ ≥ 0, and U = 1 - ν(ρ). Then Γ := ζ² + 1 - 2U + ν(ρ²) ≥ 1/27.
+If some eigenvalues are equal, μ_k ≥ 0 follows from the case of different eigenvalues by continuity. Indeed, fix π. The discriminant of the characteristic polynomial of Q is a polynomial in the conductances π_xQ(x,y), x < y. It is not the zero polynomial, because the eigenvalues of a birth-death chain are different. So Q is a limit of irreducible reversible generators with the same π and different eigenvalues, and the ordered eigenvalues depend continuously on Q.
 
-**Corollary.** g_1 ≥ t_1/54.
+Let ρ_k(z) = μ_k(z)/π_z. By reversibility
 
-*Proof.* We have ρ - 1 = cφ and ρ' - 1 = c'φ, and we may assume |c'| ≤ |c|. Put r = |c'/c|, or r = 0 if c = 0. By Lemma 1 U and U' are at most ζ. If c and c' have opposite signs, or if c' = 0, then one of U and U' is ≤ 0, and g_1 ≥ ½t_1(ζ²+1-ζ) ≥ (3/8)t_1. If they have the same sign, then U' = rU and ρ' = 1 - r + rρ, so ν(ρρ') ≥ rν(ρ²). If U ≤ 0, then g_1 ≥ ½t_1. Otherwise the lower bound ½t_1[ζ² + 1 - (1+r)U + rν(ρ²)] is linear in r. It is at least (3/8)t_1 for r = 0, and it is ½t_1Γ for r = 1. ∎
+&emsp;Qρ_k = λ_k(ρ_(k-1)-ρ_k) for k ≥ 1, ρ_0 = 1, ρ_(n-1) = 1{.=x}/π_x. (5)
 
-## 3. Proof of Proposition 2
+Let h_k = Σ_uμ_k(u)F(u).
 
-If U ≤ 0, then Γ ≥ 1. Let U > 0. By continuity we may make |c| a little smaller and assume ρ > 0. Let μ = ρπ, a probability vector with μQ = λ_1(π-μ), and define α ∈ [0,1) by
+**Lemma 2.** We have h_k ≤ M + min(t_k, s√t_k). In particular F(x) ≤ M + s for every x.
 
-&emsp;1 - α = Σμ_uμ_v·min(ρ_u,ρ_v)/max(ρ_u,ρ_v).
+*Proof.* Let A_k = Σ_(1≤j≤k)ρ_j/λ_j ≥ 0. Then π(A_k) = t_k, and QA_k = ρ_0 - ρ_k = 1 - ρ_k by (5). By the proof of Theorem 4 F(u) = M - Σ_zν_zG(u,z), so h_k = M - ν(γ) with γ(z) = Σ_uμ_k(u)G(u,z). Here Qγ = 1 - ρ_k and π(γ) = 0, and A_k - t_k has the same two properties. So γ = A_k - t_k and
 
-**(i)** U ≤ ζ√(1-α/2).
+&emsp;h_k = M + t_k - ν(A_k). (6)
 
-Let f(u,v) = min(ρ_u,ρ_v). By (3) and symmetry D_2(f,f) ≤ 2Σ_vπ_vD(ρ,ρ∧ρ_v) = λ_1Σπ_uπ_v(ρ_u+ρ_v-2)f(u,v). As (a+b)min(a,b) = ab + min(a,b)², the right side is λ_1(1 + <f,f> - 2<f,1>), and <f,f> = 1 - α. So D_2(f,f) ≤ 2λ_1(1-α/2). By (2) U = π(ρ) - ν(ρ) ≤ (s/√2)D_2(f,f)^(1/2), and s√λ_1 = ζ.
+As ν(A_k) ≥ 0, we get h_k ≤ M + t_k. As -QA_k ≤ ρ_k and π(ρ_k) = 1, Lemma 1 gives t_k - ν(A_k) ≤ s√t_k. For k = n-1 we have h_k = F(x) and t_k = 1. ∎
 
-**(ii)** There is a value L of ρ with Σ_uμ_u·min(ρ_u/L, L/ρ_u) ≥ 1 - α, because 1 - α is the mean of such sums over L = ρ_v, where v has law μ.
+## 3. The mass above a level
 
-**(iii)** We kill the walk X at rate λ_1/ρ(X), at the time σ_X. As μ(Q-λ_1/ρ) = λ_1(π-μ) - λ_1π = -λ_1μ, we have P_μ(σ_X > t) = e^(-λ_1t). Let W be the set of states u with P_u(σ_X > t_1/9) ≥ 2/3. By Markov's inequality μ(V\W) ≤ 3(1-e^(-1/9)) ≤ 1/3. Let X and Y be independent and killed independently, and let σ be the first of the two killing times. For u ∈ W
+Fix a number L > 1. For the walk from x let X_t = min(p_t(x,.),L) and r_t = Σ_zπ_z(p_t(x,z)-L)^+, where c^+ = max(c,0). So π(X_t) = 1 - r_t. Put
 
-&emsp;E_(u,u)σ = ∫P_u(σ_X > t)²dt ≥ (t_1/9)(4/9) = 4t_1/81.
+&emsp;η = (s/2 + √(s²/4 + (M+2s)/(4(L-1))))².
 
-**(iv)** Let S be the first time with X = Y ∈ W, and Φ(u,v) = E_(u,v)[ρ(X_S)²; S < σ]. The pair is killed at rate κ(u,v) = λ_1/ρ_u + λ_1/ρ_v, and (Q_1+Q_2-κ)(ρ_uρ_v) = -2λ_1ρ_uρ_v ≤ 0. So Φ(u,v) ≤ ρ_uρ_v, with equality for u = v ∈ W. Let ψ = -(Q_1+Q_2-κ)Φ. Outside {(u,u): u ∈ W} we have ψ = 0. At (u,u) with u ∈ W the function Φ(u,v)-ρ_uρ_v takes its maximum 0, so there ψ ≥ 2λ_1ρ_u² > 0. Let Ψ = <ψ,1>. As m is 0 where ψ > 0,
+**Lemma 3.** The function r_t does not increase, and ∫_0^∞r_tdt ≤ η.
 
-&emsp;0 ≤ <κΦ,m> = <(Q_1+Q_2)Φ,m> = <Φ,(Q_1+Q_2)m> = -<Φ,1> + Σ_zν_zΦ(z,z).
+*Proof.* Let J(u) = (u-L)^+ and A(z) = ∫_0^∞J(p_t(x,z))dt. The integral is finite, because p_t → 1 < L. As J is convex, QJ(p_t) ≥ J'(p_t)Qp_t = (d/dt)J(p_t) for almost all t, where p_t = p_t(x,.) and J' is the right derivative. Taking the mean with respect to π gives 0 ≥ (d/dt)r_t, the first claim. Integration over t gives QA ≥ -J(p_0). The function J(p_0) is 0 outside x, and π(J(p_0)) ≤ π_x/π_x = 1. So Lemma 1 applies to A. With R = π(A) = ∫r_tdt it gives R ≤ s√R + ν(A). Since (u-c)^+ ≤ u²/(4c) for c > 0, taking u = p_t(x,z)-1 and c = L-1 gives
 
-The killed pair is reversible for π×π, so <Φ,1> = <ψ,E.σ>. With (iii) we get ν(ρ²) ≥ Σν_zΦ(z,z) ≥ <Φ,1> ≥ (4t_1/81)Ψ.
+&emsp;ν(A) ≤ Σ_zν_z∫_0^∞(p_t(x,z)-1)²dt/(4(L-1)) = (2F(x)-M)/(4(L-1)) ≤ (M+2s)/(4(L-1)),
 
-**(v)** Let f = min(Φ,L²)/L. By (3) D_2(f,f) ≤ L^(-2)<ψ-κΦ,min(Φ,L²)> ≤ Ψ. The diagonal values f(u,u) are at most min(ρ_u²,L²)/L ≤ ρ_u, so Σν_uf(u,u) ≤ 1 - U. For u ∈ W we have π_uf(u,u) = μ_u·min(ρ_u/L, L/ρ_u), so by (ii) and (iii) Σπ_uf(u,u) ≥ 2/3 - α. With (2) this gives U - 1/3 - α ≤ s(Ψ/2)^(1/2), and by (iv)
+by the proof of Theorem 4 and Lemma 2. Solving the quadratic inequality for √R gives R ≤ η. ∎
 
-&emsp;ν(ρ²) ≥ (8/81)·(max(U-1/3-α, 0))²/ζ².
+**Lemma 4.** We have ∫_0^∞Var(X_t)dt ≤ θ(L-½).
 
-**(vi)** Suppose that Γ < 1/27, and let δ = 1 - U = ν(ρ) ≥ 0. By (i) ζ² + 1 - 2U ≥ U²(1+α/2) + 1 - 2U = δ² + (1-δ)²α/2. So δ < 0.193 and α < 0.12. Also ζ² < 1/27 - 1 + 2U ≤ 28/27. As 2/3 - δ - α > 0, (v) gives
+*Proof.* Let J(u) = ∫_0^u min(v,L)dv for u ≥ 0. Then (d/dt)π(J(p_t)) = π(X_tQp_t) = -D(X_t,p_t) ≤ -D(X_t,X_t) ≤ -λ_1Var(X_t) by (4) and the spectral gap. Moreover π(J(p_0)) ≤ L·π(p_0) = L, and π(J(p_t)) ≥ J(1) = ½, because J is convex and π(p_t) = 1. ∎
 
-&emsp;ν(ρ²) ≥ (2/21)(2/3-δ-α)² ≥ 8/189 - (8/63)(δ+α).
+**Lemma 5.** Let X and X' be functions on V with means c = π(X) and c' = π(X') in [0,1]. Then
 
-Since (1-δ)²/2 > 0.32 > 8/63, it follows that Γ ≥ 8/189 + δ² - (8/63)δ ≥ 8/189 - (4/63)² > 0.0382 > 1/27, a contradiction. ∎
+&emsp;<X⊗X',m> ≤ cc'M + (s/√2)·√(θ(Var(X)+Var(X')+½Var(X)Var(X'))) + ½θ√(Var(X)Var(X')).
 
-## 4. Low levels are reached often enough
+*Proof.* Let Y = X - c and Y' = X' - c'. Then X⊗X' - cc' = c'(Y⊗1) + c(1⊗Y') + Y⊗Y'. The three terms are orthogonal and lie in three subspaces that Q_1+Q_2 maps to themselves. On the first two the eigenvalues of -(Q_1+Q_2) are at least λ_1, on the third at least 2λ_1. So X⊗X' - cc' = -(Q_1+Q_2)f for a function f with
 
-Let k be the largest level with t_k ≤ 0.7s², and k = 1 if there is none.
+&emsp;D_2(f,f) ≤ θ(c'²Var(X)+c²Var(X')) + ½θVar(X)Var(X').
 
-**(a)** If R ≤ k, then gain_R ≥ s²/78. If t_R ≤ 0.7s², then (5) gives gain_R ≥ ½(1-√0.7)²s² > 0.0133s². Otherwise R = 1 and t_1 > 0.7s², and the corollary gives gain_1 ≥ t_1/54 > 0.0129s².
+We have <X⊗X'-cc',w> = D_2(f,w) ≤ (s/√2)D_2(f,f)^(1/2) by the Cauchy-Schwarz inequality, and the mean <1,w> is M. Finally m = w - ½G, and -½<X⊗X',G> = -½<Y⊗Y',G> ≤ ½θ√(Var(X)Var(X')), because the operator with kernel G(u,v)π_v has the eigenvalues 0 and 1/λ_j ≤ θ. ∎
 
-**(b)** P(R ≤ k) ≥ s/4.5. This is clear for k = n-1. Let k < n-1, d = t_k and β = 1/λ_(k+1). Let H and H' be the times at which the two processes reach level k, and let B be the time that the first of them then needs from level k to 0. If B > |H-H'|, then both processes are at levels ≤ k at the time T_1∧T_2, so R ≤ k. Here B is independent of H and H'.
+**Proposition 6.** Let L > 1, S > η and ω = θ(L-½)/S. Then for all x and y
 
-The density of H-H' is symmetric and log-concave, so H-H' is unimodal. Its variance is 2Σ_(j>k)λ_j^(-2) ≤ 2β(1-d). Gauss's inequality for a symmetric unimodal law with variance a² says P(|H-H'| < r) ≥ min(r/(√3a), 2/3). The time B is a sum of independent exponential times with mean d in total, so E f(B) ≥ E f(dξ) for every concave function f, where ξ is exponential with mean 1. With η = d/√(6β(1-d)) we get
+&emsp;m(x,y) ≤ B(s,θ;L,S) := M + [½S + (s/√2)√(θ(2ω+½ω²)) + ½θω]/(1-η/S)².
 
-&emsp;P(R ≤ k) ≥ E min(ηξ, 2/3) = η(1-e^(-2/(3η))).
+*Proof.* Let m* be the maximum of m, attained at (x,y). Let X_t and r_t belong to x, and X'_t and r'_t to y. By (1), for every t ≥ 0,
 
-The right side increases with η. We have β ≤ 1/λ_1 ≤ d. If t_1 > 0.7s², then d ≥ 0.7s². Otherwise d + β = t_(k+1) > 0.7s². So d ≥ 0.35s² and η ≥ √(d/6) ≥ 0.241s. As s ≤ 1, it follows that P(R ≤ k) ≥ 0.241s(1-e^(-2.7)) > s/4.5.
+&emsp;m(x,y) ≤ t + <p_t(x,.)⊗p_t(y,.),m>.
 
-By (a), (b) and (5) m(x,y) ≤ 3/2 - (s²/78)(s/4.5) = 3/2 - s³/351. ∎
+The function p_t(x,.)⊗p_t(y,.) - X_t⊗X'_t is ≥ 0 and has the mean 1 - c_t, where c_t = (1-r_t)(1-r'_t) ∈ [0,1]. There we use m ≤ m*, and for X_t⊗X'_t we use Lemma 5. Let ω_t = ½(Var(X_t)+Var(X'_t)). Since √(Var(X_t)Var(X'_t)) ≤ ω_t, this gives
 
-## Scope
+&emsp;m* - M ≤ t + (1-c_t)(m*-M) + (s/√2)√(θ(2ω_t+½ω_t²)) + ½θω_t.
 
-The proof is not formalized. `sim/general.py` tests both bounds of Theorem 5, Lemma 1, the formula for a_(1,1) and Proposition 2 on random chains with up to 6 states; the proof does not depend on it. In these tests Γ stays far above 1/27 and m(x,y) stays at or below K, so the constant of Theorem 5 is not close to the truth.
+Take the mean over t ∈ [0,S]. By Lemma 3 the functions 1-r_t and 1-r'_t do not decrease, so by Chebyshev's inequality for two monotone functions the mean of c_t is at least the product of their means, and this is at least (1-η/S)². Note that m* ≥ M. By Lemma 4 the mean of ω_t is at most ω. The function √(2v+½v²) = √(½((v+2)²-4)) is concave and increasing for v ≥ 0, so the mean of the square root is at most its value at ω. Hence
+
+&emsp;(1-η/S)²(m*-M) ≤ ½S + (s/√2)√(θ(2ω+½ω²)) + ½θω. ∎
+
+## 4. The gain at the levels
+
+Let x and y be two states. Denote by μ_k, ρ_k, h_k the objects of Section 2 for x, and by μ'_k, ρ'_k, h'_k those for y. Let a_(k,l) = <ρ_k⊗ρ'_l,m> = Σ_(u,v)μ_k(u)μ'_l(v)m(u,v). By (5) and (1), for k, l ≥ 1,
+
+&emsp;λ_k(a_(k-1,l)-a_(k,l)) + λ_l(a_(k,l-1)-a_(k,l)) = <ρ_k⊗ρ'_l,(Q_1+Q_2)m> = -1 + ν(ρ_kρ'_l) ≥ -1. (7)
+
+Let two independent level processes run down from level n-1 to 0, where level k is left at rate λ_k, to level k-1. Let T_1 and T_2 be the times at which they reach 0, and let R ≥ 1 be the level of the other process at the time T_1∧T_2. Given R, the other process needs a further time of mean t_R. So E|T_1-T_2| = E t_R. As E T_1 = E T_2 = 1, we have E(T_1∧T_2) = 1 - ½E t_R.
+
+We have R = 1 exactly if both processes are at level 1 at some time. We stop the pair at this time, or at T_1∧T_2 if there is no such time. From (1,1) the time to T_1∧T_2 has the mean θ/2. The value of a at the stopping time is a_(1,1), or one of a_(0,R) = h'_R and a_(R,0) = h_R. By (7) m(x,y) = a_(n-1,n-1) is at most the mean stopping time plus the mean of this value. So
+
+&emsp;m(x,y) ≤ 3/2 - E gain_R, (8)
+
+where gain_1 = ½ + θ - a_(1,1), and for k ≥ 2 gain_k = ½ + ½t_k minus a mean of h_k and h'_k. Let
+
+&emsp;ψ(t) = ½(s²-t) for 0 ≤ t ≤ s², ψ(t) = ½(√t-s)² for t ≥ s².
+
+**Lemma 7.** We have gain_k ≥ ψ(t_k) for all k ≥ 1. The function ψ is convex and ≥ 0, and ψ(t) ≥ ½(s²-t) for all t ≥ 0.
+
+*Proof.* As M = ½(1-s²), Lemma 2 gives, for k ≥ 2, gain_k ≥ ½s² + ½t_k - min(t_k,s√t_k) = max(½(s²-t_k), ½(√t_k-s)²). By (7) for k = l = 1 we have a_(1,1) ≤ ½θ + ½(h_1+h'_1), so gain_1 ≥ ½ + ½θ - ½(h_1+h'_1), and the same bound follows. For t ≥ 0 we have t ≤ s√t exactly if t ≤ s². So the maximum of ½(s²-t) and ½(√t-s)² = ½(t-2s√t+s²) is ψ(t). Both functions are convex, so ψ is convex. ∎
+
+**The law of R.** Let
+
+&emsp;ξ = λ_1·(Σ_(j≥2)λ_j^(-2))^(1/2), erfcx(ξ) = e^(ξ²)(2/√π)∫_ξ^∞e^(-v²)dv.
+
+As Σ_(j≥2)λ_j^(-2) ≤ θΣ_(j≥2)1/λ_j = θ(1-θ), we have 0 < ξ² ≤ (1-θ)/θ. Let κ_j = Π_(1≤i<j)(2i+1)/(2i), so κ_1 = 1 and κ_2 = 3/2. Let ℓ(ξ) = ξ²/(1+ξ) for 0 ≤ ξ < 1, and ℓ(ξ) = κ_j - 1 for integers j ≥ 2 and j-1 ≤ ξ² < j. The function ℓ does not decrease. From here on, π in 1/π, 2/√π and under a root is the number 3.14159...
+
+**Lemma 8.** Let P = P(R=1) and τ = E t_R.
+
+- (a) P ≥ erfcx(ξ).
+- (b) τ ≤ θ√(4(1+ξ²)/π) ≤ √(4θ/π).
+- (c) τ ≥ θ(1+ℓ(ξ)).
+
+*Proof.* The difference T_1-T_2 is a sum of independent terms (e_j-e'_j)/λ_j, where e_j and e'_j are exponential with mean 1. The characteristic function of e_j-e'_j is 1/(1+v²) = E e^(-v²e_j). So e_j-e'_j has the law of √(2e_j)N with a standard normal N independent of e_j. Hence, given all e_j, the difference T_1-T_2 can be taken to be centred normal with variance 2Σ_je_jλ_j^(-2). As E|N| = √(2/π),
+
+&emsp;τ = E|T_1-T_2| = (2/√π)·E√(Σ_je_jλ_j^(-2)). (9)
+
+(a) Let H and H' be the times at which the two processes reach level 1. Then R = 1 exactly if the first process that reaches level 1 is still there when the other one comes. So P = E e^(-λ_1|H-H'|). In the same way H-H' is, given Y = Σ_(j≥2)e_jλ_j^(-2), centred normal with variance 2Y. For a normal N we have E e^(-a|N|) = e^(a²/2)(2/√π)∫_(a/√2)^∞e^(-v²)dv. So P = E erfcx(λ_1√Y). Now
+
+&emsp;erfcx(√v) = (1/π)∫_0^∞e^(-vu)u^(-1/2)(1+u)^(-1)du
+
+is a convex function of v ≥ 0, and λ_1²E Y = ξ². Jensen's inequality gives (a).
+
+(b) By (9) and Jensen's inequality τ ≤ (2/√π)(Σ_jλ_j^(-2))^(1/2) = (2/√π)θ√(1+ξ²), and θ²(1+ξ²) ≤ θ.
+
+(c) By (9) τ = W(λ_1^(-2),...,λ_(n-1)^(-2)) with W(v) = (2/√π)E√(Σe_jv_j). The function W is concave, symmetric and increasing in each v_j. On the polytope of all v with 0 ≤ v_j ≤ θ² and Σv_j = θ²(1+ξ²) it takes its minimum at a vertex. There at most one v_j is different from 0 and θ². If ξ < 1, the coordinates of the vertex which are not 0 are θ² and, for ξ > 0, θ²ξ². Then the minimum is E|θN_1+θξN_2| with independent N_1, N_2 with the law of e_1-e'_1. For different a, b > 0
+
+&emsp;1/((1+a²v²)(1+b²v²)) = [a²/(1+a²v²) - b²/(1+b²v²)]/(a²-b²),
+
+so E|aN_1+bN_2| = (a³-b³)/(a²-b²) = (a²+ab+b²)/(a+b). For a = θ, b = θξ this is θ(1+ξ²/(1+ξ)). If ξ² ≥ j-1 with an integer j ≥ 2, then at least j coordinates of the vertex are θ². So τ ≥ (2/√π)θE√(e_1+...+e_j) = θ(2/√π)Γ(j+½)/Γ(j) = θκ_j. ∎
+
+## 5. Level 1
+
+**Proposition 9.** We have gain_1 ≥ (7/100)θ.
+
+*Proof.* Let ρ = ρ_1 and ρ' = ρ'_1. By (5) Q(ρ-1) = -λ_1(ρ-1), and π(ρ-1) = 0. If λ_1 < λ_2, then ρ = 1 + cφ and ρ' = 1 + c'φ, where φ is an eigenfunction for λ_1 with π(φ²) = 1. If λ_1 = λ_2, then μ_1 = δ_xΠ_(j≥2)(1+Q/λ_j) = π, because the product also removes the eigenfunctions for λ_1. So then the same holds with c = c' = 0. By exchanging x and y we may assume |c'| ≤ |c|.
+
+Let ζ = s/√θ, U = 1 - ν(ρ) = -cν(φ) and U' = 1 - ν(ρ') = -c'ν(φ). As ρ ≥ 0, U ≤ 1. By (6) h_1 = M + θU, and Lemma 2 gives U ≤ ζ. The same holds for U'. From (7) for k = l = 1, with ν(ρρ') and s² = θζ²,
+
+&emsp;gain_1 = ½θ[ζ² + 1 - U - U' + ν(ρρ')]. (10)
+
+*Different signs, or c' = 0.* Then one of U and U' is ≤ 0 and the other is at most min(1,ζ), and ν(ρρ') ≥ 0. The bracket is at least ζ² + 1 - min(1,ζ) ≥ ¾.
+
+*Equal signs.* Then c' = δc with 0 < δ ≤ 1, U' = δU, ρ' = 1 - δ + δρ and ν(ρρ') ≥ δν(ρ²). If U ≤ 0, the bracket is at least 1. If U > 0, it is at least ζ² + 1 - (1+δ)U + δν(ρ²). This is linear in δ. For δ = 0 it is at least ζ² + 1 - min(1,ζ) ≥ ¾. For δ = 1 it is
+
+&emsp;Γ = ζ² + 1 - 2U + ν(ρ²).
+
+So it suffices to show that Γ ≥ 0.14 if U > 0.
+
+**The case ζ ≤ 1.** Here Γ ≥ 1. The function f = θ[½c²φ⊗φ + c(φ⊗1) + c(1⊗φ)] satisfies -(Q_1+Q_2)f = ρ⊗ρ - 1, and D_2(f,f) = <f,ρ⊗ρ-1> = θ(½c⁴+2c²). Moreover <ρ⊗ρ,G> = c²θ. As m = w - ½G, <1,w> = M and s ≤ √θ,
+
+&emsp;<ρ⊗ρ,m> ≤ M + (s/√2)√(θ(½c⁴+2c²)) - ½c²θ = M + ½s√θ·√(c⁴+4c²) - ½c²θ ≤ M + ½s√θ(c²+2) - ½c²θ ≤ M + s√θ.
+
+The derivation of (10) also holds for y = x, where ρ' = ρ and a_(1,1) = <ρ⊗ρ,m>. So ½θΓ = ½ + θ - <ρ⊗ρ,m>, and
+
+&emsp;½θΓ ≥ ½ + θ - M - s√θ = ½θ(ζ²+2-2ζ) ≥ ½θ.
+
+**The case ζ > 1.** The numbers U and Γ depend continuously on c. So we may make |c| a little smaller and assume that ρ = 1 + cφ > 0 and U = 1 - ν(ρ) > 0; what follows uses only that φ is an eigenfunction for λ_1. The numbers π_uρ(u) form a probability law, which we call ρπ. Define α ∈ [0,1) by
+
+&emsp;1 - α = Σ_(u,v)π_uρ(u)π_vρ(v)·min(ρ(u),ρ(v))/max(ρ(u),ρ(v)).
+
+*(i) U² ≤ ζ²(1-α/2).* Let f(u,v) = min(ρ(u),ρ(v)). By symmetry and (4)
+
+&emsp;D_2(f,f) ≤ 2Σ_vπ_vD(ρ,ρ∧ρ(v)) = λ_1Σ_(u,v)π_uπ_v(ρ(u)+ρ(v)-2)f(u,v).
+
+As (a+b)min(a,b) = ab + min(a,b)², the right side is λ_1(1+<f,f>-2<f,1>), and <f,f> = 1 - α. So D_2(f,f) ≤ λ_1(2-α). By (3) U = π(ρ) - ν(ρ) ≤ (s/√2)√(λ_1(2-α)) = ζ√(1-α/2).
+
+*(ii)* There is a value b of ρ with Σ_uπ_uρ(u)·min(ρ(u)/b, b/ρ(u)) ≥ 1 - α, because 1 - α is the mean of such sums over b = ρ(v), where v has law ρπ.
+
+*(iii) A function Φ.* Consider the functions f on V×V with
+
+&emsp;8λ_1f - (Q_1+Q_2)f ≥ 0 everywhere, and f(z,z) ≥ ρ(z)² for all z.
+
+They are ≥ 0: at a pair where f is minimal (Q_1+Q_2)f ≥ 0, so f ≥ 0 there. One of them is
+
+&emsp;Z(u,v) = ρ(u)ρ(v) + (ρ(u)+ρ(v))/9 + 1/36.
+
+Indeed (Q_1+Q_2)(ρ(u)ρ(v)) = λ_1(ρ(u)+ρ(v)-2ρ(u)ρ(v)) and (Q_1+Q_2)(ρ(u)+ρ(v)) = λ_1(2-ρ(u)-ρ(v)), so 8λ_1Z - (Q_1+Q_2)Z = λ_1[10ρ(u)ρ(v) + (ρ(u)+ρ(v))(8/9-1+1/9) + 8/36 - 2/9] = 10λ_1ρ(u)ρ(v) ≥ 0. Let Φ be the pointwise infimum of all these functions. The first condition says at each pair that a positive multiple of the value of f there is at least a combination of the other values of f with coefficients ≥ 0. So both conditions pass to the infimum, and Φ is the smallest of these functions. Hence 0 ≤ Φ ≤ Z and
+
+&emsp;ρ(z)² ≤ Φ(z,z) ≤ ρ(z)² + 2ρ(z)/9 + 1/36 ≤ (ρ(z)+1/6)².
+
+Let χ = 8λ_1Φ - (Q_1+Q_2)Φ ≥ 0. If χ > 0 at a pair (u,v), then u = v and Φ(u,u) = ρ(u)². Otherwise we could make the value of Φ at this pair a little smaller: this decreases χ only at this pair, and both conditions still hold, a contradiction. So <χ,m> = 0. Let Ψ = <χ,1>. As <(Q_1+Q_2)Φ,1> = 0, <Φ,1> = θΨ/8. By (1)
+
+&emsp;0 ≤ 8λ_1<Φ,m> = <(Q_1+Q_2)Φ,m> = <Φ,(Q_1+Q_2)m> = -<Φ,1> + Σ_zν_zΦ(z,z).
+
+With the bound for Φ(z,z), which is at most Z(z,z), and ν(ρ) = 1 - U,
+
+&emsp;ν(ρ²) + (2/9)(1-U) + 1/36 ≥ θΨ/8. (11)
+
+*(iv)* Let f = min(Φ,b²)/b. By (4) D_2(f,f) ≤ b^(-2)<χ-8λ_1Φ,min(Φ,b²)> ≤ Ψ. As Φ(z,z) ≥ ρ(z)², Σ_zπ_zf(z,z) ≥ Σ_zπ_z·min(ρ(z)²,b²)/b = Σ_zπ_zρ(z)·min(ρ(z)/b,b/ρ(z)) ≥ 1 - α. As min(a²,b²)/b ≤ a for a ≥ 0, f(z,z) ≤ ρ(z) + 1/6, so Σ_zν_zf(z,z) ≤ 1 - U + 1/6. With (3) U - α - 1/6 ≤ s√(Ψ/2). If the left side is ≥ 0, then (11) and s² = θζ² give
+
+&emsp;ν(ρ²) ≥ (U-α-1/6)²/(4ζ²) - (2/9)(1-U) - 1/36. (12)
+
+*(v) The bound for Γ.* Let d = 1 - U ∈ [0,1), γ = ζ² - 1 > 0 and Δ = ζ² - U² = γ + 2d - d² ≥ γ. Then Γ = Δ + d² + ν(ρ²). If Δ ≥ 0.14, we are done. Let Δ < 0.14. Then U² > 0.86, so d < 0.073. By (i) α ≤ 2Δ/ζ² ≤ 2Δ ≤ 2γ + 4d. Put ε = 5d + 2γ. Then ε = 2Δ + d + 2d² < 0.4 and U - α - 1/6 ≥ 5/6 - ε > 0. As 1/ζ² = 1/(1+γ) ≥ 1 - γ, (12) gives
+
+&emsp;Γ ≥ γ + 2d + ¼(1-γ)(5/6-ε)² - 2d/9 - 1/36.
+
+We insert 5d = ε - 2γ, that is, γ + 16d/9 = (16/45)ε + (13/45)γ, and ¼(5/6-ε)² = 25/144 - (5/12)ε + ¼ε². This gives
+
+&emsp;Γ ≥ 7/48 - (11/180)ε + ¼ε² + γ[83/720 + (5/12)ε - ¼ε²].
+
+The square bracket is positive, since ¼ε² < 0.04 < 83/720. So Γ ≥ 7/48 - (11/180)² > 0.142 > 0.14. ∎
+
+## 6. The bound from the levels
+
+Let g = max(ψ(θ), (7/100)θ). By Lemma 7 and Proposition 9 gain_1 ≥ g, and gain_k ≥ ψ(t_k) for k ≥ 2.
+
+**Lemma 10.** Let q = erfcx(ξ). There is a number β ∈ [θ,1] with τ = qθ + (1-q)β and E gain_R ≥ qg + (1-q)ψ(β). Moreover E gain_R ≥ ψ(τ).
+
+*Proof.* As n ≥ 3, we have ξ > 0, so q < 1, and also P < 1. Let β' be the mean of t_R given R ≥ 2. Then θ ≤ β' ≤ 1 and τ = Pθ + (1-P)β'. As ψ is convex, E gain_R ≥ Pg + (1-P)ψ(β'). By Lemma 8(a) q ≤ P. Let
+
+&emsp;β = [(P-q)θ + (1-P)β']/(1-q).
+
+This is a mean of θ and β', so β ∈ [θ,1], and τ = qθ + (1-q)β. By convexity (1-q)ψ(β) ≤ (P-q)ψ(θ) + (1-P)ψ(β'). As ψ(θ) ≤ g, qg + (1-q)ψ(β) ≤ Pg + (1-P)ψ(β'). Finally gain_R ≥ ψ(t_R) always, and Jensen's inequality gives the last claim. ∎
+
+## 7. The finite statement and the end of the proof
+
+**Proposition 11.** Let M = ½(1-s²), let ψ depend on s as in Section 4, and let g = max(ψ(θ), (7/100)θ). For all real numbers s ∈ [0,1] and θ ∈ (0,1] at least one of the following holds.
+
+- (B) There are numbers L > 1 and S > η with B(s,θ;L,S) ≤ 3/2 - 1/200, where η and B are given by the formulas of Section 3.
+- (J) ½(s² - √(4θ/π)) ≥ 1/200.
+- (L) For all ξ with 0 < ξ² ≤ (1-θ)/θ, with q = erfcx(ξ), and all β ∈ [θ,1] with θ(1+ℓ(ξ)) ≤ qθ + (1-q)β ≤ θ√(4(1+ξ²)/π) we have qg + (1-q)ψ(β) ≥ 1/200.
+
+**Proposition 11 implies Theorem 5.** Take the numbers s and θ of the chain. In the case (B) use Proposition 6. In the case (J) we have E gain_R ≥ ψ(τ) ≥ ½(s²-τ) ≥ 1/200 by Lemmas 10, 7 and 8(b). In the case (L) take the numbers ξ, q of the chain and β of Lemma 10. By Lemma 8 they satisfy the conditions in (L), so E gain_R ≥ 1/200. In the last two cases m(x,y) ≤ 3/2 - 1/200 by (8). As K = 1, this is Theorem 5. ∎
+
+**Proof of Proposition 11.** This step is done by the program `sim/certify.py`. It cuts the closed square [0,1]×[0,1] into finitely many closed boxes s_1 ≤ s ≤ s_2, θ_1 ≤ θ ≤ θ_2, whose ends are binary fractions, and proves for each box that one of the three cases holds for all its points with θ > 0. The boxes together cover the square, including its sides. On a box the program uses these bounds.
+
+- *Case (B).* The numbers L and S are fixed for the box. The number M decreases in s. For fixed M the numbers η and B increase in s, and B increases in θ and in η. So M is taken at s_1, and all other terms at (s_2,θ_2). If this gives η < S and the bound for B, then (B) holds in the whole box.
+- *Case (J).* The left side is smallest at (s_1,θ_2).
+- *Case (L)*, only for θ_1 > 0. The number g is at least max(½(s_1²-θ_2), (7/100)θ_1). The range of ξ is contained in [0,√((1-θ_1)/θ_1)], and it is cut into closed intervals ξ_1 ≤ ξ ≤ ξ_2. In place of q = erfcx(ξ) the program uses a lower bound q_0 > 0 of erfcx(ξ_2); erfcx decreases, so q_0 ≤ q. This is allowed: with β_0 = [(q-q_0)θ+(1-q)β]/(1-q_0) we have β_0 ∈ [θ,1] and q_0θ + (1-q_0)β_0 = qθ + (1-q)β, and q_0g + (1-q_0)ψ(β_0) ≤ qg + (1-q)ψ(β) as in the proof of Lemma 10. The conditions in (L) and θ ≥ θ_1 give β_1 ≤ β_0 ≤ β_2 with
+
+&emsp;β_1 = θ_1 + θ_1ℓ(ξ_1)/(1-q_0), β_2 = min(1, θ_1 + (θ_2√(4(1+ξ_2²)/π) - θ_1)/(1-q_0)).
+
+&emsp;For β_1 this uses that β_0 ≥ θ + θℓ(ξ)/(1-q_0). For β_2 it uses that β_0 = (v-q_0θ)/(1-q_0) with v = qθ+(1-q)β ≤ θ_2√(4(1+ξ_2²)/π). Then ψ(β_0) is at least ½(s_1²-β_2) if β_2 ≤ s_1², at least ½(√β_1-s_2)² if β_1 ≥ s_2², and at least 0 otherwise. The program checks q_0g + (1-q_0)ψ ≥ 1/200 with these lower bounds.
+
+A box or an interval on which no case can be proved is halved. The program ends with every box settled. All numbers are balls with 80 bits that contain the true values, by the library Arb in python-flint, and a comparison counts only if it holds for all points of the balls. So rounding cannot affect the result. ∎
+
+## 8. Scope
+
+The proof is not formalized. It uses a computer for Proposition 11 and for nothing else; the run takes a few seconds. `sim/general.py` tests Theorem 5, the lemmas and Propositions 6 and 9 in floating point on random chains with 3 to 6 states; the proof does not depend on it. In these tests m(x,y) stays at or below K up to rounding.
 
 ## Reference
 

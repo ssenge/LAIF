@@ -22,11 +22,13 @@ So the square root of m is the distance of the images of x and y in a Hilbert sp
 
 with equality if there are only two states and x ≠ y.
 
-**Theorem 5 (all chains).** For every finite irreducible reversible chain m(x,y) ≤ (3/2 - 1/180000)·K for all x and y.
+**Theorem 5 (all chains).** For every finite irreducible reversible chain m(x,y) ≤ (3/2 - 1/200)·K = 1.495·K for all x and y.
 
-The gain in Theorem 5 is tiny; it shows that 3/2 is not the best constant. The proof is in [GENERAL.md](GENERAL.md).
+So 3/2 is not the best constant. The proof is in [GENERAL.md](GENERAL.md). One step of it, a finite statement about two real parameters, is proved by a computer program in ball arithmetic.
 
 **Theorem 6 (stars).** Let the states be a centre 0 and leaves, with jumps only between the centre and a leaf. Then m(x,y) ≤ K for all x and y if 2π_0 + min π_i ≥ 1, where the minimum is over the leaves, or if all leaves jump to the centre at the same rate. The first case contains the walk with unit jump rates on every star with edge weights. The proof is in [STARS.md](STARS.md).
+
+**Theorem 7 (fast mixing).** For a state x let s_x = ∫_0^∞(1 - min_z p_t(x,z))dt be its mean time to stationarity in separation, and let σ be the largest s_x. Then for every finite irreducible reversible chain m(x,y) ≤ ½K + (3/2)σ for all x and y. This is better than Theorem 5 if σ ≤ 0.663·K. The proof, and sharper bounds for given x and y, are in [SEPARATION.md](SEPARATION.md).
 
 | Best constant c in m(x,y) ≤ c·K | previous best bound [1] | here |
 |---|---|---|
@@ -34,7 +36,8 @@ The gain in Theorem 5 is tiny; it shows that 3/2 is not the best constant. The p
 | 3 states | 3/2 | 1 (sharp) |
 | jumps to random states | 3/2 | 1 (sharp) |
 | stars as in Theorem 6 | 3/2 | 1 (sharp) |
-| all chains | 3/2 | 3/2 - 1/180000 |
+| all chains | 3/2 | 3/2 - 1/200 |
+| all chains with σ < (2/3)K, σ as in Theorem 7 | 3/2 | 1/2 + (3/2)·σ/K |
 
 For vertex-transitive chains, and more generally whenever Σ_x π_xE_xH_y is the same for all y, the bound m(x,y) ≤ K is known: then m(x,y) = ½E_xH_y [3, Proposition 14.5 and its proof], and E_xH_y ≤ 2K [3, Lemma 3.15]. This class contains the case of Theorem 3 with uniform π. For every reversible chain m(x,y) is at most the maximal mean hitting time [3, Proposition 14.5]. That m(x,y) is at most an absolute constant times K was proved in [3, Corollary 14.7], where a small constant was asked for.
 
@@ -114,7 +117,7 @@ Let n ≥ 4. The first of two walks to choose a new state does so after a mean t
 
 ## 6. Scope
 
-The proofs are not formalized. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra. `sim/meeting.py` tests Theorems 1 and 4 on random chains, `sim/general.py` tests Theorem 5 and steps of its proof, and `sim/stars.py` tests Theorem 6; the proofs do not depend on them. For general chains with 4 or more states the inequality m(x,y) ≤ K is not proved here. For the classes marked as sharp, equality holds for two states x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. `sim/meeting.py` and `sim/general.py` do not test Theorem 3 separately.
+The proofs are not formalized. Two proofs use a computer. Theorem 2 uses the expansion of a polynomial with integer coefficients by computer algebra (`sim/three_states.py`). Theorem 5 uses `sim/certify.py`, which proves Proposition 11 of [GENERAL.md](GENERAL.md) in ball arithmetic with python-flint. The other programs are tests in floating point on random chains, and the proofs do not depend on them: `sim/meeting.py` tests Theorems 1 and 4, `sim/general.py` tests Theorem 5 and the lemmas of its proof, `sim/stars.py` tests Theorem 6, and `sim/separation.py` tests Theorem 7. For general chains with 4 or more states the inequality m(x,y) ≤ K is not proved here. For the classes marked as sharp, equality holds for two states x ≠ y. For birth-death chains and for general chains with 3 states, m(0,1)/K also tends to 1 if there are 3 states, the conductances are fixed and π_2 tends to 0. Theorem 3 is not tested separately.
 
 ## References
 

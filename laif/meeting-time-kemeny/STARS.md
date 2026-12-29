@@ -4,7 +4,7 @@
 
 The notation is that of [README.md](README.md). The states are a centre 0 and leaves 1, ..., N, and jumps only occur between the centre and a leaf. Let τ_i = 1/Q(i,0) be the mean time that a walk stays at the leaf i.
 
-**Theorem 6.** m(x,y) ≤ K for all states x and y of a star in each of the following cases.
+**Theorem 6.** We have m(x,y) ≤ K for all states x and y of a star in each of the following cases.
 
 (a) 2π_0 + min_(i≥1) π_i ≥ 1, in particular if π_0 ≥ ½. The leaves may have any masses and any rates.
 
