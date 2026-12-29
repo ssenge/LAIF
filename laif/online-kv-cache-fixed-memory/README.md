@@ -6,14 +6,16 @@ Posted 2026-12-26.
 
 | Question | Result | Status |
 |---|---|---|
-| Deterministic competitive ratio R_det(n, M) of online KV-cache scheduling (total latency) for a fixed memory M | Theta_M(sqrt n) for every fixed M >= 6; O_M(sqrt n) for every fixed M >= 2; at most 36 for M = 4, at most 2 for M = 3, exactly 1 for M = 2 | Proof.paper, with finite checks in `sim/` |
+| Deterministic competitive ratio R_det(n, M) of online KV-cache scheduling (total latency) for a fixed memory M | Θ_M(√n) for every fixed M ≥ 6; O_M(√n) for every fixed M ≥ 2; at most 36 for M = 4, at most 2 for M = 3, exactly 1 for M = 2 | Proof.paper, with finite checks in `sim/` |
 
-The model is that of [1], where only the supremum over M of the ratio is determined (between (n - 1)/12 and n). A lower bound of order sqrt(M) for a memory that grows with n is in [2], which shows that no constant ratio is possible there; the results here concern a fixed memory. The case M = 5 is open.
+The model is that of [1]. There the supremum over M of the ratio is determined up to a constant factor (between (n - 1)/12 and n); at a fixed M, [1] gives the upper bound n, with a memory that grows with n; the quantity here is different: R_det(n, M) at a fixed memory M, as a function of n. The order sqrt(n) lower bound of [2] also uses a memory that grows with n (n = M/2 + 1), and shows that no constant ratio is possible in the fully online model. To our knowledge, the fixed-memory dependence is not determined in [1] or [2]; the statements below are not implied by them. The case M = 5 is open.
 Scope. Deterministic algorithms, total latency, fixed M. The constants are not optimized. The scripts in `sim/` check the finite claims (workload inequalities, explicit OPT schedules, the small-n table); the general upper-bound proof rests on the text.
+
+A language-model server keeps a cache for each running request, and the cache grows by one unit per output token. The scheduler decides when each request starts so that the total cache stays within M. TEL below is the total end-to-end latency.
 
 ## 1. Model and results
 
-Fix an integer memory M ≥ 1. A request is a triple (a, s, o): arrival a ∈ Z≥0, prompt length s ≥ 1, output length o ≥ 1, with s + o ≤ M. It is revealed at time a. If it starts in round b ≥ a, it is active in rounds b, …, b+o−1, uses s + (t−b) + 1 units of memory in active round t, and completes at C = b + o. In every round the total memory of the active requests is at most M. A started request cannot be paused, restarted or rejected. The cost is TEL = Σ (C − a). A deterministic scheduler is causal: its decisions in round t depend only on requests with arrival at most t. OPT is the minimum cost with full knowledge of the instance. As in [1],
+Fix an integer memory M ≥ 2 (for M = 1 no request fits, since s + o ≥ 2). A request is a triple (a, s, o): arrival a ∈ Z≥0, prompt length s ≥ 1, output length o ≥ 1, with s + o ≤ M. It is revealed at time a. If it starts in round b ≥ a, it is active in rounds b, …, b+o−1, uses s + (t−b) + 1 units of memory in active round t, and completes at C = b + o. In every round the total memory of the active requests is at most M. A started request cannot be paused, restarted or rejected. The cost is TEL = Σ (C − a). A deterministic scheduler is causal: its decisions in round t depend only on requests with arrival at most t. OPT is the minimum cost with full knowledge of the instance. As in [1],
 
 R_det(n,M) = inf over schedulers A of sup over instances I with |I| = n of TEL(I;A)/OPT(I).
 
@@ -21,7 +23,7 @@ R_det(n,M) = inf over schedulers A of sup over instances I with |I| = n of TEL(I
 
 **Theorem 2.** R_det(n,M) ≤ 36 for M = 4, R_det(n,3) ≤ 2 and R_det(n,2) = 1, for all n.
 
-The case M = 5 is open: Theorem 1 gives O(√n), and we have no lower bound that grows with n.
+The case M = 5 is open: Theorem 1 gives O(√n); whether the ratio is bounded is open.
 
 **Conventions.** A *type* is a pair (s,o). We write (s,o)[s+1..s+o] to show its memory per round. The *load* of a round is its total memory use. N(r) is the number of requests with arrival at most r and C > r, so TEL = Σ_r N(r). A set of requests *fits in a window of L rounds* if it has a feasible schedule that uses only these L rounds. Deleting requests from a feasible schedule keeps it feasible.
 
@@ -156,7 +158,7 @@ The cycle c may avoid the empty state. Then start at any state σ of c, omit the
 
 (b) The policy is inside a chunk whenever a request is uncompleted. For a cycle chunk and any w ∈ W_q, h|c| = w·(h a_c) is at most the sum of o over the started requests, because w_j ≤ o_j. So a chunk has length at most M + Σo ≤ (M+1)Σo over its requests. Summed over all chunks Σo ≤ min{OPT, (M−1)n}.
 
-(c) Let t be a decision time at which f(q(t)) is maximal, V = f(q(t)) and V = w·q(t) with w ∈ W. If V < 2/η or V < Z we are done. Otherwise consider the busy period of the policy that contains t.
+(c) Let t be a decision time at which f(q(t)) is maximal, V = f(q(t)) and V = w·q(t) with w ∈ W. If V < 2/η or V < Z we are done. Otherwise consider the busy period of the policy that contains t (a maximal sequence of back-to-back chunks).
 
 *Arrivals.* Let s ≤ t. The requests that arrive after s and at most t and that OPT completes by time t fit in the t − s rounds between. So by Lemma 6(i) all arrivals in (s,t] have w-weight at most t − s + (M−1)N_OPT(t). The same bound holds for arrivals in [s,t].
 
@@ -219,7 +221,7 @@ where δ_s = 1/2 if s starts a block and δ_s = 1 if s is idle. So w₂·q(t) �
 
 ## 5. The case M = 5
 
-For M = 5 the ratio is O(√n) by Theorem 1. The construction of Section 2 needs two streams with opposite preferences. A computer search considered fluid streams: a stream is a multiset S of one or two requests, released periodically with period equal to its fluid makespan f(S), and a type rides if adding a small amount of it does not increase the fluid makespan. Over all such streams it found no such pair for M = 5, while it finds pairs for M = 6, 7, 8, 9. This is not a proof. Whether R_det(n,5) is bounded is open.
+For M = 5 the ratio is O(√n) by Theorem 1. Whether R_det(n, 5) is bounded is open. The construction of Section 2 uses two streams with opposite preferences and is given for M ≥ 6.
 
 ## 6. Small n
 
@@ -238,11 +240,14 @@ The table gives lower bounds R_det(n,M) ≥ value, found by exhaustive search. T
 
 In every case a second, smaller H gave the same value.
 
+## Files
+
+- `sim/verify.py`: the workload inequalities of Section 2 for windows up to 40 rounds (20 rounds for M ≥ 9, with M = 9, 10, 11, 13, 16), the riding patterns, and the M = 4 policy against the exact optimum on random instances.
+- `sim/consist.py`: the explicit OPT schedules of Section 2.3 (cost and feasibility) for the gadgets.
+- `sim/game.py`: the table of Section 6; run `python game.py M n H`.
+- `sim/fluid.py` and `sim/gadget.py`: computation of stream pairs as used in Section 2; run `python gadget.py M seconds fluid.py`.
+
 ## References
 
-[1] A Tight Linear Deterministic Competitive Ratio for Fully Online KV-Cache Scheduling, hexagon:2612.04612v1, 2026.
-
-## References
-
-[1] Tight linear ratio for online KV-cache scheduling, preprint, Dec 2026 (Hexagon 2612.04612, arXiv:2608.16944).
-[2] Online scheduling for LLM inference with KV cache constraints, arXiv:2502.07115 (no constant competitive ratio in the fully online adversarial setting).
+[1] I. D'Ambrosio, A Tight Linear Deterministic Competitive Ratio for Fully Online KV-Cache Scheduling, 2026 (Hexagon 2612.04612, arXiv:2608.16944).
+[2] P. Jaillet, J. Jiang, K. Mellou, M. Molinaro, C. Podimata, Z. Zhou, Online Scheduling for LLM Inference with KV Cache Constraints, arXiv:2502.07115 (no constant competitive ratio in the fully online adversarial setting; the lower-bound instance of order sqrt(n) uses a memory that grows with n).

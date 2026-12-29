@@ -1,3 +1,4 @@
+# usage: python gadget.py M seconds fluid.py (fluid.py defines build)
 # two-stream freeloading gadgets: S1 lets P ride free but not Q, S2 lets Q ride free but not P
 import sys,time,itertools,numpy as np,re
 from scipy.optimize import linprog

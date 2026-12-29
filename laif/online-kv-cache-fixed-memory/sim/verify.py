@@ -1,4 +1,4 @@
-# checks every finite claim of PROOFS.md
+# checks the workload inequalities, riding patterns and the M = 4 policy of the README
 import sys,random,time
 from fractions import Fraction as F
 from functools import lru_cache

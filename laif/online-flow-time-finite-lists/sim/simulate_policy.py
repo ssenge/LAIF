@@ -1,4 +1,4 @@
-"""Exact (integer event) simulation of rule B; checks every lemma of NOTES.md at every slot midpoint."""
+"""Exact (integer event) simulation of rule B; checks every lemma of the README at every slot midpoint."""
 import random,sys,time
 def srpt(jobs):
     # returns list of active sets per unit slot

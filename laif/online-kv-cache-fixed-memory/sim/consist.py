@@ -1,4 +1,4 @@
-# end-to-end check of Section 2.3: explicit OPT schedule cost and feasibility, and Lemma 4 + constants of the text
+# check of Section 2.3: explicit OPT schedule cost and feasibility for the gadgets
 import math
 G={6:([((3,1),1),((1,2),1)],[(0,(1,2)),(1,(2,4))],5,(0,5),[(0,(2,2))],2,(1,2)),
    7:([((1,2),1),((4,1),1)],[(0,(2,5))],5,(0,5),[(0,(1,2)),(1,(1,2)),(1,(1,2))],3,(0,3)),

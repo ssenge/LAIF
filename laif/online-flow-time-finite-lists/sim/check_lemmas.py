@@ -1,4 +1,4 @@
-"""Checks the cut lemma, volume inequality, group claim and final counts of NOTES.md at odd (non-event) times,
+"""Checks the cut lemma, volume inequality, group claim and final counts of the README at odd (non-event) times,
 and the 2-competitiveness of operation-SRPT on nondecreasing gaps. All data even integers => no event at odd t."""
 import random,sys,time
 from simulate_policy import ruleB,srpt
