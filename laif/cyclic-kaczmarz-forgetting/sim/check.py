@@ -2,12 +2,8 @@
 import numpy as np
 from math import pi, sqrt, log, exp, tan, floor, ceil, cos
 rng = np.random.default_rng(0)
-C1 = 13.6; q = 1/9
-kap = sqrt(q)*(1+q)+q*q; gam = (1-q)**2*(1+q)
-Z = 256*C1*(gam/(1-kap))**4*q**-1.5
-CD = 4*sqrt(2*Z)
-print(f"Z={Z:.0f}  C_Delta={CD:.0f}  C_F={CD/2:.0f}")
-assert Z <= 390000 and CD <= 3510 and CD/2 <= 1755
+Z = 23328; CD = 864
+assert 432**2 == 8*Z and CD == 2*432 and 2592*4 == 10368 and 9*10368 == 4*Z and 2*648 == 36*Z/648
 # numerical constants of the lower bound
 assert (15/31)*(95/96)/96 > 1/201 and exp(-2*pi*tan(pi/20)) > .3695
 assert .3695*.245**2/201 > 1/9100 and 352*9100 <= 3.3e6 and 4/9100 > 1/2300
@@ -77,8 +73,7 @@ for T in (2, 3, 7, 50):   # plane example
 def tasks(T, r, d, eps):
     base = np.linalg.qr(rng.normal(size=(d, r)))[0]
     return [np.linalg.qr(base*(1 if eps else 0)+(eps or 1)*rng.normal(size=(d, r)))[0].T for _ in range(T)]
-sv = lambda Y: np.linalg.svd(Y, compute_uv=False)
-wt = 0; nn = 0
+key = 0; nn = 0
 fam = [tasks(T, r, d, e) for T, r, d in [(5,1,4),(30,1,12),(60,1,30),(20,3,12)] for e in (0, .3, .03, .003)]
 t = np.linspace(0, 2*pi, 80, endpoint=False)
 fam += [[np.array([[np.cos(s), np.sin(s)]]) for s in t], [np.array([[np.cos(s/2), np.sin(s/2)]]) for s in t], build(2, 1, 704, 800)]
@@ -87,13 +82,22 @@ for X in fam:
     H = A@A.T; mask = np.kron(np.tril(np.ones((T, T))), np.ones((ra, ra))); L = H*mask
     Li = np.linalg.inv(L); M = cyc(X); E = Li@A; Ep = Li.T@A; I = np.eye(d); D = I-M
     assert np.allclose(M, I-A.T@E) and np.allclose(E.T@E, I-M.T@M) and np.allclose(Ep.T@Ep, I-M@M.T) and np.allclose(D, Ep.T@L@E)
-    s = sv(L); w = (s*np.arange(1, tau+1)).max()/tau; wt = max(wt, w); assert w <= C1
-    K = (L-L.T)/2; mu = sv(K)
-    for z in (1, .3, .1): assert .5*np.log1p((z*mu)**2).sum() <= 2*z*tau
     J = lambda l: D@np.linalg.inv(D+l*I)
+    for z in (3, 1, .3, .1, .01):   # Lemma 6
+        S = np.linalg.inv(np.eye(tau)+z*L)
+        assert np.isclose((2+z)*(S**2).sum()+z*((A.T@S)**2).sum(), 2*tau/(1+z)) and ((np.eye(tau)-S)**2).sum() <= z*tau/2+1e-9
+        N = np.eye(tau)-S; ev, U = np.linalg.eigh(N.T@N); C = U[:, ev > .25]; Y = E@J(.1)   # Lemma 7
+        assert C.shape[1] <= 2*z*tau+1e-9
+        B = Y.T@(np.eye(tau)+z*L).T@C; Pi = I-B@np.linalg.pinv(B, rcond=1e-10)
+        assert z*z*((L@Y@Pi)**2).sum() <= (Y**2).sum()+1e-9
     for l in (1, .1, .01):
-        a, b, c = J(l), J(q*l), J(q*q*l)
-        assert np.allclose(a, q*(1+q)*b-q**3*c+gam*a@b@c) and np.linalg.norm(a, 2) <= 1+1e-9 and np.linalg.norm(I-a, 2) <= 1+1e-9
+        a = l/36; Jl, Ja = J(l), J(a); Gl = I-Jl
+        assert np.allclose(Jl@(I-Ja), Gl@Ja/36) and max(np.linalg.norm(Jl, 2), np.linalg.norm(Gl, 2)) <= 1+1e-9 and (Jl**2).sum() <= tau+1e-9
+        for v in (0, 1, 5, 40):   # factorization of W and Lemma 8
+            Mv = np.linalg.matrix_power(M, v); X1, Y1 = Ep@(Mv@Ja).T, E@Mv@Ja; W = Mv@Mv@Jl@Ja@Ja
+            assert np.allclose(W, Gl@X1.T@L@Y1/l, atol=1e-7)
+            for z in (1, .1, .01, .001):
+                b = 2*z*tau+np.linalg.norm(X1)*np.linalg.norm(Y1)/(l*z); key = max(key, (W**2).sum()/b); assert (W**2).sum() <= b+1e-9
     for u in (0, 1, 3, 10, 40, 200):
         Mu = np.linalg.matrix_power(M, u)
         v = max(l*np.linalg.norm(Mu@J(l))**2 for l in np.logspace(-6, 0, 25))*(u+1)/tau
@@ -101,7 +105,7 @@ for X in fam:
         De = np.linalg.norm(E@Mu, 2)**2; assert De <= CD*sqrt(tau)/(u+1)
         assert np.linalg.norm(E@Mu@(I-J(.05)), 2)**2 <= .025+1e-9
         if u: assert worst(X, u) <= (T-1)/2*De+1e-9
-print(f"max k sigma_k(L)/tau = {wt:.3f} (bound {C1});  max N_u^2 (u+1)/tau = {nn:.3f} (bound {Z:.0f})")
+print(f"Lemma 8: largest ratio to the bound {key:.3f};  max l |M^u J_l|^2 (u+1)/tau = {nn:.3f} (bound {Z})")
 # Corollary 6: coordinate descent against the Kaczmarz residual in reversed order
 import numpy as _np
 _r = _np.random.default_rng(0)

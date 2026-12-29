@@ -16,7 +16,7 @@ The bounds hold for all T ≥ 2, d ≥ 2 and m ≥ 1 and, in result 3, for all n
 
    Θ(min(1, T·min(√T, d-1)/m)).
 
-   In particular F ≤ 1755·T^{3/2}/m in every dimension, and this order is attained once d is of order √T and m is at least of order T^{3/2}. The squared residual of the Kaczmarz method, which is T·F, has worst case Θ(min(T, T^{5/2}/m)).
+   In particular F ≤ 432·T^{3/2}/m in every dimension, and this order is attained once d is of order √T and m is at least of order T^{3/2}. The squared residual of the Kaczmarz method, which is T·F, has worst case Θ(min(T, T^{5/2}/m)).
 2. **Several data points per task.** If every task has r linearly independent data points, its data matrix has spectral norm at most 1, and q = d - r ≥ 1, the worst case is
 
    Θ(min(1, T·min(√(rT), T, q)/m)).
@@ -25,15 +25,15 @@ The bounds hold for all T ≥ 2, d ≥ 2 and m ≥ 1 and, in result 3, for all n
 
 3. **Cyclic coordinate descent.** Let f be a convex quadratic function of n variables with a minimizer y*, and let l_j > 0 be its second derivative in coordinate j. One cycle minimizes f exactly over each coordinate in turn. After k cycles
 
-   f(y^k) - f(y*) ≤ (1755/2) · n^{5/2} · Σ_j l_j (y^0_j - y*_j)² / k,
+   f(y^k) - f(y*) ≤ 216 · n^{5/2} · Σ_j l_j (y^0_j - y*_j)² / k,
 
    and the worst case over all such f and all starts has order min(n, n^{5/2}/k) times this sum.
 
-The upper bound F ≤ 1755·(T-1)·√(r_1+...+r_T)/(m+1) also holds for tasks with different ranks r_j.
+The upper bound F ≤ 432·(T-1)·√(r_1+...+r_T)/(m+1) also holds for tasks with different ranks r_j.
 
 ## Idea
 
-*Upper bound.* Let D = I - M, where M is the map of one cycle. The identity D = E'ᵀ L E connects three quantities: E and E' measure the energy lost in one cycle, forwards and backwards in the order, and L is the lower triangle of the matrix of inner products of the rows. The strictly triangular part S of L is nilpotent, so det(I + zS) = 1 for every z. This gives a bound on the singular values of L: the i-th one is at most of order T/i, the finite form of a classical fact on triangular truncation. Call the squared length of the error its energy, and split the error into independent directions (modes). After about m cycles at most of order T/Λ modes can still move faster than Λ/m per cycle. Each of these fast modes loses energy of order 1/m per cycle, and the slow part loses at most of order Λ/m. The choice Λ = √T balances the two and gives a loss of order √T/m per cycle, hence F of order T^{3/2}/m.
+*Upper bound.* Let D = I - M, where M is the map of one cycle. The identity D = E'ᵀ L E connects three quantities: E and E' measure the energy lost in one cycle, forwards and backwards in the order, and L is the lower triangle of the matrix of inner products of the rows. The matrix (I + zL)^{-1} is triangular with known diagonal, so its trace is known for every z > 0. This gives a subspace of small codimension on which L is small. Call the squared length of the error its energy, and split the error into independent directions (modes). After about m cycles at most of order T/Λ modes can still move faster than Λ/m per cycle. Each of these fast modes loses energy of order 1/m per cycle, and the slow part loses at most of order Λ/m. The choice Λ = √T balances the two and gives a loss of order √T/m per cycle, hence F of order T^{3/2}/m.
 
 *Coordinate descent.* If H = A Aᵀ is the matrix of the quadratic function, then w = Aᵀ(y - y*) follows the Kaczmarz steps with the rows of A. For l_j = 1 and |y^0 - y*| = 1, twice the largest value of f(y^k) - f(y*) is |M^k Aᵀ|², and the transposed matrix describes the Kaczmarz residual for the reversed order. So result 3 is equivalent to the part of result 1 that does not depend on the dimension.
 
@@ -53,7 +53,7 @@ The upper bound F ≤ 1755·(T-1)·√(r_1+...+r_T)/(m+1) also holds for tasks w
 
 ## Scope
 
-- The results give the order of the worst case. The constants in the upper and the lower bound are far apart, by a factor of about 10^10.
+- The results give the order of the worst case. The constants in the upper and the lower bound are far apart, by a factor of about 10^9.
 - The rows of the lower bound depend on m. For a fixed system the error decays exponentially in the number of cycles.
 - Result 2 uses the bound of [1] for r ≥ T. The lower bound is for tasks of the same rank.
 - Result 3 is for exact steps on quadratic functions. Other convex functions and shorter steps are not covered.
