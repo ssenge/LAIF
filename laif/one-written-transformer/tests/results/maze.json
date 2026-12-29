@@ -1,0 +1,15 @@
+{
+ "task": "maze",
+ "correct": 1000,
+ "items": 1000,
+ "parts": {
+  "": [
+   1000,
+   1000
+  ]
+ },
+ "loops_median": 80322,
+ "loops_max": 96312,
+ "seconds": 59,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}

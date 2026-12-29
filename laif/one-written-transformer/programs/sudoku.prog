@@ -1,0 +1,208 @@
+# Exact cover. Each candidate has four constraints, indexed by
+# the start of their nine-entry incidence lists.
+out=array(89)
+members=array(2916)
+count=array(2916)
+cell=array(730)
+row=array(730)
+col=array(730)
+box=array(730)
+digit=array(730)
+pos=array(730)
+dead=array(730)
+trail=array(730)
+chosen=array(82)
+branch=array(730)
+cut=array(730)
+level=array(730)
+single=array(325)
+while base<2916:
+    count[base]=9
+    base=base+9
+r=0
+while r<9:
+    x=0
+    cb=0
+    bb=band
+    while x<9:
+        d=1
+        cr=729+rb
+        cc=1458+cb
+        bx=2187+bb
+        while d<=9:
+            a=a+1
+            cell[a]=cl
+            row[a]=cr
+            col[a]=cc
+            box[a]=bx
+            members[a-1]=a
+            members[cr+x]=a
+            members[cc+r]=a
+            members[bx+sub]=a
+            digit[a]=d+48
+            pos[a]=p
+            cr=cr+9
+            cc=cc+9
+            bx=bx+9
+            d=d+1
+        cl=cl+9
+        cb=cb+81
+        sub=sub+1
+        x=x+1
+        if x==3 or x==6 or x==9:
+            sub=sub-3
+            bb=bb+81
+        p=p+1
+    r=r+1
+    rb=rb+81
+    sub=sub+3
+    if sub==9:
+        band=band+243
+        sub=0
+    if r<9:
+        out[p]=10
+        p=p+1
+p=0
+base=0
+while p<89:
+    if out[p]==0:
+        d=text[p+19]-48
+        if d:
+            a=base+d
+            assign()
+        base=base+9
+    p=p+1
+while 1:
+    if conflict:
+        if depth==0:
+            halt()
+        depth=depth-1
+        sp=0
+        conflict=0
+        while used>level[depth]:
+            used=used-1
+            a=chosen[used]
+            sign=-10
+            cover()
+        while t>cut[depth]:
+            t=t-1
+            b=trail[t]
+            dead[b]=0
+            k=cell[b]
+            count[k]=count[k]+1
+            k=row[b]
+            count[k]=count[k]+1
+            k=col[b]
+            count[k]=count[k]+1
+            k=box[b]
+            count[k]=count[k]+1
+        # Complement of the failed branch excludes just that row.
+        b=branch[depth]
+        remove()
+        continue
+    if used==81:
+        while used:
+            used=used-1
+            a=chosen[used]
+            out[pos[a]]=digit[a]
+        halt()
+    if sp:
+        sp=sp-1
+        best=single[sp]
+        if count[best]!=1:
+            continue
+        find()
+    else:
+        low=10
+        k=0
+        while k<2916:
+            if count[k]<low:
+                low=count[k]
+                best=k
+                if low==2:
+                    break
+            k=k+9
+        find()
+        branch[depth]=a
+        cut[depth]=t
+        level[depth]=used
+        depth=depth+1
+    assign()
+
+def find():
+    while dead[members[best]]:
+        best=best+1
+    a=members[best]
+
+def cover():
+    u=cell[a]
+    v=row[a]
+    w=col[a]
+    z=box[a]
+    count[u]=count[u]+sign
+    count[v]=count[v]+sign
+    count[w]=count[w]+sign
+    count[z]=count[z]+sign
+
+def assign():
+    chosen[used]=a
+    used=used+1
+    sign=10
+    cover()
+    j=u
+    prune()
+    j=v
+    prune()
+    j=w
+    prune()
+    j=z
+    prune()
+
+def prune():
+    end=j+9
+    while j<end:
+        b=members[j]
+        if dead[b]==0:
+            remove()
+        j=j+1
+
+def remove():
+    dead[b]=1
+    trail[t]=b
+    t=t+1
+    k=cell[b]
+    h=count[k]-1
+    count[k]=h
+    if h<2:
+        if h==0:
+            conflict=1
+        else:
+            single[sp]=k
+            sp=sp+1
+    k=row[b]
+    h=count[k]-1
+    count[k]=h
+    if h<2:
+        if h==0:
+            conflict=1
+        else:
+            single[sp]=k
+            sp=sp+1
+    k=col[b]
+    h=count[k]-1
+    count[k]=h
+    if h<2:
+        if h==0:
+            conflict=1
+        else:
+            single[sp]=k
+            sp=sp+1
+    k=box[b]
+    h=count[k]-1
+    count[k]=h
+    if h<2:
+        if h==0:
+            conflict=1
+        else:
+            single[sp]=k
+            sp=sp+1

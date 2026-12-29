@@ -1,0 +1,1133 @@
+# All numbers in first and second vectors start at A and Y.
+# Graph rows are packed, R[i] is i*n. O holds either vector or matrix.
+A = array(4096)
+Y = alias(A,68)
+E = array(2500)
+O = array(4096)
+out = array(12544)
+R = array(68)
+P = array(120)
+parent = array(68)
+K = array(120)
+spell = array(68)
+jump(scan)
+
+def scan():
+    while text[pos] != 58:
+        task = task + text[pos]
+        pos = pos + 1
+    pos = pos + 2
+    # Scalar source precedes the matrix.
+    if text[pos+3] >= 48 and text[pos+3] < 58:
+        pos = pos + 3
+        while text[pos] != 44:
+            times = source
+            ten()
+            source = times + text[pos] - 48
+            pos = pos + 1
+    scale = 3
+    if task == "dag_shortest_paths":
+        dag = 1
+        scale = 9
+    while True:
+        while text[pos] != 91:
+            pos = pos + 1
+        pos = pos + 1
+        if text[pos] == 91:
+            pos = pos + 1
+        while True:
+            if z < 68:
+                spell[z] = pos
+            number()
+            A[z] = num
+            z = z + 1
+            if text[pos] == 93:
+                break
+            pos = pos + 1
+        if not n:
+            n = z
+        pos = pos + 1
+        if text[pos] != 44 or text[pos+2] == 105:
+            break
+        pos = pos + 2
+        if text[pos] != 91:
+            z = 68
+            if task == 'binary_search':
+                pos = pos + 8
+                number()
+                break
+    while init < n:
+        R[init] = area
+        area = area + n
+        P[init] = init
+        parent[init] = init
+        init = init + 1
+    jump(dispatch)
+
+def ten():
+    twice = times + times
+    eight = twice + twice
+    times = eight + eight + twice
+
+def number():
+    neg = 0
+    if text[pos] == 45:
+        neg = 1
+        pos = pos + 1
+    times = text[pos] - 48
+    pos = pos + 1
+    places = 0
+    dot = 0
+    while True:
+        ch = text[pos]
+        if ch == 46:
+            dot = 1
+        elif ch >= 48 and ch < 58:
+            ten()
+            times = times + ch - 48
+            places = places + dot
+        else:
+            break
+        pos = pos + 1
+    if ch == 101:
+        # e-XX
+        if text[pos+2] == 49:
+            places = places+10
+        places = places + text[pos+3] - 48
+        pos = pos + 4
+    if times:
+        # DAG weights have up to three significant digits, down to
+        # 1.11e-16 for a nonzero binary64 U[0,1) draw. Split at 1e-9.
+        if dag and places > 9:
+            while places < 18:
+                ten()
+                places = places + 1
+            num = 0
+            while times >= 1000000000:
+                times = times - 1000000000
+                num = num + 1
+            E[z] = times
+            times = num
+            places = 9
+        while places > scale:
+            save = times
+            aidx = 0
+            while aidx < z:
+                times = A[aidx]
+                ten()
+                A[aidx] = times
+                aidx = aidx + 1
+            times = save
+            scale = scale + 1
+        while places < scale:
+            ten()
+            places = places + 1
+    num = times
+    if neg:
+        num = -times
+
+def dispatch():
+    if task == 'minimum':
+        while i < n:
+            if A[i] < A[result]:
+                result = i
+            i = i + 1
+        jump(scalar)
+    if task == 'binary_search':
+        while lo < n-1 and A[lo] < num:
+            lo = lo + 1
+        hi = lo
+        jump(pair)
+    if task == 'naive_string_matcher' or task == 'kmp_matcher' or task == 'lcs_length':
+        jump(strings)
+    if task == 'quickselect':
+        jump(select)
+    if task == 'insertion_sort' or task == 'quicksort' or task == 'bubble_sort' or task == 'heapsort':
+        copy = 1
+        size = n
+        while i < n:
+            tmp = A[i]
+            K[i] = tmp
+            i = i+1
+        rank()
+        jump(vector)
+    jump(more)
+
+def select():
+    hi = n - 1
+    while True:
+        result = P[hi]
+        i = lo
+        j = lo
+        while j < hi:
+            if A[P[j]] <= A[result]:
+                swap()
+                i = i + 1
+            j = j + 1
+        swap()
+        if i+i > n:
+            hi = i - 1
+        elif i+i+1 < n:
+            lo = i + 1
+        else:
+            jump(scalar)
+
+def swap():
+    tmp = P[i]
+    tmp2 = P[j]
+    P[i] = tmp2
+    P[j] = tmp
+
+C = array(361)
+def strings():
+    while not A[m]:
+        m = m + 1
+    if task != 'lcs_length':
+        while result+n <= m+m:
+            j = m
+            while j < n and Y[result+j-m] == Y[j]:
+                j = j + 1
+            if j == n:
+                jump(scalar)
+            result = result + 1
+        result = m
+        jump(scalar)
+    while t < area:
+        O[t] = -1
+        t = t + 1
+    # Row-major fixed point. C[-n:0] is not accessed.
+    while i < m:
+        j = m
+        t = R[i] + m
+        while j < n:
+            up = 0
+            diag = 0
+            if i:
+                up = C[t-n]
+                diag = C[t-n-1]
+            if Y[i] == Y[j]:
+                O[t] = 0
+                C[t] = diag + 1
+            elif up < C[t-1]:
+                O[t] = 2
+                tmp = C[t-1]
+                C[t] = tmp
+            else:
+                O[t] = 1
+                C[t] = up
+            t = t + 1
+            j = j + 1
+        i = i + 1
+    jump(matrix)
+
+def scalar():
+    integer()
+    halt()
+
+def pair():
+    out[0] = 40
+    dest = 1
+    result = lo
+    integer()
+    comma()
+    result = hi
+    integer()
+    out[dest] = 41
+    halt()
+
+def matrix():
+    mat = 1
+    out[0] = 91
+    dest = 1
+    jump(vector)
+
+def vector():
+    while True:
+        out[dest] = 91
+        cnt = n
+        while True:
+            dest = dest + 1
+            if copy:
+                ptr = spell[P[oi]]
+                while text[ptr] != 93 and text[ptr] != 32:
+                    ch = text[ptr]
+                    out[dest] = ch
+                    dest = dest + 1
+                    ptr = ptr + 1
+            else:
+                result = O[oi]
+                integer()
+            oi = oi + 1
+            cnt = cnt - 1
+            if not cnt:
+                break
+            out[dest] = 32
+        out[dest] = 93
+        dest = dest + 1
+        if not mat:
+            if task == 'topological_sort':
+                comma()
+                result = head
+                jump(scalar)
+            halt()
+        if oi == area:
+            out[dest] = 93
+            halt()
+        comma()
+
+def comma():
+    out[dest] = 44
+    out[dest+1] = 32
+    dest = dest + 2
+
+def integer():
+    if result < 0:
+        out[dest] = 45
+        dest = dest + 1
+        result = -result
+    if result >= 10:
+        digit = 48
+        while result >= 10:
+            result = result - 10
+            digit = digit + 1
+        out[dest] = digit
+        dest = dest + 1
+    out[dest] = result + 48
+    dest = dest + 1
+
+L = array(120)
+H = array(120)
+U = array(120)
+V = array(120)
+def more():
+    if task == 'mst_kruskal':
+        while i < n:
+            j = i + 1
+            while j < n:
+                w = A[R[i]+j]
+                if w:
+                    K[size] = w
+                    U[size] = i
+                    V[size] = j
+                    size = size + 1
+                j = j + 1
+            i = i + 1
+        rank()
+        t = 0
+        while t < size:
+            u = U[P[t]]
+            v = V[P[t]]
+            if parent[u] != parent[v]:
+                O[R[u]+v] = 1
+                O[R[v]+u] = 1
+                x = parent[u]
+                y = parent[v]
+                i = 0
+                while i < n:
+                    if parent[i] == x:
+                        parent[i] = y
+                    i = i + 1
+            t = t + 1
+        jump(matrix)
+    if task == 'task_scheduling' or task == 'activity_selector':
+        size = n
+        while i < n:
+            w = Y[i]
+            if task == 'task_scheduling':
+                w = -w
+            K[i] = w
+            i = i + 1
+        rank()
+        last = -1
+        if task == "task_scheduling":
+            last = 1
+        t = 0
+        while t < n:
+            i = P[t]
+            if A[i] >= last:
+                O[i] = 1
+                if task == 'task_scheduling':
+                    last = last + 1000
+                else:
+                    last = Y[i]
+            t = t + 1
+        jump(vector)
+    jump(graph)
+
+# Median-of-three indirect partition, then stable insertion within runs.
+def rank():
+    i = 0
+    while i < size:
+        P[i] = i
+        i = i + 1
+    sp = 1
+    L[0] = 0
+    H[0] = size - 1
+    while sp:
+        sp = sp - 1
+        lo = L[sp]
+        hi = H[sp]
+        if hi-lo > 15:
+            mid = lo
+            while mid+mid+1 < lo+hi:
+                mid = mid + 1
+            i = lo
+            j = mid
+            compare()
+            i = mid
+            j = hi
+            compare()
+            i = lo
+            j = mid
+            compare()
+            pivot = K[P[mid]]
+            i = mid
+            j = hi-1
+            swap()
+            i = lo
+            while True:
+                i = i + 1
+                j = j - 1
+                while K[P[i]] < pivot:
+                    i = i + 1
+                while K[P[j]] > pivot:
+                    j = j - 1
+                if i >= j:
+                    break
+                swap()
+            j = hi-1
+            swap()
+            L[sp] = lo
+            H[sp] = i-1
+            L[sp+1] = i+1
+            H[sp+1] = hi
+            sp = sp+2
+        else:
+            i = lo + 1
+            while i <= hi:
+                j = i
+                idx = P[i]
+                while j > lo and K[P[j-1]] > K[idx]:
+                    tmp = P[j-1]
+                    P[j] = tmp
+                    j = j-1
+                P[j] = idx
+                i = i+1
+
+def compare():
+    if K[P[i]] > K[P[j]]:
+        swap()
+
+D = array(68)
+low = array(68)
+children = array(68)
+cursor = array(68)
+finish = array(68)
+def graph():
+    if task == 'bfs' or task == 'bellman_ford' or task == 'dijkstra' or task == 'mst_prim' or task == 'floyd_warshall':
+        jump(paths)
+    if task == 'bridges':
+        while t < area:
+            if not A[t]:
+                O[t] = -1
+            t = t+1
+    elif task != 'articulation_points' and task != 'dfs' and task != 'topological_sort' and task != 'strongly_connected_components' and task != 'dag_shortest_paths':
+        jump(other)
+    if task == 'dag_shortest_paths':
+        P[0] = source
+        roots = 1
+    else:
+        roots = n
+    while True:
+        t = 0
+        while t < roots:
+            root = P[t]
+            t = t+1
+            if D[root]:
+                continue
+            u = root
+            while True:
+                if not D[u]:
+                    clock = clock+1
+                    D[u] = clock
+                    low[u] = clock
+                    if task == 'bridges':
+                        O[R[u]+u] = 0
+                    elif task == 'dfs':
+                        tmp = parent[u]
+                        O[u] = tmp
+                    elif transpose:
+                        O[u] = root
+                v = cursor[u]
+                while v < n:
+                    if transpose:
+                        edge = A[R[v]+u]
+                    else:
+                        edge = A[R[u]+v]
+                    if edge or (dag and E[R[u]+v]):
+                        if not D[v]:
+                            break
+                        if v != parent[u] and D[v] < low[u]:
+                            tmp = D[v]
+                            low[u] = tmp
+                    v = v+1
+                if v < n:
+                    cursor[u] = v+1
+                    tmp = children[u]+1
+                    children[u] = tmp
+                    parent[v] = u
+                    u = v
+                    continue
+                finish[clockout] = u
+                clockout = clockout+1
+                if task == 'topological_sort':
+                    if clockout == 1:
+                        head = u
+                    O[u] = head
+                    head = u
+                if u == root:
+                    if task == 'articulation_points' and children[u] > 1:
+                        O[u] = 1
+                    break
+                v = u
+                u = parent[v]
+                if low[v] < low[u]:
+                    tmp = low[v]
+                    low[u] = tmp
+                if task == 'bridges' and low[v] > D[u]:
+                    O[R[u]+v] = 1
+                    O[R[v]+u] = 1
+                if task == 'articulation_points' and u != root and low[v] >= D[u]:
+                    O[u] = 1
+        if task != 'strongly_connected_components' or transpose:
+            break
+        transpose = 1
+        i = 0
+        while i < n:
+            clockout = clockout-1
+            tmp = finish[clockout]
+            P[i] = tmp
+            D[i] = 0
+            cursor[i] = 0
+            i = i+1
+    if task == 'bridges':
+        jump(matrix)
+    if task == 'dag_shortest_paths':
+        jump(paths)
+    jump(vector)
+
+# Signed shift-and-add product ma * mb. mb is the short operand.
+power = array(36)
+multiple = array(36)
+def multiply():
+    if mb < 0:
+        mb = -mb
+        ma = -ma
+    bit = 1
+    mp = 0
+    while bit <= mb:
+        power[mp] = bit
+        multiple[mp] = ma
+        ma = ma+ma
+        bit = bit+bit
+        mp = mp+1
+    prod = 0
+    while mp:
+        mp = mp-1
+        if mb >= power[mp]:
+            mb = mb-power[mp]
+            prod = prod+multiple[mp]
+
+# An exact tick value is high * (floor(2^59/125 / 2^17)*2^17) + tail.
+# One thousandth thus contributes 13631488/125 to tail. Spacings up
+# through 2^16 divide the high coefficient with an even quotient.
+units = array(36)
+def convert():
+    ma = 13631488
+    mb = high
+    multiply()
+    tail = prod
+    den = 125
+    rounding()
+
+def plus():
+    high = left+right
+    tail = lt+rt
+    den = 1
+    rounding()
+
+def rounding():
+    if high:
+        mag = high
+        rem = tail
+        if mag < 0:
+            mag = -mag
+            rem = -rem
+        # spacing=2^shift ticks. At exact binade boundaries consult tail.
+        threshold = 125
+        boundary = 13631488
+        shift = 7
+        magn = mag
+        while magn < 125:
+            magn = magn+magn
+            shift = shift-1
+        while magn >= threshold+threshold:
+            threshold = threshold+threshold
+            boundary = boundary+boundary
+            shift = shift+1
+        if mag == threshold and den == 1 and rem < boundary:
+            shift = shift-1
+        unit = 1
+        divisor = den
+        while shift:
+            unit = unit+unit
+            divisor = divisor+divisor
+            shift = shift-1
+        # Long division by the spacing, tracking quotient parity.
+        dp = 0
+        step = divisor
+        while step <= rem:
+            units[dp] = step
+            dp = dp+1
+            step = step+step
+        tail = 0
+        while dp:
+            dp = dp-1
+            tail = tail+tail
+            odd = 0
+            if rem >= units[dp]:
+                rem = rem-units[dp]
+                tail = tail+unit
+                odd = 1
+        if rem+rem > divisor or (rem+rem == divisor and odd):
+            tail = tail+unit
+        if high < 0:
+            tail = -tail
+
+# Bellman-Ford, BFS, DAG, Prim and Dijkstra share the relaxation loop.
+DT = array(68)
+old = array(68)
+oldT = array(68)
+done = array(68)
+def paths():
+    if task == 'bellman_ford' or task == 'dijkstra' or task == 'floyd_warshall':
+        fp = 1
+        t = 0
+        while t < area:
+            high = A[t]
+            if high:
+                convert()
+                E[t] = tail
+            t = t+1
+        if task == 'floyd_warshall':
+            jump(floyd)
+    if task == 'mst_prim' or task == 'dijkstra':
+        greedy = 1
+    size = n
+    i = 0
+    while i < n:
+        D[i] = -1
+        O[i] = i
+        i = i+1
+    D[source] = 0
+    while True:
+        if greedy:
+            u = -1
+            i = 0
+            while i < n:
+                if not done[i] and D[i] >= 0:
+                    if u < 0 or D[i] < D[u] or (D[i] == D[u] and DT[i] < DT[u]):
+                        u = i
+                        tied = 0
+                    elif D[i] == D[u] and DT[i] == DT[u]:
+                        tied = 1
+                i = i+1
+            if u < 0:
+                jump(parents)
+            if tied and n > 16:
+                i = 0
+                while i < n:
+                    # Inactive equal thousandths coalesce under the 1e9 penalty.
+                    w = D[i]
+                    if w < 0:
+                        key = 100000000000
+                    elif done[i]:
+                        key = 100000000000+w
+                    elif fp:
+                        ma = 2097152
+                        mb = w
+                        multiply()
+                        key = prod+DT[i]
+                    else:
+                        key = w
+                    K[i] = key
+                    i = i+1
+                rank()
+                u = P[0]
+            done[u] = 1
+        elif task == 'dag_shortest_paths':
+            if clockout <= 1:
+                jump(vector)
+            clockout = clockout-1
+            u = finish[clockout]
+        else:
+            changed = 0
+            i = 0
+            while i < n:
+                tmp = D[i]
+                old[i] = tmp
+                tmp = DT[i]
+                oldT[i] = tmp
+                i = i+1
+            u = 0
+        while u < n:
+            if greedy or task == 'dag_shortest_paths':
+                left = D[u]
+                lt = DT[u]
+            else:
+                left = old[u]
+                lt = oldT[u]
+            if left >= 0 and (task != 'bfs' or left == level):
+                v = 0
+                edgeidx = R[u]
+                while v < n:
+                    right = A[edgeidx]
+                    if (right or (dag and E[edgeidx])) and not done[v]:
+                        high = left+right
+                        if greedy and not fp:
+                            high = right
+                        if D[v] < 0 or high <= D[v]:
+                            if fp:
+                                rt = E[edgeidx]
+                                plus()
+                            elif dag:
+                                tail = lt+E[edgeidx]
+                                if tail >= 1000000000:
+                                    tail = tail-1000000000
+                                    high = high+1
+                            if D[v] < 0 or high < D[v] or (high == D[v] and tail < DT[v]):
+                                D[v] = high
+                                DT[v] = tail
+                                O[v] = u
+                                changed = 1
+                    edgeidx = edgeidx+1
+                    v = v+1
+            if greedy or task == 'dag_shortest_paths':
+                break
+            u = u+1
+        if not greedy and task != 'dag_shortest_paths':
+            if not changed:
+                jump(parents)
+            level = level+1000
+
+# For a matrix initial_trace, expand pi to one-hot rows in place,
+# last row first. The training shard uses a vector initial_trace.
+def parents():
+    if text[pos+19] == 91:
+        i = n
+        while i:
+            i = i-1
+            j = O[i]
+            O[i] = 0
+            O[R[i]+j] = 1
+        jump(matrix)
+    jump(vector)
+
+def floyd():
+    i = 0
+    t = 0
+    while t < area:
+        j = 0
+        while j < n:
+            O[t] = i
+            if i != j and not A[t]:
+                A[t] = -1
+            t = t+1
+            j = j+1
+        i = i+1
+    while k < n:
+        i = 0
+        while i < n:
+            t = R[i]+k
+            left = A[t]
+            lt = E[t]
+            if left >= 0:
+                t = R[i]
+                b = R[k]
+                j = 0
+                while j < n:
+                    right = A[b]
+                    if right >= 0 and (A[t] < 0 or left+right <= A[t]):
+                        rt = E[b]
+                        plus()
+                        if A[t] < 0 or high < A[t] or tail < E[t]:
+                            A[t] = high
+                            E[t] = tail
+                            tmp = O[b]
+                            O[t] = tmp
+                    t = t+1
+                    b = b+1
+                    j = j+1
+            i = i+1
+        k = k+1
+    jump(matrix)
+
+def other():
+    if task == 'find_maximum_subarray_kadane':
+        high = A[0]
+        convert()
+        best = high
+        bestT = tail
+        j = 1
+        while j < n:
+            left = high
+            lt = tail
+            high = A[j]
+            convert()
+            right = high
+            rt = tail
+            plus()
+            if high < right or (high == right and tail < rt):
+                start = j
+                high = right
+                tail = rt
+            if high > best or (high == best and tail > bestT):
+                best = high
+                bestT = tail
+                lo = start
+                hi = j
+            j = j+1
+        jump(pair)
+    if task == 'matrix_chain_order':
+        jump(chain)
+    if task == 'optimal_bst':
+        jump(bst)
+    jump(geometry)
+
+def chain():
+    # Descending j and ascending i keep both subintervals one round old.
+    while t < area:
+        C[t] = -1
+        t = t+1
+    i = 1
+    while i < n:
+        C[R[i]+i] = 0
+        i = i+1
+    while True:
+        changed = 0
+        t = 0
+        i = 1
+        while i < n:
+            j = n-1
+            while j > i:
+                cell = R[i]+j
+                incumbent = C[cell]
+                best = incumbent
+                k = i
+                while k < j:
+                    if not cached:
+                        ma = A[i-1]
+                        mb = A[k]
+                        multiply()
+                        ma = prod
+                        mb = A[j]
+                        multiply()
+                        E[t] = prod
+                    left = C[R[i]+k]
+                    right = C[R[k+1]+j]
+                    if left >= 0 and right >= 0:
+                        val = left+right+E[t]
+                        if best < 0 or val < best:
+                            best = val
+                            O[cell] = k
+                    k = k+1
+                    t = t+1
+                if best != incumbent:
+                    C[cell] = best
+                    if best or incumbent > 0:
+                        changed = 1
+                j = j-1
+            i = i+1
+        cached = 1
+        if not changed:
+            jump(matrix)
+
+# C,E are cost and cost tail. Carry only the last mass for each left end.
+def bst():
+    while i < n:
+        high = A[i]
+        convert()
+        U[i] = tail
+        high = Y[i]
+        convert()
+        V[i] = tail
+        D[i] = high
+        DT[i] = tail
+        t = R[i]+i
+        C[t] = high
+        E[t] = tail
+        i = i+1
+    width = 1
+    while width < n:
+        i = 0
+        j = width
+        while j < n:
+            left = D[i]
+            lt = DT[i]
+            right = A[j-1]
+            rt = U[j-1]
+            plus()
+            left = high
+            lt = tail
+            right = Y[j]
+            rt = V[j]
+            plus()
+            D[i] = high
+            DT[i] = tail
+            mass = high
+            massT = tail
+            best = -1
+            cell = R[i]+j
+            k = i
+            while k < j:
+                t = R[i]+k
+                left = C[t]
+                lt = E[t]
+                t = R[k+1]+j
+                right = C[t]
+                rt = E[t]
+                plus()
+                left = high
+                lt = tail
+                right = mass
+                rt = massT
+                plus()
+                if best < 0 or high < best or (high == best and tail < bestT):
+                    best = high
+                    bestT = tail
+                    O[cell] = k
+                k = k+1
+            C[cell] = best
+            E[cell] = bestT
+            i = i+1
+            j = j+1
+        width = width+1
+    jump(matrix)
+
+def cross():
+    ma = A[v]-A[u]
+    mb = Y[k]-Y[u]
+    multiply()
+    det = prod
+    ma = Y[v]-Y[u]
+    mb = A[k]-A[u]
+    multiply()
+    det = det-prod
+
+def geometry():
+    if task == 'segments_intersect':
+        jump(segments)
+    while i < n:
+        if Y[i] < Y[bottom] or (Y[i] == Y[bottom] and A[i] < A[bottom]):
+            bottom = i
+        i = i+1
+    u = bottom
+    if task == 'jarvis_march':
+        while not O[u]:
+            O[u] = 1
+            v = 0
+            k = 0
+            while k < n:
+                if u == v:
+                    v = k
+                elif k != u and k != v:
+                    cross()
+                    if det <= 0:
+                        v = k
+                k = k+1
+            u = v
+        jump(vector)
+    O[u] = 1
+    while k < n:
+        if k != bottom:
+            j = size
+            while j:
+                v = P[j-1]
+                cross()
+                if det >= 0:
+                    break
+                P[j] = v
+                j = j-1
+            P[j] = k
+            size = size+1
+        k = k+1
+    H[0] = bottom
+    sp = 1
+    while t < size:
+        k = P[t]
+        if sp >= 3:
+            while sp >= 2:
+                u = H[sp-2]
+                v = H[sp-1]
+                cross()
+                if det > 0:
+                    break
+                O[v] = 0
+                sp = sp-1
+        O[k] = 1
+        H[sp] = k
+        sp = sp+1
+        t = t+1
+    jump(vector)
+
+def segments():
+    # A contact in the other direction still counts if this side
+    # fails the strict crossing test (including rounded collinearity).
+    result = 1
+    while u < 4:
+        v = u+1
+        k = 2-u
+        t = 0
+        while t < 2:
+            cross()
+            if not det:
+                exact()
+                if not det:
+                    if ((A[u] <= A[k] and A[k] <= A[v]) or (A[v] <= A[k] and A[k] <= A[u])) and ((Y[u] <= Y[k] and Y[k] <= Y[v]) or (Y[v] <= Y[k] and Y[k] <= Y[u])):
+                        result = 1
+                        jump(scalar)
+            if t and ((first >= 0 and det >= 0) or (first <= 0 and det <= 0)):
+                result = 0
+            first = det
+            k = k+1
+            t = t+1
+        u = u+2
+    jump(scalar)
+
+# Decimal determinant zero. Products have the same sign (or both zero).
+# Expand rounded magnitudes into bits, convolve and round to 53 bits.
+def exact():
+    bit = 1
+    bpos = 0
+    while bpos < 63:
+        if bpos == 30:
+            bit = 1
+        powers[bpos] = bit
+        bit = bit+bit
+        bpos = bpos+1
+    coord = A[v]
+    origin = A[u]
+    difference()
+    coord = Y[k]
+    origin = Y[u]
+    product()
+    firstsign = sign
+    bpos = 0
+    while bpos < 126:
+        tmp = E[bpos]
+        C[bpos] = tmp
+        bpos = bpos+1
+    coord = Y[v]
+    origin = Y[u]
+    difference()
+    coord = A[k]
+    origin = A[u]
+    product()
+    bpos = 125
+    while bpos >= 0 and C[bpos] == E[bpos]:
+        bpos = bpos-1
+    if bpos >= 0:
+        det = firstsign
+        if C[bpos] < E[bpos]:
+            det = -det
+
+def difference():
+    high = coord
+    convert()
+    left = high
+    lt = tail
+    high = origin
+    convert()
+    right = -high
+    rt = -tail
+    plus()
+    factor = 1
+    if high < 0:
+        factor = -1
+        high = -high
+        tail = -tail
+    ma = 317718528
+    mb = high
+    multiply()
+    lower = prod+tail
+    ma = 4294967
+    mb = high
+    multiply()
+    while lower >= 1073741824:
+        lower = lower-1073741824
+        prod = prod+1
+    # high limb bits 62..30, low limb 29..0
+    bpos = 62
+    bit = 4294967296
+    while bpos >= 0:
+        if bpos == 29:
+            prod = lower
+            bit = 536870912
+        rem = 0
+        if prod >= bit:
+            rem = 1
+            prod = prod-bit
+        L[bpos] = rem
+        bpos = bpos-1
+        if bpos >= 0:
+            bit = powers[bpos]
+
+powers = array(63)
+def product():
+    sign = factor
+    bpos = 0
+    while bpos < 63:
+        tmp = L[bpos]
+        H[bpos] = tmp
+        E[bpos] = 0
+        E[bpos+63] = 0
+        bpos = bpos+1
+    difference()
+    if factor < 0:
+        sign = -sign
+    ii = 0
+    while ii < 63:
+        if H[ii]:
+            jj = 0
+            while jj < 63:
+                tmp = E[ii+jj]+L[jj]
+                E[ii+jj] = tmp
+                jj = jj+1
+        ii = ii+1
+    bpos = 0
+    top = 0
+    carry = 0
+    while bpos < 126:
+        tmp = E[bpos]+carry
+        carry = 0
+        while tmp >= 2:
+            tmp = tmp-2
+            carry = carry+1
+        E[bpos] = tmp
+        if tmp:
+            top = bpos
+        bpos = bpos+1
+    cut = top-52
+    bpos = 0
+    sticky = 0
+    while bpos < cut-1:
+        sticky = sticky+E[bpos]
+        E[bpos] = 0
+        bpos = bpos+1
+    if cut > 0:
+        if E[bpos] and (sticky or E[cut]):
+            while E[cut]:
+                E[cut] = 0
+                cut = cut+1
+            E[cut] = 1
+        E[bpos] = 0

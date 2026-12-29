@@ -1,0 +1,15 @@
+{
+ "task": "sudoku",
+ "correct": 70465,
+ "items": 70465,
+ "parts": {
+  "": [
+   70465,
+   70465
+  ]
+ },
+ "loops_median": 704377,
+ "loops_max": 33849244,
+ "seconds": 35559,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}

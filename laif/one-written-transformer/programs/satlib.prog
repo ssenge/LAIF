@@ -1,0 +1,194 @@
+# Two watch nodes per non-unit clause. A node points to a slot
+# in the clause. Replacement literals swap into watched slots.
+out=array(260)
+lit=array(31461)
+seen=array(122)
+slot=array(522)
+other=array(522)
+rest=array(522)
+link=array(522)
+first=array(122)
+value=array(122)
+score=array(61)
+bias=array(61)
+var=array(122)
+trail=array(61)
+decision=array(61)
+flip=array(61)
+while text[p]!='p' or text[p+2]!='c':
+    p=p+1
+p=p+6
+number()
+n=num
+number()
+m=num
+i=1
+while i<=n:
+    var[61+i]=i
+    var[61-i]=i
+    i=i+1
+while m:
+    start=end
+    while 1:
+        number()
+        if num==0:
+            break
+        if negative:
+            l=61-num
+            bias[num]=bias[num]-1
+        else:
+            l=61+num
+            bias[num]=bias[num]+1
+        score[num]=score[num]+1
+        if seen[l]==m:
+            continue
+        seen[l]=m
+        lit[end]=l
+        end=end+1
+    if end==start:
+        jump(unsat)
+    if end==start+1:
+        l=lit[start]
+        if value[l]<0:
+            jump(unsat)
+        if value[l]==0:
+            push()
+    else:
+        pos=start
+        mate=start+1
+        watch()
+        pos=start+1
+        mate=start
+        watch()
+    end=end+1
+    m=m-1
+
+while 1:
+    bad=0
+    while front<tail and bad==0:
+        false=122-trail[front]
+        front=front+1
+        w=first[false]
+        prev=0
+        while w:
+            nxt=link[w]
+            l=lit[other[w]]
+            if value[l]!=1:
+                j=rest[w]
+                while lit[j] and value[lit[j]]<0:
+                    j=j+1
+                if lit[j]:
+                    new=lit[j]
+                    lit[j]=false
+                    lit[slot[w]]=new
+                    if prev:
+                        link[prev]=nxt
+                    else:
+                        first[false]=nxt
+                    link[w]=first[new]
+                    first[new]=w
+                    w=nxt
+                    continue
+                if value[l]<0:
+                    bad=1
+                    # Bump variables in the conflicting clause.
+                    j=rest[w]-2
+                    while lit[j]:
+                        i=var[lit[j]]
+                        score[i]=score[i]+1
+                        if score[i]>10000:
+                            score[i]=10000
+                        j=j+1
+                    break
+                push()
+            prev=w
+            w=nxt
+    if bad:
+        if depth==0:
+            jump(unsat)
+        depth=depth-1
+        front=decision[depth]
+        while tail>front:
+            tail=tail-1
+            l=trail[tail]
+            value[l]=0
+            value[122-l]=0
+        l=flip[depth]
+    else:
+        i=n
+        high=-1
+        while i:
+            if value[61+i]==0 and high<score[i]:
+                high=score[i]
+                pick=i
+            i=i-1
+        if high<0:
+            break
+        l=61+pick
+        if bias[pick]<0:
+            l=61-pick
+        decision[depth]=tail
+        flip[depth]=122-l
+        depth=depth+1
+    push()
+out[0]='S'
+out[1]='A'
+out[2]='T'
+o=3
+i=1
+one=49
+ten=48
+while i<=n:
+    out[o]=32
+    o=o+1
+    if value[61+i]<0:
+        out[o]='-'
+        o=o+1
+    if ten>48:
+        out[o]=ten
+        o=o+1
+    out[o]=one
+    o=o+1
+    one=one+1
+    if one==58:
+        one=48
+        ten=ten+1
+    i=i+1
+halt()
+
+def watch():
+    nodes=nodes+1
+    slot[nodes]=pos
+    other[nodes]=mate
+    rest[nodes]=start+2
+    l=lit[pos]
+    link[nodes]=first[l]
+    first[l]=nodes
+
+def push():
+    value[l]=1
+    value[122-l]=-1
+    trail[tail]=l
+    tail=tail+1
+
+def unsat():
+    out[0]='U'
+    out[1]='N'
+    out[2]='S'
+    out[3]='A'
+    out[4]='T'
+    halt()
+
+def number():
+    while text[p]<=32 and text[p]:
+        p=p+1
+    negative=0
+    if text[p]=='-':
+        negative=1
+        p=p+1
+    num=0
+    while text[p]>=48 and text[p]<=57:
+        twice=num+num
+        four=twice+twice
+        num=four+four+twice+text[p]-48
+        p=p+1

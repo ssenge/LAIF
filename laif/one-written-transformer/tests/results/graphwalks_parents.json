@@ -1,0 +1,15 @@
+{
+ "task": "graphwalks_parents",
+ "correct": 200,
+ "items": 200,
+ "parts": {
+  "": [
+   200,
+   200
+  ]
+ },
+ "loops_median": 51524128,
+ "loops_max": 54012973,
+ "seconds": 3156,
+ "weights": "50dc5b4c76b2702e6e06935c31678ad91f3e7a1c00c89353a3bcdd3f1e71d03c"
+}

@@ -1,0 +1,4272 @@
+{
+"split": "test_3",
+"items": 100600,
+"tasks": {
+"bfs": [
+5700,
+5700,
+[
+126458,
+433724
+]
+],
+"find_maximum_subarray_kadane": [
+6100,
+6100,
+[
+73851,
+143370
+]
+],
+"activity_selector": [
+5600,
+5600,
+[
+21568,
+42459
+]
+],
+"kmp_matcher": [
+6100,
+6100,
+[
+9507,
+18753
+]
+],
+"strongly_connected_components": [
+1800,
+1800,
+[
+24456,
+63805
+]
+],
+"quicksort": [
+1300,
+1300,
+[
+4990,
+8926
+]
+],
+"mst_prim": [
+3300,
+3300,
+[
+63867,
+219132
+]
+],
+"quickselect": [
+6100,
+6100,
+[
+11158,
+28218
+]
+],
+"dijkstra": [
+3200,
+3200,
+[
+193989,
+667958
+]
+],
+"binary_search": [
+6100,
+6100,
+[
+8761,
+16570
+]
+],
+"segments_intersect": [
+6100,
+6100,
+[
+4904,
+5232
+]
+],
+"minimum": [
+6100,
+6100,
+[
+8732,
+16288
+]
+],
+"graham_scan": [
+3887,
+4100,
+[
+150637,
+561390
+]
+],
+"task_scheduling": [
+5700,
+5700,
+[
+21477,
+43406
+]
+],
+"articulation_points": [
+2300,
+2300,
+[
+23942,
+69851
+]
+],
+"naive_string_matcher": [
+6100,
+6100,
+[
+9615,
+18861
+]
+],
+"heapsort": [
+1200,
+1200,
+[
+4689,
+8248
+]
+],
+"insertion_sort": [
+3300,
+3300,
+[
+10383,
+20476
+]
+],
+"optimal_bst": [
+1100,
+1100,
+[
+383400,
+1185679
+]
+],
+"dag_shortest_paths": [
+2298,
+2300,
+[
+40309,
+141180
+]
+],
+"jarvis_march": [
+1380,
+1400,
+[
+47382,
+136287
+]
+],
+"bellman_ford": [
+4400,
+4400,
+[
+426022,
+1563351
+]
+],
+"topological_sort": [
+2700,
+2700,
+[
+36941,
+112167
+]
+],
+"matrix_chain_order": [
+1200,
+1200,
+[
+111257,
+629600
+]
+],
+"dfs": [
+2500,
+2500,
+[
+40424,
+121911
+]
+],
+"bridges": [
+500,
+500,
+[
+7156,
+12885
+]
+],
+"bubble_sort": [
+1100,
+1100,
+[
+4497,
+7704
+]
+],
+"lcs_length": [
+1200,
+1200,
+[
+10768,
+22706
+]
+],
+"floyd_warshall": [
+1100,
+1100,
+[
+127059,
+599066
+]
+],
+"mst_kruskal": [
+900,
+900,
+[
+9882,
+25780
+]
+]
+},
+"sizes": {
+"bfs 56": [
+100,
+100
+],
+"find_maximum_subarray_kadane 21": [
+100,
+100
+],
+"activity_selector 24": [
+100,
+100
+],
+"kmp_matcher 21": [
+100,
+100
+],
+"kmp_matcher 51": [
+100,
+100
+],
+"strongly_connected_components 4": [
+100,
+100
+],
+"quicksort 11": [
+100,
+100
+],
+"mst_prim 20": [
+100,
+100
+],
+"quickselect 18": [
+100,
+100
+],
+"dijkstra 11": [
+100,
+100
+],
+"kmp_matcher 26": [
+100,
+100
+],
+"quickselect 35": [
+100,
+100
+],
+"binary_search 24": [
+100,
+100
+],
+"find_maximum_subarray_kadane 22": [
+100,
+100
+],
+"segments_intersect 58": [
+100,
+100
+],
+"dijkstra 27": [
+100,
+100
+],
+"binary_search 29": [
+100,
+100
+],
+"minimum 7": [
+100,
+100
+],
+"graham_scan 36": [
+96,
+100
+],
+"graham_scan 43": [
+90,
+100
+],
+"task_scheduling 20": [
+100,
+100
+],
+"segments_intersect 5": [
+100,
+100
+],
+"task_scheduling 48": [
+100,
+100
+],
+"bfs 45": [
+100,
+100
+],
+"strongly_connected_components 6": [
+100,
+100
+],
+"quickselect 56": [
+100,
+100
+],
+"articulation_points 5": [
+100,
+100
+],
+"minimum 5": [
+100,
+100
+],
+"find_maximum_subarray_kadane 63": [
+100,
+100
+],
+"find_maximum_subarray_kadane 31": [
+100,
+100
+],
+"naive_string_matcher 56": [
+100,
+100
+],
+"naive_string_matcher 53": [
+100,
+100
+],
+"heapsort 10": [
+100,
+100
+],
+"kmp_matcher 52": [
+100,
+100
+],
+"articulation_points 20": [
+100,
+100
+],
+"mst_prim 18": [
+100,
+100
+],
+"mst_prim 26": [
+100,
+100
+],
+"segments_intersect 64": [
+100,
+100
+],
+"mst_prim 16": [
+100,
+100
+],
+"naive_string_matcher 52": [
+100,
+100
+],
+"bfs 41": [
+100,
+100
+],
+"bfs 10": [
+100,
+100
+],
+"bfs 15": [
+100,
+100
+],
+"bfs 9": [
+100,
+100
+],
+"segments_intersect 42": [
+100,
+100
+],
+"kmp_matcher 39": [
+100,
+100
+],
+"quickselect 17": [
+100,
+100
+],
+"segments_intersect 40": [
+100,
+100
+],
+"bfs 14": [
+100,
+100
+],
+"naive_string_matcher 42": [
+100,
+100
+],
+"minimum 31": [
+100,
+100
+],
+"naive_string_matcher 8": [
+100,
+100
+],
+"insertion_sort 5": [
+100,
+100
+],
+"naive_string_matcher 35": [
+100,
+100
+],
+"find_maximum_subarray_kadane 41": [
+100,
+100
+],
+"minimum 60": [
+100,
+100
+],
+"naive_string_matcher 37": [
+100,
+100
+],
+"find_maximum_subarray_kadane 32": [
+100,
+100
+],
+"naive_string_matcher 18": [
+100,
+100
+],
+"binary_search 25": [
+100,
+100
+],
+"kmp_matcher 11": [
+100,
+100
+],
+"task_scheduling 35": [
+100,
+100
+],
+"optimal_bst 13": [
+100,
+100
+],
+"dag_shortest_paths 21": [
+100,
+100
+],
+"naive_string_matcher 58": [
+100,
+100
+],
+"articulation_points 23": [
+100,
+100
+],
+"naive_string_matcher 39": [
+100,
+100
+],
+"task_scheduling 59": [
+100,
+100
+],
+"mst_prim 8": [
+100,
+100
+],
+"graham_scan 24": [
+94,
+100
+],
+"strongly_connected_components 17": [
+100,
+100
+],
+"jarvis_march 14": [
+98,
+100
+],
+"bellman_ford 26": [
+100,
+100
+],
+"find_maximum_subarray_kadane 58": [
+100,
+100
+],
+"activity_selector 17": [
+100,
+100
+],
+"kmp_matcher 46": [
+100,
+100
+],
+"jarvis_march 5": [
+100,
+100
+],
+"minimum 15": [
+100,
+100
+],
+"minimum 59": [
+100,
+100
+],
+"articulation_points 18": [
+100,
+100
+],
+"naive_string_matcher 30": [
+100,
+100
+],
+"quickselect 33": [
+100,
+100
+],
+"quickselect 49": [
+100,
+100
+],
+"minimum 24": [
+100,
+100
+],
+"minimum 22": [
+100,
+100
+],
+"graham_scan 35": [
+92,
+100
+],
+"activity_selector 31": [
+100,
+100
+],
+"find_maximum_subarray_kadane 56": [
+100,
+100
+],
+"minimum 55": [
+100,
+100
+],
+"dag_shortest_paths 4": [
+100,
+100
+],
+"bfs 57": [
+100,
+100
+],
+"activity_selector 22": [
+100,
+100
+],
+"jarvis_march 4": [
+100,
+100
+],
+"naive_string_matcher 47": [
+100,
+100
+],
+"bellman_ford 31": [
+100,
+100
+],
+"find_maximum_subarray_kadane 26": [
+100,
+100
+],
+"strongly_connected_components 15": [
+100,
+100
+],
+"dijkstra 7": [
+100,
+100
+],
+"graham_scan 32": [
+92,
+100
+],
+"quickselect 9": [
+100,
+100
+],
+"bfs 40": [
+100,
+100
+],
+"quickselect 4": [
+100,
+100
+],
+"activity_selector 28": [
+100,
+100
+],
+"activity_selector 35": [
+100,
+100
+],
+"task_scheduling 11": [
+100,
+100
+],
+"task_scheduling 12": [
+100,
+100
+],
+"activity_selector 46": [
+100,
+100
+],
+"bellman_ford 4": [
+100,
+100
+],
+"topological_sort 11": [
+100,
+100
+],
+"quickselect 43": [
+100,
+100
+],
+"task_scheduling 22": [
+100,
+100
+],
+"matrix_chain_order 12": [
+100,
+100
+],
+"naive_string_matcher 17": [
+100,
+100
+],
+"activity_selector 4": [
+100,
+100
+],
+"segments_intersect 38": [
+100,
+100
+],
+"activity_selector 47": [
+100,
+100
+],
+"quickselect 23": [
+100,
+100
+],
+"strongly_connected_components 5": [
+100,
+100
+],
+"activity_selector 21": [
+100,
+100
+],
+"minimum 12": [
+100,
+100
+],
+"quickselect 44": [
+100,
+100
+],
+"kmp_matcher 24": [
+100,
+100
+],
+"kmp_matcher 6": [
+100,
+100
+],
+"find_maximum_subarray_kadane 60": [
+100,
+100
+],
+"find_maximum_subarray_kadane 44": [
+100,
+100
+],
+"minimum 58": [
+100,
+100
+],
+"minimum 23": [
+100,
+100
+],
+"mst_prim 27": [
+100,
+100
+],
+"quickselect 58": [
+100,
+100
+],
+"articulation_points 8": [
+100,
+100
+],
+"dfs 11": [
+100,
+100
+],
+"kmp_matcher 64": [
+100,
+100
+],
+"kmp_matcher 8": [
+100,
+100
+],
+"dag_shortest_paths 20": [
+100,
+100
+],
+"insertion_sort 31": [
+100,
+100
+],
+"bellman_ford 14": [
+100,
+100
+],
+"bellman_ford 17": [
+100,
+100
+],
+"minimum 10": [
+100,
+100
+],
+"bridges 8": [
+100,
+100
+],
+"quickselect 62": [
+100,
+100
+],
+"activity_selector 58": [
+100,
+100
+],
+"mst_prim 30": [
+100,
+100
+],
+"graham_scan 17": [
+96,
+100
+],
+"binary_search 60": [
+100,
+100
+],
+"dfs 22": [
+100,
+100
+],
+"find_maximum_subarray_kadane 24": [
+100,
+100
+],
+"insertion_sort 27": [
+100,
+100
+],
+"matrix_chain_order 10": [
+100,
+100
+],
+"dag_shortest_paths 15": [
+100,
+100
+],
+"matrix_chain_order 8": [
+100,
+100
+],
+"task_scheduling 37": [
+100,
+100
+],
+"minimum 43": [
+100,
+100
+],
+"kmp_matcher 25": [
+100,
+100
+],
+"quickselect 50": [
+100,
+100
+],
+"minimum 16": [
+100,
+100
+],
+"bfs 18": [
+100,
+100
+],
+"bellman_ford 43": [
+100,
+100
+],
+"activity_selector 41": [
+100,
+100
+],
+"find_maximum_subarray_kadane 47": [
+100,
+100
+],
+"heapsort 13": [
+100,
+100
+],
+"kmp_matcher 37": [
+100,
+100
+],
+"bellman_ford 27": [
+100,
+100
+],
+"dijkstra 23": [
+100,
+100
+],
+"bubble_sort 8": [
+100,
+100
+],
+"dfs 18": [
+100,
+100
+],
+"minimum 19": [
+100,
+100
+],
+"naive_string_matcher 23": [
+100,
+100
+],
+"binary_search 34": [
+100,
+100
+],
+"dag_shortest_paths 24": [
+100,
+100
+],
+"mst_prim 35": [
+100,
+100
+],
+"insertion_sort 26": [
+100,
+100
+],
+"dijkstra 17": [
+100,
+100
+],
+"naive_string_matcher 27": [
+100,
+100
+],
+"lcs_length 9": [
+100,
+100
+],
+"matrix_chain_order 6": [
+100,
+100
+],
+"minimum 47": [
+100,
+100
+],
+"task_scheduling 56": [
+100,
+100
+],
+"graham_scan 6": [
+99,
+100
+],
+"graham_scan 33": [
+94,
+100
+],
+"quickselect 38": [
+100,
+100
+],
+"minimum 46": [
+100,
+100
+],
+"find_maximum_subarray_kadane 23": [
+100,
+100
+],
+"bfs 44": [
+100,
+100
+],
+"find_maximum_subarray_kadane 49": [
+100,
+100
+],
+"segments_intersect 23": [
+100,
+100
+],
+"segments_intersect 6": [
+100,
+100
+],
+"insertion_sort 4": [
+100,
+100
+],
+"segments_intersect 52": [
+100,
+100
+],
+"strongly_connected_components 11": [
+100,
+100
+],
+"segments_intersect 57": [
+100,
+100
+],
+"task_scheduling 10": [
+100,
+100
+],
+"minimum 8": [
+100,
+100
+],
+"dijkstra 15": [
+100,
+100
+],
+"bfs 26": [
+100,
+100
+],
+"kmp_matcher 58": [
+100,
+100
+],
+"minimum 51": [
+100,
+100
+],
+"segments_intersect 48": [
+100,
+100
+],
+"insertion_sort 9": [
+100,
+100
+],
+"binary_search 62": [
+100,
+100
+],
+"bellman_ford 32": [
+100,
+100
+],
+"dijkstra 6": [
+100,
+100
+],
+"task_scheduling 54": [
+100,
+100
+],
+"segments_intersect 11": [
+100,
+100
+],
+"dag_shortest_paths 10": [
+100,
+100
+],
+"bfs 29": [
+100,
+100
+],
+"strongly_connected_components 9": [
+100,
+100
+],
+"segments_intersect 43": [
+100,
+100
+],
+"strongly_connected_components 18": [
+100,
+100
+],
+"find_maximum_subarray_kadane 9": [
+100,
+100
+],
+"floyd_warshall 14": [
+100,
+100
+],
+"bellman_ford 38": [
+100,
+100
+],
+"activity_selector 18": [
+100,
+100
+],
+"segments_intersect 24": [
+100,
+100
+],
+"find_maximum_subarray_kadane 55": [
+100,
+100
+],
+"kmp_matcher 54": [
+100,
+100
+],
+"find_maximum_subarray_kadane 28": [
+100,
+100
+],
+"kmp_matcher 56": [
+100,
+100
+],
+"find_maximum_subarray_kadane 48": [
+100,
+100
+],
+"dfs 8": [
+100,
+100
+],
+"optimal_bst 10": [
+100,
+100
+],
+"insertion_sort 11": [
+100,
+100
+],
+"naive_string_matcher 33": [
+100,
+100
+],
+"bfs 13": [
+100,
+100
+],
+"bellman_ford 7": [
+100,
+100
+],
+"activity_selector 29": [
+100,
+100
+],
+"dfs 4": [
+100,
+100
+],
+"bfs 7": [
+100,
+100
+],
+"topological_sort 5": [
+100,
+100
+],
+"dfs 27": [
+100,
+100
+],
+"bellman_ford 41": [
+100,
+100
+],
+"dag_shortest_paths 5": [
+100,
+100
+],
+"binary_search 53": [
+100,
+100
+],
+"binary_search 17": [
+100,
+100
+],
+"task_scheduling 13": [
+100,
+100
+],
+"activity_selector 33": [
+100,
+100
+],
+"binary_search 16": [
+100,
+100
+],
+"naive_string_matcher 9": [
+100,
+100
+],
+"dag_shortest_paths 26": [
+100,
+100
+],
+"quickselect 46": [
+100,
+100
+],
+"articulation_points 6": [
+100,
+100
+],
+"bfs 50": [
+100,
+100
+],
+"quicksort 12": [
+100,
+100
+],
+"naive_string_matcher 25": [
+100,
+100
+],
+"minimum 64": [
+100,
+100
+],
+"minimum 49": [
+100,
+100
+],
+"dijkstra 31": [
+100,
+100
+],
+"segments_intersect 9": [
+100,
+100
+],
+"bfs 49": [
+100,
+100
+],
+"binary_search 64": [
+100,
+100
+],
+"activity_selector 50": [
+100,
+100
+],
+"quickselect 55": [
+100,
+100
+],
+"find_maximum_subarray_kadane 59": [
+100,
+100
+],
+"binary_search 40": [
+100,
+100
+],
+"matrix_chain_order 14": [
+100,
+100
+],
+"insertion_sort 17": [
+100,
+100
+],
+"mst_prim 5": [
+100,
+100
+],
+"kmp_matcher 13": [
+100,
+100
+],
+"insertion_sort 20": [
+100,
+100
+],
+"binary_search 31": [
+100,
+100
+],
+"binary_search 54": [
+100,
+100
+],
+"find_maximum_subarray_kadane 19": [
+100,
+100
+],
+"bfs 51": [
+100,
+100
+],
+"binary_search 11": [
+100,
+100
+],
+"quickselect 26": [
+100,
+100
+],
+"heapsort 14": [
+100,
+100
+],
+"task_scheduling 47": [
+100,
+100
+],
+"kmp_matcher 30": [
+100,
+100
+],
+"activity_selector 45": [
+100,
+100
+],
+"kmp_matcher 57": [
+100,
+100
+],
+"binary_search 48": [
+100,
+100
+],
+"minimum 34": [
+100,
+100
+],
+"task_scheduling 29": [
+100,
+100
+],
+"articulation_points 7": [
+100,
+100
+],
+"binary_search 42": [
+100,
+100
+],
+"graham_scan 21": [
+97,
+100
+],
+"bfs 39": [
+100,
+100
+],
+"graham_scan 8": [
+98,
+100
+],
+"topological_sort 18": [
+100,
+100
+],
+"quickselect 22": [
+100,
+100
+],
+"floyd_warshall 4": [
+100,
+100
+],
+"bfs 5": [
+100,
+100
+],
+"quickselect 53": [
+100,
+100
+],
+"dijkstra 14": [
+100,
+100
+],
+"segments_intersect 51": [
+100,
+100
+],
+"minimum 48": [
+100,
+100
+],
+"naive_string_matcher 6": [
+100,
+100
+],
+"bfs 21": [
+100,
+100
+],
+"dag_shortest_paths 23": [
+100,
+100
+],
+"task_scheduling 30": [
+100,
+100
+],
+"bellman_ford 13": [
+100,
+100
+],
+"mst_kruskal 4": [
+100,
+100
+],
+"mst_prim 32": [
+100,
+100
+],
+"dag_shortest_paths 11": [
+100,
+100
+],
+"graham_scan 11": [
+95,
+100
+],
+"naive_string_matcher 57": [
+100,
+100
+],
+"quicksort 6": [
+100,
+100
+],
+"topological_sort 13": [
+100,
+100
+],
+"bfs 33": [
+100,
+100
+],
+"bellman_ford 9": [
+100,
+100
+],
+"bridges 7": [
+100,
+100
+],
+"activity_selector 10": [
+100,
+100
+],
+"mst_prim 10": [
+100,
+100
+],
+"quickselect 60": [
+100,
+100
+],
+"segments_intersect 53": [
+100,
+100
+],
+"binary_search 14": [
+100,
+100
+],
+"task_scheduling 25": [
+100,
+100
+],
+"kmp_matcher 7": [
+100,
+100
+],
+"bfs 8": [
+100,
+100
+],
+"task_scheduling 8": [
+100,
+100
+],
+"graham_scan 44": [
+89,
+100
+],
+"find_maximum_subarray_kadane 51": [
+100,
+100
+],
+"articulation_points 16": [
+100,
+100
+],
+"naive_string_matcher 13": [
+100,
+100
+],
+"dag_shortest_paths 13": [
+100,
+100
+],
+"quicksort 5": [
+100,
+100
+],
+"quickselect 31": [
+100,
+100
+],
+"topological_sort 4": [
+100,
+100
+],
+"minimum 37": [
+100,
+100
+],
+"topological_sort 29": [
+100,
+100
+],
+"task_scheduling 57": [
+100,
+100
+],
+"graham_scan 41": [
+88,
+100
+],
+"segments_intersect 56": [
+100,
+100
+],
+"minimum 30": [
+100,
+100
+],
+"dijkstra 10": [
+100,
+100
+],
+"bfs 38": [
+100,
+100
+],
+"bfs 16": [
+100,
+100
+],
+"articulation_points 19": [
+100,
+100
+],
+"dijkstra 35": [
+100,
+100
+],
+"task_scheduling 44": [
+100,
+100
+],
+"bfs 27": [
+100,
+100
+],
+"lcs_length 15": [
+100,
+100
+],
+"kmp_matcher 42": [
+100,
+100
+],
+"find_maximum_subarray_kadane 53": [
+100,
+100
+],
+"quickselect 19": [
+100,
+100
+],
+"jarvis_march 11": [
+95,
+100
+],
+"bfs 60": [
+100,
+100
+],
+"mst_prim 17": [
+100,
+100
+],
+"dijkstra 33": [
+100,
+100
+],
+"task_scheduling 15": [
+100,
+100
+],
+"minimum 52": [
+100,
+100
+],
+"segments_intersect 15": [
+100,
+100
+],
+"quickselect 63": [
+100,
+100
+],
+"strongly_connected_components 7": [
+100,
+100
+],
+"minimum 14": [
+100,
+100
+],
+"graham_scan 37": [
+84,
+100
+],
+"heapsort 15": [
+100,
+100
+],
+"naive_string_matcher 34": [
+100,
+100
+],
+"activity_selector 8": [
+100,
+100
+],
+"bfs 6": [
+100,
+100
+],
+"dijkstra 4": [
+100,
+100
+],
+"activity_selector 27": [
+100,
+100
+],
+"mst_prim 34": [
+100,
+100
+],
+"lcs_length 13": [
+100,
+100
+],
+"activity_selector 34": [
+100,
+100
+],
+"articulation_points 21": [
+100,
+100
+],
+"minimum 6": [
+100,
+100
+],
+"dfs 19": [
+100,
+100
+],
+"insertion_sort 10": [
+100,
+100
+],
+"binary_search 35": [
+100,
+100
+],
+"minimum 40": [
+100,
+100
+],
+"kmp_matcher 12": [
+100,
+100
+],
+"optimal_bst 11": [
+100,
+100
+],
+"dijkstra 22": [
+100,
+100
+],
+"heapsort 8": [
+100,
+100
+],
+"naive_string_matcher 54": [
+100,
+100
+],
+"kmp_matcher 45": [
+100,
+100
+],
+"activity_selector 11": [
+100,
+100
+],
+"segments_intersect 32": [
+100,
+100
+],
+"segments_intersect 54": [
+100,
+100
+],
+"topological_sort 28": [
+100,
+100
+],
+"bfs 4": [
+100,
+100
+],
+"dfs 12": [
+100,
+100
+],
+"articulation_points 10": [
+100,
+100
+],
+"activity_selector 23": [
+100,
+100
+],
+"quickselect 57": [
+100,
+100
+],
+"mst_prim 9": [
+100,
+100
+],
+"task_scheduling 24": [
+100,
+100
+],
+"activity_selector 26": [
+100,
+100
+],
+"minimum 33": [
+100,
+100
+],
+"bubble_sort 11": [
+100,
+100
+],
+"bellman_ford 42": [
+100,
+100
+],
+"find_maximum_subarray_kadane 45": [
+100,
+100
+],
+"task_scheduling 53": [
+100,
+100
+],
+"mst_prim 36": [
+100,
+100
+],
+"quickselect 51": [
+100,
+100
+],
+"dag_shortest_paths 19": [
+100,
+100
+],
+"bellman_ford 5": [
+100,
+100
+],
+"bubble_sort 6": [
+100,
+100
+],
+"insertion_sort 33": [
+100,
+100
+],
+"mst_kruskal 5": [
+100,
+100
+],
+"topological_sort 21": [
+100,
+100
+],
+"segments_intersect 4": [
+100,
+100
+],
+"naive_string_matcher 62": [
+100,
+100
+],
+"bfs 12": [
+100,
+100
+],
+"naive_string_matcher 16": [
+100,
+100
+],
+"minimum 50": [
+100,
+100
+],
+"segments_intersect 44": [
+100,
+100
+],
+"segments_intersect 49": [
+100,
+100
+],
+"segments_intersect 34": [
+100,
+100
+],
+"find_maximum_subarray_kadane 29": [
+100,
+100
+],
+"bfs 24": [
+100,
+100
+],
+"insertion_sort 13": [
+100,
+100
+],
+"insertion_sort 36": [
+100,
+100
+],
+"bellman_ford 16": [
+100,
+100
+],
+"minimum 54": [
+100,
+100
+],
+"find_maximum_subarray_kadane 10": [
+100,
+100
+],
+"bfs 20": [
+100,
+100
+],
+"bellman_ford 12": [
+100,
+100
+],
+"graham_scan 7": [
+100,
+100
+],
+"graham_scan 5": [
+100,
+100
+],
+"activity_selector 15": [
+100,
+100
+],
+"strongly_connected_components 13": [
+100,
+100
+],
+"task_scheduling 46": [
+100,
+100
+],
+"bellman_ford 39": [
+100,
+100
+],
+"minimum 63": [
+100,
+100
+],
+"insertion_sort 18": [
+100,
+100
+],
+"quickselect 54": [
+100,
+100
+],
+"heapsort 7": [
+100,
+100
+],
+"minimum 4": [
+100,
+100
+],
+"jarvis_march 12": [
+99,
+100
+],
+"bellman_ford 45": [
+100,
+100
+],
+"topological_sort 14": [
+100,
+100
+],
+"naive_string_matcher 48": [
+100,
+100
+],
+"segments_intersect 14": [
+100,
+100
+],
+"segments_intersect 50": [
+100,
+100
+],
+"task_scheduling 31": [
+100,
+100
+],
+"find_maximum_subarray_kadane 64": [
+100,
+100
+],
+"find_maximum_subarray_kadane 15": [
+100,
+100
+],
+"find_maximum_subarray_kadane 50": [
+100,
+100
+],
+"bellman_ford 21": [
+100,
+100
+],
+"find_maximum_subarray_kadane 54": [
+100,
+100
+],
+"activity_selector 38": [
+100,
+100
+],
+"naive_string_matcher 5": [
+100,
+100
+],
+"bellman_ford 6": [
+100,
+100
+],
+"bubble_sort 10": [
+100,
+100
+],
+"segments_intersect 46": [
+100,
+100
+],
+"quickselect 37": [
+100,
+100
+],
+"jarvis_march 9": [
+100,
+100
+],
+"task_scheduling 42": [
+100,
+100
+],
+"kmp_matcher 61": [
+100,
+100
+],
+"quickselect 28": [
+100,
+100
+],
+"binary_search 18": [
+100,
+100
+],
+"binary_search 8": [
+100,
+100
+],
+"mst_kruskal 6": [
+100,
+100
+],
+"insertion_sort 23": [
+100,
+100
+],
+"strongly_connected_components 12": [
+100,
+100
+],
+"naive_string_matcher 36": [
+100,
+100
+],
+"dfs 9": [
+100,
+100
+],
+"quickselect 48": [
+100,
+100
+],
+"binary_search 41": [
+100,
+100
+],
+"minimum 42": [
+100,
+100
+],
+"mst_prim 11": [
+100,
+100
+],
+"binary_search 30": [
+100,
+100
+],
+"find_maximum_subarray_kadane 6": [
+100,
+100
+],
+"dag_shortest_paths 18": [
+100,
+100
+],
+"task_scheduling 32": [
+100,
+100
+],
+"naive_string_matcher 28": [
+100,
+100
+],
+"graham_scan 26": [
+96,
+100
+],
+"minimum 28": [
+100,
+100
+],
+"activity_selector 16": [
+100,
+100
+],
+"mst_prim 22": [
+100,
+100
+],
+"graham_scan 25": [
+96,
+100
+],
+"mst_kruskal 7": [
+100,
+100
+],
+"find_maximum_subarray_kadane 27": [
+100,
+100
+],
+"heapsort 12": [
+100,
+100
+],
+"minimum 9": [
+100,
+100
+],
+"quicksort 8": [
+100,
+100
+],
+"minimum 29": [
+100,
+100
+],
+"task_scheduling 36": [
+100,
+100
+],
+"activity_selector 40": [
+100,
+100
+],
+"heapsort 4": [
+100,
+100
+],
+"naive_string_matcher 41": [
+100,
+100
+],
+"bellman_ford 35": [
+100,
+100
+],
+"mst_prim 15": [
+100,
+100
+],
+"minimum 11": [
+100,
+100
+],
+"task_scheduling 43": [
+100,
+100
+],
+"segments_intersect 18": [
+100,
+100
+],
+"strongly_connected_components 8": [
+100,
+100
+],
+"topological_sort 19": [
+100,
+100
+],
+"bfs 47": [
+100,
+100
+],
+"insertion_sort 22": [
+100,
+100
+],
+"kmp_matcher 28": [
+100,
+100
+],
+"bfs 36": [
+100,
+100
+],
+"graham_scan 22": [
+97,
+100
+],
+"topological_sort 30": [
+100,
+100
+],
+"floyd_warshall 8": [
+100,
+100
+],
+"binary_search 4": [
+100,
+100
+],
+"bfs 17": [
+100,
+100
+],
+"task_scheduling 17": [
+100,
+100
+],
+"quickselect 45": [
+100,
+100
+],
+"kmp_matcher 33": [
+100,
+100
+],
+"bellman_ford 44": [
+100,
+100
+],
+"floyd_warshall 10": [
+100,
+100
+],
+"graham_scan 19": [
+95,
+100
+],
+"task_scheduling 34": [
+100,
+100
+],
+"bellman_ford 47": [
+100,
+100
+],
+"jarvis_march 17": [
+96,
+100
+],
+"segments_intersect 37": [
+100,
+100
+],
+"dag_shortest_paths 16": [
+100,
+100
+],
+"segments_intersect 33": [
+100,
+100
+],
+"naive_string_matcher 50": [
+100,
+100
+],
+"task_scheduling 26": [
+100,
+100
+],
+"graham_scan 29": [
+91,
+100
+],
+"naive_string_matcher 15": [
+100,
+100
+],
+"matrix_chain_order 5": [
+100,
+100
+],
+"floyd_warshall 5": [
+100,
+100
+],
+"quickselect 20": [
+100,
+100
+],
+"insertion_sort 19": [
+100,
+100
+],
+"minimum 13": [
+100,
+100
+],
+"graham_scan 40": [
+92,
+100
+],
+"naive_string_matcher 38": [
+100,
+100
+],
+"binary_search 6": [
+100,
+100
+],
+"minimum 32": [
+100,
+100
+],
+"segments_intersect 47": [
+100,
+100
+],
+"naive_string_matcher 7": [
+100,
+100
+],
+"find_maximum_subarray_kadane 38": [
+100,
+100
+],
+"topological_sort 7": [
+100,
+100
+],
+"segments_intersect 13": [
+100,
+100
+],
+"bubble_sort 7": [
+100,
+100
+],
+"quickselect 32": [
+100,
+100
+],
+"bubble_sort 14": [
+100,
+100
+],
+"quicksort 4": [
+100,
+100
+],
+"find_maximum_subarray_kadane 46": [
+100,
+100
+],
+"segments_intersect 30": [
+100,
+100
+],
+"bfs 32": [
+100,
+100
+],
+"kmp_matcher 43": [
+100,
+100
+],
+"segments_intersect 41": [
+100,
+100
+],
+"lcs_length 4": [
+100,
+100
+],
+"segments_intersect 16": [
+100,
+100
+],
+"kmp_matcher 62": [
+100,
+100
+],
+"find_maximum_subarray_kadane 25": [
+100,
+100
+],
+"bubble_sort 4": [
+100,
+100
+],
+"find_maximum_subarray_kadane 16": [
+100,
+100
+],
+"articulation_points 4": [
+100,
+100
+],
+"dfs 5": [
+100,
+100
+],
+"activity_selector 43": [
+100,
+100
+],
+"bellman_ford 19": [
+100,
+100
+],
+"optimal_bst 4": [
+100,
+100
+],
+"kmp_matcher 40": [
+100,
+100
+],
+"kmp_matcher 9": [
+100,
+100
+],
+"find_maximum_subarray_kadane 12": [
+100,
+100
+],
+"binary_search 44": [
+100,
+100
+],
+"segments_intersect 60": [
+100,
+100
+],
+"graham_scan 28": [
+88,
+100
+],
+"activity_selector 5": [
+100,
+100
+],
+"segments_intersect 17": [
+100,
+100
+],
+"task_scheduling 21": [
+100,
+100
+],
+"quickselect 47": [
+100,
+100
+],
+"activity_selector 6": [
+100,
+100
+],
+"minimum 18": [
+100,
+100
+],
+"articulation_points 9": [
+100,
+100
+],
+"topological_sort 27": [
+100,
+100
+],
+"binary_search 28": [
+100,
+100
+],
+"segments_intersect 62": [
+100,
+100
+],
+"mst_kruskal 8": [
+100,
+100
+],
+"bellman_ford 10": [
+100,
+100
+],
+"quickselect 21": [
+100,
+100
+],
+"dag_shortest_paths 6": [
+100,
+100
+],
+"minimum 53": [
+100,
+100
+],
+"naive_string_matcher 49": [
+100,
+100
+],
+"insertion_sort 28": [
+100,
+100
+],
+"quickselect 5": [
+100,
+100
+],
+"task_scheduling 51": [
+100,
+100
+],
+"topological_sort 8": [
+100,
+100
+],
+"binary_search 46": [
+100,
+100
+],
+"binary_search 47": [
+100,
+100
+],
+"dijkstra 8": [
+100,
+100
+],
+"graham_scan 16": [
+98,
+100
+],
+"minimum 21": [
+100,
+100
+],
+"find_maximum_subarray_kadane 35": [
+100,
+100
+],
+"minimum 57": [
+100,
+100
+],
+"naive_string_matcher 44": [
+100,
+100
+],
+"mst_kruskal 9": [
+100,
+100
+],
+"kmp_matcher 18": [
+100,
+100
+],
+"minimum 26": [
+100,
+100
+],
+"activity_selector 9": [
+100,
+100
+],
+"bfs 54": [
+100,
+100
+],
+"matrix_chain_order 4": [
+100,
+100
+],
+"jarvis_march 15": [
+100,
+100
+],
+"graham_scan 31": [
+96,
+100
+],
+"activity_selector 32": [
+100,
+100
+],
+"kmp_matcher 63": [
+100,
+100
+],
+"dfs 23": [
+100,
+100
+],
+"find_maximum_subarray_kadane 7": [
+100,
+100
+],
+"quickselect 29": [
+100,
+100
+],
+"minimum 35": [
+100,
+100
+],
+"task_scheduling 55": [
+100,
+100
+],
+"task_scheduling 9": [
+100,
+100
+],
+"strongly_connected_components 21": [
+100,
+100
+],
+"dfs 13": [
+100,
+100
+],
+"quicksort 16": [
+100,
+100
+],
+"dag_shortest_paths 22": [
+100,
+100
+],
+"find_maximum_subarray_kadane 11": [
+100,
+100
+],
+"naive_string_matcher 43": [
+100,
+100
+],
+"activity_selector 51": [
+100,
+100
+],
+"graham_scan 9": [
+100,
+100
+],
+"lcs_length 6": [
+100,
+100
+],
+"task_scheduling 49": [
+100,
+100
+],
+"naive_string_matcher 32": [
+100,
+100
+],
+"bellman_ford 40": [
+100,
+100
+],
+"quickselect 25": [
+100,
+100
+],
+"quicksort 13": [
+100,
+100
+],
+"binary_search 10": [
+100,
+100
+],
+"minimum 41": [
+100,
+100
+],
+"task_scheduling 5": [
+100,
+100
+],
+"insertion_sort 7": [
+100,
+100
+],
+"minimum 38": [
+100,
+100
+],
+"binary_search 26": [
+100,
+100
+],
+"task_scheduling 58": [
+100,
+100
+],
+"mst_kruskal 12": [
+100,
+100
+],
+"segments_intersect 26": [
+100,
+100
+],
+"matrix_chain_order 13": [
+100,
+100
+],
+"segments_intersect 28": [
+100,
+100
+],
+"task_scheduling 41": [
+100,
+100
+],
+"dag_shortest_paths 12": [
+100,
+100
+],
+"activity_selector 14": [
+100,
+100
+],
+"dijkstra 24": [
+100,
+100
+],
+"binary_search 39": [
+100,
+100
+],
+"mst_kruskal 11": [
+100,
+100
+],
+"kmp_matcher 16": [
+100,
+100
+],
+"kmp_matcher 38": [
+100,
+100
+],
+"naive_string_matcher 12": [
+100,
+100
+],
+"lcs_length 11": [
+100,
+100
+],
+"activity_selector 54": [
+100,
+100
+],
+"binary_search 20": [
+100,
+100
+],
+"bridges 5": [
+100,
+100
+],
+"lcs_length 12": [
+100,
+100
+],
+"graham_scan 12": [
+99,
+100
+],
+"mst_prim 25": [
+100,
+100
+],
+"dijkstra 34": [
+100,
+100
+],
+"task_scheduling 19": [
+100,
+100
+],
+"segments_intersect 27": [
+100,
+100
+],
+"binary_search 12": [
+100,
+100
+],
+"bfs 34": [
+100,
+100
+],
+"dag_shortest_paths 14": [
+99,
+100
+],
+"find_maximum_subarray_kadane 8": [
+100,
+100
+],
+"naive_string_matcher 19": [
+100,
+100
+],
+"find_maximum_subarray_kadane 37": [
+100,
+100
+],
+"dfs 17": [
+100,
+100
+],
+"floyd_warshall 13": [
+100,
+100
+],
+"bellman_ford 11": [
+100,
+100
+],
+"bfs 22": [
+100,
+100
+],
+"task_scheduling 45": [
+100,
+100
+],
+"binary_search 51": [
+100,
+100
+],
+"strongly_connected_components 19": [
+100,
+100
+],
+"segments_intersect 45": [
+100,
+100
+],
+"mst_prim 4": [
+100,
+100
+],
+"find_maximum_subarray_kadane 52": [
+100,
+100
+],
+"quickselect 30": [
+100,
+100
+],
+"bubble_sort 9": [
+100,
+100
+],
+"task_scheduling 38": [
+100,
+100
+],
+"jarvis_march 8": [
+98,
+100
+],
+"activity_selector 25": [
+100,
+100
+],
+"heapsort 9": [
+100,
+100
+],
+"graham_scan 23": [
+92,
+100
+],
+"segments_intersect 21": [
+100,
+100
+],
+"mst_prim 21": [
+100,
+100
+],
+"binary_search 63": [
+100,
+100
+],
+"minimum 62": [
+100,
+100
+],
+"task_scheduling 27": [
+100,
+100
+],
+"activity_selector 37": [
+100,
+100
+],
+"bridges 6": [
+100,
+100
+],
+"bellman_ford 18": [
+100,
+100
+],
+"lcs_length 14": [
+100,
+100
+],
+"activity_selector 52": [
+100,
+100
+],
+"segments_intersect 12": [
+100,
+100
+],
+"quickselect 64": [
+100,
+100
+],
+"kmp_matcher 44": [
+100,
+100
+],
+"insertion_sort 35": [
+100,
+100
+],
+"kmp_matcher 55": [
+100,
+100
+],
+"dfs 20": [
+100,
+100
+],
+"insertion_sort 24": [
+100,
+100
+],
+"naive_string_matcher 46": [
+100,
+100
+],
+"bfs 48": [
+100,
+100
+],
+"segments_intersect 61": [
+100,
+100
+],
+"task_scheduling 7": [
+100,
+100
+],
+"quicksort 9": [
+100,
+100
+],
+"bfs 53": [
+100,
+100
+],
+"mst_prim 14": [
+100,
+100
+],
+"dfs 7": [
+100,
+100
+],
+"binary_search 61": [
+100,
+100
+],
+"bfs 42": [
+100,
+100
+],
+"dag_shortest_paths 9": [
+100,
+100
+],
+"activity_selector 13": [
+100,
+100
+],
+"quickselect 52": [
+100,
+100
+],
+"bellman_ford 22": [
+100,
+100
+],
+"activity_selector 12": [
+100,
+100
+],
+"activity_selector 56": [
+100,
+100
+],
+"dag_shortest_paths 17": [
+100,
+100
+],
+"floyd_warshall 11": [
+100,
+100
+],
+"optimal_bst 14": [
+100,
+100
+],
+"topological_sort 15": [
+100,
+100
+],
+"lcs_length 7": [
+100,
+100
+],
+"kmp_matcher 31": [
+100,
+100
+],
+"jarvis_march 13": [
+98,
+100
+],
+"topological_sort 22": [
+100,
+100
+],
+"quickselect 39": [
+100,
+100
+],
+"binary_search 9": [
+100,
+100
+],
+"articulation_points 14": [
+100,
+100
+],
+"binary_search 32": [
+100,
+100
+],
+"task_scheduling 28": [
+100,
+100
+],
+"minimum 39": [
+100,
+100
+],
+"bubble_sort 13": [
+100,
+100
+],
+"topological_sort 26": [
+100,
+100
+],
+"dijkstra 26": [
+100,
+100
+],
+"articulation_points 11": [
+100,
+100
+],
+"quickselect 40": [
+100,
+100
+],
+"bellman_ford 15": [
+100,
+100
+],
+"minimum 44": [
+100,
+100
+],
+"binary_search 52": [
+100,
+100
+],
+"topological_sort 16": [
+100,
+100
+],
+"segments_intersect 19": [
+100,
+100
+],
+"insertion_sort 32": [
+100,
+100
+],
+"kmp_matcher 49": [
+100,
+100
+],
+"bellman_ford 33": [
+100,
+100
+],
+"dijkstra 28": [
+100,
+100
+],
+"dijkstra 5": [
+100,
+100
+],
+"matrix_chain_order 15": [
+100,
+100
+],
+"binary_search 56": [
+100,
+100
+],
+"dfs 21": [
+100,
+100
+],
+"dfs 28": [
+100,
+100
+],
+"kmp_matcher 5": [
+100,
+100
+],
+"kmp_matcher 14": [
+100,
+100
+],
+"floyd_warshall 12": [
+100,
+100
+],
+"insertion_sort 6": [
+100,
+100
+],
+"naive_string_matcher 60": [
+100,
+100
+],
+"task_scheduling 18": [
+100,
+100
+],
+"graham_scan 30": [
+91,
+100
+],
+"strongly_connected_components 10": [
+100,
+100
+],
+"task_scheduling 39": [
+100,
+100
+],
+"articulation_points 13": [
+100,
+100
+],
+"mst_prim 13": [
+100,
+100
+],
+"activity_selector 30": [
+100,
+100
+],
+"mst_prim 29": [
+100,
+100
+],
+"jarvis_march 16": [
+98,
+100
+],
+"graham_scan 4": [
+100,
+100
+],
+"bellman_ford 8": [
+100,
+100
+],
+"bfs 35": [
+100,
+100
+],
+"naive_string_matcher 21": [
+100,
+100
+],
+"dfs 25": [
+100,
+100
+],
+"lcs_length 10": [
+100,
+100
+],
+"task_scheduling 23": [
+100,
+100
+],
+"lcs_length 8": [
+100,
+100
+],
+"binary_search 13": [
+100,
+100
+],
+"naive_string_matcher 64": [
+100,
+100
+],
+"bubble_sort 5": [
+100,
+100
+],
+"activity_selector 20": [
+100,
+100
+],
+"topological_sort 25": [
+100,
+100
+],
+"bfs 58": [
+100,
+100
+],
+"find_maximum_subarray_kadane 40": [
+100,
+100
+],
+"mst_prim 7": [
+100,
+100
+],
+"quickselect 7": [
+100,
+100
+],
+"activity_selector 57": [
+100,
+100
+],
+"quickselect 8": [
+100,
+100
+],
+"graham_scan 18": [
+96,
+100
+],
+"articulation_points 15": [
+100,
+100
+],
+"task_scheduling 16": [
+100,
+100
+],
+"segments_intersect 29": [
+100,
+100
+],
+"binary_search 19": [
+100,
+100
+],
+"quickselect 41": [
+100,
+100
+],
+"find_maximum_subarray_kadane 34": [
+100,
+100
+],
+"find_maximum_subarray_kadane 20": [
+100,
+100
+],
+"find_maximum_subarray_kadane 5": [
+100,
+100
+],
+"binary_search 43": [
+100,
+100
+],
+"binary_search 50": [
+100,
+100
+],
+"kmp_matcher 53": [
+100,
+100
+],
+"floyd_warshall 6": [
+100,
+100
+],
+"find_maximum_subarray_kadane 57": [
+100,
+100
+],
+"kmp_matcher 15": [
+100,
+100
+],
+"binary_search 21": [
+100,
+100
+],
+"kmp_matcher 22": [
+100,
+100
+],
+"minimum 27": [
+100,
+100
+],
+"dfs 6": [
+100,
+100
+],
+"topological_sort 6": [
+100,
+100
+],
+"articulation_points 12": [
+100,
+100
+],
+"quickselect 12": [
+100,
+100
+],
+"graham_scan 27": [
+91,
+100
+],
+"graham_scan 20": [
+97,
+100
+],
+"dijkstra 29": [
+100,
+100
+],
+"activity_selector 44": [
+100,
+100
+],
+"matrix_chain_order 9": [
+100,
+100
+],
+"find_maximum_subarray_kadane 13": [
+100,
+100
+],
+"activity_selector 59": [
+100,
+100
+],
+"quickselect 34": [
+100,
+100
+],
+"binary_search 15": [
+100,
+100
+],
+"minimum 56": [
+100,
+100
+],
+"dijkstra 32": [
+100,
+100
+],
+"kmp_matcher 60": [
+100,
+100
+],
+"optimal_bst 6": [
+100,
+100
+],
+"bfs 30": [
+100,
+100
+],
+"minimum 36": [
+100,
+100
+],
+"segments_intersect 25": [
+100,
+100
+],
+"naive_string_matcher 26": [
+100,
+100
+],
+"kmp_matcher 27": [
+100,
+100
+],
+"binary_search 36": [
+100,
+100
+],
+"naive_string_matcher 55": [
+100,
+100
+],
+"quickselect 14": [
+100,
+100
+],
+"segments_intersect 10": [
+100,
+100
+],
+"dijkstra 20": [
+100,
+100
+],
+"mst_prim 6": [
+100,
+100
+],
+"bellman_ford 25": [
+100,
+100
+],
+"dijkstra 30": [
+100,
+100
+],
+"optimal_bst 9": [
+100,
+100
+],
+"mst_prim 33": [
+100,
+100
+],
+"minimum 61": [
+100,
+100
+],
+"find_maximum_subarray_kadane 42": [
+100,
+100
+],
+"bellman_ford 30": [
+100,
+100
+],
+"task_scheduling 50": [
+100,
+100
+],
+"find_maximum_subarray_kadane 18": [
+100,
+100
+],
+"jarvis_march 7": [
+100,
+100
+],
+"dijkstra 9": [
+100,
+100
+],
+"bellman_ford 28": [
+100,
+100
+],
+"bfs 37": [
+100,
+100
+],
+"graham_scan 38": [
+91,
+100
+],
+"kmp_matcher 10": [
+100,
+100
+],
+"graham_scan 10": [
+99,
+100
+],
+"segments_intersect 7": [
+100,
+100
+],
+"naive_string_matcher 61": [
+100,
+100
+],
+"insertion_sort 8": [
+100,
+100
+],
+"dag_shortest_paths 7": [
+100,
+100
+],
+"articulation_points 17": [
+100,
+100
+],
+"floyd_warshall 9": [
+100,
+100
+],
+"matrix_chain_order 11": [
+100,
+100
+],
+"bfs 31": [
+100,
+100
+],
+"find_maximum_subarray_kadane 33": [
+100,
+100
+],
+"quickselect 16": [
+100,
+100
+],
+"quicksort 14": [
+100,
+100
+],
+"bellman_ford 46": [
+100,
+100
+],
+"dijkstra 16": [
+100,
+100
+],
+"dfs 24": [
+100,
+100
+],
+"task_scheduling 40": [
+100,
+100
+],
+"dijkstra 21": [
+100,
+100
+],
+"find_maximum_subarray_kadane 14": [
+100,
+100
+],
+"task_scheduling 4": [
+100,
+100
+],
+"mst_prim 24": [
+100,
+100
+],
+"activity_selector 39": [
+100,
+100
+],
+"kmp_matcher 29": [
+100,
+100
+],
+"segments_intersect 59": [
+100,
+100
+],
+"quickselect 36": [
+100,
+100
+],
+"insertion_sort 12": [
+100,
+100
+],
+"kmp_matcher 20": [
+100,
+100
+],
+"segments_intersect 36": [
+100,
+100
+],
+"find_maximum_subarray_kadane 39": [
+100,
+100
+],
+"dijkstra 25": [
+100,
+100
+],
+"bfs 59": [
+100,
+100
+],
+"dfs 15": [
+100,
+100
+],
+"mst_prim 19": [
+100,
+100
+],
+"kmp_matcher 50": [
+100,
+100
+],
+"quickselect 10": [
+100,
+100
+],
+"bellman_ford 20": [
+100,
+100
+],
+"articulation_points 24": [
+100,
+100
+],
+"activity_selector 55": [
+100,
+100
+],
+"kmp_matcher 19": [
+100,
+100
+],
+"heapsort 11": [
+100,
+100
+],
+"task_scheduling 6": [
+100,
+100
+],
+"dfs 16": [
+100,
+100
+],
+"dijkstra 13": [
+100,
+100
+],
+"binary_search 5": [
+100,
+100
+],
+"mst_kruskal 10": [
+100,
+100
+],
+"naive_string_matcher 45": [
+100,
+100
+],
+"quickselect 42": [
+100,
+100
+],
+"find_maximum_subarray_kadane 30": [
+100,
+100
+],
+"binary_search 45": [
+100,
+100
+],
+"bellman_ford 29": [
+100,
+100
+],
+"topological_sort 24": [
+100,
+100
+],
+"dfs 10": [
+100,
+100
+],
+"task_scheduling 33": [
+100,
+100
+],
+"minimum 17": [
+100,
+100
+],
+"quickselect 24": [
+100,
+100
+],
+"jarvis_march 6": [
+99,
+100
+],
+"insertion_sort 25": [
+100,
+100
+],
+"strongly_connected_components 14": [
+100,
+100
+],
+"quicksort 7": [
+100,
+100
+],
+"quickselect 27": [
+100,
+100
+],
+"insertion_sort 21": [
+100,
+100
+],
+"dag_shortest_paths 8": [
+100,
+100
+],
+"lcs_length 5": [
+100,
+100
+],
+"binary_search 59": [
+100,
+100
+],
+"floyd_warshall 7": [
+100,
+100
+],
+"naive_string_matcher 14": [
+100,
+100
+],
+"graham_scan 39": [
+92,
+100
+],
+"bellman_ford 34": [
+100,
+100
+],
+"bellman_ford 23": [
+100,
+100
+],
+"dfs 26": [
+100,
+100
+],
+"find_maximum_subarray_kadane 4": [
+100,
+100
+],
+"kmp_matcher 34": [
+100,
+100
+],
+"jarvis_march 10": [
+99,
+100
+],
+"find_maximum_subarray_kadane 61": [
+100,
+100
+],
+"naive_string_matcher 51": [
+100,
+100
+],
+"insertion_sort 15": [
+100,
+100
+],
+"find_maximum_subarray_kadane 36": [
+100,
+100
+],
+"naive_string_matcher 31": [
+100,
+100
+],
+"dijkstra 19": [
+100,
+100
+],
+"bfs 43": [
+100,
+100
+],
+"optimal_bst 5": [
+100,
+100
+],
+"naive_string_matcher 59": [
+100,
+100
+],
+"bfs 25": [
+100,
+100
+],
+"topological_sort 10": [
+100,
+100
+],
+"bfs 23": [
+100,
+100
+],
+"heapsort 5": [
+100,
+100
+],
+"articulation_points 22": [
+100,
+100
+],
+"insertion_sort 16": [
+100,
+100
+],
+"minimum 20": [
+100,
+100
+],
+"activity_selector 36": [
+100,
+100
+],
+"quicksort 10": [
+100,
+100
+],
+"mst_prim 31": [
+100,
+100
+],
+"insertion_sort 30": [
+100,
+100
+],
+"graham_scan 13": [
+98,
+100
+],
+"minimum 25": [
+100,
+100
+],
+"graham_scan 42": [
+95,
+100
+],
+"optimal_bst 12": [
+100,
+100
+],
+"binary_search 37": [
+100,
+100
+],
+"bfs 46": [
+100,
+100
+],
+"bfs 11": [
+100,
+100
+],
+"kmp_matcher 41": [
+100,
+100
+],
+"naive_string_matcher 40": [
+100,
+100
+],
+"bfs 19": [
+100,
+100
+],
+"topological_sort 9": [
+100,
+100
+],
+"dijkstra 12": [
+100,
+100
+],
+"dag_shortest_paths 25": [
+99,
+100
+],
+"segments_intersect 35": [
+100,
+100
+],
+"binary_search 58": [
+100,
+100
+],
+"graham_scan 34": [
+95,
+100
+],
+"bellman_ford 24": [
+100,
+100
+],
+"heapsort 6": [
+100,
+100
+],
+"activity_selector 49": [
+100,
+100
+],
+"mst_prim 23": [
+100,
+100
+],
+"kmp_matcher 17": [
+100,
+100
+],
+"graham_scan 14": [
+98,
+100
+],
+"insertion_sort 14": [
+100,
+100
+],
+"binary_search 38": [
+100,
+100
+],
+"strongly_connected_components 16": [
+100,
+100
+],
+"bridges 4": [
+100,
+100
+],
+"mst_prim 28": [
+100,
+100
+],
+"kmp_matcher 23": [
+100,
+100
+],
+"insertion_sort 34": [
+100,
+100
+],
+"naive_string_matcher 4": [
+100,
+100
+],
+"topological_sort 20": [
+100,
+100
+],
+"dijkstra 18": [
+100,
+100
+],
+"articulation_points 26": [
+100,
+100
+],
+"segments_intersect 8": [
+100,
+100
+],
+"binary_search 22": [
+100,
+100
+],
+"graham_scan 15": [
+100,
+100
+],
+"strongly_connected_components 20": [
+100,
+100
+],
+"naive_string_matcher 20": [
+100,
+100
+],
+"binary_search 33": [
+100,
+100
+],
+"binary_search 27": [
+100,
+100
+],
+"binary_search 57": [
+100,
+100
+],
+"quickselect 61": [
+100,
+100
+],
+"dfs 14": [
+100,
+100
+],
+"naive_string_matcher 24": [
+100,
+100
+],
+"topological_sort 23": [
+100,
+100
+],
+"bellman_ford 36": [
+100,
+100
+],
+"kmp_matcher 35": [
+100,
+100
+],
+"bfs 55": [
+100,
+100
+],
+"naive_string_matcher 22": [
+100,
+100
+],
+"binary_search 7": [
+100,
+100
+],
+"optimal_bst 7": [
+100,
+100
+],
+"quicksort 15": [
+100,
+100
+],
+"minimum 45": [
+100,
+100
+],
+"segments_intersect 31": [
+100,
+100
+],
+"insertion_sort 29": [
+100,
+100
+],
+"find_maximum_subarray_kadane 17": [
+100,
+100
+],
+"bfs 28": [
+100,
+100
+],
+"kmp_matcher 36": [
+100,
+100
+],
+"quickselect 13": [
+100,
+100
+],
+"kmp_matcher 4": [
+100,
+100
+],
+"naive_string_matcher 11": [
+100,
+100
+],
+"optimal_bst 8": [
+100,
+100
+],
+"mst_prim 12": [
+100,
+100
+],
+"naive_string_matcher 10": [
+100,
+100
+],
+"segments_intersect 55": [
+100,
+100
+],
+"kmp_matcher 47": [
+100,
+100
+],
+"task_scheduling 60": [
+100,
+100
+],
+"segments_intersect 63": [
+100,
+100
+],
+"kmp_matcher 32": [
+100,
+100
+],
+"quickselect 11": [
+100,
+100
+],
+"binary_search 23": [
+100,
+100
+],
+"activity_selector 7": [
+100,
+100
+],
+"matrix_chain_order 7": [
+100,
+100
+],
+"bfs 52": [
+100,
+100
+],
+"quickselect 59": [
+100,
+100
+],
+"bubble_sort 12": [
+100,
+100
+],
+"binary_search 55": [
+100,
+100
+],
+"kmp_matcher 59": [
+100,
+100
+],
+"segments_intersect 20": [
+100,
+100
+],
+"bellman_ford 37": [
+100,
+100
+],
+"naive_string_matcher 29": [
+100,
+100
+],
+"activity_selector 48": [
+100,
+100
+],
+"quickselect 15": [
+100,
+100
+],
+"activity_selector 53": [
+100,
+100
+],
+"quickselect 6": [
+100,
+100
+],
+"find_maximum_subarray_kadane 43": [
+100,
+100
+],
+"activity_selector 19": [
+100,
+100
+],
+"binary_search 49": [
+100,
+100
+],
+"topological_sort 12": [
+100,
+100
+],
+"topological_sort 17": [
+100,
+100
+],
+"find_maximum_subarray_kadane 62": [
+100,
+100
+],
+"activity_selector 42": [
+100,
+100
+],
+"task_scheduling 52": [
+100,
+100
+],
+"kmp_matcher 48": [
+100,
+100
+],
+"segments_intersect 39": [
+100,
+100
+],
+"naive_string_matcher 63": [
+100,
+100
+],
+"segments_intersect 22": [
+100,
+100
+],
+"articulation_points 25": [
+100,
+100
+],
+"task_scheduling 14": [
+100,
+100
+]
+}
+}

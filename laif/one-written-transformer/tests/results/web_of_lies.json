@@ -1,0 +1,15 @@
+{
+ "task": "web_of_lies",
+ "correct": 180,
+ "items": 180,
+ "parts": {
+  "": [
+   180,
+   180
+  ]
+ },
+ "loops_median": 677267,
+ "loops_max": 1858247,
+ "seconds": 51,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}

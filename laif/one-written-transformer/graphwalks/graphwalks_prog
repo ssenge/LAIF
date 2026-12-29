@@ -1,0 +1,161 @@
+# Each 25-byte edge contributes two occurrences. Append the query last.
+# Zero is the empty list. All arrays and scalars start at zero.
+out=array(864016)
+ref=array(144002)
+link=array(144002)
+node=array(144002)
+adj=array(144002)
+seen=array(144002)
+queue=array(144002)
+bucket=array(103)
+last=array(103)
+
+# Skip worked examples. Locate "<end example>" and its following header.
+while 1:
+    if text[p]=='<' and text[p+1]=='e':
+        break
+    p=p+1
+p=p+82
+while text[p]!=10:
+    count=count+1
+    ref[count]=p
+    link[count]=count-1
+    count=count+1
+    ref[count]=p+14
+    link[count]=count-1
+    p=p+25
+query=count+1
+link[query]=count
+if text[p+13]=='F':
+    ref[query]=p+38
+    reverse=1
+    depth=1
+else:
+    ref[query]=p+37
+    p=p+91
+    while text[p]!=' ' and depth<=count:
+        twice=depth+depth
+        four=twice+twice
+        depth=four+four+twice+text[p]-48
+        p=p+1
+
+# Ten LSD radix passes. Pushing reverses each bucket, so alternate
+# descending and ascending order, starting with descending on digit 9.
+item=query
+digit=9
+descending=1
+while digit>=0:
+    while item:
+        tail=link[item]
+        offset=ref[item]
+        ch=text[offset+digit]
+        old=bucket[ch]
+        bucket[ch]=item
+        link[item]=old
+        if old==0:
+            last[ch]=item
+        item=tail
+    if descending:
+        ch=48
+        delta=1
+        descending=0
+    else:
+        ch=102
+        delta=-1
+        descending=1
+    while ch>=48 and ch<=102:
+        first=bucket[ch]
+        if first:
+            end=last[ch]
+            link[end]=item
+            item=first
+            bucket[ch]=0
+        ch=ch+delta
+        if ch==58:
+            ch=97
+        if ch==96:
+            ch=57
+    digit=digit-1
+
+# Use the first occurrence of each run as its numeric ID and spelling.
+rep=item
+prev=ref[rep]
+while item:
+    here=ref[item]
+    if (text[here]!=text[prev] or text[here+1]!=text[prev+1] or
+        text[here+2]!=text[prev+2] or text[here+3]!=text[prev+3] or
+        text[here+4]!=text[prev+4] or text[here+5]!=text[prev+5] or
+        text[here+6]!=text[prev+6] or text[here+7]!=text[prev+7] or
+        text[here+8]!=text[prev+8] or text[here+9]!=text[prev+9]):
+        rep=item
+        prev=here
+    node[item]=rep
+    item=link[item]
+
+# Store the destination in the even slot of each pair.
+edge=1
+while edge<query:
+    src=node[edge]
+    if reverse:
+        dst=src
+        src=node[edge+1]
+        node[edge+1]=dst
+    old=adj[src]
+    link[edge]=old
+    adj[src]=edge
+    edge=edge+2
+
+start=node[query]
+seen[start]=1
+queue[0]=start
+back=1
+front=0
+while depth>0 and front<back:
+    cut=back
+    while front<cut:
+        src=queue[front]
+        front=front+1
+        edge=adj[src]
+        while edge:
+            dst=node[edge+1]
+            if seen[dst]==0:
+                seen[dst]=1
+                queue[back]=dst
+                back=back+1
+            edge=link[edge]
+    depth=depth-1
+
+out[0]='F'
+out[1]='i'
+out[2]='n'
+out[3]='a'
+out[4]='l'
+out[5]=' '
+out[6]='A'
+out[7]='n'
+out[8]='s'
+out[9]='w'
+out[10]='e'
+out[11]='r'
+out[12]=':'
+out[13]=' '
+out[14]='['
+n=15
+if depth==0 and front==0:
+    front=1
+while front<back:
+    if n!=15:
+        out[n]=','
+        out[n+1]=' '
+        n=n+2
+    src=queue[front]
+    p=ref[src]
+    end=p+10
+    while p<end:
+        ch=text[p]
+        out[n]=ch
+        n=n+1
+        p=p+1
+    front=front+1
+out[n]=']'
+halt()

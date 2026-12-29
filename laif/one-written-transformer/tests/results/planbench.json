@@ -1,0 +1,23 @@
+{
+ "task": "planbench",
+ "correct": 1000,
+ "items": 1000,
+ "parts": {
+  "blocksworld": [
+   400,
+   400
+  ],
+  "logistics": [
+   200,
+   200
+  ],
+  "mystery_blocksworld": [
+   400,
+   400
+  ]
+ },
+ "loops_median": 36879,
+ "loops_max": 136521,
+ "seconds": 52,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}

@@ -1,0 +1,15 @@
+{
+ "task": "boolean_expressions",
+ "correct": 250,
+ "items": 250,
+ "parts": {
+  "": [
+   250,
+   250
+  ]
+ },
+ "loops_median": 701,
+ "loops_max": 749,
+ "seconds": 10,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}

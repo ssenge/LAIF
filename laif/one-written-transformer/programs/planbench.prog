@@ -1,0 +1,521 @@
+# Read only the final [STATEMENT]. Retain pointers into the prompt
+# for colour names and logistics identifiers.
+out=array(10000)
+ptr=array(1000)
+word=array(1000)
+name=array(128)
+below=array(128)
+above=array(128)
+goal=array(128)
+airport=array(58)
+truck=array(58)
+park=array(7001)
+origin=array(58)
+while seen<2:
+    if text[p]=='[' and text[p+1]=='S':
+        seen=seen+1
+    p=p+1
+while text[p]!=',':
+    p=p+1
+p=p+2
+if text[p]=='l':
+    logistics=1
+elif text[p]!='t':
+    mystery=1
+while section<2:
+    while text[p]!='.':
+        if text[p]<=32 or text[p]==',':
+            p=p+1
+        else:
+            ptr[n]=p
+            h=0
+            while text[p]>=48:
+                h=h+text[p]
+                p=p+1
+            word[n]=h
+            n=n+1
+    if section==0:
+        split=n
+    p=p+1
+    section=section+1
+if logistics:
+    jump(deliver)
+
+# Dismantle every tower to singleton blocks. Reassemble goal
+# edges only after the support has reached its final position.
+i=0
+while i<n:
+    if (word[i]=='craves' and text[ptr[i]]=='c') or (word[i]=='on' and word[i+1]=='top'):
+        if mystery:
+            j=ptr[i-1]
+            k=ptr[i+2]
+        else:
+            j=ptr[i-3]
+            k=ptr[i+4]
+        x=text[j]
+        y=text[k]
+        name[x]=j
+        name[y]=k
+        if i<split:
+            below[x]=y
+            above[y]=x
+            edges=edges+1
+        else:
+            goal[x]=y
+            goals=goals+1
+    i=i+1
+while edges:
+    x=97
+    while x<=122:
+        y=below[x]
+        if y and above[x]==0:
+            if mystery:
+                # "feast object "
+                out[o+0]="f"
+                out[o+1]="e"
+                out[o+2]="a"
+                out[o+3]="s"
+                out[o+4]="t"
+                out[o+5]=" "
+                out[o+6]="o"
+                out[o+7]="b"
+                out[o+8]="j"
+                out[o+9]="e"
+                out[o+10]="c"
+                out[o+11]="t"
+                out[o+12]=" "
+                o=o+13
+                first()
+                # " from object "
+                out[o+0]=" "
+                out[o+1]="f"
+                out[o+2]="r"
+                out[o+3]="o"
+                out[o+4]="m"
+                out[o+5]=" "
+                out[o+6]="o"
+                out[o+7]="b"
+                out[o+8]="j"
+                out[o+9]="e"
+                out[o+10]="c"
+                out[o+11]="t"
+                out[o+12]=" "
+                o=o+13
+                second()
+                # "succumb object "
+                out[o+0]="s"
+                out[o+1]="u"
+                out[o+2]="c"
+                out[o+3]="c"
+                out[o+4]="u"
+                out[o+5]="m"
+                out[o+6]="b"
+                out[o+7]=" "
+                out[o+8]="o"
+                out[o+9]="b"
+                out[o+10]="j"
+                out[o+11]="e"
+                out[o+12]="c"
+                out[o+13]="t"
+                out[o+14]=" "
+                o=o+15
+                first()
+                # "\n"
+                out[o+0]="\n"
+                o=o+1
+            else:
+                # "unstack the "
+                out[o+0]="u"
+                out[o+1]="n"
+                out[o+2]="s"
+                out[o+3]="t"
+                out[o+4]="a"
+                out[o+5]="c"
+                out[o+6]="k"
+                out[o+7]=" "
+                out[o+8]="t"
+                out[o+9]="h"
+                out[o+10]="e"
+                out[o+11]=" "
+                o=o+12
+                first()
+                # " block from on top of the "
+                out[o+0]=" "
+                out[o+1]="b"
+                out[o+2]="l"
+                out[o+3]="o"
+                out[o+4]="c"
+                out[o+5]="k"
+                out[o+6]=" "
+                out[o+7]="f"
+                out[o+8]="r"
+                out[o+9]="o"
+                out[o+10]="m"
+                out[o+11]=" "
+                out[o+12]="o"
+                out[o+13]="n"
+                out[o+14]=" "
+                out[o+15]="t"
+                out[o+16]="o"
+                out[o+17]="p"
+                out[o+18]=" "
+                out[o+19]="o"
+                out[o+20]="f"
+                out[o+21]=" "
+                out[o+22]="t"
+                out[o+23]="h"
+                out[o+24]="e"
+                out[o+25]=" "
+                o=o+26
+                second()
+                # "put down the "
+                out[o+0]="p"
+                out[o+1]="u"
+                out[o+2]="t"
+                out[o+3]=" "
+                out[o+4]="d"
+                out[o+5]="o"
+                out[o+6]="w"
+                out[o+7]="n"
+                out[o+8]=" "
+                out[o+9]="t"
+                out[o+10]="h"
+                out[o+11]="e"
+                out[o+12]=" "
+                o=o+13
+                first()
+                # " block\n"
+                out[o+0]=" "
+                out[o+1]="b"
+                out[o+2]="l"
+                out[o+3]="o"
+                out[o+4]="c"
+                out[o+5]="k"
+                out[o+6]="\n"
+                o=o+7
+            above[y]=0
+            below[x]=0
+            edges=edges-1
+        x=x+1
+while goals:
+    x=97
+    while x<=122:
+        y=goal[x]
+        if y and goal[y]==0:
+            if mystery:
+                # "attack object "
+                out[o+0]="a"
+                out[o+1]="t"
+                out[o+2]="t"
+                out[o+3]="a"
+                out[o+4]="c"
+                out[o+5]="k"
+                out[o+6]=" "
+                out[o+7]="o"
+                out[o+8]="b"
+                out[o+9]="j"
+                out[o+10]="e"
+                out[o+11]="c"
+                out[o+12]="t"
+                out[o+13]=" "
+                o=o+14
+                first()
+                # "\novercome object "
+                out[o+0]="\n"
+                out[o+1]="o"
+                out[o+2]="v"
+                out[o+3]="e"
+                out[o+4]="r"
+                out[o+5]="c"
+                out[o+6]="o"
+                out[o+7]="m"
+                out[o+8]="e"
+                out[o+9]=" "
+                out[o+10]="o"
+                out[o+11]="b"
+                out[o+12]="j"
+                out[o+13]="e"
+                out[o+14]="c"
+                out[o+15]="t"
+                out[o+16]=" "
+                o=o+17
+                first()
+                # " from object "
+                out[o+0]=" "
+                out[o+1]="f"
+                out[o+2]="r"
+                out[o+3]="o"
+                out[o+4]="m"
+                out[o+5]=" "
+                out[o+6]="o"
+                out[o+7]="b"
+                out[o+8]="j"
+                out[o+9]="e"
+                out[o+10]="c"
+                out[o+11]="t"
+                out[o+12]=" "
+                o=o+13
+            else:
+                # "pick up the "
+                out[o+0]="p"
+                out[o+1]="i"
+                out[o+2]="c"
+                out[o+3]="k"
+                out[o+4]=" "
+                out[o+5]="u"
+                out[o+6]="p"
+                out[o+7]=" "
+                out[o+8]="t"
+                out[o+9]="h"
+                out[o+10]="e"
+                out[o+11]=" "
+                o=o+12
+                first()
+                # " block\nstack the "
+                out[o+0]=" "
+                out[o+1]="b"
+                out[o+2]="l"
+                out[o+3]="o"
+                out[o+4]="c"
+                out[o+5]="k"
+                out[o+6]="\n"
+                out[o+7]="s"
+                out[o+8]="t"
+                out[o+9]="a"
+                out[o+10]="c"
+                out[o+11]="k"
+                out[o+12]=" "
+                out[o+13]="t"
+                out[o+14]="h"
+                out[o+15]="e"
+                out[o+16]=" "
+                o=o+17
+                first()
+                # " block on top of the "
+                out[o+0]=" "
+                out[o+1]="b"
+                out[o+2]="l"
+                out[o+3]="o"
+                out[o+4]="c"
+                out[o+5]="k"
+                out[o+6]=" "
+                out[o+7]="o"
+                out[o+8]="n"
+                out[o+9]=" "
+                out[o+10]="t"
+                out[o+11]="o"
+                out[o+12]="p"
+                out[o+13]=" "
+                out[o+14]="o"
+                out[o+15]="f"
+                out[o+16]=" "
+                out[o+17]="t"
+                out[o+18]="h"
+                out[o+19]="e"
+                out[o+20]=" "
+                o=o+21
+            second()
+            goal[x]=0
+            goals=goals-1
+        x=x+1
+jump(done)
+
+def first():
+    at=name[x]
+    copy()
+
+def second():
+    at=name[y]
+    copy()
+    if mystery==0:
+        # " block"
+        out[o+0]=" "
+        out[o+1]="b"
+        out[o+2]="l"
+        out[o+3]="o"
+        out[o+4]="c"
+        out[o+5]="k"
+        o=o+6
+    # "\n"
+    out[o+0]="\n"
+    o=o+1
+
+def deliver():
+    # Key each vehicle by the text offset of its first occurrence.
+    i=0
+    while i<split:
+        id=ptr[i]
+        loc=ptr[i+3]
+        if word[i+1]=='is':
+            if word[i+2]=='an':
+                airport[text[id+9]]=id
+            elif word[i+2]=='at':
+                if text[id]=='p':
+                    origin[text[id+8]]=loc
+                else:
+                    park[id]=loc
+                    if text[id]=='t':
+                        truck[text[loc+9]]=id
+                    else:
+                        plane=id
+        i=i+1
+    while i<n:
+        pkg=ptr[i]
+        if text[pkg]=='p' and word[i+2]=='at':
+            src=origin[text[pkg+8]]
+            dst=ptr[i+3]
+            city=text[src+9]
+            dest=text[dst+9]
+            if city!=dest:
+                vehicle=truck[city]
+                target=airport[city]
+                transport()
+                vehicle=plane
+                target=airport[dest]
+                transport()
+            vehicle=truck[dest]
+            target=dst
+            transport()
+        i=i+1
+    jump(done)
+
+def transport():
+    if text[src+9]!=text[target+9] or text[src+11]!=text[target+11]:
+        stop=src
+        drive()
+        # "load "
+        out[o+0]="l"
+        out[o+1]="o"
+        out[o+2]="a"
+        out[o+3]="d"
+        out[o+4]=" "
+        o=o+5
+        at=pkg
+        copy()
+        # " into "
+        out[o+0]=" "
+        out[o+1]="i"
+        out[o+2]="n"
+        out[o+3]="t"
+        out[o+4]="o"
+        out[o+5]=" "
+        o=o+6
+        vehicle_at()
+        stop=target
+        drive()
+        # "unload "
+        out[o+0]="u"
+        out[o+1]="n"
+        out[o+2]="l"
+        out[o+3]="o"
+        out[o+4]="a"
+        out[o+5]="d"
+        out[o+6]=" "
+        o=o+7
+        at=pkg
+        copy()
+        # " from "
+        out[o+0]=" "
+        out[o+1]="f"
+        out[o+2]="r"
+        out[o+3]="o"
+        out[o+4]="m"
+        out[o+5]=" "
+        o=o+6
+        vehicle_at()
+        src=target
+
+def vehicle_at():
+    at=vehicle
+    copy()
+    # " at "
+    out[o+0]=" "
+    out[o+1]="a"
+    out[o+2]="t"
+    out[o+3]=" "
+    o=o+4
+    at=stop
+    copy()
+    # "\n"
+    out[o+0]="\n"
+    o=o+1
+
+def drive():
+    old=park[vehicle]
+    if text[old+9]!=text[stop+9] or text[old+11]!=text[stop+11]:
+        if vehicle==plane:
+            # "fly "
+            out[o+0]="f"
+            out[o+1]="l"
+            out[o+2]="y"
+            out[o+3]=" "
+            o=o+4
+        else:
+            # "drive "
+            out[o+0]="d"
+            out[o+1]="r"
+            out[o+2]="i"
+            out[o+3]="v"
+            out[o+4]="e"
+            out[o+5]=" "
+            o=o+6
+        at=vehicle
+        copy()
+        # " from "
+        out[o+0]=" "
+        out[o+1]="f"
+        out[o+2]="r"
+        out[o+3]="o"
+        out[o+4]="m"
+        out[o+5]=" "
+        o=o+6
+        at=old
+        copy()
+        # " to "
+        out[o+0]=" "
+        out[o+1]="t"
+        out[o+2]="o"
+        out[o+3]=" "
+        o=o+4
+        at=stop
+        copy()
+        if vehicle!=plane:
+            # " in city_"
+            out[o+0]=" "
+            out[o+1]="i"
+            out[o+2]="n"
+            out[o+3]=" "
+            out[o+4]="c"
+            out[o+5]="i"
+            out[o+6]="t"
+            out[o+7]="y"
+            out[o+8]="_"
+            o=o+9
+            out[o]=text[stop+9]
+            o=o+1
+        # "\n"
+        out[o+0]="\n"
+        o=o+1
+        park[vehicle]=stop
+
+def copy():
+    while text[at]>=48:
+        out[o]=text[at]
+        at=at+1
+        o=o+1
+
+def done():
+    # "[PLAN END]"
+    out[o+0]="["
+    out[o+1]="P"
+    out[o+2]="L"
+    out[o+3]="A"
+    out[o+4]="N"
+    out[o+5]=" "
+    out[o+6]="E"
+    out[o+7]="N"
+    out[o+8]="D"
+    out[o+9]="]"
+    o=o+10
+    halt()
+

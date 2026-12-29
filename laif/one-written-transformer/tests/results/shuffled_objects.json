@@ -1,0 +1,15 @@
+{
+ "task": "shuffled_objects",
+ "correct": 180,
+ "items": 180,
+ "parts": {
+  "": [
+   180,
+   180
+  ]
+ },
+ "loops_median": 143382,
+ "loops_max": 185421,
+ "seconds": 17,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}

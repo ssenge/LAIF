@@ -1,0 +1,43 @@
+# BFS in text offsets. Newlines act as walls between rows.
+out=array(16512)
+parent=array(16512)
+queue=array(16384)
+while text[n]:
+    c=text[n]
+    out[n]=c
+    if c=='S':
+        s=n
+    if c=='G':
+        g=n
+    if c==10 and stride==0:
+        stride=n+1
+    n=n+1
+if stride==0:
+    stride=n+1
+queue[0]=s
+tail=1
+while head<tail:
+    x=queue[head]
+    head=head+1
+    if x==g:
+        x=parent[x]
+        while x!=s:
+            out[x]='o'
+            x=parent[x]
+        halt()
+    y=x+stride
+    visit()
+    y=x-1
+    visit()
+    y=x+1
+    visit()
+    y=x-stride
+    visit()
+halt()
+
+def visit():
+    if y>=0 and y<n and (text[y]==' ' or text[y]=='G'):
+        text[y]=1
+        parent[y]=x
+        queue[tail]=y
+        tail=tail+1

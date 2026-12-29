@@ -1,0 +1,54 @@
+# In-order traversal. Frames hold source, target and unused peg.
+out=array(181000)
+src=array(16)
+dst=array(16)
+aux=array(16)
+while text[p]<48 or text[p]>57:
+    p=p+1
+d=text[p]-48
+if text[p+1]>=48 and text[p+1]<=57:
+    d=text[p+1]-38
+n=d
+dst[d]=2
+aux[d]=1
+out[0]='['
+o=1
+while 1:
+    while d>1:
+        src[d-1]=src[d]
+        dst[d-1]=aux[d]
+        aux[d-1]=dst[d]
+        d=d-1
+    while d<=n and src[d]<0:
+        d=d+1
+    if d>n:
+        break
+    if o>1:
+        out[o]=','
+        out[o+1]=32
+        o=o+2
+    out[o]='['
+    if d>=10:
+        out[o+1]='1'
+        o=o+1
+        out[o+1]=d+38
+    else:
+        out[o+1]=d+48
+    out[o+2]=','
+    out[o+3]=32
+    out[o+4]=src[d]+48
+    out[o+5]=','
+    out[o+6]=32
+    out[o+7]=dst[d]+48
+    out[o+8]=']'
+    o=o+9
+    if d>1:
+        src[d-1]=aux[d]
+        dst[d-1]=dst[d]
+        aux[d-1]=src[d]
+        src[d]=-1
+        d=d-1
+    else:
+        src[d]=-1
+out[o]=']'
+halt()

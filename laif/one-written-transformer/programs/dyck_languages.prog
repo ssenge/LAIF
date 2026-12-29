@@ -1,0 +1,20 @@
+out=array(4000)
+stack=array(2000)
+while text[p]:
+    c=text[p]
+    p=p+1
+    if c=='(':
+        stack[d]=')'
+        d=d+1
+    elif c=='<' or c=='[' or c=='{':
+        stack[d]=c+2
+        d=d+1
+    elif c==')' or c=='>' or c==']' or c=='}':
+        d=d-1
+while d:
+    d=d-1
+    out[o]=stack[d]
+    if d:
+        out[o+1]=32
+    o=o+2
+halt()

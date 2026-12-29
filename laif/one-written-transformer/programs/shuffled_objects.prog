@@ -1,0 +1,90 @@
+# People have distinct initials A..G. Track initial object owners,
+# then match the original description to an option.
+out=array(3)
+owner=array(72)
+ending=array(72)
+left=array(1001)
+right=array(1001)
+while text[p]!=':':
+    p=p+1
+i='A'
+while i<='G':
+    owner[i]=i
+    p=p+1
+    while text[p]!=',' and text[p]!='.':
+        p=p+1
+    ending[i]=p
+    i=i+1
+while text[p]!='F' or text[p+1]!='i' or text[p+2]!='r':
+    p=p+1
+while 1:
+    while text[p]!=',':
+        p=p+1
+    p=p+2
+    if text[p]=='A' and text[p+1]=='c':
+        p=p+7
+        number()
+        a=left[k]
+        b=right[k]
+    elif text[p]=='n':
+        a=0
+        b=0
+    else:
+        a=text[p]
+        skip()
+        p=p+4
+        b=text[p]
+        skip()
+        if text[p]=='d':
+            b=a
+    temp=owner[a]
+    owner[a]=owner[b]
+    owner[b]=temp
+    while text[p]!='.':
+        if text[p]=='(':
+            while text[p]!='A':
+                p=p+1
+            p=p+7
+            number()
+            left[k]=a
+            right[k]=b
+        p=p+1
+    p=p+2
+    if text[p]=='A':
+        break
+while text[p]!=',':
+    p=p+1
+last=ending[owner[text[p+2]]]
+while text[p]!='(':
+    p=p+1
+while text[p]:
+    choice=text[p+1]
+    p=p+4
+    first=p
+    while text[p] and text[p]!=10:
+        p=p+1
+    t=first
+    j=last-p+first
+    while t<p and text[t]==text[j]:
+        t=t+1
+        j=j+1
+    if t==p and text[last-p+first-1]==32:
+        out[0]='('
+        out[1]=choice
+        out[2]=')'
+        halt()
+    p=p+1
+halt()
+
+def skip():
+    while text[p]!=32:
+        p=p+1
+    p=p+1
+
+def number():
+    k=0
+    while text[p]>=48 and text[p]<=57:
+        two=k+k
+        four=two+two
+        k=four+four+two+text[p]-48
+        p=p+1

@@ -1,0 +1,1 @@
+Decide whether this 3-SAT formula is satisfiable. It is in DIMACS CNF format: the line "

@@ -1,0 +1,23 @@
+{
+ "task": "satlib",
+ "correct": 2700,
+ "items": 2700,
+ "parts": {
+  "uf20-91": [
+   900,
+   900
+  ],
+  "uf50-218": [
+   900,
+   900
+  ],
+  "uuf50-218": [
+   900,
+   900
+  ]
+ },
+ "loops_median": 216324,
+ "loops_max": 1001720,
+ "seconds": 292,
+ "weights": "9fd9d4cbde3f5a54d3c641fad98598e958f42942cbb05e6cd09913f0432ea744"
+}
