@@ -5,8 +5,9 @@
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
 | Prefix Beck-Fiala problem with sparsity two, restricted to vectors with two coordinates: the smallest D such that for every finite sequence of vectors v_1, ..., v_n in R² with ℓ1 norm at most 1 there are signs ε_i with every prefix sum Σ_{i≤k} ε_i v_i of ℓ∞ norm at most D | The general question, whether the discrepancy of sparsity-two vectors is bounded by a constant, is open [1]; lower bounds of 2 are known for many coordinates [2]. For two coordinates, the planar sign-sequence bound of [3] (constant at most 2 in any normed plane) gives D(2) ≤ 2 | D = 3/2 exactly: an upper bound of 3/2 for every finite sequence, and for every c < 3/2 a sequence for which every choice of signs has a prefix of ℓ∞ norm above c | Proof.paper |
+| The same constant D(3) for vectors in R³ | D(3) ≥ D(2) = 3/2 (below) | D(3) ≥ 49/32 = 1.53125, as a supremum, so D(3) > D(2); no upper bound is claimed | Proof.paper |
 
-The question for an unbounded number of coordinates stays open. The statement here is exact for two coordinates only.
+The question for an unbounded number of coordinates stays open. The exact value is determined for two coordinates only; for three coordinates a lower bound is shown below.
 
 ## Setting
 
@@ -66,6 +67,30 @@ Otherwise y_1 z_1 < 0, so |x_1 − y_1| = (1 − A) Y + B Z and
 
 The cases are exhaustive: y_1 z_1 ≥ 0 is 2a, and y_1 z_1 < 0 splits into m ≥ 1/2 (2b), Z < 1/2 (2c) and Y < 1/2 ≤ Z (2d). This proves the claim. Since R_n contains the four points ±a ± b, it is nonempty, so some choice of signs has all prefixes in Q. Hence D(2) ≤ 3/2. ∎
 
+## Three coordinates: D(3) ≥ 49/32
+
+Let D(3) be the same constant for vectors in R³. Then D(3) ≥ 49/32 = 1.53125, so D(3) > D(2).
+
+Take 1/2 < u < 1, 0 < g < 1, 0 < c < 1, s = (1 − g)/2, and
+- v = (s, 0, 0) and w_k = (1 − g, 0, (−1)^k g) for k = 1, ..., K with K g ≥ 49/32,
+- d = (1 − u, −u, 0) and the block B = d, (1 − c) d, d, (1 − c) d, ... (the inner scalar sequence is 1, 1 − c, 1, 1 − c, ...) with L pairs, L c ≥ 2.
+
+The sequence is v, B, w_1, B, w_2, B, ..., w_K, B. All ℓ1 norms are at most 1, and every vector has at most two nonzero entries.
+
+**Claim.** Every choice of signs has a prefix of ℓ∞ norm at least M = 3us + u(1 − u)(2 − c). Note that M ≤ 3u/2 + 2u(1 − u) ≤ 49/32.
+
+*Proof.* Suppose all prefixes have ℓ∞ norm at most C < M. Put H(x, y, z) = u x + (1 − u) y. Then H(d) = 0, and v, w_k have y = 0. So H is constant on each block, and there H = u X, where X is the signed sum of the first coordinates of v and of the w's used so far.
+
+(i) *Range inside a block.* Inside a block the prefix sums are (start) + t d. If the two signs of some pair agree, t changes by 2 − c over that pair. If all pairs have opposite signs but two neighbouring signs from different pairs agree, t changes by 2 − c over those two steps. Otherwise the signs alternate along the whole block and t changes by L c ≥ 2 in total. In every case t, and hence y = (start) − u t, has range at least u (2 − c). Since |y| ≤ C, some prefix in the block has y ≤ C − u (2 − c), and some has y ≥ −(C − u (2 − c)); there |x| ≤ C. Hence |H| ≤ u C + (1 − u)(C − u (2 − c)) = C − u (1 − u)(2 − c) < 3us, that is |X| < 3s.
+
+(ii) *Lock.* X starts at ±s and each w_k changes it by ±2s, so X is an odd multiple of s. By (i), X = ±s after every w_k. So the sign of each w_k is forced, and up to a global sign the third coordinate after w_k equals k g (the computation of the two-coordinate lower bound; the blocks do not change it).
+
+(iii) After w_K the third coordinate has absolute value K g ≥ 49/32 ≥ M > C, a contradiction. ∎
+
+As g, c → 0 the bound M tends to 3u/2 + 2u(1 − u) = 7u/2 − 2u², which is largest at u = 7/8 and equals 49/32. So for every η > 0 there is a sequence in R³ for which every choice of signs has a prefix of ℓ∞ norm at least 49/32 − η; the value 49/32 is a supremum and is not claimed to be attained. This is the composition of two sequences with the two ℓ1-preserving maps of [2], with ratio λ = 1/7 (u = 7/8). The outer sequence is the two-coordinate sequence above, which forces a prefix of norm arbitrarily close to 3/2 when started at 0; only its lock coordinate is split in two, and since K can be taken as large as needed the third coordinate needs no further pairing, so three coordinates suffice.
+
+Exact checks (exact dynamic programming over all signs): with unit 1/16 (u = 3/4, g = 1/4, c = 1/2, L = 4, K = 8) the value of the sequence is exactly 9/8, equal to M (`sim/three_coordinates_dp.py`, which also treats unit 1/32). With unit 1/12800 and u = 7/8, g = 1/80, c = 1/10, L = 22, K = 124 (5625 vectors, K g = 1.55) the value is exactly 19280/12800 = 241/160 = 1.50625, above 3/2 (`sim/three_coordinates_certificate.py`: the box 19279/12800 is left empty after step 5463, the box 19280/12800 is not).
+
 ## Checks
 
 All checks use exact rational arithmetic; the scripts are in `sim/`.
@@ -75,7 +100,7 @@ All checks use exact rational arithmetic; the scripts are in `sim/`.
 
 ## Scope and limits
 
-- The result is for two coordinates and ℓ1 norm at most 1 (equivalently, sparsity at most two in R²). The question for many coordinates is not touched.
+- The exact value is for two coordinates and ℓ1 norm at most 1 (equivalently, sparsity at most two in R²). For three coordinates only the lower bound 49/32 is shown; the exact value of D(3) is not determined. The question for many coordinates is not touched.
 - Whether some finite sequence has value exactly 3/2 is not determined; the lower bound approaches 3/2 from below.
 - The signs may depend on the whole sequence; the result says nothing about online sign choices.
 
