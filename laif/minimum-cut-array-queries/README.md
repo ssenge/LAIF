@@ -14,11 +14,11 @@ With [1, Theorem 21], the complexity on dense graphs is Θ̃(n^{3/2} √τ) for 
 
 For τ = 1, [1] suspects Θ̃(n) in the adjacency array model. Corollary 2 gives a different answer on dense graphs. The bound Ω(n^{3/2}) for dense connected simple graphs was also shown independently in [6], also for the shores of a minimum cut and with sorted neighbour arrays. This folder was posted on 5 Nov 2026 and [6] on 13 Nov 2026. For τ > 1, [1] suspects Θ̃(√(mnτ)), and Theorem 1 confirms this at m = Θ(n²).
 
-**Theorem 3 (all densities).** For n ≤ m ≤ n²/32 and 1 ≤ τ ≤ n/4, with τm/n at least a suitable constant, Ω(m √(τ/n)) adjacency array queries are needed. For simple graphs this gives Ω(max{n, m/√n}), the term n coming from connectivity [2]. Compared with Õ(√(mnτ)), a factor n/√m remains open below dense graphs.
+**Theorem 3 (all densities).** For n ≤ m ≤ n²/32 and 1 ≤ τ ≤ n/4 with 4 | n, and τm ≥ 8n, Ω(m √(τ/n)) adjacency array queries are needed by any algorithm that is correct on all graphs with at most 2m edges and weights between 1 and τ. For simple graphs this gives Ω(max{n, m/√n}), the term n coming from connectivity [2]. Compared with Õ(√(mnτ)), a factor n/√m remains open below dense graphs.
 
-**Theorem 4 (finding the cut).** Theorem 1 also holds for an algorithm that outputs the shores of a minimum cut instead of its weight.
+**Theorem 4 (finding the cut).** The bound of Theorem 1 also holds, for n = 5t and 1 ≤ τ ≤ n/4, for an algorithm that outputs the shores of a minimum cut instead of its weight (any fixed decoding of its output into a vertex set).
 
-Theorem 1 and Corollary 2 are machine-checked, assuming the degree bound for exact counting. Theorems 3 and 4 have written proofs and small brute-force checks.
+Theorems 1, 3 and 4 and Corollary 2 are machine-checked in Lean, assuming the degree bound for exact counting. Theorem 3 for simple graphs also assumes the connectivity bound of [2], and the statements on Θ̃ assume the upper bound of [1, Theorem 21], each in the form stated in the section Machine check.
 
 ## Proof of Theorem 1
 
@@ -50,19 +50,32 @@ Use the same construction with a base graph of degree d and edge connectivity d 
 
 ## Proof of Theorem 4
 
-Add a fifth class E, a clique of weight τ, joined to A by exactly 2k fixed edges of weight 1, on distinct pairs. These edges take no queries. Now n = 5t. If |x| = k − 1, the unique minimum cut has shores A ∪ C ∪ E and B ∪ D, of weight 2k − 2. If |x| = k + 1, the unique minimum cut has shore E, of weight 2k. All other cuts are heavier, by the table above and the bound for split classes. So the shores separate the two Hamming weights. ∎
+Add a fifth class E, a clique of weight τ, joined to A by exactly 2k fixed edges of weight 1, on distinct pairs. These edges take no queries. Now n = 5t. If |x| = k − 1, the unique minimum cut has shores A ∪ C ∪ E and B ∪ D, of weight 2k − 2. If |x| = k + 1, the unique minimum cut has shore E, of weight 2k. All other cuts are heavier, by the table above and the bound for split classes. So the shores separate the two Hamming weights. For t < τ ≤ 5t/4 use the instance with weight t in place of τ, which changes the bound by a constant factor. ∎
 
 ## Machine check
 
-Theorem 1 and Corollary 2 are checked in `lean/MinCutArray/`, with Lean 4.36.0-rc1 and Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`. The files contain no `sorry`, and `MinCutArray.minCut_bound` uses only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+The Lean files in `lean/MinCutArray/` use Lean 4.36.0-rc1 and Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`. They contain no `sorry`, and every theorem below uses only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`); `lean/axioms.txt` lists them.
 
-`CountDegree → ∃ c > 0, ∀ t τ T S (q : QAlg (Vx t) T S), 1 ≤ τ → τ ≤ t → q.Computes τ → c · n √n √τ ≤ T + 1`, with n = 4t.
+| Result | Lean theorem | Assumed |
+|---|---|---|
+| Theorem 1, Corollary 2 | `MinCutArray.minCut_bound` (τ = 1 for Corollary 2) | `CountDegree` |
+| Θ̃ on dense graphs | `MinCutArray.minCut_dense` | `CountDegree`, `UpperBound` |
+| Theorem 3, weighted | `MinCutArray.minCut_allDensities` | `CountDegree` |
+| Theorem 3, simple graphs | `MinCutArray.minCut_simple` | `CountDegree`, `ConnectivityBound` |
+| Theorem 4 | `MinCutArray.minCut_shores_bound` | `CountDegree` |
 
-**The one hypothesis** is `CountDegree`: a real multilinear polynomial of degree D on N bits with values in [0, 1], at least 2/3 on Hamming weight k + 1 and at most 1/3 on Hamming weight k − 1, where 1 ≤ k and 2k + 1 ≤ N, has D = Ω(√(Nk)). This follows from [4, Theorem 1.1] with Δ = 2: the term √(n/Δ) covers k = 1, and the term √(m(n − m))/Δ with m = k − 1 covers k ≥ 2. `MinCutArray.not_countDegreeWith_two` (in `lean/MinCutArray/NonVacuity.lean`) shows that the hypothesis is a real constraint: the bound fails with the constant 2, since the indicator of a nonzero input on three bits has degree 3 and separates Hamming weight 2 from Hamming weight 0, while 2√3 > 3.
+Forms of the statements. `minCut_bound`: `CountDegree → ∃ c > 0, ∀ t τ T S (q : QAlg (Vx t) T S), 1 ≤ τ → τ ≤ t → q.Computes τ → c · n √n √τ ≤ T + 1`, with n = 4t. Here `q.Computes τ` asks for the correct weight with probability at least 2/3 on all graphs on n vertices with weights between 1 and τ, each given by any array that lists its neighbours once; the proof applies this only to the graphs of the family, which have Θ(n²) edges and weights in {1, τ}. Theorem 3 uses n = 4t, 32m ≤ n², τm ≥ 8n and correctness on all graphs with at most 2m edges, with constant c₄/16 for the constant c₄ of `CountDegree`. Theorem 4 uses n = 5t and 1 ≤ τ ≤ n/4; for t < τ it uses the instance with weight t.
 
-**Not machine-checked:** the upper bound of [1], which is cited, and Theorems 3 and 4.
+**Assumed statements.**
+- `CountDegree`: a real multilinear polynomial of degree D on N bits with values in [0, 1], at least 2/3 on Hamming weight k + 1 and at most 1/3 on Hamming weight k − 1, where 1 ≤ k and 2k + 1 ≤ N, has D = Ω(√(Nk)). This follows from [4, Theorem 1.1] with Δ = 2: the term √(n/Δ) covers k = 1, and the term √(m(n − m))/Δ with m = k − 1 covers k ≥ 2. `MinCutArray.not_countDegreeWith_two` (in `lean/MinCutArray/NonVacuity.lean`) shows that the hypothesis is a real constraint: the bound fails with the constant 2, since the indicator of a nonzero input on three bits has degree 3 and separates Hamming weight 2 from Hamming weight 0, while 2√3 > 3.
+- `UpperBound`: for n ≤ m and 1 ≤ τ ≤ n there is an algorithm that computes the minimum cut weight of graphs on n vertices with at most m edges and weights in [1, τ] with T ≤ C √(mnτ) (log n)^e queries, for constants C and e. This is [1, Theorem 21] with the Õ made explicit. It is used only for the statements on Θ̃.
+- `ConnectivityBound`: an algorithm for the minimum cut weight of simple graphs on n vertices with at most 2n edges makes at least c n − 1 queries, for a constant c > 0. This is the connectivity bound of [2] in the form needed for the term n of Theorem 3 on simple graphs.
 
-**What the check does not cover.** Lean checks the proof against the definitions in `lean/MinCutArray/Model.lean`. There, an algorithm is a sequence of T + 1 input-independent unitaries on a finite basis, interleaved with T queries, each a fixed unit phase for each pair of basis state and answer, started in a basis state and measured in the basis. The standard oracle is of this form after a change of basis on the answer register. `q.Computes τ` asks for the correct weight with probability at least 2/3 on all graphs with weights between 1 and τ, each with any array that lists its neighbours once.
+`lean/MinCutArray/Content.lean` and `NonVacuity.lean` show that the specifications have content: no algorithm with 0 queries meets the specification of Theorem 3 or of Theorem 4 (at t = 9), the numerical conditions of Theorem 3 hold together at a concrete point (t = 8, τ = 8, m = 32), and the hard inputs are valid arrays of graphs of the stated classes. They do not exhibit an algorithm that meets `Computes`; that such an algorithm exists in the model rests on the classical fact that reading the whole array solves the problem.
+
+**Not machine-checked:** the upper bound of [1] and the connectivity bound of [2], which are assumed as stated above.
+
+**What the check does not cover.** Lean checks the proofs against the definitions in `lean/MinCutArray/Model.lean`. There, an algorithm is a sequence of T + 1 input-independent unitaries on a finite basis, interleaved with T queries, each a fixed unit phase for each pair of basis state and answer, started in a basis state and measured in the basis. The standard oracle is of this form after a change of basis on the answer register.
 
 The script `sim/check_family.py` tests the minimum cut formula, the fixed degrees and Theorems 3 and 4 on small cases by enumerating all cuts.
 
