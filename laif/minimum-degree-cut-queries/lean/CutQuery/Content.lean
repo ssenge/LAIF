@@ -1,8 +1,12 @@
+import CutQuery.ModK
+import CutQuery.ModKUpper
 import CutQuery.Lower
 import CutQuery.Upper
 
 /-!
 # Non-vacuity of the new theorems
+
+The last section covers Theorem 10 (`modK_bound`) and Proposition 11 (`modK_upper_bound`, `modK_upper_bound_four`).
 
 * Theorem 12 (`restricted_bound`, `restricted_small_sets`): on `n = 6` vertices the algorithm `readAll` (singleton
   queries, `6` queries) meets every hypothesis, with `B = 1/2`; and no algorithm without queries meets the error
@@ -120,5 +124,82 @@ theorem content_upper (A : Weights n) (hA : IsSimple A) :
   exact ⟨ans, hf, he, (mod4_upper_bound A hA ans hf he).1⟩
 
 end Prop9
+
+/-! ## Theorem 10 and Proposition 11 -/
+
+/-- The hypotheses of Theorem 10 can be met: on three vertices, with answers modulo `3`, reading all degrees computes
+the minimum degree of every simple graph with error at most `1/3`. -/
+theorem content_modK (A : Weights 3) (hA : IsSimple A) :
+    (readAll 3 3).errAt 3 A (minDegree A) ≤ 1 / 3 := by
+  have h : ∀ v, 0 ≤ degree A v ∧ degree A v < ((3 : ℕ) : ℤ) := by
+    intro v
+    rw [degree_eq_card hA]
+    refine ⟨Int.natCast_nonneg _, ?_⟩
+    have hsub : (univ.filter fun j => nbr A v j = true) ⊆ univ.erase v := by
+      intro j hj
+      have := (mem_filter.mp hj).2
+      simp only [nbr, decide_eq_true_eq] at this
+      exact mem_erase.mpr ⟨this.1, mem_univ _⟩
+    have h1 := card_le_card hsub
+    rw [card_erase_of_mem (mem_univ v), card_univ, Fintype.card_fin] at h1
+    exact_mod_cast (by omega : (univ.filter fun j => nbr A v j = true).card < 3)
+  rw [readAll_errAt A h]
+  norm_num
+
+/-- Without queries the error hypothesis of Theorem 10 fails, where its conclusion would be false. -/
+theorem content_modK_no_query {S : Type*} [Fintype S] [DecidableEq S] (q : QAlg 3 0 S) :
+    ¬ ∀ A : Weights 3, IsSimple A → q.errAt 3 A (minDegree A) ≤ 1 / 3 := by
+  intro h
+  have := queries_pos (by norm_num) q 3 h
+  omega
+
+/-- The specifications of Proposition 11 (`K ≥ 3`) hold together on every simple graph. -/
+theorem content_modK_specs {n : ℕ} [NeZero n] (K : ℕ) [NeZero K] (A : Weights n) (hA : IsSimple A) :
+    ∃ ans : (q : KQ n) → PMF (KR n q), ProbeSpec K A ans ∧ NoisyFindSpec A ans := by
+  obtain ⟨u₀, hu₀⟩ := exists_minimizer A
+  have hsum : ∀ u : Fin n, ∑ Y : Fin n → Bool, ENNReal.ofReal ((probeAlg u (zK K)).acc K A (enc Y)) = 1 := by
+    intro u
+    rw [← ENNReal.ofReal_sum_of_nonneg fun Y _ => (probeAlg u (zK K)).acc_nonneg _ _ _]
+    simp_rw [probe_acc A u _ hA]
+    have h := Finset.prod_univ_sum (fun _ : Fin n => (univ : Finset Bool))
+      (fun j b => coordP (fco K A u (zK K) j) b)
+    rw [Fintype.piFinset_univ] at h
+    rw [← h, prod_eq_one, ENNReal.ofReal_one]
+    intro j _
+    rw [Fintype.sum_bool, coordP_sum]
+  refine ⟨fun q => match q with
+    | .find => (PMF.pure u₀ : PMF (Fin n))
+    | .probe u => PMF.ofFintype (fun Y => ENNReal.ofReal ((probeAlg u (zK K)).acc K A (enc Y))) (hsum u),
+    fun u Y => rfl, fun η _ _ => ?_⟩
+  change (PMF.pure u₀ : PMF (Fin n)).toOuterMeasure _ ≤ _
+  classical
+  rw [PMF.toOuterMeasure_pure_apply, if_neg (by simpa using hu₀)]
+  exact bot_le
+
+/-- The program without rounds outputs `n`, which is never the minimum degree of a simple graph on `n` vertices: the
+conclusion of Proposition 11 fails for it. -/
+theorem content_modK_wrong {n : ℕ} [NeZero n] (A : Weights n) (hA : IsSimple A)
+    (ans : (q : KQ n) → PMF (KR n q)) :
+    (outLaw ans (loopK n 0 n)).toOuterMeasure {x | x ≠ minDegree A} = 1 := by
+  have h : (n : ℤ) ≠ minDegree A := by
+    have h1 : minDegree A ≤ degree A 0 := minDegree_le_degree A 0
+    rw [degree_eq_card hA] at h1
+    have h2 : (univ.filter fun j => nbr A 0 j = true) ⊆ univ.erase 0 := by
+      intro j hj
+      have := (mem_filter.mp hj).2
+      simp only [nbr, decide_eq_true_eq] at this
+      exact mem_erase.mpr ⟨this.1, mem_univ _⟩
+    have h3 := card_le_card h2
+    rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin] at h3
+    have h4 := Nat.pos_of_ne_zero (NeZero.ne n)
+    omega
+  classical
+  rw [loopK, outLaw_pure, PMF.toOuterMeasure_pure_apply, if_pos (by simpa using h)]
+
+/-- The specifications of Proposition 11 for `4 ∣ K` hold together on every simple graph. -/
+theorem content_modK_four {n : ℕ} [NeZero n] (K : ℕ) [NeZero K] (hK : 4 ∣ K) (A : Weights n) (hA : IsSimple A) :
+    ∃ ans : (q : DQ n) → PMF (DR n q), FindSpec A ans ∧ EvalSpecK K A ans := by
+  obtain ⟨ans, hf, he⟩ := specs_satisfiable A hA
+  exact ⟨ans, hf, fun u d => by rw [he u d, degAlgK_acc K hK]⟩
 
 end CutQuery

@@ -21,5 +21,9 @@ import CutQuery.Hybrid
 import CutQuery.Lower
 import CutQuery.DegCircuit
 import CutQuery.Upper
+import CutQuery.Walsh
+import CutQuery.Turan
+import CutQuery.ModK
+import CutQuery.ModKUpper
 import CutQuery.Content
 import CutQuery.Main

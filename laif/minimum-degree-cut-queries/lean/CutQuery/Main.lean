@@ -4,7 +4,8 @@ import CutQuery.Content
 # Main statements and axiom check
 
 `mod4_theta` collects the two sides of README Section 11 (item 7): the lower bound for every algorithm and the
-upper bound program. `#print axioms` lists the axioms of every new theorem.
+upper bound program. Theorem 10 is `modK_bound` (and `modK_bound_min`), Proposition 11 is `modK_upper_bound`
+and `modK_upper_bound_four`. `#print axioms` lists the axioms of every new theorem.
 -/
 
 namespace CutQuery
@@ -38,3 +39,14 @@ end CutQuery
 #print axioms CutQuery.specs_satisfiable
 #print axioms CutQuery.pure_program_fails
 #print axioms CutQuery.content_upper
+#print axioms CutQuery.modK_bound
+#print axioms CutQuery.modK_bound_min
+#print axioms CutQuery.abs_walsh_le
+#print axioms CutQuery.sq_le_edges
+#print axioms CutQuery.modK_upper_bound
+#print axioms CutQuery.modK_upper_bound_four
+#print axioms CutQuery.content_modK
+#print axioms CutQuery.content_modK_no_query
+#print axioms CutQuery.content_modK_specs
+#print axioms CutQuery.content_modK_wrong
+#print axioms CutQuery.content_modK_four

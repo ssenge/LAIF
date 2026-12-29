@@ -13,10 +13,10 @@ In [1] it is conjectured that computing the minimum degree of a simple graph req
 | 5 | n/7 − 2 classical randomized cut queries on the same kind of family, so a Θ(√n) against Θ(n) separation | lower bounds proved in Section 10, O(√n) upper bound cited |
 | 6 | Ω(n/log n) classical randomized cut queries on simple graphs, by a reduction from set disjointness | proved in Section 10 |
 | 7 | Θ(√n) quantum queries on simple graphs when each query returns the cut mod 4, with no restriction on the query sets | lower bound proved in Section 11; upper bound in Lean, assuming the guarantee of quantum minimum finding (Section 9) |
-| 8 | Ω(min{n^{1/4}/(K√log K), √n/(K² log K log n)}) quantum queries on simple graphs when each query returns the cut mod K, K ≥ 3 | on paper, Section 12 |
+| 8 | Ω(min{n^{1/4}/(K√log K), √n/(K² log K log n)}) quantum queries on simple graphs when each query returns the cut mod K, K ≥ 3 | Lower bound: Lean, assuming the approximate degree of AND_n. Upper bound (Proposition 11): Lean, relative to the specifications of minimum finding named in Section 9 |
 | 9 | Ω(√n/B) on simple graphs with integer answers, for algorithms whose queries all have weight at most B on the hidden degree bits | proved in Section 12, in Lean |
 
-All lower bounds and lemmas below, except those of Section 12, are machine-checked in Lean, assuming two classical theorems as explicit hypotheses: the approximate degree of AND_n and the randomized communication complexity of disjointness. The O(√n) upper bound from quantum minimum finding is cited and not machine-checked, and the words "tight" and "separation" rest on it. The same holds for Proposition 9, which also uses minimum finding. Section 9 gives the theorem names and the scope. The scripts in `sim/` test the identities on small instances, and their limits are listed in their docstrings. All sums in the proofs are finite.
+All lower bounds and lemmas below are machine-checked in Lean, assuming two classical theorems as explicit hypotheses: the approximate degree of AND_n and the randomized communication complexity of disjointness. The O(√n) upper bound from quantum minimum finding is cited and not machine-checked, and the words "tight" and "separation" rest on it. The same holds for Propositions 9 and 11, which also use minimum finding. Section 9 gives the theorem names and the scope. The scripts in `sim/` test the identities on small instances, and their limits are listed in their docstrings. All sums in the proofs are finite.
 
 ## Before and after
 
@@ -26,8 +26,8 @@ All lower bounds and lemmas below, except those of Section 12, are machine-check
 | Quantum query complexity | Global minimum cut value with quantum cut queries | No Ω(√n) lower bound known to us | Ω(√n) | Same weights | Lean, assuming the approximate degree of AND |
 | Quantum query complexity | Promise decision problem on degrees mod M, modular model | No lower bound known to us | Ω(√n) | Weights in Z_M, oracle returns the cut mod M, M = 2^k ≥ 4. Nothing follows for integer oracles | Lean, assuming the approximate degree of AND |
 | Quantum query complexity | Exact minimum degree on simple graphs, each query returning the cut mod 4 | No lower bound known to us; Ω(√n) conjectured for integer answers [1] | Θ(√n) | Simple graphs, any query sets. Integer answers stay open | Lower bound: Lean, assuming the approximate degree of AND. O(√n): on paper, using quantum minimum finding |
-| Quantum query complexity | Exact minimum degree on simple graphs, each query returning the cut mod K, K ≥ 3 | No lower bound known to us for K other than 4 | Ω(n^{1/4}/(K√log K)) when K² log K log n is at most about √n; O(√n log n) | Simple graphs, any query sets. Weaker than the row above at K = 4, and empty at K ≈ n² | On paper, with a script |
-| Quantum query complexity | Exact minimum degree on simple graphs, integer answers, restricted query sets | No lower bound known to us | Ω(√(n/s)) for query sets of at most s vertices, Ω(1/ε) for query phases 2z/N within ε of an integer | Restricted algorithms only. No bound for all algorithms | On paper |
+| Quantum query complexity | Exact minimum degree on simple graphs, each query returning the cut mod K, K ≥ 3 | No lower bound known to us for K other than 4 | Ω(n^{1/4}/(K√log K)) when K² log K log n is at most about √n; O(√n log n) | Simple graphs, any query sets. Weaker than the row above at K = 4, and empty at K ≈ n² | Lower bound: Lean, assuming the approximate degree of AND_n. Upper bound: Lean, assuming the specifications of minimum finding with a noisy degree evaluation (Section 9) |
+| Quantum query complexity | Exact minimum degree on simple graphs, integer answers, restricted query sets | No lower bound known to us | Ω(√(n/s)) for query sets of at most s vertices, Ω(1/ε) for query phases 2z/N within ε of an integer | Restricted algorithms only. No bound for all algorithms | Lean |
 | Lattice lemma | Sparsity of near-solutions of the cut relations | Not available | At most 2R + 3 vertices with a visible degree shift, for R query terms | General tool for the bounds above | Lean |
 | Classical query complexity | Exact minimum degree with randomized cut queries, large weights | O(n) by singleton queries; Ω(n/log n) from the simple-graph row below | At least n/7 − 2, so Θ(n) | Integer weights of O(n log n) bits and above | Lean |
 | Classical query complexity | Exact minimum degree with randomized cut queries, simple graphs | O(n) by singleton queries; no lower bound stated in the sources known to us | Ω(n/log n) | Simple graphs | Lean, assuming the communication complexity of disjointness |
@@ -168,10 +168,12 @@ The results give a tight bound for a weighted variant of a conjecture in [1], wi
 
 The results are machine-checked end to end in `lean/`, with Lean 4.36.0-rc1 and Mathlib revision `d875a8de5222f62cf1c2fafc7984588adadc990a`. The files contain no `sorry`, and the theorems listed in `lean/CutQuery/Axioms.lean` use only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`). To check them, run `lake exe cache get` and `lake build` in `lean/`, then `lake env lean CutQuery/Axioms.lean`, which prints the axioms of each theorem.
 
-**Two classical theorems are hypotheses.** They are stated in `lean/CutQuery/Model.lean` and appear as explicit assumptions of the theorems that use them:
+**Two classical theorems and the specifications of the upper bounds are hypotheses.** `AndApproxDegree` and `DisjLowerBound` are stated in `lean/CutQuery/Model.lean`, `FindSpec` and `EvalSpec` in `Upper.lean`, and `ProbeSpec`, `NoisyFindSpec` and `EvalSpecK` in `ModKUpper.lean`. They appear as explicit assumptions of the theorems that use them:
 
 - `AndApproxDegree`: a real polynomial that approximates AND_k within 1/3 on the cube has degree at least c√k [2].
 - `FindSpec`: quantum minimum finding over the n degrees returns a vertex of minimum degree with probability at least 1/2, using at most `mfCalls n` = ⌈22.5√n + 1.4 log₂² n⌉ evaluations of a degree oracle (the guarantee of quantum minimum finding used in [1]). `EvalSpec`: the answer law of an evaluation of the degree of u is the output law of the explicit four-query circuit `degAlg u`, which Lean proves computes deg u exactly. In the proof of `mod4_upper_bound` each evaluation is paid as 4 cut queries (`dqCost`).
+- `ProbeSpec`: the answer law of a probe at u (two queries at z and −z, with a uniform superposition over a set S not containing u) is the output law of the explicit two-query circuit `probeAlg`, whose output law Lean computes (`probe_acc`). `EvalSpecK`: the answer law of an evaluation of the degree of u is the output law of the explicit circuit `degAlgK` for answers mod K, whose output law Lean computes (`degAlgK_acc`).
+- `NoisyFindSpec`: if the evaluation by `reps n` = ⌈log₂ n⌉ + 11 probes misses the degree with probability at most η at every vertex, then quantum minimum finding with this evaluation returns a vertex that does not have minimum degree with probability at most 1/2 + 4 `mfCalls n` √η. This is the guarantee of quantum minimum finding used in [1] together with the standard perturbation bound for an evaluation with bounded error; the coherent compute, copy and uncompute step behind it is not formalized.
 - `DisjLowerBound`: a distribution over deterministic protocols that decides disjointness of k-bit strings with error at most 1/3 on every input communicates at least ck bits [5, 6].
 
 | Result | Lean theorem | Hypothesis |
@@ -187,6 +189,10 @@ The results are machine-checked end to end in `lean/`, with Lean 4.36.0-rc1 and 
 | Proposition 9, the four-query circuit computes deg u exactly on simple graphs | `degAlg_errAt`, `degAlg_acc`, `degAlg_state0` to `degAlg_state4` | none |
 | Proposition 9, mod 4 with O(√n) queries: every run at most 568√n + 16 cut queries, failure probability at most 1/4 | `mod4_upper_bound` | `FindSpec`, `EvalSpec` |
 | Item 7, Θ(√n) with answers mod 4 | `mod4_theta` | `AndApproxDegree`, `FindSpec`, `EvalSpec` |
+| Theorem 10, `T (T + ln n) K² log K = Ω(√n)` for all n ≥ 2, K ≥ 3 | `modK_bound` (helpers `abs_walsh_le`, `sq_le_edges`) | `AndApproxDegree` |
+| Theorem 10, the form Ω(min{n^{1/4}/(K√log K), √n/(K² log K log n)}) | `modK_bound_min` | `AndApproxDegree` |
+| Proposition 11, K ≥ 3: success probability at least 2/3 with at most (1136√n + 24)(⌈log₂ n⌉ + 11) cut queries on every run | `modK_upper_bound` | `ProbeSpec`, `NoisyFindSpec` |
+| Proposition 11, 4 ∣ K: success probability at least 3/4 with at most 568√n + 16 cut queries on every run | `modK_upper_bound_four` | `FindSpec`, `EvalSpecK` |
 | Lemma 2 | `sparsity_cut` | none |
 | Lemmas 3 and 5 | `exists_small_gamma` | none |
 | Lemma 4 | `visible_card` | none |
@@ -197,7 +203,7 @@ The results are machine-checked end to end in `lean/`, with Lean 4.36.0-rc1 and 
 | n singleton queries compute the minimum degree | `singleton_upper_bound` | none |
 | n phase queries compute the minimum degree with error 0, so the premise of Theorem 1 can be met for every n and C | `readAll_errAt`, `quantum_premise_holds` | none |
 
-**Not machine-checked:** the O(√n) upper bound for integer answers from quantum minimum finding. It is cited, and it is what makes the quantum bound tight and gives the Θ(√n) side of the separation claims for integer weights; the Lean files prove only that n phase queries suffice there. For answers mod 4, Proposition 9 is checked in Lean with the minimum-finding guarantee `FindSpec` as hypothesis. Theorem 10 and Proposition 11 (answers mod K) are not machine-checked.
+**Not machine-checked:** the O(√n) upper bound for integer answers from quantum minimum finding. It is cited, and it is what makes the quantum bound tight and gives the Θ(√n) side of the separation claims for integer weights; the Lean files prove only that n phase queries suffice there. For answers mod 4, Proposition 9 is checked in Lean with the minimum-finding guarantee `FindSpec` as hypothesis. For answers mod K, Theorem 10 is checked in Lean assuming the approximate degree of AND_n, and Proposition 11 is checked relative to the specifications named above. The embedding of the programs of Propositions 9 and 11 into the quantum query model is not formalized: the cost of a program is the number of cut queries its steps are charged. The modules `Walsh`, `Turan`, `ModK` and `ModKUpper` hold Theorem 10 and Proposition 11; `lean/CutQuery/Content.lean` has the non-vacuity lemmas `content_modK` (an algorithm meeting the error hypothesis on 3 vertices with K = 3), `content_modK_no_query`, `content_modK_specs` and `content_modK_four` (the specifications hold together on every simple graph for ideal answer laws) and `content_modK_wrong` (the program without rounds fails with probability 1).
 
 **What the check does not cover.** Lean checks the proofs against the definitions in `Model.lean`, so the theorems mean what those definitions say. Their modelling choices are these. A classical algorithm is a distribution with finite support over deterministic adaptive algorithms making exactly T queries, and a shorter algorithm can pad its queries. A quantum algorithm acts on a finite basis, alternates unitaries with diagonal queries, and measures in the basis at the end. A graph is a function from pairs u < v to the integers. The Model section's simulation of other answer registers is checked in the direction a lower bound needs, from an answer-register algorithm to phase queries (`GenAlg.sim`). The converse is not formalized. Apart from the theorems that name C, the constants are existential.
 
@@ -292,7 +298,7 @@ The exact zeros come from evenness: ⟨G(ℓ, m), δ_x⟩ is always even, so at 
 
 ## 12. Simple graphs: answers mod K, and restricted query sets
 
-The two results here use the family of Section 11. Theorem 12 and its corollaries are machine-checked (Section 9); Theorem 10 and Proposition 11 are proved on paper only. For both, `e(t)` means exp(2πit) and `θ = 2z/N`, where N = K in the mod K model. By the identity of Section 11, the part of a query's phase that depends on U is e(θ Yᵀ U Q).
+The two results here use the family of Section 11. Theorems 10 and 12 and their corollaries are machine-checked (Section 9); Proposition 11 is checked relative to the specifications named there. For both, `e(t)` means exp(2πit) and `θ = 2z/N`, where N = K in the mod K model. By the identity of Section 11, the part of a query's phase that depends on U is e(θ Yᵀ U Q).
 
 **Answers mod K.** A query is |x, z⟩ → e(z cut_A(x)/K) |x, z⟩ with z ∈ Z_K. For K ≤ 2 we have θ ∈ Z, so on this family the answers do not depend on U, and no algorithm exists.
 
@@ -318,7 +324,7 @@ So κ = 0 unless every diagonal entry is nonzero in R/Z. A nonzero upper entry h
 
 **Proposition 11.** With answers mod K, O(√n log n) queries suffice on every simple graph for K ≥ 3, and O(√n) for 4 | K.
 
-*Proof.* As in Proposition 9, two queries at z and −z on a uniform superposition of S ∌ u give, up to a phase that depends only on u, the state ⊗_v (|0⟩ + e(−θ A_uv) |1⟩)/√2. For K ≥ 3, some z has |cos πθ| ≤ 1/2, so the two possible states of each coordinate have overlap at most 1/2. O(log n) copies then read all neighbours of u with error 1/poly(n). Uncomputing and quantum minimum finding over u finish. For 4 | K, take z = K/4, which is Proposition 9. ∎
+*Proof.* As in Proposition 9, two queries at z and −z on a uniform superposition of S ∌ u give, up to a phase that depends only on u, the state ⊗_v (|0⟩ + e(−θ A_uv) |1⟩)/√2. For K ≥ 3, some z (z = ⌈K/6⌉ works) has |cos πθ| ≤ 1/2, so the two possible states of each coordinate have overlap at most 1/2. O(log n) copies then read all neighbours of u with error at most 1/(cn). The coherent evaluation (compute, copy, uncompute) is then within √(2η) of the ideal one for each call, so minimum finding with this oracle fails with probability at most 1/2 + O(mfCalls · √η); take ⌈log₂ n⌉ + 11 copies. For 4 | K, take z = K/4, which is Proposition 9. ∎
 
 So a gap of about n^{1/4} remains at small K, other than K = 4.
 

@@ -24,3 +24,12 @@ import CutQuery
 #print axioms CutQuery.mod4_simple_bound
 #print axioms CutQuery.isSimple_tri
 #print axioms CutQuery.card_diag_le
+#print axioms CutQuery.modK_bound
+#print axioms CutQuery.modK_bound_min
+#print axioms CutQuery.modK_upper_bound
+#print axioms CutQuery.modK_upper_bound_four
+#print axioms CutQuery.content_modK
+#print axioms CutQuery.content_modK_no_query
+#print axioms CutQuery.content_modK_specs
+#print axioms CutQuery.content_modK_four
+#print axioms CutQuery.content_modK_wrong
