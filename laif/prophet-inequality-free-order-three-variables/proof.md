@@ -303,6 +303,16 @@ Whether C_4 = 4/5 is open. By Theorem 3 it is equivalent to E(v) ≤ 5/4 for all
 
 Identical laws are a special case, so C_n is at most the best ratio for n identical laws. These i.i.d. constants follow from a recursion given in [773]: about 0.8012125 for n = 4, 0.7905410 for n = 5 and 0.7833350 for n = 6. So it is known that C_n < 4/5 from n = 5 on. The explicit i.i.d. example of [703] for n = 6 has ratio 0.790589; it is not the worst case. The exact values of C_n for n ≥ 5 are open here.
 
+**Theorem 5.** Let n ≥ 2, let V be the best order value (optimal stopping along the best order), and suppose that for some i every X_j with j ≠ i satisfies X_j ≤ V almost surely. Then E max ≤ (5/4) V. In particular this holds when E X_i = V, because then X_j ≤ V for every j ≠ i (play j first and i second: E max(X_j, V) ≤ V).
+
+*Proof.* Scale so that V = 1. Let T_i(t) = E max(X_i, t); it is nondecreasing and 1-Lipschitz. Let u be the best order value of the family {X_j : j ≠ i}, so u ≤ 1, and let M be the maximum of these variables.
+
+(a) Inspect i first and then the others in their best order. After seeing X_i = x the gambler either stops at x or continues and gets u in expectation, independently of X_i, so this order has value at least E max(X_i, u) = T_i(u). Hence T_i(u) ≤ V = 1. Since T_i is nondecreasing and 1-Lipschitz, T_i(t) ≤ 1 + (t − u)^+ for all t ≥ 0. As M is independent of X_i, E max = E max(X_i, M) = E T_i(M) ≤ 1 + E (M − u)^+.
+
+(b) Claim: E (M − u)^+ ≤ u(1 − u). If u = 1 both sides are 0 (M ≤ 1). Let u < 1, p_j = P(X_j > u), β_j = E (X_j − u)^+ / (1 − u) ≤ p_j (since X_j ≤ 1), Q_j = ∏_{k<j} (1 − p_k), Q = ∏_k (1 − p_k), where j runs over the variables other than i in a fixed order. The rule "stop at the first X_j > u" has value at most u, so u ≥ Σ_j Q_j E[X_j; X_j > u] = u(1 − Q) + (1 − u) Σ_j Q_j β_j, that is (1 − u) Σ_j Q_j β_j ≤ u Q. This forces Q > 0 (otherwise take the first j with p_j = 1: then Q_j > 0 and β_j > 0). Since Q_j / Q = ∏_{k ≥ j} (1 − p_k)^(−1) ≥ 1 / R_j with R_j = ∏_{k ≥ j} (1 − β_k), and β_j / R_j = 1/R_j − 1/R_{j+1}, dividing by Q gives (1 − u)(1/R − 1) ≤ u for R = R_1, that is R ≥ 1 − u. Put Y_j = (X_j − u)^+ / (1 − u) ∈ [0, 1]. Pointwise max_j Y_j ≤ 1 − ∏_j (1 − Y_j), so by independence E (M − u)^+ ≤ (1 − u)(1 − R) ≤ u(1 − u).
+
+(c) E max ≤ 1 + u(1 − u) ≤ 5/4. ∎
+
 ## 8. Files
 
 The folder `code/` holds the programs and the data. Run the commands inside `code/`. The Python programs use rational arithmetic and only the standard library.

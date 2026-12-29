@@ -43,6 +43,8 @@ Let Cₙ be the infimum over all laws of n independent nonnegative variables of 
 1. For n = 4 the ratio is at least 4/5 if one variable takes only the value 0 and values at least V and another variable never exceeds V.
 2. For every n ≥ 3 the ratio is at least 4/5 if n − 2 of the variables take only the values 0 and V.
 
+**Theorem 5 (one unbounded variable).** Let n ≥ 2 and let V be the best order value. If all variables except one are at most V almost surely, then V ≥ (4/5) E max. So a family of laws with ratio below 4/5, for any n, has at least two variables that exceed V with positive probability. In particular the ratio is at least 4/5 whenever the expectation of some variable equals V. The proof is short and is given in [proof.md](proof.md), Section 7.3. We have not seen this statement in the references we know; it is close to the two-point case of [702] but does not follow from it.
+
 **Known upper bounds for larger n.** Identical laws are a special case, so Cₙ is at most the best ratio for n identical laws. These i.i.d. constants follow from a recursion given in [773]: about 0.8012125 for n = 4, 0.7905410 for n = 5 and 0.7833350 for n = 6. So it is known that Cₙ < 4/5 from n = 5 on. For n = 4 the bound C₄ ≤ 4/5 [703] is smaller than the i.i.d. constant. The explicit i.i.d. example of [703] for n = 6 has ratio 0.790589; it is not the worst case.
 
 **Related work for Theorems 3 and 4.** The rare huge value, called a premium, and a compactness argument for the constant appear in [773] (Lemma 3 and Proposition 6). Finite reductions indexed by subsets, for neighbouring quantities, are in [703] (Section 10.6), and a recursion over subsets for the optimal value is in [701] (Proposition 1.1). For the random-order variant, [933] (Section 3) reduces each law to a pair of a bounded part and a rare-value mass, attains the infimum, and shows that a worst case exists with at most 2^(n-1)+1 support points for each law; that argument is close in spirit to the first step of Theorem 3. The formula for E(v) in Theorem 3 is not stated in the references read. The all-n constant for the free order is also treated in [934]; neither [933] nor [934] gives an exact value for a fixed n above 2.
@@ -62,6 +64,7 @@ See [proof.md](proof.md).
 - For n ≥ 4 the exact constant is open here. It never increases with n. It is known to be below 4/5 from n = 5 on, by the i.i.d. constants [773].
 - Whether C₄ = 4/5 is open. The value 4/5 is approached by a family in which all four variables are active, and C₄ = 4/5 is equivalent to one inequality in 14 parameters (Theorem 3).
 - The two consequences of Theorem 4 cover special classes of laws only and do not determine C₄.
+- By Theorem 5, a family of four laws with ratio below 4/5 must have at least two variables that exceed the best order value with positive probability.
 - Open here: whether three samples per variable, or any finite number, reach 4/5 for n = 3, as three samples do for n = 2.
 - Open here: the best ratio for n = 3 with samples when the rule may use the magnitudes of the values.
 
