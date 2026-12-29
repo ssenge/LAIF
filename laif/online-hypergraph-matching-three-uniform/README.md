@@ -6,6 +6,8 @@ Posted 2026-12-26.
 A finer version of the same construction gives ρ₃ ≤ 3333248/8809019 < 0.37840.
 Previous best bound: (e−1)/(e+1) ≈ 0.4621, which carries over from one-sided vertex arrivals [2]. The lower bound is ρ₃ > 1/3 [1].
 
+Note. A stronger bound for edge arrivals, ρ₃ ≤ 0.36421 (with a matching fractional algorithm), is shown in [3]; the construction on this page reaches 0.37840.
+
 ## 1. Model
 
 An input σ = (e₁, …, e_n) is a finite sequence of nonempty vertex sets of size at most k. When a set arrives, the algorithm
@@ -120,6 +122,7 @@ give stronger bounds and are simpler.
 
 [1] Online Hypergraph Matching Beyond Greedy. Hexagon 2612.03492, 2026.
 [2] Online Matching on 3-Uniform Hypergraphs. arXiv:2402.13227, 2024.
+[3] The Exact Competitive Ratio for Fractional Online Hypergraph Matching. Hexagon 2612.10164, 2026.
 
 ## Files and checks
 
