@@ -42,7 +42,20 @@ If P is only self-adjoint, Theorem 1 holds but need not be the best possible: fo
 - **No stationarity.** Episodes that start from a fixed reset, or a policy that changes over time, are outside the setting.
 - **Anything with memory can count as state**, including a static background or a moving distractor, so the bounds do not show that the latent holds the state of the task. Covariances that are centred in each episode remove a static background, with a bias of order 1/T for episodes of length T.
 - **Population values.** The statements are about exact covariances, on data that the encoder was not trained on. Estimates can exceed R: in a simulation with 200000 steps the estimate for k = 2 was 0.885 for a share of 0.867, itself estimated with fresh noise, and for a share near 0.01 the estimates were negative (`sim/check.py`). A use on data needs a confidence interval, and H⁺ is sensitive when H is close to singular.
-- The bounds have not been tested on a trained world model.
+- **Trained models.** The bounds have been tested only on the small trained encoders of the next section, not on a full-size world model.
+
+## Test on small trained encoders
+
+**World and model.** A bump moves in the unit square by a random walk that is reflected at the walls, so the dynamics are reversible by construction. The frames have 32 × 32 pixels and white pixel noise of standard deviation 0.5 or 2. A small convolutional encoder to 4 latents and a predictor of the next latent from the latent and the action are trained for 1500 steps with the prediction loss and SIGReg, on 2, 16 or 256 trajectories of 50 frames. With three seeds this gives 18 encoders. All numbers are from 400 held-out trajectories. The share and the bounds are for the whole latent, with covariances summed over the 4 coordinates, for which the same proofs apply. The true share is estimated from two independent noise draws of the same states.
+
+| Held-out bound | 5 % bootstrap lower end at most the true share | Median of estimate / true share (8 encoders with share ≥ 0.1) |
+|---|---|---|
+| ρ_1 | 16 of 18 | 0.82 |
+| ρ_1² / ρ_2 | 18 of 18 | 0.96 |
+
+In the two other cases for ρ_1 the true share was itself estimated slightly below 0. Of the 18 encoders, 10 read almost only noise (share at most 0.012) although their latents vary; ρ_1 was at most 0.006 for all of these and at least 0.26 for the other 8.
+
+**Scope.** One toy world, a very small encoder, reversible dynamics, held-out data, and only the two bounds of the table. The table does not support the bounds with more lags, whose single estimates should not be used without a confidence interval.
 
 ## Proofs
 
