@@ -1,0 +1,13 @@
+name = "spiking"
+defaultTargets = ["CyclicKaczmarz"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "CyclicKaczmarz"
+
+[[lean_lib]]
+name = "CyclicKaczmarzAxioms"

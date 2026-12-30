@@ -1,6 +1,6 @@
 # Cyclic Kaczmarz and cyclic coordinate descent: the exact order of the worst case
 
-29 December 2026. Status: written proofs, with a numerical check.
+29 December 2026. Status: written proofs, with a numerical check. The upper bound of result 1 is also proved in Lean, and that of result 3 for functions that are scaled to second derivative 1 in every coordinate.
 
 ## Question
 
@@ -39,6 +39,17 @@ The upper bound F ≤ 432·(T-1)·√(r_1+...+r_T)/(m+1) also holds for tasks wi
 
 *Lower bound.* For d at least of order √T, about √T modes turn slowly with different frequencies. Each of them needs about √T rows for its rotation, which uses up the T rows. The modes come into phase after m cycles, and then the energy meets a group of rows that see a large error.
 
+## Lean
+
+`lean/CyclicKaczmarz` (Lean 4 with Mathlib, only the standard axioms) contains the upper bounds for one data point per task:
+
+- `forgetting_le`: for T ≥ 1 unit vectors in R^d, a start in the unit ball and every m, the forgetting after m cycles is at most 432·T^{3/2}/(m+1);
+- `forgetting_le_div`: for m ≥ 1 it is at most 432·(T-1)·√T/m;
+- `cd_unit`: if H is the matrix of the inner products of n ≥ 1 unit vectors, then k ≥ 1 cycles of exact coordinate descent on f(y) = yᵀHy/2 give f(y^k) ≤ 216·n^{5/2}·|y^0|²/k. Every positive semidefinite matrix with unit diagonal is of this form;
+- `forgetting_pos`: two unit vectors and a start for which the forgetting after one cycle is positive.
+
+Not formalized: the lower bounds, the bound T·(d-1)/m, result 2, and in result 3 the step from general second derivatives l_j and minimizers y* to l_j = 1 and y* = 0.
+
 ## Related work
 
 - The upper bound T²/m for every order and rank is from [1], the bound T·(d-1)/(2m) for one data point per task and the lower bound T/m from [2].
@@ -70,6 +81,7 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 ## Files
 
 - [proofs/PROOFS.md](proofs/PROOFS.md): all statements with proofs
+- `lean/`: the Lean project with `axioms.txt`
 - [sim/check.py](sim/check.py): numerical checks
 
 ## References
