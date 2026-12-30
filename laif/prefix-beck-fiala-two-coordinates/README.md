@@ -4,14 +4,15 @@
 
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Prefix Beck-Fiala problem with sparsity two, restricted to vectors with two coordinates: the smallest D such that for every finite sequence of vectors v_1, ..., v_n in R² with ℓ1 norm at most 1 there are signs ε_i with every prefix sum Σ_{i≤k} ε_i v_i of ℓ∞ norm at most D | The general question, whether the discrepancy of sparsity-two vectors is bounded by a constant, is open [1]; lower bounds of 2 are known for many coordinates [2]. For two coordinates, the planar sign-sequence bound of [3] (constant at most 2 in any normed plane) gives D(2) ≤ 2 | D = 3/2 exactly: an upper bound of 3/2 for every finite sequence, and for every c < 3/2 a sequence for which every choice of signs has a prefix of ℓ∞ norm above c | Proof.paper |
+| Prefix Beck-Fiala problem with sparsity two, restricted to vectors with two coordinates: the smallest D such that for every finite sequence of vectors v_1, ..., v_n in R² with ℓ1 norm at most 1 there are signs ε_i with every prefix sum Σ_{i≤k} ε_i v_i of ℓ∞ norm at most D | The question of [1], whether the discrepancy of sparsity-two vectors is bounded by a constant, has recently been answered with a very large constant [4], [5]; lower bounds of 2 are known for many coordinates [2]. The exact value of the best constant is not known. For two coordinates, the planar sign-sequence bound of [3] (constant at most 2 in any normed plane) gives D(2) ≤ 2 | D = 3/2 exactly: an upper bound of 3/2 for every finite sequence, and for every c < 3/2 a sequence for which every choice of signs has a prefix of ℓ∞ norm above c | Proof.paper |
 | The same constant D(3) for vectors in R³ | D(3) ≥ D(2) = 3/2 (below) | D(3) ≥ 49/32 = 1.53125, as a supremum, so D(3) > D(2); no upper bound is claimed | Proof.paper |
+| The same constant D(m) for m ≥ 4 coordinates | D(m) ≥ D(3) ≥ 49/32 (below) | D(4) ≥ 21/2 − 4√5 = 1.5573, D(5) ≥ 1.5758, D(6) ≥ 1.5927, D(7) ≥ 1.6072, D(8) ≥ 1.62; general formula in the section on more coordinates; the bounds tend to 2 | Proof.paper |
 
-The question for an unbounded number of coordinates stays open. The exact value is determined for two coordinates only; for three coordinates a lower bound is shown below.
+The exact value of the best constant is determined here for two coordinates only; for three or more coordinates lower bounds are shown below, and for an unbounded number of coordinates the exact value stays open.
 
 ## Setting
 
-For vectors v_1, ..., v_n ∈ R^m with ‖v_i‖_1 ≤ 1, the prefix Beck-Fiala problem asks for signs ε_i ∈ {+1, −1} that keep all prefix sums small in ℓ∞ norm. A conjecture of [1] says that the best bound is a constant when every vector has at most two nonzero entries. For m = 2 every vector of ℓ1 norm at most 1 has at most two nonzero entries, so this is the sparsity-two problem with two coordinates. Write |u| for the ℓ1 norm, and let D(2) be the smallest D that works for all n and all sequences.
+For vectors v_1, ..., v_n ∈ R^m with ‖v_i‖_1 ≤ 1, the prefix Beck-Fiala problem asks for signs ε_i ∈ {+1, −1} that keep all prefix sums small in ℓ∞ norm. A conjecture of [1], recently proved with a very large constant [4], [5], says that the best bound is a constant when every vector has at most two nonzero entries; the question here is its exact value for few coordinates. For m = 2 every vector of ℓ1 norm at most 1 has at most two nonzero entries, so this is the sparsity-two problem with two coordinates. Write |u| for the ℓ1 norm, and let D(2) be the smallest D that works for all n and all sequences.
 
 **Theorem.** D(2) = 3/2.
 
@@ -91,6 +92,36 @@ As g, c → 0 the bound M tends to 3u/2 + 2u(1 − u) = 7u/2 − 2u², which is 
 
 Exact checks (exact dynamic programming over all signs): with unit 1/16 (u = 3/4, g = 1/4, c = 1/2, L = 4, K = 8) the value of the sequence is exactly 9/8, equal to M (`sim/three_coordinates_dp.py`, which also treats unit 1/32). With unit 1/12800 and u = 7/8, g = 1/80, c = 1/10, L = 22, K = 124 (5625 vectors, K g = 1.55) the value is exactly 19280/12800 = 241/160 = 1.50625, above 3/2 (`sim/three_coordinates_certificate.py`: the box 19279/12800 is left empty after step 5463, the box 19280/12800 is not).
 
+## More coordinates: D(k + 2) ≥ C(k + 2)
+
+The block construction adds one coordinate per step. Call a finite sequence S in R^n with ℓ1 norms at most 1 **(ρ, C)-forcing** if for every choice of signs some prefix has first coordinate of absolute value above ρ, or some other coordinate of absolute value above C.
+
+**Base.** In R² the sequence v, w_1, ..., w_K of the lower bound for D(2) is (ρ, C)-forcing for every ρ < 3s = 3(1 − g)/2 as soon as K g > C. Indeed, if all prefixes have |x| ≤ ρ < 3s, the first coordinate is an odd multiple of s after every step, hence ±s after every w_k, the signs of the w_k are forced, and the second coordinate is ±k g after w_k.
+
+**Lemma (one more coordinate).** Let S be (ρ, C)-forcing in R^n, 0 < u < 1, λ = (1 − u)/u, 0 < c < 1 and L a positive integer with L c ≥ 2. Let S⁺ in R^(n+1) be S with the new coordinate y appended (zero on all vectors of S) and with the block B = d, (1 − c) d, d, (1 − c) d, ... (L pairs), where d = (1 − u) e_x − u e_y, inserted after every vector of S. Then S⁺ is (ρ⁺, C)-forcing whenever ρ⁺ + λ (C − u (2 − c)) ≤ ρ. All ℓ1 norms are at most 1.
+
+*Proof.* Suppose some signing has (the start of a block counts as a position of the block) |x| ≤ ρ⁺ and every other coordinate (also y) of absolute value at most C on all prefixes. Put H = u x + (1 − u) y. Then H(d) = 0, and the vectors of S have y = 0, so H is constant on each block and equals u X there, where X is the signed sum of the first coordinates of the vectors of S used so far. Inside a block the prefix sums are (start) + t d. As in the proof of the three-coordinate bound, in every case t, and hence y, has range at least u (2 − c) over the block. So some prefix of the block has y ≤ C − u (2 − c) and some has y ≥ −(C − u (2 − c)); at both |x| ≤ ρ⁺. Hence |H| ≤ u ρ⁺ + (1 − u)(C − u (2 − c)), that is |X| ≤ ρ⁺ + λ (C − u (2 − c)) ≤ ρ. Every vector of S is followed by a block, so this holds after every step of S. The other coordinates of the prefixes of S are those of S⁺ and are at most C. So the signing restricted to S has no prefix with |x| > ρ or another coordinate above C, contradicting that S is forcing. ∎
+
+**Theorem.** For k ≥ 1 and t > 0 let C_k(t) = (3/2 + 2 k t/(1 + t)) / (1 + k t) = (3 + (4k + 3) t) / (2 (1 + t)(1 + k t)). Then D(k + 2) ≥ C_k(t) as a supremum, hence D(k + 2) ≥ max over t of C_k(t) = (4k + 3)² / (2 (4k² + k + 3 + 4k √(k + 3))), attained at t = (2√(k + 3) − 3)/(4k + 3).
+
+*Proof.* Apply the lemma k times to the base, with the same u = 1/(1 + t) at every step and the new coordinates y_1, ..., y_k in turn. Take ρ_k = C and ρ_{j−1} = ρ_j + λ (C − u (2 − c)), so ρ_0 = C + k λ (C − u (2 − c)); the base needs ρ_0 < 3s = 3 (1 − g)/2 and K g > C. So the final sequence is (C, C)-forcing, that is, every signing has a prefix of ℓ∞ norm above C, whenever C (1 + k λ) < 3 (1 − g)/2 + k λ u (2 − c). This is strict in the limit g, c → 0, where it reads C (1 + k λ) < 3/2 + 2 k λ u = 3/2 + 2 k t/(1 + t), so suitable g, c > 0 and integers K, L exist for every C below C_k(t). Every vector has at most two nonzero entries. ∎
+
+The case k = 1 is the three-coordinate bound (maximum at t = 1/7). The maxima, in closed form:
+
+| coordinates | lower bound | value |
+|---|---|---|
+| 2 | 3/2 | 1.5 |
+| 3 | 49/32 | 1.53125 |
+| 4 | 21/2 − 4√5 | 1.55728 |
+| 5 | 21/4 − (3/2)√6 | 1.57577 |
+| 6 | 71/18 − (8/9)√7 | 1.59267 |
+| 7 | 27/8 − (5/4)√2 | 1.60723 |
+| 8 | 81/50 | 1.62 |
+
+The values come from the closed form above. For large k, taking t = k^(−1/2) gives C_k(t) → 2, so these bounds approach 2 from below. For two coordinates the value 3/2 is exact; for three or more coordinates only the lower bounds are shown.
+
+Exact checks of the four-coordinate case (k = 2), by exact search over all signs (`sim/nested_blocks_dp.py`, units 1/q, the same u at both levels): with q = 32, u = 7/8, g = 1/16, c = 1/4, L = 8, K = 23 (6936 vectors) the value is exactly 46/32 = 1.4375, above the bound 413/288 = 1.434 of the theorem. With q = 3400, u = 15/17, g = 1/100, c = 1/20, L = 40, K = 154 (1,016,955 vectors) every box of half-width up to 1.5347 is left empty, so the value is above 1.5347 > 49/32 (the bound for this instance is M = 19827/12920 = 1.5346).
+
 ## Checks
 
 All checks use exact rational arithmetic; the scripts are in `sim/`.
@@ -109,3 +140,5 @@ All checks use exact rational arithmetic; the scripts are in `sim/`.
 [1] N. Bansal, L. Rohwedder, O. Svensson. Flow time scheduling and prefix Beck-Fiala. STOC 2022, arXiv:2202.02217; SIAM Journal on Computing, 2024.
 [2] B. Cookson, N. Shah. The ℓ1 prefix Beck-Fiala conjecture is false. arXiv:2612.08645.
 [3] B. Lund, A. Magazinov. The sign-sequence constant of the plane. Acta Mathematica Hungarica 151, 2017, arXiv:1510.04536.
+[4] S. Liu, V. Reis. Two-sparse prefix Beck-Fiala. Hexagon 2612.09576, 2026.
+[5] Z. Wang. A constant bound for two-sparse prefix discrepancy. Hexagon 2612.10233, 2026.
