@@ -12,7 +12,7 @@ Three independent nonnegative random variables X_1, X_2, X_3 satisfy 0 < E max(X
 
 **Theorem 2.** 92/125 ≤ R_3(1) ≤ 0.7393 and 387/500 ≤ R_3(2) ≤ 0.7939.
 
-Section 7 treats more than three variables: an exact finite reduction for C_n (Theorem 3) and a merging inequality (Theorem 4).
+Section 7 treats more than three variables: an exact finite reduction for C_n (Theorem 3), a merging inequality (Theorem 4) and two classes of laws for which the ratio is at least 4/5 (Theorems 5 and 6).
 
 The proof of the lower bound in Theorem 1 is by hand (Sections 3 to 5), except for one inequality in at most seven real parameters, Lemma 4, which is verified by a computer in exact rational arithmetic. The finite parts of Theorem 2 are exact rational computations (Section 6).
 
@@ -313,9 +313,104 @@ Identical laws are a special case, so C_n is at most the best ratio for n identi
 
 (c) E max ≤ 1 + u(1 − u) ≤ 5/4. ∎
 
+### 7.4 At most four variables, one of them with mean close to the best order value
+
+By Theorem 5 the ratio is at least 4/5 if E X_i = V for some i. For at most four variables this extends to a neighbourhood of that case.
+
+**Theorem 6 (computer-assisted).** Let 2 ≤ n ≤ 4, let X_1, …, X_n be independent and nonnegative with 0 < E max < ∞, and let V be the best order value. If E X_i ≥ (23/25) V = 0.92 V for some i, then E max ≤ (5/4) V.
+
+The proof does not use C_3 = 4/5. It covers only a part of the laws of four variables: nothing is said here about laws with E X_i < 0.92 V for all i, so the theorem does not determine C_4.
+
+**Notation.** Scale so that V = 1. Fix i with E X_i ≥ 23/25 and put e = 1 − E X_i. As E X_i ≤ V = 1, 0 ≤ e ≤ 2/25. Add variables equal to 0 until there are exactly three variables besides X_i, and call these three X_1, X_2, X_3. This changes neither V nor E max. As before, V(A) is the best order value of the variables in A. It is monotone in A, so V(A) ≤ 1 for all A. Let M = max(X_1,X_2,X_3), let u ≤ 1 be the best order value of X_1, X_2, X_3, and let r = 1 − u. If u = 0 then M = 0 almost surely and E max = E X_i ≤ 1. So let u > 0. For j = 1, 2, 3 put
+
+- q_j = Pr(X_j ≤ u), D_j = E[(1−X_j)^+; X_j > u], σ_j = E(X_j−1)^+,
+- q̂_j = Π_{k≠j} q_k, W_j = E[X_j; X_j ≤ u]·q̂_j,
+- Q = q_1q_2q_3, S = σ_1+σ_2+σ_3, Δ = E(M−u)^+.
+
+As u ≤ 1, E[X_j; X_j > u] = 1 − q_j − D_j + σ_j. For an order o of 1, 2, 3 let Q^o_j be the product of q_k over all k before j in o, and let l(o) be the last label. For a set T of labels let Q^{o,T}_j be the product of q_k over all k in T before j in o, and let Q^T = Π_{k in T} q_k.
+
+**Step 1: inequalities for all laws.** With L = E(1−M/u)^+,
+
+E max ≤ 1 + Δ − eL and L ≥ max(0, Q − Σ_j W_j/u),   (8)
+
+Δ ≤ r(1−Q) − Σ_j q̂_j D_j + S,   (9)
+
+Σ_j Q^o_j (σ_j − D_j) + W_{l(o)} ≤ Q − r for every order o,   (10)
+
+Σ_j Q^{o,T}_j σ_j − Σ_{j in T} Q^{o,T}_j D_j ≤ e Q^T for every order o and every T.   (11)
+
+If u < 1, then with R = Π_j (q_j + D_j/r) also
+
+S < 1, R ≥ r/(1−S) and Δ ≤ r(1−R) + S.   (12)
+
+Moreover 0 ≤ D_j ≤ r(1−q_j), and S ≤ e, which is (11) for T = ∅.
+
+*Proof of (8).* The function T_i(t) = E max(X_i,t) is convex, nondecreasing and 1-Lipschitz, and T_i(0) = 1 − e. Playing X_i first and then the other three in their best order gives T_i(u) ≤ 1. So T_i(t) ≤ 1 − e(1−t/u) for t in [0,u] by convexity, and T_i(t) ≤ 1 + t − u for t ≥ u. As M is independent of X_i, E max = E T_i(M) ≤ 1 + Δ − eL. All three X_j are at most u with probability Q, and there M ≤ X_1+X_2+X_3. So L ≥ Q − Σ_j W_j/u, and L ≥ 0 is clear.
+
+*Proof of (9).* If exactly one X_j exceeds u, then M − u = r − (1−X_j)^+ + (X_j−1)^+. If two or more do, then M − u ≤ r + Σ_j (X_j−1)^+. If none does, (M−u)^+ = 0. Take expectations.
+
+*Proof of (10).* Play X_1, X_2, X_3 in the order o, stop at the first X_j > u, and accept the last variable in any case. The value is Σ_j Q^o_j(1−q_j−D_j+σ_j) + W_{l(o)}, and it is at most u. As Σ_j Q^o_j(1−q_j) = 1 − Q, this is (10).
+
+*Proof of (11).* Play the three variables in the order o and then X_i. Going backwards, let w = 1 − e after the three variables. At X_j let w' be the number obtained for the variables after X_j, and put
+
+- w = q_j w' + 1 − q_j − D_j + σ_j if j is in T,
+- w = w' + σ_j if j is not in T.
+
+By induction w is at most the optimal value of this order from X_j on. At the end this is the equality w = E X_i. Let w' be at most the optimal value from the next variable on. That value is at most V(A) ≤ 1 for the set A of the remaining variables, so w' ≤ 1. If j is in T, stopping exactly if X_j > u gives at least w. If j is not in T, then (X_j−w')^+ ≥ (X_j−1)^+ because w' ≤ 1, so E max(X_j,w') = w' + E(X_j−w')^+ ≥ w' + σ_j = w. This proves the claim. So the first number w is at most 1. Written out, it is Q^T(1−e) + (1−Q^T) − Σ_{j in T} Q^{o,T}_j D_j + Σ_j Q^{o,T}_j σ_j, and this gives (11).
+
+*Proof of (12).* Let β_j = E(min(X_j,1)−u)^+/r = 1 − q_j − D_j/r, so that R = Π_j(1−β_j), and let Q_j be the product of q_k over k < j. The rule "stop at the first X_j > u" has value u(1−Q) + Σ_j Q_j(rβ_j+σ_j) ≤ u, so Σ_j Q_j(rβ_j+σ_j) ≤ uQ. If Q = 0, the first j with q_j = 0 has Q_j > 0 and rβ_j + σ_j = E(X_j−u)^+ > 0, a contradiction. So Q > 0. Let R_j = Π_{k≥j}(1−β_k), with R_4 = 1. As 1 − β_k ≥ q_k, Q_j/Q ≥ 1/R_j ≥ 1. With β_j/R_j = 1/R_j − 1/R_{j+1}, division by Q gives r(1/R−1) + S ≤ u, that is r/R ≤ 1 − S. As r > 0, this gives S < 1 and R ≥ r/(1−S). Finally let Y_j = (min(X_j,1)−u)^+/r, which lies in [0,1]. Then (M−u)^+ ≤ r·max_j Y_j + Σ_j(X_j−1)^+ and max_j Y_j ≤ 1 − Π_j(1−Y_j). By independence Δ ≤ r(1−R) + S. ∎
+
+**Step 2: three tests on a box.** By (8) it remains to show Δ − eL ≤ 1/4. This is a statement about the real parameters e, q_j, u, D_j, σ_j and W_j. By symmetry let q_1 ≤ q_2 ≤ q_3. Consider a box B of points (q_1,q_2,q_3,u) in [0,1]^4 and an interval [e_1,e_2] for e. Each of the following tests, if it succeeds, proves Δ − eL ≤ 1/4 for all laws with parameters in B and [e_1,e_2]. Write q^−, u^− and q^+, u^+ for the lower and upper ends of B, and r_1 = 1 − u^+, r_2 = 1 − u^−.
+
+*(T) Tail.* For u < 1, (12) and 1/(1−S) ≥ 1+S give Δ ≤ r − r²(1+S) + S = u(1−u) + S u(2−u). For u = 1 this is Δ ≤ S, which holds by (9). As S ≤ e and u(1−u) = 1/4 − (u−1/2)², it is enough that e u(2−u) ≤ (u−1/2)² on B. If B lies on one side of u = 1/2 and has distance d from it, the test is e_2 u^+(2−u^+) ≤ d².
+
+*(P) Polytope.* Let u^+ < 1 and b_j = D_j/r, so 0 ≤ b_j ≤ 1 − q_j. Dropping W in (10) and using Q^o_j ≥ q̂_{l(o)},
+
+Σ_j Q^o_j b_j ≥ 1 − (Q − S q̂_{l(o)})/r for every order o.
+
+Averaging the inequality Σ_j Q^o_j b_j ≥ 1 − (Q − Σ_j Q^o_jσ_j)/r over an order and its reverse, for which the product of the two numbers Q^o_j is q̂_j ≥ Q, gives by the inequality of arithmetic and geometric means the same lower bound with S√Q in place of S q̂_{l(o)}, and with the averaged coefficients on the left. Divide [0,e_2] into six equal intervals [S_0,S_1] for S. On each of them replace the coefficients on the left by their upper bounds at q^+, and the right sides by their lower bounds on B, in which Q, S, q̂_l and √Q are taken as Q(q^+), S_0, q̂_l(q^−) and a rational lower bound of √Q(q^−). With 0 ≤ b_j ≤ 1 − q_j^− this gives a polytope for (b_1,b_2,b_3). On it R ≥ Π_j(q_j^−+b_j). The logarithm of this product is concave, so its minimum is attained at a vertex. Let R_* be the larger of this minimum and r_1/(1−S_0). By (12) the test is r(1−R_*) + S_1 ≤ 1/4 for r = r_1 and r = r_2. If the polytope is empty, no law belongs to this interval.
+
+*(D) Dual multipliers.* Take numbers y_{o,T} ≥ 0 for (11), λ_o ≥ 0 with Σ_o λ_o = 1 and ν_o for (10), and ρ ≥ 0. Let L_o = rλ_o + ν_o and θ = max(0, e−ρu), so 0 ≤ θ ≤ e. Suppose that on B
+
+- L_o ≥ 0 for all o, and ρ + Σ_{o: l(o)=j} L_o ≥ e/u for all j,
+- Σ_o L_o Q^o_j + Σ_{o,T} y_{o,T} Q^{o,T}_j ≥ 1 for all j,
+- Σ_o L_o Q^o_j + Σ_{o, T∋j} y_{o,T} Q^{o,T}_j ≤ q̂_j for all j.
+
+By (8), eL ≥ θL ≥ θQ − θΣ_jW_j/u. Add (9), L_o times (10) and y_{o,T} times (11). By the three conditions the terms with W_j, σ_j and D_j can be dropped; for W_j note that θ/u = max(0, e/u−ρ) ≤ Σ_{o: l(o)=j} L_o. As Σ_o L_o = r + Σ_o ν_o and r(1−Q) + r(Q−r) = ur,
+
+Δ − eL ≤ ur + (Σ_o ν_o)(Q−r) − θQ + e Σ y_{o,T} Q^T
+
+≤ 1/4 − (u−1/2)² + (Σ_o ν_o)(Q−r) + ρuQ + e(Σ y_{o,T} Q^T − Q),
+
+since θ ≥ e − ρu. For any u_0 the term −(u−1/2)² is at most its tangent (u_0−1/2)² − 2(u_0−1/2)(u−1/2). So the test is
+
+(u_0−1/2)² − 2(u_0−1/2)(u−1/2) + (Σ_o ν_o)(Q−r) + ρuQ + e(Σ y_{o,T} Q^T − Q) ≤ 0.
+
+For fixed multipliers this is affine in e and in each of q_1, q_2, q_3, u, and so are the second and third conditions. So it is enough to check them at the corners of B and at the ends of [e_1,e_2]. The first condition is checked with e_2/u^− in place of e/u at both ends of the interval for u.
+
+If e_1 = 0, take ρ = 0 and u_0 as the point of [u^−,u^+] nearest to 1/2. Treat the parts Q ≤ r and Q ≥ r of B separately, with all ν_o ≥ 0 on the first and all ν_o ≤ 0 on the second. Then the test holds for e = 0, because the tangent is at most 0 on B and (Σ_o ν_o)(Q−r) ≤ 0. So only e = e_2 has to be checked.
+
+**Step 3: the subdivision.**
+
+**Lemma 8 (verified in exact rational arithmetic).** For each of the four intervals [0, 1/20], [1/20, 3/50], [3/50, 7/100] and [7/100, 2/25] for e, the cube [0,1]^4 is a union of boxes on each of which one of the tests (T), (P), (D) succeeds or no point satisfies q_1 ≤ q_2 ≤ q_3.
+
+The program `code/local/verify_local.py` proves this by bisection, starting from the whole cube. It uses floating-point linear programming only to propose the multipliers of (D). They are rounded to rational numbers, and every test that closes a box is made with integers and fractions. A box that passes no test is divided again, so an error in the floating-point part cannot lead to a wrong result. The program also checks that the volumes of the closed boxes add up to exactly 1. The boxes closed by (P) and (D) are
+
+| e | (P) | (D) | together |
+|---|---|---|---|
+| [0, 1/20] | 5426 | 23,561 | 28,987 |
+| [1/20, 3/50] | 7228 | 5117 | 12,345 |
+| [3/50, 7/100] | 12,852 | 8165 | 21,017 |
+| [7/100, 2/25] | 22,837 | 17,415 | 40,252 |
+| all | 48,343 | 54,258 | 102,601 |
+
+*Proof of Theorem 6.* The four intervals cover 0 ≤ e ≤ 2/25. By Lemma 8 and Step 2, Δ − eL ≤ 1/4, and (8) gives E max ≤ 5/4. ∎
+
+So four laws with ratio below 4/5, if there are any, satisfy E X_i < 0.92 V for every i, and by Theorem 5 at least two of the variables exceed V with positive probability.
+
 ## 8. Files
 
-The folder `code/` holds the programs and the data. Run the commands inside `code/`. The Python programs use rational arithmetic and only the standard library.
+The folder `code/` holds the programs and the data. Run the commands inside `code/`. The Python programs use rational arithmetic and only the standard library, except `local/verify_local.py`, which also needs numpy and scipy.
 
 Lemma 4, exact verification, inside `code/exact/` (Python 3.9 or newer, standard library only; without the option `-O`):
 
@@ -360,3 +455,19 @@ python verify_second.py upper3_k1.json upper3_k2.json cert3_k1.json cert3_k2.jso
 The last program is a second, separately written check of the same four files. The outputs are in `exact.log`.
 
 Theorem 3: the file `code/further/setfn.py` contains functions that compute T_i, r_i and E(v) from a set function v, given as the list of the values v(A) for A = 0, …, 2^n − 1, where bit i of A stands for one variable. No proof depends on it.
+
+Theorem 6, Lemma 8, inside `code/local/` (Python 3.9 or newer, numpy and scipy):
+
+```
+python3 -I verify_local.py
+```
+
+The full run takes about 18 minutes on one core. The lemma is verified if the program ends with exit code 0 and the last line is
+
+```
+ALL FOUR SLABS VERIFIED: e in [0, 2/25], 102601 far and dual boxes
+```
+
+Here "far" means closed by test (P) and "dual" closed by test (D).
+
+A number 0, 1, 2 or 3 as argument selects one of the four intervals, so the four can also run at the same time. The argument 1 gives a complete check of the interval [1/20, 3/50] in about two minutes. The multipliers are computed again in each run and are not stored. With another version of scipy the number of boxes can differ slightly; the exact tests are the same. The output is in `verify_local.log`.

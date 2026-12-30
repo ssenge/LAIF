@@ -1,0 +1,6 @@
+Python 3.12.16, numpy 2.5.4, scipy 1.18.1
+slab 0: e in [0, 1/20] VERIFIED; closed boxes: order 2979, tail 417, far 5426, dual 23561 (far + dual = 28987); rejected proposals 0; total volume 1; 329 s
+slab 1: e in [1/20, 3/50] VERIFIED; closed boxes: order 1993, tail 443, far 7228, dual 5117 (far + dual = 12345); rejected proposals 0; total volume 1; 129 s
+slab 2: e in [3/50, 7/100] VERIFIED; closed boxes: order 2978, tail 260, far 12852, dual 8165 (far + dual = 21017); rejected proposals 0; total volume 1; 222 s
+slab 3: e in [7/100, 2/25] VERIFIED; closed boxes: order 4355, tail 375, far 22837, dual 17415 (far + dual = 40252); rejected proposals 0; total volume 1; 422 s
+ALL FOUR SLABS VERIFIED: e in [0, 2/25], 102601 far and dual boxes
