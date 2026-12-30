@@ -1,0 +1,3 @@
+# Code
+
+- `verify.py`: checks for [proof.md](../proof.md). It tests the one-round inequality and the choice of parameters on grids, the weight identity and the surviving expert in runs of the algorithm on small random graphs, and the hyperplane graph exactly for small (r, k): degrees, realizability, pairwise independence, likelihood ratios and responses. It checks the lower bound for small T exactly, for all prediction rules on small instances. It also plays the hyperplane rounds against one natural learner. Standard library only, fixed seeds, a few seconds on one core. Run `python verify.py`; its output is in `verify.log`.

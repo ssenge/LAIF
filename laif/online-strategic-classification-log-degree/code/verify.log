@@ -1,0 +1,27 @@
+ok   Lemma 2, max of error*q*L/gain on a grid: 1.7512 (need <= 20)
+ok   Lemma 2, max of sqrt(q) ln(1/q): 0.7358 (need <= 0.74)
+ok   Lemma 2, max of (64/3) q ln(1/q): 7.3936 (need <= 20)
+ok   Theorem 1, choice of q: q <= 1/4 and L >= l/2, violations: 0
+ok   Algorithm on random graphs, 2311 rounds: error and update probabilities, weight identity, surviving expert, violations: 0
+ok   Algorithm on random graphs, max of error*q*L/gain: 0.9800 (need <= 20)
+ok   Hyperplane graph (r,k)=(2,2), n=4: degrees, realizability, independence, ratios, responses, violations: 0
+ok   Hyperplane graph (r,k)=(2,3), n=8: degrees, realizability, independence, ratios, responses, violations: 0
+ok   Hyperplane graph (r,k)=(3,2), n=9: degrees, realizability, independence, ratios, responses, violations: 0
+ok   Hyperplane graph (r,k)=(3,3), n=27: degrees, realizability, independence, ratios, responses, violations: 0
+ok   Hyperplane graph (r,k)=(5,2), n=25: degrees, realizability, independence, ratios, responses, violations: 0
+ok   Hyperplane graph (r,k)=(7,2), n=49: degrees, realizability, independence, ratios, responses, violations: 0
+ok   1 copies of the singletons on 3 points: Littlestone dimension 1
+ok   2 copies of the singletons on 3 points: Littlestone dimension 2
+ok   3 copies of the singletons on 2 points: Littlestone dimension 3
+ok   Proposition 4, Delta=2, d=1: dimension, realizability, mean mistakes = 1/2 for all 2 rules, violations: 0
+ok   Proposition 4, Delta=4, d=1: dimension, realizability, mean mistakes = 1 for all 8 rules, violations: 0
+ok   Proposition 4, Delta=8, d=1: dimension, realizability, mean mistakes = 3/2 for all 128 rules, violations: 0
+ok   Proposition 4, Delta=2, d=2: dimension, realizability, mean mistakes = 1 for all 8 rules, violations: 0
+ok   Proposition 4, Delta=2, d=3: dimension, realizability, mean mistakes = 3/2 for all 128 rules, violations: 0
+ok   Theorem 2, conditions on r, k, K in 2859 cases, violations: 0
+ok   Theorem 2, min of lower bound/sqrt(T ln n/ln(T/ln n)): 0.00338 (need >= 0.001)
+ok   Hyperplane rounds (r,k)=(5,3): mean errors before the hidden point is played 4.70 = 0.313 rk (need >= rk/160)
+ok   Hyperplane rounds (r,k)=(11,3): mean errors before the hidden point is played 12.25 = 0.371 rk (need >= rk/160)
+ok   Hyperplane rounds (r,k)=(23,3): mean errors before the hidden point is played 27.75 = 0.402 rk (need >= rk/160)
+ok   Hyperplane rounds (r,k)=(41,2): mean errors before the hidden point is played 34.75 = 0.424 rk (need >= rk/160)
+all checks passed
