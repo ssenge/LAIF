@@ -1,4 +1,4 @@
-# Random-basis measurements of pure states: three bases lose all information at some state, four keep a positive fraction
+# Random-basis measurements of pure states: retained fraction of three and four bases and immersions of complex projective space
 
 Written 11 Nov 2026.
 
@@ -12,13 +12,17 @@ with the information evaluated at the state itself (outcomes of probability zero
 
 [1, Theorem 6] shows that for K ≥ 5 independent uniformly random bases, mixed with equal weights, there is a constant c_K > 0, free of d, with c(M) ≥ c_K with probability at least 1 − 2^{−d} in all large dimensions, and that c(M) > 0 almost surely when K(d − 1) > 4d. It also shows that at least three bases are necessary. In its outlook, [1, Sec. VIII] writes: "Three random bases are necessary and five suffice in large dimensions, and whether three or four suffice is open."
 
+## Earlier work
+
+For almost every choice of four orthonormal bases the probability map is a smooth embedding of CP^{d−1} into R^{4d−4} [8, Theorem 2.1, Corollary 2.2]. An embedding is an immersion, and by Lemma 0 below c(M) > 0 exactly when the probability map is an immersion, so this gives the four-basis case of Theorem 1 below. That three orthonormal bases cannot distinguish all pure states is shown in [6, Section 6] for d = 3 and d ≥ 5 by non-embedding theorems for complex projective space, and for d = 4 every triple of bases is ruled out in [9, Corollary 1.4] and [10]. Those statements concern injectivity of the probability map. The statements below concern the retained fraction c(M), that is, the infinitesimal version: whether the information of the measurement vanishes in some direction at some state.
+
 ## Result
 
-- **Theorem 1 (four bases).** For K ≥ 4 independent uniformly random bases, any positive weights and every d ≥ 2, c(M) > 0 almost surely. The condition K(d − 1) > 4d of [1] never holds for K = 4, and for K = 5 it needs d ≥ 6.
-- **Theorem 2 (three bases, every choice).** For d = 3 and every d ≥ 5, every measurement that mixes three orthonormal bases, with any weights, has c(M) = 0. The proof uses a classical non-immersion theorem for complex projective space [3, 4]; for d = 3 and for a family of dimensions including d = 5, 9, 10, 17 to 21 we also give self-contained proofs. More generally, a measurement with N outcomes has c(M) = 0 when N − 1 ≤ 4(d − 1) − 2α(d − 1) + ε, with α the number of binary ones and ε ∈ {−1, 0, 1} given below.
+- **Theorem 1 (four bases).** For K ≥ 4 independent uniformly random bases, any strictly positive weights and every d ≥ 2, c(M) > 0 almost surely (for generic bases this also follows from [8]; the proof here is a direct dimension count). The condition K(d − 1) > 4d of [1] never holds for K = 4, and for K = 5 it needs d ≥ 6.
+- **Theorem 2 (three bases, every choice).** For d = 3 and every d ≥ 5, every measurement that mixes three orthonormal bases, with any strictly positive weights, has c(M) = 0, that is, some state and direction carry zero information. The proof uses the non-immersion theorems for complex projective space [3, 4], the same topological input as in [6, Section 6]; for d = 3 and for a family of dimensions including d = 5, 9, 10, 17 to 21 we also give self-contained proofs. More generally, a measurement with N outcomes has c(M) = 0 when N − 1 ≤ 4(d − 1) − 2α(d − 1) + ε, with α the number of binary ones and ε ∈ {−1, 0, 1} given below.
 - **Proposition 3 (three bases, d = 4).** For each d from 3 to 12, and so in particular for d = 4, the one dimension d ≥ 3 not covered by Theorem 2, three uniformly random bases have c(M) = 0 with positive probability (computer-assisted proof in exact rational arithmetic). Numerically, every one of 70 sampled triples with d between 3 and 12 has c(M) = 0, at a state where every outcome has positive probability.
 
-So three bases do not suffice: in every dimension d ≥ 3 other than 4 no choice of three bases keeps any information in the worst case, and in d = 4 random triples fail with positive probability. No guarantee of the form of [1, Theorem 6] holds for K = 3. (In d = 2 three bases can work: the eigenbases of X, Y and Z keep 1/3 [1].) Four random bases keep a positive fraction in every dimension, almost surely. Whether that fraction can be bounded below independently of d, as for K ≥ 5, is not settled here.
+So in dimension d = 3 and every d ≥ 5, no choice of three bases has a positive retained fraction, and in d = 4 random triples fail with positive probability. In d = 2 three bases can work: the eigenbases of X, Y and Z keep 1/3 [1]. Four random bases keep a positive fraction in every dimension, almost surely. Whether that fraction can be bounded below independently of d, as for K ≥ 5, is not settled here.
 
 ## The key identity
 
@@ -58,7 +62,7 @@ For a general measurement with N outcomes the same argument gives c(M) = 0 whene
 
 *An elementary version.* For many n the mod 2 classes alone suffice. The normal bundle of an immersion in R^{2n+k} has rank k, so the mod 2 dual classes w̄ = w(T)^{−1} vanish above degree k [2, Sec. 4]. For CP^n, w(T) = (1 + x)^{n+1} with x the generator of H²(CP^n; Z/2) [2, Theorem 14.10], and w̄ = Σ_{i ≤ n} C(n + i, i) x^i mod 2. C(n + i, i) is odd exactly when n and i share no binary digit, so for n = 2^r + m (0 ≤ m < 2^r) the top term has i(n) = 2^r − 1 − m, and CP^n does not immerse in R^{2n+2i(n)−1}. This excludes R^{3n} when 3m < 2^r − 2, for example for d = 5, 9, 10, 17 to 21 and 33 to 42. ∎
 
-The argument uses no randomness: in these dimensions every three bases, including three mutually unbiased bases, have a state and direction that they do not see at all. In d = 4 topology cannot decide, since CP³ embeds in R⁹; Proposition 3 covers it. The analogous topological argument for distinguishing all pure states, with embeddings in place of immersions, is in [5, 6].
+The argument uses no randomness: in these dimensions every three bases, including three mutually unbiased bases, have a state and direction that they do not see at all. Proposition 3 covers d = 4 for the retained fraction. The analogous topological argument for distinguishing all pure states, with embeddings in place of immersions, is in [5, 6].
 
 ## Proof of Proposition 3
 
@@ -92,3 +96,6 @@ The output is in `sim/out.txt`.
 5. T. Heinosaari, L. Mazzarella, M. M. Wolf. Quantum tomography under prior information. Commun. Math. Phys. 318, 355-374 (2013), arXiv:1109.5478.
 6. C. Carmeli, T. Heinosaari, J. Schultz, A. Toigo. How many orthonormal bases are needed to distinguish all pure quantum states? Eur. Phys. J. D 69, 179 (2015), arXiv:1504.01590.
 7. J. M. Ortega, W. C. Rheinboldt. Iterative Solution of Nonlinear Equations in Several Variables. Academic Press (1970), Sec. 12.6.
+8. D. Mondragon, V. Voroninski. Determination of all pure quantum states from a minimal number of observables. arXiv:1306.1214 (2013).
+9. M. Huang, J. Kim. Phase retrieval in C^4 requires exactly eleven measurements. arXiv:2607.27719 (2026).
+10. D. Grinko. Pauli problem in dimension 4. Hexagon 2609.00126 (2026).
