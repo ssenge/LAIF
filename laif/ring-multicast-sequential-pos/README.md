@@ -6,9 +6,10 @@ Posted 2026-11-22.
 
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Myopic sequential price of stability of the multicast network design game on a ring, equal cost sharing | 4/3 ≤ PoS ≤ 26/19 ≈ 1.3684 [1], conjectured 4/3 [1, Conj. 5.5] | Exactly 4/3: one of two fixed arrival orders always ends within 4/3 of the optimum, with ties broken in the worst way | Lean for both bounds (the lower bound in cslib-frontier); the lower bound instance is from [1] |
+| Myopic sequential price of stability of the multicast network design game on a ring, equal cost sharing | 4/3 ≤ PoS ≤ 26/19 ≈ 1.3684 [1], conjectured 4/3 [1, Conj. 5.5] | Exactly 4/3: one of two fixed arrival orders always ends within 4/3 of the optimum, with ties broken in the worst way | Proof.paper |
 
-The lower bound 4/3 is the instance of [1, Fig. 3].
+The lower bound 4/3 is the instance of [1, Fig. 3]. The exact value is proved in Lean in cslib-frontier for real
+costs; the files in this folder prove the two-order statement for rational costs.
 
 ## Model
 
