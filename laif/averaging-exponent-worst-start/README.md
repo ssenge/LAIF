@@ -26,7 +26,7 @@ Constants depend on the exponents only.
 
 ## Idea
 
-Result 1 uses a stack of 2l + 1 layers of about l^p vertices each. Consecutive layers are joined completely, and the first layer is the boundary. Each vertex in the far half also has one long edge to the middle layer. For the exponent p, these long edges carry no more than the short ones. For q > p they carry much more, so the differences between consecutive layers become small in the far half. For q < 2, small differences make each vertex of the far half a stronger source. All of this has to leave through the near half, where there are no long edges, and the values there become large. At q = 2 the strength of the source does not depend on the differences, and the effect is gone. Without boundary, two such stacks are joined at one vertex with a very large number of leaves. This vertex hardly moves for the exponent p, and so it acts as a boundary.
+Result 1 uses a stack of 2l + 1 layers of about l^p vertices each. Consecutive layers are joined completely, and the first layer is the boundary. Each vertex in the far half, except in its first layer, also has one long edge to the middle layer. For the exponent p, these long edges carry no more than the short ones. For q > p they carry much more, so the differences between consecutive layers become small in the far half. For q < 2, small differences make each vertex of the far half a stronger source. All of this has to leave through the near half, where there are no long edges, and the values there become large. At q = 2 the strength of the source does not depend on the differences, and the effect is gone. Without boundary, two stacks of the variant with a single boundary vertex are joined at that vertex, which also gets a very large number of leaves. Once the leaves agree with it, this vertex hardly moves for the exponent p, and so it acts as a boundary.
 
 Result 2 compares both numbers with Poincaré constants for functions that vanish on B. These constants can be compared for different exponents; a monotonicity of this kind for eigenvalues of graph p-Laplacians is shown in [5].
 
@@ -35,7 +35,7 @@ Result 2 compares both numbers with Poincaré constants for functions that vanis
 - For 2 < p < q, whether W_q ≤ C·W_p holds is open, also up to logarithms.
 - It is not known whether the logarithm in result 2 is needed.
 - For fixed ε and boundary values that are not equal, nothing is shown in the positive direction.
-- Result 1 is asymptotic. At the sizes that were computed, W_q/l² grows, but the ratio W_q/W_p is still small. The graphs of result 3 are not simulated.
+- Result 1 and the second part of result 3 are asymptotic. At the sizes that were computed, W_q/l² grows, but the ratio W_q/W_p is still small.
 - Nothing on this page is formalized in Lean.
 
 To our knowledge the results are new.
