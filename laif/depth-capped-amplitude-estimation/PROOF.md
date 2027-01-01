@@ -34,7 +34,7 @@ Hence sup_{θ∈Θ₀}E_θ(θ̂−θ)² ≥ 1/(L_MQ+4π²/w²), i.e. **M·Q·ε_
 
 **Theorem A2 (quantile) [P].** Let 0<δ<1/2, M≥1, ε>0 with **2ε<π/2−2t₀** (so that two test points at distance 2ε+ν lie in Θ₀; without this the claim is false: the algorithm "output π/4" has Q=0 and error ≤π/4−t₀), and suppose P_θ(|θ̂−θ|>ε)≤δ for all θ∈Θ₀ and sup_{θ∈Θ₀}Q_θ≤Q. Then
  **ε√(L_MQ) ≥ α_δ := arccos(2√(δ(1−δ))) = π/2 − 2 arcsin√δ**, i.e. M·Q·ε² ≥ (M/L_M)α_δ² = α_δ²/(16(1+1/M+1/(4M²))).
-(Values for M→∞: α²/16 = 0.0085 (δ=0.32), 0.0784 (δ=0.05), 0.1174 (δ=0.01), 0.1538→π²/64 (δ→0). [N] table.)
+(Values for M→∞: α²/16 = 0.0085 (δ=0.32), 0.0784 (δ=0.05), 0.1174 (δ=0.01), 0.1538 (δ=10⁻⁶), → π²/64 (δ→0). [N] table.)
 *Proof.* T-run version. Take θ₀=t₀, θ₁=θ₀+Δ, Δ=2ε+ν, ν>0 small enough that θ₁≤π/2−t₀ (possible by 2ε<π/2−2t₀). The events E_j={|θ̂−θ_j|≤ε} are disjoint, P_{θ_j}(E_j)≥1−δ'(δ'=δ+Q/T), so TV(P₀,P₁)≥1−2δ'. With ρ=⟨v₀,v₁⟩ (Hellinger affinity), TV≤√(1−ρ²) (Le Cam), so ρ≤2√(δ'(1−δ')). Spherical geometry: v_θ are unit vectors and c(θ)=‖v_θ−v₀‖ is Lipschitz; for u=⟨v₀,v_θ⟩=1−c²/2, ⟨v_θ,∂v_θ⟩=0 gives c c'=−⟨v₀,∂v_θ⟩ and |⟨v₀,∂v_θ⟩|≤‖v₀−uv_θ‖‖∂v_θ‖=c√(1−c²/4)‖∂v_θ‖, hence d/dθ[2arcsin(c/2)]≤‖∂v_θ‖ and
  arccos ρ ≤ ∫_{θ₀}^{θ₁}‖∂v_θ‖dθ ≤ ½Δ√(L_MQ) (by (2.1), Q_θ≤Q). Therefore ½(2ε+ν)√(L_MQ) ≥ arccos(2√(δ'(1−δ'))); let ν→0, T→∞. ∎
 *Limits:* (i) α_δ≤π/2, so no ln(1/δ) growth is captured: the argument only uses that each v_θ lies on the unit sphere, not the multiplicativity over many runs. (ii) The true growth Θ(ln(1/δ)) is claimed in 2608.24434 Thm 3 (no constant). (iii) Remark 2.4 explains why a sharp δ→0 constant is delicate.
