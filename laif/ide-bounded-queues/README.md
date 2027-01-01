@@ -6,7 +6,7 @@ Posted 2026-11-30.
 
 | Setting | Previous result | Our result | Status |
 |---|---|---|---|
-| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is stated as open in [2] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5), and on free trees, where the paths may branch behind edges of capacity at least κ (Theorem 6), and on trees whose branches sit behind edges that can queue, provided these segments are strictly loose and all queueing segments and leaves are simple (bottleneck on the first edge), at depth 2 (Theorem 6b), at any depth with one such segment per route (Theorem 6c), and with several under explicit capacity conditions (Theorem 6d) | Claim |
+| Instantaneous dynamic equilibria (reactive routing on current shortest paths), Vickrey queues, single sink, constant inflow lasting for ever | A steady state need not be reached; whether queue lengths stay bounded when the inflow is at most the minimum cut capacity is left open in [2, Section 5] | Bounded: if the inflow is strictly below the minimum cut capacity, there is a constant B such that every such equilibrium holds at most B volume at all times, on every single-sink network, with cycles and several sources allowed (Theorem 1). At the minimum cut capacity the volume grows sublinearly and the sink receives the full inflow in the long run (Theorem 2), and it stays bounded, with an explicit bound, on every network of parallel paths, which includes the cycling instance of [2] (Theorem 3), and on every chain of such blocks in series, where blocks with a larger minimum cut may be arbitrary (Theorem 4). More generally it stays bounded on every network built from such blocks by series composition and by fans, in which parallel paths from the source merge in groups and each group continues through such a network (Theorem 5), and on free trees, where the paths may branch behind edges of capacity at least κ (Theorem 6), and on trees whose branches sit behind edges that can queue, provided these segments are strictly loose and all queueing segments and leaves are simple (bottleneck on the first edge), at depth 2 (Theorem 6b), at any depth with one such segment per route (Theorem 6c), and with several under explicit capacity conditions (Theorem 6d) | Proof.paper |
 
 ## Model
 
@@ -24,7 +24,7 @@ above (strict) or at least (weak) the inflow on its far side.
 
 For dynamic equilibria, queues stay bounded and a steady state is reached in finite time when u ≤ κ [3]. For
 IDE, a steady state need not be reached: [2] gives a network with u = κ in which the flow cycles for ever,
-with queues that grow in every cycle but stay below 3, and asks whether queue lengths stay bounded in general.
+with queues that grow in every cycle but stay below 3, and leaves open whether queue lengths stay bounded in general.
 
 ## Theorems
 
@@ -133,9 +133,10 @@ non-negative function that starts at 0 and never increases while positive. Full 
   constant; the smallest observed ratio of rate to δ on 300 instances is 0.97 (`python check_fluid.py 1 300`).
   The script also asserts that from the empty network the largest queue volume on [200, 400] is at most 5% above
   that on [0, 200].
-- `sim/check_bounded_lt.py` runs 347 random networks (acyclic and cyclic) from the empty network with u equal to
-  1/2, 3/4, 9/10 and 99/100 of κ and asserts that the largest queue on [960, 1920] is at most 5/4 of the largest
-  queue on [0, 960] (`python check_bounded_lt.py 1 400`).
+- `sim/check_bounded_lt.py` runs 347 random networks (acyclic and cyclic) from the empty network up to time 240 with u
+  equal to 1/2, 3/4, 9/10 or 99/100 of κ. In 345 of them the largest queue on the last quarter is at most 2% above the
+  largest queue before. The other two are followed to time 1920, and the script asserts that their largest queue on
+  [960, 1920] is at most 5/4 of that on [0, 960] (`python check_bounded_lt.py 1 400`).
 - `sim/check_parallel.py` asserts every step of the proof of Theorem 3 at all phase boundaries of exact
   simulations: the instance of [2] and 300 random networks of 2 to 4 parallel paths, with three tie-breaking rules
   (`python check_parallel.py 1 300`; the largest ratio of volume to B is 0.21).

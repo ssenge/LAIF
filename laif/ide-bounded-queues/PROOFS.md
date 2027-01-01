@@ -561,13 +561,15 @@ q_e(θ + kp) = q_e(θ) for all θ after some time). Theorem 1 bounds the queues 
 choice of the split.
 
 1. For u = 3/2 the flow is periodic with period 4 from time 3 on, with non-constant queues, so it never reaches a
-   steady state, although a steady state exists (flow 1 on s, v, t and 1/2 on s, w, x, t with no queues).
+   steady state, although a steady state exists (flow 1 on s, v, t and 1/2 on s, w, x, t with the queue q_vt = 1, so
+   that both paths have length 3).
 2. For u = 9/5 the flow never reaches a periodic state. Its queues converge to a periodic orbit of length 18/5, and
    the distance to it shrinks by the factor 4/9 per cycle.
 
 *Proof (computer-assisted, exact arithmetic).* 1. The exact simulation shows that the queues and edge inflow rates of
 the 6 phases in [3, 7) repeat in [7, 11). All transit times are 1 < 4, so the state at time 7 (queues and the inflow
-of the last time unit on every edge) equals that at time 3, and the flow is periodic from time 3 on.
+of the last time unit on every edge except xt) equals that at time 3. The edge xt leads to the sink and never holds a
+queue, so it does not influence the other edges, and the queues and edge inflow rates are periodic from time 3 on.
 
 2. Let cycle k start when the edge sv is switched on for the k-th time. The exact simulation reaches the start of
 cycle 3. Write the state at a cycle start (queues and, relative to the start, the times and rates of the recent edge
