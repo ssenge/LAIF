@@ -58,7 +58,7 @@ L_{aa}=\frac tr\left[s(I-uu^T)+pp^T/s\right],\quad
 L_{ab}=I\arcsin c+suv^T+pq^T/s.
 \tag{1}
 $$
-Quotients with $s=0$ here mean zero. These derivatives extend continuously since $\|p\|=\|q\|=s$. For clarity, the first derivative also follows by dominated convergence at collinearity. Along any short line segment of nonzero arguments the collinear points are finite unless all minors vanish identically. In the latter case the first derivative is locally $\pm P b$, as required by (1). Integration on the segment therefore gives the stated continuous second derivatives everywhere off zero arguments.
+Quotients with $s=0$ here mean zero. These derivatives extend continuously since $\|p\|=\|q\|=s$. The function $L$ is twice continuously differentiable at every pair of nonzero arguments, including parallel ones, and (1) holds there. This is proved in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md), after the same formulas.
 
 Let $h(a)=E[(f_V-f_W)|a^TX|]$ with $W$ fixed. The raw gradient of $F$ at row $i$ is $-\nabla h(w_i)$, by the first variation under the expectation, dominated by a constant times $\|X\|^2$ locally. Homogeneity gives both asserted vanishing conditions. In fact $E[(f_V-f_W)f_W]=0$, so $\sum_j h(v_j)=2F$. At positive loss one can insert $\tau v_j$ at a zero row with $h(v_j)>0$, gaining a negative linear term $-\tau h(v_j)$ against a quadratic cost.
 

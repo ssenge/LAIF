@@ -221,7 +221,13 @@ The first strict bound follows even with $\arctan(1/2)\ge1/2-1/24$ and $P<1.571$
 
 ## 5. The dense sign orbit in dimension three
 
-For the corollary the only remaining case is a dense line together with all its coordinate sign changes. Up to overall signs this already uses four lines. Their lengths agree since the radial system with kernel $\kappa$ is invertible and invariant under the transitive group. Invertibility follows from linear independence of the absolute linear forms by derivative jumps on their distinct hyperplanes.
+For the corollary let $\mathcal L$ be a set of four distinct lines of $\mathbb R^3$ that is invariant under the group $\mathcal G=\{\pm1\}^3$ of sign changes of the coordinates.
+For a line $\mathbb R u$ let $I=\{l:u_l\ne0\}$ be its support. An element $\varepsilon\in\mathcal G$ maps $\mathbb R u$ to itself exactly if $\varepsilon u=\pm u$, that is, if $\varepsilon_l=\sigma$
+for all $l\in I$ with one common $\sigma\in\{\pm1\}$ and $\varepsilon_l$ is arbitrary for $l\notin I$. The stabilizer has $2\cdot2^{3-|I|}$ elements, so the orbit of $\mathbb R u$ has
+$8/2^{4-|I|}=2^{|I|-1}$ elements: one for $|I|=1$, two for $|I|=2$, four for $|I|=3$. All lines of an orbit have the same support. As $\mathcal L$ is a union of orbits and has four elements,
+either it contains an orbit with $|I|=3$, and then $\mathcal L$ is this orbit, or all its lines have at most two nonzero coordinates. In the second case $n=4=k+1$ and
+Theorem 1 applies. In the first case $\mathcal L=\{\mathbb R(\varepsilon_1x_1,\varepsilon_2x_2,\varepsilon_3x_3):\varepsilon\in\mathcal G\}$ with $x_1,x_2,x_3>0$; the eight sign vectors
+give four lines because $\varepsilon$ and $-\varepsilon$ give the same line. This is the dense orbit treated next. Their lengths agree since the radial system with kernel $\kappa$ is invertible and invariant under the transitive group. Invertibility follows from linear independence of the absolute linear forms by derivative jumps on their distinct hyperplanes.
 
 Let $p_1,p_2,p_3>0$ be their common squared coordinates and $r$ the length. The three off-diagonal correlations in a row have magnitudes $|2p_j-1|$. Varying the common squared coordinates with sum fixed, the student interaction term of $PF$ is $2r^2[P+\sum_j\kappa(2p_j-1)]$ and the attraction is $4r\sum_j\kappa(\sqrt{p_j})$. Thus
 $$

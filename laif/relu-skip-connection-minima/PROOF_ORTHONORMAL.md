@@ -40,7 +40,37 @@ $$
  K_{aa}=\tfrac tr\left[s(c)(I-uu^T)+pp^T/s(c)\right],\qquad
  K_{aa'}=\alpha(c)I+s(c)uv^T+pq^T/s(c).
 $$
-The quotients extend by zero at parallelism since $\|p\|=\|q\|=s(c)$. The first derivative there also follows by dominated convergence. On a segment avoiding zero arguments, parallelism occurs at finitely many points unless all minors vanish identically. In the latter case the first derivative is locally $\pm P a'$. Integration along segments thus justifies the continuous second derivatives in both cases.
+The quotients extend by zero at parallelism since $\|p\|=\|q\|=s(c)$. The second derivatives exist and are continuous at every pair of nonzero arguments, including parallel ones. To see this, let $\mathcal N$ be the open set of pairs $(a,a')$ of nonzero arguments. Where $|c|<1$ the formulas hold by direct differentiation.
+
+*Step 2: an expansion of $\kappa$ at $c=1$.* Put $w=1-c\in[0,2)$. For $0<w<2$ we have
+$\alpha(1-w)=P-\arccos(1-w)$ and $\arccos(1-w)=2\arcsin\sqrt{w/2}=\sqrt{2w}\,\psi(w)$, where
+$\psi(w)=\sum_{l\ge0}c_l(w/2)^l$ is the power series of $\arcsin(z)/z$ in $z^2=w/2$ (the $c_l$ of
+the series $\arcsin z/z=\sum_l c_lz^{2l}$); it converges for $|w|<2$. The function $w\mapsto\kappa(1-w)$ is continuous on $[0,2)$ with
+$\kappa(1)=P$, and its derivative for $0<w<2$ is $-\alpha(1-w)=-P+\sqrt{2w}\,\psi(w)$. Integrating from $0$,
+$$
+\kappa(1-w)=P-Pw+w^{3/2}\,\Psi(w),\qquad
+\Psi(w)=\sqrt2\int_0^1\tau^{1/2}\psi(w\tau)\,d\tau=\sqrt2\sum_{l\ge0}\frac{c_l\,(w/2)^l}{l+3/2},
+$$
+and $\Psi$ is real analytic on $(-2,2)$.
+
+*Step 3: $C^2$ at collinear points with $c=1$.* Let $y=u-v$. Then $2w=|u-v|^2=|y|^2$, so
+$w^{3/2}=2^{-3/2}|y|^3$ and, on $\mathcal N_+=\{c>-1\}$,
+$$
+K=|a||a'|\Big[P-\tfrac P2|y|^2+2^{-3/2}\,|y|^3\,\Psi\big(\tfrac12|y|^2\big)\Big].
+$$
+The function $\Theta(y)=|y|^3$ is $C^2$ on $\mathbb R^d$: $\nabla\Theta=3|y|\,y$ and $\nabla^2\Theta=3|y|I+3\,yy^T/|y|$ for $y\ne0$,
+both are continuous, $|\nabla\Theta(y)|=3|y|^2$ and $\|\nabla^2\Theta(y)\|\le6|y|$, so $\nabla\Theta(0)=0$ and $\nabla^2\Theta(0)=0$ exist
+and are the limits. All other factors are $C^\infty$ on $\mathcal N_+$ ($y$ is a smooth function of $(a,a')$). Hence $K$ is $C^2$
+on $\mathcal N_+$, including the points with $c=1$.
+
+*Step 4: $c=-1$, and the formulas at collinear pairs.* Since $\kappa$ is even, $K(a,-a')=K(a,a')$. The pair
+$(a,a')$ lies in $\mathcal N_-=\{c<1\}$ if and only if $(a,-a')\in\mathcal N_+$, so $K$ is $C^2$ on $\mathcal N_-$ as well. As
+$\mathcal N=\mathcal N_+\cup\mathcal N_-$, $K$ is $C^2$ on $\mathcal N$. If $d\ge2$, the set $\{|c|<1\}$ is dense in $\mathcal N$, and the
+continuous second derivatives of $K$ agree there with these formulas. The right sides of these formulas have limits at
+a collinear pair (the terms $pp^T/s$, $pq^T/s$ have norm $s\to0$, and $s\,u$, $s(I-uu^T)\to0$), namely $K_a=t\,\alpha(c)v$,
+$K_{aa}=0$, $K_{aa'}=\alpha(c)I=\pm PI$, which are the values given by the convention that quotients with $s=0$ mean
+zero. Since a continuous function equals the limit of its values on a dense set, these formulas holds on all of $\mathcal N$.
+For $d=1$ every pair is collinear and $K=P\,|a||a'|$, for which the three formulas are immediate.
 
 At a minimum, scaling each nonzero row gives $h(w_i)=0$ for $h(a)=\mathbb E[(f_V-f_W)|a^TX|]$. Hence $\sum_j h(e_j)=2F$. At positive loss a zero row could be replaced by $\tau e_j$ with $h(e_j)>0$, changing the loss by $-\tau h(e_j)+\tau^2/2$ for $\tau>0$. Thus all rows at a minimum of positive loss are nonzero. Merging preserves minimality since a perturbation of a merged row lifts continuously in the original positive length proportions with the original signs restored. The lifted and merged outputs agree.
 

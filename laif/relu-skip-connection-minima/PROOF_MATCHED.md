@@ -87,14 +87,80 @@ $$
 $$
 For the full set one can subtract $\lambda\sum_i(w_i')^2/s_0$ from the $J$ bound by omitting the self term in $\sum_j r_j v_j^2$, and twice this amount from the $E$ bound.
 
-For $\lambda\le.026$ use the coarse estimate on $|c|<.5$ with $s_0=.866,o=1.142$. On the other pairs the following joint bound replaces the charge of $T$.
+*The range $\lambda\le.026$.*
+For $i\ne j$ put $\theta_{ij}=w_i'r_j/r_i$. Then $\theta_{ij}\theta_{ji}=w_i'w_j'=v_i^2v_j^2$, so
+$\theta_{ij}+\theta_{ji}\ge2|v_iv_j|$, and $\sum_{i\ne j}\theta_{ij}|T(G_{ij})|$ is the total charge for $T$ used to obtain (6).
+For $\{i,j\}$ unordered put, with $c=G_{ij}$,
 $$
- J_{ij}+(|T(c)+E_{ij}|-2|t_it_j|)_+\le |T(c)|+t_j^2. \tag{7}
+\Gamma_{ij}=\theta_{ij}J_{ij}+\theta_{ji}J_{ji}+2v_iv_j\big(T(c)+E_{ij}\big)-(\theta_{ij}+\theta_{ji})\,|T(c)| .
 $$
-Flip signs to have $c\ge.5$. Write $m_c=\min(.026,1-c)$, so $t_i^2+t_j^2\le\lambda\le m_c$ by the two-row principal submatrix. For the positive sign, the coefficients of $J+E$ on $t_i^2,t_j^2,2t_it_j$ are $(c^2-c,1-c,1-c)/s(c)$ and suffice. For the negative sign $J-E-t_j^2-2|t_it_j|$ is at most $m_c((1+c)^2/s(c)-1)$. The larger diagonal coefficient is $(c^2+c)/s(c)$ since $s(c)\ge1-c^2$, and the mixed term costs at most $((1+c)/s(c)-1)m_c$. For the zero branch $J-t_j^2\le m_c(c^2+c)/s(c)$ similarly. The certificate bounds these two expressions by $2T(c),T(c)$ respectively. Charge the nonnegative remainder in (7) by the same weighted squares as above. The $2|t_it_j|$ and $t_j^2$ terms cost at most $3\lambda aS$ together. Consequently after division by $aS$ we get at most
+Write $\sum_{ij}v_iv_jH_{ij}=\sum_iv_i^2H_{ii}+\sum_{i\ne j}v_iv_j\,(G_{ij}+T(G_{ij})+E_{ij})$ (from $\alpha=G+T$), where $\sum_{i\ne j}v_iv_jG_{ij}=v^TGv-\sum_iv_i^2=\lambda-1$.
+By (5) and $t_i^2=\lambda w_i'$,
 $$
- -.429+.026\left(1+1.571+3+(3+4\sqrt{1.142}+1.142)/.866\right)<0.
+\sum_iv_i^2H_{ii}=\sum_i\frac{w_i'}{r_i}\,r_iH_{ii}\le P-\sum_i\frac{w_i'}{r_i}(h_i-D_i)+\lambda\sum_i\frac{(w_i')^2}{r_i}(h_i-D_i)+\sum_{i\ne j}\theta_{ij}J_{ij}.
 $$
+Now $P-1=\gamma=\sum_i(w_i'/r_i)\,\gamma r_i$ and $M_i=\gamma r_i+\sum_{j\ne i}r_j|T(G_{ij})|$, so $\sum_i(w_i'/r_i)\gamma r_i-\sum_i(w_i'/r_i)(h_i-D_i)
+=-\sum_i(w_i'/r_i)(h_i-D_i-M_i)-\sum_{i\ne j}\theta_{ij}|T(G_{ij})|$. Collecting the terms of each unordered pair gives the exact form of (6), in which the
+term $2v_iv_jT(G_{ij})$ of a pair is not yet bounded by $(\theta_{ij}+\theta_{ji})|T(G_{ij})|$:
+$$
+\sum_{ij}v_iv_jH_{ij}\le\lambda-\sum_i\frac{w_i'}{r_i}\big(h_i-D_i-M_i\big)+\lambda\sum_i\frac{(w_i')^2}{r_i}(h_i-D_i)+\sum_{\{i,j\}}\Gamma_{ij}.
+\tag{6a}
+$$
+By (3), $h_i-D_i-M_i\ge a-\gamma\ge.429\,a$ (as $a\ge1$ and $\gamma<.571$), and $\sum_iw_i'/r_i=S\ge1/a$ because $r_i\le a$;
+also $h_i\le Pa$, $w_i'\le1$ and $P<1.571$. Hence the first three terms of (6a) are at most $aS\,[-.429+(1+1.571)\lambda]$ (use $\lambda\le\lambda aS$).
+It remains to bound $\sum_{\{i,j\}}\Gamma_{ij}$ by $aS\cdot\lambda\,(3+(3+4\sqrt{1.142}+1.142)/.866)$. Split the pairs by $|G_{ij}|$.
+
+*Pairs with $|G_{ij}|<.5$.* Here $2v_iv_jT\le(\theta_{ij}+\theta_{ji})|T|$, so $\Gamma_{ij}\le\theta_{ij}J_{ij}+\theta_{ji}J_{ji}+2|v_iv_jE_{ij}|$. Since
+$Q_i\le2\gamma(a-r_i)\le1.142\,a$ and $s(c)\ge.866$, the coarse estimate above (with $o=1.142$, $s_0=.866$) bounds the sum of these terms over all such
+pairs by $\lambda aS\,(3+4\sqrt{1.142}+1.142)/.866$.
+
+*Pairs with $|G_{ij}|\ge.5$.* Put $m_c=\min(.026,1-|c|)$. Then $t_i^2+t_j^2=\lambda(w_i'+w_j')\le\lambda\le m_c$: the first inequality holds because
+$\sum w_i'=1$, and $\lambda\le1-|c|$ because $1-|c|$ is the smaller eigenvalue of the principal submatrix $\begin{pmatrix}1&c\\c&1\end{pmatrix}$ of $G$.
+
+*Claim.* Let $c\in[.5,1)$, $T=T(c)$, $s=s(c)$, $m_c=\min(.026,1-c)$, and let $t_i,t_j$ be real with $t_i^2+t_j^2\le m_c$. Put
+$J=(t_j-ct_i)^2/s$ and $E=[2t_it_j-c(t_i^2+t_j^2)]/s$. Then
+$$
+J+\big(|T+E|-2|t_it_j|\big)_+\le T+t_j^2. \tag{7}
+$$
+For $c\le-.5$ the same holds for the pair $(-c,\,t_i,\,-t_j)$ with $T=T(|c|)$; indeed $u_j\mapsto-u_j$ changes the signs of $c$, $t_j$ and $E$ and of $T(c)$ and leaves
+$J$, $|T+E|$, $|t_it_j|$, $|T|$ and $t_j^2$ unchanged. So (7) holds for both orders $(i,j)$ and $(j,i)$ of every pair with $|G_{ij}|\ge.5$.
+
+*Proof of the claim.* There are three cases.
+(a) $|T+E|\le2|t_it_j|$. Then the left side is $J$, and we need $J-t_j^2\le T$. The form $J-t_j^2=[c^2t_i^2-2ct_it_j+(1-s)t_j^2]/s$ is at most
+$[(c^2+c)t_i^2+(1+c-s)t_j^2]/s$ (use $2|t_it_j|\le t_i^2+t_j^2$), and $c^2+c\ge1+c-s$ because $s\ge s^2=1-c^2$. So $J-t_j^2\le m_c(c^2+c)/s$.
+(b) $T+E\ge0$ and $T+E>2|t_it_j|$. Then we need $J+E-2|t_it_j|\le t_j^2$. Now $J+E=[(c^2-c)t_i^2+(1-c)t_j^2+2(1-c)t_it_j]/s$ and
+$(1-c)/s=\sqrt{(1-c)/(1+c)}\le1$, $c^2-c\le0$, so $J+E\le t_j^2+2|t_it_j|$.
+(c) $T+E<0$ and $-T-E>2|t_it_j|$. Then we need $J-E-t_j^2-2|t_it_j|\le2T$. Now $J-E=(1+c)[t_j^2+ct_i^2-2t_it_j]/s$, so
+$J-E-t_j^2-2|t_it_j|\le\frac{c^2+c}s\,t_i^2+\frac{1+c-s}s\,t_j^2+2\,\frac{1+c-s}s\,|t_it_j|\le m_c\Big[\frac{c^2+c}s+\frac{1+c-s}s\Big]=m_c\Big[\frac{(1+c)^2}s-1\Big],$
+using that the largest eigenvalue of a $2\times2$ form with nonnegative entries is at most the larger diagonal entry plus the off-diagonal entry, and $(c^2+c)\ge(1+c-s)$ as in (a).
+Cases (a) and (c) reduce the claim to the two inequalities
+$$
+m_c\,\frac{c^2+c}{s(c)}\le T(c),\qquad m_c\Big[\frac{(1+c)^2}{s(c)}-1\Big]\le2\,T(c),\qquad .5\le c<1. \tag{7a}
+$$
+These are the two numbers bounded by `spectrum`: $T$ is increasing ($T'=1/s-1\ge0$), the factors $(c^2+c)/s$ and $(1+c)^2/s$ are increasing, and $m_c\le\min(.026,1-x)$ on a cell $[x,y]$,
+so on the cells $[i/10^4,(i+1)/10^4]$, $5000\le i<10^4$, it suffices to compare the lower bound of $T$ at the left end with the upper bounds of the increasing factors at the right end times $\min(.026,1-x)$. On the last cell $m_c\le1-c$ gives the bounds
+$\sqrt{1-c}\,c\sqrt{1+c}\le2\sqrt{1-c}$ and $\sqrt{1-c}\,(1+c)^{3/2}\le4\sqrt{1-c}$, at most $.04$, against $T>.55$.
+
+*The charge.* Let $|G_{ij}|\ge.5$ and put $x=|T+E_{ij}|$, $y=2|t_it_j|$, $\beta=2|v_iv_j|\le\theta_{ij}+\theta_{ji}$. Multiply (7) for $(i,j)$ by $\theta_{ij}$, for $(j,i)$ by $\theta_{ji}$, and add:
+$$
+\theta_{ij}J_{ij}+\theta_{ji}J_{ji}\le(\theta_{ij}+\theta_{ji})|T|+\theta_{ij}t_j^2+\theta_{ji}t_i^2-(\theta_{ij}+\theta_{ji})(x-y)_+ .
+$$
+Since $2v_iv_j(T+E)\le\beta x$,
+$$
+\Gamma_{ij}\le\theta_{ij}t_j^2+\theta_{ji}t_i^2+\beta x-(\theta_{ij}+\theta_{ji})(x-y)_+ .
+$$
+If $x\le y$ the last two terms are at most $\beta x\le\beta y$. If $x>y$ they are at most $\beta x-\beta(x-y)=\beta y$. Thus
+$$
+\Gamma_{ij}\le\theta_{ij}t_j^2+\theta_{ji}t_i^2+\beta y=\theta_{ij}t_j^2+\theta_{ji}t_i^2+4\lambda\, w_i'w_j' .
+$$
+Now $\sum_{i\ne j}\theta_{ij}t_j^2=\lambda\sum_i\frac{w_i'}{r_i}\sum_{j\ne i}r_jw_j'\le\lambda\,a\,S$ because $r_j\le a$ and $\sum_jw_j'=1$, and
+$\sum_{\{i,j\}}4\lambda w_i'w_j'\le2\lambda(\sum_iw_i')^2=2\lambda\le2\lambda aS$ because $aS\ge1$. Hence the pairs with $|G_{ij}|\ge.5$ contribute at most $3\lambda aS$ in total.
+
+*Conclusion.* Adding the three parts,
+$$
+\sum_{ij}v_iv_jH_{ij}\le aS\Big[-.429+\lambda\Big(1+1.571+3+\frac{3+4\sqrt{1.142}+1.142}{.866}\Big)\Big]\le aS\,[-.429+.026\cdot15.29]<-.031\,aS<0,
+$$
+contradicting positive semidefiniteness of the Hessian. Hence $\lambda>.026$.
 
 For $.026\le\lambda\le.107$ the loop in `spectrum` uses intervals $[l,h]$ of width $.0001$. Start $r=0$. Twelve times set $o=(\sqrt{r^2+4(.0975)^2/l}-r)/2$ with the square root rounded up. Then $O_i\le o$ by (4). Minimize $3.6l w(w+r)-w/2$ on $[0,o]$ by clipping the vertex $1/(14.4l)-r/2$. Add $.5$ to this minimum, divide by $.571$, round down to six places for positive candidates and increase $r$ if this improves it. Indeed $\gamma r_i\ge\delta+.5+3.6V_i-O_i/2$, so the bound actually gives $r_i\ge a-1+r$. The check gives $r>.59$ throughout. Thus the three subtractions in the full coarse bound pay the $Pa$ correction in (6) since $3r_i>Pa$. Up to $.05$ take $s_0=\sqrt{1-o/r}$ rounded down, valid by $r c^2\le Q_i$. The check gives
 $$

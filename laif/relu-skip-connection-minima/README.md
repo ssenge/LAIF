@@ -35,7 +35,7 @@ The proof is in PROOF.md.
 
 Let the teacher rows be orthonormal, k ≤ d and m ≥ k.
 
-- **Rank:** at every local minimum the student rows span exactly the space of the teacher rows. So there are at least k distinct student lines, and no local minimum with positive loss arises from a narrower network by dividing rows.
+- **Rank:** at every local minimum the student rows span exactly the space of the teacher rows. So there are at least k distinct student lines. By the next part a local minimum with positive loss has at least k + 1, so none arises by dividing the rows of a network with at most k distinct lines.
 - **Matched width:** every local minimum with at most k distinct student lines is an exact fit. This includes every local minimum for m = k, for all k and d.
 - **One more line, rows on few coordinates:** for every k and every m > k, no local minimum has exactly k + 1 distinct student lines if each of them has at most two nonzero coordinates along the teacher rows. For k = 3 there is also none with four lines if the set of lines is invariant under all changes of coordinate signs.
 - **Blocks:** if the teacher rows split into groups of one or two and each student row lies in the span of one group, every local minimum is an exact fit.
