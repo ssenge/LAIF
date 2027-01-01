@@ -76,22 +76,22 @@ Let m = ceil(4C^2), so P^m <= 1/2 entrywise (|V|^2 >= m, which follows from |V|^
 Take j = ceil(32 log t) and call the skeletons good if this holds for all pairs of shifted skeletons (Xh_1(a+.), Xh_2(b+.)), 0 <= a,b <= 4t. Then p_bad <= (4t+1)^2 2t^(-4) <= 50 t^(-2).
 Let k = jm+1, t <= n <= 3t, q = floor(n/(2k)), K_i = n-(q-i)2k for 0 <= i <= q. Between tau(K_i) and tau(K_{i+1}) let D and E be the numbers of different and equal steps. N_1+N_2 is K_i or K_i+1 at tau(K_i), so 2k-1 <= D+2E <= 2k+1. Hence there are at least k steps, and given the past and good skeletons E[D | .] >= j/8. By optional stopping S(tau(K_i)) is a martingale, |increment| <= D <= 2k+1, conditional variance E[D | .] in [j/8, 2k+1]. Divide by sqrt(2k+1): r = sqrt(2k+1), c >= (j/8)/(2jm+3) >= 1/(40m). (A1) with delta = 1/4 and q >= t/(3k) gives Q <= t^(-a/2), a = 1/(128m), for t >= t_0(C0). Lemma B1 gives q(t) <= t^(-alpha_0), alpha_0 = 1/(400m).
 
-**Lemma B2 (equal steps).** Suppose q(s) <= s^(-alpha) for t_1 <= s <= |V|^2, 0 < alpha <= 0.45. Let H_k = number of 0 <= l <= k with equal positions at Z(l). Then E_{v,u} H_k <= M := 5 k^(1-alpha) for all v,u, for k >= k_1(t_1,alpha), 2k <= |V|^2; and for 0 < rho <= 1
+**Lemma B2 (equal steps).** Suppose q(s) <= s^(-alpha) for T_1 <= s <= |V|^2, 0 < alpha <= 0.45. Let H_k = number of 0 <= l <= k with equal positions at Z(l). Then E_{v,u} H_k <= M := 5 k^(1-alpha) for all v,u, for k >= k_1(T_1,alpha), 2k <= |V|^2; and for 0 < rho <= 1
 
     P( E[H_k | skeletons] > rho k ) <= 2 exp(-3 rho k^alpha/40).
 
-*Proof.* Each equal l is followed by an Exp(1) holding time that is independent of Zinf. So E H_k <= 1 + E|{s <= t_{k+1}: X_1(s) = X_2(s)}| <= 1 + int_0^{2k} q + E(t_{k+1}-2k)^+. Here t_{k+1} is dominated by a sum of k+1 Exp(1) variables, so the last term is at most (k+1)/(4(k-1)) <= 1 (from x^+ <= (x+b)^2/(4b)). The integral is at most t_1 + (2k)^(1-alpha)/(1-alpha) <= t_1 + 3k^(1-alpha). This is the first claim.
+*Proof.* Each equal l is followed by an Exp(1) holding time that is independent of Zinf. So E H_k <= 1 + E|{s <= t_{k+1}: X_1(s) = X_2(s)}| <= 1 + int_0^{2k} q + E(t_{k+1}-2k)^+. Here t_{k+1} is dominated by a sum of k+1 Exp(1) variables, so the last term is at most (k+1)/(4(k-1)) <= 1 (from x^+ <= (x+b)^2/(4b)). The integral is at most T_1 + (2k)^(1-alpha)/(1-alpha) <= T_1 + 3k^(1-alpha). This is the first claim.
 By the Markov property E binom(H_k,i) <= M^i, so with theta = 1/(2M), E(1+theta)^{H_k} = sum theta^i E binom(H_k,i) <= 2. Jensen given the skeletons and Markov give P(E[H_k|skeletons] > rho k) <= 2(1+theta)^(-rho k) <= 2 exp(-3 rho k/(8M)). QED
 (This replaces Lemma 4.11 of [1] and, for c near 1, Lemmas 4.5 and 4.7. The fraction of equal steps in a window tends to 0 with polynomially small exceptional probability once k is a power of log t.)
 
-**Step 2: from alpha to 1/2.** Assume q(s) <= s^(-alpha) for s >= t_1, alpha in (0,0.45]. Put rho = 1/log t, k = ceil((54 log^2 t)^(1/alpha)). Since k^alpha >= 54 log^2 t, the exponent in Lemma B2 is at least 4 log t. Call the skeletons good if E[H_k | .] <= rho k for all shifted pairs, 0 <= a,b <= 4t; p_bad <= 50 t^(-2).
+**Step 2: from alpha to 1/2.** Assume q(s) <= s^(-alpha) for T_1 <= s <= |V|^2, alpha in (0,0.45]. Put rho = 1/log t, k = ceil((54 log^2 t)^(1/alpha)). Since k^alpha >= 54 log^2 t, the exponent in Lemma B2 is at least 4 log t. Call the skeletons good if E[H_k | .] <= rho k for all shifted pairs, 0 <= a,b <= 4t; p_bad <= 50 t^(-2).
 Let t <= n <= 3t, q = floor(n/k), K_i = n-(q-i)k. Now k-1 <= D+2E <= k+1, so the window has at most k+1 steps and E is at most H_k of the shifted process. Given the past and good skeletons
 
     k-1-2 rho k <= E[D | .] <= k+1.
 
 Divide by sqrt(k+1): r = sqrt(k+1), 1-c <= 2rho + 2/(k+1) <= 3/log t <= 6/log q. (A2) with A = 6 gives Q <= C'' sqrt(k) (log t)^(3/2) (k/t)^(1/2) = C'' k (log t)^(3/2) t^(-1/2). By Lemma B1
 
-    (3.2)  q(t) <= C''' C k (log t)^(5/2) t^(-1/2) <= C_1(C0,alpha) t^(-1/2) (log t)^(2/alpha + 5/2),   t_0(C0,alpha,t_1) <= t <= |V|^2.
+    (3.2)  q(t) <= C''' C k (log t)^(5/2) t^(-1/2) <= C_1(C0,alpha) t^(-1/2) (log t)^(2/alpha + 5/2),   t_0(C0,alpha,T_1) <= t <= |V|^2.
 
 First use alpha = alpha_0. This gives q(t) <= t^(-0.45) for t >= t_2(C0). Then use alpha = 0.45: 2/0.45 + 5/2 < 6.95, so q(t) <= t^(-1/2)(log t)^7 for t >= t_0(C0). With v = u = o and Claim 4.1 of [1] (d = 2) this is Theorem B. QED
 
@@ -119,7 +119,7 @@ Summing over I and the signs, at most 4^d choices: P(at least d/2 walkers have |
 
     P(exists v: m_t(o,v) >= eps) <= eps^(-1)[(3t+1) 4^(1-d) + e^(-1.29 t)] <= e^(-d)      (t >= t_0(C0,eps)).
 
-Here d = floor(c_1 t^(1/4)(log t)^(-7/2)) with c_1 >= (eta/(6 log(4/eps)))^(1/2), of order eps^2/(C log(16/eps)); take c_* = c_1/2. QED
+Here d = floor(c_1 t^(1/4)(log t)^(-7/2)) with c_1 = (eta/(6 log(4/eps)))^(1/2) (a smaller d than the one fixed above is allowed in all steps), of order eps^2/(C log(16/eps)); take c_* = c_1/2. QED
 
 *Why 1/4.* Step (a) asks that d walkers are mostly apart. With probability about exp(-t^g) the clocks may keep sum_v m_s(v)^2 near t^(-1/2+g), and then only about t^(1/2-g) walkers are mostly apart. The two restrictions balance at g = 1/4. An exponent between 1/4 and 1/2 for non-reversible chains needs a different treatment of such clocks.
 
