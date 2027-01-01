@@ -2,14 +2,14 @@
 
 Written 27 Dec 2026.
 
-Self-supervised training by alignment looks for an encoder that changes little between two related views, under a constraint that prevents collapse. For worlds with stationary transitions and additive noise, [1] shows that this recovers Gaussian latent variables with linear dynamics up to a rotation, and states the converse: if every optimal whitened encoder is linear, the latent variables are Gaussian (Theorem 2 there). Here and below this means that optimal encoders exist and are all linear. The converse is stated for independent coordinates, and dependent ones are left open. This page treats the converse, with and without independence.
+Self-supervised training by alignment looks for an encoder that changes little between two related views, under a constraint that prevents collapse. For worlds with stationary transitions and additive noise, [1] shows that this recovers Gaussian latent variables up to a rotation if they follow linear dynamics with one common correlation ρ in (0, 1), and states the converse: if every optimal whitened encoder is linear, the latent variables are Gaussian (Theorem 2 there). Here and below this means that optimal encoders exist and are all linear. The converse is stated for independent coordinates, and dependent ones are left open. This page treats the converse, with and without independence.
 
 - **Linear dynamics: yes.** The latent variables must be Gaussian, dependent or not, if the noise covariance is nonsingular and the dynamics matrix is invertible. Finite variance is enough (Theorem 3).
-- **Diffusions with constant nonsingular noise, in the limit of small time steps: yes**, for every locally bounded drift, reversible or not, dependent or not (Theorem 5). The proof in [1] treats independent coordinates in this setting.
-- **Discrete time with nonlinear dynamics: no.** For many noise laws there is a world with a smooth positive non-Gaussian density in which the optimal whitened encoders are exactly the linear ones (Theorem 1). Independent copies of the one-dimensional worlds satisfy the assumptions stated in [1]. This suggests a possible gap in Theorem 2 of [1] when it is read for discrete time steps. An additional assumption, such as linear dynamics, reversibility or the small-step limit of a diffusion, closes it when z has full support.
+- **Diffusions with constant nonsingular noise, for the small-step form of the loss: yes**, for every locally bounded drift, reversible or not, dependent or not (Theorem 5). The proof in [1] treats independent coordinates in this setting.
+- **Discrete time with nonlinear dynamics: not always.** For many noise laws there is a world with a positive non-Gaussian density in which the optimal whitened encoders are exactly the linear ones (Theorem 1). Independent copies of the one-dimensional worlds satisfy the assumptions stated in [1]. This suggests a possible gap in Theorem 2 of [1] when it is read for discrete time steps. An additional assumption, such as linear dynamics, reversibility or the small-step limit of a diffusion, closes it when z has full support.
 - In the worlds of Theorem 1 whitening recovers the latent variables up to an invertible linear map. A Gaussian constraint on the embedding rules out such linear recovery, because no invertible linear image of z is Gaussian.
 
-**Setting.** (z, z′) has equal marginals on ℝᴺ with finite variance, and z′ = m(z) + η with η independent of z. The mean of z is 0 and its covariance is nonsingular. An encoder h: ℝᴺ → ℝᴺ is *whitened* if E h = 0 and Cov h = I. The loss is E|h(z′) − h(z)|². "Linear" means h(z) = Pz for a matrix P. Write Tf(z) = E[f(z′) | z], T*f(y) = E[f(z) | z′ = y] and S = (T + T*)/2, a self-adjoint contraction on the space L²₀ of centred square-integrable functions of z. V is the space of the functions v·z, and V^⊥ its complement in L²₀. For whitened h the loss is 2N − 2 Σ_i ⟨h_i, Sh_i⟩.
+**Setting.** (z, z′) has equal marginals on ℝᴺ with finite variance, and z′ = m(z) + η with η independent of z and E η = 0. The mean of z is 0 and its covariance is nonsingular. An encoder h: ℝᴺ → ℝᴺ is *whitened* if E h = 0 and Cov h = I. The loss is E|h(z′) − h(z)|². "Linear" means h(z) = Pz for a matrix P. Write Tf(z) = E[f(z′) | z], T*f(y) = E[f(z) | z′ = y] and S = (T + T*)/2, a self-adjoint contraction on the space L²₀ of centred square-integrable functions of z. V is the space of the functions v·z, and V^⊥ its complement in L²₀. For whitened h the loss is 2N − 2 Σ_i ⟨h_i, Sh_i⟩.
 
 ## Results
 
@@ -20,7 +20,7 @@ If one linear encoder is optimal, then (i) holds and all whitened linear encoder
 
 Forward prediction and backward regression thus need a linear *average*. Each of them may be nonlinear.
 
-**Theorem 1 (non-Gaussian worlds).** Let q be a probability density on ℝᴺ with mean 0, covariance I and E_q e^{κ|x|} < ∞ for some κ > 0, whose score s = ∇log q is bounded and Lipschitz. If N ≥ 2, let q be radial. For all small ρ > 0 there is a map m(y) = ρ(2y + s(y)) + O(ρ²) such that z′ = m(z) + η with η ∼ q has a stationary law with a positive density p, and
+**Theorem 1 (non-Gaussian worlds).** Let q be a positive probability density on ℝᴺ with mean 0, covariance I and E_q e^{κ|x|} < ∞ for some κ > 0, whose score s = ∇log q is bounded and Lipschitz. If N ≥ 2, let q be radial. For all small ρ > 0 there is a map m(y) = ρ(2y + s(y)) + O(ρ²) such that z′ = m(z) + η with η ∼ q has a stationary law with a positive density p, and
 - the optimal whitened encoders are exactly the whitened linear maps, and
 - z is not Gaussian.
 
@@ -38,7 +38,7 @@ For N = 1 this is close to the known fact that causal linear autoregressive proc
 
 **Theorem 5 (continuous time).** Let z have mean 0, finite variance, nonsingular covariance and a stationary law μ of dz = b(z)dt + σdW, with b locally bounded and K = σσᵀ/2 constant and nonsingular. Consider the small-step form of the loss, E(h) = Σ_i ∫ ∇h_i·K∇h_i dμ, evaluated on continuously differentiable functions h. If a linear encoder minimizes E among the whitened encoders with components in V + C_c^∞ + constants, then μ is Gaussian.
 
-For reversible diffusions a converse is in [4, Theorem 2], and on manifolds in [3, Theorem 4.2].
+For reversible diffusions a converse is in [4, Theorem 2], and on manifolds in [3, Theorem 4.2]. The latter also covers dependent coordinates on ℝᴺ. Its encoders preserve the law of z, and it assumes an isotropic covariance, a discrete spectrum and that a spectral lower bound of the loss is attained. Theorem 5 uses whitening, allows drifts that are not reversible, and needs no assumption on the spectrum.
 
 **Remarks.**
 - Condition (iii) in [1] is motivated there by short time steps of a diffusion with constant noise, and its proof uses the generator of that diffusion. Theorem 5 confirms the conclusion for that case without independence. The appendix of [1] also notes that a Gaussian marginal does not force linear dynamics in discrete time. That remark concerns Gaussian z. The worlds here have non-Gaussian z.
@@ -92,7 +92,7 @@ The statements in discrete time concern optimal encoders over all measurable map
 
 ## Reproduce
 
-`python sim/check.py` checks Proposition 2 exactly for one copy and numerically for two, and computes the worlds of Theorem 1 for two noise laws and several ρ on a grid: the equation (i), the spectrum of S and the kurtosis of z. It also shows that linear dynamics with sech noise do not have a linear optimum. It needs numpy and sympy and takes about 20 seconds.
+`python sim/check.py` checks the stationary law and the eigenvector of Proposition 2 exactly and its spectral gap numerically for one and two copies, and computes the worlds of Theorem 1 for two noise laws and several ρ on a grid: the equation (i), the spectrum of S and the kurtosis of z. It also shows that linear dynamics with sech noise do not have a linear optimum. It needs numpy and sympy and takes about 20 seconds.
 
 ## References
 
