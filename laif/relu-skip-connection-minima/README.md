@@ -2,11 +2,11 @@
 
 Written 23 Dec 2026.
 
-A two-layer ReLU student with a learned linear term b·x is trained on a ReLU teacher. For teacher neurons in a plane, every local minimum of the population loss with non-negative output weights is an exact fit once the student is as wide as the teacher [1]. This statement does not extend to dimension three: there is a teacher with five neurons in R³ for which a local minimum with positive loss exists at every student width m ≥ 5 (Theorem 1). For orthonormal teachers with any number of neurons and a student of the same width every local minimum is an exact fit, in every dimension (Theorem 3). In training with random starts the learned skip still helps a lot, and more than one additional neuron with the same number of parameters (see Experiment).
+A two-layer ReLU student with a learned linear term b·x is trained on a ReLU teacher. For teacher neurons in a plane, every local minimum of the population loss with non-negative output weights is an exact fit once the student is as wide as the teacher [1]. This statement does not extend to dimension three: there is a teacher with five neurons in R³ for which a local minimum with positive loss exists at every student width m ≥ 5 (Theorem 1). For orthonormal teachers with any number of neurons and a student of the same width every local minimum is an exact fit, in every dimension (Theorem 3). In training with random starts the learned skip still helps a lot and, for 16 and 32 teacher neurons, more than one additional neuron with the same number of parameters (see Experiment).
 
 ## Setting
 
-The teacher is f*(x) = Σ_{j≤k} σ(v_j·x) with σ = ReLU, the student is f(x) = b·x + Σ_{i≤m} σ(w_i·x) with free b ∈ R^d and w_i ∈ R^d, and the loss is ½ E (f − f*)² for standard Gaussian x. A positive output weight can be absorbed into the length of its row, so the results hold for non-negative output weights and unit directions as in [1]. A linear term in the teacher changes nothing. The statements also hold for every rotation-invariant input with finite nonzero second moment.
+The teacher is f*(x) = Σ_{j≤k} σ(v_j·x) with σ = ReLU, the student is f(x) = b·x + Σ_{i≤m} σ(w_i·x) with free b ∈ R^d and w_i ∈ R^d, and the loss is ½ E (f − f*)² for standard Gaussian x. A positive output weight can be absorbed into the length of its row, so the results hold for positive output weights and unit directions. The examples of Theorem 1 are also local minima for non-negative output weights. A linear term in the teacher changes nothing. The statements also hold for every rotation-invariant input with finite nonzero second moment.
 
 For the best b the loss is ⅛ E (Σ_i |w_i·x| − Σ_j |v_j·x|)², so the question is one about sums of absolute values ([1], and PROOF.md).
 
@@ -20,7 +20,7 @@ Let the teacher have the five rows (0, 0, 1), (1, −1, 1), (−1, 2, 3), (2, 1,
 - **e = 3/200:** at width m = 5 the loss has a strict local minimum with positive loss, about 7.55·10⁻⁶, where no two student rows are parallel.
 - Both statements hold in every dimension d ≥ 3, with the teacher rows extended by zeros. For d ≥ 5 there is also such a teacher with linearly independent rows, which differs from the one above by two entries 10⁻¹⁰⁰.
 
-The proof is in [PROOF.md](PROOF.md). It uses finitely many rational inequalities, which [`sim/certify.py`](sim/certify.py) checks in integer arithmetic with outward rounding in a few seconds.
+The proof is in [PROOF.md](PROOF.md). It uses finitely many rational inequalities, which [`sim/certify.py`](sim/certify.py) checks in integer arithmetic with outward rounding.
 
 ## Theorem 2
 
@@ -47,9 +47,9 @@ The proof of the second part is in [PROOF_MATCHED.md](PROOF_MATCHED.md), with fi
 Let the teacher rows be orthonormal, 1 ≤ k ≤ d, and let the student have any width. Put τ = 0.234 / max(k, 3). At every stationary point with positive loss, in particular at every local minimum with positive loss,
 
 - the loss is larger than 0.014 τ³, and
-- for some teacher row, every student row makes an angle larger than arctan τ with its line.
+- for some teacher row, every student row makes an angle larger than arctan τ with the line of that teacher row.
 
-For k ≥ 3 the bound on the loss is about 1.8·10⁻⁴ / k³. So a stationary point below it is an exact fit. The existence of such a threshold, polynomial in k and independent of the student width, follows from [3] for every separated teacher; Theorem 4 gives explicit constants for orthonormal ones. For k = 3 the constants are much larger:
+For k ≥ 3 the bound on the loss is about 1.8·10⁻⁴ / k³. So a stationary point below it is an exact fit. The existence of such a threshold, inverse polynomial in k and independent of the student width, follows from [3] for every separated teacher; Theorem 4 gives explicit constants for orthonormal ones. For k = 3 the constants are much larger:
 
 - In R³ every stationary point with positive loss has loss larger than 0.0004, and some teacher line makes an angle with tangent larger than 0.195 with every student row.
 - The same bounds hold for local minima in every dimension d ≥ 3, since their rows lie in the span of the teacher rows by Theorem 3.
@@ -73,7 +73,7 @@ Teachers with k unit rows in R^k, orthonormal or drawn uniformly at random (a ne
 - For orthonormal teachers two additional neurons also solve all runs. For random teachers with k = 32 they solve 19 of 50.
 - "Fitted skip" is the least-squares linear fit of the teacher, held fixed. With it a zero loss would need student rows that sum to zero, which these widths do not allow in general. "Frozen skip" is learned during the first 1000 steps and then held fixed.
 
-The minima of Theorem 1 are shallow, and training rarely ends in them. For the two teachers of the theorem, 200 random starts and 100000 steps at width 5, one run ends at the minimum for e = 1/100 and none at the strict minimum for e = 3/200. Two and 13 runs reach an exact fit. The others are still at a small positive loss, about 1.5·10⁻⁷ and 3.3·10⁻⁷ times E f*² in the median, where the landscape is very flat. These end points are not claimed to be local minima. The numbers for width 8 are in [`sim/trap_training.txt`](sim/trap_training.txt).
+The minima of Theorem 1 are shallow, and training rarely ends in them. For the two teachers of the theorem, 200 random starts and 100000 steps at width 5, one run ends at the minimum for e = 1/100 and none at the strict minimum for e = 3/200. Two runs for e = 1/100 and 13 runs for e = 3/200 reach an exact fit. The others are still at a small positive loss, about 1.5·10⁻⁷ and 3.3·10⁻⁷ times E f*² in the median, where the landscape is very flat. These end points are not claimed to be local minima. The numbers for width 8 are in [`sim/trap_training.txt`](sim/trap_training.txt).
 
 ## Files
 
@@ -93,6 +93,10 @@ The minima of Theorem 1 are shallow, and training rarely ends in them. For the t
 - For orthonormal teachers only the cases of Theorems 2 and 3 are covered. Local minima with more than k distinct student lines, which need m > k, are covered only under the conditions of Theorem 2 and of the last two parts of Theorem 3.
 - The experiment uses the population gradient, output weights 1 and k ≤ 32.
 - The proofs are written out in full and are not formalized in Lean.
+
+## Use of AI
+
+The proofs and the scripts were developed with the help of Claude (Anthropic).
 
 ## References
 

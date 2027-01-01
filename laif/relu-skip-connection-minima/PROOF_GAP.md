@@ -57,7 +57,7 @@ At positive loss some summand is negative. Moving a zero row to $s e_j$ for that
 
 We first construct a test detecting $t_j\ge t$ for $0<t\le T$. We then suppose every $t_j\le\tau_k$ and use (1) to bound the residual by functions associated with the nearest lines. The tests will force all these functions to vanish.
 
-### 2. A centered test in one coordinate
+### 2. A centred test in one coordinate
 
 Set $p=2/(3L)$ and define on $[0,L]$
 $$
@@ -85,7 +85,7 @@ The identity for $B$ follows by parts. For $0<t\le T$ define, with $x=|X_j|$,
 $$
  Q_j(t)=t e^{x^2/2} H(x/t)+\beta_t t^3(X_j^2-1). \tag{3}
 $$
-Both terms are centered, the first by cancellation of the density and $I_0=0$. Tests on distinct coordinates are therefore orthogonal. We use
+Both terms are centred, the first by cancellation of the density and $I_0=0$. Tests on distinct coordinates are therefore orthogonal. We use
 $$
  .19823<A<.19825,\qquad .6<\beta_t<.605,\qquad
  c(.8-\beta_t)>.15669 . \tag{4}
@@ -324,7 +324,7 @@ using the third tail moment from Step 5. Adding the three costs proves (16).
 
 ### 9. Conclusion
 
-Let $Q=\sum_j Q_j$. By centering and independence $\|Q\|^2\le.217 S$. From (5) and (16), $\langle f,Q\rangle\ge.15669 S$ and $\langle G,Q\rangle\ge-1.7\sum_j t_j^5$. Thus (10) and (15) give
+Let $Q=\sum_j Q_j$. By centring and independence $\|Q\|^2\le.217 S$. From (5) and (16), $\langle f,Q\rangle\ge.15669 S$ and $\langle G,Q\rangle\ge-1.7\sum_j t_j^5$. Thus (10) and (15) give
 $$
  [2(.15669)-1.7T^2]S\le\langle 2f+G,Q\rangle
  \le\sqrt{.414(.217)}\,S .

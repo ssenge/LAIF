@@ -40,7 +40,7 @@ $$
  K_{aa}=\tfrac tr\left[s(c)(I-uu^T)+pp^T/s(c)\right],\qquad
  K_{aa'}=\alpha(c)I+s(c)uv^T+pq^T/s(c).
 $$
-The quotients extend by zero at parallelism since $\|p\|=\|q\|=s(c)$. The second derivatives exist and are continuous at every pair of nonzero arguments, including parallel ones. To see this, let $\mathcal N$ be the open set of pairs $(a,a')$ of nonzero arguments. Where $|c|<1$ the formulas hold by direct differentiation.
+The quotients extend by zero at parallelism since $\|p\|=\|q\|=s(c)$. The second derivatives exist and are continuous at every pair of nonzero arguments, including parallel ones. To see this, let $\mathcal N$ be the open set of pairs $(a,a')$ of nonzero arguments. *Step 1: pairs with $|c|<1$.* Here the formulas hold by direct differentiation.
 
 *Step 2: an expansion of $\kappa$ at $c=1$.* Put $w=1-c\in[0,2)$. For $0<w<2$ we have
 $\alpha(1-w)=P-\arccos(1-w)$ and $\arccos(1-w)=2\arcsin\sqrt{w/2}=\sqrt{2w}\,\psi(w)$, where
@@ -69,7 +69,7 @@ $\mathcal N=\mathcal N_+\cup\mathcal N_-$, $K$ is $C^2$ on $\mathcal N$. If $d\g
 continuous second derivatives of $K$ agree there with these formulas. The right sides of these formulas have limits at
 a collinear pair (the terms $pp^T/s$, $pq^T/s$ have norm $s\to0$, and $s\,u$, $s(I-uu^T)\to0$), namely $K_a=t\,\alpha(c)v$,
 $K_{aa}=0$, $K_{aa'}=\alpha(c)I=\pm PI$, which are the values given by the convention that quotients with $s=0$ mean
-zero. Since a continuous function equals the limit of its values on a dense set, these formulas holds on all of $\mathcal N$.
+zero. Since a continuous function equals the limit of its values on a dense set, these formulas hold on all of $\mathcal N$.
 For $d=1$ every pair is collinear and $K=P\,|a||a'|$, for which the three formulas are immediate.
 
 At a minimum, scaling each nonzero row gives $h(w_i)=0$ for $h(a)=\mathbb E[(f_V-f_W)|a^TX|]$. Hence $\sum_j h(e_j)=2F$. At positive loss a zero row could be replaced by $\tau e_j$ with $h(e_j)>0$, changing the loss by $-\tau h(e_j)+\tau^2/2$ for $\tau>0$. Thus all rows at a minimum of positive loss are nonzero. Merging preserves minimality since a perturbation of a merged row lifts continuously in the original positive length proportions with the original signs restored. The lifted and merged outputs agree.
@@ -186,7 +186,7 @@ The identity $P=8\arctan(1/5)-2\arctan(1/239)$ follows since $\tan(4\arctan(1/5)
 
 For $0\le x\le1.571$, `sinel` starts with the linear term and takes 15 recurrences through degree 31. Each signed term is rounded down once, and the error multiplier at each recurrence is at most $1.571^2/6<0.412$. The summed rounding error is below $15/(1-0.412)$ units. The remainder is at most $1.571^{33}/33!<1/S$. Thus 30 units suffice.
 
-For each interior mesh point $i/10000$, `table` bisects to propose consecutive integers $l,l+1$. It checks that $l-5000$ and $l+5001$ in scaled units lie strictly between zero and the lower bound on $P$. The computed sines there, respectively increased and decreased by 30 units, strictly bracket the mesh point. Monotonicity certifies the arcsine bracket. The stored centers at zero and one are zero and the lower endpoint for $P$. The functions `al` and `ah` apply the same padding to the lower and upper mesh neighbors and clamp the lower result at zero. For $\phi$ on nonnegative arguments, `pl` and `ph` evaluate $s(x)+x\alpha(x)-1$ outwards at the respective endpoints by monotonicity, also using $\phi\ge0$. The checker verifies $\alpha(0.14)<0.141$.
+For each interior mesh point $i/10000$, `table` bisects to propose consecutive integers $l,l+1$. It checks that $l-5000$ and $l+5001$ in scaled units lie strictly between zero and the lower bound on $P$. The computed sines there, respectively increased and decreased by 30 units, strictly bracket the mesh point. Monotonicity certifies the arcsine bracket. The stored centres at zero and one are zero and the lower endpoint for $P$. The functions `al` and `ah` apply the same padding to the lower and upper mesh neighbours and clamp the lower result at zero. For $\phi$ on nonnegative arguments, `pl` and `ph` evaluate $s(x)+x\alpha(x)-1$ outwards at the respective endpoints by monotonicity, also using $\phi\ge0$. The checker verifies $\alpha(0.14)<0.141$.
 
 ### Finite scalar tests
 

@@ -90,15 +90,15 @@ $$
 $$
  w_l(t)\le .73 f_l(t). \tag{4}
 $$
-In fact $w_l/f_l$ is strictly increasing. If it took the same value $a$ at two interior points, $w_l-a f_l$ would have at least five zeros counting the endpoints with multiplicity (double at the right). Applying $\partial_t^2+1$ twice gives at least one zero by Rolle's theorem, contradicting $\mathcal L(w_l-a f_l)=1$. For this zero count use $D^2 y+y=((g^2(y/g)')')/g$ with $g=\cos(t-m)>0$ on the closed interval. The ratio tends to zero at the left endpoint, so injectivity implies increase. At the center its value is $2\tan(m/2)(1-\sin m/m)\le2(1-2/\pi)<.73$.
+In fact $w_l/f_l$ is strictly increasing. If it took the same value $a$ at two interior points, $w_l-a f_l$ would have at least five zeros counting the endpoints with multiplicity (double at the right). Applying $\partial_t^2+1$ twice gives at least one zero by Rolle's theorem, contradicting $\mathcal L(w_l-a f_l)=1$. For this zero count use $D^2 y+y=((g^2(y/g)')')/g$ with $g=\cos(t-m)>0$ on the closed interval. The ratio tends to zero at the left endpoint, so injectivity implies increase. At the centre its value is $2\tan(m/2)(1-\sin m/m)\le2(1-2/\pi)<.73$.
 
 There is at least one empty gap, meaning one with no interior teacher. Both teachers cannot be interior to the same gap. Otherwise all students lie strictly in a single quadrant between teachers. At the leftmost student the derivative of student interaction with respect to its angle is strictly positive, and at the rightmost strictly negative, since the total spread is less than $P$. The attraction cannot have those two derivative signs in that order within one quadrant. Thus each occupied gap has just one teacher.
 
-If $C=0$, (3) and continuity of $H''$ prohibit neighboring occupied and empty gaps. All gaps must be empty, and then $H$ vanishes by the clamped homogeneous equation (integrate against $H$ to get $\int(H''+H)^2=0$ on each gap). This contradicts the knot jumps since $N>2$.
+If $C=0$, (3) and continuity of $H''$ prohibit neighbouring occupied and empty gaps. All gaps must be empty, and then $H$ vanishes by the clamped homogeneous equation (integrate against $H$ to get $\int(H''+H)^2=0$ on each gap). This contradicts the knot jumps since $N>2$.
 
 For $C\ne0$, every occupied gap has an adjacent empty gap **at an endpoint within half its length of the teacher**. This is immediate unless the two occupied gaps are adjacent. In that case the remaining empty gaps form one chain, so their endpoint second derivatives are all equal by (3) and continuity. Let $x,y$ be the teacher distances from the common endpoint in the two occupied gaps. The difference between the common second derivative and the exterior value has the same sign in both gaps. By the comparison of $f_l$ with its reflection, $x,y$ must therefore both be below their respective half lengths, both equal, or both above. Since $x+y=P$ and the two lengths sum to less than $\pi$, both are above. This proves the assertion.
 
-Orient each occupied gap from such an empty neighbor of length $c$, and denote its teacher coordinate by $t$. Then
+Orient each occupied gap from such an empty neighbour of length $c$, and denote its teacher coordinate by $t$. Then
 $$
  4 f_l(t)=C(W_c-W_l),\qquad t\le l/2 .
 $$
@@ -111,7 +111,7 @@ $$
  0<\int H\le C(\pi-2)+.73 C\sum_{\rm occupied}W_c
  \le C(\pi-2+1.46)<\pi C ,
 $$
-allowing a repeated neighbor. By (2) these say $C<\delta<0$ or $0<\delta<C$, respectively. Since $R_2-2=C-\delta$, the lemma follows.
+allowing a repeated neighbour. By (2) these say $C<\delta<0$ or $0<\delta<C$, respectively. Since $R_2-2=C-\delta$, the lemma follows.
 
 **Proof of Theorem 2.** Split any two-axis block consisting of just the teacher axes into singletons. By the two-line result all remaining planar blocks have more than two lines. If any exists then $\delta\ne0$, and every block's length minus its dimension has the strict sign of $\delta$, impossible since these differences sum to $-\delta$. With only singletons the length equations force $\delta=0$ and unit lengths. This proves Theorem 2.
 
@@ -119,9 +119,9 @@ allowing a repeated neighbor. By (2) these say $C<\delta<0$ or $0<\delta<C$, res
 
 Assume every row is supported on at most two coordinates. Form a simple graph on the teacher coordinates, joining two vertices if some line uses exactly those coordinates. Record its multiplicity as the number of such distinct lines. Axis rows count separately. Each connected component is an isolated block. By spanning, a component with $v$ vertices contains at least $v$ lines, hence at most $v+1$ when $n=k+1$.
 
-If $ab$ has multiplicity one, $a$ and $b$ have the same closed neighborhood. Indeed, for any other neighbor $c$ of $a$, test a row on $ac$ in coordinate $b$ in (1). The single $ab$ term is nonzero and the only possible cancellation is from $bc$. Interchange $a,b$ for the converse.
+If $ab$ has multiplicity one, $a$ and $b$ have the same closed neighbourhood. Indeed, for any other neighbour $c$ of $a$, test a row on $ac$ in coordinate $b$ in (1). The single $ab$ term is nonzero and the only possible cancellation is from $bc$. Interchange $a,b$ for the converse.
 
-Partition a component into classes of equal closed neighborhoods. Each class is a clique, and adjacent classes are joined completely with multiplicity at least two on each cross edge. If there are $h\ge2$ classes of sizes $s_i$, the cross edges alone give at least $2(v-1)$ lines. To see this take a spanning tree of the classes and sum $s_i s_j\ge1+(s_i-1)+(s_j-1)$ over its edges, obtaining at least $h-1+\sum_i(s_i-1)=v-1$ before doubling. Hence $v\le3$, and if $v=3$ there are no internal edges or axes and the component is a path with two lines on each edge.
+Partition a component into classes of equal closed neighbourhoods. Each class is a clique, and adjacent classes are joined completely with multiplicity at least two on each cross edge. If there are $h\ge2$ classes of sizes $s_i$, the cross edges alone give at least $2(v-1)$ lines. To see this take a spanning tree of the classes and sum $s_i s_j\ge1+(s_i-1)+(s_j-1)$ over its edges, obtaining at least $h-1+\sum_i(s_i-1)=v-1$ before doubling. Hence $v\le3$, and if $v=3$ there are no internal edges or axes and the component is a path with two lines on each edge.
 
 With just one class the graph is complete, so $\binom v2\le v+1$ forces $v\le3$. We exclude a triangle as follows.
 
@@ -130,7 +130,7 @@ $$
  r_{i-1}a_{i-1}\alpha(b_{i-1}a_i)=r_{i+1}b_{i+1}\alpha(b_i a_{i+1}).
 $$
 Multiplying gives $\prod a_i=\prod b_i$, so the determinant vanishes, contradicting spanning.
-* A fourth line on an axis is impossible by testing that axis in a neighboring coordinate, which sees just one nonzero term. If the fourth line duplicates the support $ab$, each of the two $ab$ lines must balance the single $ac$ and $bc$ terms in coordinate $c$. The cancellation fixes the relative sign of its $a,b$ entries. The magnitude equation is $A\alpha(B x)=D\alpha(E\sqrt{1-x^2})$ for $x=|u_a|$ and fixed positive constants from the other two lines. Strict monotonicity permits only one $x$. This contradicts distinctness.
+* A fourth line on an axis is impossible by testing that axis in a neighbouring coordinate, which sees just one nonzero term. If the fourth line duplicates the support $ab$, each of the two $ab$ lines must balance the single $ac$ and $bc$ terms in coordinate $c$. The cancellation fixes the relative sign of its $a,b$ entries. The magnitude equation is $A\alpha(B x)=D\alpha(E\sqrt{1-x^2})$ for $x=|u_a|$ and fixed positive constants from the other two lines. Strict monotonicity permits only one $x$. This contradicts distinctness.
 
 Thus the only component still to consider beyond Theorem 2 is a path on three vertices carrying exactly four lines.
 
@@ -190,7 +190,7 @@ We use the elementary estimate
 $$
  |b(\sqrt p)-b(\sqrt{1-p})|\le (\gamma/P)|\alpha(2p-1)|<.364|\alpha(2p-1)| \tag{9}
 $$
-where the last comparison is read as equality at $p=1/2$. Indeed set $\sqrt p=\sin\theta$ and $f(\theta)=\theta/\sin\theta$. The difference is $f(\theta)-f(P-\theta)$ and $\alpha(2p-1)=2\theta-P$. The centered secant slope of $f$ is maximal at the full interval because $f'$ is convex. For completeness $f$ has nonnegative even Taylor coefficients on $[0,P]$. Iterating $f(x)=f(x/2)\sec(x/2)$ gives a product of secants, whose nonnegative coefficients follow from $(\tan)'=1+\tan^2$ and $(\sec)'=\sec\tan$. The products converge coefficientwise to the Taylor series by the same identity and $f(x/2^j)\to1$ near zero. The radius is at least $\pi$ by the zeros of sine. Convexity of $f'$ makes the average of its two values at symmetric endpoints increase with the half width, and hence also its interval mean. This gives (9).
+where the last comparison is read as equality at $p=1/2$. Indeed set $\sqrt p=\sin\theta$ and $f(\theta)=\theta/\sin\theta$. The difference is $f(\theta)-f(P-\theta)$ and $\alpha(2p-1)=2\theta-P$. The centred secant slope of $f$ is maximal at the full interval because $f'$ is convex. For completeness $f$ has nonnegative even Taylor coefficients on $[0,P]$. Iterating $f(x)=f(x/2)\sec(x/2)$ gives a product of secants, whose nonnegative coefficients follow from $(\tan)'=1+\tan^2$ and $(\sec)'=\sec\tan$. The products converge coefficientwise to the Taylor series by the same identity and $f(x/2^j)\to1$ near zero. The radius is at least $\pi$ by the zeros of sine. Convexity of $f'$ makes the average of its two values at symmetric endpoints increase with the half width, and hence also its interval mean. This gives (9).
 
 If $p=1/2$, (8) is impossible. For $p>1/2$, divide (8) by $\alpha(2p-1)$. The right side is at least $2r+2tq/P$. By (7), $2\gamma(r+tq)\ge .429$, so this is at least $.429/(P\gamma)>.47$, contradicting (9).
 
@@ -221,7 +221,7 @@ The first strict bound follows even with $\arctan(1/2)\ge1/2-1/24$ and $P<1.571$
 
 ## 5. The dense sign orbit in dimension three
 
-For the corollary let $\mathcal L$ be a set of four distinct lines of $\mathbb R^3$ that is invariant under the group $\mathcal G=\{\pm1\}^3$ of sign changes of the coordinates.
+If every line lies on the union of the three coordinate planes, each line has at most two nonzero coordinates and Theorem 1 with $k=3$ applies. For the other assertion of the corollary let $\mathcal L$ be a set of four distinct lines of $\mathbb R^3$ that is invariant under the group $\mathcal G=\{\pm1\}^3$ of sign changes of the coordinates.
 For a line $\mathbb R u$ let $I=\{l:u_l\ne0\}$ be its support. An element $\varepsilon\in\mathcal G$ maps $\mathbb R u$ to itself exactly if $\varepsilon u=\pm u$, that is, if $\varepsilon_l=\sigma$
 for all $l\in I$ with one common $\sigma\in\{\pm1\}$ and $\varepsilon_l$ is arbitrary for $l\notin I$. The stabilizer has $2\cdot2^{3-|I|}$ elements, so the orbit of $\mathbb R u$ has
 $8/2^{4-|I|}=2^{|I|-1}$ elements: one for $|I|=1$, two for $|I|=2$, four for $|I|=3$. All lines of an orbit have the same support. As $\mathcal L$ is a union of orbits and has four elements,

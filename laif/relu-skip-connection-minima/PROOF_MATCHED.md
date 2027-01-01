@@ -16,7 +16,7 @@ The finite checks are in [`sim/certify_matched.py`](sim/certify_matched.py). All
 
 ## Reductions and scalar facts
 
-We use Theorem 1 and the zero-row, confinement and merging lemmas of [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md). At a positive-loss local minimum these give nonzero rows spanning precisely the teacher space. The merged rows, formed by adding lengths on each line, are still a local minimum there, since displacements can be lifted by splitting in the original proportions. Thus $n\le k$ forces $n=k$ and independence. The kernel is twice continuously differentiable at nonzero rows by the kernel formulas there. Theorem 2 therefore suffices. For $k=1$ the result follows from optimizing total length. At zero loss continuity and full support give equality of outputs everywhere. Each line is detected by the jump of the normal derivative at a generic point of its perpendicular hyperplane, outside all other such hyperplanes. The jump is twice the total length. In dimension one the length conclusion follows directly.
+We use the rank theorem (Theorem 1) of [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md) and its zero-row, confinement and merging lemmas. At a positive-loss local minimum these give nonzero rows spanning precisely the teacher space. The merged rows, formed by adding lengths on each line, are still a local minimum there, since displacements can be lifted by splitting in the original proportions. Thus $n\le k$ forces $n=k$ and independence. The kernel is twice continuously differentiable at nonzero rows by the kernel formulas there. Theorem 2 therefore suffices. For $k=1$ the result follows from optimizing total length. At zero loss continuity and full support give equality of outputs everywhere. Each line is detected by the jump of the normal derivative at a generic point of its perpendicular hyperplane, outside all other such hyperplanes. The jump is twice the total length. In dimension one the length conclusion follows directly.
 
 For the rest of the matched proof take $k\ge2$ and the hypotheses of Theorem 2. Use the normalization $PF$ and the following notation.
 $$
@@ -42,7 +42,7 @@ $$
  \phi(\sqrt p)/p=1/2+\sum_{l\ge1}c_l p^l/(2l+2),\quad
  c_l=\binom{2l}l/(4^l(2l+1)).
 $$
-Integrate the binomial series and use continuity, with $\phi(\sqrt p)/p=1/2$ at $p=0$. Then $1/2\le A_i\le\gamma$, $T'\ge3b$ in the interior, $A_i\le.5+D_i/4$ and $2\phi(t)\le t\alpha(t)\le(P/\gamma)\phi(t)$. The last upper ratio follows by pairing indices in the cross product of the series at $p$ and 1, since the coefficient ratios increase. Summing (1) gives $(k+\gamma)\delta=\sum_i(\gamma-A_i)+\sum_{i\ne j}r_j\phi(G_{ij})\ge0$. Thus $a\ge1$, $r_i\le a$, $h_i\le Pa$, $Q_i\le O_i$ and $Q_i\le2\gamma(a-r_i)$.
+Integrate the binomial series and use continuity, with $\phi(\sqrt p)/p=1/2$ at $p=0$. Then $1/2\le A_i\le\gamma$, $T'\ge3b$ in the interior, $A_i\le.5+D_i/4$ and $2\phi(t)\le t\alpha(t)\le(P/\gamma)\phi(t)$. The last upper ratio follows by pairing indices in the cross product of the series at $p$ and 1, since the coefficient ratios increase. Summing (1) gives $(k+\gamma)\delta=\sum_i(\gamma-A_i)+\sum_{i\ne j}r_j\phi(G_{ij})\ge0$. Thus $a\ge1$, $r_i\le a$, $h_i\le Pa$, $Q_i\le O_i$ and $Q_i\le2\gamma(a-r_i)$. Indeed $\gamma r_i\le\delta+\gamma$ and $Q_i\le O_i$ since $t\alpha(t)\ge t^2$. Also $\frac12Q_i\le\sum_{j\ne i}r_j\phi(G_{ij})\le\delta+\gamma-\gamma r_i$ and $O_i\le(P/\gamma)\sum_{j\ne i}r_j\phi(G_{ij})\le P(a-r_i)$.
 
 For one row let $x$ be its largest absolute coordinate, $p=x^2$, $B=b(x)$, $s=s(x)$, and
 $$
@@ -57,6 +57,7 @@ Details of all scalar certificates are given below. Also $t\alpha(t)-T(t)\ge\phi
 $$
  h_i-D_i-M_i\ge (\delta+A_i)/\gamma-D_i\ge a-\gamma+23V_i. \tag{3}
 $$
+The first inequality follows from $h_i-M_i=r_i+\sum_{j\ne i}r_j(|G_{ij}|\alpha(|G_{ij}|)-T(|G_{ij}|))$ and (1). The second is (2).
 
 ## The least eigenvalue exceeds .107
 
@@ -75,7 +76,7 @@ $$
  J_{ij}=(t_j-ct_i)^2/s(c).
 \end{split} \tag{5}
 $$
-The inequality uses the teacher denominators $\le1$, with zero projected numerator at parallelism. Subtract $G$ at cost $\lambda$ and charge $T(c)$ by $2|v_i v_j|\le w_i' r_j/r_i+w_j' r_i/r_j$. The diagonal $\gamma r_i$ is included in $M_i$. By (3), before adding the $J,E$ terms the bound is
+The inequality uses the teacher denominators $\le1$, with zero projected numerator at parallelism, and $B_i=1+D_i-h_i$ from (2) of PROOF_ORTHONORMAL.md. Subtract $G$ at cost $\lambda$ and charge $T(c)$ by $2|v_i v_j|\le w_i' r_j/r_i+w_j' r_i/r_j$. The diagonal $\gamma r_i$ is included in $M_i$. By (3), before adding the $J,E$ terms the bound is
 $$
  \lambda+\sum_i\frac{w_i'}{r_i}\left[\gamma-a-23V_i+Pa\lambda w_i'\right]. \tag{6}
 $$
@@ -99,8 +100,11 @@ By (5) and $t_i^2=\lambda w_i'$,
 $$
 \sum_iv_i^2H_{ii}=\sum_i\frac{w_i'}{r_i}\,r_iH_{ii}\le P-\sum_i\frac{w_i'}{r_i}(h_i-D_i)+\lambda\sum_i\frac{(w_i')^2}{r_i}(h_i-D_i)+\sum_{i\ne j}\theta_{ij}J_{ij}.
 $$
-Now $P-1=\gamma=\sum_i(w_i'/r_i)\,\gamma r_i$ and $M_i=\gamma r_i+\sum_{j\ne i}r_j|T(G_{ij})|$, so $\sum_i(w_i'/r_i)\gamma r_i-\sum_i(w_i'/r_i)(h_i-D_i)
-=-\sum_i(w_i'/r_i)(h_i-D_i-M_i)-\sum_{i\ne j}\theta_{ij}|T(G_{ij})|$. Collecting the terms of each unordered pair gives the exact form of (6), in which the
+Now $P-1=\gamma=\sum_i(w_i'/r_i)\,\gamma r_i$ and $M_i=\gamma r_i+\sum_{j\ne i}r_j|T(G_{ij})|$, so
+$$
+\sum_i\frac{w_i'}{r_i}\gamma r_i-\sum_i\frac{w_i'}{r_i}(h_i-D_i)=-\sum_i\frac{w_i'}{r_i}(h_i-D_i-M_i)-\sum_{i\ne j}\theta_{ij}|T(G_{ij})|.
+$$
+Collecting the terms of each unordered pair gives the exact form (6a) of the bound (6), in which the
 term $2v_iv_jT(G_{ij})$ of a pair is not yet bounded by $(\theta_{ij}+\theta_{ji})|T(G_{ij})|$:
 $$
 \sum_{ij}v_iv_jH_{ij}\le\lambda-\sum_i\frac{w_i'}{r_i}\big(h_i-D_i-M_i\big)+\lambda\sum_i\frac{(w_i')^2}{r_i}(h_i-D_i)+\sum_{\{i,j\}}\Gamma_{ij}.
@@ -123,7 +127,7 @@ $$
 J+\big(|T+E|-2|t_it_j|\big)_+\le T+t_j^2. \tag{7}
 $$
 For $c\le-.5$ the same holds for the pair $(-c,\,t_i,\,-t_j)$ with $T=T(|c|)$; indeed $u_j\mapsto-u_j$ changes the signs of $c$, $t_j$ and $E$ and of $T(c)$ and leaves
-$J$, $|T+E|$, $|t_it_j|$, $|T|$ and $t_j^2$ unchanged. So (7) holds for both orders $(i,j)$ and $(j,i)$ of every pair with $|G_{ij}|\ge.5$.
+$J$, $|T+E|$, $|t_it_j|$, $|T|$ and $t_j^2$ unchanged. So (7) holds for both orders $(i,j)$ and $(j,i)$ of every pair with $|G_{ij}|\ge.5$, with $|T(G_{ij})|$ for $T$ on the right.
 
 *Proof of the claim.* There are three cases.
 (a) $|T+E|\le2|t_it_j|$. Then the left side is $J$, and we need $J-t_j^2\le T$. The form $J-t_j^2=[c^2t_i^2-2ct_it_j+(1-s)t_j^2]/s$ is at most
@@ -368,7 +372,7 @@ Multiply by $r_i r_j G_{ij}^2$ and sum over unordered pairs. This contradicts (1
 
 Run `python3 -B certify_matched.py` in `sim`. The checker uses only integers and fractions. The Machin identity $P=8\arctan(1/5)-2\arctan(1/239)$ follows by the tangent addition law with the indicated angles in the principal range before doubling. Twenty terms and the next-term bound give $P_0<P<P_1=1.57079632680$. In units of $10^{-14}$ a root is bounded by the integer square root of the floored scaled radicand (scale $10^{28}$) and its successor. For $p\le.5$ use Horner evaluation of $1+b(\sqrt p)$ through degree 50 with floors for coefficients and products. All accumulated rounding costs at most four units by geometric summation, and the tail is at most $.571\,2^{-51}$, covered together by six units. For $p>.5$ use $\alpha(\sqrt p)=P-\alpha(\sqrt{1-p})$. Endpoint zero is handled directly. The resulting bounds on $\phi,b$ follow by monotone operations on positive quantities. These rules also suffice for all fixed interior evaluations. The functions $b(t)/t^2,b(t)/t$ are increasing for positive $t$ by the series.
 
-For (7) the cells in correlation have width $.0001$ from $.5$ to 1. Use the left endpoint for the cap and the lower bound on $T$, the right endpoint for the other increasing factors. On the final cell bound the products by $4\sqrt{1-c}$ and $2\sqrt{1-c}$. The spectral iteration uses the upper root throughout, so enlarging the interval for the minimum is safe.
+For (7a) the cells in correlation have width $.0001$ from $.5$ to 1. Use the left endpoint for the cap and the lower bound on $T$, the right endpoint for the other increasing factors. On the final cell bound the two products by $2\sqrt{1-c}$ and $4\sqrt{1-c}$. The spectral iteration uses the upper root throughout, so enlarging the interval for the minimum is safe.
 
 For (2), (11), (14) the scalar loop covers $.1\le p\le.9996$ in steps of $.0001$. On $[p,q]$ evaluate $A_0$ at the left endpoint (its derivative in $p$ is $B/2$), bound $U_0$ by using $q$ in the increasing terms and $p$ in the complement, and use the upper $B$ at $q$ with the nonincreasing variance factor at $p$. In the column check $10^{-6}$ covers the replacement of $\gamma$ by $P_0-1$ in the denominator of a possibly negative term, since $P_1-P_0=10^{-11}$. For (14) take the lower endpoint of the sine interval for $s^3$ and the upper for the subtracted $s$, and bound each other factor separately. The bound from (9) is capped at $.24$ before bounding $|y_j|$ using the increasing function of $|c_j|$ above. The boundary $p=.36$ is included on the side using $B$ and the cell crossing $.855^2$ is tested in full.
 

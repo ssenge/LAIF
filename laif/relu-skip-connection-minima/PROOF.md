@@ -25,12 +25,12 @@ V_e=
 -2e&e&0
 \end{pmatrix}.
 $$
-In dimension five append two zero columns and set entries $(4,4),(5,5)$ to $10^{-100}$. The first three rows have nonzero $3\times3$ determinant, so the extended teacher is independent. Either version can be embedded by zero padding in **any** higher dimension.
+In dimension five append two zero columns and set entries $(4,4),(5,5)$ to $10^{-100}$. The first three rows have $3\times3$ determinant one and the last two have the block $10^{-100}I_2$ in coordinates $4,5$, so the extended teacher is independent. Either version can be embedded by zero padding in **any** higher dimension.
 
 * At $e=3/200$, $m=k=5$, there is a **strict** positive-loss local minimum with positive definite Hessian. No two student rows are parallel. In the independent version the student rows are also independent.
 * At $e=1/100$ there is a positive-loss local minimum **for every $m\ge5$**. It comes from a strict four-row minimum by splitting the first row. The minima so obtained are flat under redistribution of mass on that line.
 
-The rational centers in `sim/center.txt` and `sim/split_center.txt` and the integer checker `sim/certify.py` are part of the proof. Only this command is needed to reproduce the finite calculations, with assertions enabled and no external packages.
+The rational centres in `sim/center.txt` and `sim/split_center.txt` and the integer checker `sim/certify.py` are part of the proof. Only this command is needed to reproduce the finite calculations, with assertions enabled and no external packages.
 
     python3 certify.py
 
@@ -58,7 +58,7 @@ L_{aa}=\frac tr\left[s(I-uu^T)+pp^T/s\right],\quad
 L_{ab}=I\arcsin c+suv^T+pq^T/s.
 \tag{1}
 $$
-Quotients with $s=0$ here mean zero. These derivatives extend continuously since $\|p\|=\|q\|=s$. The function $L$ is twice continuously differentiable at every pair of nonzero arguments, including parallel ones, and (1) holds there. This is proved in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md), after the same formulas.
+Quotients with $s=0$ here mean zero. These derivatives extend continuously since $\|p\|=\|q\|=s$. The function $L$ is twice continuously differentiable at every pair of nonzero arguments, including parallel ones, and (1) holds there. This is proved in [PROOF_ORTHONORMAL.md](PROOF_ORTHONORMAL.md), where the function $L$ is written $K$ and the second argument $a'$.
 
 Let $h(a)=E[(f_V-f_W)|a^TX|]$ with $W$ fixed. The raw gradient of $F$ at row $i$ is $-\nabla h(w_i)$, by the first variation under the expectation, dominated by a constant times $\|X\|^2$ locally. Homogeneity gives both asserted vanishing conditions. In fact $E[(f_V-f_W)f_W]=0$, so $\sum_j h(v_j)=2F$. At positive loss one can insert $\tau v_j$ at a zero row with $h(v_j)>0$, gaining a negative linear term $-\tau h(v_j)$ against a quadratic cost.
 
@@ -268,7 +268,7 @@ The construction uses a short fifth teacher row. The same first four teacher row
 
 All bounds here refer to $\mathcal F=PF$. Each file gives a matrix $W_0$ of exact terminating decimals, one row per line. Pad with zeros to the indicated dimension. The following table states the finite inequalities checked by `certify.py` in each of $d=3,4,5,6$. Dimensions 3 and 4 use the three-dimensional teacher, dimensions 5 and 6 the independent teacher. In each case put $\mathcal B=\{W:\|W-W_0\|_{\max}\le r\}$, using the entrywise maximum norm.
 
-| Center | $e$ | rows | $r$ | $\|\nabla\mathcal F(W_0)\|_{\max}<$ | $\nabla^2\mathcal F$ on $\mathcal B$ exceeds |
+| Centre | $e$ | rows | $r$ | $\|\nabla\mathcal F(W_0)\|_{\max}<$ | $\nabla^2\mathcal F$ on $\mathcal B$ exceeds |
 |---|---:|---:|---:|---:|---:|
 | `center.txt` | $3/200$ | 5 | $10^{-45}$ | $10^{-90}$ | $10^{-20} I$ |
 | `split_center.txt` | $1/100$ | 4 | $10^{-17}$ | $10^{-23}$ | $10^{-2} I$ |
@@ -286,7 +286,7 @@ Here are the reproducible arithmetic details of the certificate. They also give 
 3. `evaluate` uses (1) with $s=\|v-cu\|$, testing the sine lower bounds. For row $i$ initialize the gradient with $P w_i$ and its Hessian diagonal with $P I$ for the self term. Add $L_a,L_{aa}$ for each other student and subtract them for each teacher. Off-diagonal student blocks are $L_{ab}$. The pure-derivative sum before adding $P I$ is $PN_i$. The determinant check uses the signed sum over all 120 permutations, counting inversions.
 4. `check_pd` subtracts the table floor from the diagonal and eliminates in natural order. At pivot $i$ check its lower endpoint is positive and update each trailing entry by $B_{jk}\leftarrow B_{jk}-B_{ji}B_{ik}/B_{ii}$. For any fixed real input in the box each resulting interval contains the corresponding exact Schur complement entry by induction. Positive pivots imply positive definiteness by completing squares. No interval eigenvalue routine or floating-point rounding mode is assumed.
 
-These instructions, the two center files and the supplied short integer program specify all loops and comparisons in the computer-assisted part of the proof.
+These instructions, the two centre files and the supplied short integer program specify all loops and comparisons in the computer-assisted part of the proof.
 
 #### From the inequalities to actual minima
 
@@ -296,7 +296,7 @@ $$
 $$
 in both rows of the table, since $\sqrt{md}<6$ in the checks. The compact ball therefore has an interior minimizer, stationary with positive definite Hessian. Strict convexity on the box implies uniqueness there. In the four-row case $N_1$ kills $w_1$ and is positive definite on the coordinate plane $z_3=0$. Every vector decomposes uniquely into a multiple of $w_1$ and a vector in that plane. Thus $N_1$ is positive definite on $w_1^\perp$, as required for the finite splitting argument.
 
-The minima have positive loss. Otherwise continuity and full Gaussian support give identity everywhere. The hyperplane perpendicular to the first teacher row contains a point outside the finitely many other teacher and student hyperplanes, since no other line coincides with that teacher line and finitely many proper subspaces have measure zero in the hyperplane. At that point the teacher has a kink across the hyperplane while the student is locally linear. Splitting preserves the same output. For the independent teacher at width five, (1) and stationarity express each row of $B V_e$ as a linear combination of student rows (using the extended $V_e$). Since $B$ is invertible, these student rows must be independent.
+The minima have positive loss. Otherwise continuity and full Gaussian support give identity everywhere. The hyperplane perpendicular to the first teacher row contains a point outside the finitely many other teacher and student hyperplanes, since no other teacher line coincides with that teacher line, no student row is parallel to it (every student-teacher sine exceeds $10^{-8}$ in the box), and finitely many proper subspaces have measure zero in the hyperplane. At that point the teacher has a kink across the hyperplane while the student is locally linear. Splitting preserves the same output. For the independent teacher at width five, (1) and stationarity express each row of $B V_e$ as a linear combination of student rows (using the extended $V_e$). Since $B$ is invertible, these student rows must be independent. At the two centres the loss $F/4$ is $3.366\cdot10^{-6}$ for $e=1/100$ and $7.552\cdot10^{-6}$ for $e=3/200$, by evaluation of the kernel formula.
 
 To justify arbitrary padding, start in dimension $d_0=3$ or $5$. The stationary solution with one zero column appended is stationary in dimension $d_0+1$ by reflection symmetry and unchanged loss on the original subspace. It lies in the padded box, so the additional check in dimension 4 or 6 proves positive curvature there, including the asserted residual curvature in the splitting case. In any further dimension, sign flips of the new coordinates kill all Hessian cross terms involving one occurrence of such a coordinate, and permutations identify their diagonal blocks with the one just checked. This applies also to the residual Hessian by (1). Thus all conclusions persist under arbitrary padding.
 
