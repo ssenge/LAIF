@@ -49,6 +49,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
+- Independent concurrent work [10] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, also using the non-oscillation theorem of [6]. It bounds the Hausdorff dimension of the starts with a bad limit by n − 1 in the n-dimensional weight space, which implies measure zero, and verifies its main theorem and the two conjectures it implies in Lean, the record listing the parts not formalized.
 - Corollary 2 uses [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. Theorems 1 and 2 are written proofs, without a Lean formalization. They use classical theorems and results proved in [3], [4] and [5].
 - All layers are square and M is invertible. The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated here; for three layers with steps under a small-step condition see [linear-networks-gradient-descent](../linear-networks-gradient-descent/README.md). No rate of convergence to the global minimizers is stated here. An exponential rate from almost every start is shown in [linear-networks-exponential-rate](../linear-networks-exponential-rate/README.md), assuming the non-oscillation theorem cited there for three or more layers.
 - `sim/check_every_depth.py` tests the gradient formula, the cyclic trace inequality and the sharpness example. On three small networks it tests non-negativity of the trace, prints tr H / |H|² and tests the decrease of |g| / |H|. It estimates both decay rates on one balanced solution with n = 1 and N = 3.
@@ -76,3 +77,5 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 [8] K. Kurdyka, T. Mostowski, A. Parusiński. *Proof of the gradient conjecture of R. Thom.* Annals of Mathematics 152, 763-792, 2000.
 
 [9] E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. *Avoidance of non-strict saddle points by blow-up.* arXiv:2511.23268, 2025.
+
+[10] L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361.

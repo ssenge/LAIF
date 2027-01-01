@@ -44,6 +44,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
+- Independent concurrent work [7] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, also using the non-oscillation theorem of [6]. It bounds the Hausdorff dimension of the starts with a bad limit by n − 1 in the n-dimensional weight space, which implies measure zero, and verifies its main theorem and the two conjectures it implies in Lean, the record listing the parts not formalized.
 - Theorems 2 and 3 and the corollary use [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. The results here are written proofs, without a Lean formalization.
 - The null set of starts may depend on the data. The theorems are about gradient flow (continuous time). Gradient descent with a finite step size is not treated here; for three layers with steps under a small-step condition see [linear-networks-gradient-descent](../linear-networks-gradient-descent/README.md). The theorems give no general rate of convergence to a global minimizer. An exponential rate from almost every start is shown in [linear-networks-exponential-rate](../linear-networks-exponential-rate/README.md), assuming [6, Theorem 1.1] for three or more layers.
 - `sim/check_general_widths.py` tests the reduction of the data, the loss formula in block coordinates without the treatment of tied singular values, and the Hessian formula at constructed examples of bad points. It samples the constants in two of the estimates for five layers. `sim/check_middle_product.py` tests the two variations of step 4 on random products of two to six middle layers. Along one numerical solution in four variables, `sim/check_limit_plane.py` checks that the gap between the image of the scaled differential and the plane constructed from the current spectral data decreases at six sample times. The scripts do not test the comparison of solutions or the statements about null sets.
@@ -65,3 +66,5 @@ The proofs and the scripts were developed with the help of Claude (Anthropic).
 [5] [Square linear networks of every depth and width](../linear-networks-every-depth/README.md).
 
 [6] T. Do, A. Jentzen, B. Kuckuck. *Non-oscillation of gradient trajectories for definable potentials.* arXiv:2612.33902, 2026.
+
+[7] L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361.

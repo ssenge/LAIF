@@ -60,6 +60,7 @@ The complete proofs are in [PROOF.md](PROOF.md). They use results of [1].
 
 ## Scope
 
+- Independent concurrent work [10] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, also using the non-oscillation theorem of [2]. It bounds the Hausdorff dimension of the starts with a bad limit by n − 1 in the n-dimensional weight space, which implies measure zero, and verifies its main theorem and the two conjectures it implies in Lean, the record listing the parts not formalized.
 - Theorem 1 uses [2, Theorem 1.1]. The authors of [2] provide a Lean formalization of that theorem. The results here are written proofs, without a Lean formalization.
 - The constants C and c depend on the start, and no lower bound for c is given. The theorems are about gradient flow (continuous time). For gradient descent on three layers, convergence without a rate is treated in [9].
 - `sim/check_rank_test.py` compares the rank formula and the rank test with independent computations modulo a prime at minimizers with ρ < b, X = I and Y equal to the product of the weights. It covers all networks of two or three layers with widths up to three and of four layers with widths up to two. Up to a change of basis in each layer there are 3239 such minimizers in total. `sim/check_flow.py` follows, for X = I and targets of rank zero or one, nine random starts with two to four layers until the gap is 1e-20. The decay rate changes by less than 1% while the gap falls from 1e-12 to 1e-20. It also confirms the formula of the proposition for two to four layers. The scripts do not test the statements about null sets.
@@ -87,3 +88,5 @@ The proofs and the scripts were developed with the help of Claude (Anthropic).
 [8] K. Chen, D. Lin, Z. Zhang. *Global convergence analysis of deep linear networks with a one-neuron layer.* arXiv:2201.02761, 2022. Theorems 4.8 and 4.9.
 
 [9] [Gradient descent on three-layer linear networks](../linear-networks-gradient-descent/README.md).
+
+[10] L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361.
