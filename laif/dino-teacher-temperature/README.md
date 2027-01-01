@@ -193,9 +193,14 @@ E κ₄ = (3/K)Σ_i C_ii² − (3/K²)((tr C)² + 2‖C‖_F²), so
 Then Φ = const + a tr C/(2K) + b q(C)/8 + O(‖C‖³) with a = ρ/τ_t − 1/τ_s and b = ρ/τ_t³ − 1/τ_s³, and b > 0 near
 a = 0 for τ_t < τ_s. For C = vvᵀ with v the centred spike e₁ − 1/K, q(vvᵀ) = (1/K)Σ_i v_i⁴ − 3|v|⁴/K² = (K − 1)(K² − 6K + 6)/K⁴,
 which is positive iff K ≥ 5. At a = 0 the spike family therefore
-has Φ > Φ(0) for small amplitude, and by continuity in τ_t the same holds for ρτ_s/τ_t in an interval (c_K, 1). For
-K ≤ 4 a numerical maximization of q(C)/(tr C)² over centred positive semidefinite C gives −1/2, −1/9 and −1/24 for
-K = 2, 3, 4 (all directions supercritical), and for K = 5, 6 the maximum 1/100 and 1/30 sits at the spike.
+has Φ > Φ(0) for small amplitude, and by continuity in τ_t the same holds for ρτ_s/τ_t in an interval (c_K, 1).
+
+*K ≤ 4.* Here q(C) < 0 for every covariance matrix C ≠ 0 with C1 = 0, so the bifurcation is supercritical in all
+directions: for τ_t at or slightly above ρτ_s every non-uniform head near the uniform state has Φ < Φ(0). Indeed
+Σ_{j≠i} C_ij = −C_ii and the Cauchy-Schwarz inequality give ‖C‖_F² ≥ (K/(K − 1))Σ_i C_ii², so it is enough that (K − 2K/(K − 1))Σ_i C_ii² < (tr C)². The factor is −2, 0
+and 4/3 for K = 2, 3, 4. For K = 4, C ≼ (tr C)P gives C_ii ≤ (3/4)tr C and Σ_i C_ii² ≤ (3/4)(tr C)², with equality only
+if every C_ii is 0 or (3/4)tr C, which is impossible as their sum is tr C. Heads far from the uniform state are not
+excluded.
 
 **No collapse from above.** Φ does not decrease along the flow, and Φ(W) ≤ (ρ − 1)E max_k (PWg)_k + ρτ_t log K
 with E max_k (PWg)_k ≥ c‖PW‖ for some c > 0, so Φ → −∞ as ‖PW‖ → ∞ for ρ < 1. A trajectory with Φ(W₀) > Φ(0) is
@@ -208,9 +213,9 @@ Its ω-limit set is a nonempty compact set of critical points with Φ ≥ Φ(W�
   MLP and the backbone trains jointly, so the canonical correlation of the features at initialization gives a
   prediction of the collapse onset, not of the full training run. The value 0.0772 measured here for a random
   ResNet-18 on CIFAR-10 is an in-sample estimate, biased upward at this sample size (the head is trained on the same
-  sample, so the 0.97/1.03 check tests the linearization on that sample). It lies near the value 0.07 of [1] for
-  ImageNet, without a claim
-  that the two settings coincide.
+  sample, so the 0.97/1.03 check tests the linearization on that sample). The largest constant
+  temperature without collapse reported in [1] for ImageNet is 0.06; the settings differ in data, network and training,
+  and no relation is claimed.
 - The cross-view moment is assumed symmetric (symmetric augmentations). For an asymmetric moment C the boundary is
   governed by the eigenvalues of C itself and in general differs from the formula with the symmetrized moment.
 - The threshold for any K and the centering statement are linear (local) results; the threshold itself needs only
