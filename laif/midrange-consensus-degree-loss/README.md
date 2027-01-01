@@ -24,7 +24,7 @@ Let f₀ be the start, R the difference between its largest and smallest number,
 
 3. **The constants for large p.** The best constants c_p tend to 0 as p → ∞. So no constant works for all finite p at once.
 
-4. **Trees.** For 1 < p < ∞ and trees of any degree, the consensus time from the worst start is, up to constants that depend on p and powers of log n, equal to n·T, where T is the parameter of the tree defined in [1, (60)]. This combines result 1 with the start and the upper bound of [1, Section 7].
+4. **Trees.** For 1 < p < ∞ and trees of any degree, the expected time until all numbers lie within 1/2 of each other, from the worst start with values in [-1, 1], is, up to constants that depend on p and powers of log n, equal to n·T, where T is the parameter of the tree defined in [1, (60)]. This combines result 1 with the start and the upper bound of [1, Section 7].
 
 | factor lost against nR/ψ | before | here |
 |---|---|---|
@@ -34,7 +34,7 @@ Let f₀ be the start, R the difference between its largest and smallest number,
 
 ## Idea
 
-For finite p, the influence of a single neighbour on the ℓ^p mean depends on the present numbers, and the neighbours that have already changed could have most of it. Result 1 avoids this. If the neighbours change by amounts h_v, in units of ψ, then the mean changes by at most log(K_p·Σ α_v·e^(h_v)), with weights α_v that sum to 1 and depend on the start only. So the changes are bounded by the logarithm of a linear process with fixed weights. The expected value of this process grows by a constant factor per round, whatever the degrees are.
+For finite p, the influence of a single neighbour on the ℓ^p mean depends on the present numbers, and the neighbours that have already changed could have most of it. Result 1 avoids this. If the neighbours change by amounts h_v, in units of ψ, then the mean rises by at most log(K_p·Σ α_v·e^(h_v)), with weights α_v that sum to 1 and depend on the start only. The same bound for the falling direction follows by changing all signs. So the changes are bounded by the logarithm of a linear process with fixed weights. The expected value of this process grows by at most a constant factor per round, whatever the degrees are.
 
 For p = ∞ there are no such weights. Read backwards in time, a midrange update is one round of a game: a fair coin decides whether we choose the next vertex among the neighbours or must move to the neighbour with the smallest number. In a tree in which every vertex has many children there is always one child that was updated unusually often in the recent past, and we choose it. So the game runs faster than one round per unit of time, and all numbers rise to nearly the largest value early.
 
