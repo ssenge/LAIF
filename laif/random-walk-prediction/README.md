@@ -20,7 +20,7 @@ The conjectured bound does not hold in general. The best factor C is determined 
 |---|---|---|---|
 | all | of order n | 1 + 2n | (n - 2)/72, for every n ≥ 5 |
 | trees | of order √n | 1 + 2√(2(n - 1)) | of order √n, for every n ≥ 8 |
-| regular | of order √(log n) | 1 + √(2 + log n) | √(log n)/17000, with graphs of degree 3 |
+| regular | of order √(log n) | 1 + √(2 + log n) | at least √(log n)/17000 for some regular graph with at most n vertices; for large n of degree 3 |
 
 For graphs with smallest degree δ and largest degree Δ, the factor is at most (Δ/δ)·(1 + √(2 + log n)). In general it is at most 1 + 2/√π_min, where π_min is the smallest stationary probability. All upper bounds hold for every sequence x_0, x_1, ..., also for one that jumps.
 

@@ -111,10 +111,10 @@ half the commute time. Last, 3n(7J-1) >= 3(V_J-1)(7J-1) >= (7/2)J V_J.
 **(3) Harmonic measure.** Let h_j(y) = P_y(the walk hits A_j first at w_j) and h_j = h_j(u). Then J h_j >= sqrt(J)/2.
 Proof. Every path from u to A_j passes z_j, so h_j = h_j(z_j). Arm j meets the rest of G only at z_j, so
 h_j(z_j) = (1/J)/(1/J + C_j), where C_j is the effective conductance from z_j to {w_i : i > j} (C_J = 0).
-By the Dirichlet principle C_j is at most the energy of any f with f(z_j) = 1 and f(w_i) = 0 for i > j. Let L = ceil(sqrt J).
-Put f = 1 on z_i for i <= j, with their extra parts, arms and traps. Put f(z_{j+l}) = max(0,1-l/L). Let f be linear along arm
+By the Dirichlet principle C_j is at most the energy of any f with f(z_j) = 1 and f(w_i) = 0 for i > j. Let M = ceil(sqrt J).
+Put f = 1 on z_i for i <= j, with their extra parts, arms and traps. Put f(z_{j+l}) = max(0,1-l/M). Let f be linear along arm
 i > j down to 0 at w_i, zero in trap i > j, and constant on each cap and the edge leading to it. The spine costs at most
-L/L^2 = 1/L <= 1/sqrt J. The arms cost at most sum_{l=1}^{L-1} (1-l/L)^2/J <= L/(3J) <= 1/(3 sqrt J) + 1/(3J). So
+M/M^2 = 1/M <= 1/sqrt J. The arms cost at most sum_{l=1}^{M-1} (1-l/M)^2/J <= M/(3J) <= 1/(3 sqrt J) + 1/(3J). So
 1/J + C_j <= 4/(3 sqrt J) + 4/(3J) <= 2/sqrt J, since sqrt J >= 2. Hence J h_j = 1/(1/J+C_j) >= sqrt(J)/2.
 
 **(4) Arrival in time.** P_u(T_{w_j} <= 3 J V_j) >= h_j/3.
@@ -149,18 +149,18 @@ pairs x,y != s. An edge between depths l-1 and l has 6*2^{k-l}-1 vertices below 
 
 So Z <= 6 V^2/|B|^2 = 6 V^2/(V-1)^2 < 7.
 
-*Conclusion.* With s = 2J|B| and J >= 7: P_w(T_z <= s) <= (2J+7)/(6J) <= 1/2. Let S be the component of G - z containing w.
-Then |S| = |B|+6(J-1) <= 2V, and P_w(X_s in S) >= 1/2. By symmetry and Cauchy-Schwarz
-P^{2s}(w,w) = sum_y P^s(w,y)^2 >= P_w(X_s in S)^2/|S| >= 1/(8V). Since P^t(w,w) is nonincreasing, this holds for all t <= 2s.
+*Conclusion.* With s = 2J|B| and J >= 7: P_w(T_z <= s) <= (2J+7)/(6J) <= 1/2. Let U be the component of G - z containing w.
+Then |U| = |B|+6(J-1) <= 2V, and P_w(X_s in U) >= 1/2. By symmetry and Cauchy-Schwarz
+P^{2s}(w,w) = sum_y P^s(w,y)^2 >= P_w(X_s in U)^2/|U| >= 1/(8V). Since P^t(w,w) is nonincreasing, this holds for all t <= 2s.
 
 ## Proof of Theorem 5
 
-Let W_j = [3JV_j, (7/2)JV_j]. It contains at least JV_j/2 integers. Since V_j >= 8, (7/2)JV_j <= 4J(V_j-1) = 4J|B_j|.
-For t in W_j, decompose at T_{w_j} and use that P^r(w_j,w_j) is nonincreasing in r, then (4) and (5):
+Let I_j = [3JV_j, (7/2)JV_j]. It contains at least JV_j/2 integers. Since V_j >= 8, (7/2)JV_j <= 4J(V_j-1) = 4J|B_j|.
+For t in I_j, decompose at T_{w_j} and use that P^r(w_j,w_j) is nonincreasing in r, then (4) and (5):
 
     P^t(u,w_j) >= P_u(T_{w_j} <= t) P^t(w_j,w_j) >= h_j/(24 V_j).
 
-The predictor stays at w_1 up to the end of W_1, and is at w_j during W_j. Between W_j and W_{j+1} there are
+The predictor stays at w_1 up to the end of I_1, and is at w_j during I_j. Between I_j and I_{j+1} there are
 at least 48JV_j - (7/2)JV_j - 1 steps, more than dist(w_j,w_{j+1}) = 2J+1, so it can walk there. (It may even start at x_0 = u, since
 3JV_1 > 2J.) All windows lie in [0,H] by (2). By (3)
 
