@@ -50,7 +50,7 @@ These results give a possible reason for the observation of [1, Appendix H.13] t
 
 The question of [2] is whether SIGReg isotropy still yields usable approximate identifiability when M > N. For a
 misspecified output dimension, [1, Section 6.5] observes that the surplus coordinates carry nonlinear functions of z,
-and states as open which subspace is kept. The results below separate two effects: what whitening alone allows, and
+and states as open which subspace is kept for M < N. The results below separate two effects: what whitening alone allows, and
 what exact normality adds. They also cover worlds with nuisance coordinates, which observations of real scenes always
 have. The variational principle behind Theorem 5, that whitened encoders minimizing the alignment loss pick the
 slowest eigenfunctions of the transition operator, is that of slow feature analysis [7, 8, 9]; what is added here is
@@ -142,7 +142,8 @@ and the cross term 2E e^{−(θ · X)²/4}/√2 is largest for X = 0, so D(h) �
 Each coordinate satisfies E[hᵢ(x) hᵢ(x′)] − (E hᵢ)² ≤ ρ_max Var hᵢ, so L(h) ≥ 2(1 − ρ_max) tr Cov(h). Proposition 9: for
 h = s U z, θ · h is N(0, s²|Uᵀθ|²), the closed form g gives D = D(0) − (1 − √2/4) s² E_θ|Uᵀθ|² + O(s⁴), and
 E_θ|Uᵀθ|² = N/M. Theorem 10: g ≥ 0 vanishes only at v = 1, while |Aᵀθ|² = 0 on the directions orthogonal to the range of
-A, and D(Az) grows when singular values of A grow; so the minimum over A is positive. For the second part take
+A, so D(Az) > 0 for every A. If |A| → ∞ along a sequence, then along a subsequence
+|Aᵀθ|² → ∞ for almost every θ and D(Az) → 3^{−1/2} > D(0). So the infimum is attained and positive. For the second part take
 g_{K,R}(z) = Φ_R^{−1}(T(K Φ(z))), with Φ the normal distribution function, Φ_R^{−1} the quantile function of N(0, 1)
 truncated to [−R, R], and T the triangle wave of period 1 with values in [0, 1]. As K → ∞, (z, g_{K,R}(z)) converges in
 law to z together with an independent truncated normal coordinate, and D is continuous for convergence in law; as
@@ -152,10 +153,10 @@ R → ∞ that limit tends to N(0, I_2). Each g_{K,R} is slope-bounded, so L ≤
 
 | Result | Scope | Status | Posted |
 |---|---|---|---|
-| Theorem 1 | Exact SIGReg, h(x) ∼ N(0, I_M); any pair of views with finite mutual information; the normal world of [1] for the second statement | Lean (`theorem1_pair` for any pair of views, `theorem1_full` for the normal world, and `align_lower_hermite` for the second term, assuming the correlation bound of [5] per coordinate); checked numerically | 2026-11-21 |
+| Theorem 1 | Exact SIGReg, h(x) ∼ N(0, I_M); any pair of views with finite mutual information; the normal world of [1] for the second statement | Lean (`theorem1_pair` for any pair of views, `theorem1_full` for the normal world, and for the second term the last step `align_lower_hermite`, assuming L = 2M − 2 Σᵢ cᵢ with correlations cᵢ ≤ ρ, the bound of [5]); checked numerically | 2026-11-21 |
 | Corollary 2 | As Theorem 1, M > N | Claim | 2026-11-21 |
 | Proposition 3 | Locally slope-bounded encoders, M > N | Lean (`not_map_eq`) | 2026-11-21 |
-| Theorem 4 | Output law with a density and E‖X‖² = M | Lean (`theorem4_full` for the general bound; `kl_lower_gauss` for the step to the normal-world form) | 2026-11-21 |
+| Theorem 4 | Output law with a density and E‖X‖² = M | Lean (`theorem4_full` for the general bound; `kl_lower_gauss` for the step to the normal-world form, with the data processing and the entropy inequality as hypotheses) | 2026-11-21 |
 | Theorem 5 | Encoders with E h = 0 and E hhᵀ = I_M (exact SIGReg included); normal worlds with nuisance coordinates | Lean (`whitened_lower`, `whitened_eq_iff`, `linear_optimal`, `identifiable_iff`), except the remark on the nuisance with ρ > ρ_z^{1/2}: Claim; checked numerically | 2026-12-10 |
 | Corollary 6 | No nuisance, M > N; the formula for equal ρ and M ≤ N + N(N + 1)/2 | Lean for equal ρ and one optimal encoder that is not normal (`corollary6`); the rest: Claim; checked numerically | 2026-12-10 |
 | Theorem 7 | Exact SIGReg, no nuisance, M > N | Lean (`no_exact_readout`, `theorem7`); the order in δ reached numerically for N = 1, M = 2 | 2026-12-10 |
@@ -189,7 +190,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 - `hilbert_rate.py`: the same check for the map z ↦ Φ⁻¹(H(Φ(z))) with a plain space-filling curve H of the unit square and the normal distribution function Φ. The loss is above the bound at all 9 values of 1 − ρ from 10⁻⁵ to 10⁻¹, with a fitted exponent of about 0.35 in this range.
 - `phase_check.py`: Theorem 5 (the Ky Fan bound attained by the linear encoder of the most persistent coordinates in a world with nuisance, 20 random whitened polynomial encoders above it, and a nuisance with ρ = 0.95 whose quadratic feature displaces a latent coordinate), Corollary 6 (the Hermite encoder attains its bound) and Theorem 7 (digit-interleaving encoders with an exactly normal law lie above the bound).
 - `snake_hilbert.py`: for N = 1, M = 2 and 1 − ρ = 10⁻⁸, an encoder with a normal law up to the curve resolution, built from columns of squares in snake order, each filled by a Hilbert curve: δ from 6.9 × 10⁻⁴ to 3.8 × 10⁻⁵, and L(v)δ/(1 − ρ²) between 904 and 1758, so the order of Theorem 7 in δ is reached up to a large, slowly growing factor.
-- `finite_weight.py`, `phase_finite.py`, `osc_rate.py`: the finite-weight objective for N = 1, M = 2 with the exact sliced statistic. They check the closed form of D for linear encoders, the inequality D(h) ≥ D(0) − tr Cov(h)/M on 30 random laws and J_μ(h) ≥ J_μ(0) for μ = 2M(1 − ρ) on 30 random encoders, the threshold of Proposition 9, and D*_lin = 0.0393 against an oscillating encoder with D below 10⁻⁴. The oscillating encoders overtake the best linear encoder at 1 − ρ ≈ 4 × 10⁻⁴ for μ = 0.1 and 1 − ρ ≈ 5 × 10⁻³ for μ = 1, and their best loss in the family scales like (1 − ρ)^{1/2}.
+- `finite_weight.py`, `phase_finite.py`, `osc_rate.py`: the finite-weight objective for N = 1, M = 2 with the exact sliced statistic. They check the closed form of D for linear encoders, the inequality D(h) ≥ D(0) − tr Cov(h)/M on 30 random laws and J_μ(h) ≥ J_μ(0) for μ = 2M(1 − ρ) on 30 random encoders, the threshold of Proposition 9, and D*_lin = 0.0393 against an oscillating encoder with D below 10⁻⁴. Among the oscillating encoders with truncation R ≥ 1.5, the best one overtakes the best linear encoder at 1 − ρ ≈ 4 × 10⁻⁴ for μ = 0.1 and 1 − ρ ≈ 5 × 10⁻³ for μ = 1 (with smaller R the change can come at a somewhat larger 1 − ρ), and their best loss in the family scales like (1 − ρ)^{1/2}.
 
 ## References
 
