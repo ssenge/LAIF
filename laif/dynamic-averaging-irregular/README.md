@@ -15,7 +15,7 @@ The edge is chosen as in [1], by taking a uniform vertex and then a uniform edge
 
 ## Results
 
-Let p_e be the probability of edge e, p_min the smallest one, and R_max the largest effective resistance between two vertices when edge e has conductance p_e. The results below are for full balancing. The proofs also cover partial balancing with a fixed parameter β and the rounding rule of [1].
+Let p_e be the probability of edge e, p_min the smallest one, and R_max the largest effective resistance between two vertices when edge e has conductance p_e. The results below are for n ≥ 3, full balancing and a start without load. Any other start changes the bounds on the expected gap by at most 1 after a long enough time. The proofs also cover partial balancing with a fixed parameter β and the rounding rule of [1].
 
 1. **Independent arrivals: the bound for regular graphs carries over if p_min is of order 1/n.** For every connected graph, all edge probabilities and every time, with one token per step,
 
@@ -23,7 +23,7 @@ Let p_e be the probability of edge e, p_min the smallest one, and R_max the larg
 
    If p_min ≥ c/n, the gap is O_c(√n). With rule V it is at most 8·√(n·log n) + 40·(1 + Δ/2)·log n for every graph of maximum degree Δ.
 
-   **Random matchings.** Each step draws a random matching, independent of the past and of the M tokens, and all its edges balance. Let p_e be the probability that e is in the matching, and r the largest effective resistance between adjacent vertices. For the matchings of [1], where edges are marked independently and a marked edge is used if no adjacent edge is marked, every connected graph satisfies
+   **Random matchings.** Each step draws a random matching, independent of the past and of the M tokens, and all its edges balance. Let p_e be the probability that e is in the matching, and let R_max and r be the largest effective resistances between two vertices and between two adjacent vertices, for these conductances p_e. For the matchings of [1], where edges are marked independently and a marked edge is used if no adjacent edge is marked, every connected graph satisfies
 
    E gap ≤ 3·√(M·R_max·(log n)/n) + 21·√(1 + 7M·r/n)·log n.
 
