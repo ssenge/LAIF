@@ -10,9 +10,9 @@ Here d ≥ 1 is the VC dimension, T the number of rounds (T ≥ d in Theorems 1 
 
 | Result | Statement | Status |
 |---|---|---|
-| Theorem 1 (upper bound) | For every intersection-closed class, the closure algorithm makes at most min{ThD(H), e²√(dT) + 1} mistakes in expectation, even if nature sees all points in advance | The bound e²√(dT) + 1: proved in Lean. The bound ThD(H): Proof.paper |
-| Theorem 2 (lower bound) | For every d there is an intersection-closed class of VC dimension d on which every learner, proper or not, randomized or not, makes Ω(√(dT)) mistakes in expectation | Proof.paper |
-| Theorem 3 (lower bound for each class) | For every class H with ThD(H) ≥ 1, every learner makes Ω(min{ThD(H), √T}) mistakes in expectation, for some distribution and some target in H | Proof.paper |
+| Theorem 1 (upper bound) | For every intersection-closed class, the closure algorithm makes at most min{ThD(H), e√(dT) + 1} mistakes in expectation, even if nature sees all points in advance | The bound e√(dT) + 1: proved in Lean. The bound ThD(H): Proof.paper |
+| Theorem 2 (lower bound) | For every d there is an intersection-closed class of VC dimension d on which every learner, proper or not, randomized or not, makes at least √(dT)/1280 mistakes in expectation | Proof.paper |
+| Theorem 3 (lower bound for each class) | For every class H with ThD(H) ≥ 1, every learner makes at least min{ThD(H), √T}/1280 mistakes in expectation, for some distribution and some target in H | Proof.paper |
 
 Theorems 1 and 2 give the worst-case rate Θ(√(dT)) over intersection-closed classes of VC dimension d. The class in Theorem 2 does not depend on T. In Theorems 2 and 3 the distribution and the target are fixed before the game; they may depend on the learner's strategy and on T, but not on the learner's coins.
 
@@ -26,7 +26,7 @@ This is the replay setting of arXiv v1 of [1] (Definitions 2 and 3 there), read 
 
 Round t is a mistake if y_t = f\*(x_t) and y_t ≠ h_t(x_t). The learner is not told which labels are replayed.
 
-H is intersection-closed if it is closed under arbitrary intersections. For S contained in some member of H, clos(S) is the smallest member that contains S. The closure algorithm starts with the smallest member of H and replaces h by clos(h ∪ {x}) when it sees label 1 on a point x with h(x) = 0. For uncountable X we assume, as is usual, that the events "x_j lies outside clos(S)" and "S lies in a member of H", for finite sets S of sample points, are measurable. Without this the statement can fail: under the continuum hypothesis, take the initial segments of a well-order of [0,1] of type ω₁, and the uniform distribution.
+H is intersection-closed if it is closed under arbitrary intersections. For S contained in some member of H, clos(S) is the smallest member that contains S. The closure algorithm starts with the smallest member of H and replaces h by clos(h ∪ {x}) when it sees label 1 on a point x with h(x) = 0. For uncountable X we assume, as is usual, that the events "x_j lies outside clos(S)" and "S lies in a member of H", for finite sets S of sample points, are measurable. Without this the statement can fail: under the continuum hypothesis, take the initial segments of a well-order of [0,1] of type ω₁, the uniform distribution and the target [0,1], where every round with a true label is a mistake with probability 1.
 
 ## Relation to [1]
 
@@ -35,7 +35,7 @@ For intersection-closed classes and i.i.d. points, [1] states the upper bound O(
 The d log T bound does hold in two natural variants:
 
 - **Always the true label.** By step 1 below, round t is a mistake with probability at most min{1, d/t}, so the closure algorithm makes at most d(1 + ln(T/d)) mistakes in expectation.
-- **The source is chosen before the point.** If nature decides between "truth" and an index i before x_t is drawn, the points of the truth rounds are again i.i.d., and the same bound holds.
+- **The source is chosen before the point, and the target is fixed.** If nature decides between "truth" and an index i before x_t is drawn, the points of the truth rounds are again i.i.d., and the same bound holds.
 
 So the order in which nature sees the point and picks the source of the label separates log T from √T. The ThD(H) term and all results of [1] for adaptively chosen points are not affected.
 
@@ -55,13 +55,15 @@ The bound L ≤ ThD(H), which is also in [1], follows since the sets clos({z_1, 
 
 Pr[L ≥ k] ≤ C(T,k) · d^k/k! ≤ (eT/k)^k (ed/k)^k = (e√(dT)/k)^{2k}.
 
-For k ≥ e²√(dT) this is at most e^{−2k}. Summing over k ≥ 1 gives E[L] ≤ e²√(dT) + 1. ∎
+Let a = e√(dT). For k ≥ a we use a/k ≤ e^{a/k − 1}, so the probability is at most e^{−2(k−a)}. With ⌈a⌉ = a + s, 0 ≤ s < 1, summing over k ≥ 1 gives E[L] ≤ a + s − 1 + e^{−2s}/(1 − e^{−2}). This is convex in s and equals a + 1/(e² − 1) for s = 0 and s = 1. So E[L] ≤ e√(dT) + 1. ∎
+
+In this generality the constant e cannot be replaced by a constant below 2: for d copies of [0,1] with initial segments and uniform points, a free subsequence is an increasing subsequence in each copy, and a nature that knows all points forces (2 − o(1))√(dT) mistakes as d → ∞ and T/d → ∞.
 
 ## Proof of Theorems 2 and 3
 
 **The chain game.** In this part d is the number of chains. Take d chains with n ≥ 4 points 1, …, n each. Assume that the class, restricted to these dn points, contains every product of thresholds {1, …, k}, one threshold for each chain. Let T ≥ dn². The distribution D picks a chain uniformly, and in the chain the points 1 and n (the *anchors*) with probability 1/4 each, and each of the n − 2 inner points with probability 1/(2(n−2)).
 
-**Claim.** Every learner makes Ω(dn) mistakes in expectation for some fixed target.
+**Claim.** Every learner makes at least dn/1024 mistakes in expectation for some fixed target.
 
 *Targets.* Draw the target of each chain independently. A fair coin picks the direction, up or down. Down is up after reversing the chain and swapping the labels, so we describe up. With probability 1/2 the threshold is k = n − 1 (the *top* target). Otherwise an inner point p is drawn uniformly, and k is p or p − 1 with probability 1/2 each. Always 1 ≤ k ≤ n − 1, so the anchors have the true labels 1 and 0 for every target.
 
@@ -77,17 +79,17 @@ After that last case both labels on p are available as replays, so all labels ar
 
 With the top target, each draw counted in N₀ is a mistake. This gives E[N₀] mistakes.
 
-Now let s_p be the probability that p is a pointer draw counted in N₁, so that the sum of s_p over p is E[N₁]. For the targets k = p and k = p − 1, the game is the same as with the top target until p is drawn as the pointer. If the learner then predicts 1, nature shows the same labels for both targets from then on, and each later draw of p is a mistake for exactly one of the two. After round ⌈T/2⌉ there are at least n/8 such draws in expectation, independently of the past. So the expected mistakes for the two targets add up to at least s_p n/8. Averaging over the two targets and over the n − 2 choices of p gives at least E[N₁]/16.
+Now let s_p be the probability that p is a pointer draw counted in N₁, so that the sum of s_p over p is E[N₁]. For the targets k = p and k = p − 1, the game is the same as with the top target until p is drawn as the pointer. If the learner then predicts 1, nature shows the same labels for both targets from then on, and each later draw of p is a mistake for exactly one of the two. After round ⌈T/2⌉ there are at least (dn² − 1)/(4d(n−2)) ≥ n/4 such draws in expectation, independently of the past. So the expected mistakes for the two targets add up to at least s_p n/4. Averaging over the two targets and over the n − 2 choices of p gives at least E[N₁]/8.
 
-Together, the expected number of mistakes in the chain is at least (1/2)(1/2)(1/2)(E[N₀] + E[N₁]/16) = Ω(n). Summing over the d chains gives Ω(dn) for the random target, hence for some fixed choice of the targets, the directions and the points p. ∎
+Together, the expected number of mistakes in the chain is at least (1/2)(1/2)(1/2)(E[N₀] + E[N₁]/8) ≥ n/1024. Summing over the d chains gives dn/1024 for the random target, hence for some fixed choice of the targets, the directions and the points p. ∎
 
-**Theorem 2.** Let X be the disjoint union of d chains that are copies of the positive integers, and H the class of all products of thresholds {1, …, k}, 0 ≤ k ≤ ∞. H is closed under arbitrary intersections and has VC dimension d. If T ≥ 16d, use the chain game with n = ⌊√(T/d)⌋ ≥ 4 on the first n points of each chain, which gives Ω(dn) = Ω(√(dT)). If d ≤ T < 16d, let D be uniform on the first points of the d chains, let the target label each of them by a fair coin, and let nature always show the truth. Each first visit is a mistake with probability 1/2, and at least (1 − 1/e)d points are visited in expectation, so the number of mistakes is Ω(d) = Ω(√(dT)). ∎
+**Theorem 2.** Let X be the disjoint union of d chains that are copies of the positive integers, and H the class of all products of thresholds {1, …, k}, 0 ≤ k ≤ ∞. H is closed under arbitrary intersections and has VC dimension d. If T ≥ 16d, use the chain game with n = ⌊√(T/d)⌋ ≥ 4 on the first n points of each chain, which gives at least dn/1024 ≥ √(dT)/1280, since n ≥ (4/5)√(T/d). If d ≤ T < 16d, let D be uniform on the first points of the d chains, let the target label each of them by a fair coin, and let nature always show the truth. Each first visit is a mistake with probability 1/2, and at least (1 − 1/e)d points are visited in expectation, so the expected number of mistakes is at least (1 − 1/e)d/2 > (1 − 1/e)√(dT)/8. ∎
 
-**Theorem 3.** By the definition of ThD(H), there are ThD(H) points on which H contains all thresholds. Let n = min{ThD(H), ⌊√T⌋}. If n ≥ 4, use the chain game with d = 1. If n < 4, take one point on which H has both labels, a random target, and the true label in round 1, which gives 1/2 mistake. ∎
+**Theorem 3.** By the definition of ThD(H), there are ThD(H) points on which H contains all thresholds. Let n = min{ThD(H), ⌊√T⌋}. If n ≥ 4, use the chain game with d = 1, which gives at least n/1024 ≥ min{ThD(H), √T}/1280. If n < 4, take one point on which H has both labels, a random target, and the true label in round 1, which gives 1/2 mistake. ∎
 
 ## Lean
 
-`lean/` proves the bound e²√(dT) + 1 of Theorem 1 (Lean `v4.36.0-rc1`, Mathlib at revision `d875a8de5222f62cf1c2fafc7984588adadc990a`). There is no unproved premise, and `lean/axioms.txt` shows only `propext`, `Classical.choice` and `Quot.sound`.
+`lean/` proves the bound e√(dT) + 1 of Theorem 1 (Lean `v4.36.0-rc1`, Mathlib at revision `d875a8de5222f62cf1c2fafc7984588adadc990a`). There is no unproved premise, and `lean/axioms.txt` shows only `propext`, `Classical.choice` and `Quot.sound`.
 
 - `Counting.lean`: steps 1 and 2. `card_free_orders_le`: at most d^k orders of k points of one member of the class are free.
 - `Learner.lean`: the model and the closure algorithm. `mistakes_le_freeLen`: for all legal labels, the number of mistakes is at most a quantity that depends only on the points.
@@ -99,10 +101,11 @@ Together, the expected number of mistakes in the chain is at least (1/2)(1/2)(1/
 - `sim/chain_lemma.py`: the bound of step 2 on p(S), exactly, over all orders, for all sets in random intersection-closed families on six points. Equality occurs also for k > d.
 - `sim/selective_replay.py`: the closure algorithm on d threshold chains. At T = 100000 and d = 16 a nature that hides large updates forces about 1695 mistakes on average, against about 149 with true labels only.
 - `sim/lower_bound.py`: the nature of the chain game for d = 1 against five learners that start with the hypothesis 0, in the direction with |Z| ≥ (n−2)/2, with every label checked to be legal. At T = n² each learner makes at least 0.3 n mistakes on average for n = 16 and n = 32.
+- `sim/constants.py`: the numerical steps with the constants e, 1/1024 and 1/1280 on a grid of d, n and T.
 
 ## Scope and limits
 
-- The rate √(dT) is the worst case over intersection-closed classes of VC dimension d. For a single class the bounds are min{ThD(H), e²√(dT) + 1} and Ω(min{ThD(H), √T}), which can differ by a factor √d.
+- The rate √(dT) is the worst case over intersection-closed classes of VC dimension d. For a single class the bounds are min{ThD(H), e√(dT) + 1} and min{ThD(H), √T}/1280, which can differ by a factor √d.
 - For classes that are not intersection-closed, only Theorem 3 applies, and there the lower bound of [1] in terms of ExThD(H) can be larger when T is large.
 - Not formalized: the bound ThD(H) in Theorem 1, Theorems 2 and 3, and the two variants with the bound d(1 + ln(T/d)).
 

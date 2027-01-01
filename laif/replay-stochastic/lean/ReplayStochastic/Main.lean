@@ -128,7 +128,7 @@ lemma prob_hasFree_le (hH : InterClosed H) (hd : VCLe H d)
 
 /-- **Theorem 1.** For independent points with a common law, an intersection-closed class in which
 every shattered finite set has at most `d` points, and any legal labels, the closure learner makes
-at most `e² √(dT) + 1` mistakes in expectation. The target `f` and the labels `y` may depend on
+at most `e √(dT) + 1` mistakes in expectation. The target `f` and the labels `y` may depend on
 the whole sequence of points. -/
 theorem expected_mistakes_le (hH : InterClosed H) (hd : VCLe H d)
     (hmeas : ∀ k, MeasurableSet (FreeSet H k)) (hX : ∀ i, Measurable (X i))
@@ -136,7 +136,7 @@ theorem expected_mistakes_le (hH : InterClosed H) (hd : VCLe H d)
     (f : Ω → Set α) (hf : ∀ ω, f ω ∈ H) (y : Ω → ℕ → Prop)
     (hl : ∀ ω, Legal H (f ω) (fun t => X t ω) (y ω) T) :
     ∫⁻ ω, (mistakes H (f ω) (fun t => X t ω) (y ω) T : ENNReal) ∂P
-      ≤ ENNReal.ofReal (Real.exp 1 ^ 2 * √(d * T) + 1) := by
+      ≤ ENNReal.ofReal (Real.exp 1 * √(d * T) + 1) := by
   classical
   have hms : ∀ k, MeasurableSet {ω | HasFree H T k fun t => X t ω} := fun k => by
     rw [hasFree_eq]
