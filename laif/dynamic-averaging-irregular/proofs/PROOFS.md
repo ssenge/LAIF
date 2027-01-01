@@ -165,7 +165,7 @@ In (E), q >= 1/Δ, π_maxR = (Δ/2m)mR^G, π_maxr* <= Δ/2. In (V), q >= 1/(1+Δ
 * The upper bound in Theorem 10 has a factor log n that the lower bound lacks. Whether it is needed is open. In the upper bound log n multiplies 1 + σr* + D, where D is the largest drop of the profile over one edge, and the resistance term has a factor √log n.
 * The constants depend on Δ through q and σr*. For unbounded degree, lower and upper bound need not match, and in (V) the term Δ² log n is useful only for Δ up to about √(n/log n).
 * Theorem 10 is for β = 1. The lower bounds on expectations (Corollary 2) and variances (Theorem 9) hold for all β in (0,1].
-* For random matchings (Proposition 8) only the flat mean and a pairwise second moment are shown, not a bound on the expected gap.
+* For random matchings, this file shows only the flat mean and a pairwise second moment (Proposition 8). Bounds on the expected gap are in [MATCHINGS.md](MATCHINGS.md).
 * The bounds are in expectation. Pairwise tails are in Theorem 5(i).
 * Constants 1/27, 1/630, 1.23 are not optimized.
 * Each step adds the same number of tokens. Time-varying weights w_t in [0,1] are not treated.

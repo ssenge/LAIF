@@ -9,7 +9,7 @@ Every vertex of a connected graph G on n vertices holds some load. In each step 
 Two arrival rules are studied in [1]:
 
 - **Attached arrivals (ABal).** One token is given to a random end of the chosen edge.
-- **Independent arrivals (SBal).** M tokens are given to uniformly random vertices, independently of the edge.
+- **Independent arrivals (SBal).** M tokens are given to uniformly random vertices, independently of the edge. Here [1] also lets a whole random matching of edges balance in one step.
 
 The edge is chosen as in [1], by taking a uniform vertex and then a uniform edge at this vertex (rule V), or uniformly among all edges as in [2] (rule E). For regular graphs of bounded degree the gap is at most of order √(n·log n) [1], and of order √n in the setting of [2]. In [1, Section 6] it is expected that the results carry over to arbitrary graphs if the probability of each edge is bounded from below, with the bias introduced by vertices of high degree named as an example of the problems to overcome. In [2, Section 5] it is asked to what extent regularity can be removed, and whether the edges can be chosen with unequal probabilities.
 
@@ -22,6 +22,12 @@ Let p_e be the probability of edge e, p_min the smallest one, and R_max the larg
    E gap ≤ 6·√(R_max·(log n)/n) + 40·(1 + 1/(n·p_min))·log n.
 
    If p_min ≥ c/n, the gap is O_c(√n). With rule V it is at most 8·√(n·log n) + 40·(1 + Δ/2)·log n for every graph of maximum degree Δ.
+
+   **Random matchings.** Each step draws a random matching, independent of the past and of the M tokens, and all its edges balance. Let p_e be the probability that e is in the matching, and r the largest effective resistance between adjacent vertices. For the matchings of [1], where edges are marked independently and a marked edge is used if no adjacent edge is marked, every connected graph satisfies
+
+   E gap ≤ 3·√(M·R_max·(log n)/n) + 21·√(1 + 7M·r/n)·log n.
+
+   For graphs of bounded degree the first term is at most of order √(M·log n). For regular graphs the bound is at most of the order of the one in [1]. Moreover R_max ≤ diam/p_min and r ≤ 1/p_min on all graphs. For any other rule for the matching, E gap ≤ 12·log n·√(M·R_max/n) + 6·log n. For the matchings of [1], if M·R_max/n ≥ 4 + 28·M·r/n, the gap after a long time is at least of order √(M·R_max/n), so the first term of the bound is right up to the factor √(log n).
 
 2. **Attached arrivals: one more term decides.** The mean loads converge to a fixed profile y, given by an explicit linear system. Then, up to a fluctuation term, the expected gap is gap(y). For bounded degree and edge probabilities between c/n and C/n, this term is O(√n + (1 + D)·(log n)²), with constants depending on c, C and the degree. Here D ≤ gap(y) is the largest difference of y over a single edge. The profile is flat if and only if the sum of p_e over the edges at a vertex is the same for all vertices. In that case the bounds of result 1 hold again. With rules E and V this happens only for regular graphs.
 
@@ -44,7 +50,8 @@ Let p_e be the probability of edge e, p_min the smallest one, and R_max the larg
 
 ## Scope
 
-- Result 1 is for one edge per step. For random matchings with independent arrivals, the proofs contain the flat mean and a bound on the variance of the difference of two loads, and no bound on the expected gap. This part of the question in [1] stays open.
+- In [1] the random matchings are defined for regular graphs. Here every vertex marks each of its edges with probability 1/(8Δ), or with 1/(8·degree); both choices are covered.
+- The matchings of different steps have to be independent. With attached arrivals, only one edge per step is treated.
 - Each step adds the same number of tokens.
 - Whether the factor log n in result 4 is needed is open. The dependence on the maximum degree is not optimized.
 - The simulations use small graphs, and the linear gap with rule V is checked through the exact mean profile.
@@ -58,8 +65,9 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 
 ## Files
 
-- [proofs/PROOFS.md](proofs/PROOFS.md): all statements with proofs
-- [sim/check.py](sim/check.py): numerical checks (`python sim/check.py`)
+- [proofs/PROOFS.md](proofs/PROOFS.md): one edge per step, statements with proofs
+- [proofs/MATCHINGS.md](proofs/MATCHINGS.md): random matchings, statements with proofs
+- [sim/check.py](sim/check.py), [sim/check_matchings.py](sim/check_matchings.py): numerical checks
 
 ## References
 
