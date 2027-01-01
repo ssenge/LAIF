@@ -1,4 +1,4 @@
-# Proofs
+# Proofs for p = infinity and for large p
 
 Reference numbers are those of the [README](../README.md). Notation: p = infinity means that the chosen vertex takes the midrange (max + min)/2 of its neighbours. S f is the profile after one synchronous update of all vertices,
 R = osc(f0), psi = ||S f0 - f0||_inf, Delta = maximum degree, n = |V|, and tau_p(eps; f0) is the number of updates until osc(f_t) <= eps. "(105)" is the bound of [1, Open question 9.1]:
@@ -10,7 +10,7 @@ E tau_p(eps; f0) >= c_p n R/psi with c_p > 0, for all finite connected graphs, a
 
   E tau_inf(R/2; f0) <= (250/k) n R/psi,  k = floor(c0 sqrt(log m) / (loglog m)^{3/2}),
 
-c0 > 0 absolute. The same bound holds at level R/4. So no c_inf > 0 satisfies (105): the best factor is at most
+c0 > 0 absolute (c0 = 5*10^{-4} works for all large m). The same bound holds at level R/4. So no c_inf > 0 satisfies (105): the best factor is at most
 C (loglog Delta)^{3/2} / sqrt(log Delta). In the example log n ~ (log Delta)^3.
 
 **Corollary A' (finite p, no uniform constant).** If c_p denotes the best constant in (105) (possibly 0), then c_p -> 0 as p -> infinity.
@@ -81,7 +81,7 @@ For a vertex y let X(y) be the sum of (gap - g)^+ over all gaps between rings of
 F_j and G are increasing in the set of rings, so P(F_j and G) >= m^{-1/4}/2 (Harris). H(y) does not involve rings of y.
 
 *P(H(y)) >= 1/2.* The gaps are iid Exp(1) and E e^{(gap-g)^+/2} = 1 + e^{-g}. The number of gaps meeting [0,T] is N+1, N Poisson(T), a stopping
-index. The product martingale and Cauchy-Schwarz give E e^{X/4} <= (E (1+e^{-g})^{N+1})^{1/2} <= 2, because T e^{-g} <= 1. So
+index. The product martingale and Cauchy-Schwarz give E e^{X/4} <= (E (1+e^{-g})^{N+1})^{1/2} <= 2, because T e^{-g} = T^{-3}. So
 P(sum_A X > a q) <= (2 e^{-a/4})^q = (2 m^{-2})^q. There are at most (6m)^q sets A with q elements (subtrees of the m-ary tree with q+1 vertices).
 The failure probability is at most sum_q (12/m)^q <= 24/m.
 
@@ -125,6 +125,7 @@ Sum, divided by T = 100K^2/k:
 - 2K^2/(kT) = 0.02;
 - gJ/T <= 2g/B = o(1);
 - 4gK sqrt(J)/T <= 4 sqrt2 g K/sqrt(BT) = 4 sqrt2 g sqrt(k/(100B)) <= 4 sqrt2/1000 < 0.006;
+- 2/(kT) = o(1);
 - the rest is O((g + a) k/K) = O(L^{3/2}/L^2) = o(1).
 
 So the expected time used before i* is reached or time runs out is <= 0.05 T. If i* is not reached, all of T is used. By Markov, **P(i* not reached) <= 0.05**.
