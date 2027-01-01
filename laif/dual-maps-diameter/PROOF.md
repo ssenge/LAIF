@@ -14,7 +14,7 @@ The condition on d_1 is needed: for d_1 = n - 2 with one face of degree 4 the du
 
 C, c below are absolute positive constants that may change from line to line, unless named. "1-free" means d_1 = 0. Sections 1 to 6 treat 1-free d; Section 7 adds the degree-2 vertices.
 
-**Idea.** Explore M face by face from the root face, towards a uniform vertex, always peeling an edge of the oldest layer. The number of layers bounds dual distances. The pointed exploration is an h-transform of an explicit sub-Markov chain whose killing rate has an exact formula (Lemma 2). The expected relative perimeter change per step is at most min(sqrt p, sqrt(M/p)) <= M^(1/4) times the killing rate, for every degree sequence.
+**Idea.** Explore M face by face from the root face, towards a uniform vertex, always peeling an edge of the oldest layer. The number of layers bounds dual distances. The pointed exploration is an h-transform of an explicit sub-Markov chain whose killing rate has an exact formula (Lemma 2). Without faces of degree 2, the expected relative perimeter change per step, cut off at 1, is at most min(sqrt p, sqrt(M/p)) <= M^(1/4) times the killing rate, for every degree sequence.
 
 **What is known and used.** The exploration of a pointed map towards its marked vertex, with the two kinds of steps below, and its description as an h-transform (Doob transform) are from [2, Section 3], there for Boltzmann maps with a fixed weight sequence; the transform of the finite pointed map uses binom(2p,p) 4^{-p} there; our h has the additional factor p/M, which comes from the fixed degrees. Peeling by layers on the dual map is from [3, Section 2.3]. We use both for fixed face degrees. Lemma 2 is the fixed-degree version of that h-transform, with an exact formula for the killing rate.
 
@@ -148,6 +148,8 @@ Given M' with diam(M'†) <= K n^{1/4}, fix one geodesic for each pair of vertic
 - formula (1) against Tutte's recursion: 106 cases, equal;
 - Lemma 2 against the definition of kappa, and total mass 1 of the pointed steps: 864 checks, equal;
 - 54 larger states (M up to about 9000), floating point: g sqrt(p/tau) <= 1.64, kappa sqrt(p)/tau >= 0.059, g/(kappa M^{1/4}) <= 6.5.
+
+`sim/constants.py`, floating point: in 160000 tests of step (i) of Lemma 5 the ratio (E e^{-lambda(x-1)} - 1)/(lambda^2 rho) is at most 1.30 (the proof uses 9); for 400 states with one degree the exact law of T satisfies (ii) and the bounds for E[1/T] and e_j with the constants of the proof.
 
 `sim/chain.py`, floating point: E[sum A_t] for all degrees equal to 2c. Largest value over p of E[sum A_t]/M^{1/4}: c = 2: 4.90, 5.61, 5.98, 6.23 at M = 40, 80, 120, 160; c = 5: 3.61 to 4.43 (M = 60 to 240); c = 20: 2.32 to 2.87 (M = 100 to 400). It still grows at these sizes, with shrinking increments.
 
