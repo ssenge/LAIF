@@ -6,7 +6,7 @@
 
 The vertices of an infinite graph are the integers, the graph is connected, has bounded degree, and does not change under a shift by some L ≥ 1. Examples are the line with edges between all integers at distance 1 or 2, and ladders. Each vertex has a spin +1 or -1. At the start the spins are independent, with density p of +1. Each vertex looks at its neighbours at random times (rate 1) and takes the spin of the majority. At a tie it takes one of the two spins with probability 1/2 each. This is the Ising model at temperature zero.
 
-Does every spin settle, or does every spin flip infinitely often? A graph has the *shrink property* if every finite set S of vertices contains a vertex with at least as many neighbours outside S as inside. Without this property some finite sets can freeze. In [1] it is shown that with this property almost surely every spin flips infinitely often if p = 1/2, and this is conjectured for every p between 0 and 1. On the line with edges between neighbours only, it is known for every p [2].
+Does every spin settle, or does every spin flip infinitely often? A graph has the *shrink property* if every finite set S of vertices contains a vertex with at least as many neighbours outside S as inside. Without this property some finite sets can freeze. In [1] it is shown that with this property almost surely every spin flips infinitely often if p = 1/2, and this is conjectured for every p between 0 and 1. On the line with edges between neighbours only, it is known for every p [2] (see [1]).
 
 ## Result
 
@@ -32,6 +32,7 @@ In the proof an interval is given up as soon as it becomes too short. So it is n
 
 - The class of graphs, the role of the shrink property, the theorem for p = 1/2 and the conjecture are from [1].
 - On the line with edges between neighbours the interfaces are coalescing random walks, and the result for all p is from [2].
+- For planar graphs with a planar form of the shrink property, every spin flips infinitely often if p = 1/2 [3]. In [3] it is also shown for every p, in every dimension, that with the shrink property the connected cluster of equal spins that contains a given vertex grows without bound. This leaves open whether all spins settle at the more frequent value.
 
 ## Scope
 
@@ -53,4 +54,5 @@ Claude Opus 5.6 was used to find and write the proof and the script.
 ## References
 
 1. E. De Santis. Zero-temperature stochastic Ising model on one-dimensional quasi-transitive graphs. 2026. arXiv:2607.08330
-2. S. Nanda, C. M. Newman, D. L. Stein. Dynamics of Ising spin systems at zero temperature. In: On Dobrushin's way. From probability theory to statistical physics. American Mathematical Society Translations 198, 2000. arXiv:cond-mat/9911353
+2. S. Nanda, C. M. Newman, D. L. Stein. Dynamics of Ising spin systems at zero temperature. In: On Dobrushin's way. From probability theory to statistical physics. American Mathematical Society Translations 198, 2000, 183-194
+3. E. De Santis, L. Lelli. Zero-temperature stochastic Ising model on planar quasi-transitive graphs. Journal of Statistical Physics 190, 169, 2023. arXiv:2306.16816

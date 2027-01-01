@@ -1665,7 +1665,7 @@ The folders `exact-planar-bipartite-matching`, `exact-shortest-paths-and-flows-o
 1046. R. Movassagh, M. Szegedy, G. Wang. Repeated averages on graphs. The Annals of Applied Probability 34, 2024. arXiv:2205.04535.
 1047. M. Gao, Z. Ji. Free-reflection quantum signal processing. arXiv:2612.21570, 2026.
 1048. E. De Santis. Zero-temperature stochastic Ising model on one-dimensional quasi-transitive graphs. 2026. arXiv:2607.08330.
-1049. S. Nanda, C. M. Newman, D. L. Stein. Dynamics of Ising spin systems at zero temperature. American Mathematical Society Translations, Series 2, 198, 2000. arXiv:cond-mat/9911353.
+1049. S. Nanda, C. M. Newman, D. L. Stein. Dynamics of Ising spin systems at zero temperature. American Mathematical Society Translations, Series 2, 198, 2000.
 
 ## Copyright
 
