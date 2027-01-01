@@ -45,7 +45,8 @@ The instances in the proof of Theorem 3.1 of [1] are quadratic. By result 3 quad
 ## Related work
 
 - The lower bound for constant step sizes, the question and an upper bound of order G²/(μK) for a constant step size in dimension one, up to logarithms, are from [1]. The upper bound known for smooth strongly convex components is of order L²G²/(μ³K²) [2].
-- For orders chosen as well as possible, lower bounds of order L·G²/(μ²n²K²) are proved in [3]. According to its abstract, [4] proves for every order, and also for step sizes in [0, 1/L] that vary adaptively, an error of at least order M·L·G²/(μ²T²) with T = nK and M = min(d, n), if T is at least of order Mκ. For a fixed order, K ≤ κ/2 and T in this range, result 1 is larger by a factor of at least order n.
+- For orders chosen as well as possible, lower bounds of order L·G²/(μ²n²K²) are proved in [3]. In [4] it is proved for every order, and also for step sizes in [0, 1/L] that vary adaptively, that the error can be at least of order M·L·G²/(μ²T²) with T = nK and M = min(d, n), if T is at least Mκ, κ ≥ 4 and d ≥ 4. For a fixed order, K ≤ κ/2 and T in this range, result 1 is larger by a factor of at least order n.
+- That step sizes which change during the run can avoid an error that every constant step size leaves is also shown in [4], for an example with two functions in a fixed order; there, smaller steps in the second half of the run are enough. Step sizes that decay from epoch to epoch give upper bounds in [4] for well chosen or random orders and K at least of order κ.
 - For the incremental gradient method with step sizes decreasing like a power of the epoch number, rates for a large number of epochs are given in [5].
 
 ## Scope
