@@ -6,7 +6,7 @@
 
 Every vertex of a connected graph with n vertices holds a number. In each step a random vertex replaces its number by the ℓ^p mean of the numbers of its neighbours, where 1 < p < ∞. Let τ_p(ε) be the number of steps until all numbers lie within ε of each other.
 
-The bounds in [1] over all graphs of a given size become smaller as p grows. In [1, Question 6.1] it is asked whether this holds in every single case: is there an absolute constant C with E τ_q(ε) ≤ C·E τ_p(ε) for all p < q, all graphs, all starts and all ε > 0?
+The bounds in [1] over all graphs of a given size become smaller as p grows up to 3, and keep the same order for p ≥ 3. In [1, Question 6.1] it is asked whether this holds in every single case: is there an absolute constant C with E τ_q(ε) ≤ C·E τ_p(ε) for all p < q, all graphs, all starts and all ε > 0?
 
 ## Result
 
@@ -24,7 +24,7 @@ With the exponent p, every vertex lands close to 0 at its first update, and it s
 
 ## Scope
 
-- Both times are taken from the same start, as in the question. How the times from the worst start for each exponent compare is a different question. For 2 ≤ p < ∞, the worst-start time is at most a constant times log(en/ε) times that for p = 2 [3].
+- Both times are taken from the same start, as in the question. How the times from the worst start for each exponent compare is a different question. For 2 ≤ p < ∞ and 0 < ε ≤ 1/2, the worst-start time is at most C_p·log(en/ε) times that for p = 2 [3, Corollary 4.6].
 - The exponent ∞ is not covered.
 - The groups have to be large for the first time to be short. In the simulations with the exponent 3 in that role, groups of 150 vertices are too small on long cycles.
 - Nothing on this page is formalized in Lean.
@@ -33,7 +33,7 @@ To our knowledge the result is new.
 
 ## Simulation
 
-[sim/blobs.py](sim/blobs.py) runs both exponents from the same start for L from 8 to 128. It updates a quarter of the vertices at a time, not one vertex at a time. The number of rounds for q grows like 0.08·L² for most pairs, close to the value 0.0825 of the heat equation. For p and m = 6000 it stays between 8 and 41 rounds.
+[sim/blobs.py](sim/blobs.py) runs both exponents from the same start for L from 8 to 128. It updates a quarter of the vertices at a time, not one vertex at a time. The number of rounds for q grows like 0.08·L² for most pairs, close to the value 0.0825 of the heat equation. For p and m = 6000 it stays between 8 and 41 rounds. There is one run per entry, so single numbers fluctuate.
 
 ## Use of AI
 

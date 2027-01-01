@@ -15,6 +15,8 @@ Notation: phi(s) = |s|^{p-1} sgn s, m_p(y) = l^p mean, x = m_p(y) iff sum phi(y_
 **Start.** Let b in (0,1) with b^{p1-1} = 1/2. In each V_j, r vertices have the value sigma_j and 2r vertices the value -b sigma_j, where sigma_j = 1 for 0 <= j < L/2 and -1 otherwise.
 In every layer sum phi_{p1}(f_0) = sigma_j (r - 2r/2) = 0, so the p1-mean is 0. The p2-mean of a layer is sigma_j a with a != 0, since r - 2r b^{p2-1} != 0 (a > 0 iff p2 > p1).
 
+The constants are chosen in the order eps, eta, A, K', C_A, the power C' below, and last B; nothing before B depends on B.
+
 ## Step 1: the first updates
 
 Let p be p1 or p2, and consider starts in which every layer has the same number c as its p-mean (each layer is the pattern or its negative). eta > 0 is a small constant. U_j(t) = vertices of V_j not updated up to time t, u_0 = C_A log n.
@@ -36,7 +38,7 @@ The recursion is linear and the chosen vertex independent of the past, so max E 
 
 ## Step 2: p = p1 is fast
 
-Here c = 0 for all layers. Take eta = eps/2. Let T_1 be the time at which all vertices have been updated; E T_1 <= n(1+log n). By Lemma 1, with T = ceil((A+1) n log n), whp T_1 <= T and osc f <= eps at time T_1. So tau <= T_1 on an event of probability >= 1 - n^{-A}.
+Here c = 0 for all layers. Take eta = eps/2. Let T_1 be the time at which all vertices have been updated; E T_1 <= n(1+log n). By Lemma 1, with T = ceil((A+1) n log n), whp T_1 <= T and osc f <= eps at time T_1. So tau <= T_1 on an event of probability >= 1 - 2n^{-A}.
 On the complement (which is determined by the first T steps) tau <= T + (time from f_T), and by [1, Theorem 1.2(b)] the expected time from any start is at most C n^beta log(n/eps), beta = max(2p1/(p1-1), 3). Taking A > beta + 1,
 E tau_{p1}(eps) <= n(1+log n) + 1 <= 4 n log n for large n.
 
