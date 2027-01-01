@@ -46,7 +46,7 @@ The value 4 is sharp for this graph: the path, its attachments and two spanning 
 
 ## 3. Dependence on the depth (Theorem 2)
 
-**Upper bound.** By [1, Theorem 11] a hierarchical preserver for the pairs S × V, with |S| ≤ n/Δ and size f, gives a hierarchical 2-additive spanner of size O(f + nΔ + n²/Δ). For every s ∈ S and every ℓ take a breadth-first search tree of G_ℓ from s, so f ≤ (n/Δ)·n·L. With Δ = ⌈√(nL)⌉ the size is O(n^{3/2}√L).
+**Upper bound.** By [1, Theorem 11] a hierarchical preserver for the pairs S × V, where S is the set of at most n/Δ cluster centres of [1, Section 5] and f is its size, gives a hierarchical 2-additive spanner of size O(f + nΔ + n²/Δ). For every s ∈ S and every ℓ take a breadth-first search tree of G_ℓ from s, so f ≤ (n/Δ)·n·L. With Δ = ⌈√(nL)⌉ the size is O(n^{3/2}√L).
 
 **Lower bound.** Arrange copies of a longer link in a square. Let p, M ≥ 1. For every row r ∈ [p] there is a set A_r and for every column c ∈ [p] a set D_c, each of size M. Every pair (r,c) has vertices b_{rc}^ℓ and c_{rc}^ℓ for ℓ ≤ L and a path P_{rc} with 4(2L−1) edges. Its points p_{rc}^ℓ and q_{rc}^ℓ have distance 4(ℓ−1) from its first and last vertex. Level 1 has the paths, all edges A_r × {b_{rc}^ℓ : c, ℓ} and all edges {c_{rc}^ℓ : r, ℓ} × D_c. Level ℓ also gets the edges b_{rc}^ℓp_{rc}^ℓ and q_{rc}^ℓc_{rc}^ℓ, for every (r,c) and including ℓ = 1.
 
