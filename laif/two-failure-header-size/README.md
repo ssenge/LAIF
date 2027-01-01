@@ -47,7 +47,7 @@ For other n add one or two nodes with a single arc to s (not reachable from s): 
 **Theorem B.** For every digraph on n ≥ 2 nodes, all s, t: 2-resilient routing with at most n+4 header values. So N(n) ≤ n+4
 (better than 1+2·⌊2(n-1)/3⌋ for n = 16 and all n ≥ 18).
 
-*Reduction.* Delete nodes that s does not reach or that do not reach t; delete arcs out of t. If F is valid in G, then F restricted to the rest is valid there, and a packet in G-F only
+*Reduction.* First delete the arcs out of t, then the nodes that s does not reach or that do not reach t. If F is valid in G, then F restricted to the rest is valid there, and a packet in G-F only
 visits nodes of the rest. So assume every node is reachable from s and reaches t; n only drops. Call an arc (x,y) *failable* if x still reaches t in G-(x,y).
 
 *Fact 0.* If F is valid and x is reachable from s in G-F, then every arc of F with tail x is failable in G, and if F={e,f}, e failable, x tail of f, then f is failable in G-e. (x reaches t in G-F.)
@@ -60,10 +60,10 @@ P = an s-t path with h failable arcs; d is nonincreasing on P, and its failable 
 
 *Fact 2.* For 1≤j≤h, |L\_j|+|L\_{j-1}|≥3. Otherwise L\_j={x}, L\_{j-1}={y}, and (x,y) is the only arc leaving S\_j, so it is not failable. Contradiction.
 
-*Regions.* Let j\_1>...>j\_m be the j in [1,h] with |L\_j|=1, L\_{j\_c}={y\_c}; put j\_{m+1}=0, j\_0=∞. V\_c={v: j\_{c+1}<d(v)≤j\_c} for 1≤c<m, V\_m={d≤j\_m}, V\_0={d>j\_1}
+*Regions.* Let j\_1>...>j\_m be the j in [1,h] with |L\_j|=1, L\_{j\_c}={y\_c}; V\_c={v: j\_{c+1}<d(v)≤j\_c} for 1≤c<m, V\_m={d≤j\_m} (this includes L\_0), V\_0={d>j\_1}
 (V\_0=V if m=0). Every arc leaving S\_{j\_c} has tail y\_c, so every walk from V\_0 ∪ ... ∪ V\_{c-1} into V\_c ∪ ... ∪ V\_m enters at y\_c, hence in V\_c.
 A simple path to t that starts at y\_c never visits V\_0 ∪ ... ∪ V\_{c-1}: it would have to pass y\_c again.
-Every failable P arc e\_j has its tail in one region; let i(e\_j)=j-j\_{c+1} for tail in V\_c (c<m), i(e\_j)=j for c=m. So i runs over 1..g\_c, g\_c = number of failable P arcs with tail in V\_c. g=max g\_c.
+Every failable P arc e\_j has its tail in one region; let i(e\_j)=j-j\_{c+1} for tail in V\_c (c<m, also for c=0), i(e\_j)=j for c=m. So i runs over 1..g\_c, g\_c = number of failable P arcs with tail in V\_c. g=max g\_c.
 
 *Fact 3 (mixing).* Choose for each c a spanning in-arborescence T^c of G to t, and let M use at v in V\_c the arc of T^c. Then M is a spanning in-arborescence.
 Proof. Follow M from v. Inside one region the walk is a piece of a simple path of T^c, so it stops at t or leaves the region. It either goes to a region of smaller index, which happens finitely often in a row,
@@ -106,12 +106,14 @@ Case 1: x->s is never failed when it is needed. Then all values are tried. Suppo
 F contains u->p or p->b\_1. The other arc kills (q,1) and (q,l); their only common arc is u->q, which lies on (q,j). Contradiction.
 
 Case 2: F={y, x->s} with y another out-arc of x. If x is some v\_j or b\_j, x is reached and has no out-arc left, so F is not valid. If x is u, p, q or a\_j, one out-arc towards t is left; take it, with value (p,1) or (p,l)
-according to whether its head is on the v-chain or not (from u: any value, read as a rule "turn at 1 / at l" at p and at q alike). There is no further failure, so the packet arrives. ∎
+according to whether its head is on the v-chain or not (from u: value (x',1), where x' in {p,q} is the head of the arc that is left). There is no further failure, so the packet arrives. ∎
 
 ## Numerical checks
 
-- `sim/upper.py` runs the scheme of Theorem B on digraphs and tests every admissible set of at most two failures: all digraphs on 4 nodes, and random networks with one to four regions. It asserts delivery and the bound n+4 on each.
+- `sim/upper.py` runs the scheme of Theorem B on digraphs and tests every admissible set of at most two failures: all 384 digraphs on the nodes 0, 1, 2, 3 with s=0, t=3, no arc out of t and t reachable from s, and random networks. It asserts delivery and the bound n+4 on each.
 - `sim/lower.py` computes, for the graphs of Theorem A with l = 2 to 6, the largest family of failure sets of the kind used in the proof; it has l+2 members.
+- `sim/check.py` tests the failure sets of Theorem A for n = 7 to 39, the scheme of Proposition C for l = 2 to 7, the bounds in bits for n < 20000, and the scheme of Theorem B on the 384 small digraphs and 1500 random networks.
+- `sim/regions.py` tests the scheme of Theorem B on 600 layered networks with one to six nonempty regions.
 
 ## Scope and limits
 
@@ -122,7 +124,7 @@ according to whether its head is on the v-chain or not (from u: any value, read 
 
 ## Files
 
-- `sim/upper.py`, `sim/lower.py`: the checks above (Python, standard library only).
+- `sim/upper.py`, `sim/lower.py`, `sim/check.py`, `sim/regions.py`: the checks above (Python, standard library only).
 
 ## References
 
