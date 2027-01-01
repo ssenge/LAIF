@@ -21,7 +21,7 @@ So t_par/t_seq >= (J-3)/6600 -> infinity: the answer to Open Problem 2 is no. Th
 
     E τ_par <= 24 Σ_{i: m_i >= 1} H*(ceil(m_i/2)).
 
-Hence if H*(k) <= A t_seq/ln(k+1) for all k, then t_par <= C A t_seq ln ln n (n >= 16). The bound O(t_seq log log n) without such a hypothesis is not proved here.
+Hence if H*(k) <= A t_seq/ln(k+1) for all k, then t_par <= C A t_seq ln ln n (n >= 16). The bound O(t_seq log log n) without such a hypothesis is in [UPPER_BOUND.md](UPPER_BOUND.md).
 
 ---
 
@@ -161,4 +161,4 @@ For the consequence, order the m_i>=1 from the last: the l-th from the end (l=0,
 
 - Theorem 1: n_0 and the O(1) terms are not computed.
 - Theorem 2: the constant 1/6600 is not optimized. The family has one graph per J. The statement is for the simple walk; for the lazy walk it follows with other constants from [1, Theorem 4.3].
-- Theorem 3 gives the log log n bound under its condition on H*. Whether t_par = O(t_seq log log n) holds for all graphs is open; in general the bound O(t_seq log n) of [1] is available.
+- Theorem 3 gives the log log n bound under its condition on H*. The bound t_par = O(t_seq log log n) without a condition, for every graph, is proved in [UPPER_BOUND.md](UPPER_BOUND.md).
