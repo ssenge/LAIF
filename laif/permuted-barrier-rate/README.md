@@ -10,7 +10,7 @@ B_π = sup_{0≤λ≤1} L(λW + (1−λ)πW'), B = min_π B_π,
 
 the barrier for π and the barrier modulo permutation. The natural scale is the loss of the zero network, L₀ = ½ E f*², which lies between M²/(4πd) and M²/(4d).
 
-Under the distribution of [1] (Assumption 3) the numbers of neurons per type are 1 plus a multinomial vector with m − M trials and equal probabilities, the masses of each type are uniform on the simplex, and the two minima are independent. It is shown in [1] (Theorem 6) that the barrier is O(m^(−1/2)), with the additional approximation that the matched share of the mass is the same for all types.
+Under the distribution of [1] (Assumption 3) the numbers of neurons per type are 1 plus a multinomial vector with m − M trials and equal probabilities, and the masses of each type are uniform on the simplex. As in Appendices A.1 and B.1 of [1], the two minima are independent, and the masses of different types are independent given the counts. Theorem 6 of [1] gives the upper bound O(m^(−1/2)) for the barrier after the permutation of its Algorithm 1, with the additional approximation that the matched share of the mass is the same for all types and both minima.
 
 ## Results
 
@@ -18,7 +18,7 @@ For a permutation π let S_π = Σ min(r_p, s_p), summed over the pairs p matche
 
 **Theorem 1 (any two global minima, any permutation).** 0.0043 S_π²/d ≤ B_π ≤ 0.41 S_π²/d. Hence 0.0043 S²/d ≤ B ≤ 0.41 S²/d. Since S is the value of a linear assignment problem, the barrier modulo permutation is computable up to a constant factor in polynomial time, and so is a permutation that attains it up to this factor.
 
-**Theorem 2 (rate).** Under Assumption 3 of [1] there are absolute constants 0 < c < C with c (M/m)² ≤ E B / L₀ ≤ C (M/m)² for all m ≥ 2M; the upper bound holds for all m ≥ M. For a fixed teacher the expected barrier is therefore of order m^(−2), and no permutation does better.
+**Theorem 2 (rate).** Under this distribution there are absolute constants 0 < c < C with c (M/m)² ≤ E B / L₀ ≤ C (M/m)² for all m ≥ 2M; the upper bound holds for all m ≥ M. For a fixed teacher the expected barrier is therefore of order m^(−2), and no permutation does better.
 
 **Theorem 3 (width alone is not enough).** For all m ≥ 2M there are two global minima with B ≥ c' L₀ for an absolute constant c' > 0. So the decay in Theorem 2 is a property of typical minima and not of all of them.
 
@@ -52,13 +52,13 @@ By Jensen's inequality L = ½ E(Σ h_p)² ≥ ½ (Σ E h_p)² ≥ 0.0173 Σ_λ²
 
 ## Lean
 
-All three theorems are proved in Lean (`lean/`, library `PermBarrier`) with the standard axioms only (`lean/axioms.txt`) and without further hypotheses. The constants differ from those above and are stated here.
+All three theorems are proved in Lean (`lean/`, library `PermBarrier`) with the standard axioms only (`lean/axioms.txt`) and without unproved hypotheses: the statements carry only the conditions on M, d and m. The constants differ from those above and are stated here.
 
 - `PermBarrier/Defs.lean`: the uniform distribution on the sphere, the networks, the loss, the barrier as a supremum over the segment, and the assignment cost. A `Student` is a weight matrix of the form described in the Setting section, given by the type and the mass of each neuron. A zero neuron has mass 0.
 - `loss_student`, `loss_nonneg`: every `Student` has loss 0 and no weight matrix has a smaller loss, so these are global minima.
 - `barrier_bounds`: Theorem 1 with the constants 1/1000 and 1, for any two students and every permutation.
 - `exists_large_barrier`: Theorem 3 with c' = 1/100000. `loss_zero_pos` shows that the loss of the zero network is positive, so the bound has content.
-- `expected_barrier_rate` (`PermBarrier/Rate.lean`): Theorem 2 with unspecified absolute constants, for m = M + N. The distribution is given explicitly: M neurons cover all types, the types of the other N are independent and uniform, and the masses of each type are independent standard exponential variables divided by their sum. `integrable_minBarrier` shows that the expectation is that of an integrable function.
+- `expected_barrier_rate` (`PermBarrier/Rate.lean`): Theorem 2 with unspecified absolute constants, for m = M + N: the lower bound for N ≥ M, the upper bound for all N ≥ 0. The distribution is given explicitly: M neurons cover all types, the types of the other N are independent and uniform, and the masses of each type are independent standard exponential variables divided by their sum. `integrable_minBarrier` shows that the expectation is that of an integrable function.
 - `cost_lower`, `exists_perm_cost_le`: the two bounds on S. `ExpLemmas.lean` and `Counts.lean` contain the moment bounds for the masses and for the numbers of neurons per type.
 
 Not formalized: that every global minimum has the form of a `Student` ([1], Lemma 2), the sharper constants of Theorems 1 and 3, and the statement that the assignment problem is solvable in polynomial time.
@@ -69,9 +69,9 @@ Not formalized: that every global minimum has the form of a `Student` ([1], Lemm
 
 ## Scope and limits
 
-- The input distribution, the orthonormal teacher directions and the output weights fixed to 1 are those of [1]. The distribution of the minima in Theorem 2 is Assumption 3 of [1]; it is not derived from a training algorithm.
+- The input distribution, the orthonormal teacher directions and the output weights fixed to 1 are those of [1]. The distribution of the minima in Theorem 2 is Assumption 3 of [1], with the independence stated above; it is not derived from a training algorithm.
 - The constants of Theorem 2 are explicit in the proof and far from sharp.
-- That there are no other global minima is Lemma 2 of [1]. The proofs use only that the matrices above are global minima.
+- That there are no other global minima is Lemma 2 of [1], taken there from earlier work. The proofs use only that the matrices above are global minima.
 - The Lean library uses Lean v4.36.0-rc1 and the Mathlib revision d875a8de5222f62cf1c2fafc7984588adadc990a (`lean/lake-manifest.json`).
 
 ## References
