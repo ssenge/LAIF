@@ -6,22 +6,23 @@ Posted 2026-12-08.
 
 | Setting | Previous bound | Our bound | Status |
 |---|---|---|---|
-| Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6, 7]; to our knowledge no exact gap to the system optimum | As T → ∞ and then δ → 0, the mean travel time exceeds the optimum by u(u − ν)Δ / (2ν²), which is Δ at full load u = 2ν, so the ratio tends to 1 + u(u − ν)Δ / (2ν²τ); for large T the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ up to O(δ) terms. With current travel times the same rule is optimal up to an arbitrarily small term | Claim; exact simulation; the cycle arithmetic in Lean |
-| The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum lies between (m − 1)Δ/2 in the limit and mΔ, so the ratio lies between 1 + (m − 1)Δ/(2τ) and 1 + mΔ/τ: the loss grows linearly in m. If routes are fixed at departure with exact current travel times, behind a common approach of free-flow time τ₀, the ratio is at least 1 + (m − 1)τ₀/(2(τ₀ + τ)), which tends to (m + 1)/2; choosing at the branch point is optimal | Claim; exact simulation; the counting steps in Lean |
-| Complete b-ary hierarchy of depth h, m = b^h routes, full load; every node has a local table over its own edges, Δ old | m parallel links of capacity ν with one delayed table at s lose at least (m − 1)Δ/2 (Theorem 5) | The loss lies between h(b − 1)Δ/2 and hbΔ (Theorem 10): Θ(log m)·Δ for b = 2 | Claim; exact simulation; the level sums in Lean |
-| Series-parallel networks in which the capacities leaving each node sum to the capacity into it, any split of capacity at a split, full load, local tables at every split, Δ old | As above | The loss lies between Σ_v L_vΔ/c and Σ_v φ_v k_vΔ over the splits v, with k_v outgoing edges, share φ_v of the flow and L_v = Σ_i i·ν_(i) over the capacities at v in non-increasing order without the smallest; for equal capacities L_v/c = φ_v(k_v − 1)/2 (Theorem 12) | Claim; exact simulation; the per-split algebra and the weighted deadline count in Lean |
+| Flows over time with point queues, two parallel links with free-flow time τ and capacity ν, constant inflow u; every particle takes the link whose travel time was smallest Δ time units earlier; mean travel time against the dynamic system optimum | Oscillation of shortest-path routing with delayed measurements [5]; oscillations beyond a bifurcation point for smooth route choice with delayed information, numerically and by linearization [1, 2, 6, 7]; to our knowledge no exact gap to the system optimum | As T → ∞ and then δ → 0, the mean travel time exceeds the optimum by u(u − ν)Δ / (2ν²), which is Δ at full load u = 2ν, so the ratio tends to 1 + u(u − ν)Δ / (2ν²τ); for large T the excess lies between (u − ν)²Δ / (2u(2u − ν)) and Δ up to O(δ) terms. With current travel times the same rule is optimal up to an arbitrarily small term. The cycle arithmetic is in Lean | Proof.paper |
+| The same rule on m parallel links with equal free-flow time τ and capacity ν, full load u = mν | As above | The excess over the optimum converges to a value between mΔ/2 and (m − 1)Δ (Theorem 14), so the ratio lies between 1 + mΔ/(2τ) and 1 + (m − 1)Δ/τ: the loss grows linearly in m. If routes are fixed at departure with exact current travel times, behind a common approach of free-flow time τ₀, the ratio is at least 1 + mτ₀/(2(τ₀ + τ)), which tends to 1 + m/2 as τ₀/τ → ∞; choosing at the branch point is optimal. Counting steps with the constants of Theorem 5 are in Lean | Proof.paper |
+| Complete b-ary hierarchy of depth h, m = b^h routes, full load; every node has a local table over its own edges, Δ old | m parallel links of capacity ν with one delayed table at s lose at least mΔ/2 (Theorem 14) | The loss lies between hbΔ/2 and h(b − 1)Δ (Theorem 14), and is exactly Δ log₂ m for b = 2. Level sums with the constants of Theorem 10 are in Lean | Proof.paper |
+| Series-parallel networks in which the capacities leaving each node sum to the capacity into it, any split of capacity at a split, full load, local tables at every split, Δ old | As above | The loss lies between Σ_v L_vΔ/c and Σ_v φ_v(k_v − 1)Δ over the splits v, with k_v outgoing edges, share φ_v of the flow and L_v = Σ_i i·ν_(i) over the capacities at v in non-increasing order without the smallest; for equal capacities L_v/c can be replaced by φ_v k_v/2, and if every split has two edges the loss is exactly Σ_v φ_vΔ (Theorems 12 and 14). The per-split algebra and the weighted deadline count are in Lean | Proof.paper |
 
 In words: when route choice reacts to travel times that are Δ old, the inflow swings from one link to the other,
 and queues of order (u − ν)Δ build and drain in every swing. Each particle loses u(u − ν)Δ / (2ν²) on average, Δ at full
 load, while the system optimum loses almost nothing. So the ratio to central routing grows without bound as Δ/τ grows.
 Below full load, for ν < u ≤ (m − 1)ν, the loss is exactly (u − ν)Δ/(2ν) for every number of routes m ≥ 3 (from
 the empty network, for horizons that are multiples of Δ). A hierarchy of local tables limits the loss to the depth of
-the hierarchy: with m = b^h routes in a b-ary hierarchy of depth h it lies between h(b − 1)Δ/2 and hbΔ, against at
-least (m − 1)Δ/2 when one delayed table at s chooses among m parallel links. The same per-split accounting holds in
+the hierarchy: with m = b^h routes in a b-ary hierarchy of depth h it lies between hbΔ/2 and h(b − 1)Δ, against at
+least mΔ/2 when one delayed table at s chooses among m parallel links. The same per-split accounting holds in
 every series-parallel network of Theorem 12: a split with k outgoing edges of equal capacity costs the share of the flow through it
-between (k − 1)Δ/2 and kΔ, and unequal capacities change only the lower constant.
-With m parallel routes at full load the loss lies between (m − 1)Δ/2 and mΔ, so it grows linearly with the number of
-routes; for m ≥ 4 it exceeds the two-link loss Δ.
+between kΔ/2 and (k − 1)Δ, and unequal capacities change only the lower constant. For k = 2 both bounds are Δ, for any
+capacities, so a binary hierarchy loses exactly Δ log₂ m.
+With m parallel routes at full load the loss lies between mΔ/2 and (m − 1)Δ, so it grows linearly with the number of
+routes; for m ≥ 3 it exceeds the two-link loss Δ.
 The same holds for routes fixed at departure with exact current travel times: by the time a driver reaches the
 branch point, the information is as old as the drive there.
 
@@ -152,6 +153,26 @@ departure, choosing the route with the smallest current travel time (the same ta
 If the choice is made at the branch point with current travel times, splitting the inflow at ties, every link
 receives rate ν, no queue forms, and m_T = OPT_T. For two links with offsets as in Theorem 4 and any load
 ν < u ≤ 2ν, the excess of departure-time routing tends to u(u − ν)τ₀/(2ν²) in the limit of Theorem 4.
+
+**Theorem 14 (sharper constants).** Let v be a split with k ≥ 2 edges of any capacities with sum F, as in Lemma 13, with
+an inflow f(t) ∈ [0, F] of finite deficit. Then Q_v ≤ (k − 1)FΔ at all times, and
+
+- liminf Q_v ≥ FΔ if k = 2, so that Q_v → FΔ;
+- liminf Q_v ≥ kFΔ/2 if all k capacities are equal.
+
+Hence the following bounds replace those of Theorems 5, 10 and 12 and Corollaries 6 and 8. OPT_T is as stated there.
+
+- m links at full load: m_T − τ converges, and mΔ/2 ≤ lim (m_T − τ) ≤ (m − 1)Δ.
+- Hierarchy: hbΔ/2 ≤ liminf (m_T − τ) ≤ limsup (m_T − τ) ≤ h(b − 1)Δ. For b = 2, lim (m_T − τ) = hΔ = Δ log₂ m, which
+  is below the loss mΔ/2 of one table over m parallel links for h ≥ 3.
+- Series-parallel networks: limsup (m_T − τ) ≤ Σ_v φ_v(k_v − 1)Δ, and a split with equal capacities adds at least
+  φ_v k_vΔ/2 to the lower bound. If every split has two outgoing edges, of any capacities, m_T − τ → Σ_v φ_vΔ.
+- Routes fixed at departure: 1 + mτ₀/(2(τ₀ + τ)) ≤ lim m_T / OPT_T ≤ 1 + (m − 1)τ₀/(τ₀ + τ).
+- Share p of reactive drivers: m_T − τ converges to p times the limit for p = 1, which lies in [pmΔ/2, p(m − 1)Δ].
+
+**Theorem 15 (two links with equal free-flow times).** In the model with several links and m = 2, inflow ν < u ≤ 2ν,
+m_T − τ ≤ u(u − ν)Δ/(2ν²) for all T > 0, and m_T − τ converges to this value as T → ∞. So the value of Theorem 4 holds
+without an offset δ.
 
 So for every Δ > 0, for fixed u/ν and as δ → 0, the excess of delayed reactive routing over the system optimum is Θ(Δ), and
 the ratio is unbounded over instances with Δ/τ → ∞. With current travel times the same rule is optimal up to δ.
@@ -345,6 +366,43 @@ liminf Q_v ≥ L_vΔ and Q_v ≤ k_v c_vΔ. With equal capacities c_v/k_v, L_v =
 Summing over the splits and dividing by the inflow c, with the waiting-time accounting of Theorem 10, gives the
 bounds.
 
+**Theorem 14.** *Upper bound.* By Lemma 13, when Q_v grows some edge j other than C_v is empty, and every other edge holds
+at most FΔ. So at most k − 1 edges hold a queue, and Q_v ≤ (k − 1)FΔ at these times, hence always.
+
+*Number of holdings.* Let S_n be the start of holding n of C_v, c_n its edge, and Φ the sum of the expiries of the k − 1
+edges without inflow. At S_{n+1} the edge c_{n+1} leaves this sum and c_n joins it. With s = S_{n+1} − Δ, the edge c_n gains
+the queue time at least (F/ν_{c_n} − 1)Δ − ρ_n/ν_{c_n} during [s, s + Δ], where ρ_n is the integral of F − f over this interval,
+so its new expiry is at least max(s, E) + (FΔ − ρ_n)/ν_{c_n} with E the expiry of c_{n+1}, and Φ grows by at least
+(FΔ − ρ_n)/ν_{c_n}. The intervals do not overlap, so the ρ_n sum to at most the deficit. Since E_e ≤ t + w_e(t) and queue times
+are bounded, Φ ≤ (k − 1)t + const. So, with a constant K that does not depend on N,
+
+  Σ_{n<N} FΔ/ν_{c_n} ≤ (k − 1)S_N + K.  (∗)
+
+*Lower bound.* Let b_j^n be the first time after S_n at which j receives the inflow, and G_n = Σ_{j ≠ c_n} ν_j(b_j^n − S_n). The
+counting of Lemma 13 gives liminf Q_v ≥ limsup_n G_n.
+- Equal capacities ν' = F/k. The i-th smallest b_j^n is at least S_{n+i}, so G_n ≥ ν' Σ_{i<k} (S_{n+i} − S_n). The average of
+  S_{n+i} − S_n over n ≤ N is at least iS_N/N − o(1), and S_N/N has liminf at least kΔ/(k − 1) by (∗). The limsup is at least the
+  limsup of the averages, so limsup G_n ≥ ν' · (k(k − 1)/2) · kΔ/(k − 1) = kFΔ/2.
+- k = 2. Here G_n = ν_{c_{n+1}}(S_{n+1} − S_n). If G* = limsup G_n and η > 0, then S_{n+1} − S_n ≤ (G* + η)/ν_{c_{n+1}} for large n. Summing and
+  inserting into (∗) gives FΔ Σ_{n<N} 1/ν_{c_n} ≤ (G* + η) Σ_{n<N} 1/ν_{c_{n+1}} + const. The two sums differ by a bounded amount and
+  tend to infinity, so G* ≥ FΔ.
+
+The consequences follow as in Theorems 5, 10 and 12 and Corollaries 6 and 8, with these bounds in place of the earlier
+ones. For m links at full load Q never decreases and is bounded, so it converges, and with it m_T − τ. In Corollary 8 the
+queues are p times those for p = 1, since multiplying all capacities and the inflow by p multiplies all queues by p and
+leaves the table unchanged.
+
+**Theorem 15.** Let a = u − ν and let h_n be the length of holding n of C. Then h_0 = Δ, and by induction the link of holding
+n starts it with an empty queue while the other link holds ah_{n−1}. The two queues meet after the time ah_{n−1}/u, at the height
+a²h_{n−1}/u > 0, where A switches, so
+
+  h_n = Δ + (a/u)h_{n−1},
+
+which increases to Δ/(1 − a/u) = uΔ/ν. The other link is empty after the further time a²h_{n−1}/(uν) ≤ a²Δ/ν² ≤ Δ, so it is empty when
+its turn starts, which completes the induction. A particle that enters at offset x into a holding waits ax/ν. The mean
+over a holding is ah_n/(2ν), and over an initial part it is smaller, so all means are at most u(u − ν)Δ/(2ν²), and they
+converge to this value.
+
 **Proposition 3.** With Δ = 0 the rule sends all particles to link 1 until q_1 = δν. From then on it keeps
 c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no particle needs more than τ + δ.
 
@@ -387,6 +445,9 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
   not leaving a split never hold a queue, that every holding of every table lasts at least Δ, that Q_v ≤ k_v c_vΔ at
   every event, and that the late average waiting time lies within the bounds of Theorem 12 (lower bound with slack
   Δ/20).
+- `sim/bounds.py` compares Theorems 14 and 15 with exact runs: the queue bounds for m links with 2 ≤ m ≤ 12, 120 single
+  splits with 2 to 6 edges, integer capacities and an inflow that stays below F for a finite time, hierarchies and random
+  series-parallel networks (late mean waiting times, slack Δ/20), and the holding lengths of Theorem 15 for 40 values of u.
 - `lean/StaleRouting/Tree.lean`: `level_lower`, `level_upper`, `tree_lower`, `tree_upper` (the level sums),
   `split_share` (the per-split algebra of Theorem 12), `weighted_deadline` (the weighted deadline count of Lemma 13,
   by the rearrangement inequality) with `weighted_deadline_nonvacuous`,
@@ -423,13 +484,13 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 - **Not formalized:** the dynamics, that is, the rates, the induction over the zeros of g, the monotonicity
   argument of Theorem 1, the zero-state map of Theorem 4 with its O(δ) perturbation, the holding argument,
   the expiry induction and the growth-time argument of Theorem 5 (an empty link other than C had no inflow for Δ,
-  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, in Lemmas 11 and 13 the drain curves (from the rates), the induction over the switches and the conservation identity of the deficit step (Lean checks the holding, expiry and queue-bound steps), the capacity and deficit inductions of Theorem 10 (Lean checks those of Theorem 12, with the per-split deficit step as a hypothesis), and the waiting-time accounting. These are written proofs, checked numerically above. Lean
+  so q_C ≤ mνΔ), the reductions of Corollaries 6 and 8, the induction of Theorem 9, in Lemmas 11 and 13 the drain curves (from the rates), the induction over the switches and the conservation identity of the deficit step (Lean checks the holding, expiry and queue-bound steps), the capacity and deficit inductions of Theorem 10 (Lean checks those of Theorem 12, with the per-split deficit step as a hypothesis), the waiting-time accounting, and Theorems 14 and 15. These are written proofs, checked numerically above. Lean
   covers the arithmetic steps.
 - The instances are parallel links with equal capacities (two links with inflow ν < u ≤ 2ν, or m links, in
   Corollary 6 behind a common approach link), and, with unequal capacities allowed at splits, complete b-ary hierarchies and series-parallel networks at full
   load whose tables compare only the queue times of their own edges. Tables that add the current travel time beyond
-  the next node (distance vectors) are not covered. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 5
-  are not tight: the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
+  the next node (distance vectors) are not covered. The bounds hold on these families and do not bound the ratio on other networks. The constants of Theorem 14
+  are not known to be tight for m ≥ 3: the value (m − 1)(m + 2)Δ/(2m) is observed in the simulations, not proved.
 - Theorem 2 holds for every T and δ; Theorem 4 is a limit. The lower constant of Theorem 2 is not tight, and
   Theorem 4 gives the exact value.
 - The rule sends all particles entering at the same time to one link, as a best response does. Rules that split
@@ -438,7 +499,7 @@ c_1 = c_2 = τ + δ by sending ν to link 1 and u − ν to link 2, so no partic
 ## Files
 
 - `README.md`: this page with the proofs.
-- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`, `sim/partial.py`, `sim/tree.py`, `sim/sp.py`: the exact simulations and the limit-cycle check (Python 3,
+- `sim/relay.py`, `sim/orbit.py`, `sim/mlinks.py`, `sim/mixed.py`, `sim/partial.py`, `sim/tree.py`, `sim/sp.py`, `sim/bounds.py`: the exact simulations and the limit-cycle check (Python 3,
   standard library only).
 - `lean/StaleRouting/Relay.lean`, `lean/StaleRouting/Links.lean`, `lean/StaleRouting/Partial.lean`, `lean/StaleRouting/Tree.lean`, `lean/StaleRouting/Split.lean`, `lean/StaleRouting/SPNet.lean`, `lean/StaleRouting/Axioms.lean`, `lean/axioms.txt`: the Lean part.
 
