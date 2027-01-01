@@ -69,7 +69,9 @@ Then a solution with x(0) ∈ [lo(0), hi(0)] has x(t) ∈ [lo(t), hi(t)] on [0, 
 Proof. Let e(t) = max_i max(x_i − hi_i, lo_i − x_i, 0) and x̂ the componentwise projection of x(t) onto the box,
 |x − x̂|_∞ ≤ e. If e(t) > 0 is attained by x_i − hi_i, then x̂_i = hi_i and
 x_i' − hi_i' = F_i(x) − hi_i' ≤ F_i(x̂) + L e − hi_i' ≤ F_i(c^{i,+}) − hi_i' + L e ≤ L e; the lower faces are
-symmetric. So the upper Dini derivative of e is at most L e, e(0) = 0, and e ≡ 0 by Gronwall. ∎
+symmetric. So the upper Dini derivative of e is at most L e wherever e > 0. If e were positive somewhere, there would be
+an interval (t_0, t_1] with e > 0 on it and e(t_0) = 0, and Gronwall gives e(t_1) ≤ e(t) exp(L (t_1 − t)) → 0 as t ↓ t_0,
+a contradiction. ∎
 
 **The tube.** Starting from box(0) = Σ0 the script builds breakpoints t_0 = 0 < t_1 < … < t_K and on each
 segment bounds hi_i(t_k + t) = hi_i + A_i t + Q_i t²/2, lo_i(t_k + t) = lo_i + B_i t + P_i t²/2 (floating-point

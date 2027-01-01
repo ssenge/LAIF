@@ -1,7 +1,7 @@
 # Proofs
 
-This page proves Lemma 3 and Theorems 2 and 5 of the [README](README.md). Theorem 3 is computer-assisted; its method is
-in [sim/CERT.md](sim/CERT.md).
+This page proves Lemma 3, Theorem 2, Corollary 2b and Theorem 5 of the [README](README.md). Theorems 3 and 4 are
+computer-assisted; the method is in [sim/CERT.md](sim/CERT.md) and [sim/CERT1.md](sim/CERT1.md).
 
 ## 1. Model
 
@@ -114,6 +114,10 @@ theorem the shifted solutions x(t_n + ·) converge locally uniformly on ℝ, alo
 the system with splits β* through p that stays in the ω-limit set. So the ω-limit set is compact and invariant
 for the limit system, and by (5) it is {x^e}. ∎
 
+**Unlimited entries.** For constant splits Theorem 2 also holds if some entries r have unlimited storage, x_r ∈ [0, ∞)
+and in_r = d_r. Their entry terms in (2) vanish. G_r(x_r) → ∞ as x_r → ∞, because P_{τ(r)} is positive and
+non-decreasing above 1. Since L does not increase, every trajectory is bounded, and (5) applies.
+
 **Proposition 2a (polytrees).** If the undirected graph of the non-entry links has no cycle, the conditions
 (i), (ii) and (iii) can be satisfied.
 
@@ -125,15 +129,31 @@ l from u to w:
 
     (L1) c^u_0 > |O_u| β_l c^w_{i(l)−1},    (L2) c^w_{i(l)} > (c^u_{m_u} + A_u)/β_l,   A_u = Σ_{l'∈O_u} β_{l'} a_{τ(l')}.
 
-Each bounds one level from below by an increasing affine function of another. Write x ≺ y if y is bounded below
-through x, including c^v_j ≺ c^v_{j+1}. If ≺ has no cycle, the levels can be assigned in a topological order of
-≺, each larger than all its lower bounds. A polytree has no parallel links, and on a polytree there is no
-≺-chain from a level c^v_j with j ≥ i to a level c^v_{j'} with j' ≤ i − 1 of the same junction. Take a shortest
-such chain over all (v, i); it does not revisit v, so it leaves v along one link and, the graph being a tree,
-returns along the same link. Through a link u_j → v into v it leaves from c^v_{j−1}, so j − 1 ≥ i, and returns at
-c^v_j, which is not below i. Through a link v → w out of v it enters w at c^w_{i(l)} and must leave w from
-c^w_{i(l)−1}, which gives a shorter chain of the forbidden kind at w. A cycle of ≺ through a single junction is an
-excursion of this kind, so ≺ has no cycle. ∎
+Each of these, and each inequality c^v_i > c^v_{i−1}, bounds one level from below by an increasing function of another.
+(If ratios h coincide, the levels in between are not taken, and P(h_l −) ≤ c_{i(l)−1}, P(h_l +) ≥ c_{i(l)} still hold.)
+Draw an arc from each level to the levels that it bounds: inner arcs c^v_{i−1} → c^v_i, and for every non-entry link l
+from u to w the outer arcs c^w_{i(l)−1} → c^u_0 and c^u_{m_u} → c^w_{i(l)}. If there is no directed cycle, the levels can
+be chosen in a topological order, each larger than all its lower bounds.
+
+Suppose there is a closed directed walk of positive length, and take one with the fewest outer arcs. Without outer arcs
+it stays at one junction and the index grows at every step, which is impossible. Otherwise the junctions visited form a
+closed walk in a forest. At a visited junction of largest distance from a fixed visited junction, the walk arrives and
+leaves along the same link l, from u to w say, and in between it uses only inner arcs, which increase the index. If this
+junction is w, the walk arrives at c^w_{i(l)} and leaves from c^w_{i(l)−1}, which is impossible. So it is u, and the
+walk leaves w at c^w_{i(l)−1} and comes back at c^w_{i(l)}. Replacing this part by the inner arc c^w_{i(l)−1} → c^w_{i(l)}
+gives a closed directed walk of positive length with two fewer outer arcs, a contradiction. ∎
+
+**Corollary 2b (one bundle).** One entry link into u, links 1, …, k from u to v with β_i > 0, Σ_i β_i = 1, and one link c
+with split 1 from v to a sink z. The conditions (i), (ii) and (iii) can be met if and only if
+θ := Σ_i β_i max{1/β_j : h_j < h_i} < 1, with maximum 0 over the empty set.
+
+*Proof.* Necessity: let M = sup P_u > 0. By (iii) at u and P_v(0+) < 0, β_j P_v(h_j +) > M for every j. So
+P_v(h_i −) ≥ P_v(h_j +) > M/β_j if h_j < h_i, and P_v(h_i −) > 0 in any case. By (i) at u, Mθ ≤ Σ_i β_i P_v(h_i −) < P_u(1+) ≤ M.
+
+Sufficiency: for ε ∈ (0, 1) let P_u = −2ε below 1 and 1 above 1; P_v = −ε below 1 and
+P_v(ρ) = max(ε, (1 + 2ε) max{1/β_j : h_j < ρ}) for ρ > 1; P_z = −ε/2 below 1, ε/2 on (1, h_c) and 2 sup P_v above h_c.
+At v the conditions read ε/2 < ε, −ε/2 > −ε and 2 sup P_v > sup P_v. At u, (ii) reads −ε > −2ε, the left side of (iii)
+is at least (1 + 2ε) − ε > 1, and the left side of (i) is at most ε + (1 + 2ε)θ, which is below 1 for small ε. ∎
 
 The conditions are a finite system of strict linear inequalities in the levels of the P_v. The script
 `sim/certE.py` solves it by linear programming and verifies every inequality in rational arithmetic, with

@@ -91,7 +91,9 @@ Then a solution with x(0) ∈ [lo(0), hi(0)] has x(t) ∈ [lo(t), hi(t)] on [0, 
 Proof. Let e(t) = max_i max(x_i − hi_i, lo_i − x_i, 0) and x̂ the componentwise projection of x(t) onto the box,
 |x − x̂|_∞ ≤ e. If e(t) > 0 is attained by x_i − hi_i, then x̂_i = hi_i and
 x_i' − hi_i' = F_i(x) − hi_i' ≤ F_i(x̂) + L e − hi_i' ≤ F_i(c^{i,+}) − hi_i' + L e ≤ L e; the lower faces are
-symmetric. So the upper Dini derivative of e is at most L e, e(0) = 0, and e ≡ 0 by Gronwall. ∎
+symmetric. So the upper Dini derivative of e is at most L e wherever e > 0. If e were positive somewhere, there would be
+an interval (t_0, t_1] with e > 0 on it and e(t_0) = 0, and Gronwall gives e(t_1) ≤ e(t) exp(L (t_1 − t)) → 0 as t ↓ t_0,
+a contradiction. ∎
 F is Lipschitz on compact subsets of ∏(0, x̄_i): there φ_e, φ_b1 and φ_a + φ_b2 are positive, and F is built
 from Lipschitz functions by +, ×, min and division by these sums.
 
@@ -179,3 +181,24 @@ window.
    rounding (for instance β_b1 = 1 − 0.02 exactly).
 4. The certificate gives a forward-invariant set away from x^e. That the limit set is a periodic orbit is a
    numerical observation (`cex1div.py`).
+
+## 6. Entry with unlimited storage
+
+Now let the entry always accept its demand, F_e = 1 − y_u with x_e ∈ [0, ∞), and keep everything else.
+
+**Theorem (computer-assisted).** If x_e(0) ≥ 11 and (x_a, x_b1, x_b2, x_c)(0) lies in the box B' of the last four
+coordinates of B, then x_e(t) ≥ x_e(0) − 10.1 + 0.5 ⌊t/126.47⌋ for all t ≥ 0.
+
+*Proof.* Let m_u = min(s_a/β_a, s_b1/β_b1). Always m_u ≤ s_a(0)/β_a < 2.307, and φ_e(x_e) > 2.32 for x_e ≥ 0.53. So
+y_u = m_u as long as x_e ≥ 0.53, and then F_a, F_b1, F_b2, F_c do not depend on x_e: the links a, b1, b2, c form a
+closed system. On all tubes of Section 2 we have x_e > 8, so without their x_e-coordinate they are tubes of this closed
+system. A solution of it that starts in B' therefore returns to B' after times in (125.92, 126.47), again and again.
+
+Along a tube m_u(t) ≤ μ(t) = min(s_a(lo_a(t))/β_a, s_b1(lo_b1(t))/β_b1). The script `certify_ramp.py` follows the tubes of
+all 576 sub-boxes, adds up the times and the integral of μ with outward rounding, and verifies
+
+    T1 − ∫_0^{T2} μ dt ≥ 0.5,    max_{t ≤ T2} ( ∫_0^t μ ds − t ) ≤ 10.1.
+
+(Output: 0.5047 and 10.0201.) Define x_e(t) = x_e(0) + t − ∫_0^t m_u ds along the solution of the closed system. It gains
+at least 0.5 per return and falls by at most 10.1 within one, which is the stated bound. In particular x_e ≥ 0.9 > 0.53
+at all times, so y_u = m_u throughout, and by uniqueness this is the solution of the full system. ∎
