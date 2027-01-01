@@ -6,7 +6,7 @@ Posted 2026-12-27.
 
 | Setting | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Traffic with point queues (Vickrey), any network with one origin and one destination, constant tolls, constant inflow u0, start with an empty network; every vehicle minimizes travel time plus tolls, given what all others do. ν_C is the capacity of a minimum cut | For u0 < ν_C the queues stay bounded [1, Theorem 5.1] and their distance to the set Q* of optimal dual queue vectors tends to 0 [1, Theorem 5.5]; they converge if Q* is a single point; a state without change need not be reached in finite time [1, Theorem B.1], and for u0 > ν_C also not [2, Theorem 10]. Without tolls it is reached in finite time for every u0 ≤ ν_C [3]. Asked in [1, Section 6]: do they always converge, or can they drift along Q*, and what happens for u0 = ν_C? | For every u0 ≤ ν_C the queues stay bounded (Theorem A), and all queues and all delays converge to one fixed vector in Q*, whatever the dimension of Q* (Theorem B). There is no drift | Proof.paper, given the lemmas of [1] named below |
+| Traffic with point queues (Vickrey), any network with one origin and one destination, constant tolls, constant inflow u0, start with an empty network; every vehicle minimizes travel time plus tolls, given what all others do. ν_C is the capacity of a minimum cut | For u0 < ν_C the queues stay bounded [1, Theorem 5.1] and their distance to the set Q* of optimal dual queue vectors tends to 0 [1, Theorem 5.5]; they converge if Q* is a single point; a state without change need not be reached in finite time [1, Theorem B.1], and for u0 ≥ ν_C also not [2], as stated in [1]. Without tolls it is reached in finite time for every u0 ≤ ν_C [3]. Asked in [1, Section 6]: do they always converge, or can they drift along Q*, and what happens for u0 = ν_C? | For every u0 ≤ ν_C the queues stay bounded (Theorem A), and all queues and all delays converge to one fixed vector in Q*, whatever the dimension of Q* (Theorem B). There is no drift | Proof.paper, given the lemmas of [1] named below |
 
 In words: if the network can carry the inflow at all, equilibrium traffic with fixed tolls always calms down. Each queue tends to a fixed length, also when many different
 sets of queue lengths would be stable. The vehicles may keep switching between routes of equal cost; only queues and delays converge.
@@ -27,10 +27,10 @@ Every node reaches t (others are deleted), and arcs that leave t are deleted, si
 
 ## Facts from [1]
 
-C denotes constants that depend only on the network. All statements for derivatives are a.e. φ\_0 := c̃\_s(0), the value at which the first particle that leaves s at time 0 reaches t.
+C denotes constants that depend on the network, on u0 and possibly on the equilibrium under consideration, but never on time or on the index n of a sequence. All statements for derivatives are a.e. φ\_0 := c̃\_s(0), the value at which the first particle that leaves s at time 0 reaches t.
 The source states its Sections 4 and 5 for u0 < ν\_C; the facts below are what the proofs there give, with the place where the inequality enters.
 - (F1) Lemma 3.3: c ≤ r'\_v ≤ C with c > 0. So |d'\_v| ≤ C. d\_v ≥ 0 and d\_t = 0.
-- (F2) Lemma A.11 (with its part (b) for the arcs with σ\_e > 0): with σ\_e(φ) := [r\_v(φ)+τ\_e-r\_w(φ-p\_e)]^+ we have, for e = vw,
+- (F2) Lemma 3.9(a), which is A.11(c), and A.11(b) for the arcs with σ\_e > 0: with σ\_e(φ) := [r\_v(φ)+τ\_e-r\_w(φ-p\_e)]^+ we have, for e = vw,
   q\_e(φ) - σ\_e(φ) = d\_v(φ) - d\_w(φ-p\_e) - τ\_e - p\_e,  q\_e σ\_e = 0.                                   (1)
   Lemma 3.7, Cor. 3.8: 0 ≤ x'\_e(φ) ≤ ν\_e r'\_w(φ-p\_e); x'\_e = 0 if σ\_e > 0; x'\_e = ν\_e r'\_w(φ-p\_e) if q\_e > 0.
 - (F3) Cor. 3.5: sum\_{out v} x'\_e(φ) - sum\_{in v} x'\_e(φ+p\_e) = u0 r'\_s(φ) 1\_{v=s} for v ≠ t, φ ≥ φ\_0.
@@ -131,7 +131,7 @@ Also write z\_e(φ) for q\_e(φ), σ\_e(φ). By (F6) and compactness dist(d(φ),
 
 Let Ω be the set of limit points of d(φ); it is compact, connected, contained in D\*. Suppose it is not a point. Fix d̄ in Ω and a small ρ > 0 such that
 z\_e(φ) > 0 for all large φ with |d(φ)-d̄| ≤ 2ρ whenever z\_e(d̄) > 0, such that ρ is small against the least positive hi\_K-lo\_K defined below (a constant of the network), and such that d(φ) leaves the ρ-ball infinitely often. Choose φ\_1^n → ∞ with d(φ\_1^n) → d̄ and
-φ\_2^n := the first later time with |d-d̄| = ρ. I\_n := [φ\_1^n,φ\_2^n]; its length tends to ∞. For a fixed Λ, I\_n^+ := I\_n enlarged by Λ on both sides lies in the
+φ\_2^n := the first later time with |d-d̄| = ρ. I\_n := [φ\_1^n,φ\_2^n]; its length tends to ∞. For a fixed Λ, I\_n^+ := I\_n enlarged by 4Λ on both sides lies in the
 2ρ-ball for large n. o(1) means n → ∞ with everything else fixed, uniformly on I\_n^+.
 
 **Lemma 4.** On I\_n^+ the total increase of sum\_e m\_e is at most C\_1, independent of n and of the length of I\_n.
