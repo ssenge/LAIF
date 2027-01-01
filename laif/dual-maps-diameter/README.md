@@ -1,4 +1,4 @@
-# The dual of a uniform random plane map with prescribed even vertex degrees has diameter of order at most n^(1/4)
+# The dual of a uniform random plane map with prescribed even vertex degrees, not almost all equal to 2, has diameter of order at most n^(1/4)
 
 ## Problem
 Take a rooted plane map with n edges, chosen uniformly among all such maps with d_c faces of degree 2c for every c, where Σ c·d_c = n. In the dual map, every face becomes a vertex, and two vertices are joined for each edge that separates the two faces. So the dual is a uniform plane map with d_c vertices of degree 2c. How large is its diameter?
@@ -27,7 +27,7 @@ So Conjecture 1 of [1] holds, with an exponential tail and with all moments of d
 - Upper bound only. For some sequences the diameter is much smaller, for example for the duals of trees. No lower bound is claimed.
 - The constants are not computed, and C, c depend on δ.
 - Open: the question of [1] whether the product of the two diameters, of the map and of its dual, is at most of order √n. PROOF.md, Section 9, has only a heuristic.
-- Known tools: the exploration towards a marked vertex and its description as a transformed chain are from [2], peeling by layers on the dual is from [3], there for infinite maps; both papers treat Boltzmann maps. Lemma 2 is the version for fixed degrees.
+- Known tools: the exploration towards a marked vertex and its description as a transformed chain are from [2] (the transform here has an additional factor for the fixed degrees), peeling by layers on the dual is from [3], there for infinite maps; both papers treat Boltzmann maps. Lemma 2 is the version for fixed degrees.
 - How far the sources were read: [1] introduction, Section 2, parts of Sections 3 to 5 and Section 6; [2] and [3] only the passages on peeling. [5] introduction. The lecture notes on peeling [4] were not read; a version of Lemma 2 or a bound for other fixed Boltzmann laws may exist there. Zenodo was not searched, except through OpenAlex.
 - To our knowledge Theorem 1, the exact killing rate for fixed degrees and the comparison that is uniform in all degree sequences are new. The programs are support only and no part of a proof. Not peer reviewed.
 

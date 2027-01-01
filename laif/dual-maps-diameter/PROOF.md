@@ -1,4 +1,4 @@
-# The dual of a uniform random plane map with prescribed even vertex degrees has diameter O(n^(1/4))
+# The dual of a uniform random plane map with prescribed even vertex degrees, not almost all equal to 2, has diameter O(n^(1/4))
 
 Theorem 1 contains Conjecture 1 of [1]. Sections 1 to 7 are the proof. Section 8 reports computations, which are support only. Section 9 is heuristic and lists open points. References are at the end.
 
@@ -16,7 +16,7 @@ C, c below are absolute positive constants that may change from line to line, un
 
 **Idea.** Explore M face by face from the root face, towards a uniform vertex, always peeling an edge of the oldest layer. The number of layers bounds dual distances. The pointed exploration is an h-transform of an explicit sub-Markov chain whose killing rate has an exact formula (Lemma 2). The expected relative perimeter change per step is at most min(sqrt p, sqrt(M/p)) <= M^(1/4) times the killing rate, for every degree sequence.
 
-**What is known and used.** The exploration of a pointed map towards its marked vertex, with the two kinds of steps below, and its description as an h-transform (Doob transform) are from [2, Section 3], there for Boltzmann maps with a fixed weight sequence; binom(2p,p) 4^{-p} is the pointed disc function there. Peeling by layers on the dual map is from [3, Section 2.3]. We use both for fixed face degrees. Lemma 2 is the fixed-degree version of that h-transform, with an exact formula for the killing rate.
+**What is known and used.** The exploration of a pointed map towards its marked vertex, with the two kinds of steps below, and its description as an h-transform (Doob transform) are from [2, Section 3], there for Boltzmann maps with a fixed weight sequence; the transform of the finite pointed map uses binom(2p,p) 4^{-p} there; our h has the additional factor p/M, which comes from the fixed degrees. Peeling by layers on the dual map is from [3, Section 2.3]. We use both for fixed face degrees. Lemma 2 is the fixed-degree version of that h-transform, with an exact formula for the killing rate.
 
 ## 1. Discs and their numbers
 
@@ -54,7 +54,7 @@ For p >= 1 put h(p,D) = binom(2p,p) 4^{-p} p/M. Then Z(p,D) = w(D) 4^p m(p,D) h(
  Q(j,D1) = 2 W(j,D1) w(D-D1) 4^{p'} m(p',D-D1) / (w(D) 4^p m(p,D)).
 Since m(p+c-1,D-e_c) = m(p,D) D_c/M, for steps x -> y between states with p >= 1:
 **(3)** P(x,y) = Q(x,y) h(y)/h(x).
-Let kappa(p,D) = 1 - sum_c Q(c) - sum_{j=0}^{p-1} sum_{D1} Q(j,D1). (The terms j = p-1 lead to half-perimeter 0, which is not a state of the base chain. So the true killing probability of Q is at least kappa.)
+Let kappa(p,D) = 1 - sum_c Q(c) - sum_{j=0}^{p-1} sum_{D1} Q(j,D1). (The terms j = p-1 lead to half-perimeter 0, which is not a state of the base chain; for D1 different from D they are only formal. So the true killing probability of Q is at least kappa.)
 
 **Lemma 2 (killing rate).** With T_p(s) = sum_{j>=p} binom(2j,j)(s/4)^j,
  kappa(p,D) = (1/2) int_0^1 T_p(s) [ p/M + sum_c (c D_c/M)(1 - s^{c-1}) ] ds.
@@ -99,14 +99,14 @@ where E_for is the uniform forest of p-1 trees with statistics D and L_j the num
  P_for(T=s) = P_seq(T=s) (p-1-j)(M-1) / ((p-1)(M-1-s)),
 which is <= 2 P_seq(T=s) for s <= (M-1)/2. For s > (M-1)/2 (this includes j = p-1, where T = M-1): 1/T <= 2/(M-1) <= 4p^2/(M j^2) <= 4 rho/j^2, by tau >= p/M. So it remains to bound E_seq[1/T].
 
-(i) For 1/p <= lambda <= 1 and s <= M-1: E_seq e^{-lambda S_s} <= exp(5 s lambda^2 rho). By Hoeffding's comparison (sums drawn without replacement against with replacement, convex functions) it is enough to bound one step x. We use e^{-u} <= 1-u+min(u,u^2) for u >= 0 and e^lambda <= 1+lambda+lambda^2. The mean of 1-x is (p-1)/(M-1) <= p/M, so
- E e^{-lambda(x-1)} <= 1 + lambda p/M + lambda^2 + 2 sum_c (D_c/M) lambda c min(1, lambda c).
-As lambda p >= 1: lambda p/M <= lambda^2 p^2/M <= lambda^2 rho; lambda^2 <= 2 lambda^2 rho by (4); min(1,lambda c) <= lambda p min(1,c/p), so the last term is <= 2 lambda^2 p tau. Total <= 1 + 5 lambda^2 rho.
+(i) For 1/p <= lambda <= 1 and s <= M-1: E_seq e^{-lambda S_s} <= exp(9 s lambda^2 rho). By Hoeffding's comparison (sums drawn without replacement against with replacement, convex functions) it is enough to bound one step x. We use e^{-u} <= 1-u+min(u,u^2) for u >= 0 and e^lambda <= 1+lambda+lambda^2 <= 3. With theta = E x, 1-theta = (p-1)/(M-1) <= p/M, 0 <= theta <= 1, and 1/(M-1) <= 2/M we get (1+lambda+lambda^2)(1-lambda theta) <= 1 + lambda p/M + lambda^2 and
+ E e^{-lambda(x-1)} <= 1 + lambda p/M + lambda^2 + 6 sum_c (D_c/M) lambda c min(1, lambda c).
+As lambda p >= 1: lambda p/M <= lambda^2 p^2/M <= lambda^2 rho; lambda^2 <= 2 lambda^2 rho by (4); min(1,lambda c) <= lambda p min(1,c/p), so the last term is <= 6 lambda^2 p tau = 6 lambda^2 rho. Total <= 1 + 9 lambda^2 rho.
 
-(ii) P_seq(T <= s) <= exp(-lambda j + 5 s lambda^2 rho). Given T = t <= s and the first t entries, the rest is a uniform arrangement with sum -(p-1)+j <= 0, so E[S_s - S_T | ...] <= 0 and by Jensen E[e^{-lambda(S_s-S_T)} | ...] >= 1. Hence E e^{-lambda S_s} >= e^{lambda j} P_seq(T <= s). Use (i).
+(ii) P_seq(T <= s) <= exp(-lambda j + 9 s lambda^2 rho). Given T = t <= s and the first t entries, the rest is a uniform arrangement with sum -(p-1)+j <= 0, so E[S_s - S_T | ...] <= 0 and by Jensen E[e^{-lambda(S_s-S_T)} | ...] >= 1. Hence E e^{-lambda S_s} >= e^{lambda j} P_seq(T <= s). Use (i).
 
-(iii) (i) and (ii) are used with the integer part of s; for j <= p-1 we have j^2/rho <= M (p-1)^2/p^2 <= M-1, as rho >= p^2/M. Put lambda = a/j with 1 <= a <= j (then lambda >= 1/p), s = 2^{-i} j^2/rho, i >= 0: P_seq(T <= 2^{-i} j^2/rho) <= exp(-a + 5a^2 2^{-i}). With a = min(j, 2^i/10), if 2^i >= 10, this is <= e^{-a/2}. On {T > j^2/rho}, 1/T < rho/j^2. On 2^{-i-1}j^2/rho < T <= 2^{-i}j^2/rho, 1/T <= 2^{i+1} rho/j^2. Therefore
- E_seq[1/T] <= (rho/j^2) [ 1 + sum_{2^i<10} 2^{i+1} + sum_i 2^{i+1} e^{-2^i/20} + sum' 2^{i+1} e^{-j/2} ],
+(iii) (i) and (ii) are used with the integer part of s; for j <= p-1 we have j^2/rho <= M (p-1)^2/p^2 <= M-1, as rho >= p^2/M. Put lambda = a/j with 1 <= a <= j (then lambda >= 1/p), s = 2^{-i} j^2/rho, i >= 0: P_seq(T <= 2^{-i} j^2/rho) <= exp(-a + 9a^2 2^{-i}). With a = min(j, 2^i/18), if 2^i >= 18, this is <= e^{-a/2}. On {T > j^2/rho}, 1/T < rho/j^2. On 2^{-i-1}j^2/rho < T <= 2^{-i}j^2/rho, 1/T <= 2^{i+1} rho/j^2. Therefore
+ E_seq[1/T] <= (rho/j^2) [ 1 + sum_{2^i<18} 2^{i+1} + sum_i 2^{i+1} e^{-2^i/36} + sum' 2^{i+1} e^{-j/2} ],
 where sum' is over i for which the event can occur; as T >= j this needs 2^i <= j/rho <= 2j. So sum' <= 8j e^{-j/2} <= C. QED
 
 **Consequence.** By Lemmas 3, 4 and (4),
