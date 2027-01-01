@@ -6,7 +6,7 @@ Posted 2026-11-22.
 
 | Problem | Previous best bound | Our bound | Status |
 |---|---|---|---|
-| Myopic sequential price of stability of the multicast network design game on a ring, equal cost sharing | 4/3 ≤ PoS ≤ 26/19 ≈ 1.3684 [1], conjectured 4/3 [1, Conj. 5.5] | Exactly 4/3: one of two fixed arrival orders always ends within 4/3 of the optimum, with ties broken in the worst way | Lean for the upper bound, every ring; the lower bound is from [1] |
+| Myopic sequential price of stability of the multicast network design game on a ring, equal cost sharing | 4/3 ≤ PoS ≤ 26/19 ≈ 1.3684 [1], conjectured 4/3 [1, Conj. 5.5] | Exactly 4/3: one of two fixed arrival orders always ends within 4/3 of the optimum, with ties broken in the worst way | Lean for both bounds (the lower bound in cslib-frontier); the lower bound instance is from [1] |
 
 The lower bound 4/3 is the instance of [1, Fig. 3].
 
@@ -27,10 +27,12 @@ divided by OPT.
 Orient the ring so that the edges after o cost at most as much in total as the edges before o, and let
 A = (n − 1, ..., o, 0, 1, ..., o − 1) and B = (n − 1, n − 2, ..., 0). For every instance, the network reached by A
 or the one reached by B costs at most (4/3) OPT, for every way of breaking ties. Hence the myopic sequential price
-of stability on rings is exactly 4/3, under any tie convention. The value is a supremum: the instances of
-[1, Fig. 3] have ratios 4/(3(1 + ε)) for every ε > 0.
+of stability on rings is exactly 4/3, under any tie convention. The instances of [1, Fig. 3] have ratios
+4/(3(1 + ε)) for every ε > 0. With ties broken in the worst way the value is attained, by the costs 2/3, 1/3, 2/3:
+in both orders the second player is indifferent, and one choice ends at 4/3 with OPT = 1.
 
-Order A is the order of [1, Thm 5.4].
+Order A is the order of [1, Thm 5.4]. Order B is also considered in [1], where the better of the two orders stayed
+within 4/3 of the optimum on all inputs that were tried.
 
 ## Proof sketch
 
@@ -106,7 +108,9 @@ library only).
   - `Window.lean`: `window_bound` for d ≥ 4, from the window of the four edges p, p − 1, p − 2, p − 3, and `bound_d3`.
   - `Basic.lean`: the seven relaxed linear programs of step 4 with their bounds, by `linarith`.
 
-Not formalized: the lower bound 4/3, which is the instance family of [1, Fig. 3].
+The lower bound 4/3, the instance family of [1, Fig. 3], is not in this folder. It is proved in Lean in the public
+library [cslib-frontier](https://github.com/cslib-community/cslib-frontier), together with a second proof of the upper
+bound for real costs (`RingMulticast.exists_forall_isMyopicOutcome_mul_lt`, `RingMulticast.isLeast_four_thirds`).
 
 ## References
 
