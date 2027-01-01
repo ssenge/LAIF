@@ -6,8 +6,9 @@ In DINO-type self-distillation [1] a student head and a teacher head map two vie
 K prototypes, the teacher output is sharpened by a lower temperature τ_t < τ_s and centred, and the student is
 trained by cross-entropy to match the teacher, with a stop-gradient on the teacher. Two collapse modes are reported
 in [1]: a uniform output, and one prototype that takes all inputs. Sharpening counters the first and centering the
-second. With τ_s = 0.1 the teacher temperature in [1] is warmed up from 0.04 to 0.07, and higher values are
-reported as unstable. This folder gives the exact
+second. With τ_s = 0.1, [1] reports collapse to the uniform output for constant teacher temperatures above 0.06, but
+not if the temperature starts from a smaller value and is increased during the first epochs; in practice it is warmed
+up from 0.04 to 0.07. This folder gives the exact
 collapse boundary in a model where it can be computed, a global analysis for two prototypes, and a hysteresis
 for five or more prototypes: above the linear boundary a head that starts near uniform collapses, while a head that
 was first trained at a lower teacher temperature stays non-uniform, with one or a few prototypes split off from the
@@ -20,7 +21,9 @@ from a constraint on the teacher distribution in [5].
 The linear threshold τ_t = ρ₁ τ_s, independent of the teacher rate, is also derived in the public notes [7] (dated
 from 2 December 2026, public since 17 December 2026). They add a stability condition that couples the centre
 momentum m and the teacher momentum β, (1 − m)/(1 − β) > τ_s/τ_t − 1, with training runs on four image data sets;
-that condition is not treated here.
+that condition is not treated here. They also describe a hysteresis of the warm-up, attribute it to features whose
+correlation ρ₁ grows during training, and leave open whether there is a window with two stable states. The window found
+here arises with fixed features, from the head alone.
 
 ## Results
 
