@@ -154,8 +154,9 @@ sources.
 - In [1], transformers with written weights reach 100 % on tasks from all seven benchmarks, on the breadth-first search
   of GraphWalks and on the Tower of Hanoi with up to 20 disks, with a separate network for each task. From CLRS-Text it
   covers strongly connected components and longest common subsequence, and its code repository adds the minimum
-  spanning tree. From Sudoku-Extreme 141,040 puzzles of the test file were run. Its maze network has 19,936 weights and
-  needs 1,800 loops, each of which updates all cells in parallel. Here one loop is one instruction, and the median for
+  spanning tree (16,269 of 16,400, the other 131 being different trees of the same total weight). From Sudoku-Extreme
+  141,040 puzzles of the test file were run. Its maze network has 19,936 weights and runs 1,800 loops, twice the number
+  of cells, each of which updates all cells in parallel. Here one loop is one instruction, and the median for
   a maze is 80,314 loops. Combining many written modules in one transformer is named there as open.
 - Computers inside transformers are known. Looped transformers that execute programs were constructed in [2]. A
   looped computer that runs programs compiled from C, a Sudoku solver among them, is given in [3]. The transformer of [12] executes arbitrary
