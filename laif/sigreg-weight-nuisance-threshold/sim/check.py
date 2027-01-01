@@ -10,6 +10,11 @@ def bound(G, V):
 for G, V in ((2, 2), (2, 4), (2, 8), (2, 10)):
     b = bound(G, V); print("views", G, "+", V-G, "safe weight, rounded down", np.floor(b*1e4)/1e4, "with 1 - lambda", np.floor(b/(1+b)*1e4)/1e4)
 
+# nodes of Algorithm 1 in [1]: 17 equidistant nodes in [-5, 5], trapezoidal rule
+u = np.linspace(-5, 5, 17); C1 = (5/8*np.r_[.5, np.ones(15), .5]*np.exp(-u*u/2)*u*u).sum()
+print("Algorithm 1 of [1]: C %.4f, 2 + 6 views, safe weight, rounded down" % C1, np.floor(1/(7*C1)*1e4)/1e4)
+assert round(C1, 4) == 2.5066 and 1/(7*C1) > .0569
+
 # Theorem 4
 c = np.linspace(0, 1, 20001)
 def gain(lam, G, V):

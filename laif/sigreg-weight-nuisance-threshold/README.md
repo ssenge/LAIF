@@ -2,7 +2,7 @@
 
 Written 27 Dec 2026.
 
-LeJEPA [1] trains an encoder with two terms: views of one image should have equal embeddings, and the embeddings of a batch should look like a standard normal sample (SIGReg). The second term can reward an encoder for keeping information that differs between the views, such as crop position or colour jitter. Known examples show this at fixed weights [2], and [3, Proposition 6] gives a critical weight along a given family of encoders. This page gives weights that are safe against all encoders, in the units of the code.
+LeJEPA [1] trains an encoder with two terms: views of one image should have equal embeddings, and the embeddings of a batch should look like a standard normal sample (SIGReg). The second term can reward an encoder for keeping information that differs between the views, such as crop position or colour jitter. Known examples show this at fixed weights [2], and [3, Proposition 6] gives a critical weight along a given family of encoders. This page gives weights that are safe against all encoders, in the units of public code.
 
 Assume that no image occurs twice in a batch, that the nuisance is redrawn independently for every view, and that the scene can be read off from every view. "Ignores the nuisance" below means: every encoder that keeps nuisance has a larger loss than some encoder that ignores it, so no optimal encoder keeps it.
 
@@ -11,7 +11,7 @@ It matters which embeddings enter one normality test.
 - **One test per view**, averaged over the views, as in the published algorithm [1, Algorithm 2]: the optimal encoder ignores the nuisance for *every* weight (Theorem 1).
 - **One test on all views together**, as in the method `lejepa` of the package stable-pretraining 0.1.8: the optimal encoder ignores the nuisance if
 
-      λ ≤ 1/((V − 1)·C),   C = Σ_j w_j t_j² = 2.4318 for the nodes in the code,
+      λ ≤ 1/((V − 1)·C),   C = Σ_j w_j t_j² = 2.4318 for the nodes in that package,
 
   for V views of which at most half are global (Theorem 2). This does not depend on the batch size, the number of images or the embedding dimension. Without local views the bound is 1/(V·C). For rich data and embedding dimension at least 2 these bounds cannot be improved (Theorem 3).
 
@@ -29,7 +29,7 @@ The default weight 0.02 of the package is safe in all these cases. With 2 + 6 vi
 
     inv + λ·R,   inv = mean over scenes, views and coordinates of (h_v − c)²,   c = mean of the global views of the scene.
 
-The normality test of m points z_1, ..., z_m is m Σ_j w_j |m⁻¹ Σ_k e^{i t_j θ·z_k} − g_j|² with g_j = e^{−t_j²/2}, averaged over uniform unit vectors θ. In the code t_j = 3j/16, j = 0, ..., 16, and w_j = (3/16)c_j g_j with c_j = 1 at both ends and 2 otherwise. R is this test on all M = NV embeddings ("together") or the mean of the V tests on N embeddings each ("per view"). An encoder is *invariant* if all views of a scene have the same embedding, almost surely.
+The normality test of m points z_1, ..., z_m is m Σ_j w_j |m⁻¹ Σ_k e^{i t_j θ·z_k} − g_j|² with g_j = e^{−t_j²/2}, averaged over uniform unit vectors θ. In stable-pretraining 0.1.8, called "the code" below, t_j = 3j/16, j = 0, ..., 16, and w_j = (3/16)c_j g_j with c_j = 1 at both ends and 2 otherwise. Algorithm 1 of [1] uses 17 equidistant nodes in [−5, 5] instead, which gives C = 2.5066 and, for one test on all views, the safe weight 0.0569 for 2 + 6 views. R is this test on all M = NV embeddings ("together") or the mean of the V tests on N embeddings each ("per view"). An encoder is *invariant* if all views of a scene have the same embedding, almost surely.
 
 ## Results
 
@@ -53,6 +53,7 @@ some encoder that is not invariant has a smaller loss than every invariant one. 
 - Only pairs of views of the same scene inside one test reward nuisance. An invariant encoder can copy everything else that a noisy one gains, by using one fixed draw of the nuisance per scene.
 - The documentation of the package describes the test as averaged over views, and the code reshapes all views into one sample. Testing each view separately, as in [1], removes the threshold.
 - The factor batch size in the test does not move the threshold of Theorem 2. This does not contradict [3], where the critical weight falls with the batch size: there, with one test per view, encoders are compared along one given family, at fixed per-sample gain, here with all invariant ones.
+- In [2, Theorem 1], with one test per view, every optimal encoder separates views of one scene at the weight 0.02. This does not contradict Theorem 1 here: in [2] scenes are repeated within a batch, and a positive pair can show two different scenes.
 - In [2, Theorem 2] every optimal encoder keeps nuisance at the weight 0.02, with 2 + 6 views and one test on all views. This is no contradiction: there two scenes have probability 1/4 each, so scenes occur many times in a batch, and the embeddings are whitened exactly. Theorem 2 excludes repeated scenes and does not whiten. Repeated scenes alone are enough to break the bound: if all 256 images of a batch show the same scene, every invariant encoder has a loss of at least λM Σ_j w_j(1 − g_j)² = 16.47 at the weight 0.02 with 2 + 6 views, while, for a nuisance rich enough to generate a normal vector, an encoder that sends every view to an independent standard normal vector has the loss 5/4 + λ Σ_j w_j(1 − g_j²) = 1.27.
 - An optimal encoder that ignores the nuisance need not be unique up to rotation, and need not keep all information on the scene. For equally likely scenes, or a law of S without atoms, its loss depends only on the law of its embedding, so scenes can be exchanged freely. For a law without atoms the same law is also reached by a function of a part of S.
 
