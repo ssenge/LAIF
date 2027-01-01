@@ -43,7 +43,7 @@ the medians of the table cannot be rebuilt from them alone.
 
 A second weight file, with the same block design, a longer context and its own program, answers the long GraphWalks
 [11] prompts (256K to 1M tokens): 200 of 200 breadth-first search items and 200 of 200 parent items. In each task, 100
-items need 12.7 to 13.9 million loops and the other 100 need 51 to 56 million.
+items need between 12.6 and 13.9 million loops and the other 100 between 51 and 55.5 million.
 
 The first file also solves the Tower of Hanoi with 7 to 14 disks in the minimum number of moves. These eight inputs
 were used during development too, so they are not a test.
@@ -151,14 +151,21 @@ sources.
 
 ## Comparison
 
-- In [1], transformers with written weights solve tasks from these benchmarks with a separate network for each task,
-  among them a maze network with 19,936 weights that runs for 1,800 loops. The median here is 80,314 loops. From CLRS
-  it covers strongly connected components, longest common subsequence and the minimum spanning tree. Combining many
-  written modules in one transformer is named there as open.
+- In [1], transformers with written weights reach 100 % on tasks from all seven benchmarks, on the breadth-first search
+  of GraphWalks and on the Tower of Hanoi with up to 20 disks, with a separate network for each task. From CLRS-Text it
+  covers strongly connected components and longest common subsequence, and its code repository adds the minimum
+  spanning tree. From Sudoku-Extreme 141,040 puzzles of the test file were run. Its maze network has 19,936 weights and
+  needs 1,800 loops, each of which updates all cells in parallel. Here one loop is one instruction, and the median for
+  a maze is 80,314 loops. Combining many written modules in one transformer is named there as open.
 - Computers inside transformers are known. Looped transformers that execute programs were constructed in [2]. A
-  compact looped computer that runs compiled C programs is given in [3]. The transformer of [12] executes arbitrary
-  WebAssembly programs, given in the prompt or built into the weights, and its examples include a Sudoku solver. Such
-  a machine could in principle hold all solvers used here.
+  looped computer that runs programs compiled from C, a Sudoku solver among them, is given in [3]. The transformer of [12] executes arbitrary
+  WebAssembly programs, given in the prompt or built into the weights, and its examples also include a Sudoku solver. Such
+  a machine could in principle hold all solvers used here. It was proved in [13] that one looped transformer can
+  simulate several graph algorithms.
+- A compiler from Python to looped transformers is given in [14], with 26 separate networks, among them one that solves
+  all 1,000 mazes of Maze-Hard, small solvers for Sudoku constraint propagation and 3-SAT, and a processor whose
+  program is part of the input.
+- A trained transformer that executes programs of a small language, given in the prompt, is described in [15].
 - The contribution here is a concrete network and its measurement: one weight file for the tasks of the first table,
   with the counts given there. To our knowledge, no single network, trained or written, was reported before with these
   results on all of these tasks.
@@ -216,3 +223,7 @@ The programs, the network and the text were made with AI assistance, including C
 10. BIG-Bench Extra Hard, arXiv:2502.19187.
 11. GraphWalks, `openai/graphwalks` on Hugging Face.
 12. Transformer VM, https://github.com/Percepta-Core/transformer-vm, 2026.
+13. Simulation of Graph Algorithms with Looped Transformers, arXiv:2402.01107, ICML 2024.
+14. Weight-Space Programming as Compilation, arXiv:2612.46094, 2026.
+15. Towards Training Transformers as a Universal Computer, Findings of the ACL: EMNLP 2026, 48933-48954,
+    doi:10.18653/2026.findings-emnlp.2284.
