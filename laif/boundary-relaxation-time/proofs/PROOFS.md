@@ -162,5 +162,3 @@ R(y'<->B) <= J^{-2} sum th_e^2/c'_e <= kap^{-1}J^{-2} sum th_e^{1+1/(p-1)} <= ka
 
 With the Green function g(a,x) <= g(x,x) = R(x<->B) of the network killed on B,
 v(a) = sum_x g(a,x)rho'(x) <= sum_x sum_{y~x} C_1 lam m^{p-2} kap^{-1} n m^{-(p-2)} <= 2C_1 kap^{-1} n|E| lam. The time bound is Theorem 5(b) with log(2|I|) <= C|E|. QED
-
-*Remark.* On G_L, n|E| is of the right order.

@@ -4,7 +4,7 @@
 
 ## Question
 
-The vertices of a connected graph are split into an interior I and a boundary B. Every vertex holds a number in [0, 1]. The numbers on B stay fixed. In each step a random vertex of I replaces its number by the ℓ^p mean of the numbers of its neighbours, where 1 < p < ∞. The numbers converge to the p-harmonic extension of the boundary values. Let T_p(ε) be the expected number of steps until all numbers are within ε of this limit, for the worst start and the worst boundary values.
+The vertices of a connected graph with n vertices, edge set E and diameter Diam(G) are split into an interior I and a boundary B. Every vertex holds a number in [0, 1]. The numbers on B stay fixed. In each step a random vertex of I replaces its number by the ℓ^p mean of the numbers of its neighbours, where 1 < p < ∞. The numbers converge to the p-harmonic extension of the boundary values. Let T_p(ε) be the expected number of steps until all numbers are within ε of this limit, for the worst start and the worst boundary values. Throughout, 0 < ε ≤ 1/2.
 
 For p = 2, T_2(ε) is given in [1, Proposition 1.6] up to a logarithm by |I|·t_B, where t_B is the largest mean hitting time of B for the random walk. Two questions are asked in [1] for other p:
 
@@ -23,13 +23,17 @@ Constants depend on p only.
 
 2. **Equal boundary values, p ≥ 2:** W_p ≤ C·|E|·Diam(G). So the example in Question 6.2 has the answer yes here.
 
-3. **General boundary values, p > 2: the example in Question 6.2 has the answer no.** There are graphs with 2L+1 vertices, 3L edges and diameter at most 4 with T_p(ε) ≥ c·L³ for ε of order L^(-p/(p-2)), while |I|·|E|·Diam(G)·log(n/ε) is at most of order L²·log L.
+3. **General boundary values, p > 2: the example in Question 6.2 has the answer no.** For large even L there are graphs with 2L+1 vertices, 3L edges and diameter at most 4 with T_p(ε) ≥ c·L³ for ε of order L^(-p/(p-2)), while |I|·|E|·Diam(G)·log(n/ε) is at most of order L²·log L.
 
 4. **Question 6.1 has the answer no** in the form in which one constant serves all ε. On the same graphs and for the same ε, T_2(ε) ≤ C·L·log L. So T_p(ε)/T_2(ε) is at least of order n²/log n, for every p > 2. On a second family, with many such graphs joined at one vertex, the ratio is at least of order log n already for ε equal to a power of 1/log n.
 
-5. **General boundary values, every p:** T_p(ε) equals |I|·(Θ + log|I|), up to a factor log(1/ε) and a constant factor in the argument of Θ = Θ(ε). Here Θ(ε) is the largest distance from the limit per unit of defect, over profiles with the same defect at all interior vertices and distance between ε and 1. For p ≥ 2, Θ(ε) ≤ C·n·|E|.
+5. **General boundary values, every p.** Let Θ(ε) be the largest distance from the limit per unit of defect, over profiles with the same defect at all interior vertices and distance between ε and 1. Then
 
-6. **Equal boundary values, dependence on p:** W_p is decreasing in p on trees with one boundary vertex, and decreasing up to a constant on radial graphs. Both come from explicit formulas.
+   T_p(ε) ≥ c·|I|·(Θ(4ε) + log|I|) for ε ≤ 1/4, and T_p(ε) ≤ C·|I|·log(2/ε)·(Θ(ε/2) + log(2|I|)).
+
+   For p ≥ 2, Θ(ε) ≤ C·n·|E|. When |I| is of order n, the time bound that follows is not better than [1, Theorem 1.3].
+
+6. **Equal boundary values, dependence on p:** W_p is nonincreasing in p on trees with one boundary vertex, and nonincreasing up to a constant on radial graphs, in which the numbers of neighbours depend only on the distance to B and all edges join consecutive distances. Both come from explicit formulas.
 
 ## Idea
 
@@ -42,8 +46,8 @@ For results 3 and 4, take a path x_0, ..., x_L with the values 0 and 1 at its en
 - The graphs in results 3 and 4 use ε → 0: a negative power of n in result 3, and a negative power of n or of log n in result 4. For fixed ε, with a constant that may depend on ε, and general boundary values both questions are open.
 - Result 4 compares p = 2 with larger p. Other pairs of exponents are not covered.
 - For equal boundary values and fixed ε, Question 6.1 follows from W_q ≤ C·W_p, which is shown here for the classes in result 6 only. For ε → 0 a factor log(2/ε) remains.
-- Result 5 reduces the time to a stationary problem. An explicit formula in terms of the graph is not given.
-- The script covers small graphs only. Nothing on this page is formalized in Lean.
+- Results 1 and 5 reduce the time to stationary nonlinear problems. Explicit formulas in terms of the graph are given only for W_p and only for the classes in result 6. For p < 2, no bound of Θ in terms of the graph is given.
+- The scripts cover small graphs only. Nothing on this page is formalized in Lean.
 
 To our knowledge the results are new.
 
