@@ -46,7 +46,7 @@ No symmetry, no class function and no atom at the identity is assumed.
 - For class functions their Proposition 1.7 is better: one factor t_mix^(0) instead of tau(1+alpha tau)^2 log|G|. For mu with an atom at the identity, Proposition 1.9 gives an isoperimetric bound that is not comparable with ours in general.
 - Their Remark 4.1 gives, by singular values, d_inf(n) <= |G|(exp(-(1-s)(1-alpha)n/8) + 2exp(-(1-alpha)n/18)) with s = ||T||. If <Gamma Gamma^-1> = G, this is explicit, uniform in alpha, and has much better constants than our case m = 1.
 - The proof of their Proposition 1.3 gives a rate that is already uniform for alpha <= alpha_0 < 1. So the new content of Theorem 2 is the range alpha -> 1 for supports with <Gamma Gamma^-1> not equal to G, and the explicit c there, in terms of mu_*, m0 and D.
-- Their Propositions 1.7 and 1.8 bound the total variation distance, Theorems 1 to 3 bound d_inf. In the cases of these propositions Theorem 3 is weaker, by (1+alpha tau)^2 and, for class functions, also by log|G|. It can gain for step laws that are neither symmetric nor class functions.
+- Their Propositions 1.7 and 1.8 bound the total variation distance, Theorems 1 to 3 bound d_inf. In the cases of these propositions Theorem 3 is weaker, by (1+alpha tau)^2 and, for class functions, also by log|G|. If P_mu is normal, their Remark 4.1 gives t_inf^(alpha)(eps) <= C tau log(2|G|/eps)/(1-alpha), which is better than Theorem 3: then ||T^m|| = s^m, and 1/(1-s) <= 3 tau (if s <= 1/2 it is at most 2; otherwise s^tau <= 1/2 and log(1/s) <= 2(1-s) give 1/(1-s) <= 2 tau/log 2). So Theorem 3 can gain only if P_mu is not normal.
 - For single graphs the truth can be far from Theorem 3. On cycles of odd length L, with steps +1 and -1 and alpha > 1/2, their Theorem 1.4 and Proposition 4.7 give mixing times of order at most L^(1/alpha) for fixed alpha, while Theorem 3 gives order L^6 log L.
 
 ## 2. General form
@@ -162,7 +162,7 @@ because b >= n/(256 tau(1+alpha tau)) >= 48 log(4 sqrt|G|/eps). QED
 
 - The factor 1/(1-alpha) is necessary in general ([1], Remark 1.4, two-element group).
 - A factor of order tau is necessary for alpha = 0 (tau <= t_mix^(0)(1/4)); there Theorem 3 is sharp up to log(|G|/eps).
-- OPEN: whether tau(1+alpha tau)^2 can be replaced by tau for general mu (for class functions it can). One factor (1+alpha tau) comes from the blocks that are lost to recent copies, the other from Lemma 1. No example is known to us where the walk really needs more than C log(|G|/eps) tau/(1-alpha). Theorem 4 removes one of the two factors for alpha < 1/2, at the cost of a term that is small only if the support is small, eps is not small and alpha is not close to 1/2.
+- OPEN: whether tau(1+alpha tau)^2 can be replaced by tau for general mu (if P_mu is normal it can, see Section 1). One factor (1+alpha tau) comes from the blocks that are lost to recent copies, the other from Lemma 1. No example is known to us where the walk really needs more than C log(|G|/eps) tau/(1-alpha). Theorem 4 removes one of the two factors for alpha < 1/2, at the cost of a term that is small only if the support is small, eps is not small and alpha is not close to 1/2.
 - OPEN: a bound like Theorem 4 with good constants for alpha >= 1/2.
 - COMPUTED (`sim/check.py`):
   - Lemma 2 and the laws nu_k, in exact rational arithmetic by full enumeration for n = 6 (also non-uniform memory with inverted copies).
