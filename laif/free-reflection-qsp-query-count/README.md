@@ -1,20 +1,21 @@
-# Free-reflection quantum signal processing: the query cost of a degree-d polynomial is at least d + 1
+# Free-reflection quantum signal processing: the exact query cost of a degree-d polynomial is d + 1
 
 _1 January 2027_
 
-Free-reflection quantum signal processing [1] block-encodes noncommutative polynomials P(X_1, ..., X_N) in reflections (Hermitian unitaries) X_j, with queries to SELECT(X) = Σ_j |j⟩⟨j| ⊗ X_j or its controlled version and all other gates independent of X. A polynomial of reduced degree d can be block-encoded exactly with subnormalization 1 if and only if its universal norm sup_X ‖P(X)‖ is at most 1, and then 2d queries suffice, while d queries are necessary [1, Theorem 1.1 and Corollary 1.2]. The cost of the worst case is therefore between d and 2d. This folder shows that the lower end of that range is not attained.
+Free-reflection quantum signal processing [1] block-encodes noncommutative polynomials P(X_1, ..., X_N) in reflections (Hermitian unitaries) X_j, with queries to SELECT(X) = Σ_j |j⟩⟨j| ⊗ X_j or its controlled version and all other gates independent of X. A polynomial of reduced degree d can be block-encoded exactly with subnormalization 1 if and only if its universal norm sup_X ‖P(X)‖ is at most 1, and then 2d queries suffice, while d queries are necessary [1, Theorem 1.1 and Corollary 1.2]. The cost of the worst case is therefore between d and 2d. This folder determines it exactly: it is d + 1.
 
 ## Results
 
-Let Q*(d) be the largest minimal number of queries of an exact block encoding of a universally contractive polynomial of degree d in N ≥ 2 reflections.
+Let Q*(d) be the largest minimal number of queries of an exact block encoding of a universally contractive polynomial of degree d in N ≥ 2 reflections (complex coefficients). Then **Q*(d) = d + 1** for every d ≥ 1, so Q*(1) = 2, Q*(2) = 3 and Q*(3) = 4.
 
 | | Statement | Status |
 |---|---|---|
 | Theorem A | For every d ≥ 1 and N ≥ 2, Q*(d) ≥ d + 1. The witness is P = R_d ⋯ R_1 with R_k = exp(iθ_k X_{s_k}) = cos θ_k + i sin θ_k X_{s_k}, adjacent letters s_k ≠ s_{k+1}, sin θ_k ≠ 0 and cos θ_d ≠ 0, for example θ_k = π/4. | Proof.paper |
-| Theorem B | Every such product, for any angles, is implemented exactly by a circuit with d + 1 queries to the controlled SELECT and a logical ancilla register of dimension 3. Hence the maximum cost over unitary-valued polynomials is exactly d + 1. | Proof.paper; exact numerics |
-| Consequences | Q*(1) = 2. For d = 2, 3 the range is 3 ≤ Q*(2) ≤ 4 and 4 ≤ Q*(3) ≤ 6; for d = 2 and N = 2, 3 numerical fits of 2-query and 3-query circuits reach Q = 3 on every tested contractive polynomial. The factor two of [1] is not attained at the lower end: Q*(d) lies in [d + 1, 2d]. | Proof.paper for the lower bounds; numerical for Q*(2) = 3 |
+| Theorem B | Every such product, for any angles, is implemented exactly by a circuit with d + 1 queries to the controlled SELECT and a logical ancilla register of dimension 3. | Proof.paper; exact numerics |
+| Theorem C | Every universally contractive polynomial of degree d is block-encoded exactly by a circuit with at most d + 1 queries to the controlled SELECT. This uses the layer factorization of the completion in [1, Lemma 3.4 and Theorem 3.5] as input. | Proof.paper, relying on [1, Lemma 3.4, Theorem 3.5]; exact numerics |
+| Consequence | Q*(d) = d + 1 for every d ≥ 1 and N ≥ 2. The bound of [1] leaves the range [d, 2d]; the extra d − 1 queries of the general construction are not needed, and the value d + 1 is attained by products of rotations. For real coefficients linear forms cost one query. | Proof.paper |
 
-For real coefficients the values are smaller (linear forms cost one query). Whether Q*(d) = d + 1 for every universally contractive P is open; the missing step is a lemma that moves the leading-letter peeling of a general completion into the neighbouring layers in the way the unitary-valued circuit does.
+For some polynomials the cost is smaller than d + 1, for example a linear form with real coefficients needs one query.
 
 ## Proof of Theorem A
 
@@ -40,12 +41,24 @@ At the top take v = (e_0 + e_1)/√2 and U_{d+1} with U_{d+1} v = e_0; then D_{d
 
 `sim/construct.py` implements the circuit and checks, for 60 random instances with N = 2, 3, 4 and d ≤ 8 on random reflections of dimension 4, a block error of at most 2.5e-15 with exactly d + 1 queries, and the degree facts deg(x_j P) ≥ d for all j.
 
+## Proof of Theorem C
+
+Input from [1] (Theorem 1.1, Lemma 3.4, Theorem 3.5), used as stated: P = ⟨0|Ψ for a formal isometry Ψ of degree d that factors as Ψ = U_ℓ Λ_ℓ U_{ℓ−1} ⋯ U_1 Λ_1 U_0 J with ℓ ≤ d, unitaries U_k on an m-dimensional ancilla space independent of X, and multiplexed rotations Λ_k = Σ_c |c⟩⟨c| ⊗ (cos θ_{k,c} + i sin θ_{k,c} x_{σ_k(c)}) = cos_k + i sin_k D_k, where D_k = Σ_c |c⟩⟨c| ⊗ x_{σ_k(c)} is one query and D_k² = 1. Write ψ_0 = U_0 J|0⟩ and ψ_k = U_k Λ_k ψ_{k−1}.
+
+Add a branch qubit b. The circuit carries the pair (ψ, D_k ψ), with ψ = ψ_{k−1}, in the two branches, each with weight 1/√2.
+
+1. **Creation.** A Hadamard on b and one query with letter 0 on the branch b = 0 and letter σ_1(c) on b = 1 give (|0⟩ψ_0 + |1⟩D_1 ψ_0)/√2.
+2. **Rotation (no query).** The c-controlled matrix [[cos θ, i sin θ], [i sin θ, cos θ]] on b maps (ψ, D_k ψ) to (Λ_k ψ, D_k Λ_k ψ), since D_k² = 1.
+3. **Hand-over (one query).** Apply U_k on branch 0 and obtain (ψ_k, D_k U_k^* ψ_k). One query with letters σ_{k+1}(c) on b = 0 and σ_k(c) on b = 1 gives (D_{k+1} ψ_k, Λ_k ψ_{k−1}) because x² = 1; then U_k on branch 1 and a swap of the branches yield (ψ_k, D_{k+1} ψ_k), the invariant for k + 1. The single query uncomputes the old partner and computes the new one, which is where the factor two of the general construction is saved.
+4. **End.** After step 2 for k = ℓ apply U_ℓ on branch 0, one query with letter 0 on b = 0 and σ_ℓ(c) on b = 1, U_ℓ on branch 1, and a Hadamard on b; the result is |0⟩ ⊗ ψ_ℓ, whose ⟨0| block is P.
+
+The number of queries is 1 + (ℓ − 1) + 1 = ℓ + 1 ≤ d + 1. `sim/shift_circuit.py` builds random layered isometries and checks the circuit, with block error at most 2e-15 over 600 instances with N up to 4, ℓ up to 6 and ancilla dimension up to 7.
+
 ## Scope and limits
 
 - Exact block encoding with subnormalization 1, in the model of [1] with the controlled SELECT. In the uncontrolled model the lower bound is unchanged.
-- The lower bound holds for unitary-valued polynomials, including every product of rotations; approximate block encodings and subnormalization above 1 are not covered.
-- The value Q*(2) = 3 rests on Theorem A for the lower bound and on numerical circuit fits for the upper bound (residuals about 1e-5 at Q = 3 for the tested polynomials).
-- The upper bound d + 1 for a general universally contractive polynomial is open.
+- The lower bound holds for unitary-valued polynomials, including every product of rotations; the upper bound takes the layer factorization of [1] (Lemma 3.4, Theorem 3.5) and the free-product completion behind it as input. Approximate block encodings and subnormalization above 1 are not covered.
+- The uncontrolled SELECT model is not covered by Theorems B and C.
 - Not formalized in Lean.
 
 ## References
