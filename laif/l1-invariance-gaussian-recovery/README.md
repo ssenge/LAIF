@@ -2,11 +2,11 @@
 
 Written 27 Dec 2026.
 
-Joint-embedding models with a Gaussian target recover Gaussian latents up to a rotation if the invariance loss is the squared error [1]. In practice L1 and smooth L1 losses are common too. Which losses keep the guarantee is part of an open direction in [2, Section 7], which suggests that other powers may need targets with heavier tails. This page answers it for Gaussian latents and the Gaussian target.
+Joint-embedding models with a Gaussian target recover Gaussian latents up to a rotation if the invariance loss is the squared error [1]. In practice L1 and smooth L1 losses are common too. Which losses keep the guarantee is part of an open direction in [2, Section 7], which suggests that other powers may need targets with heavier tails. This page answers the question of recovery for Gaussian latents and the Gaussian target, for the losses below.
 
-- Every power |v|ʳ with r ≥ 1, the coordinatewise L1 loss and smooth L1 keep the guarantee: the minimizers are exactly the rotations of the latents. It still holds with any learned predictor.
+- Every power |v|ʳ with r ≥ 1, the coordinatewise L1 loss and smooth L1 keep the guarantee: the minimizers are exactly the linear encoders, which are the rotations of the latents if the embedding has as many coordinates. It still holds with any learned predictor.
 - For 0 < r < 1, and for every continuous even nonconstant loss that grows slower than linearly, it fails. Every linear encoder can be improved by an arbitrarily small change.
-- The guarantee is much weaker for L1 near the optimum. If the excess loss is ε, the squared distance to a linear encoder can be of order 1/log(1/ε). For the squared error it is at most of order ε.
+- The guarantee is much weaker for L1 near the optimum. For one output coordinate and an excess loss ε, the squared distance to a linear encoder can be of order 1/log(1/ε). For the squared error it is at most of order ε.
 - If the latents have different persistences, the choice of loss matters. A coordinatewise L1 loss singles out the separate latents among the linear encoders. With the norm |v|ʳ, r ≠ 2, no linear encoder of all latents is even a stationary point.
 
 ## Setting
@@ -31,18 +31,18 @@ If the directions do not span, some nonlinear encoder has the same loss as the l
 (a) D ≤ C/log(2 + ρ(1 − ρ)/ε) with a universal constant C.
 (b) For n ≥ 2 and fixed ρ this is sharp up to the constant: there are h_a with D ≥ ca² and ε ≤ C exp(−1/(8a²))/a as a → 0.
 
-For the squared error with excess ε, D ≤ ε/(2ρ(1 − ρ)).
+For the squared error with excess ε, D ≤ ε/(2ρ(1 − ρ)); compare [1, Theorem 3] and [2, Theorem 4.4].
 
 **Theorem 5 (different persistences).** Let z′_i = ρ_i z_i + √(1 − ρ_i²)η_i with 1 > ρ_1 ≥ ... ≥ ρ_n > 0.
 (a) For m = 1 and every convex, not affine ψ with finite loss, the minimizers of E ψ(h(z′) − h(z)) are exactly h(z) = ⟨u, z⟩ with |u| = 1 and u_i = 0 whenever ρ_i < ρ_1.
 (b) Let the ρ_i be distinct and Ψ(v) = Σχ(v_i²) with χ increasing, concave and not affine, for example L1 or smooth L1. Among linear encoders the minimizers are exactly z_1, ..., z_m up to order and signs. For the squared error all their rotations tie.
-(c) Let m = n ≥ 2, Ψ = |v|₂ʳ with r ≥ 1, r ≠ 2, and let the ρ_i not all be equal. Then no linear encoder is a stationary point, so none is a local minimizer.
+(c) Let m = n ≥ 2, Ψ = |v|₂ʳ with r ≥ 1, r ≠ 2, and let the ρ_i not all be equal. Then no linear encoder is a stationary point: the loss has a nonzero derivative along a smooth flow of maps that preserve the normal law. So none is a local minimizer.
 
 **Theorem 6 (sphere).** Let z be uniform on S^{d−1}, d ≥ 2, and let (z, z′) have the density K(⟨z, z′⟩) with respect to the product law, with K bounded and strictly increasing. Let h: S^{d−1} → S^{d−1} preserve the uniform law and Ψ = |v|₂ʳ or Σ|v_i|ʳ, r ≥ 1. The minimizers of E Ψ(h(z′) − h(z)) are exactly h(z) = Qz with Q ∈ O(d).
 
-**Scope.** Population losses, exact Gaussian latents and embeddings (uniform ones in Theorem 6), equal persistences in Theorems 1 to 4. Nothing was trained. Theorem 2 does not say how much can be gained for m = n; in a small numerical search in dimension one the gain was below 0.2 %. Convex losses outside class C, such as the maximum norm for m ≥ 3, are open, and so are the global minimizers in Theorem 5 for r ≠ 2 and m ≥ 2. The results do not say which target is best for latents that are not Gaussian.
+**Scope.** Population losses, exact Gaussian latents and embeddings (uniform ones in Theorem 6), equal persistences in Theorems 1 to 4. Nothing was trained. Theorem 2 does not say how much can be gained for m = n; in a small numerical search in dimension one the gain was below 0.2 %. Convex losses outside class C, such as the maximum norm for m ≥ 3, are open, and so are losses that are not convex and grow linearly or faster, and the global minimizers over all encoders in Theorem 5 for m ≥ 2. The results do not say which target is best for latents that are not Gaussian.
 
-The inequalities in Theorems 1, 5(a) and 6 are short consequences of rearrangement inequalities, that of Borell [3] and that of Baernstein and Taylor [4], applied to the level sets of one-dimensional projections. The equality cases of Borell's inequality are known as well [6]. The same step for the squared error, applied to pairs of upper level sets, is used for another JEPA objective in [7]. For a single set of fixed measure, [5] bounds the deficit from below by the first power of the centroid defect up to a logarithm, with constants that depend on the measure. The proof of Theorem 4 uses a weaker power with constants that are uniform over all level sets.
+The inequalities in Theorems 1, 5(a) and 6 are short consequences of rearrangement inequalities, that of Borell [3] and that of Baernstein and Taylor [4], applied to the level sets of one-dimensional projections. The equality cases of Borell's inequality are known as well [6]. The same step for the squared error, applied to pairs of upper level sets, is used for another JEPA objective in [7]. For a single set of fixed measure, [5] bounds the deficit from below by the first power of the centroid defect up to a logarithm, with constants that depend on the measure. The proof of Theorem 4 uses a weaker power with constants that are uniform over all level sets. For the squared error, recovery on the uniform sphere is a case of [2, Theorem 4.3]; new in Theorem 6 are the other powers and general increasing K.
 
 ## Proofs
 
@@ -68,7 +68,7 @@ since the other terms depend only on the law of f. If this is 0 and ψ is not af
 
 If they do not span, they lie in e^⊥ for a unit vector e. Take h = Qz and replace its component x = ⟨h, e⟩ by x·sgn(|x| − 1). Law and loss do not change.
 
-(b) Let k = ⟨g, θ⟩ and let k* be its nondecreasing rearrangement on (ℝ, γ_1). As in (2), E ψ(f(z′) − k(z)) ≥ E ψ(z_1′ − k*(z_1)). Given z_1, z_1′ − k* = √(1 − ρ²)ξ + ρz_1 − k*(z_1). The function c ↦ E ψ(c + √(1 − ρ²)ξ) is even and strictly convex, as its second derivative is ψ″ convolved with a normal density. So the loss is at least E ψ(√(1 − ρ²)ξ), with equality only for k*(x) = ρx. Then all level sets of k are nontrivial and the equality case gives f = ⟨u, z⟩, k = ρ⟨u, z⟩. ∎
+(b) Let k = ⟨g, θ⟩ and let k* be its nondecreasing rearrangement on (ℝ, γ_1). As in (2), E ψ(f(z′) − k(z)) ≥ E ψ(z_1′ − k*(z_1)). Given z_1, z_1′ − k* = √(1 − ρ²)ξ + ρz_1 − k*(z_1). The function c ↦ E ψ(c + √(1 − ρ²)ξ) is finite, as 1 − ρ² < 2(1 − ρ), and it is even and strictly convex, as its second derivative is ψ″ convolved with a normal density. So the loss is at least E ψ(√(1 − ρ²)ξ), with equality only for k*(x) = ρx. Then all level sets of k are nontrivial and the equality case gives f = ⟨u, z⟩, k = ρ⟨u, z⟩. With m independent directions h = Qz and g = ρh. ∎
 
 ### Theorem 2
 
@@ -99,9 +99,9 @@ while by (2) ε = 2∫def(A_τ, A_τ)dτ.
 
 *One set.* Let G_0(τ) = φ(τ)² − |v_τ|². Then def(A_τ, A_τ) ≥ ½ρ(1 − ρ)G_0(τ)². Indeed K_σ(a, a) ≥ φ(a)², so by (1) def ≥ (1 − ρ)∫_0^ρ G(t)dt with G(t) = E[I(M_t)² − (1 − t)|∇M_t|²] ≥ 0. As (I²)″ = 2(a² − 1), G′ ≥ −E|∇²M_t|² = −Σ_k k(k − 1)t^{k−2}w_k with w_k the Hermite weights of 1_{A_τ}, Σ_{k≥1}w_k ≤ 1/4. For t ≤ 1/4 this is at least −1/2. As G_0 ≤ 1/(2π) < 1/4, G ≥ G_0/2 on [0, min(ρ, G_0)].
 
-(a) Let δ = ε/(ρ(1 − ρ)) be small, L = log(1/δ), R² = L/64. By the bound for one set ∫G_0² ≤ δ. Call τ good if |τ| ≤ R and G_0(τ) ≤ δ^{1/4}. The others have normal measure at most δ^{1/2} + 2δ^{1/128}. For good τ let u_τ = V_τ/|V_τ| and H_τ = {⟨x, u_τ⟩ > τ}. Then φ(τ)(1 − |V_τ|) = E|⟨x, u_τ⟩ − τ|1_{A_τ△H_τ} ≥ cγ(A_τ△H_τ)², so γ(A_τ△H_τ) ≤ Cδ^{3/32} and 1 − |V_τ| ≤ Cδ^{1/8}. For good τ < τ′ the inclusion A_τ′ ⊂ A_τ gives γ(H_τ′∖H_τ) ≤ Cδ^{3/32}. Let α be the angle between u_τ and u_τ′ and T = max(|τ|, |τ′|). If cos α ≥ 0, the set H_τ′∖H_τ contains, in suitable coordinates, {T < x_1 < T + 1, x_2 ≤ −(2T + 1)/sin α}, of measure at least φ(T + 1)Φ(−(2T + 1)/sin α). If cos α < 0 it has measure at least cδ^{1/20}, which is excluded for small δ. So Φ(−(2T + 1)/sin α) ≤ Cδ^{1/16} and |u_τ − u_τ′|² ≤ C(1 + T)²/L. Insert this in (3): D ≤ C/L. For the remaining δ use D ≤ 1.
+(a) Let δ = ε/(ρ(1 − ρ)) be small, L = log(1/δ), R² = L/64. By the bound for one set ∫G_0² ≤ δ. Call τ good if |τ| ≤ R and G_0(τ) ≤ δ^{1/4}. The others have normal measure at most δ^{1/2} + 2δ^{1/128}. For good τ let u_τ = V_τ/|V_τ| and H_τ = {⟨x, u_τ⟩ > τ}. Then φ(τ)(1 − |V_τ|) = E|⟨x, u_τ⟩ − τ|1_{A_τ△H_τ} ≥ cγ(A_τ△H_τ)², so γ(A_τ△H_τ) ≤ Cδ^{3/32} and 1 − |V_τ| ≤ Cδ^{1/8}. For good τ < τ′ the inclusion A_τ′ ⊂ A_τ gives γ(H_τ′∖H_τ) ≤ Cδ^{3/32}. Let α be the angle between u_τ and u_τ′ and T = max(|τ|, |τ′|). If cos α ≥ 0, the set H_τ′∖H_τ contains, in suitable coordinates, {T < x_1 < T + 1, x_2 ≤ −(2T + 1)/sin α}, of measure at least φ(T + 1)Φ(−(2T + 1)/sin α). If cos α < 0 it is the intersection of two half-spaces whose inner normals have a positive scalar product, so it has measure at least Φ(−R)² ≥ cδ^{1/20}, which is excluded for small δ. So Φ(−(2T + 1)/sin α) ≤ Cδ^{1/16} and |u_τ − u_τ′|² ≤ C(1 + T)²/L. Insert this in (3): D ≤ C/L. For the remaining δ use D ≤ 1.
 
-(b) Let f_0 = x_1/(1 − ax_2) for |x_2| < 1/(2a), f_0 = x_1 elsewhere, and let h_a be f_0 transformed monotonically to the law N(0, 1). A level set {f_0 > c} agrees on |x_2| < 1/(2a) with the half-space {x_1 + acx_2 > c}, so def(A_τ, A_τ) ≤ C exp(−1/(8a²)). Integrate over |τ| ≤ 1/(2a), and use def ≤ 2Φ(−|τ|) for the other τ. The directions (1, ac) for τ ∈ [0, 1] and τ ∈ [−1, 0] differ by order a, so (3) gives D ≥ ca².
+(b) Let f_0 = x_1/(1 − ax_2) for |x_2| < 1/(2a), f_0 = x_1 elsewhere, and let h_a be f_0 transformed monotonically to the law N(0, 1). A level set {f_0 > c} agrees on |x_2| < 1/(2a) with the half-space {x_1 + acx_2 > c}, and replacing the set by this half-space changes S and S* by at most Cexp(−1/(8a²)), so def(A_τ, A_τ) ≤ C exp(−1/(8a²)). Integrate over |τ| ≤ 1/(2a), and use def ≤ 2Φ(−|τ|) for the other τ. The directions (1, ac) for τ ∈ [0, 1] and τ ∈ [−1, 0] differ by order a, so (3) gives D ≥ ca².
 
 *Squared error.* With w_k the Hermite weights of h, the excess is 2Σ_{k≥2}(ρ − ρᵏ)w_k ≥ 2ρ(1 − ρ)D. ∎
 
@@ -111,7 +111,7 @@ while by (2) ε = 2∫def(A_τ, A_τ)dτ.
 
 (b) Let c_j = 2(1 − ρ_j) and g(c) = E χ(cξ²), increasing and strictly concave with g(0) = χ(0). The loss of Qz is Σ_i g(Σ_j Q_ij²c_j) ≥ Σ_iΣ_j Q_ij²g(c_j) ≥ Σ_{j≤m}g(c_j). Equality forces each row on one coordinate and the choice of the m smallest c_j.
 
-(c) The loss and the normal law are invariant under rotations of the output, so with rotated coordinates it suffices to treat h(z) = z. Let ρ_i ≠ ρ_j, s = z_iz_je^{−η(z_i² + z_j²)} and let V be the field with V_i = ∂_js − z_js, V_j = −∂_is + z_is. Its flow preserves the normal law. The derivative of the loss along it is 2E⟨G, V⟩ with G(z) = E[∇Ψ(z − z′) | z]. Integration by parts gives E⟨G, V⟩ = E s(∂_iG_j − ∂_jG_i) = (ρ_j − ρ_i)E[sΨ_ij(Δ)] with Δ = z′ − z and Ψ_ij = r(r − 2)|v|^{r−4}v_iv_j. For η → 0, z = (Σ − Δ)/2 with Σ = z + z′ independent of Δ gives E[z_iz_jΨ_ij(Δ)] = r(r − 2)E[|Δ|^{r−4}Δ_i²Δ_j²]/4 ≠ 0. ∎
+(c) The loss and the normal law are invariant under rotations of the output, so with rotated coordinates it suffices to treat h(z) = z. Let ρ_i ≠ ρ_j, s = z_iz_je^{−η(z_i² + z_j²)} and let V be the field with V_i = ∂_js − z_js, V_j = −∂_is + z_is. V is bounded and its flow preserves the normal law. The derivative of the loss along it exists by dominated convergence and is 2E⟨G, V⟩ with G(z) = E[∇Ψ(z − z′) | z]. Integration by parts gives E⟨G, V⟩ = E s(∂_iG_j − ∂_jG_i) = (ρ_j − ρ_i)E[sΨ_ij(Δ)] with Δ = z′ − z and Ψ_ij = r(r − 2)|v|^{r−4}v_iv_j. Here |Ψ_ij| ≤ C|v|^{r−2} is locally integrable, as n ≥ 2 and r ≥ 1, and Δ has a bounded density, so ∇Ψ has no singular part at 0. For η → 0, z = (Σ − Δ)/2 with Σ = z + z′ independent of Δ gives E[z_iz_jΨ_ij(Δ)] = r(r − 2)E[|Δ|^{r−4}Δ_i²Δ_j²]/4 ≠ 0. ∎
 
 ### Theorem 6
 
