@@ -6,20 +6,22 @@ A joint-embedding world model is trained on the encoded path h(z_0), h(z_1), ...
 
 - Two-step and K-step consistency tests are not enough by themselves: for every K there are a scaled rotation A in the plane and a nonlinear encoder, exactly normal, that passes all K-step tests.
 - All steps together are enough for exactly normal encoders if A is invertible and normal, and for almost every A.
-- If A is invertible and the fastest decay rate is less than twice the slowest, a long enough time gap L solves the problem: with whitened embeddings of the same dimension as the state and a learned linear predictor over L steps, the only optima recover the state. No extra penalty is needed. For a given encoder, finitely many further tests give an explicit error bound, provided its correlation over L steps is not too small (Theorem 6).
+- If A is invertible and the fastest decay rate is less than twice the slowest, a long enough time gap L solves the problem: with whitened embeddings of the same dimension as the state and a learned linear predictor over L steps, the only optima recover the state. No extra penalty is needed. For a given encoder, finitely many further tests give an explicit error bound, provided bounds for the decay rates are known and its correlation over L steps is not too small (Theorem 6).
 - If two independent continuations of the same state can be simulated, one step is enough for exactly normal encoders and every invertible A.
 
-**Setting.** z_{t+1} = Az_t + w_t with w_t ∼ N(0, I − AAᵀ) independent, z_t ∼ N(0, I_n) and ‖A‖ < 1. The encoder is a measurable map h: ℝⁿ → ℝᵐ, m ≤ n. It is *whitened* if E h = 0 and Cov h = I, and *exactly normal* if h(z) ∼ N(0, I_m). Write Tf(z) = E[f(z_1) | z_0 = z], C_k = E[h(z_k)h(z_0)ᵀ], A_h = C_1 and D(h) = E|Th − A_h h|². The C_k are averages along the encoded path. D(h) is not, except in the reversible case, where D(h) = tr C_2 − tr A_h² [1]. "Linear" below means h(z) = Pz almost surely with PPᵀ = I_m, for m = n a rotation or reflection.
+**Setting.** z_{t+1} = Az_t + w_t with w_t ∼ N(0, I − AAᵀ) independent, z_t ∼ N(0, I_n) and ‖A‖ < 1. The encoder is a measurable map h: ℝⁿ → ℝᵐ, m ≤ n. It is *whitened* if E h = 0 and Cov h = I, and *exactly normal* if h(z) ∼ N(0, I_m). Write Tf(z) = E[f(z_1) | z_0 = z], C_k = E[h(z_k)h(z_0)ᵀ], A_h = C_1 and D(h) = E|Th − A_h h|². The C_k are averages along the encoded path. D(h) is not a function of them, except in the reversible case, where D(h) = tr C_2 − tr A_h² [1]. "Linear" below means h(z) = Pz almost surely with PPᵀ = I_m, for m = n a rotation or reflection.
 
 ## Results
 
 **Theorem 1 (what D certifies).** Let A be invertible and h exactly normal. If D(h) = 0, then h is linear. For every singular A it fails.
 
+**Corollary (injective encoders).** Let A be invertible and h exactly normal and injective outside a null set. If (h(z_0), h(z_1)) is jointly normal, then h is linear: h(z_0) and z_0 generate the same σ-algebra, so Th = E[h(z_1) | h(z_0)] = A_h h and D(h) = 0.
+
 **Theorem 2 (error bound).** Let h be whitened and s = σ_min(A_h) > ‖A‖². Then some Q with QQᵀ = I_m has E|h(z) − Qz|² ≤ 2D(h)/(s − ‖A‖²)². Without a lower bound on s no such bound holds: for every invertible A there are exactly normal h with D(h) → 0 that stay far from every linear map.
 
 **Theorem 3 (no fixed number of steps).** For every K ≥ 2 there are r in (0, 1), an angle θ and a nonlinear exactly normal h: ℝ² → ℝ² such that for A = r·Rot(θ) the matrix A_h is invertible and C_k = A_hᵏ for k = 1, ..., K.
 
-This concerns the tests alone. The encoders found here have a small |A_h|, and an additional term that rewards correlation between h(z_0) and h(z_1) excludes them (Theorem 5 with L = 1, as σ_min(A) = r > r²).
+This concerns tests of correlations. The encoders found here are bijections, so by the corollary two consecutive frames are not jointly normal, which a test of their joint law would detect. They also have a small |A_h|, and an additional term that rewards correlation between h(z_0) and h(z_1) excludes them (Theorem 5 with L = 1, as σ_min(A) = r > r²).
 
 **Theorem 4 (all steps).** Let A be invertible, h exactly normal and tr C_k = tr A_hᵏ for all k ≥ 1. If A is normal, or if no product of eigenvalues of A equals a product of a different number of eigenvalues, then h is linear. The second condition holds for almost every A. In both cases it is therefore enough that the encoded path has the law of a first-order linear normal autoregression.
 
@@ -29,7 +31,7 @@ This concerns the tests alone. The encoders found here have a small |A_h|, and a
 
 these h are the only optima of whitened prediction with a learned linear predictor over L steps. The condition holds for all large L if and only if the largest |λ_i(A)| squared is below the smallest |λ_i(A)|.
 
-This is the variational principle for Markov operators [3] combined with the spectrum of T. The reversible case with an identity predictor is in [1, Theorem 1]. For independent Gaussian modes, which are reversible, the relation between the loss of whitened prediction and this principle is used in [4] to compute what a learner measures through a limited sensor.
+This is the variational principle for Markov operators [3] combined with the spectrum of T. The reversible case with an identity predictor is in [1, Theorem 1], and the objective with a learned linear predictor is used there together with the two-step penalty [1, Corollary 13]. For independent Gaussian modes, which are reversible, the relation between the loss of whitened prediction and this principle is used in [4] to compute what a learner measures through a limited sensor.
 
 **Theorem 6 (a certificate).** Let h be whitened, m ≤ n, L ≥ 1, C = C_L(h) invertible with eigenvalues μ_j, α ≥ ‖A^L‖² and 0 < l ≤ min_i |λ_i(A)|^L. Put H_j = tr C_{jL} − tr Cʲ and let F̄_j be the coefficients of F̄(x) = (1 + x/l)ⁿ Π_{j≤m}(1 + x/|μ_j|). If F̄(α) < 2, then some Q with QQᵀ = I_m has
 
@@ -39,9 +41,9 @@ The H_j are computable from the encoded frames at times 0, L, ..., (n + m)L. Abo
 
 **Proposition 7 (two continuations).** Let h be whitened, and let z_1 and z_1′ be independent given z_0. Then E⟨h(z_1), h(z_1′)⟩ − |A_h|_F² = D(h) for every A. By Theorem 1, for exactly normal h and invertible A this vanishes only if h is linear.
 
-**Scope.** Population quantities, linear dynamics with normal noise, exact whitening or normality. Nothing here was tested in training. The number of terms in Theorem 6 grows with the dimension. Theorem 5 and Theorem 6 need the condition on the decay rates. For invertible A outside the two classes of Theorem 4 it is open whether all steps, or the full law of the encoded path, are enough. For singular A they are not: the encoder in the proof of Theorem 1 gives an encoded path of independent N(0, I_m) vectors. Contrastive training with several noisy views identifies nonlinear dynamics up to an affine map without a condition on reversibility [2]. It is a different objective.
+**Scope.** Population quantities, linear dynamics with normal noise, exact whitening or normality. Nothing here was tested in training. The number of terms in Theorem 6 grows with the dimension. Theorem 5 and Theorem 6 need the condition on the decay rates (F̄(α) < 2 implies α < l). For invertible A outside the two classes of Theorem 4 it is open whether all steps are enough for exactly normal encoders, and whether the full law of the encoded path is enough if the encoder is not injective. For singular A they are not: the encoder in the proof of Theorem 1 gives an encoded path of independent N(0, I_m) vectors. Contrastive training with several noisy views identifies nonlinear dynamics up to an affine map without a condition on reversibility [2]. It is a different objective.
 
-**Relation to [1].** The question is stated there as open. For reversible dynamics and m = n, Theorem 1 and the identity D(h) = tr C_2 − tr A_h² are in [1, Theorem 11 and Lemma 9], and so is the fact that nonlinear polynomials of a normal vector are not normal [1, Lemma 10].
+**Relation to [1].** The question is stated there as open. For reversible dynamics with positive persistences and m = n, Theorem 1 and the identity D(h) = tr C_2 − tr A_h² are in [1, Theorem 11 and Lemma 9], and so is the fact that nonlinear polynomials of a normal vector are not normal [1, Lemma 10].
 
 ## Proofs
 
@@ -83,7 +85,7 @@ For small s, Σ_k sᵏ tr C_k = Σ_d f_d(s) with f_d(s) = tr⟨(1 − sT)⁻¹h_
 
 In both cases each coordinate of h is a normal polynomial, so it has degree 1. On each ray {tA : t > 0} a relation between products of different numbers of eigenvalues holds for at most one t, and there are countably many relations. So almost every A has none. ∎
 
-*Why resonance matters.* Let A = [a b; 0 a²], β = b/(a − a²) > 0 and h = u_1z_1 + u_2z_2 + e(z_1² − 1)/√2 with u_1(u_1 + βu_2) = 1 and u_2(βu_1 − u_2) = e². Let ‖A‖ < 1. Real solutions exist if 0 < e² ≤ (√(1 + β²) − 1)/(√(1 + β²) + 1). Then Var h = 1 and C_k = aᵏ for all k, although h is not linear: the linear part contributes aᵏ − e²a^{2k} and the quadratic part e²a^{2k}. This h is whitened but not normal, so it does not contradict Theorem 4 for normal h, and it shows that the method of proof does not extend.
+*Why resonance matters.* Let A = [a b; 0 a²], β = b/(a − a²) > 0 and h = u_1z_1 + u_2z_2 + e(z_1² − 1)/√2 with u_1(u_1 + βu_2) = 1 and u_2(βu_1 − u_2) = e². Let ‖A‖ < 1. Real solutions exist if 0 < e² ≤ (√(1 + β²) − 1)/(√(1 + β²) + 1). Then Var h = 1 and C_k = aᵏ for all k, although h is not linear: the linear part contributes aᵏ − e²a^{2k} and the quadratic part e²a^{2k}. This h is whitened but not normal, so it does not contradict Theorem 4 for normal h, and it shows that poles of different degrees can cancel for such A.
 
 ### Theorem 5
 
