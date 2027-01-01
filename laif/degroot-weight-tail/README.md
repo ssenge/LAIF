@@ -37,7 +37,7 @@ The vertex with the large weight can be any of a very large number of vertices. 
 ## Scope
 
 - Result 1 concerns a graph built for this purpose, and the bound holds at a sequence of times.
-- Results 2 and 3 are for reversible chains with a bounded ratio of the stationary weights. For other chains under the assumption of [1] the best exponent is open.
+- Results 2 and 3 are for reversible chains with a bounded ratio of the stationary weights. For other chains under the assumption of [1] every exponent below 1/4 is reached, see [degroot-second-moment](../degroot-second-moment/); the best exponent is open.
 - It is open which graphs exactly have the rate e^{-ct}, and what the correct power of ε is.
 - The constants 456 and 3/8 are not optimized.
 - The scripts check the identities and drift inequalities on random finite graphs, and the collection of mass at the root of a single tree with up to 511 vertices. Result 3 is a proof; the scripts test its lemmas and do not simulate it as a whole. Nothing on this page is formalized in Lean.
