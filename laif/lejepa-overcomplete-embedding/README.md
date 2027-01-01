@@ -36,6 +36,8 @@ In the normal world, an encoder with matched-level alignment L(h) ≤ cN(1 − �
 
 **Example (an exactly normal over-complete encoder).** For N = 1 and M = 2, the following space-filling map sends z ∼ N(0, 1) to N(0, I_2), up to the resolution of the curve. Fold z to s = |2Φ(z) − 1|, which is uniform on [0, 1). Then use the polar map of two independent standard normal variables, (a, b) ↦ √(−2 log(1 − a)) (cos 2πb, sin 2πb). The a-range is cut into annular bands: radii halve towards the centre, and the mass halves towards the tail. Each band of s is sent to the same band of a, and the band is filled by space-filling curves on K cells in b, with K chosen so that every cell is round after the polar map. For 1 − ρ between 10⁻¹⁰ and 10⁻⁵, the loss of this map is between 4.94 and 5.10 times the bound 2√(1 − ρ²) of Theorem 1. So, numerically, the order (1 − ρ)^{N/M} of Theorem 1 is reached with a constant of about 5. Applied to each coordinate, the same map gives M = 2N for every N, with N times the loss and the same ratio to the bound.
 
+**Theorem 11 (the order is sharp).** Let M = kN with an integer k ≥ 2. There are a constant C_k and an encoder h that does not depend on ρ with h(z) ∼ N(0, I_M) and L(h) ≤ C_k N (1 − ρ)^{N/M} for all 0 ≤ ρ < 1. So the order (1 − ρ)^{N/M} of Theorem 1 is the right one for these M.
+
 These results give a possible reason for the observation of [1, Appendix H.13] that encoders trained with a SIGReg penalty and M > N leave the surplus dimensions collapsed or fill them with nonlinear functions of z. By Theorem 1 and Corollary 2, an exactly normal embedding in M > N dimensions costs far more alignment than the matched case allows.
 
 ## Proofs
@@ -45,6 +47,16 @@ These results give a possible reason for the observation of [1, Appendix H.13] t
 **Proposition 3.** A slope-bounded map sends a compact subset of ℝ^N to a set of dimension at most N, which has volume 0 in ℝ^M for M > N [6]. Since ℝ^N is a countable union of compact sets, h(ℝ^N) is a set of volume 0 that carries the whole law of h(z), whereas N(0, I_M) gives it measure 0.
 
 **Theorem 4.** For X with a density p, the differential entropy is h(X) = (M/2) log(2π) + E‖X‖²/2 − K, which is (M/2) log(2πe) − K when E‖X‖² = M. Then I(X; Y) = h(X) − h(X | Y) and h(X | Y) = h(X − Y | Y) ≤ h(X − Y) ≤ (M/2) log(2πe L/M), since among the random vectors W in ℝ^M with E‖W‖² ≤ L the entropy is largest for N(0, (L/M) I_M) [4, Theorem 8.6.5]. So I ≥ I(X; Y) ≥ (M/2) log(M/L) − K. For the normal world, insert L ≤ cN(1 − ρ) and I = (N/2) log 1/(1 − ρ²), and use 1 − ρ² ≥ 1 − ρ.
+
+**Theorem 11.** It is enough to treat N = 1, M = k ≥ 2 and to apply the result to each coordinate of z. C denotes constants that depend on k only.
+
+*Construction.* Let γ be the law N(0, I_k) and φ the standard normal density. Order the points κ₁, κ₂, ... of ℤ^k so that nⱼ = |κⱼ| does not decrease; then nⱼ₊₁ ≤ nⱼ + 1, since a unit step outward in one coordinate leads to a point with norm in (nⱼ, nⱼ + 1]. Let Qⱼ = κⱼ + [0, 1]^k and mⱼ = γ(Qⱼ). The variable |z| has the density 2φ on [0, ∞). Divide [0, ∞) into consecutive intervals Jⱼ = [yⱼ₋₁, yⱼ) of mass mⱼ. Let H : [0, 1] → [0, 1]^k be the Hilbert curve, which maps the uniform law to the uniform law and satisfies |H(s) − H(t)| ≤ C|s − t|^{1/k} [12, Section 2]. Let Ψⱼ map the uniform law on [0, 1]^k to γ restricted to Qⱼ and normalized, by the monotone map in each coordinate. For y in Jⱼ let uⱼ(y) be the mass of [yⱼ₋₁, y) divided by mⱼ, g(y) = Ψⱼ(H(uⱼ(y))) and h(z) = g(|z|). Then h(z) ∼ N(0, I_k).
+
+*Estimates for one cube.* Write n = nⱼ. On Qⱼ the norm is between n − √k and n + √k, so mⱼ ≥ C⁻¹e^{−n²/2 − Cn}. The mass of [yⱼ₋₁, ∞) is the sum of mᵢ over i ≥ j. It is at least mⱼ, and at most Ce^{−n²/2 + Cn}, since these cubes lie outside the ball of radius n − √k. With P(|z| ≥ y) ≤ e^{−y²/2} and φ(y) ≤ C(1 + y) P(|z| ≥ y) this gives yⱼ₋₁ ≤ n + C, also yⱼ ≤ n + C, and 2φ ≤ Ce^{−n²/2 + Cn} ≤ Ce^{Cn}mⱼ on Jⱼ. So uⱼ has slope at most Ce^{Cn}, and Ψⱼ has slope at most e^{n + 1/2}. Hence |g(y) − g(y′)| ≤ Ce^{Cnⱼ}|y − y′|^{1/k} for y, y′ in Jⱼ.
+
+*Both views in one interval.* E[|z′ − z|² | z] ≤ (1 − ρ)(z² + 2), so E[|z′ − z|^{2/k} | z] ≤ C(1 + |z|)(1 − ρ)^{1/k} as k ≥ 2. The contribution to L(h) is at most C(1 − ρ)^{1/k} Σⱼ mⱼe^{Cnⱼ}(1 + yⱼ) ≤ C(1 − ρ)^{1/k}.
+
+*Views in different intervals.* By |h(z) − h(z′)|² ≤ 2|h(z)|² + 2|h(z′)|² and symmetry, the contribution is at most 4 Σⱼ (nⱼ + √k)² P(|z| ∈ Jⱼ, |z′| ∉ Jⱼ). In this event |z′ − z| is at least the distance of |z| to an end point of Jⱼ, and |z′ − z| ≤ Dⱼ = (1 − ρ)yⱼ + √(1 − ρ²)|η|, which is independent of z. So the probability is at most 2 sup_{Jⱼ}(2φ) E Dⱼ ≤ Ce^{−nⱼ²/2 + Cnⱼ}√(1 − ρ). At most C(1 + n)^k points of ℤ^k have norm in [n, n + 1), so the sum converges, and the contribution is at most C√(1 − ρ) ≤ C(1 − ρ)^{1/k}.
 
 ## Linear identifiability in the over-complete case
 
@@ -163,9 +175,10 @@ R → ∞ that limit tends to N(0, I_2). Each g_{K,R} is slope-bounded, so L ≤
 | Theorem 8 | Any world with maximal correlation ρ_max < 1, finite second moments; D the SIGReg statistic for the weight e^{−t²/2} | Lean for the inequality with any finite direction set of second moment I/M, the correlation bound per coordinate as hypothesis; the uniform average over the sphere and uniqueness: Claim; checked numerically | 2026-12-11 |
 | Proposition 9 | Normal world, encoders s U z | Claim; checked numerically | 2026-12-11 |
 | Theorem 10 | Normal world, M > N | Claim; the crossover between the regimes numerical for N = 1, M = 2 | 2026-12-11 |
+| Theorem 11 | Normal world, M = kN with an integer k ≥ 2, exact SIGReg; the constant is not explicit | Claim, with written proof | 2027-01-01 |
 | Example | N = 1, M = 2 and M = 2N, 1 − ρ from 10⁻¹⁰ to 10⁻² | Numerical | 2026-11-21 |
 
-Not covered: SIGReg with a finite set of directions, the location of the boundary between the identifiable regimes of Theorem 10 beyond numerics, encoders with a predictor, and a proof that the ratio of the example stays bounded as ρ → 1. For ratios M/N other than 2, Theorem 1 is not matched by a construction.
+Not covered: SIGReg with a finite set of directions, the location of the boundary between the identifiable regimes of Theorem 10 beyond numerics, encoders with a predictor, and a proof that the ratio of the example stays bounded as ρ → 1. If M/N is not an integer, Theorem 1 is not matched by a construction.
 
 ## Lean
 
@@ -179,7 +192,7 @@ The folder [`lean/`](lean/) holds the library `OverIdent` (Lean 4.36.0-rc1, Math
 
 Assuming: for `align_lower_hermite` and `align_ge` the per-coordinate correlation bound E[f(z) f(z′)] ≤ ρ Var f of [5, Chapter 11].
 
-Not formalized: Corollary 2; the correlation bound of [5] in the second term of Theorem 1 and in Theorem 8; the remark on a nuisance after Theorem 5; for Corollary 6 different ρᵢ and that no optimal encoder is normal; the consequences of Theorem 7 for the three regimes; the uniform sphere average and uniqueness in Theorem 8, Proposition 9, Theorem 10 and the example.
+Not formalized: Corollary 2; the correlation bound of [5] in the second term of Theorem 1 and in Theorem 8; the remark on a nuisance after Theorem 5; for Corollary 6 different ρᵢ and that no optimal encoder is normal; the consequences of Theorem 7 for the three regimes; the uniform sphere average and uniqueness in Theorem 8, Proposition 9, Theorem 10, Theorem 11 and the example.
 
 ## Simulations
 
@@ -205,6 +218,7 @@ Scripts in [`sim/`](sim/), run with NumPy and SciPy, with asserts.
 9. H. Sprekeler, T. Zito, L. Wiskott. An extension of slow feature analysis for nonlinear blind source separation. Journal of Machine Learning Research 15, 2014.
 10. R. Das, P. Chaudhari. LeJEPA features are not isotropic, and should not be. arXiv:2611.31216, 2026.
 11. M. Pandya. Limits of SIGReg for label-free model selection. NeurIPS 2026.
+12. Z. He, A. B. Owen. Extensible grids: uniform sampling on a space-filling curve. Journal of the Royal Statistical Society, Series B 78(4), 2016. arXiv:1406.4549.
 
 ## Use of AI
 
