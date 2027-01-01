@@ -10,11 +10,11 @@ scales with the sample size is not addressed in [1] (Section 7). Finite-sample i
 nonlinear ICA is studied in [3] through upper bounds that trade off sample size and function class, and linear slow
 feature analysis arises in [4] as a limit of maximum likelihood in a linear Gaussian state-space model.
 
-This folder answers that question for deformations that preserve the latent law. The observation is x = T(z) with T a
-smooth map that pushes N(0, I_N) to itself. Such a T is invisible to the marginal law of x and to any whitening or
+This folder answers that question, locally and asymptotically, for deformations that preserve the latent law. The
+observation is x = T(z) with T close to the identity in the flow of a smooth field that preserves N(0, I_N). Such a T is invisible to the marginal law of x and to any whitening or
 SIGReg term: only the pairing between the views carries information about it. For deformations near the identity
-the folder gives the exact Fisher information, shows that the LeJEPA estimator attains it, and so gives the sharp
-sample complexity as a function of ρ.
+the folder gives the exact Fisher information, shows that the limit distribution of the LeJEPA estimator attains it, and
+so gives the sharp sample complexity as a function of ρ.
 
 - **Theorem 1 (score identity).** Along every field v with div v = z · v (the fields whose flows preserve N(0, I_N)),
   the derivative of the normalized alignment loss, which has the same minimizers as the LeJEPA alignment loss under
@@ -23,13 +23,13 @@ sample complexity as a function of ρ.
   information I_v = 2ρ²(1 − ρ^{k−1}) ‖v‖²/(1 − ρ²) about the deformation. It tends to (k − 1)‖v‖² as ρ → 1 and behaves
   like 2ρ²‖v‖² as ρ → 0.
 - **Theorem 3 (efficiency).** In the local asymptotic minimax sense, no consistent estimator recovers the encoder along
-  a field v of pure Hermite degree k ≥ 2 with error below ‖v‖²/(n I_v), and the whitened LeJEPA estimator over a
-  polynomial-type class attains this value. The
+  a field v of pure Hermite degree k ≥ 2 with error below ‖v‖²/(n I_v), and the limit distribution of the whitened
+  LeJEPA estimator over a polynomial-type class has this variance. The
   sample size for error ε² along v is therefore (1 − ρ²)/(2ρ²(1 − ρ^{k−1}) ε²) asymptotically. Its leading constant
   tends to 1/((k − 1) ε²) as the two views become equal (ρ → 1), although the factor 1/(1 − ρ) of the population bound
   grows without limit there.
-- **Theorem 4 (finite SIGReg weight).** With the whitening constraint replaced by a SIGReg penalty of fixed weight λ,
-  as in LeJEPA training, the estimator along v stays √n-consistent, but its asymptotic variance exceeds 1/(n I_v) by
+- **Theorem 4 (finite SIGReg weight).** For the two-parameter class aT_θ, with the whitening constraint replaced by a
+  SIGReg penalty of fixed weight λ as in LeJEPA training, the estimator along v stays √n-consistent, but its asymptotic variance is 1/(n I_v) times
   an explicit factor 1 + Var R_λ/(a*⁴c²I_v), which is 1 exactly when a residual r vanishes. For fields with
   y·v ≢ 0 and directions spread uniformly, that requires a penalty whose first variation at the fitted law is
   quadratic. For the degree-2 field v₂ and the Epps-Pulley statistic the factor is 1.08 at λ = 30 and 1.11 at
@@ -37,9 +37,8 @@ sample complexity as a function of ρ.
 
 Status: the algebra of Theorem 1, Theorem 2 for polynomial fields, the bound from the parameter to the encoder, sample size, attainment step and
 mixed-degree inequality of Theorem 3, and the penalty expansion and the variance identity of Theorem 4: Lean (section
-Lean), with the classical asymptotic results as hypotheses. The flow and density facts of Theorem 1 and the linear
-form of the penalized estimator in Theorem 4: Claim, checked numerically (section Simulations). The scope is stated
-in section Scope.
+Lean), with the conclusions of the classical asymptotic results as hypotheses. The remaining steps have
+written proofs for polynomial fields (section Further proofs). The scope is stated in section Scope.
 
 ## Setting
 
@@ -131,7 +130,8 @@ The asymptotic sample size for error ε² along a pure degree-k field is therefo
 
     n ≈ (1 − ρ²) / (2ρ²(1 − ρ^{k−1}) ε²),
 
-for LeJEPA and, in the minimax sense, for every other estimator. The leading constant tends to 1/((k − 1)ε²) as ρ → 1
+for LeJEPA in terms of the limit distribution and, as a lower bound in the minimax sense, for every other consistent
+estimator. The leading constant tends to 1/((k − 1)ε²) as ρ → 1
 and grows like 1/(2ρ²ε²) as ρ → 0. In the population bound of [1] the alignment gap is divided by 2ρ(1 − ρ). The
 fluctuations of the alignment loss shrink at the same rate (1 − ρ) as its curvature, so no such factor enters the
 leading constant.
@@ -195,11 +195,45 @@ N(0, a*²I) is a quadratic function of y, as for a penalty on the second moment.
 two terms of r on average, not pointwise.
 
 For v₂, the weight W(t) = e^{−t²/2} on [−4, 4] and 8 directions, the factor V_λ I_v is 1.081 (λ = 30), 1.099
-(λ = 100) and 1.109 (λ = 10⁵) at ρ = 0.5, with values 1.125 at ρ = 0.2 and 1.133 at ρ = 0.9 for λ = 10⁵; 32
-directions change these by about 0.003. The term (λ/2)ι is what separates them from the value 4/3 of the alignment loss with the scale
+(λ = 100) and 1.109 (λ = 10⁵) at ρ = 0.5, with values 1.124 at ρ = 0.2 and 1.132 at ρ = 0.9 for λ = 10⁵; 32
+directions give the same values to these digits. The term (λ/2)ι is what separates them from the value 4/3 of the alignment loss with the scale
 held fixed. The expansion assumes λ fixed as n grows. The remainder λ · O_P(1/n) is of the order of the leading term
-once λ is of order √n: at n = 1000 the simulated value is 0.93 (λ = 30), 1.34 (λ = 100) and 4.7 (λ = 300), and at
-n = 2000 and λ = 1000 it is 34.
+once λ is of order √n, so nothing is said about weights that grow with n.
+
+## Further proofs
+
+Here v is a polynomial γ-preserving field whose flow T_θ exists for all times, without a part of degree 1. For v₂ and u
+this holds.
+
+**Theorem 1, differentiability in quadratic mean.** For φ on R^{2N} put
+(U_θφ)(x, x′) = φ(T_{−θ}x, T_{−θ}x′)(det DT_{−θ}(x) det DT_{−θ}(x′))^{1/2}. This is a strongly continuous unitary group on
+L²(R^{2N}), and √p_θ = U_θ√p₀. By the group property the derivative of √p_θ in θ at each point is U_θ(½ s_v√p₀), and
+s_v√p₀ ∈ L² as s_v is a polynomial. So √p_θ − √p₀ = ∫₀^θ U_τ(½ s_v√p₀)dτ, and (√p_θ − √p₀)/θ → ½ s_v√p₀ in L². ∎
+
+**Theorem 3, from the encoder to the parameter.** Let Q_θ be the best orthogonal alignment of f ∘ T_θ, f = Q₀(id + δ)
+with ‖δ‖ small, and e(f, θ) = ⟨Q_θᵀ f ∘ T_θ − id, v⟩/‖v‖. With θ̂ = −⟨δ, v⟩/‖v‖²,
+
+    e(f, θ) = ‖v‖(θ − θ̂) + O(θ² + |θ|‖δ‖).
+
+*Proof.* As T_θ preserves γ, ‖T_θ − id − θv‖ ≤ ½θ²‖Dv v‖ and ‖v ∘ T_{−θ} − v‖ ≤ |θ|‖Dv v‖. Q_θ is the polar factor of
+M(θ) = E[f(z)(T_{−θ}z)ᵀ], and M(θ) − M(0) = −θQ₀E[(z + δ)vᵀ] + O(θ²) = O(|θ|‖δ‖ + θ²), since E[zvᵀ] = 0. M(0) is close to an
+orthogonal matrix, so Q_θ − Q₀ has the same order. Hence ‖v‖e(f, θ) = ⟨T_θ, v⟩ + ⟨δ, v ∘ T_{−θ}⟩ + O(|θ|‖δ‖ + θ²)
+= θ‖v‖² + ⟨δ, v⟩ + O(|θ|‖δ‖ + θ²). ∎
+
+For consistent encoders and θ = h/√n this gives √n e = −‖v‖(√n θ̂ − h) + o_P(1), under θ = 0 and by contiguity under h/√n.
+The minimax theorem for θ̂ with the bounded loss min(‖v‖²t², K), and then K → ∞, gives the lower bound. In the attainment
+part the additive constant of the encoder, which the loss and the constraint do not see, is chosen such that the pooled
+output mean is 0. Attainment is a statement on the limit distribution; convergence of n E e² is not shown.
+
+**Theorem 4, consistency and linear form.** Assume that T_θ is not linear for 0 < |θ| ≤ θ₀, that |T_θz| is bounded by a
+polynomial in |z| uniformly in these θ, that W has a finite fourth moment, and minimize over a ≥ 0 and |θ| ≤ θ₀.
+*Population.* P(θ) = 2N(1 − ρ) + 2 Σ_k (ρ − ρᵏ)E_k(T_θ) is larger than P(0) for θ ≠ 0, so (a*, 0) is the only minimizer. By
+T_θ = id + θv + O(θ²), P′(0) = 0 and P″(0) = 4 Σ_k (ρ − ρᵏ)‖v_k‖² = cI_v. So the Hessian at (a*, 0) is diagonal with the entry
+a*²cI_v in θ. *Consistency.* The empirical mean of |T_θx − T_θx′|² converges to P uniformly in θ, and the penalty to S(a)
+uniformly for bounded a. As P ≥ P(0) > 0, â stays bounded, and (â, θ̂) → (a*, 0) almost surely. *Linear form.* The first two
+derivatives of T_θz in θ are v(T_θz) and (Dv v)(T_θz), bounded by polynomials, so the empirical Hessian converges uniformly
+near (a*, 0). The gradient is ζ̄ + O_P(1/n) in θ and O_P(n^{−1/2}) in a, and a Taylor expansion gives
+θ̂ = −ζ̄/(a*²cI_v) + o_P(n^{−1/2}). ∎
 
 ## Scope
 
@@ -237,6 +271,7 @@ Run from this folder with Python 3 and NumPy/SciPy; each script asserts its clai
   against 1.05 (λ = 30) and 1.05 against 0.93 (λ = 100), with variance ratios 1.12 (bootstrap 90 % interval 1.07 to
   1.18) and 1.13 (1.06 to 1.21). A class x + θv that preserves the law only to first order is not used, since there
   the penalty pulls θ̂ towards 0 whatever the deformation.
+- `sim/factor_quadrature.py`: the factor V_λ I_v of Theorem 4 for v₂ by quadrature, for 8 and 32 directions.
 - `sim/sigreg_influence.py`: the factor V_λ I_v of Theorem 4 by Monte Carlo (4 · 10⁵ pairs) for ρ = 0.2, 0.5, 0.9 and
   λ from 30 to 10⁵, with a* from the closed form of S for N(0, a²I), and the value 4/3 without the penalty term.
 - `sim/erm_rate.py`, `sim/asym_const.py`: N = 1 sanity checks of the same estimator over Hermite features of degree 1

@@ -1,4 +1,4 @@
-"""Lane (2): first-order (influence-function) prediction of n Var(theta_hat) I for the SIGReg-penalized estimator.
+"""First-order (influence-function) prediction of n Var(theta_hat) I for the SIGReg-penalized estimator.
 
 At the population minimizer a* (where lam dS/da balances the prediction loss) the empirical penalty has a first-order
 theta-gradient (1/n) sum infl(x_i), infl(x) = (1/M) sum_u sum_t 2 W_t (phi_a(t) - phi_0(t)) (-sin(t a u.x) t a u.v(x)).
