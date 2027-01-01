@@ -20,7 +20,7 @@ produce, on their target wires, the terms
 
 {0,1} {0,2} {0,6} {3,4} {0,3} {1,6} {3,6} {2,6} {2} {2,5} {4,6} {5,6} {3,5} {1,5} {1,4} {2,4} {4} {6} {1} {5} {3}.
 
-All 15 edges of W appear, and the last six gates, together with gate 9, restore every wire. Every term is a singleton or a pair, and wire t always holds x_t, so the network also has properties (C1) and (C3) of [1, Sec. 4].
+All 15 edges of W appear, and gates 9 and 17 to 21 restore every wire. Every term is a singleton or a pair, and wire t always holds x_t, so the network also has properties (C1) and (C3) of [1, Sec. 4].
 
 *No perfect cancellation ordering.* W is biconnected, so G − v is connected for every v and the condition reads: for every v, the later neighbours of v, listed in the order σ, are consecutive pairwise adjacent. Let v be the first vertex of σ. If v ≠ 6, then all four neighbours of v come later, and they induce a star K_{1,3} (vertex 6 and three pairwise non-adjacent vertices of the other side), which has no Hamiltonian path. So v = 6. Let w be the second vertex, which lies in K_{3,3}. Its later neighbours are the three vertices of the other side, and they are pairwise non-adjacent. So no ordering works.
 
@@ -94,13 +94,14 @@ A perfect network has exactly m gates whose new term is a pair, one for each edg
 - `family_bound` (with `0 < a + b`): a perfect network of G_{a,b} gives `a * b + 2 ≤ 2 * (a + b)`.
 - `family_three`: for `3 ≤ a ≤ b`, a perfect network of G_{a,b} forces (a, b) = (3, 3) or (3, 4).
 - `g33_perfect`, `g34_perfect`: the networks of W (relabelled) and of G_{3,4} above are perfect.
+- Supporting: `first_z` (the first gate whose output has a given property while neither of its inputs does), `edge_in_out` (every edge {u, v} appears as the output of some gate and as the input of some gate of a perfect network), `gEdgeCount_le` (G_{a,b} has at most a·b + (a + b) edges).
 - Non-vacuity: `family_bound_tight` (the hypotheses hold for G_{3,4}, and the bound is attained), `g44_not_perfect` (no network of G_{4,4} is perfect), `g00_perfect` (the hypothesis `0 < a + b` is needed).
 
 Build: `cd lean && lake exe cache get && lake build GraphicParity GraphicParity.Axioms`.
 
 ## Scope
 
-The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The proposition is checked by the script `sim/k1_k34.py` and is not formalized in Lean. The parity lemma, the triangle-free part of its corollary and the characterization for a, b ≥ 3 are machine-checked in Lean. The converse for trees, the first part of the corollary, the general triangle-free bound 2N − 2 and the cases min(a, b) ≤ 2 (taken from [1] via chordality and the ordering above) are a written proof. The script `sim/parity_lemma.py` checks the lemma by exhaustive search over all states of perfect networks of every connected graph with at most 5 vertices, on random perfect networks of small G_{a,b} and on the networks of G_{3,3} and G_{3,4}. For G_{a,b} with n ≥ 9 the result rests on the written proof. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
+The theorem is fully machine-checked in Lean, and the script below checks both parts with asserts. The exhaustive table covers n ≤ 6 only and is a numerical result of the search. Graphs with 7 or more vertices are covered only by W, the corollary and G_{3,4}. The network of G_{3,4} is perfect in Lean (`g34_perfect`), and the script `sim/k1_k34.py` checks it as well. The parity lemma, the triangle-free part of its corollary and the characterization for a, b ≥ 3 are machine-checked in Lean. The converse for trees, the first part of the corollary, the general triangle-free bound 2N − 2 and the cases min(a, b) ≤ 2 (taken from [1] via chordality and the ordering above) are a written proof. The script `sim/parity_lemma.py` checks the lemma by exhaustive search over all states of perfect networks of every connected graph with at most 5 vertices, on random perfect networks of small G_{a,b} and on the networks of G_{3,3} and G_{3,4}. For G_{a,b} with n ≥ 9 the result rests on the written proof. The corollary is proved above and checked by the script for two graphs; it is not formalized in Lean.
 
 ## Files
 
