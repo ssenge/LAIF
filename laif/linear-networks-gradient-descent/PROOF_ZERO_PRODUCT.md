@@ -53,7 +53,7 @@ $$
  \min(d,d_1,\ldots,d_{N-1},d_N)=1 ,
 $$
 
-almost every start in $B$ converges to a global minimizer at every depth in either setting. For $M\ne0$ the rank hypothesis is automatic if the minimum is attained at $d$ or $d_N$. A hidden width of one alone does not imply it. For $M=0$ the conclusion on global minimization holds for all widths by [P, Theorem 3].
+almost every start in $B$ converges to a global minimizer at every depth in either setting. For $M\ne0$ the rank hypothesis is automatic if $d=1$ or $d_N=1$. A hidden width of one alone does not imply it. For $M=0$ the conclusion on global minimization holds for all widths by [P, Theorem 3].
 
 For fixed $X\ne0$ and almost every $Y$, Theorem Z holds for all widths and the conclusion on global minimization holds whenever the displayed minimum is one. This applies in the first setting and, for $X$ of full row rank, also in the second. The exceptional set of $Y$ depends only on $X$ and $d_N$, and is independent of the hidden widths, the depth, $B$ and the schedule. The step bounds are taken for the given data.
 
