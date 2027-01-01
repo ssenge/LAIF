@@ -40,6 +40,8 @@ The complete proof is in [PROOF.md](PROOF.md).
 
 Critical points without a negative Hessian eigenvalue are also studied in [7], for general functions and by a blow-up of the loss at the point, with linear networks as one motivation. It is shown there that the starts converging to saddles of finite order form a null set under two conditions. On the unit sphere all critical points of the leading homogeneous term of the loss difference must be isolated. At each such point with non-negative value, the Hessian on the sphere must have a negative direction.
 
+Independent concurrent work [8] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, with the non-oscillation theorem for gradient flows of arXiv:2612.33902. The proof here does not use that theorem.
+
 ## Scope
 
 - The proof is a written proof, without a Lean formalization. It uses classical theorems on analytic gradient flows and results proved in [3], [4] and [6].
@@ -60,3 +62,4 @@ The proof and the script were developed with the help of Claude (Anthropic).
 5. K. Kurdyka, T. Mostowski, A. Parusiński. Proof of the gradient conjecture of R. Thom. Annals of Mathematics 152 (2000), 763–792. [arXiv:math/9906212](https://arxiv.org/abs/math/9906212).
 6. [Three-layer linear networks](../linear-networks-three-layers/README.md), 27 Dec 2026.
 7. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).
+8. L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361. https://github.com/frostlinex/deep-linear-global-convergence

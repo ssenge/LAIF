@@ -4,12 +4,12 @@ Written 27 Dec 2026.
 
 A linear network with three layers, W₃W₂W₁, is trained on data X, Y with the squared loss by gradient flow. For every data set and all layer widths, the set of starting weights from which the flow does not converge to a global minimizer has measure zero. This proves the three-layer case of two conjectures, stated in [1] and [2].
 
-| Squared loss, gradient flow, almost every start | Previous best result | Here |
+| Squared loss, gradient flow, almost every start | Previous best or concurrent result | Here |
 |---|---|---|
 | Two layers | Convergence to a global minimizer [1, 2]; exponential rate from a large set of starts [3] | not treated |
 | Three layers | Convergence to a minimizer among the matrices of some rank k, where k is not identified [1]; global minimizer conjectured [1, 2] | Convergence to a global minimizer, for all data X, Y and all widths |
 | Three layers, one layer of width one, balanced starts (a null set) | Limit identified for distinct singular values [4] | contained in the null set that the theorem leaves open |
-| Rate, three layers, X Xᵀ = I | none known to us | Exponential in the cases of Theorem 2 |
+| Rate, three layers, X Xᵀ = I | Independent concurrent work [7, Section 10]: exponential for every solution converging to a global minimizer if ρ = rank(Y Xᵀ) is at least the smallest of the widths d₀, h₁, h₂, d, hence from almost every start | Exponential in the cases of Theorem 2; its cases (c) and (d) include smaller ρ |
 
 ## Setting
 
@@ -50,6 +50,8 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 Critical points without a negative Hessian eigenvalue are also studied in [6], for general functions and by a blow-up of the loss at the point, with linear networks as one motivation. It is shown there that the starts converging to saddles of finite order form a null set under two conditions. On the unit sphere all critical points of the leading homogeneous term of the loss difference must be isolated. At each such point with non-negative value, the Hessian on the sphere must have a negative direction.
 
+Independent concurrent work [7] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, with the non-oscillation theorem for gradient flows of arXiv:2612.33902. The proof here does not use that theorem.
+
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use the classical theorems listed in Section 2 of PROOF.md, among them the theorem of [5] on limit directions and on the remaining length.
@@ -70,3 +72,4 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 4. K. Chen, D. Lin, Z. Zhang. On non-local convergence analysis of deep linear networks. ICML 2022, PMLR 162.
 5. K. Kurdyka, T. Mostowski, A. Parusiński. Proof of the gradient conjecture of R. Thom. Annals of Mathematics 152 (2000). [arXiv:math/9906212](https://arxiv.org/abs/math/9906212).
 6. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).
+7. L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361. https://github.com/frostlinex/deep-linear-global-convergence

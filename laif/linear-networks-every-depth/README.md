@@ -6,10 +6,10 @@ Status: Proof.paper; assuming [6, Theorem 1.1] for Corollary 2.
 
 A linear network with N layers of size n × n is trained by gradient flow to reproduce an invertible matrix M in the squared loss. For every width n and every depth N ≥ 3, the flow converges to a global minimizer from almost every start. Theorem 1 shows that among starts for which membership in each of a fixed family of sets eventually stabilizes, only a null set can have a bad limit. By [6], membership stabilizes for every solution.
 
-| Square layers, squared loss and invertible target | Earlier results in [1, 2] | Here |
+| Square layers, squared loss and invertible target | Earlier and concurrent results | Here |
 |---|---|---|
 | Any n ≥ 1 and N ≥ 3, almost every start | The limiting product minimizes the loss among matrices of its own rank [1]. Global convergence was conjectured in [1] and under extra assumptions in [2]. | Convergence to a global minimizer using [6, Theorem 1.1] |
-| Every solution converging to a bad point q with positive semidefinite Hessian | These powers are not stated in [1, 2]. | Excess over L(q) is O(t^(−N/(N−2))). Distance to q is O(t^(−1/(N−2))). |
+| Every solution converging to a bad point q with positive semidefinite Hessian | These powers are not stated in [1, 2]. They follow by integration from the gradient inequality of independent concurrent work [10, Proposition 10.1]. | Excess over L(q) is O(t^(−N/(N−2))). Distance to q is O(t^(−1/(N−2))). If only k < N layers of q are singular, the faster powers of Theorem 2 hold. |
 
 ## Setting
 
@@ -49,7 +49,7 @@ The complete proofs are in [PROOF.md](PROOF.md).
 
 ## Scope
 
-- Independent concurrent work [10] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, also using the non-oscillation theorem of [6]. It bounds the Hausdorff dimension of the starts with a bad limit by n − 1 in the n-dimensional weight space, which implies measure zero, and verifies its main theorem and the two conjectures it implies in Lean, the record listing the parts not formalized.
+- Independent concurrent work [10] proves convergence to a global minimizer from almost every start for every depth N ≥ 2, all widths and all data, also using the non-oscillation theorem of [6]. It shows that the starts with a bad limit have packing dimension at most D − 1, with D the dimension of the weight space, which implies measure zero, and that this bound is attained for suitable data. Its main theorem and the two conjectures it implies are verified in Lean, together with the Lean proof of the non-oscillation theorem by the authors of [6]. It also gives a gradient inequality with an explicit exponent near every critical point [10, Proposition 10.1]. The powers in the table, which are the case k = N of Theorem 2, follow from it by integration.
 - Corollary 2 uses [6, Theorem 1.1]. The authors of [6] provide a Lean formalization of that theorem. Theorems 1 and 2 are written proofs, without a Lean formalization. They use classical theorems and results proved in [3], [4] and [5].
 - All layers are square and M is invertible. The theorem is about gradient flow (continuous time). Gradient descent with a finite step size is not treated here; for three layers with steps under a small-step condition see [linear-networks-gradient-descent](../linear-networks-gradient-descent/README.md). No rate of convergence to the global minimizers is stated here. An exponential rate from almost every start is shown in [linear-networks-exponential-rate](../linear-networks-exponential-rate/README.md), assuming the non-oscillation theorem cited there for three or more layers.
 - `sim/check_every_depth.py` tests the gradient formula, the cyclic trace inequality and the sharpness example. On three small networks it tests non-negativity of the trace, prints tr H / |H|² and tests the decrease of |g| / |H|. It estimates both decay rates on one balanced solution with n = 1 and N = 3.
@@ -78,4 +78,4 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 
 [9] E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. *Avoidance of non-strict saddle points by blow-up.* arXiv:2511.23268, 2025.
 
-[10] L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361.
+[10] L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361. https://github.com/frostlinex/deep-linear-global-convergence

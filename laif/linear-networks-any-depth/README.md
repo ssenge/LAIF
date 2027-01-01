@@ -52,6 +52,8 @@ Theorem 1 concerns the squared loss itself and starting weights of any size.
 
 Critical points without a negative Hessian eigenvalue are also studied in [7], for general functions and by a blow-up of the loss at the point, with linear networks as one motivation. It is shown there that the starts converging to saddles of finite order form a null set under two conditions. On the unit sphere all critical points of the leading homogeneous term of the loss difference must be isolated. At each such point with non-negative value, the Hessian on the sphere must have a negative direction.
 
+Independent concurrent work [8] proves convergence to a global minimizer from almost every start for arbitrary data, depth and widths, with the non-oscillation theorem for gradient flows of arXiv:2612.33902. The proof here does not use that theorem.
+
 ## Scope
 
 - The proofs are written proofs, without a Lean formalization. They use classical theorems on analytic gradient flows and two results proved in [3] and [4].
@@ -72,3 +74,4 @@ The proofs and the script were developed with the help of Claude (Anthropic).
 5. Y. Shmalo. Avoiding degenerate saddles of the homogeneous cost of deep linear networks (2026). [doi:10.5281/zenodo.24272919](https://doi.org/10.5281/zenodo.24272919).
 6. S. Agrawal. Saddle-to-saddle training of deep linear networks can stop twice at the same rank (2026). [doi:10.5281/zenodo.25602336](https://doi.org/10.5281/zenodo.25602336).
 7. E. M. Achour, U. L. Hryniewicz, M. Westdickenberg. Avoidance of non-strict saddle points by blow-up (2025). [arXiv:2511.23268](https://arxiv.org/abs/2511.23268).
+8. L. Osman. *Almost-everywhere global convergence of deep linear gradient flow with arbitrary data.* Zenodo, 2026. doi:10.5281/zenodo.25726361. https://github.com/frostlinex/deep-linear-global-convergence
