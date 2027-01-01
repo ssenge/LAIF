@@ -38,6 +38,7 @@ So for the class of all graphs of bounded degree the critical exponent is 2.
 - The conjecture is from [1], which shows convergence in L² for initial opinions with two moments. Convergence in L^p and almost sure convergence for p > 4 are from [2].
 - On Z^d the distribution of the weights is studied in [3], with a central limit theorem in probability.
 - Consensus times on finite graphs for opinions with p moments are studied in [4].
+- Almost sure convergence on Z^d for bounded stationary ergodic initial opinions, which need not be independent, is the subject of [5].
 
 ## Scope
 
@@ -63,3 +64,4 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 2. D. Elboim, Y. Peres, R. Peretz. The edge-averaging process on graphs with random initial opinions. Proceedings of the National Academy of Sciences, 2025. arXiv:2504.19942
 3. A. Eide. Concentration and central limit theorem for the averaging process on Z^d. 2024. arXiv:2404.02351
 4. J. Zuo. Edge-averaging dynamics on finite graphs: moment dependence. 2026. arXiv:2605.08783
+5. Almost sure consensus for bounded stationary ergodic lattice opinions. 2026. Zenodo record 24804961, https://zenodo.org/records/24804961
