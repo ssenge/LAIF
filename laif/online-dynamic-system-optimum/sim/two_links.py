@@ -1,5 +1,5 @@
 """Two parallel links (link 1: capacity nu, point queue; link 2: delta more free-flow time, ample capacity),
-units delta = 1. Checks of Theorem 2 and Lemma 3:
+units delta = 1. Checks of Lemma 3 and of a discrete ledger version of ski rental:
   * the clairvoyant optimum (LP) of the pool relaxation equals the capped LIFO value int e min(L0, 1);
   * the LIFO ski-rental rule with clocks never moves more than the inflow, and its cost is at most e/(e-1)
     times the LP optimum (bursts, phases at capacity, three-phase and random inflows that stop).
@@ -49,7 +49,7 @@ def lifo_capped(e, s, dt):
 S = lambda x: max((math.e - math.exp(min(x, 1.0))) / (math.e - 1), 0.0)
 
 def lifo_ski(u, dt, nu):
-    """Online rule of Theorem 2; returns its cost. Asserts that every move is feasible (<= inflow)."""
+    """Ledger version of the ski-rental rule (the rule of Theorem 2 is in clock_rule.py); returns its cost. Asserts that every move is feasible (<= inflow)."""
     coh = []                                         # [initial mass, mass, clock, age]
     q = 0.0; cost = 0.0
     for ut in u:

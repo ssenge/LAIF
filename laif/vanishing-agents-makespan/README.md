@@ -28,8 +28,9 @@ over all schedules. Different agents may have the same start or target; Remark 1
 **Theorem 2.** *Let the agents have shortest paths that split into c classes such that any two paths of a class visit all their common vertices in the same order.
 Then λ ≤ c · max_i dist(s_i, t_i) + k − 1. If G is a path, λ ≤ 2 max_i dist(s_i, t_i) + k − 1, and this is tight for all k ≥ 2 and all values of the largest distance.*
 
-**Proposition 3.** *If branching vertices and terminals can hold any number of agents, λ ≤ 3 max_i dist(s_i, t_i) + 2km, where m is the largest number of edges on one path after
-all vertices of degree 2 that are not terminals are smoothed out.* So in this relaxed model the constant 3 is exact, up to terms that do not depend on the lengths of the roads.
+**Proposition 3.** *Suppose that terminals and vertices of degree at least 3 can hold any number of agents. Choose one shortest path per agent, and let m be the largest
+number of segments into which the terminals and branching vertices of the union of these paths divide one of them. Then λ ≤ 3 max_i dist(s_i, t_i) + 2km. The paths can be
+chosen with m ≤ 2k − 1, so λ ≤ 3 max_i dist(s_i, t_i) + 2k(2k − 1).* So in this relaxed model the constant 3 is exact, up to terms that depend on k only.
 
 **Idea of Theorem 1.** Take a graph without short cycles in which every large set of vertices contains an edge of each class, and give the classes different lengths. Detours are then too long to help.
 On a road of length h, agents in opposite directions exclude each other. If agents can be made late by any chosen x between 0 and h at both ends of a road, some of them just miss their slot
@@ -102,12 +103,17 @@ Tightness: a path of length D, r ≥ 1 agents from left to right and l ≥ 1 fro
 ## Proof of Proposition 3
 Fix one shortest path per agent, and let the skeleton vertices be the terminals and the branching vertices of the union, each able to hold any number of agents. Give each skeleton edge uv of length l the period 2(l+k): agent j (0 ≤ j < k) may leave u at times congruent to j and v at times congruent to l+k+j, and crosses without waiting. Agents going the same way keep different offsets. Agents from u are inside during [0, l+k-1] of the period, those from v during [l+k, 2l+2k-1], so there is no conflict. An agent waits less than 2(l+k) and then needs l, so at most 3l + 2k per edge; summing gives 3|P| + 2km. ∎
 
+Choice of the paths: give edge number j the weight 1 + 2^(−j−1). Paths of least weight are shortest paths, they are unique, and so are their subpaths, so two chosen paths meet
+in one common subpath or not at all. A branching vertex or terminal inside a path P is an end of the common part of P with another chosen path. Each of the other k − 1 paths
+gives at most two such ends, so P has at most 2k branching vertices and terminals, its own ends included, and m ≤ 2k − 1. ∎
+
 Theorem 1 holds in this relaxed model as well. There an agent may reach v in the step in which an opposite agent leaves v, so opposite crossings can share one time point but no more. Their lengths are at least h > 0, so the earliest starts in A and B still differ, and the inequalities s\_B ≥ s + h and "start ≥ s\_B + h" in the proof of Lemma B stay true. (V) and the rest do not use conflicts.
 
 ## Numerical checks
 
 `sim/check.py` (exact integers) tests Lemma B on all schedules of four small discrete cases with one agent per set. It also computes optimal makespans by breadth-first search in the model above
-for all 855 sets of agents on small path graphs (up to 5 vertices with 2 agents, 4 with 3 and 3 with 4). All are within Theorem 2, and four cases attain it.
+for all 855 sets of agents on small path graphs (up to 5 vertices with 2 agents, 4 with 3 and 3 with 4). All are within Theorem 2. Four further end-to-end instances
+attain the bound.
 
 ## Scope and limits
 

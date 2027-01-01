@@ -12,9 +12,10 @@ Posted 2026-12-13.
 In words: a burst of demand above the capacity of the fast link can wait in its queue or take the slow link at once.
 Waiting pays off if the burst ends soon, since the queue then drains for free; the router does not know when it ends.
 This is a rent-or-buy problem with a queue, and the answer is the constant of fractional ski rental. The rule that
-attains it keeps a ledger of the queue in which free capacity serves the most recent arrivals first. Each entry runs a
-clock, its age plus the time the younger entries need to drain, and moves to the slow link at the ski-rental rate of
-that clock. Reading the clock ahead in this way keeps the moves within the inflow, even when the inflow stops.
+attains it gives each unit of excess a clock that advances with the cumulative inflow since its arrival, and sends
+traffic to the slow link at the ski-rental rate of these clocks. Reading the time in this way keeps the detours within
+the inflow, even when the inflow stops. The optimum has a closed form, the largest backlog built up within the last δ
+time units, integrated over time.
 
 ## Model
 
@@ -30,6 +31,9 @@ random bits. Its competitive ratio is the supremum over inflows of its (expected
 
 **Notation.** e(t) = (u(t) − ν)⁺ is the excess and s(t) = (ν − u(t))⁺ the spare capacity. Time is measured in
 units of δ where convenient; C = e/(e − 1).
+
+The cost leaves out the free-flow part τ ∫u, which is the same for every routing. For τ = 0 it is the total travel time.
+For τ > 0 the upper bound also holds for the total travel time; the lower bound concerns the cost without this part.
 
 **Related work.** Online routing on capacity-constrained parallel networks has been studied in a static model,
 with worst-case limits of deterministic rules, in [2]; flow time with rejection penalties on a single machine, with
@@ -55,76 +59,83 @@ the same inequalities and the same argument applies. ∎
 
 ## Theorem 2 (upper bound)
 
-The rule LIFO-ski below is online and costs at most e/(e − 1) · OPT(u) on every inflow u. With Theorem 1, the
+The rule below is online and costs at most e/(e − 1) · OPT(u) on every locally integrable inflow u. With Theorem 1, the
 competitive ratio on two links is exactly e/(e − 1).
 
-**The rule.** Take δ = 1. The rule keeps a ledger that splits the queue into cohorts by arrival time: at time t the
-excess e(t) dt forms a new cohort, and the spare capacity s(t) dt is booked against the youngest cohorts first. For a
-cohort c let a_c(t) be its age and Y_c(t) the ledger mass of the cohorts younger than c, and let its clock be
-κ_c(t) = max over t' ≤ t of a_c(t') + Y_c(t')/ν. A fraction S(κ_c) of the initial mass of c stays in the ledger,
-with S(x) = (e − e^x)/(e − 1), and the rest is moved to link 2; at clock 1 nothing is left. A move at time t is
-carried out by sending the same amount of the arrivals at t to link 2 in place of the queued particles; the queue
-and the cost depend only on the amounts, not on which particles move.
+**Alive excess.** Take δ = 1. Let U(t) = ∫_0^t u and N(t) = U(t) − νt. The excess that arrives at time θ is alive at
+t ≥ θ if N ≥ N(θ) on [θ, t]; write θ ∈ A_t, and let L(θ) be the time for which it stays alive. This is the waiting
+time of that excess if nothing is sent to link 2 and spare capacity serves the most recent excess first.
 
-*Proof.* Pool view: the queue has Q' = e − s − r, where r ≥ 0 is the rate of particles moved out of the ledger.
+**The rule.** The clock of the excess θ is κ_θ(t) = (U(t) − U(θ))/ν. With g(x) = e^x/(e − 1) on [0, 1) and g = 0 on
+[1, ∞), send to link 2 at time t the rate
 
-Cost per cohort. The clock is nondecreasing and at least the age. Let t* be the age at which cohort c leaves the
-ledger, by service or because its clock reaches 1, and κ* its clock then; t* ≤ min(κ*, 1). Per unit of initial
-mass the cohort pays ∫_0^{t*} S(κ_c) ≤ ∫_0^{t*} S(a) da ≤ ∫_0^{min(κ*,1)} S for waiting and 1 − S(min(κ*, 1)) for
-moving, in total at most C min(κ*, 1), since ∫_0^x S = (ex − e^x + 1)/(e − 1) and 1 − S(x) = (e^x − 1)/(e − 1).
+r(t) = (u(t)/ν) ∫_0^t e(θ) 1[θ ∈ A_t] g(κ_θ(t)) dθ.
 
-Clock against the optimum. Let L⁰_c be the age at which cohort c is served in the ledger without any moves. The mass
-above c, Y_c, is the reflected solution of Y' = e − m − s, with m ≥ 0 the moves of younger cohorts; reflection is
-monotone in the input, so Y_c(t) ≤ Y⁰_c(t), its value without moves. Without moves, the mass Y⁰_c(t) above c must be
-served before c, at rate at most ν, so L⁰_c ≥ a_c(t) + Y⁰_c(t)/ν ≥ a_c(t) + Y_c(t)/ν for every t, and κ* ≤ L⁰_c.
+It depends on u on [0, t] only. Put G(x) = ∫_0^x g = min((e^x − 1)/(e − 1), 1) and S = 1 − G.
 
-Hence the rule costs at most C ∫ e(t) min(L⁰_t, 1) dt, which is C · OPT(u) by Lemma 3.
+*Feasible: 0 ≤ r ≤ u.* As e ≤ u and d/dθ of ν G(κ_θ(t)) is −u(θ) g(κ_θ(t)), the integral is at most
+∫_0^t u(θ) g(κ_θ(t)) dθ = ν G(κ_0(t)) ≤ ν.
 
-Moves are feasible. Fix t and order the cohorts in the ledger from the youngest. For a cohort at position z let W(z)
-be the sum of m⁰ e^{κ}/(e − 1) over the cohorts up to z (m⁰ the initial mass) and D(z) their move rate. While the
-clock of a cohort runs, its rate is 1 + Y'/ν with Y' = e − D (if u ≥ ν) or Y' = −s − D (if u < ν, cohorts below the
-top), that is (u − D)/ν in both cases; a stopped clock moves nothing. So dD/dW ≤ (u − D)/ν, and D ≤ u(1 − e^{−W/ν})
-< u at every position. The total move rate is below the inflow u(t) for every inflow. ∎
+*Clock and age.* κ_θ(t) = t − θ + (N(t) − N(θ))/ν. So the clock is at least the age while θ is alive, and it equals
+L(θ) at the end, where N(θ + L(θ)) = N(θ).
+
+*A count of alive excess.* For s ≤ t, ∫_s^t e(θ) 1[θ ∈ A_t] dθ = N(t) − min over [s, t] of N. (1)
+Indeed M(θ) = min of N over [θ, t] is nondecreasing and absolutely continuous in θ, constant near every θ that is not
+alive at t, and M' = N' = u − ν = e at almost every θ that is alive.
+
+*Queue.* If θ is alive at t, it is alive at all times in [θ, t]. So for s ≤ t,
+∫_s^t r ≥ ∫_s^t e(θ) 1[θ ∈ A_t] ∫_θ^t (u(x)/ν) g(κ_θ(x)) dx dθ = ∫_s^t e(θ) 1[θ ∈ A_t] G(κ_θ(t)) dθ.
+The queue is Q(t) = max over s ≤ t of N(t) − N(s) − ∫_s^t r, hence by (1)
+Q(t) ≤ ∫_0^t e(θ) 1[θ ∈ A_t] S(κ_θ(t)) dθ.
+
+*Cost.* Integrate this bound and r over t and change the order of integration. Per unit of excess θ, with
+ℓ = min(L(θ), 1), waiting costs at most ∫_0^ℓ S(a) da, since the clock is at least the age, S is nonincreasing and
+S = 0 on [1, ∞). The detour costs G(κ) at the end of life, which is G(ℓ). Since
+∫_0^ℓ S + G(ℓ) = (e/(e − 1)) ℓ, the cost is at most (e/(e − 1)) ∫ e(θ) min(L(θ), 1) dθ, which is
+(e/(e − 1)) OPT(u) by Lemma 3. ∎
 
 ## Corollary 4 (fluid scheduling with rejection)
 
-In the fluid version of single-machine scheduling with rejection (second row), the rule LIFO-ski costs at most
-e/(e − 1) times the optimum on every input, and for every ε > 0 some input forces every online rule above
+In the fluid version of single-machine scheduling with rejection (second row), the rule of Theorem 2, read as a rejection
+rate, costs at most e/(e − 1) times the optimum on every input, and for every ε > 0 some input forces every online rule above
 e/(e − 1) − ε. For unit jobs a lower bound of the same value and an upper bound of 2 are known [1].
 
-*Proof.* This model is the pool relaxation, in which work may also leave at any time; the proof of Theorem 2
-applies verbatim. The bursts of Theorem 1 give the lower bound, since the
-relaxation has the same optimum on them and the same bound ALG(T) ≥ G(T) + T − V(T). ∎
+*Proof.* This model is the relaxation of Lemma 3, which has the same optimum, and the rule is a schedule of this model with
+the same cost. For the lower bound, let Z(t) be the amount rejected up to time t on the burst that never ends. In the
+units of Theorem 1 the work that waits is at least t − Z(t), so the cost on a burst of length T is at least
+∫_0^T (t − Z) dt + Z(T) for all T at which Z is continuous, which is the inequality used there for almost every T. ∎
 
 ## Lemma 3 (the clairvoyant optimum)
 
-OPT(u) = ∫ e(t) min(L⁰_t, 1) dt, and this is also the optimum of the pool relaxation, in which particles may leave
-the queue for link 2 at any time and any rate: serve the most recent excess first, send excess to link 2 at arrival
-if it would wait more than δ, and never move queued particles.
+With δ = 1, for every locally integrable inflow, infinite values included,
 
-*Proof.* A routing of the pool relaxation is a fractional matching of excess at time t to spare capacity at times
-σ ≥ t at cost σ − t, or to link 2 at cost 1. An optimal routing never matches at distance more than 1, so its cost is
-the cost of the matching under min(σ − t, 1), with unmatched excess at cost 1. Three exchanges do not increase the
-cost: spare capacity unused while earlier excess is unmatched gets matched; spare at σ matched to t₁ while excess at
-t₂ ∈ (t₁, σ] is unmatched is matched to t₂ instead; crossing pairs t₁ < t₂ ≤ σ₁ < σ₂ with t₁ → σ₁ and t₂ → σ₂ become
-t₁ → σ₂ and t₂ → σ₁, which keeps the sum of the distances and spreads them, and min(·, 1) is concave. The only
-matching left is the one that serves the most recent excess first. It never moves queued particles, and its queue
-falls at the rate of the spare capacity, at most ν, so it is a routing of the two links. ∎
+OPT(u) = ∫_0^∞ D(t) dt = ∫_0^∞ e(θ) min(L(θ), 1) dθ, where D(t) = max of N(t) − N(s) over max(t − 1, 0) ≤ s ≤ t.
 
-## Remark: exact ratio on bursts
+The optimum sends excess to link 2 on arrival exactly if L(θ) > 1. It is also the optimum of the relaxation in which
+particles may leave the queue for link 2 at any time and in any amount.
 
-For the bursts u = ν + ρν on [0, T) and u = 0 afterwards, the best online ratio c(ρ) is attained by the queue path
-on which the cost is exactly c times the optimum for every T; it solves V'(1 − ρV) = V + 1 − c(1 + ρ)T on
-[0, 1/(1 + ρ)] with V = c − 1 afterwards. Numerically c(ρ) = 1.577, 1.481, 1.322, 1.145, 1.009 for
-ρ = 0.01, 0.25, 1, 4, 100, and c(ρ) → e/(e − 1) as ρ → 0 (status: numerical).
+*Proof.* By (1), D(t) is the excess of the last time unit that is alive at t; integrating over t gives the second form.
+Lower bound: let Z(t) be the amount sent to link 2 up to time t in the relaxation and Q the amount that waits. Link 1
+serves at most ν(t − s) in [s, t], so N(t) − N(s) ≤ Q(t) + Z(t) − Z(s), and D(t) ≤ Q(t) + Z(t) − Z(max(t − 1, 0)).
+Integrate over [0, T]: the terms in Z give ∫_{T−1}^T Z ≤ Z(T), so ∫_0^T D ≤ ∫_0^T Q + Z(T). Let T → ∞.
+Upper bound: let y = e 1[L > 1]. Then ∫_s^t y ≥ ∫_s^t e(θ) 1[θ ∈ A_t, L(θ) > 1] dθ, and as in Theorem 2
+Q(t) ≤ ∫_0^t e(θ) 1[θ ∈ A_t, L(θ) ≤ 1] dθ. The cost is at most ∫ e 1[L ≤ 1] L + ∫ e 1[L > 1]. ∎
+
+## Remark: ratio on bursts of fixed intensity
+
+For the bursts u = ν + ρν on [0, T) and u = 0 afterwards, consider the queue path on which the cost is exactly c times
+the optimum for every T; it solves V'(1 − ρV) = V + 1 − c(1 + ρ)T on [0, 1/(1 + ρ)] with V = c − 1 afterwards, where
+c = c(ρ) makes V continuous. Numerically c(ρ) = 1.577, 1.481, 1.322, 1.145, 1.009 for ρ = 0.01, 0.25, 1, 4, 100, and
+c(ρ) → e/(e − 1) as ρ → 0 (status: numerical). So smaller ratios are possible on bursts of a fixed intensity.
 
 ## Checks
 
-- `sim/two_links.py`: on 15 random pool instances the LP optimum of the pool relaxation equals the value of
-  Lemma 3 to 10⁻⁶. On bursts, bursts followed by a phase at capacity, three-phase inflows and random inflows that
-  drop to zero (ν = 1, time step 0.01), the rule never moves more than the inflow, and its ratio to the LP optimum
-  stays below e/(e − 1) up to the discretization error: the worst instance (a short burst, then a phase at
-  capacity) gives 1.5831, 1.5805 and 1.5792 at time steps 0.01, 0.005 and 0.0025.
+- `sim/clock_rule.py`: the rule of Theorem 2 on 67 piecewise constant inflows with ν = 1 (bursts, bursts followed by a
+  phase at capacity, three-phase inflows, random inflows that drop to zero). At time steps 0.02 and 0.01 it never sends
+  more than the inflow to link 2, and its largest ratio to the optimum is 1.575. The formula of Lemma 3 agrees with a
+  linear program for the discretized problem to a relative difference of 10⁻¹².
+- `sim/two_links.py`: on 15 random instances the optimum of the linear program of the relaxation equals the value of
+  Lemma 3 to 10⁻⁶. It also holds the inflows and the linear program used by `sim/clock_rule.py`.
 - `sim/bursts.py`: c(ρ) of the remark by shooting, with c(10⁻⁹) = e/(e − 1) to 10⁻⁶ and the bound of Theorem 1.
 
 ## Lean
@@ -154,8 +165,7 @@ equation of the model. The optimum is the infimum of the cost over all feasible 
   `S_one`, `S_nonneg` and `move_weights` (the ski-rental weights e^a/(e − 1) integrate to one on [0, 1]); the
   comparison steps `head_bound`, `tail_growth`, `tail_forces` and `ratio_ge` used by Theorem 1; `nonvacuous_ski`.
 
-Not formalized: the ledger, the clock and the coupling of Theorem 2, the exchange argument of Lemma 3, and
-Corollary 4.
+Not formalized: the rule of Theorem 2 and its proof apart from the cost per unit of excess, Lemma 3, and Corollary 4.
 
 ## References
 
