@@ -65,7 +65,8 @@ by one link. With φ_l(x) = g_l (1 − e^{−v_l x}) and s_l(x) = w_l (x̄_l −
 
 The demand is strictly feasible, and there is a compact set of states that no trajectory leaves, on which one of
 the two entries always holds more than 1 vehicle, at distance at least 3.69 from x^e in the maximum norm. So x^e
-does not attract every trajectory, although it is locally stable and the network is acyclic.
+does not attract every trajectory, although it is locally stable and the network is acyclic. (Local stability, with an
+estimate of the basin of attraction, is shown in [5] for a class of models that includes FIFO rules.)
 
 Numerically, the trajectory from x^e with a full first entry settles on a periodic orbit of period 141.66, on
 which 1.718 vehicles per unit time leave the network against a demand of 2: 14% of the demand is turned away for
@@ -171,6 +172,7 @@ the traffic away from free flow for ever.
 3. W.-L. Jin. Stability and bifurcation in network traffic flow: a Poincaré map approach. arXiv:1307.7671, 2013.
 4. S. Coogan. Synthesis and verification of networked systems with applications to transportation networks. PhD thesis,
    University of California, Berkeley, Technical Report UCB/EECS-2015-175, 2015.
+5. D. Sipione, G. Como. On the stability of dynamical multi-commodity flow networks. arXiv:2508.17804, 2025.
 
 ## Use of AI
 
