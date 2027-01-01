@@ -5,26 +5,26 @@ Written 28 Dec 2026.
 LeJEPA [1] trains an encoder with two terms: views of one input should have nearby embeddings, and the embeddings should look like a standard normal sample (SIGReg). For one-dimensional data, [2] shows that, in the limit of small augmentation noise, a smooth stationary encoder cannot be steep where data are dense: its slope is at most 4/(ηp(x)), where p is the density of the data and η the strength of invariance relative to SIGReg. This is used in [2] to explain why the log-volume of the Jacobian, a popular density score, can rank inputs backwards. [2] leaves bounds in higher dimension and rates for finitely many views open. This page gives answers to parts of both questions.
 
 - **In input dimension 2 or more the density at an input does not bound the slope or the volume there as in dimension 1.** The slope of best encoders can stay the same while the density at the input tends to infinity (Theorem 1). The volume of stationary encoders can tend to infinity while the density at the input stays between two positive constants (Theorem 2). We do not know whether the volume can be large where the density is very high.
-- **Averages are bounded, whatever the density of the data** (small augmentation noise, stationary encoders). The mean squared slope at a given value of an embedding coordinate can be computed from the embeddings and η alone (Theorem 3). In dimension one this lowers the constant 4 to 0.761. The mean log-volume is at most (d/2) log(1.85/η), also for real networks with a linear last layer (Theorem 4).
-- **With finitely many views, the distance of an embedding from the mean of its other views is given by an explicit formula** and has the order of the SIGReg weight (Theorem 5). If views of different inputs never coincide and the weight is small enough, *every* stationary encoder gives all views of an input the same embedding (Theorem 6). In the code of [1], which multiplies the test by the batch size, these weights are far below those in use.
+- **Averages over the data are bounded, whatever its density** (small augmentation noise, stationary encoders). The mean squared slope at a given value of an embedding coordinate can be computed from the embeddings and η alone (Theorem 3). In dimension one this lowers the constant 4 to 0.761. The mean log-volume is at most (d/2) log(1.85/η), also for networks with a linear last layer (Theorem 4).
+- **With finitely many views, the distance of an embedding from the mean of its other views is given by an explicit formula** and is at most of the order of the SIGReg weight (Theorem 5). If views of different inputs never coincide and the weight is small enough, *every* stationary encoder gives all views of an input the same embedding (Theorem 6). In the code of [1], which multiplies the test by the batch size, these weights are far below those in use.
 
 **A test for training runs.** Multiply the embeddings of a frozen encoder by a number s and differentiate the training loss at s = 1:
 
     s = torch.ones((), requires_grad=True); torch.autograd.grad(loss(s * z), s)
 
-If the last layer is linear, the average over batches is 0 at every stationary point of the loss. A value clearly different from 0 shows that training has not converged. Compare it with 2(1 − λ) times the invariance term, where λ is the SIGReg weight: this is the part that has to cancel. The test works for any number of views and also if all views enter one normality test. Use the same batch size, views and loss as in training. The test is not valid if the output is normalized after the last layer, or if the last layer is frozen, normalized or shared with another loss. With a penalty (β/2)|A|² on the last layer A (including its bias, if that is decayed), as weight decay in SGD, the value is −β|A|² instead of 0. For AdamW with decay β it is −β Σ_i A_i²(√v_i + ε) instead, with v the running mean of the squared gradients (bias-corrected) and ε the small constant in the denominator of AdamW. This is small when the gradients are small, but it is not 0. A value of 0 proves nothing. In a small network (8 inputs, 16 hidden units, 4 outputs, 2500 steps, weight 0.02):
+If the last layer is linear, the average over batches is 0 at every stationary point of the loss. Compare it with 2(1 − λ) times the invariance term, where λ is the SIGReg weight: this is the part that has to cancel. A value that is not small against this number shows that training has not converged. The test works for any number of views and also if all views enter one normality test. Use the same batch size, views and loss as in training. The test is not valid if the output is normalized after the last layer, or if the last layer is frozen, normalized or shared with another loss. With a penalty (β/2)|A|² on the last layer A (including its bias, if that is decayed), as weight decay in SGD, the value is −β|A|² instead of 0. For AdamW with decay β it is −β Σ_i A_i²(√v_i + ε) instead, with v the running mean of the squared gradients (bias-corrected) and ε the small constant in the denominator of AdamW, if the running means are at their stationary values. This is small when the gradients are small, but it is not 0. A value of 0 proves nothing. In a small network (8 inputs, 16 hidden units, 4 outputs, 2500 steps, weight 0.02):
 
-| training | derivative (standard error) | expected |
-|---|---|---|
-| SGD, one test per view | −0.0022 (0.0007) | 0 |
-| SGD, one test on all views | 0.0009 (0.0015) | 0 |
-| SGD, weight decay 0.02 | −0.0498 (0.0007) | −0.0486 |
-| SGD, constant step 0.3 | −0.0077 (0.0007) | 0 |
-| AdamW, no weight decay | 0.0015 (0.0007) | 0 |
-| AdamW, weight decay 0.05 | −0.0022 (0.0007) | −0.0011 |
-| SGD, output normalized over the batch | 0.179 (0.001) | test not valid |
+| training | derivative (standard error) | expected | 2(1 − λ) × invariance term |
+|---|---|---|---|
+| SGD, one test per view | −0.0022 (0.0007) | 0 | 0.089 |
+| SGD, one test on all views | 0.0009 (0.0015) | 0 | 0.107 |
+| SGD, weight decay 0.02 | −0.0498 (0.0007) | −0.0486 | 0.065 |
+| SGD, constant step 0.3 | −0.0077 (0.0007) | fluctuates | 0.087 |
+| AdamW, no weight decay | 0.0015 (0.0007) | 0 | 0.089 |
+| AdamW, weight decay 0.05 | −0.0022 (0.0007) | −0.0011 | 0.087 |
+| SGD, output normalized over the batch | 0.179 (0.001) | test not valid | 0.143 |
 
-The steps decrease to 0 except in the row with constant step. Small nonzero values are normal, since steps are noisy and training stops early: they should be small against 2(1 − λ) times the invariance term. With a constant step a single frozen encoder keeps fluctuating around stationarity.
+The steps decrease to 0 except in the row with constant step. Small nonzero values are normal, since steps are noisy and training stops early: they should be small against 2(1 − λ) times the invariance term. With a constant step a single frozen encoder keeps fluctuating around stationarity: the mean over the training time is (γ/2)E|g|² for the step γ and the batch gradient g of the last layer, about 0.001 here.
 
 ## Setting
 
@@ -62,7 +62,7 @@ For the 17 nodes of the codes, on [−5, 5] or on [0, 3], K* changes by at most 
 
 (b) Let p₁ be standard normal, η < 4(κC − C′), and q the normal density with mean 0 and covariance ε²I. Then F is not constant, and as ε → 0 the density p(a, 0) tends to infinity, while η and the slope |∇f(a, 0)| = |F′(a)| do not change.
 
-So there is no bound of the form η|∇f(x)|² ≤ Φ₀(ηp(x)^{2/D}) with Φ₀(s) → 0 as s → ∞. This is the general form that does not depend on the units of x, and for D = 1 it holds with Φ₀(s) = 16/s by [2]. The encoder ignores y, so a density that is high because of y does not matter to it.
+So there is no bound of the form η|∇f(x)|² ≤ Φ₀(ηp(x)^{2/D}) with Φ₀(s) → 0 as s → ∞. This is the general form that does not depend on the units of x, and for D = d = 1 it holds with Φ₀(s) = 16/s by [2]. For D = 1 and every d, integrating the equation for stationary f from ±∞ gives ηp|f′| ≤ d(2κ + 1)K*, so it holds with the square of this constant divided by s. The encoder ignores y, so a density that is high because of y does not matter to it.
 
 In this example the Jacobian has rank at most 1 everywhere, for every d. If d = D ≥ 2 the volume |det Df| is 0 at dense and at rare inputs alike.
 
@@ -110,7 +110,7 @@ The invariance term inv (without 1 − λ) satisfies
 
 and this second statement also holds at every stationary point of a network with a linear last layer without weight decay.
 
-The order ϱ is the right one: for V views and three possible views a, b, c, where b is shared by two inputs, one can choose for every small ϱ the probability of b so that a stationary encoder has a displacement of order ϱ. Two independent standard normal embeddings are about (2d)^{1/2} apart. For large d the bound on the displacement is below this only for ϱ below about (V − 1)/V. In the code with B = 256 this means λ < 0.002 for V = 2 and λ < 0.0035 for V = 8. For λ = 0.05 it is empty. The equations hold for every weight.
+The order ϱ cannot be improved in general: for V views and three possible views a, b, c, where b is shared by two inputs, one can choose for every small ϱ the probability of b so that a stationary encoder has a displacement of order ϱ. Two independent standard normal embeddings are about (2d)^{1/2} apart. For large d the bound on the displacement is below this only for ϱ below about (V − 1)/V. In the code with B = 256 this means λ < 0.0019 for V = 2 and λ < 0.0033 for V = 8. For λ = 0.05 it is empty. The equations hold for every weight.
 
 **Theorem 6 (small weights).** Let every view show which input it comes from. If
 

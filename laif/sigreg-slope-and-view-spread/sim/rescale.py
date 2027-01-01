@@ -13,13 +13,13 @@ def run(name,opt,lr,wd=0,pool=False,bn=False,decay=False,lam=.02,B=32,n=2500):
     f=lambda x:(b(net(x.reshape(-1,8))) if bn else net(x.reshape(-1,8))).reshape(2,-1,4)
     o=opt(net.parameters(),lr=lr,weight_decay=wd); sc=torch.optim.lr_scheduler.LambdaLR(o,(lambda i:max(1-i/n,1e-3)) if decay else (lambda i:1.))
     for i in range(n): o.zero_grad(); loss(f(views(B)),lam,pool).backward(); o.step(); sc.step()
-    v=[]
+    v=[]; iv=[]
     for i in range(1500):
         with torch.no_grad(): z=f(views(B))
-        s=torch.ones((),requires_grad=True); v.append(torch.autograd.grad(loss(s*z,lam,pool),s)[0])
+        iv.append(2*(1-lam)*(z-z.mean(0)).square().mean()); s=torch.ones((),requires_grad=True); v.append(torch.autograd.grad(loss(s*z,lam,pool),s)[0])
     v=torch.stack(v); L=net[2]
     if opt is torch.optim.AdamW: print('  AdamW, expected value %.4f'%-sum((wd*P.detach()**2*((o.state[P]['exp_avg_sq']/(1-.999**n)).sqrt()+1e-8)).sum() for P in (L.weight,L.bias)))
-    print('%-46s mean %+.4f  s.e. %.4f   2*(wd/2)*|A,b|^2 = %.4f'%(name,v.mean(),v.std()/1500**.5,wd*(L.weight.square().sum()+L.bias.square().sum())),'%.0fs'%(time.time()-t0),flush=True)
+    print('%-46s mean %+.4f  s.e. %.4f   2*(wd/2)*|A,b|^2 = %.4f'%(name,v.mean(),v.std()/1500**.5,wd*(L.weight.square().sum()+L.bias.square().sum())),'2(1-lam)inv %.3f'%torch.stack(iv).mean(),'%.0fs'%(time.time()-t0),flush=True)
 S,A=torch.optim.SGD,torch.optim.AdamW
 run('SGD lr .1 decayed',S,.1,decay=True)
 run('SGD lr .1 decayed, all views in one test',S,.1,decay=True,pool=True)
