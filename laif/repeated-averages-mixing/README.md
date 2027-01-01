@@ -38,7 +38,7 @@ For every fixed ε < 2:
 ## Scope
 
 - The statements are about orders of magnitude; the constants in the proofs are explicit but not optimal.
-- The graphs in result 3 have very unequal degrees. Whether max{T, n·log n} is the right order on regular graphs is open, and so is a formula for all graphs.
+- The graphs in result 3 have very unequal degrees. On graphs of bounded degree and on many regular graphs max{T, n·log n} is the right order, see [repeated-averages-walk-comparison](../repeated-averages-walk-comparison/). A formula for all graphs in terms of T and n alone is open.
 - The checks are for finite sizes. In result 3 the slow growth of the factor log n is not visible clearly at these sizes, and the statement rests on the proof. Nothing on this page is formalized in Lean.
 
 To our knowledge results 1 to 3 are new.
