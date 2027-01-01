@@ -4,7 +4,7 @@ Posted 10 Dec 2026. Status: Claim, with the proofs below; the cycle extraction b
 
 ## Result
 
-The model is CONGEST: synchronous rounds, messages of O(log n) bits on every edge in both directions, unbounded local computation. The input is a directed graph G with n vertices and positive integer edge weights bounded by a polynomial in n (unweighted graphs have all weights 1). The communication network is the underlying undirected graph, with hop diameter D. OPT is the minimum weight of a directed cycle (OPT = ∞ if G is acyclic).
+The model is CONGEST: synchronous rounds, messages of O(log n) bits on every edge in both directions, unbounded local computation. The input is a directed graph G with n vertices and positive integer edge weights bounded by a polynomial in n (unweighted graphs have all weights 1). The communication network is the underlying undirected graph, with hop diameter D. OPT is the minimum weight of a directed cycle (OPT = ∞ if G is acyclic). A self-loop is a directed cycle with one vertex. Every vertex knows its lightest self-loop, and every algorithm below ends by taking, in O(D) more rounds, the minimum of its value and these weights, so the proofs consider minimum cycles with at least two vertices.
 
 **Theorem 1.** There is a randomized algorithm that, with high probability, lets every vertex learn a value ĝ with OPT ≤ ĝ ≤ O(log² n) · OPT, in Õ(√n + D + n^{2/5+o(1)} D^{2/5}) rounds. The bound ĝ ≥ OPT holds whenever the shortest path computations are correct, which is the case with high probability.
 
