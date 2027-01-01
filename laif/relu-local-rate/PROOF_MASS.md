@@ -42,7 +42,7 @@ $$
  \phi(x)=\left(|x|,\ \frac{xx^T}{\sqrt2|x|},\ F_H(x)\right),\qquad
  H(q)=J(q)-q^2/2,
 $$
-where $F_H$ has kernel $|x||y|H(q)$. Take the direct sum of $|x|\widehat x^{\otimes j}$ weighted by the square roots of the coefficients for $j\ge4$. Equality of Gram matrices gives an isometry on the closed feature span, hence also for derivatives. Centering (denoted by a bar) removes the first component. In particular with $C_z=\sum_i r_i u_iu_i^T$, $\Pi_T=\sum_a e_ae_a^T$ and $E=C_z-\Pi_T$,
+where $F_H$ has kernel $|x||y|H(q)$. Take the direct sum of $|x|\widehat x^{\otimes j}$ weighted by the square roots of the coefficients for $j\ge4$. Equality of Gram matrices gives an isometry on the closed feature span, hence also for derivatives. Centring (denoted by a bar) removes the first component. In particular with $C_z=\sum_i r_i u_iu_i^T$, $\Pi_T=\sum_a e_ae_a^T$ and $E=C_z-\Pi_T$,
 $$
  |S-k|+\|E\|_F+
  \left\|\sum_i r_i u_i^{\otimes4}-\sum_a e_a^{\otimes4}\right\|_F\le CD.       \tag{1}
@@ -54,7 +54,7 @@ For unit $u$ put $h(u)=\langle g,\phi(u)\rangle=S-k+\sum_i r_iJ(u\cdot u_i)-\sum
 $$
  \sigma^2=\sum_i r_i(4h_i^2+|\nabla_s h_i|^2),\qquad h_i=h(u_i),
 $$
-where $\nabla_s$ is spherical. In particular $h_i\ge S-k-b_J$. If $S>2k$ this implies $\sigma\ge(1-b_J)S^{3/2}$, incompatible with the ReLU comparison for sufficiently small $c_1$. Under (A) we therefore have $S\le2k$ and $\sigma\le Cc_1/\sqrt k$.
+where $\nabla_s$ is spherical. In particular $h_i\ge S-k-b_J$. If $S>2k$ this implies $\sigma\ge(1-b_J)S^{3/2}$, incompatible with the comparison $\sigma\le C(1+\sqrt S)\|\nabla\mathcal L\|$ for sufficiently small $c_1$. Under (A) we therefore have $S\le2k$ and $\sigma\le Cc_1/\sqrt k$.
 
 For now assume only the mass hypothesis and $\sigma\le\eta$, with $\eta$ sufficiently small. Call the indicated caps inner caps. They are disjoint, so $S\ge(1-\eta)k$ and $S-k\le b_J+C\eta$. We establish
 $$
@@ -63,23 +63,66 @@ $$
  +\sum_{i\notin\text{inner }a}r_i u_{ia}^2\le C\eta,\qquad u_{ia}=u_i\cdot e_a. \tag{2}
 $$
 
-Take a unit top eigenvector $n$, $t_i=u_i\cdot n$, $q_{ij}=u_i\cdot u_j$. Pair the gradient of $x\mapsto\langle g,\phi(x)\rangle$ at each $u_i$ with $r_i t_i n$ and sum. Its absolute value is at most $\sigma\sqrt\Lambda$ by homogeneity. The gradient equals
+Take a unit top eigenvector $n$, $t_i=u_i\cdot n$, $q_{ij}=u_i\cdot u_j$. Pair the gradient of $x\mapsto\langle g,\phi(x)\rangle$ at each $u_i$ with $r_i t_i n$ and sum. Its absolute value is at most $\sigma\sqrt\Lambda$ by Cauchy-Schwarz, since the gradient at $u_i$ is $h_iu_i+\nabla_sh_i$. The gradient equals
 $$
  (S-k)u_i+\sum_j r_j[(\sqrt{1-q_{ij}^2}-1)u_i+\arcsin(q_{ij})u_j]
  -\sum_a[(\sqrt{1-u_{ia}^2}-1)u_i+\arcsin(u_{ia})e_a].
 $$
-The student arcsine sum contributes at least $|\sum r_i t_i u_i|^2=\Lambda^2$, since each higher power is a tensor Gram matrix with positive coefficient. The student square root costs at most $2(k-S+b_J)\Lambda+\sigma\sqrt\Lambda$ by $\sum_jr_j q_{ij}^2\le2(h_i+k-S+b_J)$ and $\sum r_i t_i^4\le\Lambda$. The teacher square root helps. The teacher linear term costs at most $\Lambda$ and its arcsine remainder at most $C\Lambda$, since $|\arcsin y-y|\le C|y|^3$ and
+The student arcsine sum contributes at least $|\sum r_i t_i u_i|^2=\Lambda^2$, since each higher power is a tensor Gram matrix with positive coefficient. The term $(S-k)u_i$ gives $(S-k)\Lambda\ge-(k-S)_+\Lambda$. The student square root costs at most $2(k-S+b_J)\Lambda+\sigma\sqrt\Lambda$ by $\sum_jr_j q_{ij}^2\le2(h_i+k-S+b_J)$ and $\sum r_i t_i^4\le\Lambda$. The teacher square root helps. The teacher linear term costs at most $\Lambda$ and its arcsine remainder at most $C\Lambda$, since $|\arcsin y-y|\le C|y|^3$ and
 $$
  \sum_i r_i(\sum_a |n\cdot e_a|\,|u_{ia}|^3)^2
  \le\sum_a(n\cdot e_a)^2\sum_i r_i u_{ia}^2\le\Lambda .
 $$
 Thus $\Lambda\le C(1+(k-S)_+)$ by division when $\Lambda\ge1$.
 
-Each inner cap contains a row with $|h_i|\le C\eta$. The spherical gradient is bounded by $C(1+\Lambda)$ by $|\arcsin y|\le C|y|$ and Cauchy-Schwarz in the covariance forms. Evenness gives $|h(e_a)|\le C\eta(1+\Lambda)$. Averaging over $a$ and using $J(y)\le b_J y^2$ yields
+Let $C_0\ge1$ be the absolute constant in $\Lambda\le C_0(1+(k-S)_+)$ from the preceding paragraph, and assume
 $$
- -C\eta(1+\Lambda)\le (S-k)(1+b_J/k).
+ \eta\le\eta_0:=\min\Big\{\tfrac12,\ \frac1{6(1+C_0)}\Big\}.
 $$
-Absorb to get $(k-S)_+\le C\eta$ and $\Lambda\le C$. At its own axis each inner cap contributes at least $(1-\eta)(b_J-C\eta^2)$ by Lipschitz continuity. The field bound now gives the upper bound on $S-k$, the upper cap mass and the outside estimate using $J(y)\ge y^2/2$. This proves (2).
+Put $x_0=(k-S)_+$. The constants below are chosen in this order: $C_0$, then $\eta_0$, then $C_1,C_2$; none of them depends on $k$, $d$ or the number of rows. Every later smallness requirement on $\eta$ only decreases $\eta$, so it is compatible with what follows.
+
+*A row with small residual in each inner cap.* Fix $a$ and let $\varrho_a$ be the sum of $r_i$ over inner cap $a$, so $\varrho_a\ge1-\eta\ge\frac12$. Since $\sum_i r_ih_i^2\le\sigma^2/4\le\eta^2/4$, the inner cap $a$ contains a row $i_a$ with $h_{i_a}^2\le\eta^2/(4\varrho_a)\le\eta^2/2$. Otherwise every row of the cap would have $h_i^2>\eta^2/(4\varrho_a)$ and the sum of $r_ih_i^2$ over the cap would exceed $\eta^2/4$.
+
+*The spherical gradient of $h$.* Since $J'=\arcsin$, for unit $u$
+$$
+ \nabla_s h(u)=(I-uu^T)\Big[\sum_i r_i\arcsin(u\cdot u_i)\,u_i-\sum_a\arcsin(u\cdot e_a)\,e_a\Big].
+$$
+For a unit vector $n$, the Cauchy-Schwarz inequality and $|\arcsin y|\le\frac\pi2|y|$ give
+$$
+ \Big|n\cdot\sum_i r_i\arcsin(u\cdot u_i)u_i\Big|
+ \le\frac\pi2\Big(\sum_ir_i(u\cdot u_i)^2\Big)^{1/2}\Big(\sum_ir_i(n\cdot u_i)^2\Big)^{1/2}\le\frac\pi2\Lambda,
+$$
+and the teacher part has norm at most $\frac\pi2(\sum_a(u\cdot e_a)^2)^{1/2}\le\frac\pi2$. Hence $|\nabla_sh|\le\frac\pi2(1+\Lambda)$ on the whole sphere. The function $h$ is even, and of class $C^1$ on the sphere because $J\in C^1[-1,1]$. The row $i_a$ lies in the inner cap, so its geodesic distance to the nearer of $\pm e_a$ is at most $\arctan\eta\le\eta$. Therefore
+$$
+ |h(e_a)|\le|h_{i_a}|+\tfrac\pi2(1+\Lambda)\eta\le3\eta(1+\Lambda)\qquad(\text{all }a).
+$$
+
+*Averaging over the axes.* For orthonormal $e_a$ and unit $u_i$ we have $\sum_bJ(e_a\cdot e_b)=b_J$ and $\sum_aJ(u_{ia})\le b_J\sum_au_{ia}^2\le b_J$. Hence
+$$
+ \sum_a h(e_a)=k(S-k)+\sum_ir_i\sum_aJ(u_{ia})-kb_J\le(S-k)(k+b_J).
+$$
+Dividing by $k$ and using the bound on $|h(e_a)|$,
+$$
+ -3\eta(1+\Lambda)\le(S-k)(1+b_J/k).
+$$
+If $S\ge k$ then $x_0=0$. If $S<k$ the inequality gives $x_0\le x_0(1+b_J/k)\le3\eta(1+\Lambda)\le3\eta(1+C_0+C_0x_0)$. Since $3C_0\eta\le\frac12$ we can absorb the term with $x_0$ on the right:
+$$
+ x_0\le C_2\eta,\quad C_2:=6(1+C_0),\qquad \Lambda\le C_0(1+x_0)\le2C_0,
+$$
+where $x_0\le C_2\eta\le1$ by the choice of $\eta_0$. Consequently $|h(e_a)|\le C_1\eta$ with $C_1:=3(1+2C_0)$.
+
+*The field at the axes.* By the definition of $h$ and $J(e_a\cdot e_b)$,
+$$
+ \sum_ir_iJ(u_{ia})=b_J-(S-k)+h(e_a).\qquad(\ast)
+$$
+For rows of the inner cap $a$ we have $|u_{ia}|\ge(1+\eta^2)^{-1/2}$. The function $J$ is even and increasing on $[0,1]$ with $J'\le\pi/2$, and $1-(1+\eta^2)^{-1/2}\le\eta^2/2$, so $J(u_{ia})\ge b_J-\pi\eta^2/4=:b_J-\beta$, and $b_J-\beta>0.37$ because $\eta\le\frac12$. All other rows contribute non-negatively to $(\ast)$. With $\varrho_a\ge1-\eta$ the left side of $(\ast)$ is at least $(1-\eta)(b_J-\beta)$ from the inner cap alone, and the right side is at most $b_J+(C_1+C_2)\eta$. This gives the four bounds of (2):
+
+* $S-k=b_J+h(e_a)-\sum_ir_iJ(u_{ia})\le b_J+C_1\eta-(1-\eta)(b_J-\beta)\le(C_1+2)\eta$. Together with $k-S\le x_0\le C_2\eta$ this gives $|S-k|\le(C_1+C_2+2)\eta$.
+* $\varrho_a(b_J-\beta)\le b_J+(C_1+C_2)\eta$, hence $\varrho_a-1\le(C_1+C_2+1)\eta/0.37\le3(C_1+C_2+1)\eta$. With $\varrho_a\ge1-\eta$ this bounds $|\varrho_a-1|$.
+* $\sum_{i\notin\text{inner }a}r_iJ(u_{ia})\le b_J+(C_1+C_2)\eta-(1-\eta)(b_J-\beta)\le(C_1+C_2+2)\eta$, and $J(y)\ge y^2/2$ gives $\sum_{i\notin\text{inner }a}r_iu_{ia}^2\le2(C_1+C_2+2)\eta$.
+* $\Lambda\le2C_0$.
+
+This proves (2), with an absolute constant $C$ that depends only on $C_0$.
 
 ## Moments and a common scale
 
@@ -148,7 +191,7 @@ $$
 $$
 For the derivative use the sign change interval and $\mathbb E[l(y^TY)^2]\le Cs|y|^2$. The pairings use $\mathbb E[l^2|y^TY|]\le Cs^2|y|$ and the same bound after rescaling.
 
-Here are the cross estimates needed to recover $U^2=\sum_a\|Q_a\|^2$ from $D$. Pair either centered test at $v=sn$, $|n|=1$, with $\phi(y)$, obtaining $f_i(y)$ for test index $i$. This applies one of the functionals
+Here are the cross estimates needed to recover $U^2=\sum_a\|Q_a\|^2$ from $D$. Pair either centred test at $v=sn$, $|n|=1$, with $\phi(y)$, obtaining $f_i(y)$ for test index $i$. This applies one of the functionals
 $$
  f(s)-f(0)-sf'(0)-(s/h)^2[f(h)-f(0)-hf'(0)],\qquad
  f(s)-f(0)-s(f'(s)+f'(0))/2
@@ -263,13 +306,38 @@ Under (A) choose $c_1$ last, small enough that $\sigma\le Cc_1/\sqrt k\le\eta$. 
 
 ## Convergence on an absolute sublevel
 
-For completeness the same construction gives the local gradient bound. For sufficiently small $D$, (1),(3) imply (2) even without a gradient hypothesis. Indeed fixed-cap mass differs from one by $O(D)$ and slopes above $\eta$ within it have mass $O(D/\eta^2)$. The contribution from outside the fixed cap to the corresponding quadratic diagonal is $O(D)$ by the proof of (3). Take $D$ small with $\eta$ fixed. The proof from (3) through (12) used only (2) and the kernel estimates.
+For completeness the same construction gives the local gradient bound. Here neither the mass hypothesis nor a gradient hypothesis is made. The first step is that (1) alone gives (2) when $D$ is small.
+
+*(2) from (1).* Let $K_1:=1+\sqrt2+\sqrt{24}<8$; by the isometric representation, the three terms on the left of (1) are at most $D$, $\sqrt2\,D$ and $\sqrt{24}\,D$, so (1) holds with constant $K_1$. Write $T_4=\sum_ir_iu_i^{\otimes4}-\sum_ae_a^{\otimes4}$, fix $\eta\le h_0=1/16$ and assume
+$$
+ D\le D_0:=\eta^3/K_1 .
+$$
+Then $|S-k|\le K_1D\le\eta^3$ and $\Lambda\le\|\Pi_T\|_{\rm op}+\|E\|_F\le1+K_1D\le2$. For the rest put $d_a=\sum_ir_iu_{ia}^2(1-u_{ia}^2)=E_{aa}-(T_4)_{aaaa}$, where $E_{aa}=e_a^TEe_a=\sum_ir_iu_{ia}^2-1$. Then $|d_a|\le\|E\|_F+\|T_4\|_F\le K_1D$. Let $I_a$ be the fixed cap of slope at most $h_0$ and $\delta_a:=\sum_{i\notin I_a}r_iu_{ia}^2+\sum_{i\in I_a}r_is_i^2$. Outside $I_a$ we have $1-u_{ia}^2\ge1/257$, and inside $u_{ia}^2(1-u_{ia}^2)=s_i^2/(1+s_i^2)^2\ge0.99\,s_i^2$, so
+$$
+ \delta_a\le257\,d_a\le257K_1D .
+$$
+Since $u_{ia}^2=1/(1+s_i^2)$ on $I_a$, we have $0\le\sum_{I_a}r_i-\sum_{I_a}r_iu_{ia}^2=\sum_{I_a}r_is_i^2/(1+s_i^2)\le\delta_a$, and $\sum_{I_a}r_iu_{ia}^2=1+E_{aa}-\sum_{i\notin I_a}r_iu_{ia}^2$. Hence
+$$
+ \Big|\sum_{I_a}r_i-1\Big|\le K_1D+2\delta_a\le515K_1D .
+$$
+The inner cap of slope $\eta$ is contained in $I_a$, and the rows of $I_a$ outside it have $s_i>\eta$, so their total $r_i$ is at most $\eta^{-2}\sum_{I_a}r_is_i^2\le\eta^{-2}\delta_a$. Therefore, using $D\le\eta^3/K_1$ and $\eta\le1/16$,
+$$
+ \Big|\sum_{\text{inner }a}r_i-1\Big|\le515K_1D+257K_1\eta^{-2}D\le260\eta,\qquad
+ \sum_{i\notin\text{inner }a}r_iu_{ia}^2\le\delta_a+\eta^{-2}\delta_a\le259\eta .
+$$
+With $|S-k|\le\eta$ and $\Lambda\le2$ this is (2), with $C=520$. Only (1) was used, and the constants do not depend on $k$.
+
+*The rest.* The gradient hypothesis and the mass hypothesis enter the proof only through (2), in the section Preliminary bounds. From (3) to (12) the proof uses (2) (in (6), in the three bullets after (10), in the bound for the derivative difference sums, in the bound for the last sum of (11), and through $S\le k+C\eta$ in the bound for $D^{\rm par}$) and the kernel estimates. The constants are fixed in this order: $\epsilon$ with $C\epsilon\le0.014$ (the $C$ of the last estimate before (12), which uses the $C$ of (2)), then the finite list of scales in (5) and its last member $h_{\min}$, then $\eta\le\min\{\eta_0,h_0,h_{\min}^2\}$ so small that (6) holds and $C\sqrt\eta\le0.014$, and only then the smallness $D\le D_0=\eta^3/K_1$. The constant $C$ of (2) is the larger of the two constants obtained in the section Preliminary bounds and in the present one. All of these are absolute numbers. Since $\mathcal L\ge\mu^2D^2/8$, we have $D^2\le4\pi\mathcal L$, and $D\le D_0$ holds whenever
+$$
+ \mathcal L\le c_{\rm sub}:=\min\Big\{\frac12,\ \frac{\eta^6}{256\pi}\Big\}.
+$$
+The constant $c$ of the theorem is taken at most $c_{\rm sub}$ (and at most the threshold of Theorem 5 of the README), and $c_1$ is chosen afterwards so that $Cc_1+c_1^2/2\le c$ and $Cc_1/\sqrt k\le\eta$. On $\{\mathcal L\le c_{\rm sub}\}$ we also have $S\le k+K_1D\le2k$ and $|\zeta|^2\le2\mathcal L\le1$, as used below.
 
 Now constants may depend on the fixed scales. By (3),(5), $\|R-\mathbf1\|_2+\|M\|_2+\|\gamma\|_2\le CD$. On near rows subtraction gives
 $$
  |D_i^{\rm par}|^2\le Cr_i[(R_a-1)^2+\gamma_a^2+s_i^2+|M_a|^2].
 $$
-Their sum is at most $C(D^2+\sum_a A_a)\le C\sqrt k D$. Elsewhere the squared length is $r_i/4$ and the remaining mass is bounded by $S-\sum_a R_a\le C\sqrt k D$. Thus (12) gives $\sigma\ge c' k^{-1/4}D^{3/2}$. For $\mathcal L\le c$ sufficiently small, $S\le2k$, $|\zeta|\le1$ and the ReLU comparison yields
+Their sum is at most $C(D^2+\sum_a A_a)\le C\sqrt k D$. Elsewhere the squared length is $r_i/4$ and the remaining mass is bounded by $S-\sum_a R_a\le C\sqrt k D$. Thus (12) gives $\sigma\ge c' k^{-1/4}D^{3/2}$. For $\mathcal L\le c$ sufficiently small, $S\le2k$, $|\zeta|\le1$ and the comparison $\sigma\le C(1+\sqrt S)\|\nabla\mathcal L\|$ yields
 $$
  \|\nabla\mathcal L\|\ge c'' k^{-3/4}\mathcal L^{3/4}.
 $$
