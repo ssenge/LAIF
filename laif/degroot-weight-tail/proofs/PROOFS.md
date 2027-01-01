@@ -25,7 +25,7 @@ So for no c > 0 the bound P(A_t) < e^(-ct) holds for all large t, even if c may 
     P(A_t) <= eps^(-1) [ (3t+1)( 2 exp(-eps^2 t/(300 D Gbar(t))) + e^(-t/3) ) + e^(-1.29 t) ].
 
 Under Assumption 1, Gbar(t) <= (1 + 2.13 C0) sqrt(t), so P(A_t) <= exp(-c eps^2 sqrt(t)) for t >= t_0(C0,D,eps) with c = c(C0,D) > 0.
-If Gbar(t) stays bounded, by G, then P(A_t) <= exp(-c eps^2 t/(D G)) for t >= t_0 with an absolute c > 0. This covers Z^d for d >= 3.
+If Gbar(t) stays bounded, by G, then P(A_t) <= exp(-c eps^2 t/(D G)) for t >= t_0(D,G,eps) with an absolute c > 0. This covers Z^d for d >= 3.
 
 **Theorem C.** Let the chain be reversible with ratio D, with Assumption 1 and
 
@@ -38,7 +38,7 @@ Then for every eps in (0,1] there are c > 0 and t_0 with P(A_t) <= e^(-ct) for a
 ## Proof of Theorem A
 *Graph.* Half-line 0,1,2,...; at position x_k (k >= 1, x_1 = 1) attach a perfect binary tree T_k of depth d_k with root r_k = x_k,
 n_k = |T_k| = 2^(d_k+1)-1 vertices. x_{k+1} = x_k + n_k. A_k = subgraph left of r_k (r_k included, T_k not),
-S_k = number of its edges. Choose d_k with n_k >= k S_k. Degrees <= 4, deg r_k = 4.
+S_k = number of its edges. Choose d_k >= 1 with n_k >= k S_k. Degrees <= 4, deg r_k = 4.
 Fix o, eps; put a = 1-eps, kap = (a/40)^2, take k large with o in A_k, and write n, r, T, S. tau = kap n^2.
 
 1. *Tree hits root fast.* The mean time from the root of a subtree with m vertices to its parent is 2m-1. So from any vertex of T
@@ -76,7 +76,7 @@ Write |l|^2 = sum_{V'} pi l^2; Cauchy-Schwarz: E^2 <= N |l|^2.
 |x| <= 7aD <= 1, so e^x-1 <= x+x^2, sum x <= -2aE + (a-2a)|l|^2, sum x^2 <= 2D(9a^2+16a^2)|l|^2 = a|l|^2. As E >= 0,
 W is a supermartingale, W_0 <= e^(3aD) < 2. QED
 
-**Lemma 3.** P(N <= K on [0,t], E_t >= 4K/t) <= e^(-t/3). Proof. F = exp(-K/E) <= 1. A ring multiplies F by at most
+**Lemma 3.** P(N <= K on [0,t], E_t >= 4K/t) <= e^(-t/3). Proof. F = exp(-K/E) <= 1 (F = 0 if E = 0). A ring multiplies F by at most
 exp(-z), z = K pi l^2/E^2, since 1/E' - 1/E >= (E-E')/E^2. While N <= K, sum z >= K/N >= 1, so the drift is
 -F sum(1-e^(-z)) <= -(1-1/e) F. So E[F_t; N <= K on [0,t]] <= e^(-0.63t), and F_t >= e^(-t/4) on the event. QED
 
