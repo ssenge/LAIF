@@ -41,7 +41,7 @@ Let m = ⌈log₂K⌉.
 - R₀ can be infinite if the level set of the start is unbounded. The proof of result 1 uses only the largest distance of the iterates from one minimizer.
 - Steps of length 1/L_i with the Lipschitz constants of the single blocks are covered by the version for other step sizes, with a factor that contains L²/min L_i. If only the constants L_i are known, see [cyclic-kaczmarz-forgetting](../cyclic-kaczmarz-forgetting) for quadratic functions.
 - The lower bound for general convex functions in result 3 is for r → ∞ with K fixed. Whether the rate 1/r holds there for fixed K is open.
-- The script checks the lemma behind result 1 on random functions that are not quadratic, result 2 for K up to 600, and single steps of the proofs of result 3. A second script runs both methods of result 4 for K up to 100. Result 4 builds on the proofs in [3, 4], and whether the factor log K is needed there is open. The parameter ⌈log₂(K+1)⌉ is smaller than √K for K = 26 to 31 and for all K ≥ 37. Nothing on this page is formalized in Lean.
+- The script checks the lemma behind result 1 on random functions that are not quadratic, result 2 for K up to 600, and single steps of the proofs of result 3. A second script runs both methods of result 4 for K up to 100. Result 4 builds on the proofs in [3, 4], and whether the factor log K is needed there is treated on the page [cyclic-extrapolation-log-factor](../cyclic-extrapolation-log-factor): for monotone operators it is needed. The parameter ⌈log₂(K+1)⌉ is smaller than √K for K = 26 to 31 and for all K ≥ 37. Nothing on this page is formalized in Lean.
 
 To our knowledge results 1 to 4 are new.
 
