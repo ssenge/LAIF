@@ -13,7 +13,7 @@
 
 <!-- stats:start -->
 
-**559 results** · **average score 2.55 / 10** · median 2.5 · highest 4.5 · [what the score means](#score)
+**560 results** · **average score 2.55 / 10** · median 2.5 · highest 4.5 · [what the score means](#score)
 
 <!-- stats:end -->
 
