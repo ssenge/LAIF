@@ -126,13 +126,13 @@ For a maximum of N such variables with V <= V₀, E max <= (log N)/λ + λV₀, 
 *Proof.* Theorem 5 with y = 0, D = 0, σ = M/n. For D_A(G), σR_max <= 1.5n and σr* <= Δ/2 by Lemma 4; 6√1.5 < 8. ∎
 
 **Theorem 7 (attached arrivals).** Limsup over t, C universal:
- * (V), every graph: E Gap <= 1.23n/β + C β^{-1/2}[√(Δn log n) + (√(Δn) + Δ²) log n]. For bounded degree the worst case is therefore Θ(n) (fixed β).
+ * (V), every graph: E Gap <= 1.23n/β + C β^{-1/2}[√(Δn log n) + (√(Δn) + Δ²) log n]. Over graphs of maximum degree at most a constant Δ >= 4 the worst case is therefore Θ(n) (fixed β).
  * (V), trees: E Gap <= gap(y) + C_Δ√n/√β.
- * (E), every graph: E Gap <= gap(y) + Cβ^{-1/2}[√(ΔR^G_max log n) + (Δ + D) log n], R^G the unit-resistance metric, D <= 2m. Worst cases for fixed β: Θ(n²) for bounded degree, Θ(nm) over graphs as in Theorem 3(b), Θ(n³) over all graphs.
+ * (E), every graph: E Gap <= gap(y) + Cβ^{-1/2}[√(ΔR^G_max log n) + (Δ + D) log n], R^G the unit-resistance metric, D <= 2m. Worst cases for fixed β: Θ(n²) over graphs of maximum degree at most a constant Δ >= 3, Θ(nm) over graphs as in Theorem 3(b), Θ(n³) over all graphs.
  * Any p with Σ_{e∋v}p_e = 2/n for all v: y = 0, σ = 1/n, and the bounds of Theorem 6 with M = 1 hold, in terms of R_max and r*, or of p_min. So **equal vertex activity**, not regularity, is the sufficient condition for attached arrivals.
 *Proof.* Theorem 5 with Lemma 4; in (E), σR = (Δ/2m)·mR^G = ΔR^G/2 and r_e^G <= 1. For trees in (V), D < 1 and F' applies. In (E), D <= 2m by (F2) with r_e <= m, and the fluctuation is O(nm) since log n <= n and Δ, R^G_max <= n. ∎
 
-**Which assumption decides.** For bounded degree, fixed β and c/n <= p_e <= C/n for all edges, rule A satisfies the regular-graph bound O(√n polylog n) if and only if gap(y) = O(√n polylog n). "If": here σ = π_max <= ΔC/(2n) and r* <= n/c, so σr* and σR_max/n are bounded by constants depending on c, C and Δ, and D <= gap(y¹); use Theorem 5. (For (E) and (V) the condition on p_e holds on graphs of bounded degree.) "Only if": Corollary 2. A bound on p_min alone is not enough (Theorem 2). Arrivals that are uniform and independent of the edge always suffice.
+**Which assumption decides.** For bounded degree, fixed β and c/n <= p_e <= C/n for all edges, rule A satisfies the regular-graph bound O(√n polylog n) if and only if gap(y) = O(√n polylog n). "If": here σ = π_max <= ΔC/(2n) and r* <= n/c, so σr* and σR_max/n are bounded by constants depending on c, C and Δ, and D <= gap(y¹); use Theorem 5. (For (E) and (V) the condition on p_e holds on graphs of bounded degree.) "Only if": Corollary 2. A bound on p_min alone is not enough (Theorem 2). With a bounded number of tokens at uniform vertices, independent of the edge, one edge per step and p_min >= c/n, the bound always holds (Theorem 6).
 
 **Proposition 8 (SBal with random matchings, second moment).** Let each step use a random matching 𝓜, i.i.d. over steps, independent of the M uniform arrivals, with A = I - (β/2)Σ_{e∈𝓜}b_eb_e^T, p_e = P(e∈𝓜), L = Σp_eb_eb_e^T connected, rounding independent over edges, and Σ_f |Cov(1_e,1_f)| <= κp_e for every e. Then E X_t = 0 and
  Var(X_t(u)-X_t(v)) <= (1/β)[(M/n)(R(u,v) + 1 + κr*) + 1] for all t.
@@ -151,20 +151,20 @@ Rule B: the noise is at least (M/n)E‖A_eθ‖² = (M/n)(‖θ‖² - β(1-β/2
 
 **Theorem 10.** Rule A, β = 1, q = π_min/π_max. There are universal c, C > 0 with
  c·max(gap(y), q^{3/2}√(π_max R_max)) - C(1+π_max r*) <= liminf_t E Gap(X_t) <= limsup_t E Gap(X_t) <= gap(y) + 6√(π_max R_max log n) + 40(1+π_max r*+gap(y)) log n.
- For divisible load also liminf_t (E Gap(X_t) + E Gap(X_{t+1})) >= ½.
- So in model (E), and in model (V), with divisible load and maximum degree Δ, the long-time average of E Gap is, up to constants depending on Δ and one factor log n,
+ Also liminf_t (E Gap(X_t) + E Gap(X_{t+1})) >= ½, for divisible load and for integer tokens.
+ So in model (E), and in model (V), with maximum degree Δ, the long-time average of E Gap is, up to constants depending on Δ and one factor log n,
  **max(1, gap(y), √R^G_max)**, where R^G_max is the largest effective resistance of G with unit resistances.
 
 *Proof.* Upper: Theorem 5 and D <= gap(y).
 Lower: E Gap >= gap(y) >= D in the limit. Let u,v attain R_max, and Z = W_t(u)-W_t(v). If π_minR_max <= 8Λ², then q^{3/2}√(π_maxR_max) <= √(π_minR_max) <= 3Λ. Otherwise Theorem 9 gives, for large t, E Z² >= ¼π_minR_max (as ½+D² <= Λ²). Lemma 5 and z⁴ <= 24λ^{-4}e^{λ|z|} with λ = min(V^{-1/2}, 1/(16Λ)) give E Z⁴ <= C max(V², Λ⁴) <= C(π_maxR_max)², since here Λ² <= π_maxR_max/8. By Hölder E|Z| >= (E Z²)^{3/2}(E Z⁴)^{-1/2} >= c q^{3/2}√(π_maxR_max). For mean-zero Z, E|a+Z| >= ½E|Z|, because |a| <= E|a+Z|. So in both cases c q^{3/2}√(π_maxR_max) <= E Gap + CΛ + o(1), and Λ <= 1 + π_maxr* + E Gap + o(1).
-For the ½: after a step on {u,v}, both loads are at least min + ½, where min is the old minimum, and a third vertex has load at most the old maximum. So Gap(X_{t+1}) >= ½ - Gap(X_t). 
+For the ½: after a step on {u,v}, both loads are at least min + ½, where min is the old minimum, and a third vertex has load at most the old maximum. So Gap(X_{t+1}) >= ½ - Gap(X_t) for divisible load. With integer tokens, one of two consecutive totals is not divisible by n, and then the gap is at least 1. 
 In (E), q >= 1/Δ, π_maxR = (Δ/2m)mR^G, π_maxr* <= Δ/2. In (V), q >= 1/(1+Δ), π_maxr* <= Δ²/2, and R/n is within a factor Δ of R^G, so π_maxR_max is within a factor depending on Δ of R^G_max. The additive constants are absorbed by the ½. ∎
 
 ## 6. Limits
 
-* The upper bound in Theorem 10 has a factor log n that the lower bound lacks. Whether it is needed is open. It multiplies D, the largest drop of the profile over one edge, and not the whole gap(y).
+* The upper bound in Theorem 10 has a factor log n that the lower bound lacks. Whether it is needed is open. In the upper bound log n multiplies 1 + σr* + D, where D is the largest drop of the profile over one edge, and the resistance term has a factor √log n.
 * The constants depend on Δ through q and σr*. For unbounded degree, lower and upper bound need not match, and in (V) the term Δ² log n is useful only for Δ up to about √(n/log n).
-* Theorem 10 is for β = 1. The lower bounds on expectations (Corollary 2) and variances (Theorem 9) hold for all β in (0,1]. The ½ is for divisible load.
+* Theorem 10 is for β = 1. The lower bounds on expectations (Corollary 2) and variances (Theorem 9) hold for all β in (0,1].
 * For random matchings (Proposition 8) only the flat mean and a pairwise second moment are shown, not a bound on the expected gap.
 * The bounds are in expectation. Pairwise tails are in Theorem 5(i).
 * Constants 1/27, 1/630, 1.23 are not optimized.
