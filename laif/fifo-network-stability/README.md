@@ -10,7 +10,7 @@ Posted 2026-11-30.
 
 ## Model
 
-The link model of [2], a cell transmission model with one cell per link. A finite directed acyclic graph has
+The link model of [1], a cell transmission model with one cell per link. A finite directed acyclic graph has
 junctions and links; entry links bring traffic in. Link l holds x_l ∈ [0, x̄_l] vehicles, sends at most its
 demand φ_l(x_l) (strictly increasing, Lipschitz, φ_l(0) = 0) and accepts at most its supply s_l(x_l) (strictly
 decreasing, Lipschitz, s_l(x̄_l) = 0); its capacity is the value where the two cross. A junction v passes
@@ -23,12 +23,13 @@ that are the same for every in-link of the junction. A full out-link therefore b
 traffic away. In [2] an entry has unlimited storage and always accepts d_l; Theorems 2 and 4 also cover this case. The equilibrium
 flows are f^e_l = d_l on entries and f^e_l = β_l Σ_{k into tail(l)} f^e_k otherwise; the demand is strictly
 feasible if f^e_l is below the capacity of every link, and then x^e_l = φ_l^{-1}(f^e_l) is the free-flow
-equilibrium. Sustained oscillations are also known in diverge-merge networks whose demand equals the capacity of
-the network [3]; here the demand stays strictly below every capacity.
+equilibrium. Sustained oscillations are also known in a diverge-merge network whose demand exceeds the capacity of
+its exit link, in a kinematic wave model [3]; here the demand stays strictly below every capacity.
 
 ## Theorems
 
-**Lemma 3.** On every acyclic network with strictly feasible demand, x^e is the only equilibrium.
+**Lemma 3.** On every acyclic network with strictly feasible demand, x^e is the only equilibrium. (Previous proof, with
+local stability, in a closely related model: [4, Proposition 4.3.3].)
 
 **Theorem 2 (Lyapunov certificate).** Assume f^e_l > 0 on every link. Give every junction v a non-decreasing
 step function P_v of the demand ratio φ_k(x_k)/f^e_k of its in-links k, negative below 1 and positive above 1,
@@ -41,7 +42,7 @@ with a jump at the ratio h_k where the supply of k equals f^e_k. If at every jun
 then L(x) = Σ_k ∫_{x^e_k}^{x_k} P_{head(k)}(φ_k(s)/f^e_k) ds never increases along a trajectory, and every
 trajectory converges to x^e. The same holds when the splits β_l(t) vary continuously over time, stay positive
 and converge to splits that satisfy the conditions. For constant splits the entries may also have unlimited storage.
-On every polytree the conditions can be met, which gives an explicit Lyapunov function there. The conditions are strict linear inequalities in the levels of
+On every polytree the conditions can be met, which gives an explicit Lyapunov function for the setting of [1]. The conditions are strict linear inequalities in the levels of
 the step functions: `sim/certE.py` solves them by linear programming and verifies each inequality in rational
 arithmetic; on random acyclic networks it certifies 3 of 40
 (seed 0; 1, 4 and 1 of 40 for seeds 1, 2 and 3).
@@ -106,7 +107,8 @@ u splits it over links 1, …, k to junction v with splits β_i > 0 summing to 1
 network. If the bundle links have proportional demand curves, φ_i(x) = β_i ψ(x/β_i) for one function ψ, then every
 trajectory converges to x^e, for any supplies, any splits and any curves on the chain and on the exit link. In the
 content per unit split u_i = x_i/β_i, the throughput of u drops out of Q + u_i, Q the content of the chain, and
-Q + max_i u_i never increases on the ω-limit set. For 23 of the 30 random diamonds of `sim/diamond.py` there
+Q + max_i u_i never increases on the ω-limit set. Theorem 5 applies to the network with two
+parallel links in Example 2 of [1], where simulations indicate global stability. For 23 of the 30 random diamonds of `sim/diamond.py` there
 are no levels that satisfy the conditions of Theorem 2.
 
 The proofs are in [PROOFS.md](PROOFS.md); the computer-assisted parts of Theorems 3 and 4 are described in
@@ -167,6 +169,8 @@ the traffic away from free flow for ever.
 2. E. Lovisari, G. Como, A. Rantzer, K. Savla. Stability analysis and control synthesis for dynamical
    transportation networks. arXiv:1410.5956, 2014.
 3. W.-L. Jin. Stability and bifurcation in network traffic flow: a Poincaré map approach. arXiv:1307.7671, 2013.
+4. S. Coogan. Synthesis and verification of networked systems with applications to transportation networks. PhD thesis,
+   University of California, Berkeley, Technical Report UCB/EECS-2015-175, 2015.
 
 ## Use of AI
 
