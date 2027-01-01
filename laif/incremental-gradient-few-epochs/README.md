@@ -40,6 +40,8 @@ With a constant step size the iterates approach a periodic orbit. The previous p
 - For starts near x* the power of the logarithm is open.
 - The script checks the lemmas and the bound of result 2 on families with quadratic and piecewise quadratic components. Nothing on this page is formalized in Lean.
 
+For random reshuffling with a constant step size, the square of a logarithm in the error of the last iterate is shown to be necessary in [3], for starts at a given distance and sufficiently many epochs. Result 3 concerns a fixed order and Λ₀√κ ≤ K ≤ κ, with the fourth power.
+
 For varying step sizes see [incremental-gradient-varying-steps](../incremental-gradient-varying-steps).
 
 To our knowledge results 1 to 3 are new.
@@ -57,3 +59,4 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 
 1. Y. Kim, J. Cha, C. Yun. Incremental Gradient Descent with Small Epoch Counts is Surprisingly Slow on Ill-Conditioned Problems. ICML 2025. arXiv:2506.04126
 2. K. Mishchenko, A. Khaled, P. Richtárik. Random Reshuffling: Simple Analysis with Vast Improvements. NeurIPS 2020. arXiv:2006.05988
+3. Y. Shmalo. The logarithmic factor in the tuned constant-step rate of random reshuffling. 2026. doi:10.5281/zenodo.24143483
