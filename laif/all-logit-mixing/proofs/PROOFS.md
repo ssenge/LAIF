@@ -211,7 +211,7 @@ with f(x)+f(y). The consequences follow as in (b), with Z_1 <= 2^n, Z_a <= 4^n. 
 
 Let nu(x,y) = w(x,y)/Z_a. It is the Gibbs measure of one-logit on G x K_2, and both marginals are pi_a. Let E_A, E_B be the conditional
 expectations in L^2(nu) given y and given x (resampling one side). For a function f of x, E[f(x) | y] = (Pf)(y). So on mean-zero functions
-||E_A E_B|| = ||P|| = c := 1 - 1/t_all, and for two projections the norm of E_A + E_B is 1+c. So the smallest value of
+||E_A E_B|| = ||P|| = c := 1 - 1/t_all, and for two projections that are not zero on these functions, as here, the norm of E_A + E_B is 1+c. So the smallest value of
 (I-E_A)+(I-E_B) on mean-zero functions is 1-c = 1/t_all.
 Let P_i be the projection that resamples player i of G x K_2. For i in one side the P_i commute and their product is E_A (or E_B), so
 I-E_A <= sum_{i in A}(I-P_i) <= n(I-E_A). One-logit on G x K_2 is (1/(2n)) sum_i P_i. Hence its gap g satisfies
@@ -239,7 +239,7 @@ The bounds on t are Theorem 3(a),(d). QED
 
   t_one(G) <= A n  and  t_all(G) >= e^{c n}.
 
-So for no beta and no finite p does a bound t_all(G) <= C n^k t_one(G)^p hold for all connected G. The same is true for the mixing times, since
+So for no beta > 0 and no finite p does a bound t_all(G) <= C n^k t_one(G)^p hold for all connected G. The same is true for the mixing times, since
 tmix_one <= 1 + t_one ln(4/pi_min) = O(n^2) and tmix_all >= (t_all - 1) ln 2. At fixed beta and bounded degree the order e^{O(n)} is the largest possible, by Theorem 3(d).
 The degree bound D has to depend on beta: if D tanh(beta/2) < 1, a changed neighbour moves the law of a resampled vertex by at most tanh(beta/2), so both chains
 contract in the Hamming distance, and t_all is bounded.
@@ -251,8 +251,8 @@ of each hub and lock them together, and locked pairs see twice the coupling. Bet
 
 ### Construction
 Let l be odd, theta = t^l, K = artanh(theta), and let d = ceil(1/theta)-1 be the largest integer with d theta < 1. Let H be a connected simple d-regular graph on N vertices
-all of whose adjacency eigenvalues other than d have modulus at most lambda = 2 sqrt(d-1)+1. For d >= 3 such graphs exist for infinitely many N: a random d-regular graph has this
-property with probability tending to 1 [F]. This is the only result used from outside. As l -> infinity, theta -> 0, d theta -> 1 and lambda/d -> 0, so
+all of whose adjacency eigenvalues, except one simple eigenvalue d, have modulus at most lambda = 2 sqrt(d-1)+1. For d >= 3 such graphs exist for infinitely many N: a union of d/2 random permutations (d even) or of d random perfect matchings (d odd, N even) has this
+eigenvalue property with probability tending to 1 [F]. It is a simple graph with probability bounded away from 0, so both hold together for large N, and if lambda < d, which the condition K(d-lambda) > ln 2 below ensures, then d is a simple eigenvalue and H is connected. Apart from standard tools this is the only result used from outside. As l -> infinity, theta -> 0, d theta -> 1 and lambda/d -> 0, so
 K(d-lambda) -> 1 > ln 2. Fix l with d >= 3 and K(d-lambda) > ln 2. Then fix M such that with J = 2M artanh(t^3)
 
 (1) R := 2(1+e^{-2J}) e^{-K(d-lambda)} < 1.
@@ -290,7 +290,7 @@ step, so the heat-bath chain of mu has gap at least (1-alpha)/N, that is
 
 **From hubs to all vertices.** Let f be a function on the configurations of G and h = E[f | hubs]. Then Var(f) = E Var(f | hubs) + Var_mu(h).
 
-(i) Given the hubs, the pieces e (interiors of paths, and pairs a, b of triangles) are independent, so Var(f | hubs) <= sum_e E[Var_e(f) | hubs].
+(i) Given the hubs, the pieces e (interiors of paths, empty if l = 1, and pairs a, b of triangles) are independent, so Var(f | hubs) <= sum_e E[Var_e(f) | hubs].
 (ii) For a hub u let B_u be u together with its triangles and the interiors of its d paths. Fix the other hubs. Then the pieces outside B_u, with configuration y, are
 independent of the configuration of B_u. So with f' = E_y f, h = E[f' | s_u], and Var_u(h) <= Var_{B_u}(f') <= E_y Var_{B_u}(f).
 (iii) For a piece given its hubs, or a block B_u given the other hubs, single-vertex heat bath is an irreducible reversible chain on a finite set. For fixed beta there are finitely
