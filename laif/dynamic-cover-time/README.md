@@ -39,7 +39,7 @@ For regular graphs the cliques are replaced by d-regular pieces of small diamete
 - Open are the order for the worst fixed sequence of cycles, which lies between log n/√(log log n) and log n, and whether graphs in which all vertices look the same can lose the full factor log n.
 - In result 4 the sequences use one more graph at the end, which has the large static cover time. For large r, sequences in which all P_t have the same ratio of cover time and hitting time are not covered.
 - The constants are small and not optimized, and with the period used in the proof the loss shows only for very large n. For the graphs in the proof with n up to 2048, shorter paths and the period used there, the changing walk covers the vertices faster than the walk on the fixed graph. In a simplified model of the excursions from the centre, the ratio with this period passes 1 between n = 2^32 and n = 2^64 and then grows linearly in log n. In the same model a period four times as long gives a ratio of about 1.5 at n = 2^16.
-- The numerical checks cover single steps of the proofs and a simplified model. They do not show the asymptotic statements. For regular graphs the loss of order log n is not visible at the sizes that were simulated.
+- The numerical checks cover single steps of the proofs and a simplified model. They do not show the asymptotic statements. The loss of order log n on regular graphs was not simulated.
 - Nothing on this page is formalized in Lean.
 
 To our knowledge the results are new.
