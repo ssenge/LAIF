@@ -2,7 +2,7 @@
 
 Date: 2 January 2027
 
-**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small networks in [sim/](sim/). Not formalized in Lean.
+**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small networks in [sim/](sim/). Results 1 and 2 are also proved in Lean. Result 3 is a written proof.
 
 ## Setting
 
@@ -30,7 +30,17 @@ The function u is large near v, and its total stationary mass is at most p/(1-q)
 - The walk is reversible (symmetric edge weights). Directed graphs are not covered.
 - The result concerns one vertex and raising its probability. Lowering it, or cover times, are not treated.
 - The checks compare with the exact optimum on small networks.
-- Nothing on this page is formalized in Lean.
+
+## Lean
+
+`lean/BiasedWalk` (Lean 4 with Mathlib, only the standard axioms) contains results 1 and 2 for every finite connected network with symmetric non-negative weights, loops allowed, in which every vertex has positive weight:
+
+- `exists_control`: the controller has a rule, depending on the current vertex only and supported on the edges, under which a stationary distribution exists, and every stationary distribution gives v at least ((1-q)/2)^ε·p^(1-ε) with q = (1-ε)^(1/ε);
+- `exists_control_universal` and `const_gt`: the same with the constant (1-1/e)/2, which is larger than 0.316;
+- `deg_pos_of_connected`: with at least two vertices, connectedness already gives positive weights;
+- `pair_connected`, `pair_stat` and `const_le_half`: the graph with two vertices satisfies the assumptions, no rule changes its stationary probability 1/2, and so no constant above 1/2 holds for all ε.
+
+Not formalized: result 3, that is, the constant 2^(-ε) on trees and for small p.
 
 To our knowledge the results are new.
 
@@ -41,6 +51,7 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 ## Files
 
 - [proofs/PROOFS.md](proofs/PROOFS.md): all statements with proofs
+- [lean/](lean/): Lean proofs of results 1 and 2, with [lean/axioms.txt](lean/axioms.txt)
 - [sim/check.py](sim/check.py): checks of every step and comparison with the optimum
 - [sim/brw.py](sim/brw.py): exact optimum of the controller by policy iteration
 
