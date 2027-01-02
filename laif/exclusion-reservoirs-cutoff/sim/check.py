@@ -1,99 +1,70 @@
-# Exact checks (matrix exponentials) of the main inequalities in proofs/PROOFS.md. Small weighted graphs, 2-5 sites.
-import numpy as np, itertools, math
+# Checks the main inequalities of proofs/PROOFS.md on random small systems (n=3..5), full matrix exponentials.
+import numpy as np, itertools as it
 from scipy.linalg import expm
-rng=np.random.default_rng(5)
-def system(n,lo=0.,hi=1.,sc=1.5):
-    W=np.zeros((n,n))
-    for i in range(1,n):
-        j=int(rng.integers(0,i)); W[i,j]=W[j,i]=10**rng.uniform(-sc,sc)
-    for i in range(n):
-        for j in range(i):
-            if W[i,j]==0 and rng.random()<.4: W[i,j]=W[j,i]=10**rng.uniform(-sc,sc)
-    xi=np.where(rng.random(n)<.5,10**rng.uniform(-sc,sc,n),0); xi[int(rng.integers(n))]=1
-    h=rng.uniform(lo,hi,n)
-    if rng.random()<.4: h=np.where(rng.random(n)<.5,lo,hi)
-    N=1<<n; Q=np.zeros((N,N))
-    for s in range(N):
-        for i in range(n):
-            for j in range(i):
-                if (s>>i&1)!=(s>>j&1): Q[s,s^(1<<i)^(1<<j)]+=W[i,j]
-            Q[s,s^(1<<i)]+=xi[i]*(1-h[i] if s>>i&1 else h[i])
-    Q-=np.diag(Q.sum(1)); return W-np.diag(W.sum(1)+xi),Q
-def weights(n,p,U=None):            # product start and its derivative in the common label of the sites U
-    N=1<<n; w=np.ones(N); d=np.zeros(N)
-    for s in range(N):
-        fac=[p[i] if s>>i&1 else 1-p[i] for i in range(n)]; w[s]=np.prod(fac)
-        if U is not None: d[s]=sum((1 if s>>i&1 else -1)*np.prod(fac[:i]+fac[i+1:]) for i in U)
-    return w,d
-mx=dict(c3=0.,neg=0.,root=0.,ratio=0.,growth=0.)
-for trial in range(160):
-    n=int(rng.integers(2,6)); N=1<<n; L,Q=system(n); one=np.ones(n); G=np.linalg.inv(-L); tau=G.sum(1).max(); lam=np.linalg.eigvalsh(-L)[0]
-    assert lam*tau>=1-1e-9
-    st=np.linalg.svd(Q.T)[2][-1]; st=st/st.sum(); bits=np.array([[s>>i&1 for i in range(n)] for s in range(N)],float)
-    for c in (.1,.4,1,2.5):
-        t=c*tau; P=np.clip(expm(Q*t),0,None); u=expm(L*t)@one; S=u@u; S2=u.sum()
-        db=max(.5*abs(P[a]-P[b]).sum() for a in range(N) for b in range(a)); d=max(.5*abs(P[a]-st).sum() for a in range(N))
-        # Part 1
-        assert S/(1+S)<=db+1e-9 and db<=S2+1e-9 and d>=S/(4+S)-1e-9 and d<=db+1e-9
-        assert db>=u.max()-1e-9 and u.max()>=max(1-c,math.exp(-lam*t))-1e-9
-        # Part 2, lemmas at a random interior product start, direction = common label of the sites U
-        U=[i for i in range(n) if rng.random()<.6] or [0]; p=rng.uniform(.05,.95,n); p[U]=rng.uniform(.05,.95)
-        w,dw=weights(n,p,U); mu=w@P; dmu=dw@P
-        # Lemma 1: a -> P_a(sigma) is a product of affine functions (generating polynomial real rooted)
-        rest=[i for i in range(n) if i not in U]
+rng=np.random.default_rng(1); tol=1e-9
+worst=dict(kappa=0,row=0,drift=0,sand=0,upper=0,IoverS=0,IoverCS=0,lower=9,neg=0,root=0,QI=0)
+def system(n,t,h,E,xi):
+    N=1<<n; G=np.zeros((N,N)); L=-np.diag(xi)
+    for (a,b),e in E.items():
+        L[a,b]+=e;L[b,a]+=e;L[a,a]-=e;L[b,b]-=e
         for s in range(N):
-            co=np.zeros(len(U)+1)
-            for e in range(N): co[sum(e>>i&1 for i in U)]+=np.prod([p[i] if e>>i&1 else 1-p[i] for i in rest])*P[e,s]
-            co/=co.max()
-            if len(U)>=2 and co.min()>1e-7:
-                for k in range(1,len(U)): assert co[k]**2>=co[k-1]*co[k+1]*(k+1)*(len(U)-k+1)/(k*(len(U)-k))*(1-1e-6)  # Newton
-                r=np.roots(co[::-1]); 
-                if len(U)==2: assert abs(r.imag).max()<1e-5*abs(r).max()
-        for r in range(n+1):
-            for J in itertools.combinations(range(n),r):
-                un=[i for i in range(n) if i not in J]
-                for val in itertools.product((0,1),repeat=r):
-                    ix=np.all(bits[:,list(J)]==np.array(val),axis=1) if r else np.ones(N,bool)
-                    Z=mu[ix].sum()
-                    if Z<1e-9: continue
-                    b=bits[ix]; m=mu[ix]/Z; dm=dmu[ix]/Z-m*dmu[ix].sum()/Z
-                    M=m@b; D=dm@b; assert D[un].min(initial=0)>=-1e-7      # monotone conditional probabilities
-                    for z,y in itertools.combinations(un,2):
-                        e=(b[:,z]*b[:,y]); cc=M[z]*M[y]-m@e; dc=D[z]*M[y]+M[z]*D[y]-dm@e
-                        assert cc>=-1e-10
-                        assert dc*dc<=4*max(cc,0)*D[z]*D[y]+1e-7, (dc*dc,4*cc*D[z]*D[y])   # Lemma 2
-                        if cc*D[z]*D[y]>1e-6: mx['c3']=max(mx['c3'],dc*dc/(4*cc*D[z]*D[y]))
-# Gronwall step and the final bound, labels in [k,1-k]
-worst=0; wg=0
-for trial in range(60):
-    n=int(rng.integers(2,6)); N=1<<n; k=rng.choice([.1,.25]); L,Q=system(n,k,1-k); tau=np.linalg.solve(-L,np.ones(n)).max()
-    bits=np.array([[s>>i&1 for i in range(n)] for s in range(N)],float)
-    for c in (.3,1,2.5,5):
-        P=expm(Q*c*tau); u=expm(L*c*tau)@np.ones(n); S=u@u
-        db=max(.5*abs(P[a]-P[b]).sum() for a in range(N) for b in range(a)); worst=max(worst,db/math.sqrt(S))
-        U=[i for i in range(n) if rng.random()<.6] or [0]; p=rng.uniform(k,1-k,n); p[U]=rng.uniform(k,1-k); w,dw=weights(n,p,U); mu=w@P; dmu=dw@P
-        def Dsq(J,z):   # E D_z(sigma_J)^2
-            tot=0
-            for val in itertools.product((0,1),repeat=len(J)):
-                ix=np.all(bits[:,list(J)]==np.array(val),axis=1) if J else np.ones(N,bool); Z=mu[ix].sum(); q=mu[ix]@bits[ix,z]/Z
-                tot+=Z*((dmu[ix]@bits[ix,z]-q*dmu[ix].sum())/Z)**2
-            return tot
-        assert Dsq((),0)<=u[0]**2+1e-9
-        for J in itertools.chain.from_iterable(itertools.combinations(range(n),r) for r in range(n)):
-            un=[i for i in range(n) if i not in J]; a0=sum(Dsq(J,z) for z in un)
-            inc=sum(Dsq(J+(y,),z)-Dsq(J,z) for y in un for z in un if z!=y)
-            if a0>1e-12: wg=max(wg,inc/a0); assert inc<=(10/k+1/k**2+8/k**3)*a0+1e-10
-# Lemma 3: products of affine functions, grid to endpoints
-hit=0
-for trial in range(20000):
-    e=rng.uniform(0,.01); m=int(rng.integers(2,30)); r=rng.normal(size=m); r-=r.mean()*(1-rng.choice([0,.05])); r*=rng.uniform(0,2)*math.sqrt(e)*8/np.linalg.norm(r)
-    r=np.clip(r,-2,2); g=1+rng.uniform(-e,e); F=lambda x:g*np.prod(1+r*(x-.5))
-    if max(abs(F(x)-1) for x in (.25,.5,.75))<=e: hit+=1; assert max(abs(F(0)-1),abs(F(1)-1))<=40*e+1e-12
-assert hit>1000
-# all densities 0, independent sites, start all 1: dbar=1-(1-e^-t)^n stays near 1 although S is tiny (the density condition is needed)
-n=10**8; t=.75*math.log(n); assert n*math.exp(-2*t)<2e-4 and 1-math.exp(n*math.log1p(-math.exp(-t)))>.99
-# examples: both ends of [tau_hit, tau_hit log n]; independent sites
-for n in (10**3,10**6,10**9):
-    T=.5*math.log(4*n); assert abs(n*math.exp(-2*T)-.25)<1e-9
-    assert math.exp(-4)+(n-1)*math.exp(-4*math.log(n))<.25      # one site at rate 1, the rest at rate log n: T<=2
-print("all asserts pass; Lemma 3 cases",hit,"; largest dc^2/(4 c DzDy) =",round(mx['c3'],4),"; largest growth factor",round(wg,3),"; largest dbar/sqrt(S) =",round(worst,3))
+            if (s>>a&1)!=(s>>b&1): G[s,s^(1<<a)^(1<<b)]+=e; G[s,s]-=e
+    for v in range(n):
+        for s in range(N):
+            r=xi[v]*(h[v] if not s>>v&1 else 1-h[v]); G[s,s^(1<<v)]+=r; G[s,s]-=r
+    return np.maximum(expm(t*G),0), expm(t*L)@np.ones(n), L
+for trial in range(150):
+    n=int(rng.integers(3,6)) if trial%5==0 else int(rng.integers(3,5)); N=1<<n
+    q=rng.choice([.1,.3,.8]); h=rng.choice([q/2,1-q/2],n) if trial%2 else rng.uniform(q/2,1-q/2,n)
+    E={(a,b):np.exp(rng.normal()*2) for a,b in it.combinations(range(n),2) if b==a+1 or rng.random()<.5}
+    xi=np.exp(rng.normal(size=n)*1.5)*(rng.random(n)<.5); xi[rng.integers(n)]+=.5
+    t=np.exp(rng.normal()); bits=np.array([[s>>i&1 for i in range(n)] for s in range(N)],float)
+    r=q/2; h1=(h-r/2)/(1-r); v0=q/4*(1-q/4); K=4.5/v0
+    P,u,L=system(n,t,h,E,xi); S=u@u
+    # X-process: joint law at rho=1/2, scores per y
+    X,_,_=system(n,t,h1,E,xi); J=X/N; sc=(bits-.5)/.25   # d/drho_y log weight
+    for R in it.chain.from_iterable(it.combinations(range(n),k) for k in range(n-1)):
+        rest=[x for x in range(n) if x not in R]
+        for z in it.product([0,1],repeat=len(R)):
+            m=np.all(bits[:,list(R)]==z,1) if R else np.ones(N,bool)
+            Q=J*m[None,:]; Q=Q/Q.sum(); pe=Q.sum(0); px=Q.sum(1)
+            mean=pe@bits; eb=bits-mean; C=(eb*pe[:,None]).T@eb; xb=bits-px@bits
+            A=xb.T@Q@eb/.25          # A[y,x]=cov(xi_y,eta_x|zeta)/v_y
+            worst['neg']=max(worst['neg'],-(A[:,rest].min()))
+            U=A.sum(0); drift=0
+            for b in rest:
+                row=sum(-C[a,b] for a in rest if a!=b); worst['row']=max(worst['row'],row/C[b,b]); drift-=U[b]**2
+                for a in rest:
+                    if a==b: continue
+                    k3=xb.T@Q@(eb[:,a]*eb[:,b])/.25
+                    den=4*A[:,a]*A[:,b]*(-C[a,b]); ok=den>1e-16
+                    if ok.any(): worst['kappa']=max(worst['kappa'],(k3[ok]**2/den[ok]).max())
+                    e=0
+                    for val in (0,1):
+                        mm=m&(bits[:,b]==val); QQ=J*mm; w=(pe*mm).sum(); QQ=QQ/QQ.sum()
+                        xx=bits-QQ.sum(1)@bits; ee=bits[:,a]-QQ.sum(0)@bits[:,a]
+                        e+=w*((xx.T@QQ@ee).sum()/.25)**2
+                    drift+=e-U[a]**2
+            worst['drift']=max(worst['drift'],drift/(K*(U[rest]**2).sum()))
+    # true process at rho=1/2
+    F=P.sum(0)/N; g=(sc.T@P/N)/F                  # g[y,eta]
+    Is=[F@(np.array(d)@g)**2 for d in it.product([-1,1],repeat=n)]; I=F@g.sum(0)**2
+    worst['IoverS']=max(worst['IoverS'],max(Is)/S*q); worst['IoverCS']=max(worst['IoverCS'],np.log(max(Is)/S)-(-K*np.log(r)-np.log(4.5*(1-r)**2)))
+    # Hessian: F_yz/F, offdiagonal; Q=-D^2 log F
+    H=np.einsum('sy,sz,se->yze',sc,sc,P/N)/F
+    for y in range(n): H[y,y]=0
+    Q=g.sum(0)**2-H.sum((0,1)); worst['QI']=max(worst['QI'],abs(F@Q-I)/I)
+    for eta in range(N):
+        k=bits.sum(1); # polynomial in t: sum_xi (1/2+t)^k (1/2-t)^(n-k) P
+        pol=sum((np.poly1d([float(P[s,eta])])*np.poly1d([1,.5])**int(k[s])*np.poly1d([-1,.5])**int(n-k[s]) for s in range(N)),np.poly1d([0.]))
+        co=pol.c[::-1]/pol.c[-1]; tau=-np.roots(co)   # reversed: roots = 1/t_j
+        worst['root']=max(worst['root'],np.abs(tau.imag).max())
+        if Q[eta]<=1:
+            for s in range(N):
+                lin=(bits[s]-.5)@g[:,eta]; worst['sand']=max(worst['sand'],abs(np.log(P[s,eta]/F[eta])-lin)/(2/3*Q[eta]+1e-13))
+    for s in range(N):
+        tv=.5*abs(P[s]-F).sum(); worst['upper']=max(worst['upper'],tv/(.5*np.sqrt(max(Is))+5/3*I))
+    worst['lower']=min(worst['lower'],.5*abs(P[0]-P[-1]).sum()/(S/(1+S)))
+print("all ratios must be <=1 (lower >=1, IoverCS<=0, neg/root/QI ~0; IoverS is q*I/S, informative)")
+for k,v in worst.items(): print(k,v)
+assert worst['kappa']<1+1e-5 and worst['row']<1+1e-7 and worst['drift']<1 and worst['sand']<1+1e-6 and worst['upper']<=1 and worst['lower']>=1-1e-9 and worst['IoverCS']<=0 and worst['neg']<1e-9
