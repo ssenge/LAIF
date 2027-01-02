@@ -32,7 +32,7 @@ Now the vertices are permuted at random after each period of a small constant ti
 
 - Result 1 is for the walk that moves along each edge with probability 1/(2·d_max), where d_max is the largest degree. Whether the full factor log n occurs for lazy simple walks on regular graphs is open, and so is the right order for cycles.
 - In result 3 the sequences use one more graph at the end, which has the large static cover time. Sequences in which all P_t have the same ratio of cover time and hitting time are not covered.
-- The constants are small and not optimized, and the loss shows only for very large n. For the graphs in the proof with n up to 2048, shorter paths and the period used there, the changing walk covers the vertices faster than the walk on the fixed graph. In a simplified model of the excursions from the centre, the ratio passes 1 between n = 2^32 and n = 2^64 and then grows linearly in log n.
+- The constants are small and not optimized, and with the period used in the proof the loss shows only for very large n. For the graphs in the proof with n up to 2048, shorter paths and the period used there, the changing walk covers the vertices faster than the walk on the fixed graph. In a simplified model of the excursions from the centre, the ratio with this period passes 1 between n = 2^32 and n = 2^64 and then grows linearly in log n. In the same model a period four times as long gives a ratio of about 1.5 at n = 2^16.
 - The numerical checks cover single steps of the proofs and a simplified model. They do not show the asymptotic statements.
 - Nothing on this page is formalized in Lean.
 
