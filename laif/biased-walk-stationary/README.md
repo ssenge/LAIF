@@ -2,7 +2,7 @@
 
 Date: 2 January 2027
 
-**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small networks in [sim/](sim/). Results 1 and 2 are also proved in Lean. Result 3 is a written proof.
+**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small networks in [sim/](sim/). All three results are also proved in Lean. The number 0.083 in result 3 is computed on a grid.
 
 ## Setting
 
@@ -33,14 +33,20 @@ The function u is large near v, and its total stationary mass is at most p/(1-q)
 
 ## Lean
 
-`lean/BiasedWalk` (Lean 4 with Mathlib, only the standard axioms) contains results 1 and 2 for every finite connected network with symmetric non-negative weights, loops allowed, in which every vertex has positive weight:
+`lean/BiasedWalk` (Lean 4 with Mathlib, only the standard axioms) contains all three results for finite networks with symmetric non-negative weights, loops allowed, with no unproved premises. Results 1 and 2, for every connected network in which every vertex has positive weight:
 
 - `exists_control`: the controller has a rule, depending on the current vertex only and supported on the edges, under which a stationary distribution exists, and every stationary distribution gives v at least ((1-q)/2)^ε·p^(1-ε) with q = (1-ε)^(1/ε);
 - `exists_control_universal` and `const_gt`: the same with the constant (1-1/e)/2, which is larger than 0.316;
 - `deg_pos_of_connected`: with at least two vertices, connectedness already gives positive weights;
 - `pair_connected`, `pair_stat` and `const_le_half`: the graph with two vertices satisfies the assumptions, no rule changes its stationary probability 1/2, and so no constant above 1/2 holds for all ε.
 
-Not formalized: result 3, that is, the constant 2^(-ε) on trees and for small p.
+Result 3:
+
+- `tree_control_of_isTree`: if the edges between different vertices form a tree and v has positive weight, the controller reaches 2^(-ε)·p^(1-ε) for every 0 < ε < 1. `tree_control` shows this for the explicit rule "always to the parent", with the tree given by a parent map, and `exists_isRooted` roots a tree at any vertex;
+- `pair_isRooted` and `pair_sharp`: the graph with two vertices is such a tree, and there the bound is an equality for every rule;
+- `small_control`: if v has no loop and (2p)^(1-ε) + k^ε·(1-2p)^(1-ε) ≤ 1 with k = q/(1-q), the controller reaches 2^(-ε)·p^(1-ε) on every connected network. `pair_small` is an instance of the condition.
+
+Not formalized: the grid computation that the last condition holds for p ≤ 0.083, and the value 0.86 under Scope.
 
 To our knowledge the results are new.
 
@@ -51,7 +57,7 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 ## Files
 
 - [proofs/PROOFS.md](proofs/PROOFS.md): all statements with proofs
-- [lean/](lean/): Lean proofs of results 1 and 2, with [lean/axioms.txt](lean/axioms.txt)
+- [lean/](lean/): Lean proofs of all three results, with [lean/axioms.txt](lean/axioms.txt)
 - [sim/check.py](sim/check.py): checks of every step and comparison with the optimum
 - [sim/brw.py](sim/brw.py): exact optimum of the controller by policy iteration
 
