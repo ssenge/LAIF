@@ -2,7 +2,7 @@
 
 Date: 2 January 2027
 
-**Status.** Written proof in [proofs/PROOFS.md](proofs/PROOFS.md) and [proofs/CLASSES.md](proofs/CLASSES.md), numerical checks in [sim/](sim/). Not formalized in Lean.
+**Status.** Written proof in [proofs/PROOFS.md](proofs/PROOFS.md), [proofs/CLASSES.md](proofs/CLASSES.md), [proofs/COMMUTE.md](proofs/COMMUTE.md) and [proofs/TRANSITIVE.md](proofs/TRANSITIVE.md), numerical checks in [sim/](sim/). Not formalized in Lean.
 
 ## Setting
 
@@ -25,6 +25,17 @@ The conjecture is proved here for all birth and death chains. It is open in gene
 
 **Theorem 3 (transitive chains).** For transitive chains, and for the walk on walk-regular graphs, the probability is at least 23/80 = 0.2875.
 
+**Theorem 4 (commute times).** For transitive chains a bound by the mean hitting time over twice the largest hitting time is contained in the proof of 1/4 in [1]. This is the version for all reversible chains. Let R be the largest commute time of the chain and R̄ its mean over two independent states with law π. For every reversible chain the probability is at least R̄/(2R) + Σ π(z)³. So the conjectured bound 1/3 holds whenever R ≤ (3/2)·R̄, for example for cycles with equal rates. For the two-dimensional torus with 30 × 30 points the bound is 0.457, and for the cube {0,1}^10 it is 0.494.
+
+**Theorem 5 (chains that draw a fresh state).** If the walk moves at a constant rate to a new state drawn from π, the probability has an explicit formula, and it is at least 0.36 for every π.
+
+**Theorem 6 (more transitive chains).**
+- For Cayley graphs of abelian groups of odd order with arbitrary symmetric weights the probability is at least 0.3148. One constant in the proof, the minimum -0.783785 of a cosine series, is evaluated in floating point on a grid with an error bound of 2·10⁻⁶.
+- For the simple random walk on vertex-transitive graphs with n vertices, degree D and largest effective resistance at most 6(n-2)/((D+1)(n+2)) it is at least 1/3 + 2/(3n²).
+- For the simple random walk on vertex-transitive graphs with n → ∞ and D/n → 0, and on edge- and vertex-transitive graphs with n → ∞, the lower limit of the probability is at least 0.2962.
+
+The form of the conjecture in [2] is equivalent to the bound 1/3 for all reversible chains.
+
 ## Idea
 
 Stop the walks at an independent exponential time T.
@@ -37,9 +48,11 @@ With T chosen such that one walk hits a random target by time T with probability
 
 On a path the three starting points are ordered u < v < w. If the trap is at w, the ratio (s(v)-s(u))/(s(w)-s(u)), with s the harmonic scale of the chain, can only go down in the mean while the walks move, so it bounds the probability that the walk from v is trapped before the meeting. The two bounds for a trap at w and a trap at u add up to 1. So for every three points the meeting probabilities for the three choices of the trap add up to at least 1.
 
+For Theorem 4 let R(x,y) be the commute time. Until the first contact, (R(X,z) + R(Y,z) - R(X,Y))/2 is a martingale. It is 0 if the trap at z comes first, and R(m,z) if the walks meet at m. So the mean of R(m,Z) on the event of a meeting is exactly R̄/2. For transitive chains this is the martingale of [1, Section 2], written there with hitting times. Theorem 6 compares the largest and the mean effective resistance of a transitive graph.
+
 ## Scope
 
-- For general reversible chains the conjectured constant 1/3 is not reached, and 1/8 is not claimed to be optimal. For transitive chains 1/3 stays open as well.
+- For general reversible chains the conjectured constant 1/3 is not reached, and 1/8 is not claimed to be optimal. For transitive chains 1/3 stays open as well, also for the simple random walk.
 - A moving trap is not covered. There is no uniform bound when one walk stands still and the trap moves [1, Theorem 1.4].
 - Reversibility is needed [1, Remark 1.6]. The state space is finite.
 - Nothing on this page is formalized in Lean.
@@ -54,8 +67,11 @@ Claude Opus 5.6 was used to find and write the proof and the script.
 
 - [proofs/PROOFS.md](proofs/PROOFS.md): the proof of Theorem 1
 - [proofs/CLASSES.md](proofs/CLASSES.md): Theorems 2 and 3, and a bound in terms of the ratio of the Green function on the diagonal
+- [proofs/COMMUTE.md](proofs/COMMUTE.md): Theorems 4 and 5, and the two forms of the conjecture
+- [proofs/TRANSITIVE.md](proofs/TRANSITIVE.md): Theorem 6
 - [sim/check.py](sim/check.py): each lemma and the theorem on random reversible chains with 2 to 7 states
 - [sim/check_classes.py](sim/check_classes.py): the statements of CLASSES.md on random chains, paths, circulants and cubes
+- [sim/check_commute.py](sim/check_commute.py), [sim/check_resistance.py](sim/check_resistance.py): the statements of COMMUTE.md and TRANSITIVE.md, in floating point, including the constant behind 0.3148
 
 ## References
 
