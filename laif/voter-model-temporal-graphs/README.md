@@ -10,7 +10,7 @@ A temporal graph is a sequence of simple graphs G₀, G₁, ... on the same n ve
 
 The volume of a set S is the sum of its degrees, and the conductance of S at time t is the number of edges that leave S at time t, divided by its volume. A window of Δ steps has conductance at least φ if every set S of volume at most m has conductance at least φ at some time in the window. This time may depend on S, and each single graph may be disconnected. The temporal conductance Φ of [1] is the largest value of φ/Δ over all Δ, where φ is the smallest conductance of a window of length Δ.
 
-In [1] consensus is reached within order m/(d_min·Φ) steps with probability at least 1/2, where d_min is the smallest degree. If every single graph has conductance at least φ, [2, Theorem 1.1] also gives order n·log n/φ², and more generally consensus once the sum of the squared conductances reaches order n·log n. This is better if the degrees are very unequal. Section 1.1 of [1] calls a bound of this kind in terms of temporal conductance an interesting open question. For a graph that does not change, order n/φ² without the logarithm is implied by [3, Theorem 1] and the Cheeger inequality, and [6] has a bound of order n/φ if the ratio of the largest and the smallest degree is bounded. For changing graphs that are all connected, [4, Theorem 1.8] bounds the consensus time by the largest hitting time of a single graph.
+In [1] consensus is reached within order m/(d_min·Φ) steps with probability at least 1/2, where d_min is the smallest degree. If every single graph has conductance at least φ, [2, Theorem 1.1] also gives order n·log n/φ², and more generally consensus once the sum of the squared conductances reaches order n·log n. This is better if the degrees are very unequal. Section 1.1 of [1] calls a bound of this kind in terms of temporal conductance an interesting open question. For a graph that does not change, order n/φ² without the logarithm is implied by [3, Theorem 1] and the Cheeger inequality, and [6] has a bound of order n/φ if the ratio of the largest and the smallest degree is bounded. By [6, Theorem 1.1] consensus on such a graph takes the order of the meeting time if that is at least (log n)² times the mixing time. For changing graphs that are all connected, [4, Theorem 1.8] bounds the consensus time by the largest hitting time of a single graph.
 
 ## Results
 
@@ -18,8 +18,8 @@ In [1] consensus is reached within order m/(d_min·Φ) steps with probability at
 2. **Adaptive sequences.** Result 1 also holds if each graph may be chosen with knowledge of all opinions so far. In this setting it is sharp up to a constant factor: for every Δ and a grid of values φ between 1/(5n) and 1/4000, for infinitely many n, there are such sequences that need order n·Δ/φ² steps with probability at least 1/2. Here the degrees are very unequal.
 3. **Sequences fixed in advance.** For φ of constant order and every Δ ≥ 3 there are sequences that need order n·Δ steps, so result 1 is sharp there.
 4. **Windows of different quality.** If window j has conductance at least φ_j and the sum of the φ_j² reaches 25344·n·log n, then consensus is reached with probability at least 1/2. For windows of length 1 this is the second bound in [2, Theorem 1.1], up to the constant.
-5. **Graphs fixed in advance with conductance at least φ in every step (Δ = 1).** Here the order n/φ² can be improved. For all degrees, any start, any number of opinions and φ ≥ 1/n, E[T] ≤ C·(n/φ)·log(68/φ) with an absolute constant C. Order n/φ cannot be improved for φ ≥ C/n. So for very unequal degrees and small φ, graphs that react to the opinions can delay consensus by a factor of order at least 1/(φ·log(1/φ)) compared with all sequences fixed in advance.
-6. **One graph that never changes.** The sum of 1/(1 - λ) over the eigenvalues λ ≠ 1 of the random walk (the Kemeny constant) is at most 68·(n/φ)·log(68/φ), for all degrees and all φ. So E[T] ≤ 2312·(n/φ)·log(68/φ)·(log₂ n + 2). In continuous time the mean time until all random walks have merged is at most 50 times the Kemeny constant [5], and together with the first bound this gives order (n/φ)·log(68/φ) for all φ.
+5. **Graphs fixed in advance with conductance at least φ in every step (Δ = 1).** Here the order n/φ² can be improved to the exact order. E[T] ≤ C·n/φ with an absolute constant C, for all degrees, every φ, any start and any number of opinions, without a logarithm. The same bound holds for the expected time until two independent random walks meet, from any two starts. The order n/φ cannot be improved for φ between C/n² and a constant, already for graphs that never change. So for very unequal degrees and small φ, graphs that react to the opinions can delay consensus by a factor of order 1/φ compared with all sequences fixed in advance.
+6. **One graph that never changes.** The sum of 1/(1 - λ) over the eigenvalues λ ≠ 1 of the random walk (the Kemeny constant) is at most 68·(n/φ)·log(68/φ), for all degrees and all φ.
 
 Example: take a complete graph on n - 1 vertices and join one more vertex to it by a single edge. Here m/d_min is of order n² and the conductance is of constant order. The bound with m/d_min gives order n², result 1 gives order n.
 
@@ -27,17 +27,19 @@ Example: take a complete graph on n - 1 vertices and join one more vertex to it 
 
 Follow the volume x of one opinion, as a share of the total volume. It is a martingale, and a concave function g of it decreases on average. In a window there are two cases. Either x changes by a factor with a probability of order φ, or the cut of the set of the vertices that held the opinion at the start of the window is seen in full at its good time. In both cases vertices of total mass of order φ·x change their opinion on average. The least favourable case is that these are the lightest vertices. The function g is built from the sorted list of masses such that the decrease per window is at least 1/8 in this case as well. Its largest value is of order n/φ², since there are only n vertices. This replaces the mixing time, which would bring in the logarithm.
 
-For graphs fixed in advance one traces the opinions back in time. This gives random walks that merge when they meet, and the graphs do not depend on the walks. The meeting times are controlled by the Kemeny constant. If R holds half of the total volume, then a flow argument shows that the effective resistance from y to R, averaged over the y outside R with their volume shares, is at most |R^c|/φ, whatever the degrees are. A partition of the graph into pieces of small resistance diameter handles the vertices in R and costs the logarithm.
+For graphs fixed in advance one traces the opinions back in time. This gives random walks that merge when they meet, and the graphs do not depend on the walks. In a simple graph c cut edges touch at least √(2c) vertices. This bounds the energy of the density of a walk, level by level, by numbers of vertices instead of degrees. The density of a walk from a typical vertex then falls so that the expected number of repeated meetings is a geometric sum on both sides of one critical time, and no logarithm appears. A convex potential shows that a walk from any start spreads within order n/φ steps. When k walks are left, either they share the same small regions and meet fast, or together they fill a larger volume, and larger volumes are left faster. The time in which a constant fraction of k walks merges then falls like a power of k, or grows like one, and the sum over k = 2, 4, 8, ... is of order n/φ.
+
+For result 6 the Kemeny constant is bounded. If R holds half of the total volume, then a flow argument shows that the effective resistance from y to R, averaged over the y outside R with their volume shares, is at most |R^c|/φ, whatever the degrees are. A partition of the graph into pieces of small resistance diameter handles the vertices in R and costs the logarithm.
 
 For the lower bound in result 2 the two opinions meet only at light vertices whose total mass is of order φ. Their opinions drift without direction, and only about once in n steps do heavy vertices have to be exposed.
 
 ## Scope
 
-- For sequences fixed in advance and windows with Δ > 1, the order n·Δ/φ² is an upper bound only. Result 5 needs conductance at least φ in every single step. Whether its logarithm is needed is not decided here.
+- For sequences fixed in advance and windows with Δ > 1, the order n·Δ/φ² is an upper bound only. Result 5 needs conductance at least φ in every single step.
 - For regular graphs the known bounds of [1] and [2] of order n/Φ and n/φ are better than results 1 and 5.
 - The degrees are fixed in time and the graphs are simple.
 - The constants are large and not optimized.
-- The numerical checks compute the window inequality and the main inequalities behind results 5 and 6 on small graphs with 4 to 8 vertices. They test the lower bound graphs of result 2 on selected sets only. They do not cover the last steps of the proof of result 5.
+- The numerical checks compute the window inequality and the main inequalities behind results 5 and 6 on small graphs with 4 to 8 vertices. They test the lower bound graphs of result 2 on selected sets only. For result 5 they cover exact meeting times on graphs with up to 14 vertices, not consensus.
 - Nothing on this page is formalized in Lean.
 
 To our knowledge the results are new.
@@ -49,8 +51,9 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 ## Files
 
 - [proofs/PROOFS.md](proofs/PROOFS.md): results 1 to 4 with proofs
-- [proofs/PROOFS_FIXED_SEQUENCES.md](proofs/PROOFS_FIXED_SEQUENCES.md): results 5 and 6 with proofs
-- [sim/check.py](sim/check.py), [sim/check_fixed.py](sim/check_fixed.py): numerical checks
+- [proofs/PROOFS_FIXED_SEQUENCES.md](proofs/PROOFS_FIXED_SEQUENCES.md): result 6, and a second route to result 5 with a logarithm
+- [proofs/PROOFS_WITHOUT_LOGARITHM.md](proofs/PROOFS_WITHOUT_LOGARITHM.md): result 5 with proofs
+- [sim/check.py](sim/check.py), [sim/check_fixed.py](sim/check_fixed.py), [sim/check_meeting.py](sim/check_meeting.py): numerical checks
 
 ## References
 
