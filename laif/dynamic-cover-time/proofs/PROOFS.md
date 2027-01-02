@@ -19,7 +19,7 @@ vertex set such that the lazy simple walks satisfy
 t_cov((P_t)) >= c (log n / sqrt(log log n)) * max_t t_cov(P_t).
 So the answer is no for regular graphs and for vertex-transitive graphs as well.
 
-**Theorem 3.** Write rho((P_t)) = max_t t_cov(P_t) / max_t t_hit(P_t). Always
+**Theorem 3.** (max_t stands for the supremum over t.) Write rho((P_t)) = max_t t_cov(P_t) / max_t t_hit(P_t). For all irreducible, reversible, lazy P_t with one stationary law,
 t_cov((P_t)) <= C (log n / rho) max_t t_cov(P_t). Conversely, for n >= n_0 and every 1 <= r <= (ln n)/2 there is a
 fixed sequence of d_max-lazy walks on connected graphs with c r <= rho <= C r and
 t_cov((P_t)) >= c (log n / r) max_t t_cov(P_t). (c, C absolute.)
@@ -81,7 +81,7 @@ new vertex or passes c_i first, so the same bound holds. Sum over r = 1..s_i - 1
 Proof. Wait until h is hit, and let R be the number of excursions after that until every vertex of B has been
 visited and, for every i, some single excursion has visited all of leg i. All vertices are then visited. An
 excursion visits a given vertex of B with probability at least 1/(2d), and all of leg i with probability at least
-q_i/2 = 1/(4 d ell_i) >= lambda_i/(8dL) (on the way to c_i it visits the whole path). For N = 8dLt with t >= 2,
+q_i/2 = 1/(4 d ell_i) >= lambda_i/(8dL) (on the way to c_i it visits the whole path). For integers N, with t = N/(8dL) >= 2,
 
 P(R > N) <= sum_i exp(-t lambda_i) + n exp(-4Lt) <= sum_{i>=1} (i+1)^(-t) + 2^(-t) <= 4 * 2^(-t),
 
@@ -202,7 +202,7 @@ Fix good permutations as before. Then t_cov((P_t)) >= KT/2 >= c n^2 ln n/sqrt(ln
 ## 5. Hitting and cover time both given (Theorem 3, Corollary 4)
 
 *Upper bound.* t_cov((P_t)) <= C log n max_t t_hit(P_t) = C (log n/rho) max_t t_cov(P_t). Corollary 4 is the case
-rho >= a log n: if max_t t_hit is attained at s, then max_t t_cov(P_t) >= t_cov(P_s) >= a log n max_t t_hit(P_t). It applies, for
+rho >= a log n: taking suprema in t_cov(P_t) >= a log n t_hit(P_t) gives rho >= a log n. It applies, for
 example, to sequences of lazy simple walks on regular expanders of bounded degree, or on relabelled discrete tori of
 a fixed dimension >= 3, where t_hit is of order n and t_cov of order n log n (classical).
 
