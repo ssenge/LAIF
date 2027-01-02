@@ -2,7 +2,7 @@
 
 Date: 2 January 2027
 
-**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small networks in [sim/](sim/). All three results are also proved in Lean. The number 0.083 in result 3 is computed on a grid.
+**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small networks in [sim/](sim/). Results 1 to 3 are proved in Lean. The number 0.083 in result 3 is computed on a grid and is not part of the Lean proofs.
 
 ## Setting
 
