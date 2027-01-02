@@ -34,7 +34,21 @@ where d is formed with the rates t l'. Then H'(t) >= H(t)/(1+2.6 D). The same ho
 **Theorem 4 (all graphs, local entropy).** Let K*(t) = max_x Ent(P'_t(x,.)), the largest entropy of the law at time t over the starts. For all l <= l', t > 0:
 H'(t) >= H(t) / (256 + 1232 K*(t)). If l' is vertex-transitive, then K* = H', so H(t) <= 256 H'(t) + 1232 H'(t)^2.
 
-**Example 5.** Ent(U) can decrease for general graphs. Take the complete bipartite graph on A, B with |A| = |B| = 200 and rate 0.3/200 per edge, a vertex y joined to A and a
+**Theorem 5 (abelian Cayley graphs).** Let V = G be a finite abelian group, g_1..g_d nonzero elements, p_1..p_d > 0, and
+  l'(x,y) = sum_i p_i ( 1[y-x = g_i] + 1[y-x = -g_i] ).                                            (C)
+Every invariant l' has this form (an involution g with rate r gets p = r/2). Let l <= l' be arbitrary; l need not be invariant. For all t > 0:
+ (a) H(t) <= H'(t) + 1.5 d.
+ (b) If the generators are dissociated, that is, sum e_i g_i = 0 with all e_i in {-1,0,1} forces e = 0, then H'(t) >= H(t)/10.
+ (c) If t p_i >= 1/4 for all i, then H(t) <= (1 + 4 log(4+r)) H'(t) with r = 2(p_1+..+p_d)/min_i p_i. For equal rates r = 2d, so the factor is at least c/log(2+d).
+Independent generators are dissociated; {1,2,4,..,2^{d-1}} in Z_n, n >= 2^d, is dissociated and, for d >= 2, not independent.
+
+**Theorem 6 (lamplighters over any base graph).** Let B be a finite graph with maximal degree D >= 1 and symmetric weights m(v,w) on its edges,
+F a finite set, q = |F| >= 2, V = F^B x B. Let l' have the moves (f,v) -> (f,w) at rate m(v,w), and (f,v) -> (f with f(v) replaced by b, v) at rate
+sigma/q for each b in F, b != f(v). Suppose sum_w m(v,w) <= a sigma for all v. Then for every l <= l' and t > 0
+  H(t) <= 22 (1+a) ( 1 + (log D + 2.07)/log q ) H'(t).
+So the factor is universal for a <= 1 and bounded D, whatever the base graph and its size.
+
+**Example 7.** Ent(U) can decrease for general graphs. Take the complete bipartite graph on A, B with |A| = |B| = 200 and rate 0.3/200 per edge, a vertex y joined to A and a
 vertex z joined to B with rate 0.1 per edge. Raising the rate of yz from 0 to 1000 lowers Ent(U) from 2.306040 to 2.294809 (numerical, sim/example.py).
 At a fixed time the mean entropy can decrease already for trees: two centres joined by an edge, with 4 leaves of rate 1272.526 and 101 leaves of rate 0.102875.
 Raising the rate of the centre edge from 12.98687 to 719.20471 lowers H(1) from 0.921418 to 0.917194 (numerical, sim/example.py).
@@ -80,7 +94,7 @@ i in [x,z) and one gap j outside, j in [z,x+n). The double sum of the second dif
 If the graph of l' is not connected, apply Lemmas 2 and 3 in each component. X and Z never leave a component, and all sums below are
 over pairs in one component; the cuts S are then subsets of one component.
 
-**Constant rates.** If l' = q on all pairs of V, U' has one value off the diagonal and one on it, so d = b 1_{x != z}, and
+**Constant rates.** If l' = q > 0 on all pairs of V (for q = 0 all components are single points and d = 0), U' has one value off the diagonal and one on it, so d = b 1_{x != z}, and
 d = (b/2) sum_v |1_{v}(x)-1_{v}(z)| is a cut metric.
 
 ## I.2 Exponential times
@@ -249,14 +263,120 @@ and E B <= 2 D_L, so by Lemma 5 and D_L <= H'(1)
   E d(Z_0,Z_1) <= (24 K* + 4.88)(1.3 + 50) H'(1) + 4 H'(1) <= (254.4 + 1231.2 K*) H'(1).
 As in Part I with the matrix U', H(1) <= (1/n) sum_z log(1/u_z) + E d(Z_0,Z_1) <= (256 + 1232 K*) H'(1), by Lemma 4. []
 
+# Part IV. Proof of Theorem 5
+
+Add to the displacement of Z an independent copy of the displacement of X. This cannot lower the entropy, and the sum costs H'(t) plus the mutual information between signal and
+sum. That information is bounded in Z^d before projecting to G, where the noise has independent coordinates.
+
+Scale the rates so that t = 1. Let N_p be the difference of two independent Poisson(p) variables, Hm(v) the largest entropy of an integer variable with second moment
+at most v, and A(p) = Hm(4p) - Ent(N_p).
+
+## IV.1 Two lemmas
+
+**Lemma 7 (lift).** Let w_1..w_d in Z^m and h_1..h_m in G with g_i = sum_a w_i(a) h_a. There is a random vector n in Z^m with
+Z_1 - Z_0 = sum_a n_a h_a and E n_a^2 <= 2 sum_i p_i w_i(a)^2 for every a.
+*Proof.* Split l(x,y) = sum_i [ l_i(x) 1[y = x+g_i] + l_i(x-g_i) 1[y = x-g_i] ] with 0 <= l_i <= p_i. This is possible: split l(x,y) in proportion to the
+terms in (C), symmetrically in x,y. For M a multiple of |G| let pi(c,x) = c + sum_a x_a h_a, a well defined map from V_M = G x (Z_M)^m to G.
+Let Z^ on V_M jump (c,x) -> (c,x+w_i) at rate l_i(pi(c,x)) and (c,x) -> (c,x-w_i) at rate l_i(pi(c,x)-g_i). These rates are symmetric. pi(Z^) is a
+walk with rates l, and its start is uniform when Z^ starts uniformly. Let n be the sum in Z^m of the signed steps in [0,1]; it is
+integrable, its law does not depend on M (the steps depend on pi(Z^) only), and Z_1 - Z_0 = sum n_a h_a.
+For a function F on V_M with values in C, E|F(Z^_1)-F(Z^_0)|^2 = 2<F,(1-P_1)F> <= 2<F,L^F> <= 2<F,L^'F> (normalized inner product), as 1-e^{-u} <= u and the
+rates are at most p_i. Take F = (M/2pi) e^{2 pi i x_a/M}. The left side is E (M/pi)^2 sin^2(pi n_a/M). The right side is
+2 sum_i p_i (M/pi)^2 sin^2(pi w_i(a)/M) <= 2 sum_i p_i w_i(a)^2. Let M -> infinity and use Fatou's lemma. []
+
+**Lemma 8 (one coordinate).** Put e(p) = H( N_p | floor(N_p/2) ).
+ (i) A(p) <= 1.34 and e(p) >= 0.21 for p >= 1/4.  (ii) A(p) <= 1.5 and A(p) <= 9 e(p) for all p > 0.
+ (iii) -Ent(N_p) <= (1/2) log( pi/(16p) ).
+*Proof.* Let u = 2p, P(k) = P(N_p = k) = e^{-u} I_|k|(u), Var N_p = u. An integer variable Y has entropy at most (1/2)log(2 pi e (Var Y + 1/12)).
+(iii) P(k) <= P(0) = (1/pi) int_0^pi e^{-u(1-cos s)} ds, and 1-cos s >= 2s^2/pi^2 gives P(0) <= (1/2) sqrt(pi/(2u)). Use Ent(N_p) >= -log P(0).
+(i) With (iii), A(p) <= (1/2) log[ (pi^2 e/8)(4 + 1/(12p)) ] <= (1/2) log 14.54 < 1.34 for p >= 1/4.
+For e(p): given floor(N_p/2), N_p is one of two neighbours whose absolute values are w, w+1 for some w >= 0. P is symmetric and log-concave, hence
+decreasing in |k|. Let R = P(w+1)/P(w) <= 1. The Bessel recurrence I_w - I_{w+2} = (2(w+1)/u) I_{w+1} gives 1/R <= 1 + 2(w+1)/u. By Chebyshev
+|N_p| < 2 sqrt(u) with probability >= 3/4, and then w+1 <= 2 sqrt(u) + 1, so 1/R <= 1 + 4/sqrt(u) + 2/u <= 10.66 for u >= 1/2. The smaller of the two conditional
+probabilities is then >= 0.0857, with binary entropy > 0.29. So e(p) >= 0.75*0.29 > 0.21.
+(ii) For p >= 1/4, 1.34 <= 9*0.21. Let p < 1/4. Then A(p) <= Hm(4p) <= (1/2) log(2 pi e *13/12) < 1.5. With the reference law proportional to b^{k^2}, b = 2p <= 1/2,
+Gibbs' inequality gives Hm(4p) <= log(1 + 2b/(1-b^3)) + 4p log(1/b) <= 4.58 p + 4p log(1/(2p)) <= 4p log(1/p) + 1.81 p.
+The pair {0,1} alone gives e(p) >= P(1) log( (P(0)+P(1))/P(1) ) >= e^{-2p} p log(1+1/p), since I_1(u) >= u/2 and I_1(u)/I_0(u) <= u/2 = p.
+As log(1+1/p) >= log 5 > 1.6 and e^{-2p} >= 0.606, the ratio is at most (4 + 1.81/1.6)/0.606 < 9. []
+
+## IV.2 Conclusion
+
+**Main inequality.** Let n be as in Lemma 7, D = Z_1 - Z_0, and let N be a random vector in Z^m with independent coordinates, independent of Z, and W = sum_a N_a h_a. Then
+  H(1) <= Ent(W) + sum_a [ H(n_a + N_a) - H(N_a) ].                                                 (IV.1)
+*Proof.* H(1) = H(Z_1|Z_0) = H(D|Z_0) <= H(D) <= H(D+W) = H(W) + I(D; D+W). D+W is a function of n+N and D is a function of n, so
+I(D;D+W) <= I(n;n+N) = H(n+N) - sum_a H(N_a) <= sum_a [ H(n_a+N_a) - H(N_a) ]. []
+
+*A first bound.* H(1) <= H'(1) + sum_i A(p_i). Take m = d, h_i = g_i, w_i the unit vectors, N_i = N_{p_i}. Then W has the law of X_1 - X_0, so Ent(W) = H'(1). By Lemma 7 and
+E N_i = 0, E(n_i+N_i)^2 = E n_i^2 + E N_i^2 <= 4 p_i. So each bracket in (IV.1) is at most A(p_i). []
+
+*Lower bound for H'.* Let S be a set of indices with (g_i)_{i in S} dissociated. Then
+  H'(1) >= sum_{i in S} e(p_i).                                                                      (IV.2)
+Indeed X_1 - X_0 has the law of sum_i N_{p_i} g_i with independent terms, and dropping the terms outside S does not raise the entropy. Condition on
+floor(N_{p_i}/2), i in S. Each N_{p_i} then takes one of two neighbouring values, independently, and different choices give different
+elements of G, because the difference of two choices is a combination with coefficients in {-1,0,1}. So the conditional entropy is sum_S e(p_i).
+
+*Part (b).* The first bound, Lemma 8(ii) and (IV.2) with all indices: H(1) <= H'(1) + 9 sum e(p_i) <= 10 H'(1). []
+*Part (a).* A <= 1.5 in the first bound. []
+
+*Part (c).* Let S be a maximal set of indices with (g_i)_S dissociated, m = |S| >= 1. By (IV.2) and Lemma 8(i), m <= H'(1)/0.21. For i not in S, maximality
+gives a relation in which g_i has coefficient +-1, so g_i = sum_{a in S} w_i(a) g_a with w_i(a) in {-1,0,1}. For i in S let w_i be the unit vector.
+Lemma 7 gives E n_a^2 <= 2 sum_i p_i =: Lam. In (IV.1) take N_a = N_{p_a}, a in S; then Ent(W) <= H'(1), again by dropping terms. By Lemma 8(iii),
+  H(n_a+N_a) - H(N_a) <= (1/2) log[ (pi^2 e/8)( Lam/p_a + 2 + 1/(12 p_a) ) ] <= (1/2) log( 3.36 (r+2.34) ) <= 0.84 log(4+r),
+the last step since r >= 2, log(4+r) > 1.79 and (1/2)log 3.36 < 0.61. Sum over a: H(1) <= H'(1)(1 + (0.84/0.21) log(4+r)). []
+
+# Part V. Proof of Theorem 6
+
+**Lemma 9 (short times).** Let Lam = max_x sum_y l(x,y). Then H'(t) >= H(t)/(5 max(1, ceil(Lam t))) for all l <= l', t > 0.
+*Proof.*  First let Lam t <= 1, and scale to t = 1. Put a_x = sum_y l(x,y) <= 1 and K = I - L/2, which is symmetric and stochastic
+with 1-K(x,x) = a_x/2. Let R = L'-L, a generator of the same type. As L = 2(I-K), the Dyson series is
+e^{-L'} = e^{-2} sum_{m>=0} 2^m int_{0<u_1<..<u_m<1} e^{-u_1 R} K e^{-(u_2-u_1)R} K ... K e^{-(1-u_m)R} du,
+a mixture of doubly stochastic matrices in which the terms m >= 1 have total weight 1-e^{-2} and the form AKB. By F1,
+H'(1) >= (1-e^{-2}) Ent(K).
+
+Upper bound for H(1). Let k(x,.) = l(x,.)/a_x be the jump law at x and g_x its entropy (g_x = 0 if a_x = 0). Let N be the
+number of jumps of Z in [0,1] and w(.|x) its law from x. Give the path (x_0,..,x_j), N = j, the weight
+w(j|x_0) prod k(x_i,x_{i+1}). For fixed x_0 the weights sum to at most 1, so Gibbs' inequality gives
+H(1) <= H(path | Z_0) <= H(N|Z_0) + E sum_{jumps} -log k(Z_-,Z) = H(N|Z_0) + (1/n) sum_x a_x g_x
+(the last step by the compensator of the jumps and stationarity). Let p_x = P_x(N>=1) = 1-e^{-a_x} <= a_x. After the first
+jump the expected number of further jumps is at most 1, so given N >= 1 the mean of N is at most 2. The largest entropy on
+{1,2,..} with mean <= 2 is 2 log 2 (geometric law). So H(N|Z_0=x) <= h(p_x) + 2 a_x log 2. By concavity h(p) <= 2h(p/2) <= 2h(a_x/2),
+and a_x log 2 <= h(a_x/2). Hence H(1) <= (1/n) sum_x [4 h(a_x/2) + a_x g_x] <= 4 Ent(K), since
+Ent(K) = (1/n) sum_x [h(a_x/2) + (a_x/2) g_x]. So H'(1) >= ((1-e^{-2})/4) H(1) >= H(1)/5.
+
+If m = ceil(Lam t) >= 2, then H'(t) >= H'(t/m) >= H(t/m)/5 >= H(t)/(5m) by F2. []
+
+Scale so that t = 1. If sigma < 1, the total rate at any point is at most (1+a)sigma < 1+a, and Lemma 9 gives H(1) <= 5 ceil(1+a) H'(1), which
+is below the claim. Let sigma >= 1. Let R_Z and R_X be the sets of base points visited by Z and X during [0,1].
+
+*The range is monotone up to a constant.* For v in B let S_v be the set of all (f,v) in V. By (2) in F4, which holds for every subset of V,
+E|R_Z| = sum_v P(Z hits S_v in [0,1]) <= 4.31 sum_v P(X hits S_v in [0,1]) = 4.31 E|R_X|.                (V.1)
+
+*Upper bound for H.* Given Z_0 = (f_0,v_0), the point Z_1 is determined by the set R = R_Z, which is connected in B and contains v_0, by the final position in R and
+by the final lamps on R. B has at most (eD)^k connected vertex sets of size k containing v_0. Give (R,v_1,f|_R), |R| = k, the weight 2^{-k} (eD)^{-k} k^{-1} q^{-k}.
+For fixed Z_0 the weights sum to at most 1. By Gibbs' inequality and log k <= k/e,
+  H(1) <= E|R_Z| ( log q + log D + 1 + log 2 + 1/e ) <= E|R_Z| ( log q + log D + 2.07 ).              (V.2)
+
+*Lower bound for H'.* Describe the lamp moves of X by rings at rate sigma at the current site, each replacing the lamp by a uniform element of F. The base
+path of X is a walk with rates m, independent of the values chosen; given the path, the rings are a Poisson process. Let R* be the set of sites at which a ring occurs
+in [0,1]. Given X_0, the base path and R*, the lamps at time 1 on R* are independent and uniform, so H'(1) >= log q E|R*|. Let v be a site visited in [0,1/2], and let
+m_v = sum_w m(v,w). After the first visit X stays at v, within [0,1], for at least min(T,1/2) with T exponential of rate m_v, so a ring
+occurs there with probability at least
+  (sigma/(sigma+m_v)) (1 - e^{-(sigma+m_v)/2}) >= (1-e^{-1/2})/(1+a) > 0.393/(1+a).
+By stationarity the expected number of sites visited in [0,1/2] is at least E|R_X|/2. So
+  H'(1) >= ( 0.1965/(1+a) ) log q E|R_X|.                                                            (V.3)
+(V.1), (V.2), (V.3) give H(1) <= (4.31/0.1965)(1+a)(1 + (log D+2.07)/log q) H'(1), and 4.31/0.1965 < 22. []
+
 # Outside facts used
 
 Gibbs' inequality, concavity of entropy, data processing for the Kullback-Leibler divergence; operator monotonicity of the inverse; strong Markov property and optional stopping; planarity of the
 disc (two disjoint curves cannot join crossing pairs of boundary points); Bourgain's theorem that a k-point metric embeds in L^1 with distortion O(log k) (small blocks only);
+the bound (1/2) log(2 pi e (Var+1/12)) for the entropy of integer variables, log-concavity of a convolution of log-concave sequences, the Bessel recurrence and Fatou's lemma (Part IV);
+the bound (eD)^k for the number of connected vertex sets of size k containing a given vertex (Part V);
 existence of 3-regular expanders (only in the last remark of Part II).
 
 # Scope
 
 - Whether there is a universal factor for all finite graphs stays open. For general l' the bounds are Theorems 3 and 4.
 - In Theorem 1 the weights on a box or torus with k >= 2 are product rates. All conditions are on the faster rates l'.
+- For abelian Cayley graphs a universal factor stays open when there are many generators with many short relations. In Theorem 6 the lamp rate is at least of the order of the base rate.
 - The constants are not optimized.

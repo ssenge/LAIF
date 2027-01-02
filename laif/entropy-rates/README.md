@@ -12,7 +12,7 @@ One might expect H'(t) ≥ H(t). In [1] it is shown that this can fail by a smal
 
 For invariant percolation on an infinite Cayley graph, an example in which the smaller configuration has the larger asymptotic entropy is announced in [2].
 
-The universal factor for all graphs is not determined here. We show that there is one for the classes in results 1 to 3, up to log k in result 3, and give bounds for all graphs in results 4 and 5.
+The universal factor for all graphs is not determined here. We show that there is one for the classes in results 1 and 7 and for part of result 6, and give bounds for all graphs in results 4 and 5.
 
 ## Results
 
@@ -22,16 +22,22 @@ The universal factor for all graphs is not determined here. We show that there i
 4. **All graphs, in terms of the size.** H'(t) ≥ H(t)/(1444 + 235·√(log n)) for every graph with n vertices.
 5. **All graphs, in terms of the entropy.** H'(t) ≥ H(t)/(256 + 1232·K), where K is the largest entropy of the faster walk at time t over its starting vertices. There is no n in this bound.
 
+6. **Abelian Cayley graphs.** Let the faster rates be invariant under a finite abelian group, with d generators. Then H(t) ≤ H'(t) + 1.5·d. If no nontrivial sum of generators with coefficients -1, 0, 1 vanishes, then H'(t) ≥ H(t)/10. If all generators have the same rate p and t·p ≥ 1/4, then H'(t) ≥ c·H(t)/log(2 + d). The slower rates need not be invariant. If both sets of rates are invariant, the entropy is monotone [1, Section 3.1.2].
+7. **Lamplighters.** If the faster walk is a lamplighter walk over a base graph of bounded degree, with lamps that switch at least as fast as the base walk moves, then H'(t) ≥ c·H(t) with a constant c that does not depend on the size or shape of the base graph.
+
 ## Idea
 
 The entropy of the slower walk is at most the mean length of any code for its position given the start. For results 1 to 3 the code is taken from the resolvent U' of the faster walk. Up to terms for the single vertices its length is a metric d. On outerplanar graphs d is a sum of cuts: two paths that join crossing pairs of vertices on a circle must meet. The probability that a walk is on different sides of a cut at two times goes up with the rates at exponential times, and up to a factor 1.3 at fixed times. So the slower walk has no longer code than the faster one, up to constants.
 
 For results 4 and 5 the slower walk is coded by the vertices at which the law of the faster walk has changed noticeably. The number of such changes is bounded by the entropy production of the faster walk, which is a sum over the edges and goes up with the rates.
 
+For result 6 an independent copy of the faster displacement is added to the slower one. The extra cost is a mutual information, which is bounded one generator at a time. For result 7 the expected number of visited base sites is monotone in the rates up to a factor.
+
 ## Scope
 
 - Whether there is one factor for all finite graphs stays open.
 - On boxes and tori with k ≥ 2 the faster rates have to be product rates.
+- For abelian groups a universal factor stays open when there are many generators with many short relations.
 - The constants are not optimized.
 - Nothing on this page is formalized in Lean.
 
@@ -46,6 +52,7 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 - [proofs/PROOFS.md](proofs/PROOFS.md): all statements with proofs
 - [sim/check_outerplanar.py](sim/check_outerplanar.py): results 1 to 3 on random weighted graphs
 - [sim/check_general.py](sim/check_general.py), [sim/check_local.py](sim/check_local.py): results 4 and 5 and their lemmas on random graphs
+- [sim/check_abelian.py](sim/check_abelian.py): results 6 and 7 on random abelian Cayley graphs and small lamplighters
 - [sim/example.py](sim/example.py): graphs on which the mean entropy decreases
 
 ## References
