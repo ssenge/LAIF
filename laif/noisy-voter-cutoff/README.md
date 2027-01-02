@@ -2,7 +2,7 @@
 
 Date: 2 January 2027
 
-**Status.** Written proofs in [proofs/PROOFS.md](proofs/PROOFS.md), exact checks on small graphs in [sim/](sim/). Not formalized in Lean.
+**Status.** Written proofs in [proofs/](proofs/), exact checks on small graphs in [sim/](sim/). Not formalized in Lean.
 
 ## Setting
 
@@ -23,6 +23,8 @@ In [3] it is shown that for every Markov process and every initial state the win
 3. **Cutoff.** So there is cutoff with a bounded window from every sequence of initial states on all graphs with bounded degrees, including expanders and random regular graphs. This answers the first part of Question 6.1, and Question 6.2. Δ may also grow with n as long as log Δ is of smaller order than log n.
 4. **Sparse random graphs.** For fixed d > 1 the model on the giant component of G(n, d/n) has cutoff from every initial state with high probability, with a window of order log log n. This answers the cutoff part of Question 6.3 on the giant component. For every d > 0 the whole graph G(n, d/n) also has cutoff from every initial state if isolated vertices only take random colours at rate θ.
 5. **Random starts.** Result 1 also holds from every product law, with 2C₁ in place of C₁, and there is cutoff with a bounded window from the uniform random start for fixed Δ.
+6. **The uniform random start is never slower than a fixed start.** For all graphs with bounded degrees, 0 < θ < 1 and q ≥ 2, the cutoff time from the uniform random start is at most the smallest cutoff time over all fixed starts, plus a constant that depends on q, Δ and θ only. This answers the second part of Question 6.1. In [1] it is shown if the balls grow slowly.
+7. **Formula for the uniform start.** Let a(t)² be e^(-4θt) times the sum over all edges of the chance that two random walks from the two ends, each with jump rate 1-θ, are at neighbouring vertices at time 2t and have not met. Up to a bounded error the cutoff time from the uniform start is the first time at which a(t) ≤ 1. On random d-regular graphs with d ≥ 3 this gives (1+o(1))·log n/(4(1-(1-θ)ρ)) with ρ = 2√(d-1)/d, with high probability, by the bound on the second eigenvalue in [4]. That is smaller by a constant factor than the value log n/(4θ) for graphs with slowly growing balls.
 
 ## Idea
 
@@ -32,12 +34,14 @@ To see this, reveal the times of the updates and the neighbours that would be co
 
 The bound controls the variance of P_s f at every time and from every state. So a function that still sees a difference at time t + s is concentrated at time t, and the distance at time t is close to 1.
 
+For result 6 the law of a single vertex is exact from the uniform start, and the distance comes from pairs of vertices whose histories would merge before time 0. A fixed start could try to make up for these pairs by a good choice of its colours. But the product it contributes for a pair is at most the product of the two biases of the single vertices. Near equilibrium the squared biases have a bounded sum, so the gain is of smaller order than the deficit.
+
 ## Scope
 
-- The time of the cutoff is not computed. A formula is known from [1] if the balls grow slowly.
-- The second part of Question 6.1 (uniform start against the best fixed start) is not covered.
+- The time of the cutoff from a fixed start is not computed. A formula is known from [1] if the balls grow slowly.
+- Result 6 does not say which fixed start is the best, or whether its time agrees with that of the uniform start to first order.
 - θ is fixed. The bounds grow as θ tends to 0. The constants are large and not optimized.
-- The checks are exact computations on graphs with 2 to 7 vertices. They test the inequalities and not the asymptotics.
+- The checks are exact computations on graphs with 2 to 8 vertices and two Monte Carlo tests. They test the inequalities and not the asymptotics.
 - Nothing on this page is formalized in Lean.
 
 To our knowledge the results are new.
@@ -48,9 +52,11 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 
 ## Files
 
-- [proofs/PROOFS.md](proofs/PROOFS.md): all statements with proofs
+- [proofs/PROOFS.md](proofs/PROOFS.md): results 1 to 5 with proofs
+- [proofs/PROOFS_UNIFORM_START.md](proofs/PROOFS_UNIFORM_START.md): results 6 and 7 with proofs
 - [sim/check.py](sim/check.py): exact checks of the inequalities
 - [sim/check_lower_bound.py](sim/check_lower_bound.py): results 1, 2 and 5 from all states
+- [sim/check_uniform.py](sim/check_uniform.py), [sim/check_gap.py](sim/check_gap.py), [sim/check_variance.py](sim/check_variance.py), [sim/check_second_moment.py](sim/check_second_moment.py): checks for results 6 and 7
 - [sim/curvature.py](sim/curvature.py): the curvature on small graphs
 
 ## References
@@ -58,3 +64,4 @@ Claude Opus 5.6 was used to find and write the proofs and scripts.
 1. P. Caddeo, E. Lubetzky. The noisy voter model with general initial conditions. 2025. arXiv:2507.16188
 2. J. T. Cox, Y. Peres, J. E. Steif. Cutoff for the noisy voter model. Annals of Applied Probability 26, 2016, 917-932. arXiv:1408.5122
 3. F. Pedrotti, J. Salez. The local product condition implies cutoff. 2026. arXiv:2607.05345
+4. J. Friedman. A proof of Alon's second eigenvalue conjecture and related problems. Memoirs of the American Mathematical Society 195, 2008. arXiv:cs/0405020
